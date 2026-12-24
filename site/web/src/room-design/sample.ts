@@ -21,6 +21,7 @@ import { type ObjectKind, type Px, ROOM_STYLES, type RoomStyle } from '@hd/share
 import { product } from '../catalog';
 import { mediaUrl } from '../media';
 import { defaultVariantId, variantView } from '../variants';
+import { membrane } from './glow';
 import type { Photo } from './image';
 import { type Still, piecesOf, scoresOf } from './products';
 
@@ -83,6 +84,16 @@ const FREE: { slot: string; kind: 'wall' | 'corner'; group: string }[] = [
   { slot: 'framed-art', kind: 'wall', group: 'art' },
   { slot: 'basket', kind: 'corner', group: 'basket' },
 ];
+/**
+ * MOCK51: the wall behind a wall thing that is not there. The tour's lights are masked by every product that stands in
+ * the room (a lamp's glow never washes over a print), so with the prints away the lamps leave a grey rectangle where
+ * they hung. The glow over that rectangle is made here from the glow round it: a smooth light, so the membrane between
+ * its own edges is what the lamps would draw. `margin`: past the masked edge, of the frame's width.
+ */
+const GLOW = { cols: 64, margin: 0.008 } as const;
+/** and the olive's shadow, cut from a room with the prints in it, holds their edges: on the bare wall it fades out as it
+ *  comes to their place, over this much of the frame's width */
+const FADES: Record<string, { place: string; over: number }> = { planter: { place: 'framed-art', over: 0.045 } };
 /** how many pieces a layer draws: three prints, a pair of wall lights */
 const PIECES: Record<string, number> = { 'framed-art': 3 };
 /** the sofa of the frame, in the house plan's metres (X along the wall, Y out of it, Z up): 220 cm wide */
@@ -208,6 +219,53 @@ async function build(wide: boolean): Promise<Sample> {
     t.slots.map((s) => [s.id, BEFORE[s.id] !== undefined && (BEFORE[s.id] === 0 || s.options.some((o) => o.position === BEFORE[s.id])) ? BEFORE[s.id]! : 1]),
   );
 
+  /** on whole pixels, so the two halves of a light meet without a line */
+  const whole = ([x, y, w, h]: PxBox): PxBox => [Math.round(x), Math.round(y), Math.round(x + w) - Math.round(x), Math.round(y + h) - Math.round(y)];
+  /** MOCK51: the free wall places, and each light's glow over them while nothing hangs there */
+  const bare = FREE.flatMap((f) => {
+    const s = f.kind === 'wall' ? slots.get(f.slot) : undefined;
+    if (!s) return [];
+    const [u0, u1, v0, v1] = placed(s, 1)?.pr ?? s.rect;
+    const m = GLOW.margin;
+    const rect: Box = [Math.max(0, u0 - m), Math.min(1, u1 + m), Math.max(0, v0 - m), Math.min(1, v1 + m)];
+    return [{ slot: f.slot, rect, glows: new Map<number, HTMLCanvasElement>() }];
+  });
+  const glowOver = (b: (typeof bare)[number], n: number, img: HTMLImageElement, ref: Ref, at: Box): HTMLCanvasElement => {
+    const had = b.glows.get(n);
+    if (had) return had;
+    const [u0, u1, v0, v1] = b.rect;
+    const c = document.createElement('canvas');
+    c.width = GLOW.cols;
+    c.height = Math.max(8, Math.round((GLOW.cols * (v1 - v0) * full.h) / ((u1 - u0) * full.w)));
+    const g = c.getContext('2d', { willReadFrequently: true })!;
+    g.imageSmoothingQuality = 'high';
+    // the place's own part of the light's picture
+    const [sx, sy] = [ref[3] / (at[1] - at[0]), ref[4] / (at[3] - at[2])];
+    g.drawImage(img, ref[1] + (u0 - at[0]) * sx, ref[2] + (v0 - at[2]) * sy, (u1 - u0) * sx, (v1 - v0) * sy, 0, 0, c.width, c.height);
+    const d = g.getImageData(0, 0, c.width, c.height);
+    membrane(d.data, c.width, c.height);
+    g.putImageData(d, 0, 0);
+    b.glows.set(n, c);
+    return c;
+  };
+
+  /** a shadow (`wide` px in this picture) that is gone by `from` + half of `over`, its whole strength half of it before */
+  const fading = (img: HTMLImageElement, ref: Ref, from: number, over: number, wide: number): HTMLCanvasElement => {
+    const c = document.createElement('canvas');
+    c.width = ref[3];
+    c.height = ref[4];
+    const g = c.getContext('2d')!;
+    const k = ref[3] / wide;
+    g.drawImage(img, ref[1], ref[2], ref[3], ref[4], 0, 0, ref[3], ref[4]);
+    const fade = g.createLinearGradient((from - over / 2) * k, 0, (from + over / 2) * k, 0);
+    fade.addColorStop(0, 'rgb(0 0 0 / 0)');
+    fade.addColorStop(1, 'rgb(0 0 0 / 1)');
+    g.globalCompositeOperation = 'destination-out';
+    g.fillStyle = fade;
+    g.fillRect(0, 0, c.width, c.height);
+    return c;
+  };
+
   function compose(choice: Readonly<Record<string, number>>): HTMLCanvasElement {
     const c = document.createElement('canvas');
     c.width = W;
@@ -221,20 +279,41 @@ async function build(wide: boolean): Promise<Sample> {
       g.globalCompositeOperation = mode;
       g.drawImage(img, ref[1], ref[2], ref[3], ref[4], x, y, w, h);
     };
+    const empty = bare.filter((b) => !(choice[b.slot] ?? 0));
     for (const s of t.slots) {
       const pos = choice[s.id] ?? 0;
       const p = pos ? placed(s, pos) : null;
       if (!p) continue;
       // the thing's shadow darkens the room under it, then the thing itself
-      draw(shadows[p.shadow[0] - 1], p.shadow, p.sr ?? s.rect, 'multiply');
+      const onto = empty.find((b) => b.slot === FADES[s.id]?.place);
+      const shadow = shadows[p.shadow[0] - 1];
+      if (onto && shadow) {
+        const [x, y, w, h] = px(p.sr ?? s.rect);
+        g.globalCompositeOperation = 'multiply';
+        g.drawImage(fading(shadow, p.shadow, px(onto.rect)[0] - x, (FADES[s.id]!.over / (r1 - r0)) * W, w), x, y, w, h);
+      } else draw(shadow, p.shadow, p.sr ?? s.rect, 'multiply');
       draw(products[p.product[0] - 1], p.product, p.pr ?? s.rect, 'source-over');
     }
     // the lamps' light last, added in screen, with its lamp
-    for (const l of t.lights ?? []) {
+    for (const [n, l] of (t.lights ?? []).entries()) {
       const pos = l.slot ? (choice[l.slot] ?? 0) : 1;
       const ref = l.atlas[String(width)];
-      if (!pos || !ref || (l.pos && l.pos !== pos)) continue;
-      draw(shadows[ref[0] - 1], ref, l.rect, l.mul ? 'multiply' : 'screen');
+      const img = ref && shadows[ref[0] - 1];
+      if (!pos || !ref || !img || (l.pos && l.pos !== pos)) continue;
+      const mode = l.mul ? 'multiply' : 'screen';
+      g.save();
+      if (empty.length) {
+        g.beginPath();
+        g.rect(0, 0, W, H);
+        for (const b of empty) g.rect(...whole(px(b.rect)));
+        g.clip('evenodd');
+      }
+      draw(img, ref, l.rect, mode);
+      g.restore();
+      for (const b of empty) {
+        g.globalCompositeOperation = mode;
+        g.drawImage(glowOver(b, n, img, ref, l.rect), ...whole(px(b.rect)));
+      }
     }
     g.globalCompositeOperation = 'source-over';
     return c;

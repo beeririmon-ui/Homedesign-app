@@ -81,9 +81,14 @@ const words = (page: Page, root = '.dr'): Promise<string[]> =>
     }
     return out;
   }, root);
+/** what comes in has come in (MOCK51: axe met "what is it?"'s buttons at a third of their size, 300 ms into opening); a
+ *  pulse that never ends is part of the screen at rest */
+const settled = (page: Page) =>
+  page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().endTime === Infinity));
 const COUNTED: Record<string, number> = {};
 /** one screen as it rests: its words, its title, no scrolling, nothing outside it, and axe */
 const screen = async (page: Page, name: string, o: { axe?: string } = {}) => {
+  await settled(page);
   const w = await words(page, o.axe);
   COUNTED[name] = w.length;
   expect(w.length, `${name}: ${w.join(' ')}`).toBeLessThanOrEqual(BUDGET);
@@ -146,6 +151,20 @@ const toChoose = async (page: Page) => {
   await step(page, 'choose');
   await expect(page.locator('button.dr-pin').first()).toBeVisible();
 };
+/**
+ * MOCK51: the example's wall where three prints will hang is a bare wall: the lamps' glow goes on over it. The biggest
+ * step, in levels, from just inside the prints' lower edge to just outside it, at three places of its lit side (it was
+ * 21: a grey rectangle).
+ */
+const wallStep = (page: Page, us: readonly number[]): Promise<number> =>
+  page.locator('.dr-room .dr-pic canvas').evaluate((c: HTMLCanvasElement, us) => {
+    const g = c.getContext('2d')!;
+    const mean = (u: number, v: number) => {
+      const d = g.getImageData(Math.round(u * c.width) - 5, Math.round(v * c.height) - 5, 10, 10).data;
+      return [0, 1, 2].map((k) => d.reduce((n, x, i) => (i % 4 === k ? n + x : n), 0) / 100);
+    };
+    return Math.max(...us.flatMap((u) => [mean(u, 0.524), mean(u, 0.549)].reduce((a, b) => a.map((x, k) => Math.abs(x - b[k]!)))));
+  }, us);
 /** the visitor's own photo, with its sofa measured */
 const mine = async (page: Page, photo: Buffer, left: readonly [number, number], right: readonly [number, number]) => {
   await open(page);
@@ -240,6 +259,11 @@ test.describe('on a phone', () => {
     await flip(page, 'magazine-holder').tap();
     await expect(page.locator('.dr-gone')).toHaveCount(0);
     await expect(flip(page, 'magazine-holder')).not.toBeChecked();
+  });
+
+  test('the wall of the example is bare where the prints will hang, with the lamps’ glow on it', async ({ page }) => {
+    await toChoose(page);
+    expect(await wallStep(page, [0.449, 0.515, 0.581])).toBeLessThan(6);
   });
 
   test('a swipe is another style, like a filter; the pictures under the photo and the arrows do the same', async ({ page }) => {
@@ -538,6 +562,11 @@ test.describe('on a phone', () => {
 
 test.describe('on a computer', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('the wall of the example is bare on a computer too', async ({ page }) => {
+    await toChoose(page);
+    expect(await wallStep(page, [0.627, 0.669, 0.712])).toBeLessThan(6);
+  });
 
   test('the whole example with the keyboard alone', async ({ page }) => {
     await open(page);

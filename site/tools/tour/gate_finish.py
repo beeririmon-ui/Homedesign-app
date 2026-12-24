@@ -2,7 +2,7 @@
 M0-W): its layers, shadows (RGB, multiply) and lights (screen, times 1 − every alpha), composed exactly as
 assets/renders/tools/finish/finish.py composes them, against the folder's own default frame (at the canvas; or, for a
 1920 frame, through the finish's frame view: the 16:9 camera frame, bicubic). Read only: nothing is written. Prints
-{"max": .., "differing": .., "values": .., "size": [w, h]} in channel values.
+{"max": .., "differing": .., "values": .., "size": [w, h], "swapped": [files]} in channel values.
 
 usage: python3.12 -I tools/tour/gate_finish.py <folder> <manifest> <truth> <finish tools folder>
          [--frame <id>] [--plate <file>] [--box <json with frame_box>]
@@ -43,6 +43,17 @@ def path(f):
 
 rows = [(i, x) for i, x in enumerate(m["layers"]) if here(x) and x.get("default", True) is not False]
 rows.sort(key=lambda r: (r[1]["z"], r[1].get("sub", 0), r[0]))
+# MOCK51 (2026-12-23), as gate_stack.py's MOCK47: a file QA passed after the default frame was made (the manifest records
+# each, `{ qa, repointed: [{ old, new, key }] }`): that frame still holds the old one, so the gate composes the old file in
+# that row's place, to the same limit. A row changed without a record misses the frame as before
+swaps = {(r["key"], r["new"]): r["old"] for v in m.values() if isinstance(v, dict) and v.get("qa") for r in v.get("repointed", [])}
+swapped = []
+for _, x in rows:
+    for key in ("layer", "shadow"):
+        old = swaps.get((key, x.get(key)))
+        if old:
+            swapped.append(x[key])
+            x[key] = old
 layers = [(F.rd(path(x["layer"]), "RGBA"), F.rd(path(x["shadow"]), "RGB")) for _, x in rows]
 lights = [F.rd(path(x["file"]), "RGB") for x in (m["light"] if isinstance(m["light"], list) else [m["light"]]) if here(x)]
 comp = F.compose(F.rd(os.path.join(folder, base_rel), "RGB"), layers, lights)
@@ -51,4 +62,4 @@ if truth.shape != comp.shape:
     box = json.load(open(os.path.join(folder, opt["--box"])))["frame_box"] if "--box" in opt else m["frame_box"]
     comp = F.frame_view(comp, {"frame_box": box}, (truth.shape[1], truth.shape[0]))
 d = np.abs(comp.astype(np.int16) - truth.astype(np.int16))
-print(json.dumps({"max": int(d.max()), "differing": int((d > 0).sum()), "values": int(d.size), "size": [int(truth.shape[1]), int(truth.shape[0])]}))
+print(json.dumps({"max": int(d.max()), "differing": int((d > 0).sum()), "values": int(d.size), "size": [int(truth.shape[1]), int(truth.shape[0])], "swapped": swapped}))

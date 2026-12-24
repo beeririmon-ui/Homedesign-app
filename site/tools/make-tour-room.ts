@@ -862,11 +862,14 @@ let gateNote = '';
     const args = [sitePath('tools/tour/gate_finish.py'), dir, c.manifest, c.truth, repoPath('assets/renders/tools/finish')];
     const opts = [...(c.frame_id ? ['--frame', c.frame_id] : []), '--plate', PLATE, ...(c.gate.frame_box_from ? ['--box', c.gate.frame_box_from] : [])];
     const out = execFileSync('python3.12', ['-I', ...args, ...opts], { encoding: 'utf8' });
-    const g = JSON.parse(out) as { max: number; differing: number; size: [number, number] };
+    const g = JSON.parse(out) as { max: number; differing: number; size: [number, number]; swapped: string[] };
     if (g.max > (c.gate.max ?? 0)) fail(`the layers, as the finish composes them, miss ${c.truth} on ${g.differing} channel values (max ${g.max})`);
-    gateNote = g.differing
-      ? `${c.truth} (${g.size.join('×')}, the finish's frame) within ${g.max} on ${g.differing} channel values, as the render's own recompose`
-      : `${c.truth} (${g.size.join('×')}, the finish's frame) to the value`;
+    gateNote =
+      (g.differing
+        ? `${c.truth} (${g.size.join('×')}, the finish's frame) within ${g.max} on ${g.differing} channel values, as the render's own recompose`
+        : `${c.truth} (${g.size.join('×')}, the finish's frame) to the value`) +
+      // MOCK51: the files QA passed after that frame was made (gate_finish.py), as the stack's gate says them
+      (g.swapped.length ? ` (before the fixes QA passed after it: ${g.swapped.map((f) => basename(f)).join(', ')})` : '');
   } else {
     const truth = await raw(c.truth, 3);
     let bad = 0;
