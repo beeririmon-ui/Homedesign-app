@@ -21,7 +21,10 @@ import {
 import { ticksOf } from "../../site/shared/src/room-design/icons";
 import { jpegSize } from "../../site/shared/src/room-design/jpeg";
 import { HttpError } from "../../site/api/src/lib/http";
-import { type RoomCatalog, folderCatalog } from "../../site/api/src/room-design/catalog";
+import {
+  type RoomCatalog,
+  folderCatalog,
+} from "../../site/api/src/room-design/catalog";
 import {
   type RoomDesignEnv,
   settingsOf,
@@ -32,7 +35,11 @@ import { type Wiring, roomDesign } from "../../site/api/src/room-design/routes";
 import { type Deps, worstTry } from "../../site/api/src/room-design/service";
 import { MemoryJobStore } from "../../site/api/src/room-design/store";
 import { guidePng } from "../../site/shared/src/room-design/guide";
-import { ProviderError, type RoomAnalyzer } from "../../site/shared/src/room-design/providers";
+import {
+  ProviderError,
+  type RoomAnalyzer,
+  type RoomRenderer,
+} from "../../site/shared/src/room-design/providers";
 import { readSee } from "../../site/shared/src/room-design/see";
 
 type In = {
@@ -48,8 +55,14 @@ type In = {
   height_cm?: number;
   ticks?: string[];
   see_answer?: string;
+  /** plan B: the guide drawn over a dimmed copy of the photo (live_local.py draws it): sent as the page would send its own */
+  guide_file?: string;
   /** the reference of a room of ours, as its room.json has it: its kind and its two ends, in px */
-  ref?: { kind: string; a: { x: number; y: number }; b: { x: number; y: number } };
+  ref?: {
+    kind: string;
+    a: { x: number; y: number };
+    b: { x: number; y: number };
+  };
   /** products let into the chosen style by name, as the pilot's `allow` does (a technical check, never the style's look) */
   allow?: string[];
 };
@@ -69,13 +82,49 @@ const replay: RoomAnalyzer | null = input.see_answer
       id: "replay-see",
       max_cost_usd_micros: 0,
       analyze: async (photo) => {
-        const read = readSee(JSON.parse(readFileSync(input.see_answer!, "utf8")), photo);
+        const read = readSee(
+          JSON.parse(readFileSync(input.see_answer!, "utf8")),
+          photo,
+        );
         if (!read.ok) throw new ProviderError("replay-see", "bad_answer");
-        return { diagnosis: read.diagnosis, cost_usd_micros: 0, model: "replay" };
+        return {
+          diagnosis: read.diagnosis,
+          cost_usd_micros: 0,
+          model: "replay",
+        };
       },
     }
   : null;
-const base = input.mode === "mock" ? mockModels() : live;
+const picked = input.mode === "mock" ? mockModels() : live;
+let calls = 0;
+/** what was asked and what came back, kept in the scratch for every call: also of a picture the gate then refuses */
+const kept = (r: RoomRenderer): RoomRenderer => ({
+  id: r.id,
+  max_cost_usd_micros: r.max_cost_usd_micros,
+  render: async (call, signal) => {
+    const n = ++calls;
+    mkdirSync(input.out_dir, { recursive: true });
+    writeFileSync(
+      join(input.out_dir, `call-${n}-${call.mode}.prompt.txt`),
+      call.prompt,
+    );
+    const out = await r.render(call, signal);
+    if (input.mode === "live")
+      writeFileSync(
+        join(
+          input.out_dir,
+          `call-${n}-${call.mode}.${out.image.mime === "image/png" ? "png" : "jpg"}`,
+        ),
+        out.image.bytes,
+      );
+    return out;
+  },
+});
+const base = picked && {
+  ...picked,
+  renderer: kept(picked.renderer),
+  cleaner: kept(picked.cleaner),
+};
 /** the pilot's `allow`, for this run only: a product let into the chosen style by its name, at the lowest score */
 function allowed(c: RoomCatalog): RoomCatalog {
   const let_in = new Set(input.allow ?? []);
@@ -84,7 +133,18 @@ function allowed(c: RoomCatalog): RoomCatalog {
     still: (id) => c.still(id),
     load: async () => {
       const l = await c.load();
-      return { ...l, candidates: l.candidates.map((x) => (let_in.has(x.product.id) && !x.styles.includes(input.style!) ? { ...x, styles: [...x.styles, input.style!], scores: { ...x.scores, [input.style!]: 7 } } : x)) };
+      return {
+        ...l,
+        candidates: l.candidates.map((x) =>
+          let_in.has(x.product.id) && !x.styles.includes(input.style!)
+            ? {
+                ...x,
+                styles: [...x.styles, input.style!],
+                scores: { ...x.scores, [input.style!]: 7 },
+              }
+            : x,
+        ),
+      };
     },
   };
 }
@@ -92,13 +152,13 @@ const deps: Deps = {
   jobs,
   models: base && replay ? { ...base, analyzer: replay } : base,
   catalog: allowed(
-  folderCatalog(async (p) => {
-    try {
-      return new Uint8Array(readFileSync(join(input.catalog_dir, p)));
-    } catch {
-      return null;
-    }
-  }),
+    folderCatalog(async (p) => {
+      try {
+        return new Uint8Array(readFileSync(join(input.catalog_dir, p)));
+      } catch {
+        return null;
+      }
+    }),
   ),
   settings,
   cap_micros: input.mode === "mock" ? 0 : Math.round(input.cap_usd * 1e6),
@@ -232,7 +292,12 @@ try {
       : ticksOf(menu),
     width: input.width_cm
       ? input.ref
-        ? { kind: input.ref.kind as "sofa", cm: input.width_cm, a: input.ref.a, b: input.ref.b }
+        ? {
+            kind: input.ref.kind as "sofa",
+            cm: input.width_cm,
+            a: input.ref.a,
+            b: input.ref.b,
+          }
         : v.diagnosis.reference
           ? { kind: v.diagnosis.reference.kind, cm: input.width_cm }
           : null
@@ -273,10 +338,8 @@ try {
     })),
     regions: job.plan.regions,
   };
-  if (job.plan.guide_mode !== "apart")
-    throw new Error(
-      "the harness draws no guide over the photo: run it with the guide apart",
-    );
+  if (job.plan.guide_mode !== "apart" && !input.guide_file)
+    throw new Error("the guide over the photo needs its drawing: --guide dim");
   mkdirSync(input.out_dir, { recursive: true });
   writeFileSync(
     join(input.out_dir, "plan.json"),
@@ -285,11 +348,23 @@ try {
   // the sheet the image model is sent as image 2, to be looked at before anything is paid for
   const kept = jobs.jobs.get(job.id)?.body;
   if (kept) {
-    writeFileSync(join(input.out_dir, "guide.png"), await guidePng(kept.plan.guide));
+    writeFileSync(
+      join(input.out_dir, "guide.png"),
+      await guidePng(kept.plan.guide),
+    );
     out.guide = join(input.out_dir, "guide.png");
   }
   t = Date.now();
-  const f2 = await form({ photo: photo() });
+  const f2 = await form({
+    photo: photo(),
+    ...(input.guide_file && job.plan.guide_mode === "over"
+      ? {
+          guide: new Blob([readFileSync(input.guide_file)], {
+            type: "image/jpeg",
+          }),
+        }
+      : {}),
+  });
   const rres = await call(
     "POST",
     `jobs/${job.id}/run`,

@@ -19,7 +19,8 @@ on the way stays in the ledger at its worst, as `sending`: `pilot.py settle` clo
 
 The room: one of the pilot's cases (pilot.py case c1 ...), by its code. Its photo, the plan and the result are only in the
 scratch folder (DYR_WORK). The keys come from the environment (GEMINI_API_KEY; BYTEPLUS_ARK_API_KEY, or the pilot's
-Seedream_api_key) and are never printed or written. The guide is the server's own (`apart`).
+Seedream_api_key) and are never printed or written. The guide is the server's own (`apart`), or with `--guide dim` the same shapes over a dimmed copy of the photo.
+Every prompt that is sent, and every picture a model gives back (also one the gate then refuses), is kept beside the plan.
 """
 from __future__ import annotations
 
@@ -48,6 +49,24 @@ def server(job, live):
     if r.returncode or not line:
         raise RuntimeError('live_server.mts gave no answer: ' + PL.hide(next((x for x in r.stderr.splitlines() if 'Error' in x), 'no word')))
     return json.loads(line)
+
+
+def dim_guide(photo, sheet):
+    """the designer's plan B (design-check-dyr-r3, section 2): the server's own shapes over a grey, dimmed copy of the photo, so the
+    model sees the room under every outline and nothing of the copy can be taken for the picture to edit. The base on the floor is
+    magenta at 25%, as the wording of the guide over the photo says (prompt 0.5); the stripes, the lines and the numbers are the sheet's"""
+    import cv2
+    import numpy as np
+    im, g = cv2.imread(photo), cv2.imread(sheet)
+    out = (cv2.cvtColor(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR).astype(np.float32) * 0.55)
+    drawn = np.abs(g.astype(np.int32) - 32).sum(axis=2) > 60
+    yellow = drawn & (g[..., 0] < 80) & (g[..., 1] > 150) & (g[..., 2] > 200)
+    out[drawn & ~yellow] = g[drawn & ~yellow]
+    out[yellow] = out[yellow] * 0.75 + np.float32([168, 0, 255]) * 0.25
+    path = os.path.join(os.path.dirname(sheet), 'guide-dim.jpg')
+    with open(path, 'wb') as f:
+        f.write(PL.jpeg_bytes(out.clip(0, 255).astype(np.uint8), 92))
+    return path
 
 
 def show(rec):
@@ -89,6 +108,7 @@ def main(argv=None):
     ap.add_argument('--cap', type=int, default=4, help='products in one picture')
     ap.add_argument('--see-from', help="a pilot `see` job whose paid answer is the diagnosis (c1-see-flash38): no call to the reader, and the very sheet that was looked at is what is sent")
     ap.add_argument('--allow', help='products let into the style by name, comma separated, as room.json `allow` does in the pilot: a technical check, never the look of the style')
+    ap.add_argument('--guide', choices=['apart', 'dim'], default='apart', help="apart: the server's dark sheet. dim: the designer's plan B, the same shapes over a dimmed grey copy of the photo, sent as the page would send a guide drawn over the photo")
     ap.add_argument('--tag', default='a', help='a letter that tells runs of the same setting apart')
     ap.add_argument('--approve')
     ap.add_argument('--cap-usd', type=float)
@@ -114,7 +134,7 @@ def main(argv=None):
         see = PL.jdir(a.see_from, 'answer.json')
         if not a.see_from.startswith(a.room + '-see-') or not os.path.exists(see):
             raise SystemExit(f'{a.see_from}: no answer of a diagnosis of {a.room} in the scratch; nothing was sent')
-    name = f"{a.room}-live-{a.passes}-{a.renderer}{'+' + a.cleaner if a.cleaner else ''}-{a.tag}"
+    name = f"{a.room}-live-{a.passes}-{a.renderer}{'+' + a.cleaner if a.cleaner else ''}{'-dim' if a.guide == 'dim' else ''}-{a.tag}"
     job = dict(photo=photo, catalog_dir=cat, out_dir=os.path.join(PL.work(), 'live', name), cap_usd=0, style=a.style, width_cm=(room.get('reference') or {}).get('width_cm'),
                focal35=room.get('focal35') or meta.get('focal35'), height_cm=room.get('height_cm'), see_answer=see, allow=a.allow.split(',') if a.allow else None,
                ref=dict(kind=room['reference']['kind'], a=dict(x=room['reference']['a'][0] * meta['w'], y=room['reference']['a'][1] * meta['h']), b=dict(x=room['reference']['b'][0] * meta['w'], y=room['reference']['b'][1] * meta['h'])) if room.get('reference') else None, ticks=a.ticks.split(',') if a.ticks else None,
@@ -122,6 +142,10 @@ def main(argv=None):
                         ROOM_DESIGN_CAP=str(a.cap)))
     print(f'{name}: the dry walk (the server\'s mock models, no call)')
     dry = server(dict(job, mode='mock'), False)
+    if a.guide == 'dim' and dry.get('guide'):
+        job['guide_file'] = dim_guide(photo, dry['guide'])
+        job['env']['ROOM_DESIGN_GUIDE'] = 'over'
+        print('  plan B, the guide over a dimmed copy of the photo (look at it before paying):', job['guide_file'])
     show(dry)
     w = dry['worst_micros']
     worst = {'google': 0, 'byteplus': 0}

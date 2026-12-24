@@ -562,15 +562,16 @@ describe('the gate’s second reader', () => {
     const bad = readCheck({ ...wire((n) => (n === 2 ? 0.69 : n === 3 ? 1.24 : 1)), marks: true, gone: [false] }, IMAGE)!;
     const v = judgeCheck(bad, all, p.outs, IMAGE);
     expect(v.pass).toBe(false);
-    // the lamp that is 0.69 of its height also ends well above its place on the floor
-    expect(v.fails.map((f) => f.code)).toEqual(['marks', 'left', 'size', 'place', 'size']);
+    // a piece that failed on its size is not failed again on its place: it is one fault
+    expect(v.fails.map((f) => f.code)).toEqual(['marks', 'left', 'size', 'size']);
     const said = againWords(v.fails, p.outs);
     expect(said).toHaveLength(3);
-    expect(said[0]).toContain('no magenta line');
-    expect(said[1]).toBe(
+    // the sizes first, as the pilot's second try said them, then the thing that did not leave
+    expect(said[0]).toMatch(/^Item 2 came out 0\.\d\d times its size/);
+    expect(said[1]).toMatch(/^Item 3 came out 1\.2\d times its size/);
+    expect(said[2]).toBe(
       'The the blue cushion at the left end of the sofa is still partly there: it must be gone completely, with its shadow, and the wall, the floor or the furniture behind it goes on in its place',
     );
-    expect(said[2]).toMatch(/^Item 2 came out 0\.\d\d times its size/);
     // a product that is not there, one that is another product, a framing that moved
     const other = { ...wire(() => 1), same_view: false };
     other.products[1] = { there: false, same: 0, boxes: [] };
@@ -618,5 +619,28 @@ describe('the width that was given names its thing', () => {
     expect([marked.ref.a, marked.ref.b, marked.ref.object_id, marked.width_cm]).toEqual([{ x: 600, y: 1040 }, { x: 1480, y: 1060 }, 'o1', 212]);
     // a width for a thing the photo does not have answers nothing: the page still has to ask
     expect(guessScale(d, IMAGE, 'living', 26, { kind: 'bed', width_cm: 160 })!.confident).toBe(false);
+  });
+});
+
+describe('the place is judged only when the size is right (round three)', () => {
+  it('a lamp of the right size that stands nearer is a depth fault with its share, never "999 cm"', async () => {
+    const p = designPlan(await input({ ticks: ['lamp'] }));
+    if (!p.ok) throw new Error(p.why);
+    const [x, y, w, h] = p.items[0]!.shapes[0]!.box;
+    const at = (dy: number, k = 1) => ({
+      same_view: true,
+      marks: false,
+      room_changed: false,
+      gone: [],
+      products: [
+        {
+          there: true,
+          same: 90,
+          boxes: [[((y + dy) / IMAGE.h) * 1000, (x / IMAGE.w) * 1000, ((y + dy + h * k) / IMAGE.h) * 1000, ((x + w) / IMAGE.w) * 1000].map(Math.round)],
+        },
+      ],
+    });
+    expect(judgeCheck(readCheck(at(60), IMAGE)!, p.items, [], IMAGE).fails).toEqual([{ code: 'depth', n: 1, share: expect.closeTo(0.039, 2) }]);
+    expect(judgeCheck(readCheck(at(0, 1.23), IMAGE)!, p.items, [], IMAGE).fails).toEqual([{ code: 'size', n: 1, ratio: expect.closeTo(1.23, 1) }]);
   });
 });

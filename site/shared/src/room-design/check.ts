@@ -127,6 +127,8 @@ export type Fail =
   | { code: 'missing'; n: number }
   | { code: 'size'; n: number; ratio: number }
   | { code: 'place'; n: number; cm: number }
+  /** a thing on the floor whose foot is higher or lower than planned, a share of the picture's height: it stands nearer or farther */
+  | { code: 'depth'; n: number; share: number }
   | { code: 'floats'; n: number }
   | { code: 'pasted'; n: number }
   | { code: 'product'; n: number };
@@ -165,8 +167,9 @@ export function judgeCheck(a: CheckAnswer, items: readonly PromptItem[], outs: r
         i.mount === 'textile' ? (Math.abs(r.w - 1) > GATE.textile_w ? [r.w] : []) : (tall ? [r.h] : [r.w, r.h]).filter((v) => Math.abs(v - 1) > GATE.size),
       )
       .sort((x, y) => Math.abs(y - 1) - Math.abs(x - 1))[0];
-    if (worst !== undefined) fails.push({ code: 'size', n: i.n, ratio: worst });
-    // the place (10.3): the middle of each piece against the middle of its outline, in cm at the product's own scale
+    if (worst !== undefined) return void fails.push({ code: 'size', n: i.n, ratio: worst });
+    // the place (10.3), only for a piece whose size is right: one that is too big also ends beside and below its outline,
+    // and that is the same fault said twice (round three: a basket 1.2 times its size read as "999 cm" away)
     const limit =
       i.mount === 'floor'
         ? GATE.place.floor
@@ -184,18 +187,19 @@ export function judgeCheck(a: CheckAnswer, items: readonly PromptItem[], outs: r
       const px_cm = w[2] / Math.max(1, wide);
       const dx = Math.abs(g[0] + g[2] / 2 - (w[0] + w[2] / 2)) / px_cm;
       const dy = Math.abs(g[1] + g[3] / 2 - (w[1] + w[3] / 2)) / px_cm;
-      // a thing on the floor that stands nearer or farther has its foot higher or lower in the picture
-      const line = i.mount === 'floor' && image ? Math.abs(g[1] + g[3] - (w[1] + w[3])) / image.h > GATE.floor_line : false;
-      return line ? Infinity : i.mount === 'wall' ? Math.hypot(dx, dy) : dx;
+      return i.mount === 'wall' ? Math.hypot(dx, dy) : dx;
     });
     const far = Math.max(...off);
-    if (far > limit) fails.push({ code: 'place', n: i.n, cm: Number.isFinite(far) ? Math.round(far) : 999 });
+    if (far > limit) fails.push({ code: 'place', n: i.n, cm: Math.round(far) });
+    // a thing on the floor that stands nearer or farther has its foot lower or higher in the picture
+    const foot = i.mount === 'floor' && image ? Math.max(...want.map((w, j) => Math.abs(got[j]![1] + got[j]![3] - (w[1] + w[3])) / image.h)) : 0;
+    if (foot > GATE.floor_line) fails.push({ code: 'depth', n: i.n, share: Math.round(foot * 1000) / 1000 });
   });
   return { pass: fails.length === 0, fails, sizes };
 }
 /**
  * What the one second try is told, three sentences at most (the pilot's second_words). A fault that has no sentence of
- * the designer's yet (a place, a thing that floats or looks pasted, the scale, an extra thing) says nothing: the second
+ * the designer's yet (a place, a depth, a thing that floats or looks pasted, the scale, an extra thing) says nothing: the second
  * try is then the same request again, never a sentence about the framing that is not true.
  */
 export function againWords(
@@ -204,7 +208,10 @@ export function againWords(
   items: readonly Pick<PromptItem, 'n' | 'img'>[] = [],
 ): string[] {
   const out: string[] = [];
-  for (const f of fails) {
+  // the pilot's order: the sizes first, then what did not leave, then the marks; a word about the framing only after them
+  const turn: Fail['code'][] = ['size', 'left', 'marks', 'missing', 'product', 'framing', 'room'];
+  for (const f of [...fails].sort((p, q) => turn.indexOf(p.code) - turn.indexOf(q.code))) {
+    if (!turn.includes(f.code)) continue;
     if (f.code === 'size') out.push(againSize(f.n, f.ratio));
     else if (f.code === 'left') out.push(againOut(outs.find((o) => o.id === f.id)?.name ?? 'thing listed as leaving'));
     else if (f.code === 'marks') out.push(AGAIN_MARKS);
@@ -212,7 +219,7 @@ export function againWords(
     else if (f.code === 'product') {
       const img = items.find((i) => i.n === f.n)?.img;
       if (img !== undefined) out.push(againProduct(f.n, img));
-    } else if (f.code === 'framing' || f.code === 'room') out.push(AGAIN_FRAMING);
+    } else out.push(AGAIN_FRAMING);
   }
   return [...new Set(out)].slice(0, 3);
 }
