@@ -382,6 +382,17 @@ function lay(r: Row, want: Want, spots: Spots | null, st: State, first: boolean)
     return { places: at.map((along) => ({ along, off, z: c.z, w: long, h: w, d: 0 })), n, note: null };
   }
   if (r.kind.id === 'throw' && seat?.kind === 'sofa') {
+    if (spots.folded_throw) {
+      const [t, c] = [RULES.folded, RULES.cushion];
+      // the seat between the two cushions (taken at 50 cm each: the cushion that comes is not known here)
+      const [lo, hi] = [seat.lo + c.from_end + t.cushion_w, seat.hi - c.from_end - t.cushion_w];
+      if (hi - lo < t.free) return none('lies');
+      return {
+        places: [{ along: hi - t.from_cushion - t.w / 2, off: Math.max(0, seat.off - t.behind_front), z: t.z, w: t.w, h: t.thick, d: 0 }],
+        n: 1,
+        note: null,
+      };
+    }
     const t = RULES.throw;
     return { places: [{ along: seat.hi - t.from_end - t.w / 2, off: seat.off, z: t.z, w: t.w, h: t.top - t.z, d: 0 }], n: 1, note: null };
   }

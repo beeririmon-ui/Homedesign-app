@@ -17,6 +17,7 @@ import type { ClientFail } from './check';
 import type { PlanLine } from './design-plan';
 import type { PhotoProblem, RoomDiagnosis } from './diagnosis';
 import type { Frame } from './frame';
+import type { Region } from './design-plan';
 import type { GuideSpec } from './guide';
 import type { IconId, Menu } from './icons';
 import type { PxBox } from './providers';
@@ -86,7 +87,7 @@ export type PlanView = {
   /** the things that leave: their ids and boxes (the page dims them while it waits) */
   outs: { id: string; box: PxBox }[];
   /** where the result may differ from the photo: the page puts the visitor's own pixels back everywhere else */
-  regions: { of: 'out' | 'in'; box: PxBox }[];
+  regions: Region[];
   total_agorot: number;
   unmet: IconId[];
   steps: RenderMode[];
@@ -105,7 +106,8 @@ export type PlanView = {
    * first runs the stage 'clean', shows the stripped room it gets back, and pastes onto that picture, not onto the photo.
    * The stripped picture comes back in the model's own size (a 2K 16:9 file of Gemini is 2752 x 1536): before the paste the
    * page brings it onto the photo (its size, a registration) and puts the photo's own pixels back outside the `out`
-   * regions. The pasted picture (`guide`) must have the photo's size, and the stripped one may come with it as `clean`:
+   * regions (`inRegion`: a region never cuts a thing that stays; for an `in` region the box the product was really
+   * pasted in is all in it too). The pasted picture (`guide`) must have the photo's size, and the stripped one may come with it as `clean`:
    * the second reader then compares the picture with the stripped room, not with the photo
    */
   composed?: true;

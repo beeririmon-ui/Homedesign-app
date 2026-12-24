@@ -134,6 +134,12 @@ export const RULES = {
   /** rule 2: two cushions, 20 cm from each end of the sofa, 55 in from its front, 45 up; a throw over one end */
   cushion: { n: 2, from_end: 20, in_from_front: 55, z: 45 },
   throw: { w: 50, z: 12, top: 60, from_end: 20 },
+  /**
+   * a folded throw, where the page pastes it from its still (the design check of 2026-12-24): flat on the seat, never on
+   * the arm or the backrest; its front edge 15 to 20 cm behind the seat's front, 10 cm from the inner side of the cushion
+   * at that end. Only where 60 cm of the seat are free between the cushions; else it is in the list alone
+   */
+  folded: { w: 50, z: 45, thick: 20, behind_front: 17.5, from_cushion: 10, cushion_w: 50, free: 60 },
   /** rule 6: a wall light is one of a pair beside the picture, never alone in the middle of the wall */
   sconce: { beside_art: 25, center: 150 },
   hooks: { center: 165 },
@@ -165,6 +171,8 @@ export type Spots = {
   table: TableTop | null;
   ref_w: number;
   ref: { along: number; off: number };
+  /** the throw is pasted folded from its still (RULES.folded), not drawn hanging over the seat's end */
+  folded_throw?: boolean;
   /** the side the daylight comes from (rule 4) */
   light: 'left' | 'right' | 'unknown';
   taken: Taken[];

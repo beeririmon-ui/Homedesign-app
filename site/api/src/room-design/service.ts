@@ -282,6 +282,7 @@ export async function createJob(d: Deps, q: { request: JobRequest; who: Who }): 
     scale,
     candidates,
     words,
+    ...(pasting(d.settings) ? { pasting: true } : {}),
     ...(r.chosen ? { chosen: r.chosen } : {}),
   });
   if (!plan.ok) return { refused: 'nothing' };
@@ -484,7 +485,7 @@ export async function runJob(
       spent += cost;
       const read = r.ok ? readCheck(r.value.answer, image) : null;
       // a reader that did not answer judges nothing: the picture is not failed for it
-      verdict = read ? judgeCheck(read, all, gone, image) : null;
+      verdict = read ? judgeCheck(read, all, gone, image, composite && !!q.pasted) : null;
       if (s.check === 'enforce' && verdict && !verdict.pass) pass = false;
     } else if (reshaped) verdict = { pass: false, fails: [{ code: 'framing' }], sizes: {} };
     if (pass) {

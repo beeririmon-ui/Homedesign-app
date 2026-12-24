@@ -54,6 +54,8 @@ export type PlanInput = {
   diagnosis: RoomDiagnosis;
   room: RoomType;
   style: RoomStyle;
+  /** the page pastes the products from their stills (`clean-composite`, `composite`): a throw is then planned folded on the seat */
+  pasting?: boolean;
   /** the icons that are ticked (icons.ts ticksOf) */
   ticks: readonly IconId[];
   scale: { ref: { kind: RefKind; a: Px; b: Px; object_id: string | null }; width_cm: number };
@@ -91,7 +93,13 @@ export type DesignPlan = {
   guide: GuideSpec;
   picture: PromptPicture;
   /** where the picture may differ from the photo: everything else is put back from the visitor's own pixels */
-  regions: { of: 'out' | 'in'; box: PxBox }[];
+  /**
+   * Where the result may differ from the photo. `own` is the thing's own box (the old thing's, or the product's outline):
+   * all of it is in the region. `keep` are the boxes, with 10 px around, of the things that stay and are no furniture:
+   * outside `own`, what lies in one of them is NOT in the region, so a region never cuts a thing that stays (the design
+   * check of 2026-12-24: the old lamp's region took the lower half of a wall light, which came back half lit)
+   */
+  regions: Region[];
   total_agorot: number;
   /** ticked, and nothing of ours answers it here */
   unmet: IconId[];
@@ -143,6 +151,11 @@ const union = (boxes: readonly PxBox[]): PxBox =>
 const overlap = (a: PxBox, b: PxBox): number =>
   Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
 const inside = (b: PxBox, p: Px): boolean => p.x >= b[0] && p.x <= b[0] + b[2] && p.y >= b[1] && p.y <= b[1] + b[3];
+export type Region = { of: 'out' | 'in'; box: PxBox; own: PxBox; keep: PxBox[] };
+/** a region holds a point when it is in its box, and either in the thing's own box or in no box of a thing that stays */
+export const inRegion = (r: Region, p: Px): boolean => inside(r.box, p) && (inside(r.own, p) || !r.keep.some((k) => inside(k, p)));
+/** what a product rests on or leans against is inside its region by nature: the seat under a cushion, the rug under a basket */
+const FURNITURE: readonly string[] = ['sofa', 'armchair', 'table', 'bed', 'shelf', 'rug', 'curtain', 'tv'];
 const grow = ([x, y, w, h]: PxBox, side: number, down: number, image: { w: number; h: number }): PxBox => {
   const [x0, y0] = [Math.max(0, x - w * side), Math.max(0, y - h * 0.08)];
   return [r1(x0), r1(y0), r1(Math.min(image.w, x + w * (1 + side)) - x0), r1(Math.min(image.h, y + h * (1 + down)) - y0)];
@@ -255,7 +268,14 @@ export function designPlan(q: PlanInput): DesignPlan | NoPlan {
   });
   const drop = new Set(q.exclude ?? []);
   const usable = q.candidates.filter((c) => !drop.has(c.product.id) && q.words(c.product.id));
-  const picked = pickProducts({ room, style, spots, candidates: usable, wants, ...(q.chosen ? { chosen: q.chosen } : {}) });
+  const picked = pickProducts({
+    room,
+    style,
+    spots: spots && q.pasting ? { ...spots, folded_throw: true } : spots,
+    candidates: usable,
+    wants,
+    ...(q.chosen ? { chosen: q.chosen } : {}),
+  });
 
   // ---------- each one's place on this photo ----------
   const blockers = (mount: Pick1['mount']): PxBox[] =>
@@ -406,9 +426,15 @@ export function designPlan(q: PlanInput): DesignPlan | NoPlan {
       pad: [0, 0],
     },
     regions: [
-      ...outs.map((o) => ({ of: 'out' as const, box: grow(o.box, 0.1, 0.18, image) })),
-      ...items.flatMap((i) => i.shapes.map((s) => ({ of: 'in' as const, box: grow(s.box, i.mount === 'floor' ? 0.4 : 0.12, 0.15, image) }))),
-    ],
+      ...outs.map((o) => ({ of: 'out' as const, own: o.box, box: grow(o.box, 0.1, 0.18, image) })),
+      ...items.flatMap((i) => i.shapes.map((s) => ({ of: 'in' as const, own: s.box, box: grow(s.box, i.mount === 'floor' ? 0.4 : 0.12, 0.15, image) }))),
+    ].map((r) => ({
+      ...r,
+      keep: stays
+        .filter((o) => !FURNITURE.includes(o.kind))
+        .map((o): PxBox => [r1(Math.max(0, o.box[0] - 10)), r1(Math.max(0, o.box[1] - 10)), r1(o.box[2] + 20), r1(o.box[3] + 20)])
+        .filter((k) => overlap(k, r.box) > 0),
+    })),
     total_agorot: lines.reduce((n, l) => n + l.total_agorot, 0),
     unmet: picked.unmet.map((u) => u.key.slice(5) as IconId),
   };

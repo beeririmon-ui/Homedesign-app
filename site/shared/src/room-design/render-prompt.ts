@@ -379,10 +379,13 @@ export const COMPOSITE = {
   finish:
     'FINISH THE PICTURE. Each pasted product was cut out of a studio photo, so it still looks stuck on. Make it sit in the room: where it touches the floor, the wall or the furniture there is a thin dark line of contact, and from it a soft shadow that fades out within a third of its height{lamp}; no cut-out edge, light rim or pale outline is left around it. Where the cutting left its edge ragged, bitten or with a scrap of the pale studio backdrop (also between its legs or inside its handles), the edge is made clean and straight as in its studio photo, and the room behind is seen there. A thing of the room that stays and stood in front of that place (the arm of a sofa, a throw, a table) is in front of the product again.{cushion}',
   finish_lamp: ' (for a lamp only the thin soft one named in its line)',
-  // DRAFT for the designer (2026-12-24): what the seat call may do to a soft thing that was pasted flat from its still
+  // הו3 (design check of 2026-12-24, k7: two wall lights came back lit): at the end of `finish`, when a lamp comes in
+  finish_lights: ' Every other lamp and wall light stays exactly as it is in image 1, lit or not.',
+  // הו1 and הו2, the designer's (design check of 2026-12-24, after k7: the model straightened and widened the cushions)
   finish_cushion:
-    ' A cushion leans on the backrest as it was pasted: only where it touches the seat and the backrest is it pressed in a little, with a soft shadow there. Its shape, its size and its pattern stay as pasted.',
-  finish_throw: ' A throw lies folded as it was pasted: it is not opened, spread or draped, and it sinks a little into what it lies on.',
+    ' A cushion was already turned and leaned by the program. Its four corners stay exactly where they are in image 1: it is not turned to the camera, plumped, filled out or squared up. The one thing more that may change is its lowest edge, which flattens a little where it presses on the seat, with a thin dark line and a soft shadow there. Its width, its height and every row of its pattern stay as pasted.',
+  finish_throw:
+    ' A throw lies folded as it was pasted: the same folds, the same layers, the same width and thickness. It is not opened, spread, draped or hung over anything. Only its lowest edge follows the seat, with a thin dark line and a soft shadow under it.',
   // ד4: the still's shade is not lit evenly, and "evenly" asks for the shade to be drawn again
   lamp: [
     ['the shade glows evenly, warm, {kelvin} K.', 'the shade glows warm, {kelvin} K, as it already does in image 1.'],
@@ -502,7 +505,9 @@ export function compositePrompt(
     .replace('{lamp}', numbered.some((i) => i.lamp) ? COMPOSITE.finish_lamp : '')
     .replace(
       '{cushion}',
-      (numbered.some((i) => i.kind === 'cushions') ? COMPOSITE.finish_cushion : '') + (numbered.some((i) => i.kind === 'throw') ? COMPOSITE.finish_throw : ''),
+      (numbered.some((i) => i.kind === 'cushions') ? COMPOSITE.finish_cushion : '') +
+        (numbered.some((i) => i.kind === 'throw') ? COMPOSITE.finish_throw : '') +
+        (numbered.some((i) => i.lamp) ? COMPOSITE.finish_lights : ''),
     );
   let s = `${head}${refs}\n\n${COMPOSITE.items}\n${rows.join('\n')}\n\n${finish}\n\n${leave}${tail}`;
   if (o.again?.length) s += `\n${o.again.map((x) => `${x.replace(/\.+$/, '')}.`).join(' ')}`;

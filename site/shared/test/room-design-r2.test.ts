@@ -8,7 +8,7 @@ import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { SCALE_SURE, guessScale } from '../src/room-design/auto-scale';
 import { againWords, checkPrompt, clientAgain, judgeCheck, readCheck } from '../src/room-design/check';
-import { type PlanInput, designPlan } from '../src/room-design/design-plan';
+import { type PlanInput, designPlan, inRegion } from '../src/room-design/design-plan';
 import type { RoomDiagnosis } from '../src/room-design/diagnosis';
 import { frameFor, shapeOk } from '../src/room-design/frame';
 import { GUIDE_COLOURS, guidePng, rasterGuide } from '../src/room-design/guide';
@@ -829,6 +829,93 @@ describe('`composite`: the products are pasted in code and the model only finish
     ).text;
     expect(noLamp).not.toContain('A cushion leans');
     expect(noLamp).not.toContain('for a lamp only');
+  });
+  it('a region never cuts a thing that stays: a wall light beside a leaving lamp is kept out of the lamp’s region, whole', async () => {
+    const d = await room();
+    const plain = designPlan(await input({}, d));
+    if (!plain.ok) throw new Error(plain.why);
+    const out = plain.regions.find((r) => r.of === 'out')!;
+    // a small light that stays, half inside the upper rim of that region and beside the old thing's own box
+    const [x, y] = [Math.round(out.own[0]) - 6, Math.round(out.own[1]) - 30];
+    const light = {
+      ...d.objects[0]!,
+      id: 'o99',
+      kind: 'wall-light' as const,
+      name_en: 'wall light',
+      box: [x, y, 20, 24] as [number, number, number, number],
+      confidence: 0.9,
+    };
+    const p = designPlan(await input({}, { ...d, objects: [...d.objects, light] }));
+    if (!p.ok) throw new Error(p.why);
+    const r = p.regions.find((v) => v.of === 'out' && v.own[0] === out.own[0] && v.own[1] === out.own[1])!;
+    expect(r.keep).toContainEqual([x - 10, y - 10, 40, 44]);
+    // every point of the light, and the 10 px around it, is the photo's own; the old thing itself is still all in the region
+    for (const pt of [
+      { x: x + 1, y: y + 1 },
+      { x: x + 19, y: y + 23 },
+      { x: x + 10, y: y - 8 },
+    ])
+      expect(inRegion(r, pt)).toBe(false);
+    expect(inRegion(r, { x: out.own[0] + 1, y: out.own[1] + 1 })).toBe(true);
+    expect(inRegion(r, { x: out.own[0] + out.own[2] / 2, y: out.own[1] + out.own[3] / 2 })).toBe(true);
+    // furniture is no such thing: the sofa under the cushions stays inside their regions
+    expect(p.regions.every((v) => v.keep.every((k) => !(k[2] > 400 && k[3] > 300)))).toBe(true);
+  });
+  it('a folded throw lies flat on the seat, 10 cm inside the cushion, and a soft thing that was pasted is held to the designer’s ranges', async () => {
+    const hung = designPlan(await input());
+    const folded = designPlan(await input({ pasting: true }));
+    if (!hung.ok || !folded.ok) throw new Error('no plan');
+    const [a, b] = [hung, folded].map((p) => p.items.find((i) => i.kind === 'throw')!.shapes[0]!.box);
+    const cushions = folded.items
+      .find((i) => i.kind === 'cushions')!
+      .shapes.map((x) => x.box)
+      .sort((x, y) => x[0] - y[0]);
+    // lower and thinner than the throw that hangs over the seat's end, and clear of the cushion at that end
+    expect(b![3]).toBeLessThan(0.6 * a![3]);
+    expect(b![0] + b![2]).toBeLessThan(cushions[1]![0]);
+    expect(b![0]).toBeGreaterThan(cushions[0]![0] + cushions[0]![2]);
+    // the reader's boxes against the pasted ones: a cushion 11% wider fails (k7), 4% wider passes; 9% narrower fails
+    const cushion = folded.items.find((i) => i.kind === 'cushions')!;
+    const read = (k: number) => ({
+      marks: false,
+      room_changed: false,
+      scale: null,
+      extra: [],
+      gone: [],
+      products: [
+        {
+          there: true,
+          same: 1,
+          whole: true,
+          rests: true,
+          pasted: false,
+          boxes: cushion.shapes.map((x) => [x.box[0], x.box[1], x.box[2] * k, x.box[3]] as [number, number, number, number]),
+        },
+      ],
+    });
+    const fails = (k: number) => judgeCheck(read(k) as never, [cushion], [], IMAGE, true).fails.map((f) => f.code);
+    expect(fails(1.11)).toContain('size');
+    expect(fails(0.91)).toContain('size');
+    expect(fails(1.04)).not.toContain('size');
+    // not pasted (one pass, a guide): a textile is held by its width within a fifth, as before
+    expect(judgeCheck(read(1.11) as never, [cushion], [], IMAGE).fails.map((f) => f.code)).not.toContain('size');
+  });
+  it('הו1, הו2, הו3: the designer’s sentences for a cushion, a throw and the other lights', async () => {
+    const { compositePrompt } = await import('../src/room-design/render-prompt');
+    const p = designPlan(await input());
+    if (!p.ok) throw new Error(p.why);
+    const t = compositePrompt(p.picture, p.items, []).text;
+    expect(t).toContain('A cushion was already turned and leaned by the program. Its four corners stay exactly where they are in image 1');
+    expect(t).toContain('Its width, its height and every row of its pattern stay as pasted.');
+    expect(t).toContain('A throw lies folded as it was pasted: the same folds, the same layers, the same width and thickness.');
+    expect(t).toContain(' Every other lamp and wall light stays exactly as it is in image 1, lit or not.');
+    expect(
+      compositePrompt(
+        p.picture,
+        p.items.filter((i) => !i.lamp),
+        [],
+      ).text,
+    ).not.toContain('Every other lamp');
   });
   it('the second try in `composite` names no outline, no stripe and no mark', async () => {
     const said = againWords(

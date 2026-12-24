@@ -121,12 +121,28 @@ class Harness(unittest.TestCase):
         wide = LL.size_kept(with_thing(80, 160), with_thing(92, 160), base, box)
         self.assertAlmostEqual(wide['w'], 1.15, delta=0.03)
         # its colours: the room's light may darken it, but a part that comes back in another hue was drawn again
-        dark = (with_thing(80, 160).astype(np.float32) * 0.85).astype(np.uint8)
+        dark = (with_thing(80, 160).astype(np.float32) * 0.92).astype(np.uint8)
         kept = LL.tone_kept(with_thing(80, 160), dark, base, box)
         self.assertTrue(all(t['dab'] <= LL.TONE['dab'] and abs(t['dL']) <= LL.TONE['dL'] for t in kept), kept)
         other = with_thing(80, 160)
         cv2.rectangle(other, (180, 247), (220, 300), (40, 120, 70), -1)
         self.assertTrue(any(t['dab'] > LL.TONE['dab'] for t in LL.tone_kept(with_thing(80, 160), other, base, box)))
+        # the designer's: a thing that comes back 17 darker (the basket of k7) does not pass
+        darker = (with_thing(80, 160).astype(np.float32) * 0.78).astype(np.uint8)
+        self.assertTrue(any(abs(t['dL']) > LL.TONE['dL'] for t in LL.tone_kept(with_thing(80, 160), darker, base, box)))
+
+    def test_a_region_never_cuts_a_thing_that_stays(self):
+        # the design check of 2026-12-24: the old lamp's region took the lower half of a wall light, which came back half lit
+        import numpy as np
+        region = dict(of='out', box=[100, 50, 120, 300], own=[110, 90, 100, 250], keep=[[90, 30, 40, 50]])
+        m = LL.region_mask((400, 400), [region], 'out')
+        self.assertLess(float(m[40:70, 100:120].max()), 0.02)      # the light itself (its box keeps 10 px around it): the photo's own
+        self.assertGreater(float(m[200, 160]), 0.99)               # the old thing itself: all of it leaves
+        self.assertGreater(float(m[70, 190]), 0.9)                 # the rest of the rim of its region
+        # a product that was pasted a little lower than its outline is whole in its region, whatever stays beside it
+        inn = dict(of='in', box=[100, 50, 120, 300], own=[110, 90, 100, 230], keep=[[90, 310, 150, 60]])
+        self.assertLess(float(LL.region_mask((400, 400), [inn], 'in')[335, 160]), 0.05)
+        self.assertGreater(float(LL.region_mask((400, 400), [inn], 'in', [[120, 100, 80, 245]])[335, 160]), 0.9)
 
     def test_a_white_woven_thing_is_cut_whole_and_a_hued_thing_loses_its_shadow(self):
         # the studio's paper (FB29): L* 92 a* 1 b* 7; its contact shadow is the paper made darker and warmer, to the right and down

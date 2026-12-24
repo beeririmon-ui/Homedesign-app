@@ -117,6 +117,15 @@ export function readCheck(answer: unknown, image: { w: number; h: number }): Che
  * height (further, and it stands nearer or farther than planned, and its size is no longer right).
  */
 export const GATE = { size: 0.15, textile_w: 0.2, same: 0.5, tall: 2.5, place: { floor: 25, cushions: 15, surface: 10, wall: 8 }, floor_line: 0.02 } as const;
+/**
+ * A soft thing that the page pasted, against the box it was pasted in (the designer's, 2026-12-24: a cushion of 50 that
+ * reads 55 is the next size in the shop, and a filled cushion reads a little smaller than its cover, not larger):
+ * its width and its height as shares, and for a cushion how far its middle may go, a share of its width
+ */
+export const SOFT = {
+  cushions: { w: [-0.08, 0.05], h: [-0.1, 0.03], shift: 0.03 },
+  throw: { w: [-0.05, 0.05], h: [-0.15, 0.15], shift: null },
+} as const;
 export type Fail =
   | { code: 'framing' }
   | { code: 'marks' }
@@ -139,7 +148,14 @@ export type Verdict = { pass: boolean; fails: Fail[]; sizes: Record<number, { w:
  * only, ±20%; a tall lamp by its height only), and its place within the designer's distances. A piece the reader says is
  * partly hidden or cut is not failed on size or place (a basket behind an armchair). Pieces are matched left to right.
  */
-export function judgeCheck(a: CheckAnswer, items: readonly PromptItem[], outs: readonly Pick<PlanOut, 'id'>[], image?: { w: number; h: number }): Verdict {
+export function judgeCheck(
+  a: CheckAnswer,
+  items: readonly PromptItem[],
+  outs: readonly Pick<PlanOut, 'id'>[],
+  image?: { w: number; h: number },
+  /** the items' shapes are the boxes the page pasted them in: a soft thing is then held to SOFT */
+  pasted = false,
+): Verdict {
   const fails: Fail[] = [];
   const sizes: Verdict['sizes'] = {};
   if (!a.same_view) fails.push({ code: 'framing' });
@@ -161,6 +177,24 @@ export function judgeCheck(a: CheckAnswer, items: readonly PromptItem[], outs: r
     const ratios = want.map((w, j) => ({ w: got[j]![2] / w[2], h: got[j]![3] / w[3] }));
     sizes[i.n] = ratios.map((r) => ({ w: Math.round(r.w * 100) / 100, h: Math.round(r.h * 100) / 100 }));
     if (!p.whole) return;
+    const soft = pasted && (i.kind === 'cushions' || i.kind === 'throw') ? SOFT[i.kind] : null;
+    if (soft) {
+      const off = ratios
+        .flatMap(
+          (r) =>
+            [
+              [r.w, soft.w],
+              [r.h, soft.h],
+            ] as const,
+        )
+        .filter(([v, [lo, hi]]) => v - 1 < lo || v - 1 > hi)
+        .map(([v]) => v)
+        .sort((x, y) => Math.abs(y - 1) - Math.abs(x - 1))[0];
+      if (off !== undefined) return void fails.push({ code: 'size', n: i.n, ratio: off });
+      const far = soft.shift === null ? 0 : Math.max(...want.map((w, j) => Math.abs(got[j]![0] + got[j]![2] / 2 - (w[0] + w[2] / 2)) / w[2]));
+      if (soft.shift !== null && far > soft.shift) fails.push({ code: 'place', n: i.n, cm: Math.round(far * (i.size.d ?? i.size.w)) });
+      return;
+    }
     const tall = i.mount === 'floor' && (i.size.h ?? 0) >= GATE.tall * i.size.w;
     const worst = ratios
       .flatMap((r) =>

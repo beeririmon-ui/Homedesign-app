@@ -363,6 +363,12 @@ try {
     composed: job.plan.composed ?? null,
     // `composite`: every piece with its base on the floor, and the side the light comes from (for the paste)
     geometry: job.plan.pieces ?? null,
+    // what stays and may lie in front of a soft thing that is pasted: a throw, by the first reader's outline (px)
+    stays: v.diagnosis.objects
+      .filter(
+        (o) => o.kind === "throw" && !job.plan.outs.some((x) => x.id === o.id),
+      )
+      .map((o) => ({ id: o.id, kind: o.kind, box: o.box, mask: o.mask ?? [] })),
     light: jobs.jobs.get(job.id)?.body?.plan.picture.light ?? null,
   };
   if (job.plan.guide_mode !== "apart" && !input.guide_file && !input.crops_dir)
