@@ -4,9 +4,9 @@
  "privacy": "rooms by their code only: no photo, path, prompt or word of a photo is written here",
  "cap_usd": 5.0,
  "stop_usd": 4.7,
- "spent_usd": 0.6546,
+ "spent_usd": 1.0012,
  "by_provider": {
-  "google": 0.2556,
+  "google": 0.6022,
   "byteplus": 0.399
  },
  "stopped": {},
@@ -757,7 +757,226 @@
      "a dark patch with a hard edge (a hard shadow?)"
     ]
    }
+  },
+  "c1-live-one-gemini-a-google": {
+   "state": "generated",
+   "account": "google",
+   "mode": "live",
+   "model": "gemini",
+   "est_usd": 0.28,
+   "cost_usd": 0.11553,
+   "started": "2026-12-24T12:11:54+00:00",
+   "store": false,
+   "note": "the server's own path (live_local.py): the cost of every call of this provider in the run",
+   "updated": "2026-12-24T12:12:27+00:00",
+   "calls": [
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "render",
+     "model": "gemini-3.1-flash-image",
+     "usd": 0.10496,
+     "s": 14.3,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.01057,
+     "s": 18.3,
+     "http": 200,
+     "fault": null
+    }
+   ],
+   "result": {
+    "picture": true,
+    "verdict": {
+     "pass": false,
+     "fails": [
+      {
+       "code": "size",
+       "n": 1,
+       "ratio": 1.2282443072994258
+      },
+      {
+       "code": "size",
+       "n": 2,
+       "ratio": 1.2934736842105263
+      },
+      {
+       "code": "size",
+       "n": 3,
+       "ratio": 1.254416505480335
+      },
+      {
+       "code": "place",
+       "n": 3,
+       "cm": 999
+      }
+     ],
+     "sizes": {
+      "1": [
+       {
+        "w": 0.93,
+        "h": 1.23
+       }
+      ],
+      "2": [
+       {
+        "w": 1.27,
+        "h": 1.01
+       },
+       {
+        "w": 1.29,
+        "h": 0.99
+       }
+      ],
+      "3": [
+       {
+        "w": 1.25,
+        "h": 1.17
+       }
+      ]
+     }
+    },
+    "run": {
+     "id": "r_XSoI1BlKczCaxD0yaYTsk7",
+     "state": "done",
+     "error": null,
+     "tries": 1,
+     "counted": true,
+     "expires_at": "2026-12-25T12:11:54.471Z"
+    },
+    "stopped": null
+   }
+  },
+  "c1-live-one-gemini-b-google": {
+   "state": "failed-billed",
+   "account": "google",
+   "mode": "live",
+   "model": "gemini",
+   "est_usd": 0.28,
+   "cost_usd": 0.2311,
+   "started": "2026-12-24T12:12:44+00:00",
+   "store": false,
+   "note": "the server's own path (live_local.py): the cost of every call of this provider in the run",
+   "updated": "2026-12-24T12:13:57+00:00",
+   "calls": [
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "render",
+     "model": "gemini-3.1-flash-image",
+     "usd": 0.10496,
+     "s": 16.3,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.01057,
+     "s": 12.4,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "render",
+     "model": "gemini-3.1-flash-image",
+     "usd": 0.105,
+     "s": 13.9,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.01057,
+     "s": 30.6,
+     "http": 200,
+     "fault": null
+    }
+   ],
+   "result": {
+    "picture": false,
+    "verdict": {
+     "pass": false,
+     "fails": [
+      {
+       "code": "size",
+       "n": 1,
+       "ratio": 1.242953819961694
+      },
+      {
+       "code": "size",
+       "n": 2,
+       "ratio": 1.3473684210526315
+      },
+      {
+       "code": "size",
+       "n": 3,
+       "ratio": 1.1751901998710506
+      }
+     ],
+     "sizes": {
+      "1": [
+       {
+        "w": 0.83,
+        "h": 1.24
+       }
+      ],
+      "2": [
+       {
+        "w": 1.33,
+        "h": 1.08
+       },
+       {
+        "w": 1.35,
+        "h": 1.04
+       }
+      ],
+      "3": [
+       {
+        "w": 1.18,
+        "h": 1.06
+       }
+      ]
+     }
+    },
+    "run": "gate",
+    "stopped": null
+   }
   }
  },
- "events": []
+ "events": [
+  {
+   "t": "2026-12-24T12:11:54+00:00",
+   "msg": "c1-live-one-gemini-a: sending, up to $0.280"
+  },
+  {
+   "t": "2026-12-24T12:12:27+00:00",
+   "msg": "c1-live-one-gemini-a: a picture, $0.1155"
+  },
+  {
+   "t": "2026-12-24T12:12:44+00:00",
+   "msg": "c1-live-one-gemini-b: sending, up to $0.280"
+  },
+  {
+   "t": "2026-12-24T12:13:57+00:00",
+   "msg": "c1-live-one-gemini-b: no picture, $0.2311"
+  }
+ ]
 }
