@@ -35,6 +35,7 @@ import { type Wiring, roomDesign } from "../../site/api/src/room-design/routes";
 import { type Deps, worstTry } from "../../site/api/src/room-design/service";
 import { MemoryJobStore } from "../../site/api/src/room-design/store";
 import { guidePng } from "../../site/shared/src/room-design/guide";
+import { itemJobs } from "../../site/shared/src/room-design/items";
 import {
   ProviderError,
   type RoomAnalyzer,
@@ -57,6 +58,8 @@ type In = {
   see_answer?: string;
   /** plan B: the guide drawn over a dimmed copy of the photo (live_local.py draws it): sent as the page would send its own */
   guide_file?: string;
+  /** `items`: the folder where live_local.py wrote crop-<n>.jpg (and guide-<n>.jpg when it draws the guide) */
+  crops_dir?: string;
   /** the reference of a room of ours, as its room.json has it: its kind and its two ends, in px */
   ref?: {
     kind: string;
@@ -338,8 +341,9 @@ try {
       pieces: l.pieces,
     })),
     regions: job.plan.regions,
+    crops: job.plan.crops ?? null,
   };
-  if (job.plan.guide_mode !== "apart" && !input.guide_file)
+  if (job.plan.guide_mode !== "apart" && !input.guide_file && !input.crops_dir)
     throw new Error("the guide over the photo needs its drawing: --guide dim");
   mkdirSync(input.out_dir, { recursive: true });
   writeFileSync(
@@ -348,6 +352,11 @@ try {
   );
   // the sheet the image model is sent as image 2, to be looked at before anything is paid for
   const kept = jobs.jobs.get(job.id)?.body;
+  if (kept && job.plan.crops) {
+    // every crop's own sheet (the guide `apart`), and the stop before the run when the crops are not cut yet
+    for (const t of itemJobs(kept.plan)) writeFileSync(join(input.out_dir, `sheet-${t.n}.png`), await guidePng(t.guide));
+    if (!input.crops_dir) throw new Error("crops needed");
+  }
   if (kept) {
     writeFileSync(
       join(input.out_dir, "guide.png"),
@@ -356,8 +365,16 @@ try {
     out.guide = join(input.out_dir, "guide.png");
   }
   t = Date.now();
+  const file = (name: string): Record<string, Blob> => {
+    try {
+      return { [name]: new Blob([readFileSync(join(input.crops_dir!, `${name}.jpg`))], { type: "image/jpeg" }) };
+    } catch {
+      return {};
+    }
+  };
   const f2 = await form({
     photo: photo(),
+    ...(job.plan.crops ?? []).reduce((all, c) => ({ ...all, ...file(`crop-${c.n}`), ...file(`guide-${c.n}`) }), {}),
     ...(input.guide_file && job.plan.guide_mode !== "apart"
       ? {
           guide: new Blob([readFileSync(input.guide_file)], {
@@ -378,7 +395,17 @@ try {
     status: rres.status,
     verdict: record.verdict ?? null,
   };
-  if (rres.ok) {
+  if (rres.ok && rres.headers.get("x-room-parts")) {
+    const all = new Uint8Array(await rres.arrayBuffer());
+    let at = 0;
+    const parts = (JSON.parse(rres.headers.get("x-room-parts")!) as { n: number; rect: number[]; mime: string; bytes: number }[]).map((p) => {
+      const f = join(input.out_dir, `part-${p.n}.${p.mime === "image/png" ? "png" : "jpg"}`);
+      writeFileSync(f, all.subarray(at, at + p.bytes));
+      at += p.bytes;
+      return { n: p.n, rect: p.rect, file: f };
+    });
+    Object.assign(out.run as object, { job: JSON.parse(rres.headers.get("x-room-job")!), parts });
+  } else if (rres.ok) {
     const ext =
       rres.headers.get("content-type") === "image/png" ? "png" : "jpg";
     const file = join(input.out_dir, `result.${ext}`);

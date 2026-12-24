@@ -35,7 +35,7 @@ export const BYTEPLUS = { url: 'https://ark.ap-southeast.bytepluses.com/api/v3/i
 export const SEE_MODELS = { flash: { id: 'gemini-3.8-flash', in: 0.75, out: 3.75 }, lite: { id: 'gemini-3.5-flash-lite', in: 0.3, out: 2.5 } } as const;
 export const IMAGE_MODELS = { gemini: 'gemini-3.1-flash-image', seedream: 'dola-seedream-5-0-pro-260628' } as const;
 /** scripts/render/config.json prices_usd, read 2026-12-16 */
-const GEMINI_IMAGE = { out_2k: 0.101, in_per_mtok: 0.5, tokens_per_image: 1120, text_tokens: 900 } as const;
+const GEMINI_IMAGE = { out_1k: 0.067, out_2k: 0.101, in_per_mtok: 0.5, tokens_per_image: 1120, text_tokens: 900 } as const;
 /** seedream_run.py: above 2.61 MP $0.09, each input image after the first $0.003 */
 const SEEDREAM = { hi: 0.09, lo: 0.045, extra: 0.003, hi_px: 2_610_000 } as const;
 const SEE_OUT_TOKENS = 12_000;
@@ -209,9 +209,10 @@ export class GeminiChecker implements RoomChecker {
     return { answer, cost_usd_micros: r.cost_usd_micros, model: r.model };
   }
 }
-const geminiImageCost = (images: number, prompt: string): number =>
+const geminiImageCost = (images: number, prompt: string, tier: '1K' | '2K' = '2K'): number =>
   micros(
-    GEMINI_IMAGE.out_2k + ((images * GEMINI_IMAGE.tokens_per_image + Math.max(GEMINI_IMAGE.text_tokens, 1.4 * words(prompt))) * GEMINI_IMAGE.in_per_mtok) / 1e6,
+    (tier === '1K' ? GEMINI_IMAGE.out_1k : GEMINI_IMAGE.out_2k) +
+      ((images * GEMINI_IMAGE.tokens_per_image + Math.max(GEMINI_IMAGE.text_tokens, 1.4 * words(prompt))) * GEMINI_IMAGE.in_per_mtok) / 1e6,
   );
 export class GeminiRenderer implements RoomRenderer {
   readonly id = 'gemini';
@@ -229,7 +230,7 @@ export class GeminiRenderer implements RoomRenderer {
       store: false,
       input: googleInput(call.prompt, call.images),
       response_modalities: ['image'],
-      response_format: { type: 'image', aspect_ratio: call.frame.ratio, image_size: '2K' },
+      response_format: { type: 'image', aspect_ratio: call.frame.ratio, image_size: call.tier ?? '2K' },
     };
     const resp = await post(
       this.id,
@@ -242,7 +243,7 @@ export class GeminiRenderer implements RoomRenderer {
     const image = googleImage(resp);
     // an answer with no picture in it was still an answer: it is paid for
     if (!image) throw new ProviderError(this.id, 'no_answer', 200, true);
-    return { image, cost_usd_micros: geminiImageCost(call.images.length, call.prompt), model: IMAGE_MODELS.gemini };
+    return { image, cost_usd_micros: geminiImageCost(call.images.length, call.prompt, call.tier), model: IMAGE_MODELS.gemini };
   }
 }
 

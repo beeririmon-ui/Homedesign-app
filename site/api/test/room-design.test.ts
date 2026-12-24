@@ -5,12 +5,13 @@
  */
 import { describe, expect, it } from 'vitest';
 import { CONSENT_VERSION, type DiagnoseView, type JobCreated, type JobView, type StatusView } from '@hd/shared/room-design/api';
+import { itemJobs } from '@hd/shared/room-design/items';
 import { FakeAnalyzer, FakeChecker, FakeRenderer, type Picture, ProviderError } from '@hd/shared/room-design/providers';
 import { QUOTA } from '@hd/shared/room-design/quota';
 import { app } from '../src/app';
 import { LIMITS, dailyCap, roomDesignMode, roomDesignOn, settingsOf } from '../src/room-design/config';
 import { balance, grantFirst, quotaPort } from '../src/room-design/ledger';
-import { createJob, deleteJob, diagnose, failJob, openJob, photoOf, purge, runJob, sizeOf, worstTry } from '../src/room-design/service';
+import { createJob, deleteJob, diagnose, failJob, openJob, photoOf, purge, runItems, runJob, sizeOf, worstTry } from '../src/room-design/service';
 import { D1JobStore } from '../src/room-design/store';
 import { roomDesignCron, roomDesignPaid } from '../src/room-design/wire';
 import { createD1, migrate } from './d1-shim';
@@ -613,5 +614,82 @@ describe('the addresses, in mock mode, on the real tables', () => {
     await roomDesignPaid(env as never, 'no-such-order', '2027-01-05T09:00:00.000Z');
     await roomDesignCron(env as never);
     expect(await db.prepare('SELECT COUNT(*) AS n FROM room_design_ledger').first('n')).toBe(0);
+  });
+});
+
+describe('one call a product, on a crop (`items`)', () => {
+  const items = (o: object = {}) => kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'items' }), guest_uses: 2, ...o } });
+  const cropsOf = (m: Awaited<ReturnType<typeof made>>) => new Map(m.plan.crops!.map((c) => [c.n, jpeg(c.rect[2], c.rect[3], c.n)]));
+
+  it('the plan names the crops; each is edited by itself at 1K with its one still, and comes back with its rectangle', async () => {
+    const d = items();
+    const m = await made(d);
+    expect(m.plan.crops!.map((c) => c.n)).toEqual([1, 2, 3, 4]);
+    const out = await runItems(d, m.id, { photo: jpeg(), crops: cropsOf(m) });
+    if (!out.ok) throw new Error(JSON.stringify(out));
+    const calls = (d.models.renderer as FakeRenderer).calls;
+    expect(calls).toHaveLength(4);
+    // the prints have no still; every other crop goes with the crop, its own sheet and one still
+    expect(calls.map((c) => [c.tier, c.images.length]).sort()).toEqual([
+      ['1K', 2],
+      ['1K', 3],
+      ['1K', 3],
+      ['1K', 3],
+    ]);
+    for (const c of calls) expect([sizeOf(c.images[1]!), c.prompt.includes('2. '), c.frame.pad]).toEqual([c.size, false, [0, 0]]);
+    expect(out.parts.map((p) => [p.n, p.rect, p.image.bytes.length > 0])).toEqual(m.plan.crops!.map((c) => [c.n, c.rect, true]));
+    expect(out.job).toMatchObject({ state: 'done', tries: 1, counted: true });
+    expect(d.jobs.days.get(DAY)).toEqual({ held: 0, spent: 3_000 + 4 * 103_000 });
+    // a crop that is missing, or of another size than the plan's, sends nothing
+    const again = await made(d, GUEST, {}, jpeg(2048, 1536, 8));
+    const short = cropsOf(again);
+    short.delete(2);
+    expect(await runItems(d, again.id, { photo: jpeg(2048, 1536, 8), crops: short })).toEqual({ ok: false, refused: 'bad_photo' });
+    expect(await runItems(d, again.id, { photo: jpeg(2048, 1536, 8), crops: new Map([...cropsOf(again)].map(([n]) => [n, jpeg(640, 480)])) })).toEqual({
+      ok: false,
+      refused: 'bad_photo',
+    });
+    expect(calls).toHaveLength(4);
+  });
+
+  it('enforced: only the crop that failed is tried again, once; a crop that fails twice fails the picture, and it is not counted', async () => {
+    /** a reader that finds every product in its outline, and marks of the guide in the first crop: once, or every time */
+    const run = async (always: boolean) => {
+      const d = items({ check: 'enforce' });
+      let k = 0;
+      d.models = fakeModels({
+        checker: new (class extends FakeChecker {
+          override async check(call: Parameters<FakeChecker['check']>[0]) {
+            this.calls.push(call);
+            const crops = itemJobs([...d.jobs.jobs.values()].at(-1)!.body!.plan);
+            const first = k === 0 || k >= crops.length;
+            const t = crops[first ? 0 : k]!;
+            k++;
+            const [, , w, h] = t.rect;
+            const boxes = t.item.shapes.map(({ box: [x, y, bw, bh] }) =>
+              [(y / h) * 1000, (x / w) * 1000, ((y + bh) / h) * 1000, ((x + bw) / w) * 1000].map(Math.round),
+            );
+            const marks = first && (always || k === 1);
+            return {
+              answer: { same_view: true, marks, room_changed: false, gone: t.outs.map(() => true), products: [{ there: true, same: 90, boxes }] },
+              model: 'fake',
+              cost_usd_micros: 9_000,
+            };
+          }
+        })([]),
+      });
+      const m = await made(d);
+      return { d, out: await runItems(d, m.id, { photo: jpeg(), crops: cropsOf(m) }) };
+    };
+    const once = await run(false);
+    const calls = (once.d.models.renderer as FakeRenderer).calls;
+    // four crops and one more try of the first alone, told what was wrong with it
+    expect(calls).toHaveLength(5);
+    expect(calls[4]!.prompt).toContain('Marks of image 2 were left in the picture');
+    expect(calls[4]!.size).toEqual(calls[0]!.size);
+    expect(once.out.ok && once.out.job).toMatchObject({ state: 'done', counted: true });
+    const twice = await run(true);
+    expect((twice.d.models.renderer as FakeRenderer).calls).toHaveLength(5);
+    expect(twice.out).toMatchObject({ ok: false, failed: 'gate', job: { state: 'failed', counted: false } });
   });
 });

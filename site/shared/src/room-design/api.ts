@@ -94,6 +94,16 @@ export type PlanView = {
   /** `over`: the page draws these shapes over the photo and sends the drawing with the run; `apart`: the server draws */
   guide: GuideSpec | null;
   frame: Frame;
+  /**
+   * `items` only: the crops the page cuts from the photo and sends with the run (`crop-<n>`, and `guide-<n>` when the
+   * page draws the guide), and the rectangle each result is put back into, in this order
+   */
+  crops?: {
+    n: number;
+    rect: PxBox;
+    /** where this crop's result is put back, in px of the photo; everywhere else stays the visitor's own */ regions: PxBox[];
+    guide?: GuideSpec;
+  }[];
 };
 export type JobCreated = { id: string; token: string; expires_at: string; plan: PlanView; quota_left: number };
 export type RunMeta = { again?: ClientFail[] };

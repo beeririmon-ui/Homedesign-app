@@ -16,7 +16,7 @@ import { DiagnoseMetaSchema, FailSchema, JobRequestSchema, RunMetaSchema } from 
 import type { AppEnv, RateLimiter } from '../env';
 import { HttpError, mimeEssence, rateLimit, readJson } from '../lib/http';
 import { LIMITS, type RoomDesignEnv, roomDesignMode } from './config';
-import { type Deps, type Refusal, type Who, createJob, deleteJob, diagnose, failJob, openJob, runJob, viewOf } from './service';
+import { type Deps, type Refusal, type Who, createJob, deleteJob, diagnose, failJob, openJob, runItems, runJob, viewOf } from './service';
 
 type C = Context<AppEnv>;
 export type Wiring = {
@@ -153,6 +153,37 @@ export function roomDesign(w: Wiring): Hono<AppEnv> {
     const photo = await fileOf(f, 'photo');
     if (!photo) throw new HttpError(422, 'invalid_body', 'חלק מהפרטים חסרים או לא תקינים.');
     const meta = metaOf(f, RunMetaSchema, {});
+    if (w.deps(c).settings.passes === 'items') {
+      // one crop a product, by its number; the crops come back one after the other, and a header says where each ends
+      const files = async (name: string) =>
+        new Map(
+          (await Promise.all([1, 2, 3, 4, 5, 6].map(async (n) => [n, await fileOf(f, `${name}-${n}`)] as const))).flatMap(([n, b]) =>
+            b ? [[n, b] as const] : [],
+          ),
+        );
+      const got = await runItems(w.deps(c), job.id, { photo, crops: await files('crop'), guides: await files('guide') });
+      if (got.ok) {
+        const body = new Uint8Array(got.parts.reduce((n, p) => n + p.image.bytes.length, 0));
+        let at = 0;
+        for (const p of got.parts) {
+          body.set(p.image.bytes, at);
+          at += p.image.bytes.length;
+        }
+        const parts = got.parts.map((p) => ({ n: p.n, rect: p.rect, mime: p.image.mime, bytes: p.image.bytes.length }));
+        return new Response(body as Uint8Array<ArrayBuffer>, {
+          headers: {
+            'content-type': 'application/octet-stream',
+            'cache-control': 'no-store',
+            'x-room-job': JSON.stringify(got.job),
+            'x-room-parts': JSON.stringify(parts),
+            'x-robots-tag': 'noindex',
+          },
+        });
+      }
+      if ('refused' in got) return refuse(got.refused);
+      const failed: RunFailed = { error: got.failed, message_he: FAILED_HE, job: got.job };
+      return c.json(failed, got.failed === 'not_enabled' ? 503 : got.failed === 'provider' ? 502 : 409);
+    }
     const out = await runJob(w.deps(c), job.id, { photo, guide: await fileOf(f, 'guide'), ...(meta.again ? { again: meta.again } : {}) });
     if (out.ok) {
       return new Response(out.image.bytes as Uint8Array<ArrayBuffer>, {

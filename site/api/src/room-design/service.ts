@@ -25,6 +25,7 @@ import { type DesignPlan, designPlan } from '@hd/shared/room-design/design-plan'
 import { type RoomDiagnosis, stopOf } from '@hd/shared/room-design/diagnosis';
 import { frameFor, shapeOk } from '@hd/shared/room-design/frame';
 import { type GuideSpec, guidePng } from '@hd/shared/room-design/guide';
+import { itemJobs } from '@hd/shared/room-design/items';
 import { ICON_ROOMS, type Menu, iconMenu } from '@hd/shared/room-design/icons';
 import { jpegSize, stripJpeg } from '@hd/shared/room-design/jpeg';
 import { NotEnabledError, type Picture, ProviderError, type RoomPhoto, type Spent } from '@hd/shared/room-design/providers';
@@ -202,6 +203,18 @@ async function leftOf(d: Deps, who: Who, owner: string): Promise<number | 'login
   if (d.settings.guest_uses > 0) return Math.max(0, d.settings.guest_uses - (await d.jobs.counted(owner)));
   return d.quota ? 'login_required' : Infinity;
 }
+/** where a crop's result may differ from the photo, in px of the photo: its product's outlines and what left there, with room for a shadow */
+const cropRegions = (t: ReturnType<typeof itemJobs>[number]): [number, number, number, number][] =>
+  [...t.outs.map((o) => o.box), ...t.item.shapes.map((x) => x.box)].map(([x, y, w, h]) => {
+    const side = t.item.mount === 'floor' ? 0.4 : 0.15;
+    const [x0, y0] = [Math.max(0, x - w * side), Math.max(0, y - h * 0.12)];
+    return [
+      Math.round(t.rect[0] + x0),
+      Math.round(t.rect[1] + y0),
+      Math.round(Math.min(t.rect[2], x + w * (1 + side)) - x0),
+      Math.round(Math.min(t.rect[3], y + h * 1.2) - y0),
+    ];
+  });
 const stepsOf = (s: Settings, plan: DesignPlan): RenderMode[] => (!plan.outs.length ? ['place'] : s.passes === 'two' ? ['clean', 'place'] : ['one']);
 const guideFor = (plan: DesignPlan, step: RenderMode): GuideSpec => ({
   ...plan.guide,
@@ -218,6 +231,9 @@ const planView = (s: Settings, plan: DesignPlan, image: { w: number; h: number }
   guide_mode: s.guide,
   guide: s.guide !== 'apart' ? guideFor(plan, stepsOf(s, plan)[0]!) : null,
   frame: frameFor(image.w, image.h),
+  ...(s.passes === 'items'
+    ? { crops: itemJobs(plan).map((t) => ({ n: t.n, rect: t.rect, regions: cropRegions(t), ...(s.guide !== 'apart' ? { guide: t.guide } : {}) })) }
+    : {}),
 });
 
 export async function createJob(d: Deps, q: { request: JobRequest; who: Who }): Promise<JobCreated | { refused: Refusal }> {
@@ -493,4 +509,121 @@ export async function purge(d: Deps): Promise<number> {
     });
   }
   return ids.length;
+}
+
+// ---------- `items`: one call a product, on a crop of the photo ----------
+export type ItemPart = { n: number; rect: [number, number, number, number]; image: Picture; verdict: Verdict | null };
+export type ItemsResult = { ok: true; parts: ItemPart[]; job: JobView } | { ok: false; refused: Refusal } | { ok: false; failed: JobError; job: JobView };
+/** the most one crop can cost: its picture, a second try of it, and the reader after each */
+export const worstItem = (m: Models, s: Settings): number =>
+  2 * (m.renderer.max_cost_usd_micros + (s.check !== 'off' && m.checker ? m.checker.max_cost_usd_micros : 0));
+/**
+ * The picture, product by product (@hd/shared/room-design/items): the page cuts the crops the plan names and sends them
+ * together; each is edited by itself, with its one studio still, read by the second reader, and tried once more by
+ * itself when it fails. The crops come back as they left the model: the page puts each into its own rectangle.
+ * `crops`, `guides`: by the product's number; a guide only when the page draws it (`over`, `dim`).
+ */
+export async function runItems(
+  d: Deps,
+  id: string,
+  q: { photo: Uint8Array; crops: ReadonlyMap<number, Uint8Array>; guides?: ReadonlyMap<number, Uint8Array> },
+): Promise<ItemsResult> {
+  if (!d.models) return { ok: false, refused: 'not_enabled' };
+  const { models: m, settings: s } = d;
+  const job = await d.jobs.get(id);
+  if (!job?.body) return { ok: false, refused: 'gone' };
+  if (job.tries >= LIMITS.tries) return { ok: false, refused: 'no_tries' };
+  const photo = photoOf(q.photo);
+  const { plan, image } = job.body;
+  if (!photo || photo.w !== image.w || photo.h !== image.h || (await sha256Bytes(photo.bytes)) !== job.photo_sha) return { ok: false, refused: 'bad_photo' };
+  const todo = itemJobs(plan);
+  const sized = (b: Uint8Array | undefined, w: number, h: number): Picture | null => {
+    const clean = b && b[0] === 0xff ? stripJpeg(b) : null;
+    const size = clean && jpegSize(clean);
+    return clean && size && size.w === w && size.h === h && clean.length <= LIMITS.photo_bytes ? { bytes: clean, mime: 'image/jpeg' } : null;
+  };
+  const inputs: { crop: Picture; guide: Picture; still: Picture | null }[] = [];
+  for (const t of todo) {
+    const crop = sized(q.crops.get(t.n), t.rect[2], t.rect[3]);
+    if (!crop) return { ok: false, refused: 'bad_photo' };
+    const guide: Picture | null = s.guide === 'apart' ? { bytes: await guidePng(t.guide), mime: 'image/png' } : sized(q.guides?.get(t.n), t.rect[2], t.rect[3]);
+    if (!guide) return { ok: false, refused: 'bad_guide' };
+    const still = t.item.kind === 'art' ? null : await d.catalog.still((plan.lines.find((l) => l.n === t.n) ?? { product_id: '' }).product_id);
+    if (t.item.kind !== 'art' && !still) return { ok: false, refused: 'nothing' };
+    inputs.push({ crop, guide, still });
+  }
+  if (!(await d.jobs.begin(id, 'rendering'))) return { ok: false, refused: 'owner_busy' };
+  const day = dayOf(d.now());
+  const need = todo.length * worstItem(m, s);
+  let held = job.held_micros;
+  if (held < need) {
+    if (!(await d.jobs.hold(day, need - held, d.cap_micros))) {
+      await d.jobs.update(id, { state: job.state });
+      return { ok: false, refused: 'daily_cap' };
+    }
+    held = need;
+  }
+  await d.jobs.update(id, { tries: job.tries + 1 });
+  let spent = 0;
+  const one = async (t: (typeof todo)[number], k: number): Promise<{ part: ItemPart | null; error: JobError | null }> => {
+    const { crop, guide, still } = inputs[k]!;
+    const size = { w: t.rect[2], h: t.rect[3] };
+    const mode: RenderMode = t.outs.length ? 'one' : 'place';
+    let again: string[] | undefined;
+    for (let attempt = 1; ; attempt++) {
+      const prompt = buildPrompt(mode, t.picture, [t.item], t.outs, { guide: s.guide, old_size: s.old_size, quiet: s.quiet, ...(again ? { again } : {}) });
+      const { r, cost } = await paid(d, { job_id: id, role: 'render', provider: m.renderer.id }, m.renderer.max_cost_usd_micros, () =>
+        m.renderer.render({
+          mode,
+          prompt: prompt.text,
+          images: [crop, guide, ...(still ? [still] : [])],
+          size,
+          frame: { ...frameFor(size.w, size.h), ratio: t.ratio },
+          tier: '1K',
+        }),
+      );
+      spent += cost;
+      if (!r.ok) return { part: null, error: r.fault instanceof NotEnabledError ? 'not_enabled' : 'provider' };
+      const got = sizeOf(r.value.image);
+      const reshaped = !!got && Math.abs(got.w / got.h / (size.w / size.h) - 1) > 0.02;
+      let verdict: Verdict | null = reshaped ? { pass: false, fails: [{ code: 'framing' }], sizes: {} } : null;
+      let pass = !reshaped;
+      if (!reshaped && m.checker && s.check !== 'off') {
+        const checker = m.checker;
+        const numbered = prompt.stills[0] ?? t.item;
+        const c = await paid(d, { job_id: id, role: 'check', provider: checker.id }, checker.max_cost_usd_micros, () =>
+          checker.check({ prompt: checkPrompt([numbered], t.outs), schema: checkSchema(), images: [crop, r.value.image, ...(still ? [still] : [])] }),
+        );
+        spent += c.cost;
+        const read = c.r.ok ? readCheck(c.r.value.answer, size) : null;
+        verdict = read ? judgeCheck(read, [numbered], t.outs, size) : null;
+        if (s.check === 'enforce' && verdict && !verdict.pass) pass = false;
+      }
+      if (pass) return { part: { n: t.n, rect: t.rect, image: r.value.image, verdict }, error: null };
+      // one more try of this crop alone, told what was wrong; never of the whole picture
+      if (attempt >= 2) return { part: null, error: 'gate' };
+      const said = againWords(verdict?.fails ?? [{ code: 'framing' }], t.outs, prompt.stills);
+      again = said.length ? said : undefined;
+    }
+  };
+  const done = await Promise.all(todo.map(one));
+  const error = done.find((x) => x.error)?.error ?? null;
+  await d.jobs.settle(day, held, spent);
+  const live = await d.jobs.get(id);
+  let counted = job.counted;
+  if (!error && live && !counted) counted = job.account_id && d.quota ? await d.quota.spend(job.account_id, id) : true;
+  const tries = job.tries + 1;
+  const change: Partial<RoomJob> = {
+    state: error ? 'failed' : 'done',
+    error,
+    tries,
+    counted,
+    held_micros: 0,
+    spent_micros: job.spent_micros + spent,
+    ...(live && tries < LIMITS.tries ? {} : { body: null as JobBody | null }),
+  };
+  await d.jobs.update(id, change);
+  const view = viewOf({ ...job, ...change });
+  if (!live) return { ok: false, refused: 'gone' };
+  return error ? { ok: false, failed: error, job: view } : { ok: true, parts: done.map((x) => x.part!), job: view };
 }

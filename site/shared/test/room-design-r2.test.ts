@@ -717,3 +717,40 @@ describe('the hybrid guide and the page’s own check for marks (round three)', 
     expect(leftMarks(paint(grey(), 60, 39, 140, 41), paint(grey(), 60, 39, 140, 41), spec)).toBe(0);
   });
 });
+
+describe('one call a product: the crops (`items`)', () => {
+  it('a crop shows the product’s place with the room beside it, in a shape a model draws, and speaks of one product only', async () => {
+    const { itemJobs } = await import('../src/room-design/items');
+    const { RATIOS } = await import('../src/room-design/frame');
+    const p = designPlan(await input());
+    if (!p.ok) throw new Error(p.why);
+    const jobs = itemJobs(p);
+    expect(jobs.map((j) => [j.n, j.item.n, j.item.units, j.outs.length])).toEqual([
+      [1, 1, 3, 0],
+      [2, 1, 1, 0],
+      [3, 1, 2, 1],
+      [4, 1, 1, 0],
+    ]);
+    for (const j of jobs) {
+      const [x, y, w, h] = j.rect;
+      expect([x >= 0, y >= 0, x + w <= IMAGE.w, y + h <= IMAGE.h, w % 16, Number.isInteger(x + y + h)]).toEqual([true, true, true, true, 0, true]);
+      expect(Math.abs(w / h / RATIOS[j.ratio] - 1)).toBeLessThan(0.012);
+      // every outline lies whole inside its crop, with room around it, at the very place it has in the photo
+      const whole = p.items.find((i) => i.n === j.n)!;
+      j.item.shapes.forEach((s, k) => {
+        expect([s.box[0] > 0, s.box[1] > 0, s.box[0] + s.box[2] < w, s.box[1] + s.box[3] < h]).toEqual([true, true, true, true]);
+        expect(s.box[0] + x).toBeCloseTo(whole.shapes[k]!.box[0], 0);
+      });
+      const text = buildPrompt(j.outs.length ? 'one' : 'place', j.picture, [j.item], j.outs, { guide: 'apart' }).text;
+      expect(promptProblems(text)).toEqual([]);
+      expect(text).toMatch(j.item.units === 1 ? /Add this one thing to image 1/ : /Add these \d things to image 1/);
+      expect(text).toContain('1. Thing ');
+      expect(text).not.toContain('2. Thing ');
+    }
+    // the cushion that leaves goes with the cushions, in the crop's own px
+    expect(jobs[2]!.outs[0]!.name).toBe('the blue cushion at the left end of the sofa');
+    expect(jobs[2]!.guide.outs[0]!.box[0]).toBeCloseTo(p.outs[0]!.box[0] - jobs[2]!.rect[0], 0);
+    // the lamp's crop is far smaller than the photo: the model is shown little else
+    expect(jobs[1]!.rect[2] * jobs[1]!.rect[3]).toBeLessThan(0.45 * IMAGE.w * IMAGE.h);
+  });
+});

@@ -51,7 +51,7 @@ def server(job, live):
     return json.loads(line)
 
 
-def dim_guide(photo, sheet, plan, yellow=False, quiet=False):
+def dim_guide(photo, sheet, plan, yellow=False, quiet=False, name='guide-dim.jpg'):
     """the designer's plan B (design-check-dyr-r3, section 2): the server's own shapes over a grey, dimmed copy of the photo, so the
     model sees the room under every outline and nothing of the copy can be taken for the picture to edit.
     yellow: the base on the floor stays yellow, as the wording of `apart` says; else it is magenta at 25%, as the wording of `over` says.
@@ -83,10 +83,59 @@ def dim_guide(photo, sheet, plan, yellow=False, quiet=False):
                 for cx, cy, sx, sy in ((x, y, 1, 1), (x + w, y, -1, 1), (x, y + h, 1, -1), (x + w, y + h, -1, -1)):
                     cv2.line(out, (round(cx), round(cy)), (round(cx + sx * k), round(cy)), (168, 0, 255), t)
                     cv2.line(out, (round(cx), round(cy)), (round(cx), round(cy + sy * k)), (168, 0, 255), t)
-    path = os.path.join(os.path.dirname(sheet), 'guide-dim.jpg')
+    path = os.path.join(os.path.dirname(sheet), name)
     with open(path, 'wb') as f:
         f.write(PL.jpeg_bytes(out, 92))
     return path
+
+
+def cut_crops(photo, job, plan, a):
+    """`items`: the crops the plan names, cut from the photo as the page's canvas would cut them (bare JPEGs), and for a dim guide the
+    crop's own sheet over a dimmed copy of the crop. Written beside the plan, where the run reads them"""
+    import cv2
+    out = job['out_dir']
+    im = cv2.imread(photo)
+    for f in os.listdir(out):
+        if f.startswith(('call-', 'crop-', 'guide-', 'part-')):
+            os.remove(os.path.join(out, f))
+    for c in plan['crops']:
+        x, y, w, h = [int(v) for v in c['rect']]
+        path = os.path.join(out, f"crop-{c['n']}.jpg")
+        with open(path, 'wb') as f:
+            f.write(PL.jpeg_bytes(im[y:y + h, x:x + w], 92))
+        if a.guide != 'apart':
+            line = next(l for l in plan['lines'] if l['n'] == c['n'])
+            local = dict(lines=[dict(pieces=[[b[0] - x, b[1] - y, b[2], b[3]] for b in line['pieces']])])
+            dim_guide(path, os.path.join(out, f"sheet-{c['n']}.png"), local, yellow=a.guide == 'dim-apart', quiet=a.marks == 'quiet', name=f"guide-{c['n']}.jpg")
+    job['crops_dir'] = out
+    if a.guide != 'apart':
+        job['env']['ROOM_DESIGN_GUIDE'] = 'over' if a.guide == 'dim' else 'dim'
+    print(f"  {len(plan['crops'])} crops cut: {out}/crop-<n>.jpg" + ('' if a.guide == 'apart' else ' and guide-<n>.jpg'))
+
+
+def compose(photo, rec, out):
+    """`items`: every crop's result put back into the photo, in the plan's order (a later product lies over an earlier one), only in
+    its own regions and with a soft edge; everywhere else the photo's own pixels. No registration and no tone calibration here: the
+    page does both (room-wheel section 3); a crop that came back shifted shows as a seam, and that is what to look for"""
+    import cv2
+    import numpy as np
+    parts = (rec.get('run') or {}).get('parts')
+    if not parts:
+        return
+    crops = {c['n']: c for c in rec['plan']['crops']}
+    im = cv2.imread(photo).astype(np.float32)
+    for p in parts:
+        x, y, w, h = [int(v) for v in p['rect']]
+        got = cv2.resize(cv2.imread(p['file']), (w, h), interpolation=cv2.INTER_AREA).astype(np.float32)
+        mask = np.zeros(im.shape[:2], np.float32)
+        for rx, ry, rw, rh in crops[p['n']]['regions']:
+            mask[max(y, int(ry)):min(y + h, int(ry + rh)), max(x, int(rx)):min(x + w, int(rx + rw))] = 1
+        k = max(5, int(0.04 * min(w, h)) | 1)
+        mask = cv2.GaussianBlur(cv2.erode(mask, np.ones((k, k), np.uint8)), (k, k), 0)[y:y + h, x:x + w, None]
+        im[y:y + h, x:x + w] = im[y:y + h, x:x + w] * (1 - mask) + got * mask
+    path = os.path.join(out, 'composed.jpg')
+    cv2.imwrite(path, im.clip(0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
+    print('  the composed picture (the crops put back into the photo):', path)
 
 
 def show(rec):
@@ -120,7 +169,7 @@ def main(argv=None):
     ap.add_argument('room')
     ap.add_argument('--renderer', choices=['gemini', 'seedream'], required=True)
     ap.add_argument('--cleaner', choices=['gemini', 'seedream'])
-    ap.add_argument('--passes', choices=['one', 'two'], default='one')
+    ap.add_argument('--passes', choices=['one', 'two', 'items'], default='one', help='items: one call a product, on a crop of the photo cut here, put back here')
     ap.add_argument('--check', choices=['advise', 'enforce', 'off'], default='advise')
     ap.add_argument('--see', choices=['flash', 'lite'], default='flash')
     ap.add_argument('--style')
@@ -164,7 +213,11 @@ def main(argv=None):
                         ROOM_DESIGN_CAP=str(a.cap), ROOM_DESIGN_OLD_SIZE='on' if a.old_size else None, ROOM_DESIGN_MARKS='quiet' if a.marks == 'quiet' and a.guide == 'dim-apart' else None))
     print(f'{name}: the dry walk (the server\'s mock models, no call)')
     dry = server(dict(job, mode='mock'), False)
-    if a.guide != 'apart' and dry.get('guide'):
+    if a.passes == 'items' and (dry.get('plan') or {}).get('crops'):
+        cut_crops(photo, job, dry['plan'], a)
+        dry = server(dict(job, mode='mock'), False)
+        compose(photo, dry, job['out_dir'])
+    elif a.guide != 'apart' and dry.get('guide'):
         job['guide_file'] = dim_guide(photo, dry['guide'], dry['plan'], yellow=a.guide == 'dim-apart', quiet=a.marks == 'quiet')
         job['env']['ROOM_DESIGN_GUIDE'] = 'over' if a.guide == 'dim' else 'dim'
         # the walk again, as the paid run will go: the prompt and the images it writes are the very ones that will be sent
@@ -178,7 +231,9 @@ def main(argv=None):
     w = dry['worst_micros']
     worst = {'google': 0, 'byteplus': 0}
     worst['google'] += w['see'] + 2 * w['check']
-    worst[ACCOUNT[a.renderer]] += 2 * w['render']
+    n = len((dry.get('plan') or {}).get('crops') or []) if a.passes == 'items' else 1
+    worst['google'] += (n - 1) * 2 * w['check']
+    worst[ACCOUNT[a.renderer]] += n * 2 * w['render']
     if a.passes == 'two':
         worst[ACCOUNT[a.cleaner or a.renderer]] += 2 * w['clean']
     worst = {k: round(v / 1e6, 4) for k, v in worst.items() if v}
@@ -209,6 +264,7 @@ def main(argv=None):
         L.event(f'{name}: sending, up to ${total:.3f}')
         try:
             rec = server(dict(job, mode='live', cap_usd=total), True)
+            compose(photo, rec, job['out_dir'])
         except Exception as e:  # nobody saw how it ended: it stays at its worst
             L.event(f'{name}: no end was seen ({PL.hide(str(e))}); it stays at its worst (pilot.py settle)')
             raise SystemExit(f'{name}: the run died; the ledger keeps it at its worst')

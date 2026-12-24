@@ -35,6 +35,8 @@ export type RenderCall = {
   /** the edited picture's size and the shape a model can draw (./frame) */
   size: { w: number; h: number };
   frame: Frame;
+  /** the picture asked for: a crop of one product needs no more than 1K (and costs a third less) */
+  tier?: '1K' | '2K';
 };
 export interface RoomRenderer {
   readonly id: string;
