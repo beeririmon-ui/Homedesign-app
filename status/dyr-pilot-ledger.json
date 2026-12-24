@@ -4,9 +4,9 @@
  "privacy": "rooms by their code only: no photo, path, prompt or word of a photo is written here",
  "cap_usd": 5.0,
  "stop_usd": 4.7,
- "spent_usd": 2.148,
+ "spent_usd": 2.2601,
  "by_provider": {
-  "google": 1.749,
+  "google": 1.8611,
   "byteplus": 0.399
  },
  "stopped": {},
@@ -1481,6 +1481,80 @@
     },
     "stopped": null
    }
+  },
+  "c1-live-composite-gemini-k3-google": {
+   "state": "generated",
+   "account": "google",
+   "mode": "live",
+   "model": "gemini",
+   "est_usd": 0.28,
+   "cost_usd": 0.11207,
+   "started": "2026-12-24T13:12:53+00:00",
+   "store": false,
+   "note": "the server's own path (live_local.py): the cost of every call of this provider in the run",
+   "updated": "2026-12-24T13:13:22+00:00",
+   "calls": [
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "render",
+     "model": "gemini-3.1-flash-image",
+     "usd": 0.10357,
+     "s": 13.1,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.0085,
+     "s": 15.1,
+     "http": 200,
+     "fault": null
+    }
+   ],
+   "result": {
+    "picture": true,
+    "verdict": {
+     "pass": false,
+     "fails": [
+      {
+       "code": "size",
+       "n": 1,
+       "ratio": 1.3189529687167485
+      }
+     ],
+     "sizes": {
+      "1": [
+       {
+        "w": 1.05,
+        "h": 1.32
+       }
+      ],
+      "2": [
+       {
+        "w": 1.14,
+        "h": 1.13
+       }
+      ]
+     }
+    },
+    "run": {
+     "id": "r_GZNtnivA3Y4gDFZzBpglBn",
+     "state": "done",
+     "error": null,
+     "tries": 1,
+     "counted": true,
+     "expires_at": "2026-12-25T13:12:54.373Z"
+    },
+    "stopped": null
+   }
   }
  },
  "events": [
@@ -1547,6 +1621,14 @@
   {
    "t": "2026-12-24T12:41:32+00:00",
    "msg": "c1-live-items-gemini-j: no picture, $0.2282"
+  },
+  {
+   "t": "2026-12-24T13:12:53+00:00",
+   "msg": "c1-live-composite-gemini-k3: sending, up to $0.280"
+  },
+  {
+   "t": "2026-12-24T13:13:22+00:00",
+   "msg": "c1-live-composite-gemini-k3: a picture, $0.1121"
   }
  ]
 }
