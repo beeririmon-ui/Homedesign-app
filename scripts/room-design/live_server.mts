@@ -60,6 +60,8 @@ type In = {
   guide_file?: string;
   /** `composite`: pasted.json, where live_local.py really put every piece */
   pasted_file?: string;
+  /** `clean-composite`: the stripped room the products were pasted onto, at the photo's size: sent with the seat for the second reader */
+  clean_file?: string;
   /** `clean-composite`: 'clean' stops after the first call and writes the stripped room (cleaned.jpg) for the paste */
   stage?: "clean";
   /** `items`: the folder where live_local.py wrote crop-<n>.jpg (and guide-<n>.jpg when it draws the guide) */
@@ -420,6 +422,13 @@ try {
             }),
           }
         : {}),
+    ...(input.clean_file && input.stage !== "clean" && job.plan.composed
+      ? {
+          clean: new Blob([readFileSync(input.clean_file)], {
+            type: "image/jpeg",
+          }),
+        }
+      : {}),
     ...(input.guide_file &&
     input.stage !== "clean" &&
     (job.plan.guide_mode !== "apart" || job.plan.composed)

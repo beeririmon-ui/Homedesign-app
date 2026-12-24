@@ -262,7 +262,7 @@ def cut_alpha(still):
     return still[box[0]:box[1], box[2]:box[3]], m1[box[0]:box[1], box[2]:box[3]].astype(np.float32), pale
 
 
-def paste_products(photo, plan, cat, out, nudge=None):
+def paste_products(photo, plan, cat, out, nudge=None, fit='plan'):
     """`composite`: each product cut out of OUR OWN studio still (never a supplier's photo: the catalogue folder holds only stills the
     registry calls live or ready) by cut_alpha, brought to its outline's size and pasted into the photo at its place: its height is
     the outline's (a cushion: its width), its own proportions kept. A thing on the floor stands by the plan's base: the outline is
@@ -277,6 +277,10 @@ def paste_products(photo, plan, cat, out, nudge=None):
     import numpy as np
     im = cv2.imread(photo).astype(np.float32)
     src = im.copy()
+    # a thing is brought to its outline's height, but a soft thing and a round container to its width: a basket's cut-out has its
+    # handles in its height and its card has not (k4, 2026-12-24: pasted by its height it stood 14% narrower than the plan's
+    # outline, and the model brought it back to about the plan's width). `fit` 'height' is the paste of k3 and k4
+    by_width = ('cushions', 'throw') + (('basket', 'bowl', 'vase') if fit == 'plan' else ())
     feet = {}
     for p in (plan.get('geometry') or []):
         feet.setdefault(p['n'], []).append(p)
@@ -294,7 +298,7 @@ def paste_products(photo, plan, cat, out, nudge=None):
             print(f"  ALPHA DOUBTFUL: {line['product_id']} is {'pale on the cream backdrop' if pale else f'only {fill:.2f} of its box'} in its still: look at it in the composed picture")
         geo = sorted(feet.get(line['n'], []), key=lambda p: p['box'][0])
         for at, (x, y, w, h) in enumerate(sorted(line['pieces'], key=lambda b: b[0])):
-            k = (w / cut.shape[1]) if line['icon'] in ('cushions', 'throw') else (h / cut.shape[0])
+            k = (w / cut.shape[1]) if line['icon'] in by_width else (h / cut.shape[0])
             pw, ph = max(2, round(cut.shape[1] * k)), max(2, round(cut.shape[0] * k))
             foot = (geo[at].get('foot') if at < len(geo) else None) or None
             alpha = cv2.resize(a, (pw, ph), interpolation=cv2.INTER_AREA)
@@ -350,43 +354,93 @@ def paste_products(photo, plan, cat, out, nudge=None):
     return path
 
 
-def extent(pic, base, box):
-    """How far a thing that is in `pic` and not in `base` reaches around `box`, in px: (left, top, right, bottom), or None.
-    The two pictures are of the same room, one with the thing and one without. The thing is found by its EDGES: the lines that are
-    in `pic` and not in `base` (nor within a few px of one, so a picture that came back shifted by a px or two is not read as new
-    lines), and that hang together with lines inside the box. Colour alone will not do: a lamp that is switched on lights the wall
-    behind it, and that glow is a difference too, as large as the lamp (k3, 2026-12-24); a glow and a soft shadow have no edge.
-    The measure is for comparing two pictures of the same paste, not for a size in cm"""
+def to_photo(raw, ref, boxes):
+    """A model's picture brought onto the picture it was made from (`ref`): to its size, then registered by what did not change
+    (the pilot's own: SIFT outside `boxes`, an affine). A 2K 16:9 file of Gemini is 2752 x 1536, wider than 16:9 by 0.8%, and
+    nothing may be pasted onto it or measured in it before this (k5, 2026-12-24: the products were pasted onto the model's
+    own size, at the photo's coordinates, and the server refused the picture). (the picture, how it was registered)"""
+    import numpy as np
+    import measure as M
+    fitted, squeeze = M.fit(raw, (ref.shape[1], ref.shape[0]))
+    inside = np.zeros(ref.shape[:2], bool)
+    for x, y, w, h in boxes:
+        inside[max(0, int(y)):int(y + h) + 1, max(0, int(x)):int(x + w) + 1] = True
+    return M.align(ref, fitted, inside, squeeze)
+
+
+def strip_room(photo, raw, regions):
+    """`clean-composite`, what the page does with the first call's picture: it is brought onto the photo (to_photo), and the
+    photo's own pixels are put back everywhere but where a thing left (the plan's `out` regions, with a soft rim). So what stayed
+    stays by construction, and the picture the products are pasted onto has the photo's size. (the picture, the registration)"""
     import cv2
     import numpy as np
+    outs = [r['box'] for r in regions if r['of'] == 'out']
+    warped, how = to_photo(raw, photo, outs)
+    m = np.zeros(photo.shape[:2], np.float32)
+    for x, y, w, h in outs:
+        m[max(0, int(y)):int(y + h) + 1, max(0, int(x)):int(x + w) + 1] = 1
+    m = cv2.GaussianBlur(m, (0, 0), 6)[..., None]
+    return (photo.astype(np.float32) * (1 - m) + warped.astype(np.float32) * m).clip(0, 255).astype(np.uint8), how
+
+
+def new_lines(pic, base, win, axis):
+    """the lines of `pic` that `base` has not, in a window, across one direction (axis 0: the upright lines, which tell a width).
+    A faint line counts almost as a strong one: the edge of a lit shade against the wall it lights is faint"""
+    import cv2
+    import numpy as np
+    x0, y0, x1, y1 = win
+
+    def grad(im):
+        g = cv2.GaussianBlur(cv2.cvtColor(im[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 1.5)
+        return np.abs(cv2.Sobel(g, cv2.CV_32F, 1, 0) if axis == 0 else cv2.Sobel(g, cv2.CV_32F, 0, 1))
+    return np.minimum(np.clip(grad(pic) - cv2.dilate(grad(base), np.ones((7, 7), np.uint8)), 0, None), 12.0) / 12.0
+
+
+def stretch(a, b):
+    """the profile `b` is the profile `a` stretched by how much, and shifted at its middle by how many px? (how alike, scale, shift)"""
+    import numpy as np
+    n = len(a)
+    xs, c = np.arange(n, dtype=np.float32), (n - 1) / 2
+    a0, b0, best = (a - a.mean()) / (a.std() + 1e-6), (b - b.mean()) / (b.std() + 1e-6), (-2.0, 1.0, 0.0)
+    for k in np.arange(0.6, 1.7001, 0.004):
+        for t in np.arange(-round(0.25 * n), round(0.25 * n) + 1, 1.0):
+            w = np.interp((xs - c - t) / k + c, xs, a0, left=0, right=0)
+            cc = float(np.dot(w - w.mean(), b0) / ((w.std() + 1e-6) * n))
+            if cc > best[0]:
+                best = (cc, float(k), float(t))
+    return best
+
+
+def size_kept(sent, came, base, box):
+    """How much wider and taller is the pasted product in `came` (the model's picture) than in `sent` (what it was given), and how
+    far did its foot and its middle go? `base` is the same room without it. Width and height are fitted apart, each from the
+    profile of the product's own new lines across that direction (new_lines), so the whole outline votes and not its last px.
+    Measured, 2026-12-24: a pasted picture scaled by 3% and by 10% reads 1.03 and 1.10 (within 0.4%); k3's lamp, redrawn taller,
+    reads h x1.29 (the reader: 1.32); k4's lamp reads w x0.96 where a ruler says 0.99, since its legs came back thinner and its
+    shade's edge softer: the measure is good to a px or two on each side, which is 3 to 4% of a thing 100 px wide"""
     x, y, w, h = box
-    mx, my = round(0.7 * w) + 12, round(0.7 * h) + 12
-    x0, y0, x1, y1 = max(0, x - mx), max(0, y - my), min(pic.shape[1], x + w + mx), min(pic.shape[0], y + h + my)
-    e = [cv2.Canny(cv2.GaussianBlur(cv2.cvtColor(i[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY), (0, 0), 1.2), 40, 100) for i in (pic, base)]
-    new = ((e[0] > 0) & ~(cv2.dilate(e[1], np.ones((9, 9), np.uint8)) > 0)).astype(np.uint8)
-    # lines that hang together: a gap of a few px in an outline is closed before the pieces are counted
-    n, lbl, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(new, np.ones((9, 9), np.uint8)), connectivity=8)
-    inside = np.zeros(new.shape, bool)
-    inside[y - y0:y - y0 + h, x - x0:x - x0 + w] = True
-    keep = [c for c in range(1, n) if ((lbl == c) & inside & (new > 0)).sum() >= 12]
-    if not keep:
-        return None
-    m = np.isin(lbl, keep) & (new > 0)
-    rows, cols = np.nonzero(m.sum(1) >= 3)[0], np.nonzero(m.sum(0) >= 3)[0]
-    if not len(rows) or not len(cols):
-        return None
-    return [int(x0 + cols[0]), int(y0 + rows[0]), int(x0 + cols[-1] + 1), int(y0 + rows[-1] + 1)]
+    mx, my = round(0.45 * w) + 12, round(0.45 * h) + 12
+    win = (max(0, x - mx), max(0, y - my), min(sent.shape[1], x + w + mx), min(sent.shape[0], y + h + my))
+    out = {}
+    import cv2
+    for axis, name, at in ((0, 'w', x + w / 2 - win[0]), (1, 'h', y + h - win[1])):
+        pa, pb = (cv2.GaussianBlur(new_lines(i, base, win, axis).sum(axis).reshape(1, -1), (0, 0), 1.5).ravel() for i in (sent, came))
+        cc, k, t = stretch(pa, pb)
+        # a point of the product at `at` (its middle for the width, its foot for the height) went this far
+        out[name], out[name + '_alike'], out['side_px' if axis == 0 else 'foot_px'] = round(k, 3), round(cc, 2), round(t + (k - 1) * (at - (len(pa) - 1) / 2), 1)
+    return out
 
 
 GREW = 0.03  # the designer's gate (design check of 2026-12-24): a pasted product may not move or change its size by more than 3%
+GREW_PX = 2  # and what the measure itself may be off by: a px on each side
+ALIKE = 0.5  # below this the product's lines are not the ones that were pasted: it was drawn again
 
 
-def moved(out, result=None, base=None, composed=None):
+def moved(out, result=None, base=None, composed=None, regions=()):
     """After the call: did the model keep every pasted product where it was and as big as it was? In code, no model.
-    With `base` (the same room without the products: the stripped picture of `clean-composite`) each product's reach is measured in
-    the picture that was sent and in the result, in the same way (extent), and their ratio is its growth: wider, taller, and how far
-    its foot and its middle went. Over 3% fails (k3, 2026-12-24: the lamp came back 1.3 times as tall while its own patch had not
-    shifted at all, which is all that the first measure looked at).
+    With `base` (the same room without the products: the stripped picture of `clean-composite`, at the photo's size) the result
+    is first brought onto it (to_photo), and each product's width, height, foot and middle are measured against the picture
+    that was sent (size_kept). More than 3% and 2 px fails, and so does a product whose lines are no longer the pasted ones.
     Without `base` only the shift of the product's own patch and how much it changed inside are said, and no gate is held.
     Printed and written to moved.json; returns whether every product passed (None: not measured)"""
     import cv2
@@ -394,27 +448,30 @@ def moved(out, result=None, base=None, composed=None):
     if not result:
         return None
     a = cv2.imread(composed or os.path.join(out, 'composed-input.jpg'))
-    b = cv2.resize(cv2.imread(result), (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA)
-    c = cv2.resize(cv2.imread(base), (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA) if base else None
+    put = PL.load(os.path.join(out, 'pasted.json'))
+    c = cv2.imread(base) if base else None
+    if c is not None and c.shape != a.shape:
+        raise SystemExit('the stripped room is not of the size of the pasted picture: nothing can be measured')
+    b = cv2.imread(result)
+    if c is not None:
+        room = [r['box'] for r in regions if r['of'] == 'in'] + [[p['box'][0] - p['box'][2], p['box'][1] - p['box'][3] // 2, 3 * p['box'][2], 2 * p['box'][3]] for p in put]
+        b, how = to_photo(b, c, room)
+        print(f"  the result on the stripped room: {how.get('method')}, {how.get('inliers')} points, off by {how.get('shift_px')} px")
+    else:
+        b = cv2.resize(b, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA)
     rows, ok = [], True if c is not None else None
-    for p in PL.load(os.path.join(out, 'pasted.json')):
+    for p in put:
         x, y, w, h = p['box']
         ga, gb = (cv2.cvtColor(i[y:y + h, x:x + w], cv2.COLOR_BGR2GRAY).astype(np.float32) for i in (a, b))
         (dx, dy), _ = cv2.phaseCorrelate(ga, gb)
         row = dict(n=p['n'], kind=p['kind'], shift_px=[round(dx, 1), round(dy, 1)], changed=round(float(np.abs(ga - gb).mean()), 1))
         if c is not None:
-            was, now = extent(a, c, p['box']), extent(b, c, p['box'])
-            if was and now:
-                row.update(sent=was, came=now, w=round((now[2] - now[0]) / max(1, was[2] - was[0]), 3), h=round((now[3] - now[1]) / max(1, was[3] - was[1]), 3),
-                           foot_px=now[3] - was[3], side_px=round((now[0] + now[2] - was[0] - was[2]) / 2, 1))
-                # 3% of its size, and 2 px that a picture which came back in another size and was brought to this one may lose
-                ww, hh = was[2] - was[0], was[3] - was[1]
-                row['pass'] = all(abs(v) <= GREW * of + 2 for v, of in (((now[2] - now[0]) - ww, ww), ((now[3] - now[1]) - hh, hh), (row['foot_px'], hh), (row['side_px'], ww)))
-            else:
-                row['pass'] = False  # the product is not found where it was pasted
+            row.update(size_kept(a, b, c, p['box']))
+            row['pass'] = (min(row['w_alike'], row['h_alike']) >= ALIKE
+                           and all(abs(v) <= GREW * of + GREW_PX for v, of in (((row['w'] - 1) * w, w), ((row['h'] - 1) * h, h), (row['side_px'], w), (row['foot_px'], h))))
             ok = ok and row['pass']
-            print(f"  pasted {p['n']} {p['kind']}: " + (f"w x{row['w']:.2f}, h x{row['h']:.2f}, its foot {row['foot_px']:+d} px, its middle {row['side_px']:+.1f} px" if 'w' in row else 'not found in the result')
-                  + f": {'pass' if row['pass'] else 'FAIL (over 3%)'}")
+            print(f"  pasted {p['n']} {p['kind']}: w x{row['w']:.2f}, h x{row['h']:.2f}, its foot {row['foot_px']:+.1f} px, its middle {row['side_px']:+.1f} px, alike {row['w_alike']:.2f}/{row['h_alike']:.2f}"
+                  f": {'pass' if row['pass'] else 'FAIL (over 3% and 2 px, or drawn again)'}")
         else:
             print(f"  pasted {p['n']} {p['kind']}: its patch shifted {row['shift_px']} px, changed {row['changed']} (no picture without the products: its size was not measured)")
         rows.append(row)
@@ -456,6 +513,8 @@ def main(argv=None):
     ap.add_argument('--renderer', choices=['gemini', 'seedream'], required=True)
     ap.add_argument('--cleaner', choices=['gemini', 'seedream'])
     ap.add_argument('--nudge', default='', help="composite: move a pasted piece by hand, px: 'n:dx,dy;n:dx,dy' (the plan's numbers). For the pilot only: the page has no hand")
+    ap.add_argument('--clean-from-run', default='', help="clean-composite: an earlier run of this tool whose first call was paid for (c1-live-clean-composite-gemini-k5): its stripped room is used again, the first call is not made, and only the seat is paid for")
+    ap.add_argument('--fit', choices=['plan', 'height'], default='plan', help="composite: 'plan' brings a basket, a bowl and a vase to the outline's width (a basket's handles are not in its card's height); 'height' is the paste of k3 and k4")
     ap.add_argument('--clean-from', default='', help="clean-composite: a pilot job whose final picture is the stripped room, already paid for (c1-clean-seedream): the first call is not made, and the seat step is tested alone")
     ap.add_argument('--passes', choices=['one', 'two', 'items', 'composite', 'clean-composite'], default='one', help='items: one call a product, on a crop of the photo cut here, put back here. composite: the products are cut out of our own stills and pasted in here, and one call finishes the picture (no guide)')
     ap.add_argument('--check', choices=['advise', 'enforce', 'off'], default='advise')
@@ -513,6 +572,18 @@ def main(argv=None):
         # `clean-composite`: the products are pasted onto the stripped room. From a pilot job that was paid for already (the seat
         # step alone), else from the first call; in the dry walk that call is the mock's, which gives the photo back as it is
         strip = a.passes == 'clean-composite' and dry['plan']['steps'][0] == 'clean'
+        fitted = os.path.join(job['out_dir'], 'cleaned-fit.jpg')
+
+        def stripped(raw_path):
+            """the first call's picture, made ready for the paste: onto the photo, with the photo's own pixels around what left"""
+            import cv2
+            im, how = strip_room(cv2.imread(photo), cv2.imread(raw_path), dry['plan']['regions'])
+            if how.get('method') != 'sift-affine':
+                raise SystemExit('the stripped room cannot be matched to the photo: nothing is pasted onto it, and nothing more was sent')
+            with open(fitted, 'wb') as f:
+                f.write(PL.jpeg_bytes(im, 95))
+            print(f"  the stripped room on the photo ({how['inliers']} points, off by {how['shift_px']} px; the photo's own pixels around what left):", fitted)
+            return fitted
         if strip and a.clean_from:
             import cv2
             src = PL.jdir(a.clean_from, 'final.png')
@@ -521,16 +592,23 @@ def main(argv=None):
             im = cv2.imread(src)
             if (im.shape[1], im.shape[0]) != (meta['w'], meta['h']):
                 raise SystemExit(f'{a.clean_from}: its picture is not the size of the photo; nothing was sent')
-            cleaned = os.path.join(job['out_dir'], 'cleaned.jpg')
+            cleaned = fitted
             with open(cleaned, 'wb') as f:
                 f.write(PL.jpeg_bytes(im, 95))
-            print('  the stripped room, from a job already paid for:', cleaned)
+            print('  the stripped room, from a pilot job already paid for (whole: it took out more than this plan asks):', cleaned)
+        elif strip and a.clean_from_run:
+            src = next((os.path.join(PL.work(), 'live', a.clean_from_run, f) for f in ('cleaned.jpg', 'cleaned.png') if os.path.exists(os.path.join(PL.work(), 'live', a.clean_from_run, f))), None)
+            if not a.clean_from_run.startswith(a.room + '-live-clean-composite-') or not src:
+                raise SystemExit(f'{a.clean_from_run}: no stripped picture of {a.room} from a run of this tool; nothing was sent')
+            cleaned = stripped(src)
         elif strip:
             cleaned = (server(dict(job, mode='mock', stage='clean'), False).get('run') or {}).get('cleaned')
             print("  the stripped room: in the dry walk the mock gives the photo back, so the old things are still in the pasted picture; the paid run pastes onto the real one")
         else:
             cleaned = None
-        job['guide_file'] = paste_products(cleaned or photo, dry['plan'], cat, job['out_dir'], nudge)
+        job['guide_file'] = paste_products(cleaned or photo, dry['plan'], cat, job['out_dir'], nudge, a.fit)
+        if strip:
+            job['clean_file'] = cleaned
         job['pasted_file'] = os.path.join(job['out_dir'], 'pasted.json')
         for f in os.listdir(job['out_dir']):
             if f.startswith('call-') and '-clean' not in f:
@@ -553,7 +631,7 @@ def main(argv=None):
     n = len((dry.get('plan') or {}).get('crops') or []) if a.passes == 'items' else 1
     worst['google'] += (n - 1) * 2 * w['check']
     worst[ACCOUNT[a.renderer]] += n * 2 * w['render']
-    if a.passes == 'two' or (a.passes == 'clean-composite' and not a.clean_from and (dry.get('plan') or {}).get('steps', [''])[0] == 'clean'):
+    if a.passes == 'two' or (a.passes == 'clean-composite' and not (a.clean_from or a.clean_from_run) and (dry.get('plan') or {}).get('steps', [''])[0] == 'clean'):
         worst[ACCOUNT[a.cleaner or a.renderer]] += 2 * w['clean']
     worst = {k: round(v / 1e6, 4) for k, v in worst.items() if v}
     total = round(sum(worst.values()), 4)
@@ -583,14 +661,15 @@ def main(argv=None):
         L.event(f'{name}: sending, up to ${total:.3f}')
         try:
             first = None
-            base = os.path.join(job['out_dir'], 'cleaned.jpg') if a.passes == 'clean-composite' and a.clean_from else None
-            if a.passes == 'clean-composite' and not a.clean_from and dry['plan']['steps'][0] == 'clean':
+            reused = a.clean_from or a.clean_from_run
+            base = job.get('clean_file') if a.passes == 'clean-composite' and reused else None
+            if a.passes == 'clean-composite' and not reused and dry['plan']['steps'][0] == 'clean':
                 # the first call: the room is stripped; the products are pasted onto what came back, and only then the second call
                 first = server(dict(job, mode='live', cap_usd=total, stage='clean'), True)
                 cleaned = (first.get('run') or {}).get('cleaned')
                 if cleaned:
-                    base = cleaned
-                    job['guide_file'] = paste_products(cleaned, dry['plan'], cat, job['out_dir'], nudge)
+                    base = job['clean_file'] = stripped(cleaned)
+                    job['guide_file'] = paste_products(base, dry['plan'], cat, job['out_dir'], nudge, a.fit)
             if first is not None and not (first.get('run') or {}).get('cleaned'):
                 rec = first  # the room was not stripped: nothing is pasted and no second call is made
             else:
@@ -598,7 +677,7 @@ def main(argv=None):
                 rec['calls'] = ((first or {}).get('calls') or []) + (rec.get('calls') or [])
             compose(photo, rec, job['out_dir'])
             if a.passes in ('composite', 'clean-composite'):
-                gate = moved(job['out_dir'], (rec.get('run') or {}).get('picture'), base)
+                gate = moved(job['out_dir'], (rec.get('run') or {}).get('picture'), base, regions=dry['plan']['regions'])
                 if gate is False:
                     print('  THE CODE GATE FAILS: a pasted product moved or changed its size by more than 3% (moved.json)')
         except Exception as e:  # nobody saw how it ended: it stays at its worst

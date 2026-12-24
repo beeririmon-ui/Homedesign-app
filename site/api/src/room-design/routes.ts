@@ -192,6 +192,7 @@ export function roomDesign(w: Wiring): Hono<AppEnv> {
             guide: await fileOf(f, 'guide'),
             ...(meta.again ? { again: meta.again } : {}),
             ...(meta.pasted ? { pasted: meta.pasted } : {}),
+            clean: await fileOf(f, 'clean'),
           });
     if (out.ok) {
       return new Response(out.image.bytes as Uint8Array<ArrayBuffer>, {

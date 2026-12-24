@@ -81,6 +81,46 @@ class Harness(unittest.TestCase):
             LL.main(argv)
         return str(e.exception)
 
+    def test_the_stripped_room_is_brought_to_the_photo_before_anything_is_pasted(self):
+        # k5, 2026-12-24: the first call's picture came back 2752 x 1536 for a photo of 2048 x 1152, the products were pasted onto
+        # it at the photo's coordinates, and the server refused the picture (bad_guide) after the first call was paid for
+        import cv2
+        import numpy as np
+        rng = np.random.default_rng(3)
+        photo = cv2.GaussianBlur(rng.integers(0, 255, (360, 640, 3), dtype=np.uint8), (0, 0), 2)
+        cv2.rectangle(photo, (400, 150), (460, 300), (20, 30, 200), -1)  # the thing that leaves
+        gone = photo.copy()
+        cv2.rectangle(gone, (400, 150), (460, 300), (128, 128, 128), -1)
+        gone[20:40, 20:40] = 0  # and a change the model made where nothing was to change
+        raw = cv2.resize(gone, (860, 480), interpolation=cv2.INTER_CUBIC)  # another size and another shape, as a model sends it
+        out, how = LL.strip_room(photo, raw, [dict(of='out', box=[385, 135, 90, 180]), dict(of='in', box=[300, 100, 60, 60])])
+        self.assertEqual(out.shape, photo.shape)
+        self.assertEqual(how['method'], 'sift-affine')
+        # the thing left, and everywhere else the photo's own pixels are back, also where the model changed something
+        self.assertLess(float(np.abs(out[160:290, 410:450].astype(int) - 128).mean()), 12)
+        self.assertTrue((out[:100, :300] == photo[:100, :300]).all())
+
+    def test_a_grown_product_fails_the_gate_and_a_kept_one_passes(self):
+        import cv2
+        import numpy as np
+        rng = np.random.default_rng(5)
+        base = cv2.GaussianBlur(rng.integers(90, 160, (400, 400, 3), dtype=np.uint8), (0, 0), 3)
+
+        def with_thing(w, h):
+            im = base.copy()
+            cv2.rectangle(im, (200 - w // 2, 300 - h), (200 + w // 2, 300), (235, 240, 245), -1)
+            cv2.rectangle(im, (200 - w // 4, 300 - h // 3), (200 + w // 4, 300), (40, 70, 120), -1)
+            return im
+        box = [160, 140, 80, 160]
+        same = LL.size_kept(with_thing(80, 160), with_thing(80, 160), base, box)
+        self.assertEqual((same['w'], same['h']), (1.0, 1.0))
+        tall = LL.size_kept(with_thing(80, 160), with_thing(80, 208), base, box)
+        self.assertAlmostEqual(tall['h'], 1.3, delta=0.03)
+        self.assertAlmostEqual(tall['w'], 1.0, delta=0.03)
+        self.assertLess(abs(tall['foot_px']), 3)
+        wide = LL.size_kept(with_thing(80, 160), with_thing(92, 160), base, box)
+        self.assertAlmostEqual(wide['w'], 1.15, delta=0.03)
+
     def test_only_our_own_rooms(self):
         for room in ('r1', 't1', 'x'):
             self.assertIn('our own rooms only', self.refused([room, '--renderer', 'gemini', '--approve', 'FB136', '--cap-usd', '1']))

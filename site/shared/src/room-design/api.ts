@@ -102,7 +102,11 @@ export type PlanView = {
    * `composite`: the page pastes each line's product into the photo at its `pieces` and sends that picture as `guide`,
    * with `pasted` in the run's meta. `pieces` is the plan's geometry: no foot of a floor product's cut-out stands behind the
    * back edge of its piece's `foot` (its base on the floor). When `steps` begins with 'clean' (`clean-composite`), the page
-   * first runs the stage 'clean', shows the stripped room it gets back, and pastes onto that picture, not onto the photo
+   * first runs the stage 'clean', shows the stripped room it gets back, and pastes onto that picture, not onto the photo.
+   * The stripped picture comes back in the model's own size (a 2K 16:9 file of Gemini is 2752 x 1536): before the paste the
+   * page brings it onto the photo (its size, a registration) and puts the photo's own pixels back outside the `out`
+   * regions. The pasted picture (`guide`) must have the photo's size, and the stripped one may come with it as `clean`:
+   * the second reader then compares the picture with the stripped room, not with the photo
    */
   composed?: true;
   /** with `composed`: every piece of the plan with its base on the floor (`foot`), for the paste */

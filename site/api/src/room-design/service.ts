@@ -348,7 +348,14 @@ function pastedOk(plan: DesignPlan, pasted: readonly Pasted[], image: { w: numbe
 export async function runJob(
   d: Deps,
   id: string,
-  q: { photo: Uint8Array; guide?: Uint8Array | null; again?: readonly ClientFail[]; pasted?: readonly Pasted[] },
+  q: {
+    photo: Uint8Array;
+    guide?: Uint8Array | null;
+    again?: readonly ClientFail[];
+    pasted?: readonly Pasted[];
+    /** `clean-composite`: the stripped room the page pasted onto, at the photo's size: what the second reader compares the picture with */
+    clean?: Uint8Array | null;
+  },
 ): Promise<RunResult> {
   if (!d.models) return { ok: false, refused: 'not_enabled' };
   const { models: m, settings: s } = d;
@@ -376,6 +383,17 @@ export async function runJob(
     drawn = { bytes: mime === 'image/jpeg' ? (stripJpeg(g) ?? g) : g, mime };
   }
   if (composite && q.pasted && !pastedOk(plan, q.pasted, image)) return { ok: false, refused: 'bad_guide' };
+  // the room as it was before the products came in: the stripped picture when the page sends it, else the photo. The page
+  // has put the photo's own pixels back around what left, so against the photo what stayed has stayed by construction
+  let before: Picture = photo;
+  if (seat && q.clean?.length) {
+    const mime = q.clean[0] === 0xff ? 'image/jpeg' : q.clean[0] === 0x89 ? 'image/png' : null;
+    const size = mime && sizeOf({ bytes: q.clean, mime });
+    if (!mime || !size || size.w !== image.w || size.h !== image.h || q.clean.length > LIMITS.photo_bytes * 2) return { ok: false, refused: 'bad_guide' };
+    before = { bytes: mime === 'image/jpeg' ? (stripJpeg(q.clean) ?? q.clean) : q.clean, mime };
+  }
+  // against the stripped room nothing leaves any more: the reader is not asked whether a thing is gone
+  const gone = before === photo ? plan.outs : [];
   if (!(await d.jobs.begin(id, steps[0] === 'clean' ? 'cleaning' : 'rendering'))) return { ok: false, refused: 'owner_busy' };
   const day = dayOf(d.now());
   let held = job.held_micros;
@@ -450,12 +468,12 @@ export async function runJob(
       const all = plan.items.map((i) => numbered.find((x) => x.n === i.n) ?? i);
       const checker = m.checker;
       const { r, cost } = await paid(d, { job_id: id, role: 'check', provider: checker.id }, checker.max_cost_usd_micros, () =>
-        checker.check({ prompt: checkPrompt(all, plan.outs), schema: checkSchema(), images: [photo, base, ...stills] }),
+        checker.check({ prompt: checkPrompt(all, gone), schema: checkSchema(), images: [before, base, ...stills] }),
       );
       spent += cost;
       const read = r.ok ? readCheck(r.value.answer, image) : null;
       // a reader that did not answer judges nothing: the picture is not failed for it
-      verdict = read ? judgeCheck(read, all, plan.outs, image) : null;
+      verdict = read ? judgeCheck(read, all, gone, image) : null;
       if (s.check === 'enforce' && verdict && !verdict.pass) pass = false;
     } else if (reshaped) verdict = { pass: false, fails: [{ code: 'framing' }], sizes: {} };
     if (pass) {

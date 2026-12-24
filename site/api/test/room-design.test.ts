@@ -743,6 +743,10 @@ describe('`clean-composite`: the room is stripped by one call, the page pastes, 
     expect(cleaner.calls[0]!.prompt).toContain('Cyan stripes on it mark the places of the things that leave the room.');
     expect(cleaner.calls[0]!.images[0]!.bytes).toEqual(photoOf(jpeg())!.bytes);
     const put = m.plan.pieces!.map((p) => ({ n: p.n, box: p.box }));
+    // the stripped room came back in the model's own size (k5, 2026-12-24): a picture pasted at that size is refused before
+    // any call, so the page brings the stripped room to the photo's size first
+    expect(await runJob(d, m.id, { photo: jpeg(), guide: jpeg(2304, 1728, 5), pasted: put })).toEqual({ ok: false, refused: 'bad_guide' });
+    expect(renderer.calls.length).toBe(0);
     const out = await runJob(d, m.id, { photo: jpeg(), guide: jpeg(2048, 1536, 5), pasted: put });
     expect(out.ok && out.job).toMatchObject({ state: 'done', tries: 1, counted: true });
     const call = renderer.calls[0]!;
@@ -761,6 +765,29 @@ describe('`clean-composite`: the room is stripped by one call, the page pastes, 
       ['render', 'fake'],
     ]);
     expect(d.jobs.days.get(DAY)!.held).toBe(0);
+  });
+  it('the second reader compares the picture with the stripped room when the page sends it, and is asked of no leaving thing', async () => {
+    const answer = { marks: false, room_changed: false, scale: true, extra: [], gone: [], items: [] };
+    const reader = new FakeChecker([answer]);
+    const d = kit({
+      settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite', ROOM_DESIGN_CHECK: 'advise' }), guest_uses: 4 },
+      models: fakeModels({ checker: reader }),
+    });
+    const m = await made(d);
+    const put = m.plan.pieces!.map((p) => ({ n: p.n, box: p.box }));
+    // a stripped picture of another size is not one the page pasted onto
+    expect(await runJob(d, m.id, { photo: jpeg(), guide: jpeg(2048, 1536, 5), pasted: put, clean: jpeg(2304, 1728, 7) })).toEqual({
+      ok: false,
+      refused: 'bad_guide',
+    });
+    const out = await runJob(d, m.id, { photo: jpeg(), guide: jpeg(2048, 1536, 5), pasted: put, clean: jpeg(2048, 1536, 7) });
+    expect(out.ok).toBe(true);
+    expect(reader.calls[0]!.images[0]!.bytes).toEqual(photoOf(jpeg(2048, 1536, 7))!.bytes);
+    // without it the photo is what the picture is held against, and the leaving things are asked of
+    const other = await made(d);
+    await runJob(d, other.id, { photo: jpeg(), guide: jpeg(2048, 1536, 5), pasted: put });
+    expect(reader.calls[1]!.images[0]!.bytes).toEqual(photoOf(jpeg())!.bytes);
+    expect(reader.calls[1]!.prompt.length).toBeGreaterThan(reader.calls[0]!.prompt.length);
   });
   it('the room is stripped twice at the most for a job, and only in this mode', async () => {
     const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite' }), guest_uses: 2 } });
