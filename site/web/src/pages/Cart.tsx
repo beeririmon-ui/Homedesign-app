@@ -1,3 +1,4 @@
+import { IconMinus, IconPlus } from '../components/Icons';
 import { shopPath } from '@hd/shared/product-url';
 import { useEffect } from 'preact/hooks';
 import { catalog, livingRoom, scene } from '../catalog';
@@ -78,7 +79,7 @@ export function CartPage() {
                         onClick={() => void setQty(l.variant_id, l.pack, l.qty + 1, `כמות עודכנה: ${l.qty + 1}`)}
                         aria-label="הגדלת הכמות"
                       >
-                        +
+                        <IconPlus />
                       </button>
                       <output aria-label={`כמות: ${l.qty}`}>{l.qty}</output>
                       <button
@@ -87,7 +88,7 @@ export function CartPage() {
                         onClick={() => void setQty(l.variant_id, l.pack, l.qty - 1, `כמות עודכנה: ${l.qty - 1}`)}
                         aria-label="הקטנת הכמות"
                       >
-                        −
+                        <IconMinus />
                       </button>
                     </div>
                     <button type="button" class="link-btn" disabled={cartBusy.value} onClick={() => void setQty(l.variant_id, l.pack, 0, 'הוסר מהסל')}>

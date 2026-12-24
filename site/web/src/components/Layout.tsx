@@ -84,7 +84,7 @@ export function Layout({ route, children }: { route: Route; children: ComponentC
                   סל
                 </span>
                 {known ? (
-                  <span class="cart-count num" aria-hidden="true" data-n={count}>
+                  <span class="cart-count num" aria-hidden="true" data-n={count} key={count}>
                     {count}
                   </span>
                 ) : (

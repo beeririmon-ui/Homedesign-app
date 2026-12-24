@@ -20,7 +20,7 @@ html[data-design='c'] {
   --dz-night-2: #1d1b18;
   --dz-light: #f1ece4;
   --dz-light-2: #b9b1a5;
-  --dz-brass: #c9a46a;
+  --dz-brass: var(--brass);
   --dz-hair: rgba(241, 236, 228, 0.16);
   --dz-slow: 700ms;
   --dz-ease: cubic-bezier(0.45, 0, 0.15, 1);
@@ -64,7 +64,7 @@ html[data-design='c'] .nav a[aria-current='page'] {
   color: var(--dz-brass);
 }
 html[data-design='c'] .btn {
-  border-radius: 999px;
+  border-radius: var(--r-pill);
 }
 html[data-design='c'] .btn-primary {
   background: var(--ink);
@@ -187,7 +187,7 @@ html[data-design='c'] .tour-fold {
   height: 48px;
   padding: 0 22px;
   border: 1px solid var(--tour-line);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: none;
   color: var(--dz-light);
   font: 500 14px / 1 var(--f-text);
@@ -199,7 +199,7 @@ html[data-design='c'] .tour-door-act .btn,
 html[data-design='c'] .tour-walk-act .btn {
   background: var(--dz-light);
   color: var(--dz-night);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   font: 500 16px / 1 var(--f-text);
 }
 html[data-design='c'] .tour-temp {
@@ -299,7 +299,7 @@ html[data-design='c'] .tour-spot[data-on] {
 }
 html[data-design='c'] .tour-spot .tag {
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: rgba(18, 17, 15, 0.88);
   box-shadow: 0 0 0 1px var(--dz-hair);
   color: var(--dz-light);
@@ -321,7 +321,7 @@ html[data-design='c'] .tour-dim {
   border-color: var(--dz-light);
 }
 html[data-design='c'] .tour-dim b {
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: rgba(18, 17, 15, 0.88);
   color: var(--dz-light);
   font: 500 12px / 1.2 var(--dz-mono);
@@ -426,7 +426,7 @@ html[data-design='c'] .tour-rooms button[aria-current='true'] small {
 }
 html[data-design='c'] .tour-style .segmented button {
   border: 1px solid var(--tour-line);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--dz-light-2);
   font: 400 14px / 1 var(--f-text);
 }
@@ -440,7 +440,7 @@ html[data-design='c'] .tour-links {
 }
 html[data-design='c'] .tour-links .btn {
   border: 1px solid var(--tour-line);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--dz-light);
 }
 html[data-design='c'] .tour-panel {
@@ -503,7 +503,7 @@ html[data-design='c'] .picker-head .eyebrow {
 }
 html[data-design='c'] .close-btn,
 html[data-design='c'] .arc-nav button {
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: none;
   box-shadow: inset 0 0 0 1px rgba(241, 236, 228, 0.5);
   color: var(--dz-light);
@@ -662,7 +662,7 @@ html[data-design='c'] .snap-count {
     font: 500 12px / 16px var(--dz-mono);
   }
   html[data-design='c'] .tour[data-frame] .picker .btn-primary {
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     background: var(--dz-light);
     color: var(--dz-night);
   }
@@ -738,7 +738,7 @@ html[data-design='c'] .summary .btn-primary {
    blur behind a clean edge), hairlines instead of boxes, calm spacing. The serif speaks (names, titles), the sans
    serves (labels, numbers: tabular figures, a little air between the letters). Overrides the rules above. */
 html[data-design='c'] {
-  --dz-brass: #d6b882;
+  --dz-brass: var(--brass);
   --dz-hair: rgba(241, 236, 228, 0.1);
   --dz-glass: rgba(20, 18, 16, 0.4);
   --dz-glass-hi: rgba(20, 18, 16, 0.6);
@@ -991,7 +991,7 @@ html[data-design='c'] .arc-card .num-tag {
   html[data-design='c'] .tour .picker .picker-info {
     margin: 0 var(--s-5) var(--s-5) 0;
     padding: 20px 22px;
-    border-radius: 22px;
+    border-radius: var(--r-sheet);
     background: var(--dz-glass);
     -webkit-backdrop-filter: var(--dz-blur);
     backdrop-filter: var(--dz-blur);
@@ -1015,7 +1015,7 @@ html[data-design='c'] .arc-card .num-tag {
       0 1px 4px rgba(0, 0, 0, 0.35);
   }
   html[data-design='c'] .tour-tile .pic {
-    border-radius: 14px;
+    border-radius: var(--r-card);
     background: rgba(241, 236, 228, 0.05);
     box-shadow: inset 0 0 0 1px rgba(241, 236, 228, 0.08);
   }
@@ -1205,7 +1205,7 @@ html[data-design='c'] .tour-spot:focus-visible .mark {
 }
 html[data-design='c'] .tour-spot .tag {
   padding: 8px 14px 9px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--m10-glass-hi);
   -webkit-backdrop-filter: var(--m10-blur);
   backdrop-filter: var(--m10-blur);
@@ -1518,7 +1518,7 @@ html[data-design='c'] .tour-plan rect {
 
 /* ---------- the menu's panel: glass that rises from the corner; the rooms in a calm list ---------- */
 html[data-design='c'] .tour-more {
-  border-radius: 22px;
+  border-radius: var(--r-sheet);
   background: rgba(18, 16, 14, 0.62);
   -webkit-backdrop-filter: blur(28px) saturate(1.3);
   backdrop-filter: blur(28px) saturate(1.3);
@@ -1803,7 +1803,7 @@ html[data-design='c'] .arc.ring .ring-track {
     place-self: auto;
   }
   html[data-design='c'] .tour-more {
-    border-radius: 26px 26px 0 0;
+    border-radius: var(--r-sheet) var(--r-sheet) 0 0;
   }
   html[data-design='c'] .tour-door-act {
     justify-content: center;
@@ -1840,7 +1840,7 @@ html[data-design='c'] .tour-tile .pic[data-pic],
 html[data-design='c'] .tour[data-frame] .tour-tile .pic[data-pic] {
   position: relative;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: var(--r-card);
   background: radial-gradient(120% 120% at 34% 26%, #f7f0e6 0%, var(--m12-cream) 55%, #e9dfd1 100%);
   box-shadow:
     var(--m12-lift),
@@ -1881,7 +1881,7 @@ html[data-design='c'] .tour-tile:active .pic[data-pic] {
 html[data-design='c'] .slot-item .thumb[data-pic] {
   width: 64px;
   height: 64px;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: var(--m12-cream);
   box-shadow: inset 0 0 10px -4px var(--m12-cream-edge);
 }
@@ -1968,7 +1968,7 @@ html[data-design='c'] .tour-tile .pic .vn {
   margin-inline: auto;
   width: max-content;
   padding: 2px 7px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: rgba(36, 30, 24, 0.62);
   color: #f6ecd9;
   /* MOCK27 (QA debug low 2): 12 px at least on a phone (was 9.5) */
@@ -1987,7 +1987,7 @@ html[data-design='c'] .tour-style-btn {
   height: 52px;
   padding: 0 16px 0 14px;
   border: 0;
-  border-radius: 26px;
+  border-radius: var(--r-pill);
   background: var(--m10-glass);
   -webkit-backdrop-filter: var(--m10-blur);
   backdrop-filter: var(--m10-blur);
@@ -2051,7 +2051,7 @@ html[data-design='c'] .tour-styles {
   z-index: 7;
   width: min(320px, calc(100% - 32px));
   padding: 14px 8px 8px;
-  border-radius: 22px;
+  border-radius: var(--r-sheet);
   background: rgba(18, 16, 14, 0.72);
   -webkit-backdrop-filter: var(--m10-blur);
   backdrop-filter: var(--m10-blur);
@@ -2095,7 +2095,7 @@ html[data-design='c'] .tour-styles button {
   align-items: baseline;
   padding: 8px 14px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: none;
   color: var(--m10-fg);
   text-align: start;
@@ -2216,7 +2216,7 @@ html[data-design='c'] .tour-look .pr {
     width: fit-content;
     max-width: 100%;
     padding: 6px 12px 8px;
-    border-radius: 14px;
+    border-radius: var(--r-card);
     background: rgba(18, 16, 14, 0.72);
     text-shadow: none;
   }

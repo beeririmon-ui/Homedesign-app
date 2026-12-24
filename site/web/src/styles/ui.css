@@ -1,0 +1,1079 @@
+/* MOCK54 (2026-12-24, FB140: "הכפתורים והאייקונים והמודלים שצצים... סופר מעוצב, נקי ומעורר דופאמין"): the interface's one
+   language, for the night look the preview and the share build wear (design C). The written system is
+   docs/reviews/ui-polish-2026-12-24.md; the tokens are styles/system.css (--brass, --r-*, --el-*, --ic-*, --ctl*,
+   --d-pop-*, --d-reward, --e-settle). This sheet is the one place that says what a button, an icon and a pop-up are:
+
+     1  icons          one grid (24), one stroke, optical sizes
+     2  buttons        primary (one a screen) · secondary · quiet · chip · icon button; and their states
+     3  pop-ups        one shell: ground, edge, height off the ground, grabber, veil, the close control, the way in and out
+     4  feedback       every press answers within 80 ms; four earned rewards
+     5  the entry      the logo, "בחר סגנון עיצוב", the door's one action
+
+   It is loaded after the direction's own sheet (design/design.ts), and every selector starts at the page's root, said
+   three times over (`html[data-design='c']:root:root`), so that a family's one rule here outranks the older
+   per-control rules it replaces (design/c.css, c-shop.css, tour.css,
+   room-design/design-room.css) wherever they are still met. Only looks and answers: no layout of the tour, no flow.
+   Motion is transform (its `scale` and `translate` parts, which add to a control's own transform) and opacity only. */
+
+html[data-design='c']:root:root {
+  --dz-brass: var(--brass);
+  --ui-on-brass: #17150f;
+  --ui-hair: rgba(241, 236, 228, 0.16);
+  --ui-hair-2: rgba(241, 236, 228, 0.32);
+  --ui-fill: rgba(241, 236, 228, 0.08);
+  --ui-fill-2: rgba(241, 236, 228, 0.15);
+  --ui-glass: rgba(20, 18, 15, 0.66);
+  --ui-night: rgba(24, 22, 19, 0.97);
+  --ui-blur: blur(18px) saturate(1.25);
+  --ui-edge: inset 0 0 0 1px var(--ui-hair);
+  --ui-veil: rgba(10, 9, 8, 0.52);
+}
+
+/* ================= 1. icons ================= */
+/* The family is components/Icons.tsx: a grid of 24, a stroke of 1.6, round caps and joins. The sizes are optical: the
+   line an eye sees is 1.3 to 1.6 px at every size, so a small icon is drawn heavier and a large one lighter.
+     14  a mark on a dot (2.3)   16  beside a word (2)   20  in a control (1.6)   24  the control itself (1.6)
+     32  a thing's picture (1.2)   44  the gallery's tile (0.9) */
+html[data-design='c']:root:root :is(.dr-point, .dr-soon) svg.ic {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.3;
+}
+html[data-design='c']:root:root :is(.route-next .arr, .tour-fold .arr, .cd-qty, .qty, .dr-sum, .dr-width label) svg.ic {
+  width: 16px;
+  height: 16px;
+  stroke-width: var(--ic-small);
+}
+html[data-design='c']:root:root
+  :is(
+    .close-btn,
+    .arc-nav,
+    .bl-close,
+    .cd-close,
+    .psheet-close,
+    .tour-more-x,
+    .cart-bag,
+    .tour-zoom,
+    .gallery-btn,
+    .hs-chip,
+    #tour-enter .go,
+    .tour-room,
+    .cd-head h2,
+    .dr-forget,
+    .ic-drawn
+  )
+  svg.ic {
+  width: 20px;
+  height: 20px;
+  stroke-width: var(--ic-stroke);
+}
+html[data-design='c']:root:root :is(.dr-ic, .dr-second, .dr-go, .dr-ok, .dr-refs) svg.ic {
+  width: 24px;
+  height: 24px;
+  stroke-width: var(--ic-stroke);
+}
+html[data-design='c']:root:root :is(.dr-kind, .dr-shutter) svg.ic {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.2;
+}
+html[data-design='c']:root:root .dr-side-act > svg.ic {
+  stroke-width: 0.9;
+}
+/* the house's plan is a map, not an icon: its own grid (20), the family's line */
+html[data-design='c']:root:root .tour-plan rect {
+  stroke-width: 1.3;
+}
+
+/* ================= 2. buttons ================= */
+/* --- what every control shares: a pill, one face, and an answer to the press --- */
+html[data-design='c']:root:root
+  :is(
+    .btn,
+    .cd-pay,
+    .cd-full,
+    .bl-go,
+    .tour-add,
+    .tour-buylook,
+    .tour-area,
+    .tour-filling-go,
+    .tour-styles-all,
+    .choose-x,
+    .route-next,
+    .dr-go,
+    .dr-second,
+    .dr-sum,
+    .dr-act,
+    .dr-width,
+    .segmented button,
+    .opt-picker [role='radio'],
+    .opt-picker label
+  ) {
+  border-radius: var(--r-pill);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+/* the way back from a press, and a pointer's coming and going. Only for a control with no transition of its own: the
+   tour's corner (the menu, the way on, the close-up's buttons, the band's chips) and the room page come and go by
+   their own sheets' times, and this rule must not replace those; their press is answered at once, with no way to it */
+html[data-design='c']:root:root
+  :is(
+    .cd-pay,
+    .cd-full,
+    .bl-go,
+    .tour-add,
+    .tour-buylook,
+    .tour-filling-go,
+    .tour-styles-all,
+    .choose-x,
+    .tour-style-btn,
+    .bl-close,
+    .cd-close,
+    .psheet-close,
+    .tour-more-x,
+    .cd-qty button,
+    .qty button,
+    .gallery-btn,
+    .shop-tile,
+    .tour-room,
+    .tour-styles button
+  ) {
+  transition:
+    scale var(--d-swap) var(--e-approach),
+    background-color var(--d-ui-out) var(--e-standard),
+    color var(--d-ui-out) var(--e-standard),
+    box-shadow var(--d-ui-out) var(--e-standard),
+    opacity var(--d-ui-out) var(--e-standard);
+}
+/* the press: answered on the control itself, by its `scale` (it adds to whatever transform places the control). Where
+   the control's transition is this sheet's (above), the way to it takes 80 ms; elsewhere it is there at once. The room
+   page's controls, the way on and a product's tile answer by their own sheets (design-room.css, route.css, c.css) */
+html[data-design='c']:root:root
+  :is(.btn, .cd-pay, .cd-full, .bl-go, .tour-add, .tour-buylook, .tour-area, .tour-filling-go, .tour-styles-all, .choose-x, .segmented button):active:not(
+    :disabled,
+    [aria-disabled='true']
+  ) {
+  scale: 0.97;
+}
+html[data-design='c']:root:root
+  :is(
+    .tour-fold,
+    .tour-style-btn,
+    .tour-zoom,
+    .close-btn,
+    .arc-nav button,
+    .bl-close,
+    .cd-close,
+    .psheet-close,
+    .tour-more-x,
+    .cd-qty button,
+    .qty button,
+    .gallery-btn
+  ):active:not(:disabled) {
+  scale: 0.92;
+}
+html[data-design='c']:root:root :is(.tour-room, .tour-styles button, .shop-tile):active:not(:disabled) {
+  opacity: 0.72;
+}
+html[data-design='c']:root:root
+  :is(
+    .cd-pay,
+    .cd-full,
+    .bl-go,
+    .tour-add,
+    .tour-buylook,
+    .tour-filling-go,
+    .tour-styles-all,
+    .choose-x,
+    .tour-style-btn,
+    .bl-close,
+    .cd-close,
+    .psheet-close,
+    .tour-more-x,
+    .cd-qty button,
+    .qty button,
+    .gallery-btn,
+    .shop-tile,
+    .tour-room,
+    .tour-styles button
+  ):active {
+  transition-duration: var(--d-press);
+}
+html[data-design='c']:root:root
+  :is(.btn, .cd-pay, .cd-full, .bl-go, .tour-add, .dr-go, .dr-second):is(:disabled, [aria-disabled='true']):not([data-done], [aria-busy='true']) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* done: the control that was pressed says so itself, whole (never dimmed while the cart is still being written) */
+html[data-design='c']:root:root :is(.tour-add, .btn-primary)[data-done]:disabled {
+  opacity: 1;
+}
+
+/* --- primary: one a screen. Brass on the night and on a picture; ink on paper --- */
+html[data-design='c']:root:root :is(.tour, .picker, .cart-drawer, .buy-look, .dr, .dr-wheel) .btn-primary,
+html[data-design='c']:root:root .cd-pay,
+html[data-design='c']:root:root .bl-go,
+html[data-design='c']:root:root .dr-go,
+html[data-design='c']:root:root #tour-enter {
+  min-height: var(--ctl-l);
+  padding: 0 28px;
+  border: 0;
+  background: var(--brass);
+  color: var(--ui-on-brass);
+  box-shadow: none;
+  font: 600 16px / 1 var(--f-text);
+  backdrop-filter: none;
+}
+@media (hover: hover) {
+  html[data-design='c']:root:root :is(.tour, .picker, .cart-drawer, .buy-look, .dr, .dr-wheel) .btn-primary:hover:not(:disabled),
+  html[data-design='c']:root:root :is(.cd-pay, .bl-go, .dr-go, #tour-enter):hover:not(:disabled) {
+    background: var(--brass-up);
+    color: var(--ui-on-brass);
+  }
+}
+html[data-design='c']:root:root :is(.tour, .picker, .cart-drawer, .buy-look, .dr, .dr-wheel) .btn-primary:active:not(:disabled),
+html[data-design='c']:root:root :is(.cd-pay, .bl-go, .dr-go, #tour-enter):active:not(:disabled) {
+  background: var(--brass-down);
+}
+html[data-design='c']:root:root :is(.tour, .picker, .cart-drawer, .buy-look, .dr) :is(.btn-primary, .cd-pay, .bl-go, .dr-go):focus-visible {
+  outline: 2px solid var(--dz-light);
+  outline-offset: 3px;
+}
+/* on paper (the shop's pages, the product sheet, the room page's list): ink */
+html[data-design='c']:root:root
+  :is(main, .psheet-panel, .dr-sheet)
+  :is(.product, .page, .dr-total, .buy-bar, .summary, .waitlist-form, .checkout-form)
+  .btn-primary,
+html[data-design='c']:root:root .dr-sheet .btn-primary,
+html[data-design='c']:root:root .buy-bar .btn-primary {
+  min-height: var(--ctl-l);
+  padding: 0 28px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 16px / 1 var(--f-text);
+}
+@media (hover: hover) {
+  html[data-design='c']:root:root :is(.psheet-panel, .dr-sheet, .buy-bar, .page, .product) .btn-primary:hover:not(:disabled) {
+    background: #2b2820;
+  }
+}
+html[data-design='c']:root:root :is(.psheet-panel, .dr-sheet, .buy-bar, .page, .product) .btn-primary:active:not(:disabled) {
+  background: #000;
+}
+
+/* --- secondary: a hairline, the same height as what stands beside it --- */
+html[data-design='c']:root:root .cd-full,
+html[data-design='c']:root:root .tour-styles-all,
+html[data-design='c']:root:root .choose-x,
+html[data-design='c']:root:root .tour-filling-go,
+html[data-design='c']:root:root .tour .btn-ghost,
+html[data-design='c']:root:root .dr-second,
+html[data-design='c']:root:root .dr-sum {
+  min-height: var(--ctl);
+  border: 0;
+  background: var(--ui-fill);
+  box-shadow: var(--ui-edge);
+  color: var(--dz-light);
+  font: 500 15px / 1 var(--f-text);
+}
+@media (hover: hover) {
+  html[data-design='c']:root:root :is(.cd-full, .tour-styles-all, .choose-x, .tour-filling-go, .dr-second, .dr-sum):hover:not(:disabled),
+  html[data-design='c']:root:root .tour .btn-ghost:hover:not(:disabled) {
+    background: var(--ui-fill-2);
+    box-shadow: inset 0 0 0 1px var(--ui-hair-2);
+  }
+}
+html[data-design='c']:root:root :is(.cd-full, .tour-styles-all, .choose-x, .tour-filling-go, .dr-second, .dr-sum):active:not(:disabled),
+html[data-design='c']:root:root .tour .btn-ghost:active:not(:disabled) {
+  background: var(--ui-fill-2);
+}
+/* over a picture a secondary control stands on glass */
+html[data-design='c']:root:root .tour-walk-act #tour-skip,
+html[data-design='c']:root:root .dr-second,
+html[data-design='c']:root:root .dr-sum {
+  background: var(--ui-glass);
+  backdrop-filter: var(--ui-blur);
+  -webkit-backdrop-filter: var(--ui-blur);
+}
+html[data-design='c']:root:root .dr-second,
+html[data-design='c']:root:root .dr-sum {
+  min-height: var(--ctl-l);
+}
+html[data-design='c']:root:root .tour-walk-act #tour-skip {
+  min-width: 88px;
+  padding: 0 22px;
+}
+/* on paper */
+html[data-design='c']:root:root :is(main .page, main .product, .psheet-panel, .dr-sheet) .btn-ghost {
+  min-height: var(--ctl);
+  border: 0;
+  background: none;
+  box-shadow: inset 0 0 0 1px rgba(23, 21, 15, 0.3);
+  color: var(--ink);
+}
+@media (hover: hover) {
+  html[data-design='c']:root:root :is(main .page, main .product, .psheet-panel, .dr-sheet) .btn-ghost:hover {
+    background: rgba(23, 21, 15, 0.05);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+}
+
+/* --- the accent secondary: what buys. A brass line; brass all through once it is done --- */
+html[data-design='c']:root:root .tour-add,
+html[data-design='c']:root:root .tour-buylook {
+  border: 0;
+  background: rgba(216, 180, 122, 0.1);
+  box-shadow: inset 0 0 0 1px var(--brass);
+  color: var(--brass);
+  font: 600 14px / 1 var(--f-text);
+}
+html[data-design='c']:root:root .tour-add {
+  position: relative;
+  min-height: var(--ctl);
+  padding: 0 20px;
+  gap: 6px;
+}
+@media (hover: hover) {
+  html[data-design='c']:root:root :is(.tour-add, .tour-buylook):hover:not(:disabled, [data-done]) {
+    background: rgba(216, 180, 122, 0.2);
+  }
+}
+html[data-design='c']:root:root .tour-add[data-done] {
+  background: var(--brass);
+  color: var(--ui-on-brass);
+}
+html[data-design='c']:root:root .tour-add[data-closed] {
+  background: none;
+  box-shadow: var(--ui-edge);
+  color: var(--dz-light-2);
+}
+
+/* --- a chip: a quiet choice in a row. A wide screen and a phone on its side keep the band's own sizes (design/c-shop.css:
+       44 high, e2e/mock27 FB79). A phone held upright, where the band under the picture is low: 34 to the eye and 46 to
+       the finger. The larger target is that phone's only: on a wide screen it would reach over the picture's foot and
+       take the press of a product's mark there --- */
+html[data-design='c']:root:root .tour-row .tour-area,
+html[data-design='c']:root:root .tour-buylook {
+  position: relative;
+}
+@media (max-aspect-ratio: 11/10) {
+  html[data-design='c']:root:root .tour-row .tour-area,
+  html[data-design='c']:root:root .tour-buylook {
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  html[data-design='c']:root:root :is(.tour-row .tour-area, .tour-buylook)::after {
+    content: '';
+    position: absolute;
+    inset: -6px 0;
+  }
+}
+html[data-design='c']:root:root .tour-row .tour-area {
+  border: 0;
+  background: var(--ui-fill);
+  box-shadow: var(--ui-edge);
+  color: var(--dz-light);
+  font-weight: 500;
+}
+html[data-design='c']:root:root :is(.cd-remove, .dr-link)::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+html[data-design='c']:root:root .cd-remove,
+html[data-design='c']:root:root .dr-link {
+  position: relative;
+}
+/* a choice among a few (the shop's rooms, an option's values): the chosen one is filled */
+html[data-design='c']:root:root main .segmented button,
+html[data-design='c']:root:root .opt-picker :is([role='radio'], label) {
+  min-height: var(--ctl);
+}
+
+/* --- an icon button: a round of 44, the icon 20. Glass over a picture, a hairline on a ground --- */
+html[data-design='c']:root:root .close-btn,
+html[data-design='c']:root:root .arc-nav button,
+html[data-design='c']:root:root .bl-close,
+html[data-design='c']:root:root .cd-close,
+html[data-design='c']:root:root .psheet-close,
+html[data-design='c']:root:root .tour-more-x,
+html[data-design='c']:root:root .tour-zoom,
+html[data-design='c']:root:root .dr-ic,
+html[data-design='c']:root:root .gallery-btn {
+  flex: none;
+  width: var(--ctl);
+  height: var(--ctl);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ui-fill);
+  box-shadow: var(--ui-edge);
+  color: var(--dz-light);
+  cursor: pointer;
+}
+/* the icon in the round's middle. Never for a control its own sheet hides (the band's zoom is a phone's only:
+   styles/tour.css; a `hidden` one stays hidden): this rule says how a shown one is laid out, not whether it is shown */
+html[data-design='c']:root:root :is(.close-btn, .arc-nav button, .bl-close, .cd-close, .psheet-close, .tour-more-x, .dr-ic, .gallery-btn):not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+html[data-design='c']:root:root .picker .close-btn,
+html[data-design='c']:root:root .picker .arc-nav button,
+html[data-design='c']:root:root .tour-fold,
+html[data-design='c']:root:root .tour-style-btn,
+html[data-design='c']:root:root .route-next,
+html[data-design='c']:root:root .dr-ic {
+  background: var(--ui-glass);
+  box-shadow: var(--ui-edge);
+  backdrop-filter: var(--ui-blur);
+  -webkit-backdrop-filter: var(--ui-blur);
+  color: var(--dz-light);
+}
+@media (hover: hover) {
+  html[data-design='c']:root:root
+    :is(.close-btn, .arc-nav button, .bl-close, .cd-close, .tour-more-x, .tour-zoom, .dr-ic, .tour-fold, .tour-style-btn, .route-next):hover:not(:disabled) {
+    background: rgba(44, 40, 34, 0.78);
+    box-shadow: inset 0 0 0 1px var(--ui-hair-2);
+  }
+}
+html[data-design='c']:root:root .tour-fold[aria-expanded='true'],
+html[data-design='c']:root:root .tour-style-btn[aria-expanded='true'] {
+  background: rgba(44, 40, 34, 0.84);
+  box-shadow: inset 0 0 0 1px var(--brass);
+}
+/* the zoom of the tour's band stands at the picture's foot: an icon alone, with no ground of its own (nothing with a
+   ground may stand over the picture at rest: FB88, e2e/mock33); it fills under a pointer and under a press */
+html[data-design='c']:root:root .tour .tour-zoom {
+  background: none;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  html[data-design='c']:root:root .tour .tour-zoom:hover:not(:disabled) {
+    background: var(--ui-fill-2);
+    box-shadow: none;
+  }
+}
+/* on paper */
+html[data-design='c']:root:root .psheet-close,
+html[data-design='c']:root:root .dr-sheet .dr-ic,
+html[data-design='c']:root:root main .gallery-btn {
+  background: rgba(23, 21, 15, 0.06);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--ink);
+}
+@media (hover: hover) {
+  html[data-design='c']:root:root :is(.psheet-close, .dr-sheet .dr-ic, main .gallery-btn):hover {
+    background: rgba(23, 21, 15, 0.12);
+  }
+}
+html[data-design='c']:root:root .psheet-close:focus-visible {
+  outline-offset: 2px;
+}
+
+/* --- the three of the tour's corner: one family (the menu, the style, the way on) --- */
+html[data-design='c']:root:root .tour-style-btn {
+  border-radius: var(--r-pill);
+}
+html[data-design='c']:root:root .route-next .arr {
+  background: var(--brass);
+  color: var(--ui-on-brass);
+}
+/* a stepper: one pill, two rounds in it */
+html[data-design='c']:root:root .cd-qty {
+  border-radius: var(--r-pill);
+  box-shadow: var(--ui-edge);
+  border: 0;
+}
+html[data-design='c']:root:root .cd-qty button:not([hidden]) {
+  display: grid;
+  place-items: center;
+  width: var(--ctl);
+  height: 40px;
+  border-radius: var(--r-pill);
+}
+@media (hover: hover) {
+  html[data-design='c']:root:root .cd-qty button:hover:not(:disabled) {
+    background: var(--ui-fill-2);
+  }
+}
+html[data-design='c']:root:root main .qty,
+html[data-design='c']:root:root .psheet-panel .qty {
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+html[data-design='c']:root:root :is(main, .psheet-panel) .qty button:not([hidden]) {
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+}
+html[data-design='c']:root:root .dr .dr-widths button {
+  border-radius: var(--r-card);
+}
+/* cards on paper: an option with words of its own, a field */
+html[data-design='c']:root:root :is(main, .psheet-panel) :is(.pack-option, .checkout-entry label, .entry-option) {
+  border-radius: var(--r-card);
+}
+html[data-design='c']:root:root :is(main, .psheet-panel) :is(input:not([type='radio'], [type='checkbox']), select, textarea) {
+  border-radius: var(--r-card);
+}
+
+/* --- over a photograph a focus ring is doubled: light inside, night outside (3:1 on any part of a picture) --- */
+html[data-design='c']:root:root
+  :is(
+    #tour-enter,
+    .tour-style-btn,
+    .tour-fold,
+    .route-next,
+    .picker .close-btn,
+    .picker .arc-nav button,
+    .tour-walk-act #tour-skip,
+    .dr-ic,
+    .dr-second,
+    .dr-sum,
+    .dr-go
+  ):focus-visible {
+  outline: 2px solid var(--dz-light);
+  outline-offset: 2px;
+  box-shadow:
+    var(--ui-edge),
+    0 0 0 6px rgba(18, 17, 15, 0.72);
+}
+
+/* ================= 3. pop-ups ================= */
+/* --- the shell: a ground, a hairline edge, one height off the ground, one radius --- */
+html[data-design='c']:root:root .bl-panel,
+html[data-design='c']:root:root .cd-panel,
+html[data-design='c']:root:root .tour-styles,
+html[data-design='c']:root:root .tour-more,
+html[data-design='c']:root:root .add-result,
+html[data-design='c']:root:root .dr-aside-more,
+html[data-design='c']:root:root .live-region .toast {
+  color: var(--dz-light);
+  box-shadow: var(--ui-edge), var(--el-3);
+}
+/* small ones are glass (they stay legible: a dense ground under a blur); a large one is the night itself */
+html[data-design='c']:root:root .tour-styles,
+html[data-design='c']:root:root .tour-more,
+html[data-design='c']:root:root .add-result,
+html[data-design='c']:root:root .dr-aside-more,
+html[data-design='c']:root:root .live-region .toast {
+  background: rgba(22, 20, 17, 0.8);
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+}
+html[data-design='c']:root:root .bl-panel,
+html[data-design='c']:root:root .cd-panel {
+  background: var(--ui-night);
+}
+html[data-design='c']:root:root .psheet-panel,
+html[data-design='c']:root:root .dr-sheet {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--el-3);
+}
+html[data-design='c']:root:root .tour-styles,
+html[data-design='c']:root:root .add-result,
+html[data-design='c']:root:root .dr-aside-more {
+  border-radius: var(--r-sheet);
+}
+/* a sheet from the foot of a phone: round at its head only; a wide screen's stands free */
+html[data-design='c']:root:root .bl-panel,
+html[data-design='c']:root:root .psheet-panel,
+html[data-design='c']:root:root .dr-sheet,
+html[data-design='c']:root:root .tour-more {
+  border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+}
+@media (min-width: 720px) {
+  html[data-design='c']:root:root .bl-panel,
+  html[data-design='c']:root:root .psheet-panel {
+    border-radius: var(--r-sheet);
+  }
+}
+@media (min-aspect-ratio: 11/10) {
+  html[data-design='c']:root:root .tour-more {
+    border-radius: var(--r-sheet);
+  }
+}
+/* a drawer that stands on the screen's edge is square there, and round where it faces the page */
+@media (min-width: 720px) {
+  html[data-design='c']:root:root .cd-panel {
+    border-start-start-radius: var(--r-sheet);
+    border-end-start-radius: var(--r-sheet);
+  }
+}
+/* --- the veil: one shade, never a blur --- */
+html[data-design='c']:root:root .bl-veil,
+html[data-design='c']:root:root .cd-veil,
+html[data-design='c']:root:root .psheet-veil,
+html[data-design='c']:root:root .dr-veil {
+  background: var(--ui-veil);
+}
+/* --- the grabber of a phone's sheet: one size, one place --- */
+html[data-design='c']:root:root .psheet-handle,
+html[data-design='c']:root:root .dr-grip,
+html[data-design='c']:root:root .tour-more-head .grip,
+html[data-design='c']:root:root .bl-panel::before {
+  width: 36px;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: rgba(23, 21, 15, 0.22);
+}
+html[data-design='c']:root:root .tour-more-head .grip {
+  background: var(--ui-hair-2);
+}
+html[data-design='c']:root:root .bl-panel::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: calc(50% - 18px);
+  background: var(--ui-hair-2);
+}
+@media (min-width: 700px) {
+  html[data-design='c']:root:root .bl-panel::before {
+    content: none;
+  }
+}
+html[data-design='c']:root:root .bl-panel {
+  padding-top: 26px;
+}
+@media (min-width: 720px) {
+  html[data-design='c']:root:root .psheet-handle {
+    display: none;
+  }
+  html[data-design='c']:root:root .bl-panel {
+    padding-top: 18px;
+  }
+}
+/* --- the close control: an icon button at the head's end (the left of a Hebrew page), 12 from the edges --- */
+html[data-design='c']:root:root .psheet-head {
+  height: 56px;
+}
+/* the small numbers and notes of a pop-up read on its glass (4.5:1 over any part of a picture) */
+html[data-design='c']:root:root .tour-styles .n,
+html[data-design='c']:root:root .cart-drawer :is(.to-confirm, .cd-note) {
+  color: var(--dz-light-2);
+}
+html[data-design='c']:root:root .cd-head {
+  padding: 12px 20px 12px 12px;
+}
+/* --- the way in and out. A sheet that stands on an edge comes to rest (no pass over its mark: it would leave its
+       edge); one that floats settles --- */
+html[data-design='c']:root:root .cd-panel {
+  transition: transform var(--d-pop-out) var(--e-ui-out);
+}
+html[data-design='c']:root:root .cart-drawer[data-open] .cd-panel {
+  transition: transform var(--d-pop-in) var(--e-approach);
+}
+html[data-design='c']:root:root .cd-veil {
+  transition: opacity var(--d-ui-in) var(--e-standard);
+}
+html[data-design='c']:root:root .cart-drawer {
+  transition: visibility 0s linear var(--d-pop-out);
+}
+html[data-design='c']:root:root .cart-drawer[data-open] {
+  transition: none;
+}
+/* --- the toast: a capsule in the bar's own height, at the page's start: never over the picture, never over a control;
+       the bag at the bar's other end stays in view, and its count ticks --- */
+html[data-design='c']:root:root .add-result {
+  inset-inline: 10px auto;
+  top: max(6px, env(safe-area-inset-top));
+  bottom: auto;
+  margin: 0;
+  width: fit-content;
+  max-width: min(400px, calc(100% - 116px));
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 12px;
+  padding: 10px 18px 10px 14px;
+  border: 0;
+  font: 400 13px / 1.35 var(--f-text);
+}
+/* a phone: the bar's whole width, two short lines */
+@media (max-width: 719.98px) {
+  html[data-design='c']:root:root .add-result {
+    inset-inline: 8px;
+    width: auto;
+    max-width: none;
+  }
+}
+html[data-design='c']:root:root body:has(.dr) .add-result {
+  inset-inline: 0;
+  margin-inline: auto;
+  max-width: min(400px, calc(100% - 32px));
+}
+html[data-design='c']:root:root .add-result strong {
+  font: 600 15px / 1.2 var(--f-text);
+}
+html[data-design='c']:root:root .add-result span:not(.ic-drawn) {
+  grid-column: 2;
+  color: var(--dz-light-2);
+}
+html[data-design='c']:root:root .add-result .ar-mark {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brass);
+  color: var(--ui-on-brass);
+}
+html[data-design='c']:root:root .add-result[data-kind='price_changed'],
+html[data-design='c']:root:root .add-result[data-kind='unavailable'] {
+  border: 0;
+}
+html[data-design='c']:root:root .add-result[data-kind='unavailable'] {
+  grid-template-columns: minmax(0, 1fr);
+  box-shadow:
+    inset 3px 0 0 #e08a78,
+    var(--ui-edge),
+    var(--el-3);
+}
+html[data-design='c']:root:root .add-result[data-kind='unavailable'] span {
+  grid-column: 1;
+}
+/* one toast at a time: the words a screen reader hears stay; the second pill does not stand under the first */
+html[data-design='c']:root:root body:has(.add-result) .live-region .toast {
+  opacity: 0;
+}
+html[data-design='c']:root:root .live-region .toast {
+  border-radius: var(--r-sheet);
+  font: 500 14px / 1.2 var(--f-text);
+}
+
+/* ================= 4. feedback and rewards ================= */
+html[data-design='c']:root:root .ic-drawn {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: middle;
+}
+html[data-design='c']:root:root :is(.tour-add, .btn-primary) .ic-drawn {
+  margin-inline-end: 8px;
+}
+html[data-design='c']:root:root .btn-primary[data-done] {
+  gap: 0;
+}
+/* the wheel: the option that stands in the middle is told by a brass line round it */
+html[data-design='c']:root:root .arc.ring .arc-card[aria-checked='true'] .disc {
+  box-shadow:
+    0 0 0 1.5px var(--brass),
+    0 14px 36px -14px rgba(0, 0, 0, 0.7);
+}
+html[data-design='c']:root:root #tour-enter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+html[data-design='c']:root:root #tour-enter {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* a floating pop-up settles into its place */
+  html[data-design='c']:root:root .add-result {
+    animation: ui-drop var(--d-pop-in) var(--e-settle) backwards;
+  }
+  html[data-design='c']:root:root .live-region .toast {
+    animation: ui-rise var(--d-pop-in) var(--e-settle) backwards;
+  }
+  @media (min-width: 720px) {
+    html[data-design='c']:root:root .psheet-panel,
+    html[data-design='c']:root:root .bl-panel {
+      animation: ui-rise var(--d-pop-in) var(--e-settle) backwards;
+    }
+  }
+  @media (max-width: 719.98px) {
+    html[data-design='c']:root:root .psheet-panel,
+    html[data-design='c']:root:root .bl-panel {
+      animation: ui-sheet var(--d-pop-in) var(--e-approach) backwards;
+    }
+  }
+  html[data-design='c']:root:root .dr-sheet {
+    animation: ui-sheet var(--d-pop-in) var(--e-approach) backwards;
+  }
+  html[data-design='c']:root:root .bl-veil,
+  html[data-design='c']:root:root .psheet-veil {
+    animation: ui-fade var(--d-ui-in) var(--e-standard) backwards;
+  }
+  /* reward 1, added to the cart: the check is drawn, the button fills, the bag's count ticks */
+  html[data-design='c']:root:root :is([data-done], .add-result, .hs[aria-busy='true']) .ic-drawn {
+    animation: ui-draw-a var(--d-reward) var(--e-approach) backwards;
+  }
+  html[data-design='c']:root:root :is([data-done], .add-result, .hs[aria-busy='true']) .ic-drawn > svg {
+    animation: ui-draw-b var(--d-reward) var(--e-approach) backwards;
+  }
+  html[data-design='c']:root:root .add-result .ar-mark {
+    animation: ui-pop var(--d-reward) var(--e-settle) backwards;
+  }
+  html[data-design='c']:root:root :is(.tour-add, .btn-primary)[data-done] {
+    animation: ui-pop var(--d-reward) var(--e-settle);
+  }
+  html[data-design='c']:root:root .cart-bag .cart-count:not([data-n='0']) {
+    animation: ui-tick var(--d-reward) var(--e-settle);
+  }
+  html[data-design='c']:root:root :is(#tour-enter, .bl-go, .cd-pay, .btn-primary)[aria-busy='true']::after {
+    animation: ui-busy 800ms var(--e-standard) infinite alternate;
+  }
+  /* reward 2, an option of the wheel lands in the middle: its line opens once round it */
+  html[data-design='c']:root:root .arc.ring .arc-card[aria-checked='true'] .disc {
+    animation: ui-ring var(--d-reward) var(--e-settle);
+  }
+  /* reward 3, a style chosen at the entry: its mark fills and its check is drawn (below, the entry) */
+  /* the door's one action: a soft light passes over it once, when it has come */
+  html[data-design='c']:root:root #tour-enter::before {
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 70%);
+    translate: -120% 0;
+    animation: ui-sweep var(--d-sweep) var(--e-standard) 1400ms 1 backwards;
+  }
+  html[data-design='c']:root:root[data-intro] #tour-enter::before {
+    animation: none;
+  }
+  html[data-design='c']:root:root .tour-door-act #tour-enter .go {
+    animation: ui-nudge 2600ms var(--e-standard) 2600ms 2;
+  }
+}
+
+/* ================= 5. the entry ================= */
+/* --- the logo first, alone: the step's words wait for it, then come in order (the title, the line, each house) --- */
+html[data-design='c']:root:root[data-intro] .choose-head > *,
+html[data-design='c']:root:root[data-intro] .hs-cap,
+html[data-design='c']:root:root[data-intro] .hs-chip {
+  opacity: 0;
+  translate: 0 10px;
+  transition: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-design='c']:root:root .choose-head > :is(h1, p) {
+    transition:
+      opacity var(--d-paper-in) var(--e-approach),
+      translate var(--d-paper-in) var(--e-approach);
+  }
+  html[data-design='c']:root:root .choose-head > p {
+    transition-delay: 90ms;
+  }
+}
+html[data-design='c']:root:root .choose .choose-head p {
+  max-width: 30em;
+  color: #d9d2c6;
+}
+html[data-design='c']:root:root .choose .choose-x {
+  padding: 0 20px;
+}
+/* --- a house's mark: the way in. A phone shows it on every window; a wide screen on the open door --- */
+html[data-design='c']:root:root .hs-chip {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border-radius: 50%;
+  background: rgba(20, 18, 15, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(244, 239, 231, 0.5);
+  color: var(--light);
+  /* with less motion asked for, the mark only fades (e2e/mock48: nothing of the step moves or changes tone on the way) */
+  transition: opacity var(--d-ui-in) linear;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-design='c']:root:root .hs-chip {
+    transition:
+      opacity var(--d-paper-in) var(--e-approach) calc(120ms + var(--i) * 70ms),
+      translate var(--d-paper-in) var(--e-approach) calc(120ms + var(--i) * 70ms),
+      scale var(--d-swap) var(--e-approach),
+      background-color var(--d-ui-out) var(--e-standard),
+      color var(--d-ui-out) var(--e-standard);
+  }
+  html[data-design='c']:root:root .hs:active .hs-chip {
+    transition-duration: var(--d-press);
+  }
+}
+html[data-design='c']:root:root .hs:active .hs-chip,
+html[data-design='c']:root:root .hs[aria-busy='true'] .hs-chip {
+  background: var(--brass);
+  box-shadow: none;
+  color: var(--ui-on-brass);
+}
+html[data-design='c']:root:root .hs:active .hs-chip {
+  scale: 0.9;
+}
+html[data-design='c']:root:root .hs:active .hs-in::after {
+  opacity: 0.26;
+  transition-duration: var(--d-press);
+}
+html[data-design='c']:root:root .choose[data-chosen] .hs:not([aria-busy='true']) .hs-chip {
+  opacity: 0;
+}
+@media (max-aspect-ratio: 11/10) {
+  /* the windows' words leave room for the mark */
+  html[data-design='c']:root:root .hs-cap {
+    padding-inline-end: 68px;
+  }
+  html[data-design='c']:root:root .hs[aria-busy='true'] .hs-go i {
+    display: none;
+  }
+}
+@media (min-aspect-ratio: 11/10) {
+  html[data-design='c']:root:root .hs-chip {
+    left: auto;
+    right: clamp(12px, 1.3vw, 22px);
+    top: auto;
+    bottom: clamp(20px, 3.4vh, 34px);
+    margin: 0;
+    opacity: 0;
+  }
+  /* the open door's "כניסה לבית" is its action: the mark in brass, the words beside it */
+  html[data-design='c']:root:root .hs[data-on] .hs-chip {
+    opacity: 1;
+    background: var(--brass);
+    box-shadow: none;
+    color: var(--ui-on-brass);
+    transition-delay: 180ms, 180ms, 0s, 0s, 0s;
+  }
+  html[data-design='c']:root:root[data-intro] .hs[data-on] .hs-chip {
+    opacity: 0;
+  }
+  html[data-design='c']:root:root .hs-go {
+    min-height: 40px;
+    padding-inline-start: 52px;
+    font-weight: 600;
+  }
+  html[data-design='c']:root:root .hs-go i {
+    display: none;
+  }
+  html[data-design='c']:root:root .hs[aria-busy='true'] .hs-go i {
+    display: block;
+  }
+}
+@media (hover: hover) and (min-aspect-ratio: 11/10) {
+  html[data-design='c']:root:root .hs[data-on]:hover .hs-chip {
+    background: var(--brass-up);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-design='c']:root:root .hs[aria-busy='true'] .hs-chip {
+    animation: ui-pop var(--d-reward) var(--e-settle);
+  }
+}
+/* --- the door: one action, unmistakable. Brass, large, its arrow in a round of its own; the rest is quiet --- */
+html[data-design='c']:root:root .tour-door-act #tour-enter {
+  min-width: min(232px, 68vw);
+  min-height: 58px;
+  padding: 0 62px;
+  justify-content: center;
+  box-shadow: var(--el-2);
+  font: 600 18px / 1 var(--f-text);
+}
+html[data-design='c']:root:root #tour-enter .go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ui-on-brass);
+  color: var(--brass);
+}
+/* the word stands in the middle of the pill; the arrow's round at its end */
+html[data-design='c']:root:root .tour-door-act #tour-enter .go {
+  position: absolute;
+  inset-inline-end: 9px;
+  top: 9px;
+}
+/* a press before the room is ready waits, and a line under the word says so */
+html[data-design='c']:root:root :is(#tour-enter, .bl-go, .cd-pay, .btn-primary)[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 30% 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.55;
+}
+html[data-design='c']:root:root :is(.bl-go, .cd-pay, .btn-primary)[aria-busy='true'] {
+  position: relative;
+}
+html[data-design='c']:root:root #tour-enter[aria-busy='true'] .go {
+  opacity: 0.6;
+}
+html[data-design='c']:root:root .tour-cue {
+  opacity: 0.85;
+}
+
+@keyframes ui-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ui-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.985;
+  }
+}
+@keyframes ui-drop {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+    scale: 0.97;
+  }
+}
+@keyframes ui-sheet {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes ui-pop {
+  from {
+    scale: 0.92;
+  }
+}
+@keyframes ui-tick {
+  from {
+    scale: 1.5;
+  }
+}
+@keyframes ui-ring {
+  from {
+    scale: 0.94;
+  }
+}
+@keyframes ui-draw-a {
+  from {
+    translate: -100% 0;
+  }
+}
+@keyframes ui-draw-b {
+  from {
+    translate: 100% 0;
+  }
+}
+@keyframes ui-sweep {
+  to {
+    translate: 120% 0;
+  }
+}
+@keyframes ui-busy {
+  from {
+    scale: 0.25 1;
+  }
+}
+@keyframes ui-nudge {
+  50% {
+    translate: -4px 0;
+  }
+}

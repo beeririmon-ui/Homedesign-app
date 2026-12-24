@@ -15,6 +15,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { prefersReducedMotion } from '../motion';
 import { IconClose, IconLeft, IconRight } from './Icons';
+import { buzz } from '../room-design/feel';
 import { RingPhysics, cardPose, ringGeom, ringIndex, type RingGeom } from './ring-wheel';
 import { wheelCountHe } from '../set-copy';
 import type { WheelProps } from './VariantWheel';
@@ -125,6 +126,8 @@ export function RingWheel({ house, slot, initial, onPreview, onChoose, onCancel,
       physics.current.goTo(k);
       run();
     }
+    // MOCK54: the turn is felt where the phone can (and never by whoever asked for less motion: room-design/feel.ts)
+    if (k !== indexRef.current) buzz(6);
     setIndex(k);
     rest(k);
     if (focus) cards.current[k]?.focus({ preventScroll: true });

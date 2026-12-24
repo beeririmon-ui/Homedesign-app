@@ -28,7 +28,7 @@ import { prefersReducedMotion, timeScale } from '../motion';
 import { MEDIA_BASE } from '../media';
 import { announce } from '../state/ui';
 import { NOT_FOR_SALE_HE } from '../set-copy';
-import { IconDoor } from '../components/Icons';
+import { IconClose, IconDoor, IconOnward, IconUp, IconWhole, IconZoomIn } from '../components/Icons';
 import { Price } from '../components/Media';
 import type { VariantWheel as WheelComponent } from '../components/VariantWheel';
 import { Waitlist } from '../components/Waitlist';
@@ -532,21 +532,8 @@ const AT: Record<GroupId, At> = {
   boy: 'boy',
   girl: 'girl',
 };
-const IconZoom = ({ out }: { out: boolean }) => (
-  <svg
-    viewBox="0 0 24 24"
-    width="22"
-    height="22"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.7"
-    stroke-linecap="round"
-    aria-hidden="true"
-    focusable="false"
-  >
-    {out ? <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /> : <path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20M8 10.5h5M10.5 8v5" />}
-  </svg>
-);
+/** MOCK54: the family's icons (components/Icons.tsx) */
+const IconZoom = ({ out }: { out: boolean }) => (out ? <IconWhole /> : <IconZoomIn />);
 type Eye = HouseId | 'rotate';
 /** the house's name beside the window (the designer's words); the style's own short name is the shop's (tour.name_he) */
 const HOUSE_HE: Record<HouseId, string> = { [WM]: 'הבית המודרני החם', [NORDIC]: 'הבית הנורדי' };
@@ -4384,6 +4371,10 @@ export function TourPage() {
                   aria-busy={busy || (waiting && !warm) ? 'true' : undefined}
                 >
                   היכנסו
+                  {/* MOCK54: the one action of the door says where it leads */}
+                  <span class="go" aria-hidden="true">
+                    <IconOnward />
+                  </span>
                 </button>
                 {/* MOCK10: the scroll cue — a hairline that draws itself down, and a word; the scroll goes in too */}
                 <span class="tour-cue" aria-hidden="true">
@@ -4461,19 +4452,9 @@ export function TourPage() {
               <PlanIcon at={phase === 'door' || atEntry ? 'entry' : AT[group]} />
               <span class="long">המשך הסיור</span>
               <span class="short">הסיור</span>
-              <svg
-                class="arr"
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="M6 14l6-6 6 6" />
-              </svg>
+              <span class="arr" aria-hidden="true">
+                <IconUp />
+              </span>
             </button>
           </div>
 
@@ -4492,8 +4473,9 @@ export function TourPage() {
           >
             <div class="tour-more-head">
               <span class="grip" aria-hidden="true" />
-              <button type="button" class="tour-more-x" onClick={() => void setMore(false)}>
-                סגירה
+              {/* MOCK54: a pop-up's close is the one icon button, at the head's end; its name is said, not written */}
+              <button type="button" class="tour-more-x" aria-label="סגירה" onClick={() => void setMore(false)}>
+                <IconClose />
               </button>
             </div>
             {/* a button per room (TOUR1): the door and the living room are here; a room that is not built yet says so */}

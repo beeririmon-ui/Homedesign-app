@@ -9,6 +9,8 @@
  * What an option sells is the shop's own record (web/src/catalog.ts, with the tour's products: MOCK33 FB97.1): a line
  * the shop cannot sell (no product, no price, out of stock) is left out with its reason, never added at a made-up price.
  */
+import { buzz } from '../room-design/feel';
+import { IconCheckDrawn, IconClose } from '../components/Icons';
 import { useEffect, useState } from 'preact/hooks';
 import { formatIls } from '@hd/shared/money';
 import { product, shopExtraReady } from '../catalog';
@@ -51,6 +53,7 @@ export function buyLine(frame: string, s: TourSlot, o: TourOption): BuyLine {
 }
 
 const add = async (items: BuyItem[]): Promise<boolean> => {
+  buzz();
   let ok = true;
   for (const x of items) ok = (await addToCart(x.variant, x.name)) && ok;
   return ok;
@@ -71,7 +74,9 @@ export function AddToCart({ frame, s, o }: { frame: string; s: TourSlot; o: Tour
   const done =
     line.items.every((x) => justAdded.value === `${x.variant}:set`) || (line.items.length > 1 && justAdded.value === `${line.items.at(-1)!.variant}:set`);
   return (
-    <button type="button" class="tour-add" data-add={s.id} disabled={cartBusy.value} onClick={() => void add(line.items)}>
+    <button type="button" class="tour-add" data-add={s.id} data-done={done ? '' : undefined} disabled={cartBusy.value} onClick={() => void add(line.items)}>
+      {/* MOCK54: the press is answered on the button itself: a drawn check, then the words */}
+      {done ? <IconCheckDrawn /> : null}
       {done ? 'נוסף לסל' : 'הוספה לסל'}
     </button>
   );
@@ -126,11 +131,13 @@ export function BuyLook({
         <div class="bl-head">
           <h2 id="bl-title">קנה את כל המראה</h2>
           <button type="button" class="bl-close" aria-label="סגירה" onClick={onClose}>
-            ✕
+            <IconClose />
           </button>
         </div>
         <p class="bl-sub">{`${sold.length} מוצרים, כל אחד בגרסה שבחרתם בגלגל`}</p>
-        <ul class="bl-lines">
+        {/* MOCK54: a list that scrolls is reached by the keyboard too */}
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+        <ul class="bl-lines" tabIndex={0} aria-label="המוצרים במראה">
           {sold.map((l) => (
             <li key={l.slot} data-slot={l.slot}>
               <ProductThumb id={l.items[0]!.product} class="bl-thumb" />
@@ -153,7 +160,7 @@ export function BuyLook({
           {SHARE ? (
             <span class="bl-closed">{SHOP_SOON_HE}</span>
           ) : (
-            <button type="button" class="bl-go" disabled={busy || !sold.length} onClick={() => void all()}>
+            <button type="button" class="bl-go" disabled={busy || !sold.length} aria-busy={busy ? 'true' : undefined} onClick={() => void all()}>
               {busy ? 'מוסיפים…' : 'הוספת הכול לסל'}
             </button>
           )}

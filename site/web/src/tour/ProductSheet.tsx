@@ -13,6 +13,7 @@
  *    wheel's.
  * The page's code is a chunk of its own, fetched when the sheet first opens: nothing of it is in the room's first load.
  */
+import { IconClose } from '../components/Icons';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentType } from 'preact';
 import { memoryState } from '../router';
@@ -169,7 +170,7 @@ export function ProductSheet({
         <div class="psheet-head">
           <span class="psheet-handle" aria-hidden="true" />
           <button type="button" class="psheet-close" aria-label="סגירת דף המוצר" onClick={close}>
-            <span aria-hidden="true">×</span>
+            <IconClose />
           </button>
         </div>
         <div class="psheet-body">

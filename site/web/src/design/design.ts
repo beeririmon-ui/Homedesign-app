@@ -46,7 +46,8 @@ const SHARE_ONLY_C = typeof __SHARE__ !== 'undefined' && __SHARE__;
 const sheets: Record<Design, () => Promise<unknown>> = {
   a: () => (SHARE_ONLY_C ? Promise.resolve() : import('./a.css')),
   b: () => (SHARE_ONLY_C ? Promise.resolve() : import('./b.css')),
-  c: () => import('./c.css'),
+  // MOCK54 (FB140): the interface's one language (buttons, icons, pop-ups) comes with the direction, after its sheet
+  c: () => import('./c.css').then(() => import('../styles/ui.css')),
 };
 
 /**

@@ -1,3 +1,4 @@
+import { IconCheckDrawn, IconMinus, IconPlus } from '../components/Icons';
 import { shopPath } from '@hd/shared/product-url';
 import { setPieces } from '@hd/shared/set-parts';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
@@ -364,16 +365,23 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
             <div class="buy-row" ref={buy}>
               <div class="qty" role="group" aria-label="כמות">
                 <button type="button" onClick={() => setQty(Math.min(20, qty + 1))} aria-label="הגדלת הכמות">
-                  +
+                  <IconPlus />
                 </button>
                 <output aria-live="polite" aria-label={`כמות: ${qty}`}>
                   {qty}
                 </output>
                 <button type="button" onClick={() => setQty(Math.max(1, qty - 1))} aria-label="הקטנת הכמות" disabled={qty === 1}>
-                  −
+                  <IconMinus />
                 </button>
               </div>
-              <button type="button" class="btn btn-primary" disabled={cartBusy.value || !v.available} onClick={add}>
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-done={added && v.available ? '' : undefined}
+                disabled={cartBusy.value || !v.available}
+                onClick={add}
+              >
+                {added && v.available ? <IconCheckDrawn /> : null}
                 {!v.available ? 'אזל אצל הספק' : added ? 'נוסף לסל' : 'הוספה לסל'}
               </button>
               {toRoom}
@@ -412,7 +420,8 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
       {!SHARE && p.availability.status === 'available' && v.available ? (
         <div class="buy-bar" hidden={!barOn}>
           <Price class="price-big" agorot={price} />
-          <button type="button" class="btn btn-primary" disabled={cartBusy.value} onClick={add}>
+          <button type="button" class="btn btn-primary" data-done={added ? '' : undefined} disabled={cartBusy.value} onClick={add}>
+            {added ? <IconCheckDrawn /> : null}
             {added ? 'נוסף לסל' : 'הוספה לסל'}
           </button>
         </div>

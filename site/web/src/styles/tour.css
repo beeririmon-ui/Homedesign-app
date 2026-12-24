@@ -141,7 +141,7 @@ section.stage.tour {
   min-width: 44px;
   padding: 0 var(--s-3);
   border: 1px solid rgb(255 255 255 / 0.28);
-  border-radius: 22px;
+  border-radius: var(--r-sheet);
   background: rgb(28 24 20 / 0.78);
   color: #fff;
   font: 600 14px/1 var(--f-text);
@@ -484,7 +484,7 @@ section.stage.tour {
   margin-inline-start: var(--s-2);
   padding: 1px 9px;
   border: 1px dashed var(--tour-line);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   font: 600 12px / 20px var(--f-text);
   color: var(--tour-fg2);
   white-space: nowrap;
@@ -501,7 +501,7 @@ section.stage.tour {
   margin-inline-start: var(--s-2);
   padding: 2px;
   border: 1px solid var(--tour-line);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
 }
 .tour-frames[hidden] {
   display: none;
@@ -509,7 +509,7 @@ section.stage.tour {
 .tour-frames.segmented button {
   min-height: 32px;
   padding: 0 12px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   font: 600 13px / 1 var(--f-text);
   color: var(--tour-fg2);
   white-space: nowrap;
@@ -802,7 +802,7 @@ section.stage.tour {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0 var(--s-4) var(--s-4);
-  border-radius: 12px;
+  border-radius: var(--r-card);
   background: var(--tour-bg);
   color: var(--tour-fg);
   box-shadow:
@@ -1438,7 +1438,7 @@ section.stage.tour {
     bottom: 0;
     max-height: calc(100% - var(--wy) - var(--wh));
     padding-bottom: calc(var(--s-4) + var(--safe-b));
-    border-radius: 12px 12px 0 0;
+    border-radius: var(--r-sheet) var(--r-sheet) 0 0;
     box-shadow: 0 -1px 0 var(--tour-line);
     opacity: 1;
     transform: translateY(100%);
@@ -1640,7 +1640,7 @@ section.stage.tour {
     display: flex;
     flex-direction: column;
     margin: var(--s-2) 0 0;
-    border-radius: 14px;
+    border-radius: var(--r-card);
   }
   .tour-frames.segmented button {
     min-height: 44px;
@@ -2229,7 +2229,7 @@ section.stage.tour {
   color: #5a4a3b;
   font-size: 11px;
   line-height: 1.25;
-  border-radius: 12px;
+  border-radius: var(--r-card);
   padding: 6px;
   overflow: hidden;
 }
@@ -2283,7 +2283,7 @@ section.stage.tour {
   top: 14px;
   inset-inline-end: 16px;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: rgba(18, 16, 14, 0.42);
   color: rgba(247, 242, 234, 0.8);
   font: 400 11px / 1.4 var(--f-text);
@@ -2378,7 +2378,7 @@ section.stage.tour {
 .tour-look .pic {
   width: 72px;
   height: 72px;
-  border-radius: 20px;
+  border-radius: var(--r-card);
   display: grid;
 }
 .tour-look .pic-name {
@@ -2433,7 +2433,7 @@ section.stage.tour {
   gap: 10px;
   padding: 10px 16px 10px 12px;
   border: 1px solid rgba(251, 246, 238, 0.28);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: rgba(28, 23, 18, 0.42);
   backdrop-filter: blur(10px) saturate(1.2);
   -webkit-backdrop-filter: blur(10px) saturate(1.2);
@@ -2552,7 +2552,7 @@ section.stage.tour {
 }
 .lite-label b {
   padding: 6px 12px 7px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: rgba(24, 20, 16, 0.58);
   font: 500 13px / 1 var(--f-text);
   letter-spacing: 0.06em;
@@ -2613,7 +2613,7 @@ section.stage.tour {
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid currentColor;
-  border-radius: 22px;
+  border-radius: var(--r-sheet);
   background: transparent;
   color: inherit;
   font: 600 13px / 1 var(--f-text);

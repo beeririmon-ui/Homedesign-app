@@ -11,7 +11,7 @@ import { announce } from '../state/ui';
 import { Camera, type CameraIssue, cameraAllowed } from './Camera';
 import { buzz } from './feel';
 import { ABOUT_HE, CAMERA_ISSUE_HE, FAULT_HE, PHOTO_ISSUE_HE } from './he';
-import { IconCheck, IconGallery, IconUp } from './icons';
+import { IconCheck, IconGallery, IconUpload } from './icons';
 import { ACCEPT, type Photo, faultOf, loadPhoto } from './image';
 import { Aside, Head } from './parts';
 import { Stage } from './Stage';
@@ -156,7 +156,7 @@ export function Shoot() {
               aria-busy={busy === 'photo'}
               onClick={() => main.current?.click()}
             >
-              <span>{touch ? null : <IconUp />}</span>
+              <span>{touch ? null : <IconUpload />}</span>
             </button>
             {/* the blur's measure is not calibrated on real phones yet: the visitor may know better */}
             {fault === 'blurry' ? (

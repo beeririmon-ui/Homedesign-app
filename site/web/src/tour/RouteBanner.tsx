@@ -5,6 +5,7 @@
  * A station ahead travels there (chained, faster); a station behind goes back through the light (tour/route.ts).
  * The page holds the rules; this only draws the route and says what was pressed.
  */
+import { IconBack, IconOnward } from '../components/Icons';
 import { useEffect, useRef } from 'preact/hooks';
 import { GROUP_HE, type GroupId } from './data';
 import { ROUTE } from './route';
@@ -75,9 +76,7 @@ export function RouteBanner({
             {GROUP_HE[next]}
           </span>
           <span class="arr" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 12H5M11 6l-6 6 6 6" />
-            </svg>
+            <IconOnward />
           </span>
         </button>
       ) : (
@@ -96,9 +95,7 @@ export function RouteBanner({
             {GROUP_HE[ROUTE[0]!]}
           </span>
           <span class="arr" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
+            <IconBack />
           </span>
         </button>
       )}

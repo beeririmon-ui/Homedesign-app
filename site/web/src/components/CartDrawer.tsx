@@ -9,7 +9,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import { shopPath } from '@hd/shared/product-url';
 import { catalog } from '../catalog';
 import { Price, ProductThumb } from './Media';
-import { IconBag, IconClose } from './Icons';
+import { IconBag, IconClose, IconMinus, IconPlus } from './Icons';
 import { cart, cartBusy, cartError, cartOpen, cartStatus, loadCart, setQty } from '../state/cart';
 import { lineLabelHe } from '../pages/lineLabel';
 import { shippingFor } from '../pages/shipping';
@@ -88,7 +88,7 @@ export function CartDrawer() {
                         onClick={() => void setQty(l.variant_id, l.pack, l.qty + 1, `כמות עודכנה: ${l.qty + 1}`)}
                         aria-label="הגדלת הכמות"
                       >
-                        +
+                        <IconPlus />
                       </button>
                       <output class="num" aria-label={`כמות: ${l.qty}`}>
                         {l.qty}
@@ -99,7 +99,7 @@ export function CartDrawer() {
                         onClick={() => void setQty(l.variant_id, l.pack, l.qty - 1, `כמות עודכנה: ${l.qty - 1}`)}
                         aria-label="הקטנת הכמות"
                       >
-                        −
+                        <IconMinus />
                       </button>
                     </div>
                     <button type="button" class="cd-remove" disabled={cartBusy.value} onClick={() => void setQty(l.variant_id, l.pack, 0, 'הוסר מהסל')}>

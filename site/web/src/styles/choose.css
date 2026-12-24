@@ -7,7 +7,6 @@
   --night: #12110f;
   --light: #f4efe7;
   --light-2: #c9c1b4;
-  --brass: #d8b47a;
   --serif: 'Frank Ruhl Libre', 'David Libre', serif;
   --slide: calc(620ms * var(--tk, 1)) cubic-bezier(0.22, 0.8, 0.22, 1);
   --part: calc(860ms * var(--tk, 1)) cubic-bezier(0.62, 0, 0.18, 1);
@@ -81,7 +80,7 @@ html[data-start='style'] .tour[data-phase='door'] .tour-g {
   margin-inline-start: auto;
   padding: 0 20px;
   border: 1px solid rgba(244, 239, 231, 0.34);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: none;
   color: var(--light);
   font: 500 15px / 1 var(--f-text);
@@ -112,7 +111,7 @@ html[data-start='style'] .tour[data-phase='door'] .tour-g {
 .dyr-tag {
   padding: 4px 9px;
   border: 1px solid;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   font: 500 12px / 1 var(--f-text);
 }
 .choose .dyr-link {
@@ -722,7 +721,7 @@ html[data-design='c'] .tour-styles .tour-styles-all {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: rgba(247, 242, 234, 0.1);
   font: 500 14px / 1 var(--f-text);
 }

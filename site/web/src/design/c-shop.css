@@ -27,7 +27,7 @@ html[data-design='c'] .cart-bag .cart-count {
   min-width: 20px;
   height: 20px;
   padding: 0 6px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   display: inline-grid;
   place-items: center;
   background: rgba(241, 236, 228, 0.14);
@@ -46,7 +46,6 @@ html[data-design='c'] .cart-drawer {
   z-index: 60;
   pointer-events: none;
   visibility: hidden;
-  transition: visibility 0s linear 320ms;
 }
 html[data-design='c'] .cart-drawer[data-open] {
   pointer-events: auto;
@@ -56,12 +55,15 @@ html[data-design='c'] .cart-drawer[data-open] {
 html[data-design='c'] .cd-veil {
   position: absolute;
   inset: 0;
-  background: rgba(10, 9, 8, 0.55);
   opacity: 0;
-  transition: opacity 320ms var(--dz-ease);
 }
 html[data-design='c'] .cart-drawer[data-open] .cd-veil {
   opacity: 1;
+}
+/* MOCK54: the close control, the drawer's two buttons and the shells' grounds, edges and radii are the UI language's
+   (styles/ui.css §2, §3); what is left here is each pop-up's own layout */
+html[data-design='c'] :is(.cd-pay, .bl-go, .cd-full) {
+  cursor: pointer;
 }
 html[data-design='c'] .cd-panel {
   position: absolute;
@@ -70,11 +72,7 @@ html[data-design='c'] .cd-panel {
   width: min(420px, 100%);
   display: flex;
   flex-direction: column;
-  background: var(--dz-night-2);
-  color: var(--dz-light);
-  box-shadow: -1px 0 0 var(--dz-hair);
   transform: translateX(-100%);
-  transition: transform 320ms var(--dz-ease);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 html[data-design='c'] .cart-drawer[data-open] .cd-panel {
@@ -103,19 +101,6 @@ html[data-design='c'] .cd-n {
   font: 500 13px / 1 var(--f-text);
   color: var(--dz-light-2);
 }
-html[data-design='c'] .cd-close,
-html[data-design='c'] .bl-close {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  box-shadow: inset 0 0 0 1px rgba(241, 236, 228, 0.4);
-  color: var(--dz-light);
-  cursor: pointer;
-}
 html[data-design='c'] .cd-empty,
 html[data-design='c'] .cd-error {
   padding: 24px 20px;
@@ -142,7 +127,7 @@ html[data-design='c'] :is(.cd-thumb, .bl-thumb, .cart-line .line-thumb.sheet) {
   display: block;
   width: 72px;
   height: 72px;
-  border-radius: 10px;
+  border-radius: var(--r-card);
   background-color: #efe9df;
   background-repeat: no-repeat;
   object-fit: cover;
@@ -170,7 +155,7 @@ html[data-design='c'] .cd-row {
 html[data-design='c'] .cd-qty {
   display: inline-flex;
   align-items: center;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   box-shadow: inset 0 0 0 1px rgba(241, 236, 228, 0.3);
 }
 html[data-design='c'] .cd-qty button {
@@ -230,25 +215,6 @@ html[data-design='c'] .cd-note {
   color: var(--dz-light-2);
   font: 400 12px / 1.5 var(--f-text);
 }
-html[data-design='c'] :is(.cd-pay, .bl-go) {
-  min-height: 52px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--dz-light);
-  color: var(--dz-night);
-  font: 600 16px / 1 var(--f-text);
-  cursor: pointer;
-}
-html[data-design='c'] .cd-full {
-  min-height: 44px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  box-shadow: inset 0 0 0 1px rgba(241, 236, 228, 0.35);
-  color: var(--dz-light);
-  font: 500 14px / 1 var(--f-text);
-  cursor: pointer;
-}
 
 /* ---------- the tour: "הוספה לסל" in the close-up, "קנה את כל המראה" under the picture ---------- */
 html[data-design='c'] .tour-add {
@@ -258,20 +224,8 @@ html[data-design='c'] .tour-add {
   min-height: 40px;
   padding: 0 18px;
   border: 0;
-  border-radius: 999px;
-  background: var(--dz-brass);
-  color: var(--dz-night);
-  font: 600 14px / 1 var(--f-text);
   cursor: pointer;
   white-space: nowrap;
-}
-html[data-design='c'] .tour-add[data-closed] {
-  background: none;
-  box-shadow: inset 0 0 0 1px var(--dz-hair);
-  color: var(--dz-light-2);
-}
-html[data-design='c'] .tour-add:disabled {
-  opacity: 0.6;
 }
 html[data-design='c'] .picker .tour-info {
   display: flex;
@@ -284,11 +238,6 @@ html[data-design='c'] .tour-buylook {
   min-height: 34px;
   padding: 0 14px;
   border: 0;
-  border-radius: 999px;
-  background: none;
-  box-shadow: inset 0 0 0 1px var(--dz-brass);
-  color: var(--dz-brass);
-  font: 600 13px / 1 var(--f-text);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -312,7 +261,7 @@ html[data-design='c'] .tour-row .tour-area {
   min-height: 44px;
   padding: 0 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: rgba(241, 236, 228, 0.08);
   box-shadow: inset 0 0 0 1px var(--dz-hair);
   color: var(--dz-light);
@@ -404,7 +353,6 @@ html[data-design='c'] .buy-look {
 html[data-design='c'] .bl-veil {
   position: absolute;
   inset: 0;
-  background: rgba(10, 9, 8, 0.6);
 }
 html[data-design='c'] .bl-panel {
   position: relative;
@@ -412,18 +360,11 @@ html[data-design='c'] .bl-panel {
   max-height: 86svh;
   display: flex;
   flex-direction: column;
-  border-radius: 18px 18px 0 0;
-  background: var(--dz-night-2);
-  color: var(--dz-light);
   padding: 18px 20px calc(18px + env(safe-area-inset-bottom, 0px));
-  box-shadow: 0 -1px 0 var(--dz-hair);
 }
 @media (min-width: 700px) {
   html[data-design='c'] .buy-look {
     align-items: center;
-  }
-  html[data-design='c'] .bl-panel {
-    border-radius: 18px;
   }
 }
 html[data-design='c'] .bl-head {
@@ -501,7 +442,7 @@ html[data-design='c'] .product {
   gap: clamp(20px, 4vw, 56px);
 }
 html[data-design='c'] .product-media .gallery-slide {
-  border-radius: 14px;
+  border-radius: var(--r-card);
   overflow: hidden;
   background: #efe9df;
 }
@@ -619,7 +560,7 @@ html[data-design='c'] .tour-views {
     flex: 1;
     min-height: 44px;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     background: rgba(241, 236, 228, 0.08);
     box-shadow: inset 0 0 0 1px rgba(241, 236, 228, 0.28);
     color: #f7f2ea;
@@ -691,7 +632,7 @@ html[data-design='c'] .tour-views {
     white-space: normal;
     line-height: 1.2;
     font-size: 12px;
-    border-radius: 14px;
+    border-radius: var(--r-card);
   }
   /* the way on: out of the picture, into the start rail's foot, above the menu: the next room's name under its arrow */
   html[data-design='c'] .tour .route {
@@ -715,7 +656,7 @@ html[data-design='c'] .tour-views {
     gap: 4px;
     width: 80px;
     padding: 6px 4px;
-    border-radius: 16px;
+    border-radius: var(--r-card);
   }
   html[data-design='c'] .tour .route-next .k {
     display: none;
@@ -742,8 +683,7 @@ html[data-design='c'] .tour-views {
 .psheet-veil {
   position: absolute;
   inset: 0;
-  background: rgba(10, 9, 8, 0.55);
-  animation: psheet-fade 0.22s ease-out;
+  background: rgba(10, 9, 8, 0.52);
 }
 .psheet-panel {
   position: relative;
@@ -751,11 +691,11 @@ html[data-design='c'] .tour-views {
   max-height: 92svh;
   display: flex;
   flex-direction: column;
-  border-radius: 18px 18px 0 0;
+  /* MOCK54: the shell is the pop-up pattern's (styles/ui.css §3); these are its tokens, for a look without that sheet */
+  border-radius: var(--r-sheet) var(--r-sheet) 0 0;
   background: var(--paper, #f3efe8);
   color: var(--ink, #17150f);
-  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.35);
-  animation: psheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: var(--el-3);
   touch-action: pan-y;
   transition: transform 0.18s ease-out;
 }
@@ -777,27 +717,31 @@ html[data-design='c'] .tour-views {
   cursor: grab;
 }
 .psheet-handle {
-  width: 44px;
-  height: 5px;
-  border-radius: 3px;
-  background: rgba(23, 21, 15, 0.25);
+  width: 36px;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: rgba(23, 21, 15, 0.22);
 }
 .psheet-close {
   position: absolute;
-  inset-inline-end: 8px;
-  top: 2px;
-  width: 44px;
-  height: 44px;
+  inset-inline-end: 12px;
+  top: 6px;
+  display: grid;
+  place-items: center;
+  width: var(--ctl);
+  height: var(--ctl);
   border: 0;
-  border-radius: 999px;
-  background: transparent;
+  border-radius: 50%;
+  background: rgba(23, 21, 15, 0.06);
   color: inherit;
-  font: 400 28px / 1 var(--f-text, system-ui);
   cursor: pointer;
+}
+.psheet-close svg {
+  width: 20px;
+  height: 20px;
 }
 .psheet-close:focus-visible {
   outline: 2px solid currentColor;
-  outline-offset: -4px;
 }
 .psheet-body {
   flex: 1;
@@ -844,21 +788,10 @@ html[data-design='c'] .tour-views {
   .psheet-panel {
     width: min(980px, calc(100% - 48px));
     max-height: 88vh;
-    border-radius: 18px;
+    border-radius: var(--r-sheet);
   }
   .psheet-body {
     padding: 0 28px 24px;
-  }
-}
-@keyframes psheet-up {
-  from {
-    transform: translateY(40px);
-    opacity: 0;
-  }
-}
-@keyframes psheet-fade {
-  from {
-    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

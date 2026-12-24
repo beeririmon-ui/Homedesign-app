@@ -81,6 +81,28 @@
   --r-surface: 0;
   --r-control: 2px;
   --sh-label: 0 1px 2px rgba(58, 58, 58, 0.18);
+  /* MOCK54 (FB140, docs/reviews/ui-polish-2026-12-24.md): the interface's one language, where the tour's night look
+     (design C) is worn. One accent; a radius for each kind of thing; three heights off the ground; an icon's one stroke;
+     a control's sizes; a pop-up's times. styles/ui.css is the only reader. */
+  --brass: #d8b47a;
+  --brass-up: #e4c592;
+  --brass-down: #c49d5f;
+  --r-pill: 999px;
+  --r-card: 14px;
+  --r-sheet: 22px;
+  --el-1: 0 1px 2px rgba(0, 0, 0, 0.22), 0 6px 16px -8px rgba(0, 0, 0, 0.45);
+  --el-2: 0 18px 44px -20px rgba(0, 0, 0, 0.62);
+  --el-3: 0 32px 80px -28px rgba(0, 0, 0, 0.72);
+  --ic-stroke: 1.6;
+  --ic-small: 2;
+  --ctl: 44px;
+  --ctl-l: 52px;
+  --d-pop-in: 340ms;
+  --d-pop-out: 180ms;
+  --d-reward: 460ms;
+  --d-sweep: 1100ms;
+  /* the one curve that passes its mark (by 4%): a thing that settles (a pop-up, a check, the bag's count). Rewards only. */
+  --e-settle: cubic-bezier(0.3, 1.36, 0.5, 1);
   color-scheme: light;
 }
 @media (min-width: 720px) {

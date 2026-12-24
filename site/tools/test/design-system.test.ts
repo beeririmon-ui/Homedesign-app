@@ -56,13 +56,20 @@ describe('the design system: one source of tokens', () => {
   it('every curve is defined once, in styles/system.css, and no curve leaves [0, 1] (no bounce, §7.3)', () => {
     const curves = all([...MAGAZINE, ...SHOP]).filter((d) => /cubic-bezier\(/.test(d.value));
     expect(curves.filter((d) => d.file !== 'web/src/styles/system.css').map(where)).toEqual([]);
-    for (const d of curves) {
+    // MOCK54 (FB140, "מעורר דופאמין"): one curve passes its mark, --e-settle, for the night look's rewards (styles/ui.css);
+    // it is defined here with the rest, and no magazine or shop stylesheet may use it (the paper pages never bounce)
+    for (const d of curves.filter((d) => d.prop !== '--e-settle')) {
       const [x1, y1, x2, y2] = /cubic-bezier\(([^)]*)\)/.exec(d.value)![1]!.split(',').map(Number);
       expect(
         [x1, y1, x2, y2].every((n) => n! >= 0 && n! <= 1),
         where(d),
       ).toBe(true);
     }
+    expect(
+      all([...MAGAZINE, ...SHOP])
+        .filter((d) => /var\(--e-settle\)/.test(d.value))
+        .map(where),
+    ).toEqual([]);
   });
 
   it('every duration of a transition or an animation is a token (G5.11); reduced motion may only shorten', () => {

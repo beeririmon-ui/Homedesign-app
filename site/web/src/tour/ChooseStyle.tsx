@@ -19,6 +19,8 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import data from '@generated/style-doors.json';
 import { MEDIA_BASE } from '../media';
 import { OWNER_PREVIEW } from '../share';
+import { IconCheckDrawn, IconOnward } from '../components/Icons';
+import { buzz } from '../room-design/feel';
 import { DesignRoomLink } from './DesignRoomLink';
 import { FRONT_PORTRAIT_MQ } from './front';
 import { STYLES, styleRooms, type StyleEntry } from './styles';
@@ -116,8 +118,8 @@ export function ChooseStyle({
           בחר סגנון עיצוב
         </h1>
         <p id="choose-line">
-          לכל סגנון יש בית משלו, עם אדריכלות, אור ורהיטים אחרים.
-          <span> אפשר להחליף סגנון בכל רגע בסיור.</span>
+          לכל סגנון בית משלו.
+          <span> אפשר להחליף בכל רגע.</span>
         </p>
         {/* MOCK49: a wide screen has room for it at the head's far end; a phone has it under the doors (choose.css) */}
         <DesignRoomLink at="head" off={!!chosen} />
@@ -152,7 +154,7 @@ export function ChooseStyle({
                 ev.preventDefault();
                 doors.current[to]?.focus({ preventScroll: false });
               }}
-              onClick={() => void (chosen || onChoose(s.id))}
+              onClick={() => void (chosen || (buzz(), onChoose(s.id)))}
             >
               {/* the door itself: always as wide as an open one, the next stands over it; the button is the part that is seen */}
               <span class="hs-in">
@@ -175,6 +177,10 @@ export function ChooseStyle({
                     <span>{chosen === s.id ? 'הדלת נפתחת' : 'כניסה לבית'}</span>
                     <i />
                   </span>
+                </span>
+                {/* MOCK54: the way in, said by a mark: an arrow on every window of a phone; the chosen house's check */}
+                <span class="hs-chip" aria-hidden="true">
+                  {chosen === s.id ? <IconCheckDrawn /> : <IconOnward />}
                 </span>
               </span>
             </button>

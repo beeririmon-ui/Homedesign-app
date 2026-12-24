@@ -1,22 +1,9 @@
 /** MOCK50 (FB138, "בכמה שפחות מילים"): the page's pictures in place of words: the things of a room, and what a finger does.
- *  Decorative: the control that holds one has its name. */
+ *  Decorative: the control that holds one has its name. MOCK54: drawn in the site's one family (components/Icons.tsx:
+ *  a grid of 24, one stroke); the arrows, the plus and the check are that family's own. */
 import type { ComponentChildren } from 'preact';
+import { ICON_STROKE, Icon, IconBack, IconCheck, IconPlus } from '../components/Icons';
 import type { ObjectKind, RefKind } from '@hd/shared/room-design/types';
-
-const Icon = ({ children, fill }: { children: ComponentChildren; fill?: boolean }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill={fill ? 'currentColor' : 'none'}
-    stroke={fill ? 'none' : 'currentColor'}
-    stroke-width="1.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-    focusable="false"
-  >
-    {children}
-  </svg>
-);
 
 const THINGS: Partial<Record<ObjectKind, ComponentChildren>> = {
   sofa: (
@@ -62,7 +49,7 @@ export const WidthIcon = ({ kind, at }: { kind: RefKind; /** 0..3 */ at: number 
       viewBox="0 0 48 20"
       fill="none"
       stroke="currentColor"
-      stroke-width="1.500"
+      stroke-width={ICON_STROKE}
       stroke-linecap="round"
       stroke-linejoin="round"
       aria-hidden="true"
@@ -94,25 +81,9 @@ export const IconGallery = () => (
     <path d="M4 5h16v14H4zM4 16l4.500-5 4 4.500 2.500-2.500 5 4.500M15.500 9h.010" />
   </Icon>
 );
-export const IconUp = () => (
+export const IconUpload = () => (
   <Icon>
     <path d="M12 16V4.500M7.500 9 12 4.500 16.500 9M4.500 15v4.500h15V15" />
-  </Icon>
-);
-/** back, for a page read from right to left */
-export const IconBack = () => (
-  <Icon>
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </Icon>
-);
-export const IconPlus = () => (
-  <Icon>
-    <path d="M12 5v14M5 12h14" />
-  </Icon>
-);
-export const IconCheck = () => (
-  <Icon>
-    <path d="M5 12.500 10 17.500 19.500 7" />
   </Icon>
 );
 export const IconUndo = () => (
@@ -146,3 +117,4 @@ export const IconSpark = () => (
     <path d="M12 2.500c.900 5.200 4.300 8.600 9.500 9.500-5.200.900-8.600 4.300-9.500 9.500-.900-5.200-4.300-8.600-9.500-9.500 5.200-.900 8.600-4.300 9.500-9.500z" />
   </Icon>
 );
+export { IconBack, IconCheck, IconPlus };
