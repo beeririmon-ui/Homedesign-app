@@ -27,13 +27,14 @@ export const jpeg = (w = 2048, h = 1536, salt = 7): Uint8Array =>
   ]);
 export const HOUR = 3_600_000;
 export const SECRET = 'a-test-secret-that-is-long-enough-000';
-export type Kit = Deps & { jobs: MemoryJobStore; at: { now: number }; models: Models };
+export type Kit = Deps & { jobs: MemoryJobStore; at: { now: number }; models: Models; waits: number[] };
 export const fakeModels = (o: Partial<Models> = {}): Models => {
   const renderer = o.renderer ?? new FakeRenderer();
   return { analyzer: new FakeAnalyzer(), renderer, cleaner: renderer, checker: null, ...o };
 };
 export const kit = (o: Partial<Deps> = {}): Kit => {
   const at = { now: Date.UTC(2027, 0, 5, 9) };
+  const waits: number[] = [];
   return {
     jobs: new MemoryJobStore(),
     models: fakeModels(),
@@ -44,6 +45,9 @@ export const kit = (o: Partial<Deps> = {}): Kit => {
     secret: SECRET,
     now: () => at.now,
     at,
+    // the short wait before a call is asked once more is noted, not waited
+    waits,
+    wait: async (ms: number) => void waits.push(ms),
     ...o,
   } as Kit;
 };

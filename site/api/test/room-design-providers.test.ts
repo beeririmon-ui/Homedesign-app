@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { frameFor } from '@hd/shared/room-design/frame';
-import { NotEnabledError, ProviderError, type RenderCall, type RoomPhoto } from '@hd/shared/room-design/providers';
+import { NotEnabledError, ProviderError, type ProviderFault, type RenderCall, type RoomPhoto } from '@hd/shared/room-design/providers';
 import { seePrompt } from '@hd/shared/room-design/see';
 import { MOCK_SEE } from '../src/room-design/mock';
 import {
@@ -15,9 +15,12 @@ import {
   GeminiChecker,
   GeminiRenderer,
   SeedreamRenderer,
+  emptyOf,
   faultOf,
   googleTokens,
   providersOf,
+  retryIn,
+  whyOf,
 } from '../src/room-design/providers';
 
 const KEY = 'test-key-NEVER-REAL-0123456789';
@@ -150,13 +153,15 @@ describe('the picture', () => {
     expect([r.cost_usd_micros, r.image.mime]).toEqual([96_000, 'image/png']);
   });
 
-  it('every way a call fails is a code, a status and whether it was paid for: never the provider’s words or the key', async () => {
+  it('every way a call fails is a code, a status and whether it was paid for; why is kept for the log, and never the key', async () => {
     const bad = async (answer: Response | Error, make = (n: ReturnType<typeof net>) => new GeminiRenderer(KEY, n).render(CALL)) => {
       try {
         await make(net([answer]));
       } catch (e) {
         expect(e).toBeInstanceOf(ProviderError);
-        expect(String((e as Error).message) + JSON.stringify(e)).not.toMatch(/NEVER-REAL|secret words/);
+        // the provider's words are in `why` only, which goes to the calls' log; the key is nowhere
+        expect(String((e as Error).message)).not.toMatch(/NEVER-REAL|secret words/);
+        expect(JSON.stringify(e)).not.toMatch(/NEVER-REAL/);
         const p = e as ProviderError;
         return [p.fault, p.http, p.billed];
       }
@@ -165,7 +170,13 @@ describe('the picture', () => {
     expect(await bad(json({ error: { message: 'secret words: the request was malformed' } }, 400))).toEqual(['refused', 400, false]);
     expect(await bad(json({ error: { message: 'internal' } }, 500))).toEqual(['refused', 500, null]);
     // out of credit, by its status or by its words: the day ends for everyone (service.ts)
-    expect(await bad(json({ error: { message: 'x' } }, 429))).toEqual(['money', 429, false]);
+    expect(await bad(json({ error: { message: 'You exceeded your current quota, please check your plan and billing details' } }, 429))).toEqual([
+      'money',
+      429,
+      false,
+    ]);
+    // a 429 that speaks of no money asks us to slow down: the call is asked once more, and the day goes on
+    expect(await bad(json({ error: { status: 'RESOURCE_EXHAUSTED', message: 'Quota exceeded for requests per minute' } }, 429))).toEqual(['busy', 429, false]);
     expect(await bad(json({ error: { message: 'Your prepaid balance is insufficient' } }, 403))).toEqual(['money', 403, false]);
     expect(await bad(json({ steps: [{ type: 'model_output', content: [{ type: 'text', text: 'I cannot edit this image' }] }] }))).toEqual([
       'no_answer',
@@ -179,6 +190,55 @@ describe('the picture', () => {
     expect(await bad(json({ error: { message: 'The account is overdue' } }, 400), seedream)).toEqual(['money', 400, false]);
     expect(await bad(json({ data: [] }), seedream)).toEqual(['no_answer', 200, true]);
     expect(faultOf(402, '')).toEqual({ fault: 'money', billed: false });
+    // why a call failed is kept beside the code, for the calls' log: the provider's status word and message, cut short,
+    // with nothing long enough to be a key or a piece of a picture
+    const why = async (answer: Response) => new GeminiRenderer(KEY, net([answer])).render(CALL).catch((e: ProviderError) => [e.fault, e.why, e.wait_ms]);
+    expect(await why(json({ error: { code: 400, status: 'INVALID_ARGUMENT', message: 'Unable to process input image. Please retry.' } }, 400))).toEqual([
+      'refused',
+      'INVALID_ARGUMENT: 400: Unable to process input image. Please retry.',
+      null,
+    ]);
+    const slow = json({ error: { status: 'RESOURCE_EXHAUSTED', message: 'slow down' } }, 429);
+    slow.headers.set('retry-after', '3');
+    expect(await why(slow)).toEqual(['busy', 'RESOURCE_EXHAUSTED: slow down', 3000]);
+    const leaky = whyOf(
+      JSON.stringify({
+        error: { message: `bad key ${KEY}-AIzaSyA1234567890abcdefghijklmnop and data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD ${'x '.repeat(300)}` },
+      }),
+    )!;
+    expect([leaky.includes('AIzaSy'), leaky.includes('/9j/'), leaky.length <= 160]).toEqual([false, false, true]);
+    expect(whyOf('<html>502 Bad Gateway</html>')).toBe('<html>502 Bad Gateway</html>');
+    // an answer with no picture says why when it can; a block is told apart from an empty answer
+    expect(await why(json({ status: 'completed', steps: [{ type: 'model_output', finish_reason: 'IMAGE_SAFETY', content: [] }] }))).toEqual([
+      'blocked',
+      'finish_reason=IMAGE_SAFETY',
+      null,
+    ]);
+    expect(await why(json({ steps: [{ type: 'model_output', content: [{ type: 'text', text: 'Here is your room' }] }] }))).toEqual([
+      'no_answer',
+      'text: Here is your room',
+      null,
+    ]);
+    expect(emptyOf({ prompt_feedback: { block_reason: 'PROHIBITED_CONTENT' } }).blocked).toBe(true);
+    // which faults are asked once more, and after how long
+    const again = (fault: ProviderFault, http: number | null, wait: number | null = null) => retryIn(new ProviderError('x', fault, http, null, null, wait));
+    expect([
+      again('refused', 400),
+      again('refused', 500),
+      again('refused', 503),
+      again('busy', 429),
+      again('busy', 429, 60_000),
+      again('no_answer', 200),
+    ]).toEqual([1000, 1500, 1500, 2000, 5000, 0]);
+    expect([again('refused', 401), again('refused', 403), again('refused', 404), again('blocked', 200), again('money', 429), again('timeout', null)]).toEqual([
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+    ]);
+    expect([again('network', null), again('bad_answer', 200)]).toEqual([null, null]);
     await expect(new GeminiRenderer(undefined).render(CALL)).rejects.toBeInstanceOf(NotEnabledError);
     await expect(new SeedreamRenderer(undefined).render(CALL)).rejects.toBeInstanceOf(NotEnabledError);
   });

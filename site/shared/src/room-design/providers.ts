@@ -59,17 +59,23 @@ export class NotEnabledError extends Error {
   }
 }
 /**
- * A call that did not give its answer. The provider's own words never leave the server: a code only.
+ * A call that did not give its answer. The provider's own words never leave the server: the page gets a code only.
  * `billed`: whether the call was paid for (null: nobody knows, and it is counted as paid). `money`: the provider has
- * no credit or quota left, and nothing more is sent to it today.
+ * no credit left, and nothing more is sent to it today. `busy`: it asks us to slow down (a 429 that speaks of no
+ * money); `blocked`: it answered that it will not make this picture (a safety block), and asking again is no use.
+ * `why`: the provider's own status and reason, cut short and scrubbed (no key, nothing of a picture), for the calls'
+ * log only: so a refusal can be read afterwards (k9, 2026-12-24: a 400 after 2 s, of which nothing was kept).
+ * `wait_ms`: how long the provider asked us to wait before asking again, when it said.
  */
-export type ProviderFault = 'timeout' | 'network' | 'refused' | 'money' | 'no_answer' | 'bad_answer' | 'blocked';
+export type ProviderFault = 'timeout' | 'network' | 'refused' | 'money' | 'busy' | 'no_answer' | 'bad_answer' | 'blocked';
 export class ProviderError extends Error {
   constructor(
     readonly provider: string,
     readonly fault: ProviderFault,
     readonly http: number | null = null,
     readonly billed: boolean | null = null,
+    readonly why: string | null = null,
+    readonly wait_ms: number | null = null,
   ) {
     super(`${provider}: ${fault}${http ? ` (${http})` : ''}`);
   }

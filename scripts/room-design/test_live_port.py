@@ -131,6 +131,42 @@ class Harness(unittest.TestCase):
         darker = (with_thing(80, 160).astype(np.float32) * 0.78).astype(np.uint8)
         self.assertTrue(any(abs(t['dL']) > LL.TONE['dL'] for t in LL.tone_kept(with_thing(80, 160), darker, base, box)))
 
+    def test_in_the_pages_picture_a_hard_product_keeps_its_hue_and_its_lightness_is_held(self):
+        # k9b (2026-12-24): the basket came back greyer by 5.8 and darker on one side; the page's picture is what is judged
+        import tempfile
+        import cv2
+        import numpy as np
+        rng = np.random.default_rng(11)
+        base = cv2.GaussianBlur(rng.integers(60, 200, (480, 640, 3), dtype=np.uint8), (0, 0), 2)
+        box = [280, 200, 100, 140]
+        x, y, w, h = box
+        sent = base.copy()
+        tex = (((np.mgrid[0:h, 0:w][0] // 5) % 2) * 14).astype(np.float32)[..., None]
+        sent[y:y + h, x:x + w] = np.clip(np.float32([120, 170, 205]) + tex, 0, 255)          # a honey thing with a weave
+        came = sent.astype(np.float32)
+        came[y:y + h, x:x + w] = np.clip(np.float32([150, 160, 170]) + tex, 0, 255)           # greyer
+        came[y:y + h, x + w // 2:x + w] *= 0.62                                                # and its right half much darker
+        came = came.clip(0, 255).astype(np.uint8)
+        label = np.zeros(base.shape[:2], np.uint8)
+        label[y:y + h, x:x + w] = 1
+        with tempfile.TemporaryDirectory() as d:
+            for name, im in (('cleaned.png', base), ('result.png', came), ('pasted-mask.png', label)):
+                cv2.imwrite(os.path.join(d, name), im)
+            with open(os.path.join(d, 'composed-input.jpg'), 'wb') as f:
+                f.write(PL.jpeg_bytes(sent, 97))
+            PL.save(os.path.join(d, 'pasted.json'), [dict(n=1, kind='basket', box=box)])
+            regions = [dict(of='in', box=[x - 20, y - 20, w + 40, h + 40], own=box, keep=[])]
+            shown = cv2.imread(LL.page_picture(d, os.path.join(d, 'cleaned.png'), os.path.join(d, 'result.png'), regions))
+        raw, page = LL.tone_kept(sent, came, base, box), LL.tone_kept(sent, shown, base, box)
+        self.assertFalse(LL.tone_ok('basket', raw)[0], raw)
+        self.assertTrue(LL.tone_ok('basket', page)[0], page)
+        self.assertTrue(all(t['dab'] < 2 for t in page), page)
+        # the model's shading is still there (its right half is the darker one), only held to the limit
+        lab = cv2.cvtColor(shown[y + 10:y + h - 10, x + 10:x + w - 10].astype(np.float32) / 255, cv2.COLOR_BGR2Lab)[..., 0]
+        self.assertGreater(float(lab[:, :30].mean() - lab[:, -30:].mean()), 4)
+        # and outside the product's region the room is the room, px for px (PNG in, JPEG out: within a few levels)
+        self.assertLess(float(np.abs(shown[:150].astype(int) - base[:150].astype(int)).mean()), 3)
+
     def test_a_lit_shade_may_glow_warmer_and_nothing_else_may(self):
         # k8 (2026-12-24), as tone_kept reads it: the shade went 8.9 warmer and is 11 lighter than the wall beside it
         shade = dict(part='shade', was=[90.5, 1.9, 11.5], dL=-2.0, dab=8.9, da=3.2, db=8.3, now=90.6, wall=79.6)

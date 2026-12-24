@@ -221,7 +221,7 @@
 | `ROOM_DESIGN_GUEST_USES` | הדמיות למכשיר בלי התחברות. לסביבת בדיקה בלבד | 0 (נדרש חשבון) |
 
 **להדליק ב-preview, לפי הסדר:**
-1. מיגרציה: `wrangler d1 migrations apply DB --env preview --remote` (מוסיפה את `0012_room_design_jobs`; אין שינוי בטבלאות החנות).
+1. מיגרציה: `wrangler d1 migrations apply DB --env preview --remote` (מוסיפה את `0012_room_design_jobs` ואת `0013_room_design_call_why`, עמודת הסיבה של קריאה שנכשלה; אין שינוי בטבלאות החנות).
 2. קטלוג ההדמיה: `python3 scripts/room-design/export_catalog.py --out site/web/public` כותב את `room-design/catalog.json` ואת צילומי הסטודיו שלנו (1024 פיקסלים, בלי מטא-דאטה), ואז בונים את האתר. בלי התיקייה, `live` לא מוצא מוצרים ועונה "לא מצאנו מקום". מוצר נכנס רק עם שם באנגלית ב-`scripts/room-design/names.json` ועם צילום סטודיו חי במרשם. במתכון שבו הדף מדביק (ברירת המחדל, `clean-composite`) מוסיפים `--cutouts`: נכתבות גם המסכות ש-`assets/room-design/cutouts/index.json` אומר עליהן `eye: ok`, ורק המוצרים האלה מוצעים. בלי `--cutouts` הקטלוג נכתב כמו קודם, והשרת מציע הכול.
 3. הסודות, ואז ב-`wrangler.jsonc` תחת `env.preview.vars`: ‏`ROOM_DESIGN: "live"`, ‏`ROOM_DESIGN_RENDERER`, ‏`ROOM_DESIGN_DAILY_USD: "2"`, ו-`ROOM_DESIGN_GUEST_USES: "10"` (ב-preview ההתחברות סגורה, כי אין עדיין ספק מייל).
 4. `npm run deploy -w @hd/api -- --env preview`, ובדיקה: `GET /api/room-design/status` עונה `mode: "live"`.

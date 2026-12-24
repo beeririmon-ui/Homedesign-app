@@ -577,7 +577,8 @@ def page_picture(out, stripped, result, regions, own_pixels=OWN, light=None, sta
     A lit lamp (`lit`: the plan's numbers) lights the room past its region: its light, and nothing else of the result, is laid
     over the stripped room for as far as it reaches (lamp_light).
     A product that is not a lamp keeps the hue it was pasted with and takes its lightness from the result (the designer's,
-    2026-12-24: the honey basket came back khaki-grey).
+    2026-12-24: the honey basket came back khaki-grey), held to the designer's limit: so in this picture a hard product's hue
+    and lightness are inside the limits by construction, and the colour gate (moved) judges this picture, not the raw result.
     `own_pixels` (the designer's default for cushions, 2026-12-24): the kinds whose own pixels are shown. The model's cushion
     is not: the sofa and the wall around and under it are the stripped room's, the cushion is the cut-out as it was pasted
     with its edge made soft (soft_edge, clean_rim), its light is the result's lightness brought down to the pasted box
@@ -634,14 +635,18 @@ def page_picture(out, stripped, result, regions, own_pixels=OWN, light=None, sta
             continue
         mine = cv2.GaussianBlur(cv2.erode((label == k + 1).astype(np.float32), np.ones((5, 5), np.uint8)), (0, 0), 1.5)[..., None]
         lab[..., 1:] = lab[..., 1:] * (1 - mine) + pasted_lab[..., 1:] * mine
-        # and its lightness: the model's shading stays, moved as a whole toward what was pasted when it went past the
-        # limit (the basket of k6 and k7 came back 17 darker, after it was darkened in the paste already)
+        # and its lightness: the model's shading stays, and where it went past the limit it is brought back to it. What is
+        # held is how far the product's lightness went from the pasted one seen wide (8% of its width), so every side of
+        # it stays inside the limit and no fine shading is lost (the basket of k6 and k7 came back 17 darker on its
+        # shade side, after it was darkened in the paste already)
         sel = mine[..., 0] > 0.9
         if sel.sum() > 100:
-            went = float((lab[..., 0][sel] - pasted_lab[..., 0][sel]).mean())
-            if abs(went) > TONE['dL']:
-                lab[..., 0] = np.clip(lab[..., 0] - (went - np.sign(went) * (TONE['dL'] - 2)) * mine[..., 0], 0, 100)
-                kept.append(f"{p['kind']} (lightness {went:+.0f} brought to {np.sign(went) * (TONE['dL'] - 2):+.0f})")
+            hard, wide, hold = (label == k + 1).astype(np.float32), max(4.0, 0.08 * p['box'][2]), TONE['dL'] - 2
+            went = cv2.GaussianBlur((lab[..., 0] - pasted_lab[..., 0]) * hard, (0, 0), wide) / (cv2.GaussianBlur(hard, (0, 0), wide) + 1e-3)
+            over = went - np.clip(went, -hold, hold)
+            if float(np.abs(over[sel]).max()) > 0.05:
+                lab[..., 0] = np.clip(lab[..., 0] - over * mine[..., 0], 0, 100)
+                kept.append(f"{p['kind']} (lightness {went[sel].min():+.0f} to {went[sel].max():+.0f}, held to {-hold:.0f} to {hold:+.0f})")
                 continue
         kept.append(p['kind'])
     final = canvas * (1 - m[..., None]) + cv2.cvtColor(lab, cv2.COLOR_Lab2BGR) * 255 * m[..., None]
@@ -837,7 +842,7 @@ ALIKE = 0.5  # below this the product's lines are not the ones that were pasted:
 SOFT = dict(cushions=dict(w=(-0.08, 0.05), h=(-0.10, 0.03), shift=0.03), throw=dict(w=(-0.05, 0.05), h=(-0.15, 0.15), shift=None))
 
 
-def moved(out, result=None, base=None, composed=None, regions=(), verdict=None, own_pixels=OWN, lit=()):
+def moved(out, result=None, base=None, composed=None, regions=(), verdict=None, own_pixels=OWN, lit=(), shown=None):
     """After the call: did the model keep every pasted product where it was and as big as it was?
     With `base` (the same room without the products: the stripped picture of `clean-composite`, at the photo's size) the result
     is first brought onto it (to_photo).
@@ -850,6 +855,8 @@ def moved(out, result=None, base=None, composed=None, regions=(), verdict=None, 
     A kind of `own_pixels` (a cushion) is not held at all: the page shows the cut-out's own pixels at the size they were pasted,
     and not the model's cushion (page_picture). Whether it is shown is the second reader's look at the finished picture.
     Its colours (tone_kept): lightness up to 12, hue up to 5; the lit shade of a lamp of `lit` by its own rule (tone_ok).
+    They are judged in `shown`, the picture the page shows (page_picture: the room's tone, the pasted hue, the lightness held),
+    since that is what the visitor sees; what they were in the raw result is kept beside (`tone_raw`) and fails nothing.
     Printed and written to moved.json; returns whether every product passed (None: not measured)"""
     import cv2
     import numpy as np
@@ -867,6 +874,7 @@ def moved(out, result=None, base=None, composed=None, regions=(), verdict=None, 
         print(f"  the result on the stripped room: {how.get('method')}, {how.get('inliers')} points, off by {how.get('shift_px')} px")
     else:
         b = cv2.resize(b, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA)
+    seen = cv2.imread(shown) if shown else None
     rows, ok, nth = [], True if c is not None else None, {}
     for p in put:
         x, y, w, h = p['box']
@@ -900,11 +908,15 @@ def moved(out, result=None, base=None, composed=None, regions=(), verdict=None, 
                                and all(abs(v) <= tol(of) for v, of in (((row['w'] - 1) * w, w), ((row['h'] - 1) * h, h), (row['side_px'], w), (row['foot_px'], h))))
                 print(f"  pasted {p['n']} {p['kind']}: w x{row['w']:.2f}, h x{row['h']:.2f}, its foot {row['foot_px']:+.1f} px, its middle {row['side_px']:+.1f} px, alike {row['w_alike']:.2f}/{row['h_alike']:.2f}"
                       f": {'pass' if row['pass'] else 'FAIL (over 3% and 2 px, or drawn again)'}")
-            row['tone'] = tone_kept(a, b, c, p['box'], p['kind'] == 'lamp' and p['n'] in lit)
+            glows = p['kind'] == 'lamp' and p['n'] in lit
+            row['tone'] = tone_kept(a, b if seen is None else seen, c, p['box'], glows)
             row['tone_pass'], row['tone_why'] = tone_ok(p['kind'], row['tone'])
+            if seen is not None:
+                row['tone_raw'] = tone_kept(a, b, c, p['box'], glows)
             ok = ok and row['pass'] and row['tone_pass']
             print(f"  pasted {p['n']} {p['kind']}: its colours, part by part (dL, dab): " + ', '.join(f"{t.get('part') or 'part'} {t['dL']:+.1f}/{t['dab']:.1f}" for t in row['tone'])
-                  + f": {'pass' if row['tone_pass'] else 'FAIL (' + row['tone_why'] + ')'}")
+                  + f": {'pass' if row['tone_pass'] else 'FAIL (' + row['tone_why'] + ')'}"
+                  + (" [in the page's picture; in the raw result: " + ', '.join(f"{t['dL']:+.1f}/{t['dab']:.1f}" for t in row['tone_raw']) + (']' if tone_ok(p['kind'], row['tone_raw'])[0] else ', which would fail]') if seen is not None else ''))
         else:
             print(f"  pasted {p['n']} {p['kind']}: its patch shifted {row['shift_px']} px, changed {row['changed']} (no picture without the products: its size was not measured)")
         rows.append(row)
@@ -919,13 +931,14 @@ def lit_of(plan, cat):
 
 
 def page_work(out, base, result, plan, cat, verdict, own, look=None):
-    """What the page does once the picture came, in its order: the code gate, the finished picture with a cushion's own pixels,
+    """What the page does once the picture came, in its order: the finished picture with a cushion's own pixels, the code gate
+    (sizes in the result, colours in the finished picture),
     the second reader's look at that picture (`look`: a function that sends it and gives the numbers that stay in the list
     only; None in a walk that pays nothing), and the picture again without them. (the gate, the numbers in the list only)"""
     lit = lit_of(plan, cat)
-    gate = moved(out, result, base, regions=plan['regions'], verdict=verdict, own_pixels=own, lit=lit)
     draw = lambda only=(): page_picture(out, base, result, plan['regions'], own, plan.get('light'), plan.get('stays') or (), (verdict or {}).get('sizes'), lit, only)
     shown = draw()
+    gate = moved(out, result, base, regions=plan['regions'], verdict=verdict, own_pixels=own, lit=lit, shown=shown)
     only = []
     if look and any(l['n'] and l['icon'] in own for l in plan['lines']):
         only = look(shown) or []
@@ -951,7 +964,9 @@ def show(rec):
         for l in p['lines']:
             print(f"    {l['n'] or '-'} {l['icon']:9s} {l['from']:7s} {l['where'] or 'list only':9s} {l['product_id']}")
     for c in rec.get('calls') or []:
-        print(f"  call {c['role']:6s} {c['provider']:12s} ${c['cost_micros'] / 1e6:.4f}  {c['ms'] / 1000:.1f} s  {c['fault'] or 'ok'}")
+        # a failed call says its status and the provider's own reason (the server scrubs it: no key, nothing of a picture)
+        print(f"  call {c['role']:6s} {c['provider']:12s} ${c['cost_micros'] / 1e6:.4f}  {c['ms'] / 1000:.1f} s  {c['fault'] or 'ok'}"
+              + (f" (HTTP {c.get('http')}: {PL.hide(c.get('why') or 'no reason was given')})" if c['fault'] else ''))
     for p in (rec.get('run') or {}).get('parts') or []:
         print(f"  the second reader, crop {p['n']}:", json.dumps(p.get('verdict'), ensure_ascii=False)[:400])
     if rec.get('run'):
@@ -977,6 +992,7 @@ def main(argv=None):
     ap.add_argument('--lean', type=float, default=0.0, help='composite: a pair of cushions is pasted leaning apart by this many degrees (0: upright, as its still shows it)')
     ap.add_argument('--own-pixels', default=','.join(OWN), help="the kinds whose own pasted pixels the page shows after the seat call, under the result's soft light (the designer's default: cushions; 'none' shows the model's)")
     ap.add_argument('--choose', default='', help="the product an icon is turned to, as the visitor's wheel does: 'cushions:<product id>' (several with ';'). It must be offered in the style (--allow lets a product in)")
+    ap.add_argument('--any-cutout', action='store_true', help='composite: offer every product, also one whose cut-out no eye approved (the way of the runs up to k9; the tool then says which is not approved)')
     ap.add_argument('--page-again', action='store_true', help="no call and no walk: the page's own work (the code gate and composed.jpg) is done again on the files of a run that was paid for already, by its name (--tag)")
     ap.add_argument('--fit', choices=['plan', 'height'], default='plan', help="composite: 'plan' brings a basket, a bowl and a vase to the outline's width (a basket's handles are not in its card's height); 'height' is the paste of k3 and k4")
     ap.add_argument('--clean-from', default='', help="clean-composite: a pilot job whose final picture is the stripped room, already paid for (c1-clean-seedream): the first call is not made, and the seat step is tested alone")
@@ -1007,10 +1023,13 @@ def main(argv=None):
     if live and a.cap_usd > PL.CAP:
         raise SystemExit(f'the cap of the pilot is ${PL.CAP:.2f} ({PL.RULE}); nothing was sent')
 
-    cat = os.path.join(PL.work(), 'live', 'catalog')
-    if not os.path.exists(os.path.join(cat, 'room-design', 'catalog.json')):
-        done, left = X.build(cat)
-        print(f'the catalog: {len(done)} products with words and a still of ours, {len(left)} left out')
+    # where the page pastes, the catalogue is written with its cut-outs: the server then offers only a product whose cut-out an
+    # eye approved (cutouts.py), as the site's own catalogue will. --any-cutout is the old way: every product, approved or not
+    pastes = a.passes in ('composite', 'clean-composite') and not a.any_cutout
+    cat = os.path.join(PL.work(), 'live', 'catalog-cutouts' if pastes else 'catalog')
+    if not os.path.exists(os.path.join(cat, 'room-design', 'catalog.json')) or (pastes and os.path.getmtime(os.path.join(cat, 'room-design', 'catalog.json')) < os.path.getmtime(os.path.join(PL.REPO, 'assets', 'room-design', 'cutouts', 'index.json'))):
+        done, left = X.build(cat, cutouts=pastes)
+        print(f"the catalog: {len(done)} products with words and a still of ours, {len(left)} left out" + (f"; {sum(1 for p in done if (p.get('words') or {}).get('cutout'))} of them with an approved cut-out, and only those are offered" if pastes else ''))
     see = None
     if a.see_from:
         see = PL.jdir(a.see_from, 'answer.json')
@@ -1104,10 +1123,11 @@ def main(argv=None):
         dry = server(dict(job, mode='mock'), False)
         print('  plan B, the guide over a dimmed copy of the photo (look at it before paying):', job['guide_file'])
     show(dry)
-    if a.passes == 'clean-composite' and job.get('clean_file') and (dry.get('run') or {}).get('picture'):
+    if a.passes == 'clean-composite' and (dry.get('run') or {}).get('picture') and (dry.get('plan') or {}).get('composed'):
         # the mock gives the pasted picture back: what the page makes of it shows a cushion's edge and its touch, with no light of a model
         print("  the page's own work on the mock's picture (the pasted one: a cushion's own pixels, its edge and its shadow, before any model lit it):")
-        shown = page_picture(job['out_dir'], job['clean_file'], dry['run']['picture'], dry['plan']['regions'], own, dry['plan'].get('light'), dry['plan'].get('stays') or (), None, lit_of(dry['plan'], cat))
+        # (nothing leaves: the photo itself is the room before the products)
+        shown = page_picture(job['out_dir'], job.get('clean_file') or photo, dry['run']['picture'], dry['plan']['regions'], own, dry['plan'].get('light'), dry['plan'].get('stays') or (), None, lit_of(dry['plan'], cat))
         if any(x['n'] and x['icon'] in own for x in dry['plan']['lines']):
             # the look is walked too: the mock has no reader, so nothing is judged, but the address takes the page's picture
             seen = (server(dict(job, mode='mock', stage='look', look_file=shown), False).get('run') or {})
@@ -1186,12 +1206,15 @@ def main(argv=None):
             L.event(f'{name}: no end was seen ({PL.hide(str(e))}); it stays at its worst (pilot.py settle)')
             raise SystemExit(f'{name}: the run died; the ledger keeps it at its worst')
         show(rec)
+        # every call of the run, with why a failed one failed: to read afterwards (k9's refusal left nothing behind)
+        PL.save(os.path.join(job['out_dir'], 'calls.json'), [dict(c, why=PL.hide(c['why'])) if c.get('why') else c for c in rec.get('calls') or []])
         paid = {p: 0.0 for p in worst}
         for c in rec.get('calls') or []:
             paid[ACCOUNT.get(c['provider'], 'google')] = paid.get(ACCOUNT.get(c['provider'], 'google'), 0.0) + c['cost_micros'] / 1e6
         ok = bool((rec.get('run') or {}).get('picture'))
         for p in worst:
-            calls = [dict(role=c['role'], model=c['model'], usd=round(c['cost_micros'] / 1e6, 5), s=round(c['ms'] / 1000, 1), http=c['http'], fault=c['fault']) for c in rec.get('calls') or [] if ACCOUNT.get(c['provider'], 'google') == p]
+            calls = [dict(role=c['role'], model=c['model'], usd=round(c['cost_micros'] / 1e6, 5), s=round(c['ms'] / 1000, 1), http=c['http'], fault=c['fault'],
+                          **({'why': PL.hide(c['why'])} if c.get('why') else {})) for c in rec.get('calls') or [] if ACCOUNT.get(c['provider'], 'google') == p]
             L.set(f'{name}-{p}', state='generated' if ok else 'failed-billed', cost_usd=round(paid.get(p, 0.0), 5), calls=calls,
                   result=dict(picture=ok, verdict=(rec.get('run') or {}).get('verdict'), look=rec.get('look'), run=(rec.get('run') or {}).get('job') or ((rec.get('run') or {}).get('failed') or {}).get('error'), stopped=PL.hide(rec['error']) if rec.get('error') else None))
             if any(c['fault'] == 'money' for c in calls):

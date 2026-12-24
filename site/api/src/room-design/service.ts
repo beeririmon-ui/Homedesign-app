@@ -47,7 +47,7 @@ import { ROOM_STYLES, type RoomStyle, type RoomType } from '@hd/shared/room-desi
 import type { RoomCatalog } from './catalog';
 import { LIMITS, type Settings } from './config';
 import type { QuotaPort } from './ledger';
-import type { Models } from './providers';
+import { type Models, retryIn } from './providers';
 import type { CallRow, JobBody, RoomJob, RoomJobStore } from './store';
 
 export type Refusal =
@@ -82,6 +82,8 @@ export type Deps = {
   now: () => number;
   /** the accounts' book of pictures (ledger.ts quotaPort); absent: the tests of the rest */
   quota?: QuotaPort;
+  /** the short wait before a call is asked once more (paidTwice); absent: the clock's own */
+  wait?: (ms: number) => Promise<void>;
 };
 
 const dayOf = (t: number): string => new Date(t).toISOString().slice(0, 10);
@@ -144,10 +146,42 @@ async function paid<T>(
     const fault = e instanceof ProviderError || e instanceof NotEnabledError ? e : new ProviderError(row.provider, 'bad_answer');
     const p = fault instanceof ProviderError ? fault : null;
     const cost = !p || p.billed === false ? 0 : max;
-    await d.jobs.log(day, t0, { ...row, model: null, cost_micros: cost, fault: p?.fault ?? 'not_enabled', http: p?.http ?? null, ms: d.now() - t0 });
+    await d.jobs.log(day, t0, {
+      ...row,
+      model: null,
+      cost_micros: cost,
+      fault: p?.fault ?? 'not_enabled',
+      http: p?.http ?? null,
+      ms: d.now() - t0,
+      why: p?.why ?? null,
+    });
     if (p?.fault === 'money') await d.jobs.exhaust(day, d.cap_micros);
     return { r: { ok: false, fault }, cost };
   }
+}
+const sleep = (ms: number): Promise<void> => new Promise((ok) => setTimeout(ok, ms));
+/** did this call use up a try? Every call but one the provider refused before it worked on it */
+const usedTry = <T>(x: { r: Paid<T> }): number => (x.r.ok || !(x.r.fault instanceof ProviderError && x.r.fault.billed === false) ? 1 : 0);
+/**
+ * One call, and the very same call once more when its fault passes by itself (providers.ts retryIn: the provider is
+ * busy, its own error, a refusal before any work, an answer with no picture that was no block), after the short wait
+ * the fault asks for. A first call that was not paid for is asked again freely. One that was paid for, or of which
+ * nobody knows, is asked again only when `more` says the job has a try left and the day has the money (`more` takes
+ * both). Never a third call. `used`: how many of the calls used up a try; each has its own row in the calls' log.
+ */
+async function paidTwice<T>(
+  d: Deps,
+  row: Pick<CallRow, 'job_id' | 'role' | 'provider'>,
+  max: number,
+  call: () => Promise<T & Spent>,
+  more: () => Promise<boolean> = async () => false,
+): Promise<{ r: Paid<T>; cost: number; used: number }> {
+  const first = await paid(d, row, max, call);
+  const wait = !first.r.ok && first.r.fault instanceof ProviderError ? retryIn(first.r.fault) : null;
+  if (wait === null || (usedTry(first) && !(await more()))) return { ...first, used: usedTry(first) };
+  if (wait > 0) await (d.wait ?? sleep)(wait);
+  const second = await paid(d, row, max, call);
+  return { r: second.r, cost: first.cost + second.cost, used: usedTry(first) + usedTry(second) };
 }
 /** the most one try can cost: every pass and the check */
 export const worstTry = (m: Models, s: Settings): number =>
@@ -169,7 +203,8 @@ export async function diagnose(
   const { analyzer } = d.models;
   const day = dayOf(d.now());
   if (!(await d.jobs.hold(day, analyzer.max_cost_usd_micros, d.cap_micros))) return { refused: 'daily_cap' };
-  const { r, cost } = await paid(d, { job_id: null, role: 'see', provider: analyzer.id }, analyzer.max_cost_usd_micros, () => analyzer.analyze(photo));
+  // (a refusal that cost nothing is asked once more; a paid one is not: the page may ask again)
+  const { r, cost } = await paidTwice(d, { job_id: null, role: 'see', provider: analyzer.id }, analyzer.max_cost_usd_micros, () => analyzer.analyze(photo));
   await d.jobs.settle(day, analyzer.max_cost_usd_micros, cost);
   if (!r.ok) return { refused: r.fault instanceof NotEnabledError ? 'not_enabled' : 'provider' };
   // the diagnosis in its one written form: what the seal is taken of, and what comes back with the job
@@ -454,14 +489,26 @@ export async function runJob(
           });
       const guide: Picture = drawn ?? { bytes: await guidePng(guideFor(plan, step)), mime: 'image/png' };
       if (step !== 'clean') await d.jobs.update(id, { state: 'rendering' });
-      const { r, cost } = await paid(d, { job_id: id, role: step === 'clean' ? 'clean' : 'render', provider: model.id }, model.max_cost_usd_micros, () =>
-        model.render({
-          mode: step,
-          prompt: prompt.text,
-          images: composite ? [drawn!, ...stills] : [base, guide, ...(step === 'clean' ? [] : stills)],
-          size: image,
-          frame,
-        }),
+      const { r, cost } = await paidTwice(
+        d,
+        { job_id: id, role: step === 'clean' ? 'clean' : 'render', provider: model.id },
+        model.max_cost_usd_micros,
+        () =>
+          model.render({
+            mode: step,
+            prompt: prompt.text,
+            images: composite ? [drawn!, ...stills] : [base, guide, ...(step === 'clean' ? [] : stills)],
+            size: image,
+            frame,
+          }),
+        // a call that was paid for and gave no picture is asked again as the job's second try, when it has one and the day has the money
+        async () => {
+          if (tries >= LIMITS.tries || !(await d.jobs.hold(day, worstTry(m, s), d.cap_micros))) return false;
+          held += worstTry(m, s);
+          tries++;
+          await d.jobs.update(id, { tries });
+          return true;
+        },
       );
       spent += cost;
       if (!r.ok) {
@@ -589,18 +636,28 @@ export async function runClean(d: Deps, id: string, q: { photo: Uint8Array; guid
   }
   const prompt = buildPrompt('clean', plan.picture, [], plan.outs, { guide: s.guide, quiet: s.quiet });
   const guide: Picture = drawn ?? { bytes: await guidePng(guideFor(plan, 'clean')), mime: 'image/png' };
-  const { r, cost } = await paid(d, { job_id: id, role: 'clean', provider: m.cleaner.id }, m.cleaner.max_cost_usd_micros, () =>
-    m.cleaner.render({ mode: 'clean', prompt: prompt.text, images: [photo, guide], size: image, frame: frameFor(image.w, image.h) }),
+  let more = 0;
+  const { r, cost, used } = await paidTwice(
+    d,
+    { job_id: id, role: 'clean', provider: m.cleaner.id },
+    m.cleaner.max_cost_usd_micros,
+    () => m.cleaner.render({ mode: 'clean', prompt: prompt.text, images: [photo, guide], size: image, frame: frameFor(image.w, image.h) }),
+    // a strip that was paid for and gave no picture is asked again as the job's second strip, when it has one and the day has the money
+    async () => {
+      if ((job.body!.cleans ?? 0) + 1 >= LIMITS.tries || !(await d.jobs.hold(day, held, d.cap_micros))) return false;
+      more = held;
+      return true;
+    },
   );
-  await d.jobs.settle(day, held, cost);
+  await d.jobs.settle(day, held + more, cost);
   const live = await d.jobs.get(id);
   // a call the provider refused before it worked on it did not use up a try
-  const used = r.ok || !(r.fault instanceof ProviderError && r.fault.billed === false);
   const change: Partial<RoomJob> = {
     state: job.state,
     spent_micros: job.spent_micros + cost,
-    body: { ...job.body, cleans: (job.body.cleans ?? 0) + (used ? 1 : 0) },
+    body: { ...job.body, cleans: (job.body.cleans ?? 0) + used },
   };
+
   await d.jobs.update(id, change);
   const view = viewOf({ ...job, ...change });
   if (!live) return { ok: false, refused: 'gone' };
@@ -714,6 +771,7 @@ export const viewOf = (j: RoomJob): JobView => ({
   tries: j.tries,
   counted: j.counted,
   expires_at: new Date(j.expires_at).toISOString(),
+  ...(j.verdict && Object.keys(j.verdict.sizes).length ? { sizes: j.verdict.sizes } : {}),
 });
 
 /** "מחק עכשיו": the plan's words go at once; a job that still runs sees it gone and hands nothing out */

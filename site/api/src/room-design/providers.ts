@@ -10,7 +10,8 @@
  *
  * What a call may cost is held against the day's cap before it is made (`max_cost_usd_micros`), and what it did cost
  * comes back with its answer, by the prices measured in the pilot's own ledger (status/dyr-pilot-ledger.json).
- * An error never carries the provider's words or the key out of here: a `ProviderError` has a code only.
+ * An error never carries the key out of here, and the page never gets the provider's words: a `ProviderError` has a
+ * code, and beside it the provider's status and reason, cut short and scrubbed, for the calls' log (`whyOf`).
  */
 import {
   type CheckCall,
@@ -54,11 +55,78 @@ const unb64 = (s: string): Uint8Array => Uint8Array.from(atob(s), (c) => c.charC
 const mimeOf = (b: Uint8Array): Picture['mime'] | null =>
   b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : b[0] === 0x89 && b[1] === 0x50 ? 'image/png' : b[0] === 0x52 && b[8] === 0x57 ? 'image/webp' : null;
 
-const MONEY = /quota|credit|billing|balance|insufficient|overdue|arrear|payment|spend(ing)? (cap|limit)|resource.?exhausted|rate.?limit|prepa(id|y)/i;
-/** an HTTP error as the pilot reads it: 402 and 429, and any error that speaks of money, stop the provider for the day */
+const MONEY = /credit|billing|balance|insufficient|overdue|arrear|payment|spend(ing)? (cap|limit)|prepa(id|y)|per day|daily/i;
+const SLOW = /quota|resource.?exhausted|rate.?limit|too many requests|overloaded/i;
+/**
+ * An HTTP error. 402, and any error that speaks of money or of a day's quota, stops the provider for the day (the
+ * pilot's rule). A 429 that speaks of no money asks us to slow down (`busy`): the call is asked once more, and the day
+ * goes on. Anything else is `refused`; a 4xx was not worked on and is not paid for, of a 5xx nobody knows.
+ */
 export function faultOf(status: number, body: string): { fault: ProviderFault; billed: boolean | null } {
-  if (status === 402 || status === 429 || MONEY.test(body)) return { fault: 'money', billed: false };
+  if (status === 402 || MONEY.test(body)) return { fault: 'money', billed: false };
+  if (status === 429 || SLOW.test(body)) return { fault: 'busy', billed: false };
   return { fault: 'refused', billed: status >= 400 && status < 500 ? false : null };
+}
+const scrub = (s: string): string | null =>
+  s
+    .replace(/data:[^\s"']+/g, '[data]')
+    // a key, a token or a piece of a picture is a long run with no space in it (24 and a digit in it, or 40): none is kept.
+    // A status word (RESOURCE_EXHAUSTED, finish_reason=IMAGE_SAFETY) is shorter, and has no digit
+    .replace(/[A-Za-z0-9_\-+/=]{24,}/g, (run) => (run.length >= 40 || /\d/.test(run) ? '[...]' : run))
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160) || null;
+/** a provider's error in a line: its status word and its message (`{error: {status, code, message}}`), else the body's start */
+export function whyOf(body: string): string | null {
+  let s = body.slice(0, 600);
+  try {
+    const e = (JSON.parse(body) as { error?: unknown }).error;
+    if (typeof e === 'string') s = e;
+    else if (e && typeof e === 'object') {
+      const o = e as Record<string, unknown>;
+      s = [o.status, o.code, o.type, o.message].filter((x) => typeof x === 'string' || typeof x === 'number').join(': ');
+    }
+  } catch {
+    // not JSON: its start is what there is
+  }
+  return scrub(s);
+}
+const REASON = /^(status|finish_?reason|block_?reason|stop_?reason|block_?reason_?message|refusal)$/i;
+const BLOCK = /safety|prohibit|block|policy|recitation|spii|harm|refus/i;
+/**
+ * An answer with no picture in it: what it says of itself (its status, a finish or a block reason wherever it is, and
+ * the model's own words when it wrote some instead of drawing), and whether that is a block. A block is not asked again.
+ */
+export function emptyOf(resp: Record<string, unknown>, text = ''): { why: string | null; blocked: boolean } {
+  const said: string[] = [];
+  const walk = (v: unknown, depth: number): void => {
+    if (depth > 5 || said.length > 6) return;
+    if (Array.isArray(v)) for (const x of v.slice(0, 8)) walk(x, depth + 1);
+    else if (v && typeof v === 'object')
+      for (const [k, x] of Object.entries(v)) {
+        if (typeof x === 'string') {
+          if (REASON.test(k) && x.length < 200) said.push(`${k}=${x}`);
+        } else walk(x, depth + 1);
+      }
+  };
+  walk(resp, 0);
+  const reasons = said.filter((x) => !/^status=(completed|succeeded|done)$/i.test(x));
+  return { why: scrub([...reasons, text ? `text: ${text}` : ''].filter(Boolean).join('; ')), blocked: reasons.some((x) => BLOCK.test(x)) };
+}
+/**
+ * Is the very same call worth asking once more, and after how many ms? Yes when the fault passes by itself: the
+ * provider is busy (429), its own error (500 and up), a request it refused before working on it for no reason of ours
+ * that we can name (400, 408, 409, 425: k9's seat call was refused with a 400 after 2 s, and the same bytes were taken
+ * 24 s later), and an answer with no picture in it that was no block. No when asking again cannot help or is not ours
+ * to decide: a block, no credit, a key that is refused (401, 403), a call that was cut (it may still be running, and
+ * the visitor has waited its whole time already) or an answer that was not JSON. null: not asked again.
+ */
+export function retryIn(e: ProviderError): number | null {
+  if (e.fault === 'busy') return Math.min(5000, Math.max(500, e.wait_ms ?? 2000));
+  if (e.fault === 'no_answer') return 0;
+  if (e.fault !== 'refused' || e.http === null) return null;
+  if (e.http >= 500) return 1500;
+  return [400, 408, 409, 425].includes(e.http) ? 1000 : null;
 }
 
 /** one POST of JSON: the answer's JSON, or a ProviderError. The key goes in a header and nowhere else */
@@ -87,7 +155,9 @@ async function post(
   }
   if (!res.ok) {
     const f = faultOf(res.status, text.slice(0, 2000));
-    throw new ProviderError(provider, f.fault, res.status, f.billed);
+    // "Retry-After" in seconds, when the provider says it
+    const after = Number(res.headers.get('retry-after'));
+    throw new ProviderError(provider, f.fault, res.status, f.billed, whyOf(text.slice(0, 20_000)), Number.isFinite(after) && after > 0 ? after * 1000 : null);
   }
   try {
     return JSON.parse(text) as Record<string, unknown>;
@@ -241,8 +311,11 @@ export class GeminiRenderer implements RoomRenderer {
       signal,
     );
     const image = googleImage(resp);
-    // an answer with no picture in it was still an answer: it is paid for
-    if (!image) throw new ProviderError(this.id, 'no_answer', 200, true);
+    // an answer with no picture in it was still an answer: it is paid for. What it says of itself is kept, and a block is told apart
+    if (!image) {
+      const empty = emptyOf(resp, googleText(resp));
+      throw new ProviderError(this.id, empty.blocked ? 'blocked' : 'no_answer', 200, true, empty.why);
+    }
     return { image, cost_usd_micros: geminiImageCost(call.images.length, call.prompt, call.tier), model: IMAGE_MODELS.gemini };
   }
 }
@@ -282,7 +355,10 @@ export class SeedreamRenderer implements RoomRenderer {
     const data = (Array.isArray(resp.data) ? (resp.data as Json[]) : [])[0]?.b64_json;
     const bytes = typeof data === 'string' ? unb64(data) : null;
     const mime = bytes && mimeOf(bytes);
-    if (!bytes || !mime) throw new ProviderError(this.id, 'no_answer', 200, true);
+    if (!bytes || !mime) {
+      const empty = emptyOf(resp);
+      throw new ProviderError(this.id, empty.blocked ? 'blocked' : 'no_answer', 200, true, empty.why ?? whyOf(JSON.stringify(resp).slice(0, 600)));
+    }
     return { image: { bytes, mime }, cost_usd_micros: seedreamCost(call.frame.seedream, call.images.length), model: IMAGE_MODELS.seedream };
   }
 }

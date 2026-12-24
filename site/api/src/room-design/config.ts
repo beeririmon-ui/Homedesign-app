@@ -54,7 +54,10 @@ export const LIMITS = {
   photo_bytes: 4 * 1024 * 1024,
   photo_side_min: 640,
   photo_side_max: 2600,
-  /** a job's row lives a day; its words of the photo (the plan) go the moment it ends */
+  /**
+   * a job's row lives a day; its words of the photo (the plan) go when it has ended: after its last try, and, where the
+   * page shows a product by its own pixels, after the reader's look at the finished picture (runLook)
+   */
   ttl_ms: 24 * 60 * 60 * 1000,
   /** the diagnosis's seal: how long a photo's diagnosis may wait for its picture */
   seal_ms: 60 * 60 * 1000,

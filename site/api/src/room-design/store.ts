@@ -53,6 +53,8 @@ export type CallRow = {
   fault: string | null;
   http: number | null;
   ms: number;
+  /** a failed call: the provider's own status and reason, cut short and scrubbed (ProviderError.why). Never shown to a visitor */
+  why?: string | null;
 };
 
 export interface RoomJobStore {
@@ -286,9 +288,22 @@ export class D1JobStore implements RoomJobStore {
   async log(day: string, at: number, row: CallRow): Promise<void> {
     await this.db
       .prepare(
-        'INSERT INTO room_design_calls (id, job_id, day, role, provider, model, cost_micros, fault, http, ms, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        'INSERT INTO room_design_calls (id, job_id, day, role, provider, model, cost_micros, fault, http, ms, why, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       )
-      .bind(crypto.randomUUID(), row.job_id, day, row.role, row.provider, row.model, Math.round(row.cost_micros), row.fault, row.http, Math.round(row.ms), at)
+      .bind(
+        crypto.randomUUID(),
+        row.job_id,
+        day,
+        row.role,
+        row.provider,
+        row.model,
+        Math.round(row.cost_micros),
+        row.fault,
+        row.http,
+        Math.round(row.ms),
+        row.why ?? null,
+        at,
+      )
       .run();
   }
 }

@@ -356,9 +356,69 @@ describe('the picture', () => {
     expect(await runJob(never, (await made(never)).id, { photo: jpeg() })).toMatchObject({ ok: false, failed: 'gate', job: { counted: false, tries: 2 } });
   });
 
+  it('a fault that passes by itself is asked once more, the very same call; a block, a cut call and a refused key are not', async () => {
+    const answers = (...a: (Picture | Error)[]) => kit({ models: fakeModels({ renderer: new Answers(a) }) });
+    const tried = (d: ReturnType<typeof kit>) => d.jobs.calls.filter((c) => c.role === 'render').map((c) => [c.fault, c.cost_micros]);
+    // k9 (2026-12-24): the seat call was refused with a 400 after 2 s, and the same bytes were taken 24 s later
+    const blip = answers(new ProviderError('fake', 'refused', 400, false, 'INVALID_ARGUMENT: Unable to process input image. Please retry'), png(2304, 1728));
+    const out = await runJob(blip, (await made(blip)).id, { photo: jpeg() });
+    expect(out.ok && out.job).toMatchObject({ state: 'done', tries: 1, counted: true });
+    expect([tried(blip), blip.waits]).toEqual([
+      [
+        ['refused', 0],
+        [null, 100_000],
+      ],
+      [1000],
+    ]);
+    const r = blip.models.renderer as FakeRenderer;
+    expect(r.calls[1]!.prompt).toBe(r.calls[0]!.prompt);
+    // why it was refused is kept with the call, for us; the visitor's answer has none of it
+    expect(blip.jobs.calls.find((c) => c.fault === 'refused')).toMatchObject({
+      http: 400,
+      why: 'INVALID_ARGUMENT: Unable to process input image. Please retry',
+    });
+    expect(JSON.stringify(out)).not.toContain('INVALID_ARGUMENT');
+    // busy: after the wait the provider asked for, 5 s at the most; and the day goes on
+    const busy = answers(new ProviderError('fake', 'busy', 429, false, 'RESOURCE_EXHAUSTED', 30_000), png(2304, 1728));
+    expect((await runJob(busy, (await made(busy)).id, { photo: jpeg() })).ok).toBe(true);
+    expect([busy.waits, busy.jobs.days.get(DAY)!.spent < busy.cap_micros]).toEqual([[5000], true]);
+    // a paid call with no picture in it: the second asking is the job's second try, and there is no third
+    const empty = answers(new ProviderError('fake', 'no_answer', 200, true, 'text: Here is the room'), png(2304, 1728));
+    const twice = await runJob(empty, (await made(empty)).id, { photo: jpeg() });
+    expect(twice.ok && twice.job).toMatchObject({ state: 'done', tries: 2, counted: true });
+    expect([tried(empty), empty.jobs.days.get(DAY)]).toEqual([
+      [
+        ['no_answer', 130_000],
+        [null, 100_000],
+      ],
+      { held: 0, spent: 3_000 + 130_000 + 100_000 },
+    ]);
+    const never = answers(new ProviderError('fake', 'no_answer', 200, true), new ProviderError('fake', 'no_answer', 200, true), png(2304, 1728));
+    expect(await runJob(never, (await made(never)).id, { photo: jpeg() })).toMatchObject({ ok: false, failed: 'provider', job: { tries: 2, counted: false } });
+    expect(tried(never).length).toBe(2);
+    // the provider's own error: nobody knows whether it was paid, so it is counted, and asked again as the second try
+    const down = answers(new ProviderError('fake', 'refused', 503, null, 'UNAVAILABLE'), png(2304, 1728));
+    expect(await runJob(down, (await made(down)).id, { photo: jpeg() })).toMatchObject({ ok: true, job: { tries: 2 } });
+    expect(down.waits).toEqual([1500]);
+    // not asked again: a block (the same request would be blocked again), and a key that is refused
+    for (const e of [
+      new ProviderError('fake', 'blocked', 200, true, 'finish_reason=IMAGE_SAFETY'),
+      new ProviderError('fake', 'refused', 403, false, 'PERMISSION_DENIED'),
+    ]) {
+      const no = answers(e, png(2304, 1728));
+      expect(await runJob(no, (await made(no)).id, { photo: jpeg() })).toMatchObject({ ok: false, failed: 'provider' });
+      expect([tried(no).length, no.waits]).toEqual([1, []]);
+    }
+  });
+
   it('a provider’s failure is a code and a cost: a refused call uses no try, a cut one is paid at its worst, and "no credit" ends the day', async () => {
-    const refused = kit({ models: fakeModels({ renderer: new Answers([new ProviderError('fake', 'refused', 400, false), png(2304, 1728)]) }) });
+    const refused = kit({
+      models: fakeModels({
+        renderer: new Answers([new ProviderError('fake', 'refused', 400, false), new ProviderError('fake', 'refused', 400, false), png(2304, 1728)]),
+      }),
+    });
     const m = await made(refused);
+    // refused twice, the first and the one automatic second asking: the job has used no try
     expect(await runJob(refused, m.id, { photo: jpeg() })).toMatchObject({ ok: false, failed: 'provider', job: { state: 'failed', tries: 0, counted: false } });
     expect(refused.jobs.days.get(DAY)).toEqual({ held: 0, spent: 3_000 });
     // the plan is still there: the page may ask again, and a new hold is made for it
@@ -505,6 +565,23 @@ describe('the book of pictures (FB137), on the real tables', () => {
     expect(await d.jobs.hold(DAY, 5_000_000, d.cap_micros)).toBe(false);
     await d.jobs.exhaust(DAY, d.cap_micros);
     expect(await d.jobs.hold(DAY, 1, d.cap_micros)).toBe(false);
+    // a failed call's row keeps why (migration 0013)
+    await d.jobs.log(DAY, Date.parse(T0), {
+      job_id: m.id,
+      role: 'render',
+      provider: 'gemini',
+      model: null,
+      cost_micros: 0,
+      fault: 'refused',
+      http: 400,
+      ms: 2000,
+      why: 'INVALID_ARGUMENT: x',
+    });
+    expect(await db.prepare("SELECT fault, http, why FROM room_design_calls WHERE fault = 'refused'").first()).toEqual({
+      fault: 'refused',
+      http: 400,
+      why: 'INVALID_ARGUMENT: x',
+    });
     await d.jobs.delete(m.id);
     expect(await d.jobs.get(m.id)).toBeNull();
     // the row stays without its words, so the count holds
@@ -844,6 +921,24 @@ describe('`clean-composite`: the room is stripped by one call, the page pastes, 
     expect(loadedOf(file).pasteable.length).toBe(file.products.length);
     expect(loadedOf(marked).pasteable.map((c) => c.product.id)).toEqual([first.product.id]);
     expect(loadedOf(marked).candidates.length).toBe(file.products.length);
+  });
+  it('the strip is asked once more too: a refusal costs no strip, a paid empty answer is the job’s second strip', async () => {
+    const strip = (...a: (Picture | Error)[]) =>
+      kit({
+        settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite' }), guest_uses: 2 },
+        models: fakeModels({ cleaner: new Answers(a, 'cleaner') }),
+      });
+    const blip = strip(new ProviderError('cleaner', 'refused', 400, false, 'INVALID_ARGUMENT'), png(2304, 1728), png(2304, 1728));
+    const m = await made(blip);
+    expect((await runClean(blip, m.id, { photo: jpeg() })).ok).toBe(true);
+    expect((await blip.jobs.get(m.id))!.body!.cleans).toBe(1);
+    expect((await runClean(blip, m.id, { photo: jpeg() })).ok).toBe(true);
+    const empty = strip(new ProviderError('cleaner', 'no_answer', 200, true), png(2304, 1728));
+    const e = await made(empty);
+    expect((await runClean(empty, e.id, { photo: jpeg() })).ok).toBe(true);
+    // (what is still held is the job's own hold for its picture: nothing of the two strips)
+    expect([(await empty.jobs.get(e.id))!.body!.cleans, empty.jobs.days.get(DAY)!.held]).toEqual([2, worstTry(empty.models, empty.settings)]);
+    expect(await runClean(empty, e.id, { photo: jpeg() })).toEqual({ ok: false, refused: 'no_tries' });
   });
   it('the room is stripped twice at the most for a job, and only in this mode', async () => {
     const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite' }), guest_uses: 2 } });

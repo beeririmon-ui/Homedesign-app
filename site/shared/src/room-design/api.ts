@@ -150,6 +150,12 @@ export type JobView = {
   /** whether this picture was counted against the visitor's number */
   counted: boolean;
   expires_at: string;
+  /**
+   * After a picture came and the second reader measured it: how much wider and taller it found each product's pieces than
+   * the boxes they were pasted in, left to right, by the plan's number. Numbers only. The page brings the result's light
+   * down to the pasted box by them before it lays it on a cushion's own pixels (`own_pixels`); absent: no shrinking
+   */
+  sizes?: Record<number, { w: number; h: number }[]>;
 };
 /** the answer of the stage 'look': the plan's numbers of the products that stay in the list and leave the picture */
 export type LookResult = { job: JobView; list_only: number[]; message_he: string | null };
