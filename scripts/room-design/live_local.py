@@ -138,6 +138,68 @@ def compose(photo, rec, out):
     print('  the composed picture (the crops put back into the photo):', path)
 
 
+def paste_products(photo, plan, cat, out):
+    """`composite`: each product cut out of OUR OWN studio still (never a supplier's photo: the catalogue folder holds only stills the
+    registry calls live or ready) by the pilot's still_mask (GrabCut against the cream backdrop, the soft shadow left out), brought to
+    its outline's size and pasted into the photo at its place: its height is the outline's (a cushion: its width), its own proportions
+    kept, its foot on the outline's foot (on a wall: its middle on the outline's middle). No frame, no number, no stripe.
+    Writes composed-input.jpg and pasted.json (where every piece was put, for the measure after the call)"""
+    import cv2
+    import numpy as np
+    im = cv2.imread(photo).astype(np.float32)
+    put = []
+    for line in plan['lines']:
+        if not line['n']:
+            continue
+        still = cv2.imread(os.path.join(cat, 'room-design', 'stills', line['product_id'] + '.jpg'))
+        m = PL.still_mask(still)
+        m = cv2.resize(np.asarray(m, np.uint8), (still.shape[1], still.shape[0]), interpolation=cv2.INTER_NEAREST)
+        ys, xs = np.nonzero(m)
+        cut, a = still[ys.min():ys.max() + 1, xs.min():xs.max() + 1], m[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.float32)
+        # a white thing on the cream backdrop is where the cut fails (a cushion came out as half of itself, 2026-12-24): a soft
+        # or round thing that fills less than 0.7 of its own box is said so, loudly, and the eye decides
+        fill = float(a.mean())
+        if line['icon'] not in ('lamp', 'candles') and fill < 0.7:
+            print(f"  ALPHA DOUBTFUL: {line['product_id']} fills {fill:.2f} of its box in its still: look at it in the composed picture")
+        for x, y, w, h in line['pieces']:
+            k = (w / cut.shape[1]) if line['icon'] in ('cushions', 'throw') else (h / cut.shape[0])
+            pw, ph = max(2, round(cut.shape[1] * k)), max(2, round(cut.shape[0] * k))
+            x0 = round(x + w / 2 - pw / 2)
+            y0 = round(y + h / 2 - ph / 2) if line['icon'] == 'art' else round(y + h - ph)
+            x0, y0 = max(0, min(im.shape[1] - pw, x0)), max(0, min(im.shape[0] - ph, y0))
+            piece = cv2.resize(cut, (pw, ph), interpolation=cv2.INTER_AREA).astype(np.float32)
+            alpha = cv2.GaussianBlur(cv2.resize(a, (pw, ph), interpolation=cv2.INTER_AREA), (0, 0), 0.8)[..., None]
+            im[y0:y0 + ph, x0:x0 + pw] = im[y0:y0 + ph, x0:x0 + pw] * (1 - alpha) + piece * alpha
+            put.append(dict(n=line['n'], kind=line['icon'], box=[x0, y0, pw, ph], outline=[round(v) for v in (x, y, w, h)], still_share=round(float(m.mean()), 3)))
+    path = os.path.join(out, 'composed-input.jpg')
+    with open(path, 'wb') as f:
+        f.write(PL.jpeg_bytes(im.clip(0, 255).astype(np.uint8), 92))
+    PL.save(os.path.join(out, 'pasted.json'), put)
+    print('  the picture with the products pasted in, that the model is asked to finish (look at it before paying):', path)
+    return path
+
+
+def moved(out, rec):
+    """`composite`, after the call: how far each pasted product moved or changed, in code, against the picture that was sent. The shift
+    is a phase correlation of the product's own patch; `changed` is the mean difference inside it (0..255): a product that was redrawn
+    or resized shows in both. Printed and written to moved.json; the eye decides until the numbers have a history"""
+    import cv2
+    import numpy as np
+    pic = (rec.get('run') or {}).get('picture')
+    if not pic:
+        return
+    a = cv2.imread(os.path.join(out, 'composed-input.jpg'))
+    b = cv2.resize(cv2.imread(pic), (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA)
+    rows = []
+    for p in PL.load(os.path.join(out, 'pasted.json')):
+        x, y, w, h = p['box']
+        ga, gb = (cv2.cvtColor(i[y:y + h, x:x + w], cv2.COLOR_BGR2GRAY).astype(np.float32) for i in (a, b))
+        (dx, dy), _ = cv2.phaseCorrelate(ga, gb)
+        rows.append(dict(n=p['n'], kind=p['kind'], shift_px=[round(dx, 1), round(dy, 1)], shift_share=round(float(np.hypot(dx, dy) / max(w, h)), 3), changed=round(float(np.abs(ga - gb).mean()), 1)))
+        print(f"  pasted {p['n']} {p['kind']}: moved {rows[-1]['shift_px']} px ({100 * rows[-1]['shift_share']:.1f}% of its size), changed {rows[-1]['changed']}")
+    PL.save(os.path.join(out, 'moved.json'), rows)
+
+
 def show(rec):
     d, p = rec.get('diagnose') or {}, rec.get('plan') or {}
     if d:
@@ -153,6 +215,8 @@ def show(rec):
             print(f"    {l['n'] or '-'} {l['icon']:9s} {l['from']:7s} {l['where'] or 'list only':9s} {l['product_id']}")
     for c in rec.get('calls') or []:
         print(f"  call {c['role']:6s} {c['provider']:12s} ${c['cost_micros'] / 1e6:.4f}  {c['ms'] / 1000:.1f} s  {c['fault'] or 'ok'}")
+    for p in (rec.get('run') or {}).get('parts') or []:
+        print(f"  the second reader, crop {p['n']}:", json.dumps(p.get('verdict'), ensure_ascii=False)[:400])
     if rec.get('run'):
         r = rec['run']
         print(f"  the run, {r['ms'] / 1000:.1f} s: HTTP {r['status']}  {json.dumps(r.get('job') or r.get('failed'), ensure_ascii=False)}")
@@ -169,7 +233,7 @@ def main(argv=None):
     ap.add_argument('room')
     ap.add_argument('--renderer', choices=['gemini', 'seedream'], required=True)
     ap.add_argument('--cleaner', choices=['gemini', 'seedream'])
-    ap.add_argument('--passes', choices=['one', 'two', 'items'], default='one', help='items: one call a product, on a crop of the photo cut here, put back here')
+    ap.add_argument('--passes', choices=['one', 'two', 'items', 'composite'], default='one', help='items: one call a product, on a crop of the photo cut here, put back here. composite: the products are cut out of our own stills and pasted in here, and one call finishes the picture (no guide)')
     ap.add_argument('--check', choices=['advise', 'enforce', 'off'], default='advise')
     ap.add_argument('--see', choices=['flash', 'lite'], default='flash')
     ap.add_argument('--style')
@@ -217,6 +281,12 @@ def main(argv=None):
         cut_crops(photo, job, dry['plan'], a)
         dry = server(dict(job, mode='mock'), False)
         compose(photo, dry, job['out_dir'])
+    elif a.passes == 'composite' and (dry.get('plan') or {}).get('composed'):
+        job['guide_file'] = paste_products(photo, dry['plan'], cat, job['out_dir'])
+        for f in os.listdir(job['out_dir']):
+            if f.startswith('call-'):
+                os.remove(os.path.join(job['out_dir'], f))
+        dry = server(dict(job, mode='mock'), False)
     elif a.guide != 'apart' and dry.get('guide'):
         job['guide_file'] = dim_guide(photo, dry['guide'], dry['plan'], yellow=a.guide == 'dim-apart', quiet=a.marks == 'quiet')
         job['env']['ROOM_DESIGN_GUIDE'] = 'over' if a.guide == 'dim' else 'dim'
@@ -265,6 +335,8 @@ def main(argv=None):
         try:
             rec = server(dict(job, mode='live', cap_usd=total), True)
             compose(photo, rec, job['out_dir'])
+            if a.passes == 'composite':
+                moved(job['out_dir'], rec)
         except Exception as e:  # nobody saw how it ended: it stays at its worst
             L.event(f'{name}: no end was seen ({PL.hide(str(e))}); it stays at its worst (pilot.py settle)')
             raise SystemExit(f'{name}: the run died; the ledger keeps it at its worst')

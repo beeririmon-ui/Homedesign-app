@@ -693,3 +693,20 @@ describe('one call a product, on a crop (`items`)', () => {
     expect(twice.out).toMatchObject({ ok: false, failed: 'gate', job: { state: 'failed', counted: false } });
   });
 });
+
+describe('`composite`: the page pastes the products, one call finishes the picture', () => {
+  it('the composed picture is the picture to edit, with the stills and no guide at all; without it nothing is sent', async () => {
+    const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'composite' }), guest_uses: 2 } });
+    const m = await made(d);
+    expect([m.plan.composed, m.plan.steps]).toEqual([true, ['one']]);
+    expect(await runJob(d, m.id, { photo: jpeg() })).toEqual({ ok: false, refused: 'bad_guide' });
+    const out = await runJob(d, m.id, { photo: jpeg(), guide: jpeg(2048, 1536, 5) });
+    expect(out.ok && out.job).toMatchObject({ state: 'done', counted: true });
+    const call = (d.models.renderer as FakeRenderer).calls[0]!;
+    expect(call.images.map((i) => i.mime)).toEqual(['image/jpeg', 'image/jpeg', 'image/jpeg', 'image/jpeg']);
+    // image 1 is the composed picture the page sent, not the photo
+    expect(call.images[0]!.bytes).toEqual(photoOf(jpeg(2048, 1536, 5))!.bytes);
+    expect(call.prompt).toContain('into which a program has already pasted');
+    expect(call.prompt).not.toMatch(/magenta|cyan|stripe|its outline|an outline|yellow/);
+  });
+});

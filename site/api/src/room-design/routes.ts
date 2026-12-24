@@ -169,7 +169,7 @@ export function roomDesign(w: Wiring): Hono<AppEnv> {
           body.set(p.image.bytes, at);
           at += p.image.bytes.length;
         }
-        const parts = got.parts.map((p) => ({ n: p.n, rect: p.rect, mime: p.image.mime, bytes: p.image.bytes.length }));
+        const parts = got.parts.map((p) => ({ n: p.n, rect: p.rect, mime: p.image.mime, bytes: p.image.bytes.length, verdict: p.verdict }));
         return new Response(body as Uint8Array<ArrayBuffer>, {
           headers: {
             'content-type': 'application/octet-stream',

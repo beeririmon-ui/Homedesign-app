@@ -342,6 +342,7 @@ try {
     })),
     regions: job.plan.regions,
     crops: job.plan.crops ?? null,
+    composed: job.plan.composed ?? null,
   };
   if (job.plan.guide_mode !== "apart" && !input.guide_file && !input.crops_dir)
     throw new Error("the guide over the photo needs its drawing: --guide dim");
@@ -352,6 +353,8 @@ try {
   );
   // the sheet the image model is sent as image 2, to be looked at before anything is paid for
   const kept = jobs.jobs.get(job.id)?.body;
+  // `composite`: the picture with the products pasted in is live_local.py's to make, from the plan, before the run
+  if (job.plan.composed && !input.guide_file) throw new Error("composed needed");
   if (kept && job.plan.crops) {
     // every crop's own sheet (the guide `apart`), and the stop before the run when the crops are not cut yet
     for (const t of itemJobs(kept.plan)) writeFileSync(join(input.out_dir, `sheet-${t.n}.png`), await guidePng(t.guide));
@@ -375,7 +378,7 @@ try {
   const f2 = await form({
     photo: photo(),
     ...(job.plan.crops ?? []).reduce((all, c) => ({ ...all, ...file(`crop-${c.n}`), ...file(`guide-${c.n}`) }), {}),
-    ...(input.guide_file && job.plan.guide_mode !== "apart"
+    ...(input.guide_file && (job.plan.guide_mode !== "apart" || job.plan.composed)
       ? {
           guide: new Blob([readFileSync(input.guide_file)], {
             type: "image/jpeg",
@@ -402,7 +405,7 @@ try {
       const f = join(input.out_dir, `part-${p.n}.${p.mime === "image/png" ? "png" : "jpg"}`);
       writeFileSync(f, all.subarray(at, at + p.bytes));
       at += p.bytes;
-      return { n: p.n, rect: p.rect, file: f };
+      return { n: p.n, rect: p.rect, file: f, verdict: (p as { verdict?: unknown }).verdict ?? null };
     });
     Object.assign(out.run as object, { job: JSON.parse(rres.headers.get("x-room-job")!), parts });
   } else if (rres.ok) {

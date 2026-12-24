@@ -357,3 +357,71 @@ export const againProduct = (k: number, img: number): string =>
 export const AGAIN_FRAMING = 'Keep the exact framing of image 1: nothing outside the outlines and the stripes may move or change';
 /** DRAFT (round two, 2026-12-24: Gemini left the guide's lines in the picture): the second try after marks were left */
 export const AGAIN_MARKS = 'The result must show no magenta line, no number in a circle and no cyan stripe: only the room and the products';
+
+// ---------- `composite`: the products are pasted in code, and the model only finishes the picture ----------
+/**
+ * DRAFT, for master-designer (2026-12-24). Every guide that carried marks was copied by the model some of the time,
+ * whatever the words said. In this mode there is no guide: the page cuts each product out of our own studio still and
+ * pastes it into the photo at the plan's place and size, so size and identity are the code's. Image 1 is that composed
+ * picture; the stills come only as references. The model is asked to finish it and to move nothing.
+ * The paragraphs on the light and on the room, and on how a thing leaves, are the fixed prompt's own (prompt-words.ts).
+ */
+export const COMPOSITE = {
+  head: 'Image 1 is a photograph of a real room, taken with a phone, into which a program has already pasted {n} of our products, each at its right place and in its right size. It is the picture to edit. Keep its exact framing, camera, perspective and size: do not zoom, crop, widen or re-frame it.',
+  stills: '{images} our own studio photos of the same products. They only show what each product is: its shape, parts, colour and surface.',
+  items:
+    'THE PRODUCTS THAT ARE ALREADY IN IMAGE 1. Each one stays where it is and as big as it is: do not move it, do not make it bigger or smaller, and do not redraw its shape, its parts, its colour or its pattern.',
+  row: '{k}. {name_en}{source}, {units}. In image 1 {place}.{extra}',
+  finish:
+    'FINISH THE PICTURE. Each pasted product was cut out of a studio photo, so it still looks stuck on. Make it sit in the room: where it touches the floor, the wall or the furniture there is a thin dark line of contact, and from it a soft shadow that fades out within a third of its height; no cut-out edge, light rim or pale outline is left around it. A thing of the room that stays and stood in front of that place (the arm of a sofa, a throw, a table) is in front of the product again. A cushion leans on the backrest, its lower edge pressed a little into the seat.',
+  leave: 'THE THINGS THAT LEAVE. Whatever is still seen in image 1 of these {m} old things, around or behind the pasted products, leaves:',
+} as const;
+
+export function compositePrompt(
+  p: PromptPicture,
+  items: readonly PromptItem[],
+  outs: readonly PromptOut[],
+  o: { again?: readonly string[] } = {},
+): BuiltPrompt {
+  let k = 1;
+  const numbered = items.map((i) => (i.kind === 'art' ? { ...i, img: undefined } : { ...i, img: ++k }));
+  const stills = numbered.filter((i) => i.img !== undefined);
+  const n = numbered.reduce((sum, i) => sum + i.units, 0);
+  const rows = numbered.map((i) => {
+    const at = i.shapes.map((x) => x.box).sort((a, b) => a[0] - b[0]);
+    const place =
+      at.length === 1 ? `it lies at ${placeWords(at[0]!, p)}` : `its pieces lie, from left to right, ${at.map((b) => `at ${placeWords(b, p)}`).join('; ')}`;
+    const extra = i.lamp ? ` ${WORDS.EXTRA.lamp.replace('{kelvin}', String(i.kelvin ?? 2700))}.` : '';
+    return COMPOSITE.row
+      .replace('{k}', String(i.n))
+      .replace('{name_en}', i.name_en)
+      .replace('{source}', i.img !== undefined ? `, shown in image ${i.img}` : '')
+      .replace('{units}', i.units === 1 ? 'one piece' : `${NUM_WORDS[i.units] ?? i.units} pieces`)
+      .replace('{place}', place)
+      .replace('{extra}', extra);
+  });
+  // the fixed prompt's own paragraphs on the light and the room, from "THE LIGHT." to its end
+  let tail = WORDS.FIXED.slice(WORDS.FIXED.indexOf('THE LIGHT.'))
+    .replace('{light_line}', lightLine(p.light))
+    .replace('{room_lines}', roomLines(p, numbered))
+    .replace('stands in front of an outline', 'stands in front of a pasted product')
+    .replace('The result shows exactly {pieces} new objects.', `The result shows the ${n} pasted ${n === 1 ? 'piece' : 'pieces'} and no other new object.`);
+  if (outs.length) tail = tail.replace(WORDS.ONE_PASS[1][0], 'Nothing is moved or removed but the things listed as leaving.');
+  const leave = outs.length
+    ? `${takeOut(outs, false, p)
+        .replace(/^THE THINGS THAT LEAVE\.[^\n]*\n/, `${COMPOSITE.leave.replace('{m}', String(outs.length))}\n`)
+        .replace(' also where the stripes miss a thin part of it (', ' also a thin part of it (')
+        .replace(', also where the stripes cover a part of it,', ',')
+        .replace('A thing without cyan stripes stays', 'A thing that is not in this list stays')
+        .replace('and nothing new comes in its place.', 'and nothing new comes in its place but the pasted products.')}\n\n`
+    : '';
+  const head = COMPOSITE.head.replace('{n}', n === 1 ? 'one' : String(n));
+  const refs = stills.length ? `\n${COMPOSITE.stills.replace('{images}', stills.length === 1 ? 'Image 2 is' : `Images 2 to ${k} are`)}` : '';
+  let s = `${head}${refs}\n\n${COMPOSITE.items}\n${rows.join('\n')}\n\n${COMPOSITE.finish}\n\n${leave}${tail}`;
+  if (o.again?.length) s += `\n${o.again.map((x) => `${x.replace(/\.+$/, '')}.`).join(' ')}`;
+  s = s
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  return { text: s, words: s.split(/\s+/).length, stills };
+}

@@ -754,3 +754,35 @@ describe('one call a product: the crops (`items`)', () => {
     expect(jobs[1]!.rect[2] * jobs[1]!.rect[3]).toBeLessThan(0.45 * IMAGE.w * IMAGE.h);
   });
 });
+
+describe('`composite`: the products are pasted in code and the model only finishes the picture', () => {
+  it('the draft prompt has no guide and no mark to copy: places in percent, the stills as references, and "do not move it"', async () => {
+    const { compositePrompt } = await import('../src/room-design/render-prompt');
+    const p = designPlan(await input());
+    if (!p.ok) throw new Error(p.why);
+    const c = compositePrompt(p.picture, p.items, p.outs, { again: ['Item 2 came out 1.20 times its size: it must end at its outline'] });
+    expect(promptProblems(c.text)).toEqual([]);
+    expect(c.stills.map((i) => [i.n, i.img])).toEqual([
+      [2, 2],
+      [3, 3],
+      [4, 4],
+    ]);
+    expect(c.text).toContain('into which a program has already pasted 7 of our products');
+    expect(c.text).toContain('Images 2 to 4 are our own studio photos of the same products.');
+    expect(c.text).toContain('do not move it, do not make it bigger or smaller, and do not redraw its shape');
+    expect(c.text).toMatch(
+      /2\. Thing lamp, shown in image 2, one piece\. In image 1 it lies at \d+\.\d-\d+\.\d% of the width and \d+\.\d-\d+\.\d% of the height\. It is switched on/,
+    );
+    expect(c.text).toMatch(/1\. Thing print, three pieces\. In image 1 its pieces lie, from left to right, at /);
+    expect(c.text).toMatch(
+      /Whatever is still seen in image 1 of these 1 old things, around or behind the pasted products, leaves:\n- the blue cushion at the left end of the sofa, at /,
+    );
+    expect(c.text).toContain('THE LIGHT. Only the light that is already in image 1.');
+    expect(c.text).toContain('The result shows the 7 pasted pieces and no other new object.');
+    // nothing of a guide is spoken of, so there is nothing of it to draw
+    expect(compositePrompt(p.picture, p.items, p.outs).text).not.toMatch(
+      /magenta|cyan|stripe|its outline|an outline|each outline|image 2 is a guide|number in a circle|yellow/i,
+    );
+    expect(c.text.endsWith('Item 2 came out 1.20 times its size: it must end at its outline.')).toBe(true);
+  });
+});

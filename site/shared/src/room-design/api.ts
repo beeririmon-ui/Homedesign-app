@@ -98,6 +98,8 @@ export type PlanView = {
    * `items` only: the crops the page cuts from the photo and sends with the run (`crop-<n>`, and `guide-<n>` when the
    * page draws the guide), and the rectangle each result is put back into, in this order
    */
+  /** `composite`: the page pastes each line's product into the photo at its `pieces` and sends that picture as `guide` */
+  composed?: true;
   crops?: {
     n: number;
     rect: PxBox;

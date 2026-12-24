@@ -29,7 +29,7 @@ import { itemJobs } from '@hd/shared/room-design/items';
 import { ICON_ROOMS, type Menu, iconMenu } from '@hd/shared/room-design/icons';
 import { jpegSize, stripJpeg } from '@hd/shared/room-design/jpeg';
 import { NotEnabledError, type Picture, ProviderError, type RoomPhoto, type Spent } from '@hd/shared/room-design/providers';
-import { type RenderMode, buildPrompt, promptProblems } from '@hd/shared/room-design/render-prompt';
+import { type RenderMode, buildPrompt, compositePrompt, promptProblems } from '@hd/shared/room-design/render-prompt';
 import { RoomDiagnosisSchema } from '@hd/shared/room-design/schema';
 import { ROOM_STYLES, type RoomStyle, type RoomType } from '@hd/shared/room-design/types';
 import type { RoomCatalog } from './catalog';
@@ -229,6 +229,7 @@ const planView = (s: Settings, plan: DesignPlan, image: { w: number; h: number }
   unmet: plan.unmet,
   steps: stepsOf(s, plan),
   guide_mode: s.guide,
+  ...(s.passes === 'composite' ? { composed: true as const } : {}),
   guide: s.guide !== 'apart' ? guideFor(plan, stepsOf(s, plan)[0]!) : null,
   frame: frameFor(image.w, image.h),
   ...(s.passes === 'items'
@@ -332,7 +333,9 @@ export async function runJob(d: Deps, id: string, q: { photo: Uint8Array; guide?
   if (!photo || photo.w !== image.w || photo.h !== image.h || (await sha256Bytes(photo.bytes)) !== job.photo_sha) return { ok: false, refused: 'bad_photo' };
   const steps = stepsOf(s, plan);
   let drawn: Picture | null = null;
-  if (s.guide !== 'apart') {
+  const composite = s.passes === 'composite';
+  // `composite`: what comes in the guide's place is the photo with the products pasted in, and it is the picture to edit
+  if (s.guide !== 'apart' || composite) {
     const g = q.guide ?? new Uint8Array();
     const mime = g[0] === 0xff ? 'image/jpeg' : g[0] === 0x89 ? 'image/png' : null;
     const size = mime && sizeOf({ bytes: g, mime });
@@ -373,16 +376,24 @@ export async function runJob(d: Deps, id: string, q: { photo: Uint8Array; guide?
     let fault: ProviderError | NotEnabledError | null = null;
     for (const step of steps) {
       const model = step === 'clean' ? m.cleaner : m.renderer;
-      const prompt = buildPrompt(step, plan.picture, step === 'clean' ? [] : plan.items, step === 'place' ? [] : plan.outs, {
-        guide: s.guide,
-        old_size: s.old_size,
-        quiet: s.quiet,
-        ...(again && step !== 'clean' ? { again } : {}),
-      });
+      const prompt = composite
+        ? compositePrompt(plan.picture, plan.items, plan.outs, again ? { again } : {})
+        : buildPrompt(step, plan.picture, step === 'clean' ? [] : plan.items, step === 'place' ? [] : plan.outs, {
+            guide: s.guide,
+            old_size: s.old_size,
+            quiet: s.quiet,
+            ...(again && step !== 'clean' ? { again } : {}),
+          });
       const guide: Picture = drawn ?? { bytes: await guidePng(guideFor(plan, step)), mime: 'image/png' };
       if (step !== 'clean') await d.jobs.update(id, { state: 'rendering' });
       const { r, cost } = await paid(d, { job_id: id, role: step === 'clean' ? 'clean' : 'render', provider: model.id }, model.max_cost_usd_micros, () =>
-        model.render({ mode: step, prompt: prompt.text, images: [base, guide, ...(step === 'clean' ? [] : stills)], size: image, frame }),
+        model.render({
+          mode: step,
+          prompt: prompt.text,
+          images: composite ? [drawn!, ...stills] : [base, guide, ...(step === 'clean' ? [] : stills)],
+          size: image,
+          frame,
+        }),
       );
       spent += cost;
       if (!r.ok) {
