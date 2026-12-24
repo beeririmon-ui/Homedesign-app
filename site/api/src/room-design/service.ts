@@ -29,7 +29,7 @@ import { itemJobs } from '@hd/shared/room-design/items';
 import { ICON_ROOMS, type Menu, iconMenu } from '@hd/shared/room-design/icons';
 import { jpegSize, stripJpeg } from '@hd/shared/room-design/jpeg';
 import { NotEnabledError, type Picture, ProviderError, type RoomPhoto, type Spent } from '@hd/shared/room-design/providers';
-import { type RenderMode, buildPrompt, compositePrompt, promptProblems } from '@hd/shared/room-design/render-prompt';
+import { type Pasted, type RenderMode, buildPrompt, compositePrompt, promptProblems } from '@hd/shared/room-design/render-prompt';
 import { RoomDiagnosisSchema } from '@hd/shared/room-design/schema';
 import { ROOM_STYLES, type RoomStyle, type RoomType } from '@hd/shared/room-design/types';
 import type { RoomCatalog } from './catalog';
@@ -230,7 +230,7 @@ const planView = (s: Settings, plan: DesignPlan, image: { w: number; h: number }
   steps: stepsOf(s, plan),
   guide_mode: s.guide,
   ...(s.passes === 'composite' ? { composed: true as const } : {}),
-  guide: s.guide !== 'apart' ? guideFor(plan, stepsOf(s, plan)[0]!) : null,
+  guide: s.guide !== 'apart' || s.passes === 'composite' ? guideFor(plan, stepsOf(s, plan)[0]!) : null,
   frame: frameFor(image.w, image.h),
   ...(s.passes === 'items'
     ? { crops: itemJobs(plan).map((t) => ({ n: t.n, rect: t.rect, regions: cropRegions(t), ...(s.guide !== 'apart' ? { guide: t.guide } : {}) })) }
@@ -322,7 +322,30 @@ export type RunResult = { ok: true; image: Picture; job: JobView } | { ok: false
  * Asks for the picture: once, and once more when the check fails (`enforce`) or the page's own check did (`again`).
  * The photo is the one the plan was made for, by its hash; with the guide `over` the page's drawing comes with it.
  */
-export async function runJob(d: Deps, id: string, q: { photo: Uint8Array; guide?: Uint8Array | null; again?: readonly ClientFail[] }): Promise<RunResult> {
+/**
+ * `composite`: where the page says it pasted each piece. It is held against the plan, since the prompt's places are made
+ * of it: every piece of the plan once, mostly inside its own outline and no bigger than it by more than a quarter
+ */
+function pastedOk(plan: DesignPlan, pasted: readonly Pasted[], image: { w: number; h: number }): boolean {
+  for (const i of plan.items) {
+    const put = pasted.filter((x) => x.n === i.n).map((x) => x.box);
+    if (put.length !== i.shapes.length) return false;
+    const want = i.shapes.map((x) => x.box).sort((a, b) => a[0] - b[0]);
+    for (const [k, [x, y, w, h]] of put.sort((a, b) => a[0] - b[0]).entries()) {
+      const [ox, oy, ow, oh] = want[k]!;
+      const both = Math.max(0, Math.min(x + w, ox + ow) - Math.max(x, ox)) * Math.max(0, Math.min(y + h, oy + oh) - Math.max(y, oy));
+      if (w < 2 || h < 2 || x + w > image.w + 1 || y + h > image.h + 1) return false;
+      if (both < 0.5 * w * h || w * h > 1.25 * 1.25 * ow * oh) return false;
+    }
+  }
+  return pasted.every((x) => plan.items.some((i) => i.n === x.n));
+}
+
+export async function runJob(
+  d: Deps,
+  id: string,
+  q: { photo: Uint8Array; guide?: Uint8Array | null; again?: readonly ClientFail[]; pasted?: readonly Pasted[] },
+): Promise<RunResult> {
   if (!d.models) return { ok: false, refused: 'not_enabled' };
   const { models: m, settings: s } = d;
   const job = await d.jobs.get(id);
@@ -344,6 +367,7 @@ export async function runJob(d: Deps, id: string, q: { photo: Uint8Array; guide?
       return { ok: false, refused: 'bad_guide' };
     drawn = { bytes: mime === 'image/jpeg' ? (stripJpeg(g) ?? g) : g, mime };
   }
+  if (composite && q.pasted && !pastedOk(plan, q.pasted, image)) return { ok: false, refused: 'bad_guide' };
   if (!(await d.jobs.begin(id, steps[0] === 'clean' ? 'cleaning' : 'rendering'))) return { ok: false, refused: 'owner_busy' };
   const day = dayOf(d.now());
   let held = job.held_micros;
@@ -365,7 +389,7 @@ export async function runJob(d: Deps, id: string, q: { photo: Uint8Array; guide?
   let tries = job.tries;
   let spent = 0;
   let verdict: Verdict | null = job.verdict;
-  let again: string[] | undefined = q.again?.length ? clientAgain(q.again) : undefined;
+  let again: string[] | undefined = q.again?.length ? clientAgain(q.again, composite) : undefined;
   let result: Picture | null = null;
   let error: JobError | null = null;
 
@@ -377,7 +401,7 @@ export async function runJob(d: Deps, id: string, q: { photo: Uint8Array; guide?
     for (const step of steps) {
       const model = step === 'clean' ? m.cleaner : m.renderer;
       const prompt = composite
-        ? compositePrompt(plan.picture, plan.items, plan.outs, again ? { again } : {})
+        ? compositePrompt(plan.picture, plan.items, plan.outs, { ...(again ? { again } : {}), ...(q.pasted ? { pasted: q.pasted } : {}) })
         : buildPrompt(step, plan.picture, step === 'clean' ? [] : plan.items, step === 'place' ? [] : plan.outs, {
             guide: s.guide,
             old_size: s.old_size,
@@ -441,7 +465,9 @@ export async function runJob(d: Deps, id: string, q: { photo: Uint8Array; guide?
     }
     held += worstTry(m, s);
     // a fault with no sentence of its own asks for the same picture again, with nothing untrue added
-    const said = againWords(verdict?.fails ?? [{ code: 'framing' }], plan.outs, buildPrompt('place', plan.picture, plan.items, []).stills);
+    const said = composite
+      ? againWords(verdict?.fails ?? [{ code: 'framing' }], plan.outs, compositePrompt(plan.picture, plan.items, plan.outs).stills, true)
+      : againWords(verdict?.fails ?? [{ code: 'framing' }], plan.outs, buildPrompt('place', plan.picture, plan.items, []).stills);
     again = said.length ? said : undefined;
   }
   return finish({ error, spent });

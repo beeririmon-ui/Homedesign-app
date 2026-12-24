@@ -709,4 +709,20 @@ describe('`composite`: the page pastes the products, one call finishes the pictu
     expect(call.prompt).toContain('into which a program has already pasted');
     expect(call.prompt).not.toMatch(/magenta|cyan|stripe|its outline|an outline|yellow/);
   });
+  it('the page says where it pasted each piece: the prompt speaks of those boxes, and a box far from the plan is refused', async () => {
+    const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'composite' }), guest_uses: 2 } });
+    const m = await made(d);
+    // the plan's geometry comes with it: every piece, and a floor product's base on the floor
+    const pieces = m.plan.guide!.pieces;
+    expect(pieces.length).toBeGreaterThan(0);
+    const put = pieces.map((p) => ({ n: p.n, box: [p.box[0] + p.box[2] * 0.1, p.box[1], p.box[2] * 0.8, p.box[3]] as [number, number, number, number] }));
+    const far = put.map((p, i) => (i ? p : { n: p.n, box: [0, 0, 20, 20] as [number, number, number, number] }));
+    expect(await runJob(d, m.id, { photo: jpeg(), guide: jpeg(2048, 1536, 5), pasted: far })).toEqual({ ok: false, refused: 'bad_guide' });
+    expect(await runJob(d, m.id, { photo: jpeg(), guide: jpeg(2048, 1536, 5), pasted: put.slice(1) })).toEqual({ ok: false, refused: 'bad_guide' });
+    const out = await runJob(d, m.id, { photo: jpeg(), guide: jpeg(2048, 1536, 5), pasted: put });
+    expect(out.ok).toBe(true);
+    const call = (d.models.renderer as FakeRenderer).calls[0]!;
+    const [x, , w] = put[0]!.box;
+    expect(call.prompt).toContain(`${((100 * x) / 2048).toFixed(1)}-${((100 * (x + w)) / 2048).toFixed(1)}% of the width`);
+  });
 });

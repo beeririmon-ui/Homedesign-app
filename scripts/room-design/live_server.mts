@@ -58,6 +58,8 @@ type In = {
   see_answer?: string;
   /** plan B: the guide drawn over a dimmed copy of the photo (live_local.py draws it): sent as the page would send its own */
   guide_file?: string;
+  /** `composite`: pasted.json, where live_local.py really put every piece */
+  pasted_file?: string;
   /** `items`: the folder where live_local.py wrote crop-<n>.jpg (and guide-<n>.jpg when it draws the guide) */
   crops_dir?: string;
   /** the reference of a room of ours, as its room.json has it: its kind and its two ends, in px */
@@ -111,7 +113,15 @@ const kept = (r: RoomRenderer): RoomRenderer => ({
       join(input.out_dir, `call-${n}-${call.mode}.prompt.txt`),
       call.prompt,
     );
-    call.images.forEach((im, k) => writeFileSync(join(input.out_dir, `call-${n}-${call.mode}-image-${k + 1}.${im.mime === "image/png" ? "png" : "jpg"}`), im.bytes));
+    call.images.forEach((im, k) =>
+      writeFileSync(
+        join(
+          input.out_dir,
+          `call-${n}-${call.mode}-image-${k + 1}.${im.mime === "image/png" ? "png" : "jpg"}`,
+        ),
+        im.bytes,
+      ),
+    );
     const out = await r.render(call, signal);
     if (input.mode === "live")
       writeFileSync(
@@ -343,6 +353,9 @@ try {
     regions: job.plan.regions,
     crops: job.plan.crops ?? null,
     composed: job.plan.composed ?? null,
+    // `composite`: every piece with its base on the floor, and the side the light comes from (for the paste)
+    geometry: job.plan.composed ? (job.plan.guide?.pieces ?? null) : null,
+    light: jobs.jobs.get(job.id)?.body?.plan.picture.light ?? null,
   };
   if (job.plan.guide_mode !== "apart" && !input.guide_file && !input.crops_dir)
     throw new Error("the guide over the photo needs its drawing: --guide dim");
@@ -354,10 +367,15 @@ try {
   // the sheet the image model is sent as image 2, to be looked at before anything is paid for
   const kept = jobs.jobs.get(job.id)?.body;
   // `composite`: the picture with the products pasted in is live_local.py's to make, from the plan, before the run
-  if (job.plan.composed && !input.guide_file) throw new Error("composed needed");
+  if (job.plan.composed && !input.guide_file)
+    throw new Error("composed needed");
   if (kept && job.plan.crops) {
     // every crop's own sheet (the guide `apart`), and the stop before the run when the crops are not cut yet
-    for (const t of itemJobs(kept.plan)) writeFileSync(join(input.out_dir, `sheet-${t.n}.png`), await guidePng(t.guide));
+    for (const t of itemJobs(kept.plan))
+      writeFileSync(
+        join(input.out_dir, `sheet-${t.n}.png`),
+        await guidePng(t.guide),
+      );
     if (!input.crops_dir) throw new Error("crops needed");
   }
   if (kept) {
@@ -370,15 +388,36 @@ try {
   t = Date.now();
   const file = (name: string): Record<string, Blob> => {
     try {
-      return { [name]: new Blob([readFileSync(join(input.crops_dir!, `${name}.jpg`))], { type: "image/jpeg" }) };
+      return {
+        [name]: new Blob(
+          [readFileSync(join(input.crops_dir!, `${name}.jpg`))],
+          { type: "image/jpeg" },
+        ),
+      };
     } catch {
       return {};
     }
   };
   const f2 = await form({
     photo: photo(),
-    ...(job.plan.crops ?? []).reduce((all, c) => ({ ...all, ...file(`crop-${c.n}`), ...file(`guide-${c.n}`) }), {}),
-    ...(input.guide_file && (job.plan.guide_mode !== "apart" || job.plan.composed)
+    ...(job.plan.crops ?? []).reduce(
+      (all, c) => ({ ...all, ...file(`crop-${c.n}`), ...file(`guide-${c.n}`) }),
+      {},
+    ),
+    ...(job.plan.composed && input.pasted_file
+      ? {
+          meta: JSON.stringify({
+            pasted: (
+              JSON.parse(readFileSync(input.pasted_file, "utf8")) as {
+                n: number;
+                box: [number, number, number, number];
+              }[]
+            ).map((p) => ({ n: p.n, box: p.box })),
+          }),
+        }
+      : {}),
+    ...(input.guide_file &&
+    (job.plan.guide_mode !== "apart" || job.plan.composed)
       ? {
           guide: new Blob([readFileSync(input.guide_file)], {
             type: "image/jpeg",
@@ -401,13 +440,31 @@ try {
   if (rres.ok && rres.headers.get("x-room-parts")) {
     const all = new Uint8Array(await rres.arrayBuffer());
     let at = 0;
-    const parts = (JSON.parse(rres.headers.get("x-room-parts")!) as { n: number; rect: number[]; mime: string; bytes: number }[]).map((p) => {
-      const f = join(input.out_dir, `part-${p.n}.${p.mime === "image/png" ? "png" : "jpg"}`);
+    const parts = (
+      JSON.parse(rres.headers.get("x-room-parts")!) as {
+        n: number;
+        rect: number[];
+        mime: string;
+        bytes: number;
+      }[]
+    ).map((p) => {
+      const f = join(
+        input.out_dir,
+        `part-${p.n}.${p.mime === "image/png" ? "png" : "jpg"}`,
+      );
       writeFileSync(f, all.subarray(at, at + p.bytes));
       at += p.bytes;
-      return { n: p.n, rect: p.rect, file: f, verdict: (p as { verdict?: unknown }).verdict ?? null };
+      return {
+        n: p.n,
+        rect: p.rect,
+        file: f,
+        verdict: (p as { verdict?: unknown }).verdict ?? null,
+      };
     });
-    Object.assign(out.run as object, { job: JSON.parse(rres.headers.get("x-room-job")!), parts });
+    Object.assign(out.run as object, {
+      job: JSON.parse(rres.headers.get("x-room-job")!),
+      parts,
+    });
   } else if (rres.ok) {
     const ext =
       rres.headers.get("content-type") === "image/png" ? "png" : "jpg";

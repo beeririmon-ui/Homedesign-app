@@ -92,7 +92,14 @@ export const JobRequestSchema = z.object({
   consent: z.literal(true),
   consent_version: z.string().min(4).max(20),
 }) satisfies z.ZodType<JobRequest>;
-export const RunMetaSchema = z.object({ again: z.array(z.enum(CLIENT_FAILS)).max(3).optional() }) satisfies z.ZodType<RunMeta>;
+const px = z.number().finite().min(0).max(20000);
+export const RunMetaSchema = z.object({
+  again: z.array(z.enum(CLIENT_FAILS)).max(3).optional(),
+  pasted: z
+    .array(z.object({ n: z.number().int().min(1).max(40), box: z.tuple([px, px, px, px]) }))
+    .max(40)
+    .optional(),
+}) satisfies z.ZodType<RunMeta>;
 export const FailSchema = z.object({ codes: z.array(z.enum(CLIENT_FAILS)).min(1).max(3) });
 
 export const JOB_STATES = ['queued', 'cleaning', 'rendering', 'checking', 'done', 'failed'] as const;

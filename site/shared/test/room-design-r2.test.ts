@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { SCALE_SURE, guessScale } from '../src/room-design/auto-scale';
-import { againWords, checkPrompt, judgeCheck, readCheck } from '../src/room-design/check';
+import { againWords, checkPrompt, clientAgain, judgeCheck, readCheck } from '../src/room-design/check';
 import { type PlanInput, designPlan } from '../src/room-design/design-plan';
 import type { RoomDiagnosis } from '../src/room-design/diagnosis';
 import { frameFor, shapeOk } from '../src/room-design/frame';
@@ -769,13 +769,26 @@ describe('`composite`: the products are pasted in code and the model only finish
     ]);
     expect(c.text).toContain('into which a program has already pasted 7 of our products');
     expect(c.text).toContain('Images 2 to 4 are our own studio photos of the same products.');
-    expect(c.text).toContain('do not move it, do not make it bigger or smaller, and do not redraw its shape');
+    // ד1: what is held, and the only three things that may change
+    expect(c.text).toContain('do not move it, do not make it bigger or smaller, and keep its shape, its parts, its own colour and its pattern as they are.');
+    expect(c.text).toContain(
+      "Only three things about it may change: how light or dark the room's light makes it, its cut edge, and the contact line and shadow at its foot.",
+    );
+    // ד2, ד3, ד4
+    expect(c.text).toContain(
+      'Where the cutting left its edge ragged, bitten or with a scrap of the pale studio backdrop (also between its legs or inside its handles)',
+    );
+    expect(c.text).toContain('within a third of its height (for a lamp only the thin soft one named in its line); no cut-out edge');
+    expect(c.text).toContain('the shade glows warm, 2700 K, as it already does in image 1.');
+    expect(c.text).not.toContain('glows evenly');
+    expect(c.text).toContain('those already in image 1 stay, except the cable of a thing that leaves.');
     expect(c.text).toMatch(
       /2\. Thing lamp, shown in image 2, one piece\. In image 1 it lies at \d+\.\d-\d+\.\d% of the width and \d+\.\d-\d+\.\d% of the height\. It is switched on/,
     );
     expect(c.text).toMatch(/1\. Thing print, three pieces\. In image 1 its pieces lie, from left to right, at /);
+    // ד7
     expect(c.text).toMatch(
-      /Whatever is still seen in image 1 of these 1 old things, around or behind the pasted products, leaves:\n- the blue cushion at the left end of the sofa, at /,
+      /The pasted products only partly cover these 1 old things\. What still shows of them above, beside, below, behind or through a pasted product is not a part of that product: take it out and rebuild the wall, the skirting and the floor that were behind it\. A pasted product ends where its studio photo shows it ends, and nothing is joined to it:\n- the blue cushion at the left end of the sofa, at /,
     );
     expect(c.text).toContain('THE LIGHT. Only the light that is already in image 1.');
     expect(c.text).toContain('The result shows the 7 pasted pieces and no other new object.');
@@ -784,5 +797,52 @@ describe('`composite`: the products are pasted in code and the model only finish
       /magenta|cyan|stripe|its outline|an outline|each outline|image 2 is a guide|number in a circle|yellow/i,
     );
     expect(c.text.endsWith('Item 2 came out 1.20 times its size: it must end at its outline.')).toBe(true);
+  });
+  it('ד6 and ד8: the percentages are of the box that was pasted, and a leaving thing says what of it still shows around the product', async () => {
+    const { compositePrompt } = await import('../src/room-design/render-prompt');
+    const p = designPlan(await input());
+    if (!p.ok) throw new Error(p.why);
+    const lamp = p.items.find((i) => i.lamp)!;
+    const [x, y, w, h] = lamp.shapes[0]!.box;
+    const pct = (v: number, of: number): string => ((100 * v) / of).toFixed(1);
+    const W = p.picture.w;
+    // the cut-out is narrower than its outline: the text names the cut-out's own width
+    const pasted = [{ n: lamp.n, box: [x + w * 0.1, y, w * 0.8, h] as [number, number, number, number] }];
+    const c = compositePrompt(p.picture, p.items, p.outs, { pasted });
+    expect(c.text).toContain(
+      `${lamp.n}. Thing lamp, shown in image 2, one piece. In image 1 it lies at ${pct(x + w * 0.1, W)}-${pct(x + w * 0.9, W)}% of the width`,
+    );
+    expect(compositePrompt(p.picture, p.items, p.outs).text).toContain(`In image 1 it lies at ${pct(x, W)}-${pct(x + w, W)}% of the width`);
+    // an old lamp taller and wider than the pasted one: its shade shows above it, its foot beside it
+    const old = { name: 'old floor lamp', box: [x - w * 0.5, y - h * 0.3, w * 2, h * 1.3] as [number, number, number, number] };
+    const t = compositePrompt(p.picture, p.items, [old], { pasted }).text;
+    expect(t).toContain(
+      '; still seen: parts of it above and on both sides of the new lamp, and between or beside its legs or its stem. The new lamp has nothing on top of its shade: above it is only the wall or the window that was behind it\n',
+    );
+    // a thing that leaves and has no product over it says nothing more
+    expect(compositePrompt(p.picture, p.items, [{ name: 'old stool', box: [2, 2, 10, 10] }], { pasted }).text).toMatch(/- old stool, at [^;\n]*\n/);
+    // a cushion's sentence only with a cushion; the lamp's shadow only with a lamp
+    const noLamp = compositePrompt(
+      p.picture,
+      p.items.filter((i) => !i.lamp && i.kind !== 'cushions'),
+      [],
+    ).text;
+    expect(noLamp).not.toContain('A cushion leans');
+    expect(noLamp).not.toContain('for a lamp only');
+  });
+  it('the second try in `composite` names no outline, no stripe and no mark', async () => {
+    const said = againWords(
+      [{ code: 'size', n: 2, ratio: 1.2, axis: 'h' } as never, { code: 'missing', n: 3 }, { code: 'marks' } as never, { code: 'framing' }],
+      [],
+      [],
+      true,
+    );
+    expect(said).toEqual([
+      'Item 2 came out 1.20 times its size: it stays exactly as big as it was pasted in image 1',
+      'Item 3 is missing: it stays where it was pasted in image 1, whole',
+      'Keep the exact framing of image 1: nothing moves, and nothing changes but the things that leave and the light, the cut edge and the shadow of the pasted products',
+    ]);
+    expect(said.join(' ')).not.toMatch(/outline|stripe|magenta|cyan/);
+    expect(clientAgain(['marks', 'framing'], true).join(' ')).not.toMatch(/outline|stripe|magenta|cyan/);
   });
 });

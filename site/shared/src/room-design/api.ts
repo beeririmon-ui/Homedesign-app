@@ -98,7 +98,11 @@ export type PlanView = {
    * `items` only: the crops the page cuts from the photo and sends with the run (`crop-<n>`, and `guide-<n>` when the
    * page draws the guide), and the rectangle each result is put back into, in this order
    */
-  /** `composite`: the page pastes each line's product into the photo at its `pieces` and sends that picture as `guide` */
+  /**
+   * `composite`: the page pastes each line's product into the photo at its `pieces` and sends that picture as `guide`,
+   * with `pasted` in the run's meta. `guide` is then the plan's geometry and nothing to draw: a floor product's cut-out is
+   * put with its foot on the front of its piece's `foot` (its base on the floor), not on the outline's lower edge
+   */
   composed?: true;
   crops?: {
     n: number;
@@ -108,7 +112,11 @@ export type PlanView = {
   }[];
 };
 export type JobCreated = { id: string; token: string; expires_at: string; plan: PlanView; quota_left: number };
-export type RunMeta = { again?: ClientFail[] };
+export type RunMeta = {
+  again?: ClientFail[];
+  /** `composite`: where the page really pasted each piece, in px of the photo: the prompt's percentages are of these boxes */
+  pasted?: { n: number; box: PxBox }[];
+};
 export const JOB_ERRORS = ['not_enabled', 'not_a_room', 'has_people', 'provider', 'gate', 'client', 'expired'] as const;
 export type JobError = (typeof JOB_ERRORS)[number];
 export type JobView = {

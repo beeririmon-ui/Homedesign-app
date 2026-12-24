@@ -156,3 +156,38 @@
 - **לפני התשלום:** לבדוק את הטקסט שיישלח בפועל. ההרצה היבשה נבנית ב-`apart`, ולכן קובץ הפרומפט שלה עדיין אומר "plain dark sheet".
 - **עצירה:** אם גם בשקט נשאר סימון, עוברים ל-Seedream ולא לעוד נוסח.
 - **לבדוק בעין בכל תוצאה:** בהרצה האחרונה Gemini המציא כבל לבן מתחת למנורת הקיר הימנית. אם זה חוזר, זה פוסל.
+
+## המשך: נוסח ההדבקה (composite)
+
+**השורה התחתונה:** הכיוון נכון, אבל עוד לא שולחים. צריך את ד1–ד8 ושני תיקוני חובה בהדבקה (סעיף 3), הכול ב-$0.
+
+### 1. הנוסח: ברור ברובו, עם שש סתירות
+- **ד1. `items`, הסתירה המרכזית:** `and do not redraw its shape, its parts, its colour or its pattern.` ← `and keep its shape, its parts, its own colour and its pattern as they are. Only three things about it may change: how light or dark the room's light makes it, its cut edge, and the contact line and shadow at its foot.`
+- **ד2. `finish`, קצה פגום:** `no cut-out edge, light rim or pale outline is left around it.` ← `no cut-out edge, light rim or pale outline is left around it. Where the cutting left its edge ragged, bitten or with a scrap of the pale studio backdrop (also between its legs or inside its handles), the edge is made clean and straight as in its studio photo, and the room behind is seen there.`
+- **ד3. `finish`, הצל של המנורה:** `a soft shadow that fades out within a third of its height;` ← `a soft shadow that fades out within a third of its height (for a lamp only the thin soft one named in its line);`
+- **ד4. שורת המנורה, ב-composite בלבד:** `the shade glows evenly, warm, 2700 K.` ← `the shade glows warm, 2700 K, as it already does in image 1.` בצילום הסטודיו האור לא אחיד, ו-"evenly" מבקש לצייר את האהיל מחדש. ובסוף השורה: `those already in image 1 stay.` ← `those already in image 1 stay, except the cable of a thing that leaves.`
+- **ד5. `THE ROOM`:** `the products follow it, as their outlines do.` ← `the products already stand as they should: do not turn them.` אין יותר מסגרות.
+- **ד6. המקום באחוזים, בקוד:** לקחת מ-`box` שב-`pasted.json`, לא מ-`outline`. היום כתוב שהסל ברוחב 86.9–94.5%, והוא הודבק ב-87.5–93.9%. זו הזמנה להגדיל אותו ב-17%.
+- משפט הכרית ב-`finish` נכנס רק כשיש כרית. בניסיון חוזר, `AGAIN_FRAMING` ו-`againProduct` לא יזכירו outline או stripes.
+
+### 2. השאריות של הישן
+- **ד7. `leave`** ← `THE THINGS THAT LEAVE. The pasted products only partly cover these {m} old things. What still shows of them above, beside, below, behind or through a pasted product is not a part of that product: take it out and rebuild the wall, the skirting and the floor that were behind it. A pasted product ends where its studio photo shows it ends, and nothing is joined to it:`
+- **ד8. לכל שורה, מה נשאר גלוי** (בקוד: החלק של התיבה הישנה שמחוץ למוצר). כאן:
+  - מנורה: `; still seen: its pleated shade and brass stem above the new lamp, and its dark foot and brass base between and below the new lamp's legs. The new lamp has nothing on top of its tube shade: above it is only the bare wall`
+  - מתקן: `; still seen: its dark metal frame on both sides of the new basket and through its handles`
+- התיבה של המנורה הישנה נגמרת ב-88.7%, והבסיס שלה נראה עד כ-91.5%. להאריך אותה.
+
+### 3. התמונה המודבקת: הגודל טוב, המקום והקצה עוד לא
+- **מקום, חובה (הגודל סביר, לא לשנות):** שתי רגליים של המנורה עומדות על הפנל ולא על הרצפה, והרגל השמאלית עולה על זרוע הספה. להזיז כ-25 פיקסלים ימינה וכ-25 למטה, כך שהרגל הקדמית בגובה הבסיס הישן (כ-1050). המודל מתבקש לא להזיז, ולכן הוא לא יתקן את זה.
+- **קצה, חובה:** האהיל נגוס למעלה מימין והצד הימני שלו משונן. יש שאריות רקע לבנות בין הרגליים, בידיות הסל ומתחתיו. לאהיל: קצוות ישרים (מלבן עם פינות מעט מעוגלות, מהצילום). לכל השאר: לכווץ את המסכה ב-1–2 פיקסלים, ולהוציא את צבע הרקע מתוך הידיות ומבין הרגליים.
+- **רצוי:** להכהות את הסל בכ-15–20%, כי הפינה בצל, ולצייר בקוד קו מגע דק וצל רך. פחות עבודה למודל, פחות סיכוי שיצייר מחדש.
+
+### 4. פסיקה: **כן לשורה אחת בתשלום (מנורה וסל), אחרי ד1–ד8 ושני תיקוני החובה**
+לפני התשלום המנהלת מסתכלת על ההדבקה החדשה: הרגליים על הרצפה, האהיל ישר, אין לבן. לא צריך לחזור אליי.
+**פוסל, כל אחד לבדו:**
+1. נשאר משהו מהישן (אהיל, מוט, בסיס, מסגרת המתקן), או שהוא התחבר למוצר החדש; או כתם או טלאי חלק על הקיר.
+2. מוצר זז או שינה גודל ביותר מ-3%, או צויר מחדש: פרופורציית האהיל, שלוש הרגליים, שתי הידיות, הליפופים של החבל.
+3. עדיין נראה מודבק: קצה בהיר, קצה משונן, בלי מגע ברצפה, או ריחוף.
+4. החדר השתנה: מנורת הקיר הימנית, השמיכה, הסל שליד החלון, או כבל שהומצא.
+
+**עובר:** 7.5 ומעלה בעין. מספר `changed` לבדו לא פוסל, כי התאורה אמורה לשנות אותו. אם נכשל רק ב-1: לנקות את הישן בקריאה נפרדת לפני ההדבקה, לא לנסח שוב.

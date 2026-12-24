@@ -138,44 +138,215 @@ def compose(photo, rec, out):
     print('  the composed picture (the crops put back into the photo):', path)
 
 
-def paste_products(photo, plan, cat, out):
+def cut_alpha(still):
+    """The product of one of OUR OWN studio stills, cut out for pasting: (its pixels, its alpha 0..1), cropped to it. $0, no model.
+    It starts from the pilot's still_mask (GrabCut against the cream backdrop at 512 px, every hole filled), which the design check of
+    2026-12-24 found bitten and ragged on a white shade and with the backdrop left between legs and inside handles. So, at the
+    still's own size:
+    1. the steps of the 512 px mask are smoothed;
+    2. the backdrop is taken out where it is seen through the thing or beside it: a flat patch of the backdrop's own colour (or of
+       its soft shadow) that reaches the outside within 3% of the still, or that lies inside with a strongly different thing
+       around it (wood, rope). A pale patch inside a white thing has pale neighbours and stays;
+    3. a thing with two long straight sides (a tube shade, a basket's wall) gets them back straight: each side is the line most
+       of its rows agree on, and where the mask was bitten inside that line near an end of it, it is filled to the line."""
+    import cv2
+    import numpy as np
+    M = PL.M
+    H, W = still.shape[:2]
+    m = cv2.GaussianBlur(cv2.resize(np.asarray(PL.still_mask(still), np.uint8), (W, H), interpolation=cv2.INTER_NEAREST).astype(np.float32), (0, 0), 1.5) > 0.5
+    e = 8
+    bg = np.median(np.concatenate([still[:e].reshape(-1, 3), still[-e:].reshape(-1, 3), still[:, :e].reshape(-1, 3), still[:, -e:].reshape(-1, 3)]), 0)
+    lab, lb = M.lab(M.blur(still, 0.8)), M.lab(np.uint8([[bg]]))[0, 0]
+    d, de = lab - lb, M.de00(lab, np.broadcast_to(lb, lab.shape))
+    g = PL.blur_abs(still)
+    like = (de < 2.5) | ((g < 2.0) & (d[..., 0] < -1.0) & (d[..., 0] > -34) & (np.abs(d[..., 1]) < 2.2) & (np.abs(d[..., 2]) < 4.5))
+    # under a thing that has a colour of its own (rope, wood) the dark shadow at its foot is told from it by having none
+    if np.abs(np.median(d[m], 0)[1:]).max() > 6:
+        low = np.zeros_like(m)
+        low[int(np.percentile(np.nonzero(m.any(1))[0], 75)):] = True
+        like |= low & (g < 2.5) & (d[..., 0] < -1.0) & (d[..., 0] > -58) & (np.abs(d[..., 1]) < 3.5) & (np.abs(d[..., 2]) < 4.5)
+    cand = m & like
+    k3 = np.ones((3, 3), np.uint8)
+    # 2a. beside the thing: the backdrop that the mask took in at its rim
+    reach = ~m
+    for _ in range(round(0.03 * max(H, W))):
+        grown = (cv2.dilate(reach.astype(np.uint8), k3) > 0) & (cand | ~m)
+        if (grown == reach).all():
+            break
+        reach = grown
+    # a pale thing on the cream backdrop (a white vase, a white cushion) is not told from it by colour: its rim is left as the pilot's
+    # mask has it, which is often bitten. By eye, about 9 of the catalogue's 54 came out bitten on 2026-12-24 (white vases, bowls,
+    # a basket, a cushion), and this measure names only 3 of them: such a thing needs an alpha made once and looked at
+    pale = float(np.median(de[m])) < 6
+    strip = (reach & m) if not pale else np.zeros_like(m)
+    # 2b. through the thing: between legs, inside handles
+    holes = np.zeros_like(m)
+    # (a little further from the backdrop's colour is still the backdrop here: a narrow gap is tinted by what stands beside it)
+    n, lbl, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx((m & (like | (de < 4.0)) & ~strip).astype(np.uint8), cv2.MORPH_OPEN, k3), connectivity=8)
+    for c in range(1, n):
+        if st[c, cv2.CC_STAT_AREA] < 0.0004 * m.sum():
+            continue
+        comp = lbl == c
+        ring = (cv2.dilate(comp.astype(np.uint8), np.ones((11, 11), np.uint8)) > 0) & m & ~cand & (de >= 4.0)
+        if ring.sum() > 20 and np.percentile(de[ring], 60) > 10:
+            holes |= cv2.dilate(comp.astype(np.uint8), k3) > 0
+    m1 = m & ~strip & ~holes
+    # 3. two long straight sides
+    rows = np.nonzero(m1.any(1))[0]
+    if len(rows) > 40:
+        left, right = m1.argmax(1)[rows].astype(np.float32), (W - 1 - m1[:, ::-1].argmax(1)[rows]).astype(np.float32)
+        tol = max(2.0, 0.004 * H)
+
+        def side(vals):
+            best = None
+            for sl in np.linspace(-0.3, 0.3, 121):
+                c = vals - sl * rows
+                hist, edges = np.histogram(c, bins=np.arange(c.min() - tol, c.max() + 2 * tol, tol))
+                v = hist[:-1] + hist[1:]
+                if len(v) and (best is None or v.max() > best[0]):
+                    best = (v.max(), sl, edges[v.argmax() + 1])
+            if best is None:
+                return None
+            _, sl, c0 = best
+            ok = np.abs(vals - (sl * rows + c0)) <= tol
+            if ok.sum() < 20:
+                return None
+            sl, c0 = np.polyfit(rows[ok], vals[ok], 1)
+            ok = np.abs(vals - (sl * rows + c0)) <= tol
+            # the straight part is the longest run of rows that agree with the line, with no gap of 3% of the thing in it
+            hit = rows[ok]
+            cuts = np.nonzero(np.diff(hit) > 0.03 * (rows[-1] - rows[0]))[0]
+            runs = list(zip(np.concatenate([[0], cuts + 1]), np.concatenate([cuts, [len(hit) - 1]])))
+            i, j = max(runs, key=lambda r: hit[r[1]] - hit[r[0]])
+            y1, y2 = float(hit[i]), float(hit[j])
+            span = (rows >= y1) & (rows <= y2)
+            return dict(s=sl, c=c0, y1=y1, y2=y2, share=float(ok[span].mean()))
+        a, b = side(left), side(right)
+        tall = rows[-1] - rows[0]
+        if a and b and min(a['share'], b['share']) >= 0.7 and min(a['y2'] - a['y1'], b['y2'] - b['y1']) >= 0.25 * tall:
+            both = min(a['y2'], b['y2']) - max(a['y1'], b['y1'])
+            if both >= 0.6 * min(a['y2'] - a['y1'], b['y2'] - b['y1']):
+                def end(pick, inner):
+                    """an end of the straight part: the longer side's, when the shorter one was only bitten there (its rows lie inside its line)"""
+                    far, near = pick(a[inner], b[inner]), (a[inner] + b[inner]) - pick(a[inner], b[inner])
+                    if abs(far - near) > 0.35 * max(a['y2'] - a['y1'], b['y2'] - b['y1']):
+                        return near
+                    gap = (rows >= min(far, near)) & (rows <= max(far, near))
+                    inside = (left[gap] >= a['s'] * rows[gap] + a['c'] - tol) & (right[gap] <= b['s'] * rows[gap] + b['c'] + tol)
+                    return far if gap.sum() and inside.mean() >= 0.9 else near
+                top, bot = end(min, 'y1'), end(max, 'y2')
+                ys = np.arange(int(np.floor(top)), int(np.ceil(bot)) + 1)
+                quad = np.zeros((H, W), np.uint8)
+                pts = np.array([[a['s'] * ys[0] + a['c'], ys[0]], [b['s'] * ys[0] + b['c'], ys[0]], [b['s'] * ys[-1] + b['c'], ys[-1]], [a['s'] * ys[-1] + a['c'], ys[-1]]])
+                cv2.fillPoly(quad, [np.round(pts).astype(np.int32)], 1)
+                r = max(2, round(0.03 * (pts[1, 0] - pts[0, 0])))
+                quad = cv2.morphologyEx(quad, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
+                band = np.zeros((H, W), bool)
+                band[ys[0]:ys[-1] + 1] = True
+                # inside the straight part the sides are the lines: what stuck out by a little is cut, what was bitten is filled
+                over = (cv2.dilate(quad, np.ones((1, 2 * round(2 * tol) + 1), np.uint8)) > 0) & band
+                m1 = (m1 & ~over) | ((quad > 0) & ~holes)
+    # at the foot, a thin scrap in the backdrop's own hue (the shadow under a leg) is no part of the thing; wood and rope have a hue
+    feet = np.zeros_like(m1)
+    feet[int(np.percentile(np.nonzero(m1.any(1))[0], 85)):] = True
+    thin = m1 & ~(cv2.morphologyEx(m1.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))) > 0)
+    m1 = m1 & ~(thin & feet & (np.abs(d[..., 1]) < 3.0) & (np.abs(d[..., 2]) < 5.5) & (d[..., 0] > -60) & (d[..., 0] < 4))
+    # a scrap one or two px thin is no part of a thing
+    m1 = cv2.morphologyEx(m1.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))) > 0
+    n, lbl, st, _ = cv2.connectedComponentsWithStats(m1.astype(np.uint8), connectivity=8)
+    if n > 2:
+        top = st[1:, cv2.CC_STAT_AREA].max()
+        m1 = np.isin(lbl, [c for c in range(1, n) if st[c, cv2.CC_STAT_AREA] > 0.04 * top])
+    ys, xs = np.nonzero(m1)
+    box = (ys.min(), ys.max() + 1, xs.min(), xs.max() + 1)
+    return still[box[0]:box[1], box[2]:box[3]], m1[box[0]:box[1], box[2]:box[3]].astype(np.float32), pale
+
+
+def paste_products(photo, plan, cat, out, nudge=None):
     """`composite`: each product cut out of OUR OWN studio still (never a supplier's photo: the catalogue folder holds only stills the
-    registry calls live or ready) by the pilot's still_mask (GrabCut against the cream backdrop, the soft shadow left out), brought to
-    its outline's size and pasted into the photo at its place: its height is the outline's (a cushion: its width), its own proportions
-    kept, its foot on the outline's foot (on a wall: its middle on the outline's middle). No frame, no number, no stripe.
-    Writes composed-input.jpg and pasted.json (where every piece was put, for the measure after the call)"""
+    registry calls live or ready) by cut_alpha, brought to its outline's size and pasted into the photo at its place: its height is
+    the outline's (a cushion: its width), its own proportions kept. A thing on the floor stands by the plan's base: the outline is
+    drawn through the middle of its base, and the lowest point of the cut-out is the FRONT of its base, so the cut-out's foot goes
+    on the front edge of the plan's footprint (design check of 2026-12-24: the lamp stood on the skirting). On a wall: its middle on
+    the outline's middle. No frame, no number, no stripe.
+    The designer's two wishes, in code: a product that is not a lamp is no brighter than the brightest thing near it (the prompt's
+    own rule; 25% darker at the most), and a floor product gets a thin contact line and a soft shadow away from the light.
+    `nudge` {n: (dx, dy)} moves a piece by hand, px. Writes composed-input.jpg and pasted.json (where every piece was really put: the
+    prompt's percentages are made of it, and the measure after the call)"""
     import cv2
     import numpy as np
     im = cv2.imread(photo).astype(np.float32)
+    src = im.copy()
+    feet = {}
+    for p in (plan.get('geometry') or []):
+        feet.setdefault(p['n'], []).append(p)
+    side = {'left': 1, 'right': -1}.get(plan.get('light'), 0)
     put = []
     for line in plan['lines']:
         if not line['n']:
             continue
         still = cv2.imread(os.path.join(cat, 'room-design', 'stills', line['product_id'] + '.jpg'))
-        m = PL.still_mask(still)
-        m = cv2.resize(np.asarray(m, np.uint8), (still.shape[1], still.shape[0]), interpolation=cv2.INTER_NEAREST)
-        ys, xs = np.nonzero(m)
-        cut, a = still[ys.min():ys.max() + 1, xs.min():xs.max() + 1], m[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.float32)
-        # a white thing on the cream backdrop is where the cut fails (a cushion came out as half of itself, 2026-12-24): a soft
-        # or round thing that fills less than 0.7 of its own box is said so, loudly, and the eye decides
+        cut, a, pale = cut_alpha(still)
+        # a white thing on the cream backdrop is where the cut fails (a cushion came out as half of itself, 2026-12-24): a pale
+        # thing, or a soft or round one that fills less than 0.7 of its own box, is said so, loudly, and the eye decides
         fill = float(a.mean())
-        if line['icon'] not in ('lamp', 'candles') and fill < 0.7:
-            print(f"  ALPHA DOUBTFUL: {line['product_id']} fills {fill:.2f} of its box in its still: look at it in the composed picture")
-        for x, y, w, h in line['pieces']:
+        if pale or (line['icon'] not in ('lamp', 'candles') and fill < 0.7):
+            print(f"  ALPHA DOUBTFUL: {line['product_id']} is {'pale on the cream backdrop' if pale else f'only {fill:.2f} of its box'} in its still: look at it in the composed picture")
+        geo = sorted(feet.get(line['n'], []), key=lambda p: p['box'][0])
+        for at, (x, y, w, h) in enumerate(sorted(line['pieces'], key=lambda b: b[0])):
             k = (w / cut.shape[1]) if line['icon'] in ('cushions', 'throw') else (h / cut.shape[0])
             pw, ph = max(2, round(cut.shape[1] * k)), max(2, round(cut.shape[0] * k))
-            x0 = round(x + w / 2 - pw / 2)
-            y0 = round(y + h / 2 - ph / 2) if line['icon'] == 'art' else round(y + h - ph)
+            foot = (geo[at].get('foot') if at < len(geo) else None) or None
+            alpha = cv2.resize(a, (pw, ph), interpolation=cv2.INTER_AREA)
+            base, depth = y + h, 0
+            if foot:
+                # by the plan's base: no foot of the cut-out may stand behind the back edge of the plan's footprint, which is
+                # where the wall is. The cut-out's lowest point is its front foot; its feet at the two sides are further back
+                # (a tripod's back legs; the middle of a round base), by `back` px. So a thing deeper than the one it replaces
+                # comes forward off the skirting, and any other keeps its front on the outline's lower edge
+                fy = sorted(f['y'] for f in foot)
+                depth = (fy[2] + fy[3]) / 2 - (fy[0] + fy[1]) / 2
+                solid = alpha > 0.5
+                band = max(2, round(0.12 * pw))
+                lows = [np.nonzero(solid[:, c].any(1))[0].max() for c in (slice(0, band), slice(pw - band, pw)) if solid[:, c].any()]
+                back = (ph - 1 - min(lows)) if lows else 0
+                # (the first reader's wall line is good to about 1% of the picture: that much is kept clear of it)
+                base = max(y + h, (fy[0] + fy[1]) / 2 + back + 0.008 * im.shape[0])
+            dx, dy = (nudge or {}).get(line['n'], (0, 0))
+            x0 = round(x + w / 2 - pw / 2 + dx)
+            y0 = round(y + h / 2 - ph / 2 + dy) if line['icon'] == 'art' else round(base - ph + dy)
             x0, y0 = max(0, min(im.shape[1] - pw, x0)), max(0, min(im.shape[0] - ph, y0))
             piece = cv2.resize(cut, (pw, ph), interpolation=cv2.INTER_AREA).astype(np.float32)
-            alpha = cv2.GaussianBlur(cv2.resize(a, (pw, ph), interpolation=cv2.INTER_AREA), (0, 0), 0.8)[..., None]
+            # the mask is drawn in by a little over one px, so no rim of the backdrop comes with the thing
+            alpha = cv2.GaussianBlur(cv2.erode((alpha > 0.5).astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), 0.7)[..., None]
+            gain = 1.0
+            if line['icon'] != 'lamp':
+                # no brighter than the brightest thing near it in the photograph
+                gx0, gy0, gx1, gy1 = max(0, x0 - pw // 2), max(0, y0 - ph // 2), min(im.shape[1], x0 + pw + pw // 2), min(im.shape[0], y0 + ph + ph // 2)
+                near = cv2.cvtColor(src[gy0:gy1, gx0:gx1].astype(np.uint8), cv2.COLOR_BGR2GRAY)
+                mine = cv2.cvtColor(piece.astype(np.uint8), cv2.COLOR_BGR2GRAY)[alpha[..., 0] > 0.9]
+                if mine.size:
+                    gain = float(np.clip(np.percentile(near, 95) / max(1.0, np.percentile(mine, 95)), 0.75, 1.0))
+                    piece = piece * gain
+            if foot and line['icon'] != 'art':
+                # the soft shadow on the floor, away from the light, and (not under a lamp's thin feet) the dark line of contact
+                cx, cy, soft = x0 + pw / 2, y0 + ph - depth / 2, np.zeros(im.shape[:2], np.float32)
+                cv2.ellipse(soft, (round(cx + side * 0.12 * pw), round(cy)), (round(0.56 * pw), max(3, round(0.8 * depth + 0.03 * pw))), 0, 0, 360, 0.18 if line['icon'] == 'lamp' else 0.32, -1)
+                soft = cv2.GaussianBlur(soft, (0, 0), max(2.0, 0.07 * pw))
+                if line['icon'] != 'lamp':
+                    line_ = np.zeros(im.shape[:2], np.float32)
+                    cv2.ellipse(line_, (round(cx), round(cy)), (round(0.5 * pw), max(2, round(0.5 * depth) + 1)), 0, 0, 360, 0.4, -1)
+                    soft = np.maximum(soft, cv2.GaussianBlur(line_, (0, 0), 1.5))
+                im *= (1 - soft)[..., None]
             im[y0:y0 + ph, x0:x0 + pw] = im[y0:y0 + ph, x0:x0 + pw] * (1 - alpha) + piece * alpha
-            put.append(dict(n=line['n'], kind=line['icon'], box=[x0, y0, pw, ph], outline=[round(v) for v in (x, y, w, h)], still_share=round(float(m.mean()), 3)))
+            put.append(dict(n=line['n'], kind=line['icon'], box=[x0, y0, pw, ph], outline=[round(v) for v in (x, y, w, h)], base=round(base), gain=round(gain, 2), nudge=[dx, dy]))
     path = os.path.join(out, 'composed-input.jpg')
     with open(path, 'wb') as f:
         f.write(PL.jpeg_bytes(im.clip(0, 255).astype(np.uint8), 92))
     PL.save(os.path.join(out, 'pasted.json'), put)
     print('  the picture with the products pasted in, that the model is asked to finish (look at it before paying):', path)
+    for p in put:
+        print(f"    pasted {p['n']} {p['kind']}: box {p['box']} (the plan's outline {p['outline']}), its foot at y={p['box'][1] + p['box'][3]}, {round(100 * (1 - p['gain']))}% darker" + (f", moved by hand {p['nudge']}" if any(p['nudge']) else ''))
     return path
 
 
@@ -233,6 +404,7 @@ def main(argv=None):
     ap.add_argument('room')
     ap.add_argument('--renderer', choices=['gemini', 'seedream'], required=True)
     ap.add_argument('--cleaner', choices=['gemini', 'seedream'])
+    ap.add_argument('--nudge', default='', help="composite: move a pasted piece by hand, px: 'n:dx,dy;n:dx,dy' (the plan's numbers). For the pilot only: the page has no hand")
     ap.add_argument('--passes', choices=['one', 'two', 'items', 'composite'], default='one', help='items: one call a product, on a crop of the photo cut here, put back here. composite: the products are cut out of our own stills and pasted in here, and one call finishes the picture (no guide)')
     ap.add_argument('--check', choices=['advise', 'enforce', 'off'], default='advise')
     ap.add_argument('--see', choices=['flash', 'lite'], default='flash')
@@ -282,7 +454,12 @@ def main(argv=None):
         dry = server(dict(job, mode='mock'), False)
         compose(photo, dry, job['out_dir'])
     elif a.passes == 'composite' and (dry.get('plan') or {}).get('composed'):
-        job['guide_file'] = paste_products(photo, dry['plan'], cat, job['out_dir'])
+        nudge = {}
+        for part in (a.nudge.split(';') if a.nudge else []):
+            n, _, v = part.partition(':')
+            nudge[int(n)] = tuple(int(c) for c in v.split(','))
+        job['guide_file'] = paste_products(photo, dry['plan'], cat, job['out_dir'], nudge)
+        job['pasted_file'] = os.path.join(job['out_dir'], 'pasted.json')
         for f in os.listdir(job['out_dir']):
             if f.startswith('call-'):
                 os.remove(os.path.join(job['out_dir'], f))

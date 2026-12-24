@@ -12,7 +12,7 @@
  */
 import type { PlanOut } from './design-plan';
 import type { PxBox } from './providers';
-import { AGAIN_FRAMING, AGAIN_MARKS, type PromptItem, againMissing, againOut, againProduct, againSize } from './render-prompt';
+import { AGAIN_COMPOSITE, AGAIN_FRAMING, AGAIN_MARKS, type PromptItem, againMissing, againOut, againProduct, againSize } from './render-prompt';
 
 export const CHECK_PROMPT = `Image 1 is a photograph of a room. Image 2 is an edited copy of it. {stills}Answer with the JSON only.
 
@@ -206,13 +206,19 @@ export function againWords(
   fails: readonly Fail[],
   outs: readonly Pick<PlanOut, 'id' | 'name'>[],
   items: readonly Pick<PromptItem, 'n' | 'img'>[] = [],
+  /** `composite`: no outline, no stripe and no mark exists, so none is named; `items` then carry the composite's image numbers */
+  composite = false,
 ): string[] {
   const out: string[] = [];
   // the pilot's order: the sizes first, then what did not leave, then the marks; a word about the framing only after them
   const turn: Fail['code'][] = ['size', 'left', 'marks', 'missing', 'product', 'framing', 'room'];
   for (const f of [...fails].sort((p, q) => turn.indexOf(p.code) - turn.indexOf(q.code))) {
     if (!turn.includes(f.code)) continue;
-    if (f.code === 'size') out.push(againSize(f.n, f.ratio));
+    if (composite && f.code === 'marks') continue;
+    if (composite && f.code === 'size') out.push(AGAIN_COMPOSITE.size.replace('{k}', String(f.n)).replace('{ratio}', f.ratio.toFixed(2)));
+    else if (composite && f.code === 'missing') out.push(AGAIN_COMPOSITE.missing.replace('{k}', String(f.n)));
+    else if (composite && (f.code === 'framing' || f.code === 'room')) out.push(AGAIN_COMPOSITE.framing);
+    else if (f.code === 'size') out.push(againSize(f.n, f.ratio));
     else if (f.code === 'left') out.push(againOut(outs.find((o) => o.id === f.id)?.name ?? 'thing listed as leaving'));
     else if (f.code === 'marks') out.push(AGAIN_MARKS);
     else if (f.code === 'missing') out.push(againMissing(f.n));
@@ -226,4 +232,6 @@ export function againWords(
 /** the codes the page's own pixel check may send for a second try: never free text */
 export const CLIENT_FAILS = ['framing', 'marks', 'seam'] as const;
 export type ClientFail = (typeof CLIENT_FAILS)[number];
-export const clientAgain = (codes: readonly ClientFail[]): string[] => [...new Set(codes.map((c) => (c === 'marks' ? AGAIN_MARKS : AGAIN_FRAMING)))];
+export const clientAgain = (codes: readonly ClientFail[], composite = false): string[] => [
+  ...new Set(codes.map((c) => (composite ? AGAIN_COMPOSITE.framing : c === 'marks' ? AGAIN_MARKS : AGAIN_FRAMING))),
+];

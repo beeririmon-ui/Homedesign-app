@@ -184,7 +184,12 @@ export function roomDesign(w: Wiring): Hono<AppEnv> {
       const failed: RunFailed = { error: got.failed, message_he: FAILED_HE, job: got.job };
       return c.json(failed, got.failed === 'not_enabled' ? 503 : got.failed === 'provider' ? 502 : 409);
     }
-    const out = await runJob(w.deps(c), job.id, { photo, guide: await fileOf(f, 'guide'), ...(meta.again ? { again: meta.again } : {}) });
+    const out = await runJob(w.deps(c), job.id, {
+      photo,
+      guide: await fileOf(f, 'guide'),
+      ...(meta.again ? { again: meta.again } : {}),
+      ...(meta.pasted ? { pasted: meta.pasted } : {}),
+    });
     if (out.ok) {
       return new Response(out.image.bytes as Uint8Array<ArrayBuffer>, {
         headers: { 'content-type': out.image.mime, 'cache-control': 'no-store', 'x-room-job': JSON.stringify(out.job), 'x-robots-tag': 'noindex' },
