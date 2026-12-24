@@ -16,6 +16,7 @@ import {
   CONSENT_VERSION,
   type DiagnoseView,
   type JobCreated,
+  type LookResult,
   type JobRequest,
 } from "../../site/shared/src/room-design/api";
 import { ticksOf } from "../../site/shared/src/room-design/icons";
@@ -63,7 +64,11 @@ type In = {
   /** `clean-composite`: the stripped room the products were pasted onto, at the photo's size: sent with the seat for the second reader */
   clean_file?: string;
   /** `clean-composite`: 'clean' stops after the first call and writes the stripped room (cleaned.jpg) for the paste */
-  stage?: "clean";
+  stage?: "clean" | "look";
+  /** 'look': composed.jpg, the picture the page finally shows (a cushion by its own pixels), for the second reader */
+  look_file?: string;
+  /** "הבא": the product the visitor turned an icon to, `icon:<id>` to its product id (a run with another cushion) */
+  chosen?: Record<string, string>;
   /** `items`: the folder where live_local.py wrote crop-<n>.jpg (and guide-<n>.jpg when it draws the guide) */
   crops_dir?: string;
   /** the reference of a room of ours, as its room.json has it: its kind and its two ends, in px */
@@ -324,6 +329,7 @@ try {
           ? { kind: v.diagnosis.reference.kind, cm: input.width_cm }
           : null
       : null,
+    ...(input.chosen ? { chosen: input.chosen } : {}),
     consent: true,
     consent_version: CONSENT_VERSION,
   };
@@ -423,6 +429,7 @@ try {
       : job.plan.composed && input.pasted_file
         ? {
             meta: JSON.stringify({
+              ...(input.stage === "look" ? { stage: "look" } : {}),
               pasted: (
                 JSON.parse(readFileSync(input.pasted_file, "utf8")) as {
                   n: number;
@@ -439,16 +446,25 @@ try {
           }),
         }
       : {}),
-    ...(input.guide_file &&
-    input.stage !== "clean" &&
-    (job.plan.guide_mode !== "apart" || job.plan.composed)
+    ...(input.stage === "look" && input.look_file
       ? {
-          guide: new Blob([readFileSync(input.guide_file)], {
+          guide: new Blob([readFileSync(input.look_file)], {
             type: "image/jpeg",
           }),
         }
-      : {}),
+      : input.guide_file &&
+          input.stage !== "clean" &&
+          (job.plan.guide_mode !== "apart" || job.plan.composed)
+        ? {
+            guide: new Blob([readFileSync(input.guide_file)], {
+              type: "image/jpeg",
+            }),
+          }
+        : {}),
   });
+  // 'look': the picture was made by an earlier run of this tool, in a process that is gone: this job is told that it has one
+  if (input.stage === "look")
+    Object.assign(jobs.jobs.get(job.id)!, { state: "done", tries: 1 });
   const rres = await call(
     "POST",
     `jobs/${job.id}/run`,
@@ -461,7 +477,13 @@ try {
     status: rres.status,
     verdict: record.verdict ?? null,
   };
-  if (rres.ok && rres.headers.get("x-room-parts")) {
+  if (rres.ok && input.stage === "look") {
+    const look = (await rres.json()) as LookResult;
+    Object.assign(out.run as object, {
+      job: look.job,
+      look: { list_only: look.list_only, message_he: look.message_he },
+    });
+  } else if (rres.ok && rres.headers.get("x-room-parts")) {
     const all = new Uint8Array(await rres.arrayBuffer());
     let at = 0;
     const parts = (

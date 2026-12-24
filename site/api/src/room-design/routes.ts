@@ -8,7 +8,8 @@
  * address: addresses reach logs and referrers. No answer is ever cached.
  */
 import { type Context, Hono } from 'hono';
-import { CONSENT_VERSION, type QuotaLine, type RunFailed, type StatusView } from '@hd/shared/room-design/api';
+import { CONSENT_VERSION, type LookResult, type QuotaLine, type RunFailed, type StatusView } from '@hd/shared/room-design/api';
+import { LIST_ONLY_HE } from '@hd/shared/room-design/check';
 import { RATIOS } from '@hd/shared/room-design/frame';
 import { ICON_ROOMS } from '@hd/shared/room-design/icons';
 import { quotaHe } from '@hd/shared/room-design/quota';
@@ -16,7 +17,7 @@ import { DiagnoseMetaSchema, FailSchema, JobRequestSchema, RunMetaSchema } from 
 import type { AppEnv, RateLimiter } from '../env';
 import { HttpError, mimeEssence, rateLimit, readJson } from '../lib/http';
 import { LIMITS, type RoomDesignEnv, roomDesignMode } from './config';
-import { type Deps, type Refusal, type Who, createJob, deleteJob, diagnose, failJob, openJob, runItems, runClean, runJob, viewOf } from './service';
+import { type Deps, type Refusal, type Who, createJob, deleteJob, diagnose, failJob, openJob, runItems, runClean, runJob, runLook, viewOf } from './service';
 
 type C = Context<AppEnv>;
 export type Wiring = {
@@ -153,6 +154,18 @@ export function roomDesign(w: Wiring): Hono<AppEnv> {
     const photo = await fileOf(f, 'photo');
     if (!photo) throw new HttpError(422, 'invalid_body', 'חלק מהפרטים חסרים או לא תקינים.');
     const meta = metaOf(f, RunMetaSchema, {});
+    if (meta.stage === 'look') {
+      // the page's finished picture, for the second reader: the answer is which products stay in the list only
+      const got = await runLook(w.deps(c), job.id, {
+        photo,
+        picture: await fileOf(f, 'guide'),
+        clean: await fileOf(f, 'clean'),
+        ...(meta.pasted ? { pasted: meta.pasted } : {}),
+      });
+      if (!got.ok) return refuse(got.refused);
+      const body: LookResult = { job: got.job, list_only: got.list_only, message_he: got.list_only.length ? LIST_ONLY_HE : null };
+      return c.json(body, 200, { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
+    }
     if (w.deps(c).settings.passes === 'items') {
       // one crop a product, by its number; the crops come back one after the other, and a header says where each ends
       const files = async (name: string) =>

@@ -16,6 +16,8 @@ export type JobBody = {
   plan: DesignPlan;
   /** `clean-composite`: how many times the room was stripped for this job (two at most) */
   cleans?: number;
+  /** how many times the second reader looked at the page's finished picture (two at most) */
+  looks?: number;
 };
 export type RoomJob = {
   id: string;

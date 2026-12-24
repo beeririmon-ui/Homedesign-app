@@ -108,9 +108,16 @@ export type PlanView = {
    * page brings it onto the photo (its size, a registration) and puts the photo's own pixels back outside the `out`
    * regions (`inRegion`: a region never cuts a thing that stays; for an `in` region the box the product was really
    * pasted in is all in it too). The pasted picture (`guide`) must have the photo's size, and the stripped one may come with it as `clean`:
-   * the second reader then compares the picture with the stripped room, not with the photo
+   * the second reader then compares the picture with the stripped room, not with the photo.
+   * `own_pixels` (the designer's, 2026-12-24): the kinds whose own pasted pixels the page shows in its finished picture,
+   * not the model's (a model draws a cushion 10 to 14% wider): around and under such a product the stripped room, on it the
+   * result's soft light only. When the plan has one, the page sends its finished picture as `guide` in a run of the stage
+   * 'look' (with `pasted`, and `clean`): the second reader looks at it, and a product it calls pasted comes back in
+   * `list_only`. The page then shows the picture without it (the stripped room in its place), keeps its line in the list,
+   * and says `message_he`
    */
   composed?: true;
+  own_pixels?: IconId[];
   /** with `composed`: every piece of the plan with its base on the floor (`foot`), for the paste */
   pieces?: GuideSpec['pieces'];
   crops?: {
@@ -124,9 +131,10 @@ export type JobCreated = { id: string; token: string; expires_at: string; plan: 
 export type RunMeta = {
   /**
    * `clean-composite` only: 'clean' asks for the first call, which takes the leaving things out and sends the stripped room
-   * back; the page pastes the products onto that picture and sends it as `guide` in a run without a stage
+   * back; the page pastes the products onto that picture and sends it as `guide` in a run without a stage. 'look', after
+   * the picture came: the page's finished picture is `guide`, and the answer is a LookResult, not a picture
    */
-  stage?: 'clean';
+  stage?: 'clean' | 'look';
   again?: ClientFail[];
   /** `composite`: where the page really pasted each piece, in px of the photo: the prompt's percentages are of these boxes */
   pasted?: { n: number; box: PxBox }[];
@@ -143,4 +151,6 @@ export type JobView = {
   counted: boolean;
   expires_at: string;
 };
+/** the answer of the stage 'look': the plan's numbers of the products that stay in the list and leave the picture */
+export type LookResult = { job: JobView; list_only: number[]; message_he: string | null };
 export type RunFailed = { error: string; message_he: string; job: JobView };

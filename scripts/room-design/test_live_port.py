@@ -132,17 +132,70 @@ class Harness(unittest.TestCase):
         self.assertTrue(any(abs(t['dL']) > LL.TONE['dL'] for t in LL.tone_kept(with_thing(80, 160), darker, base, box)))
 
     def test_a_lit_shade_may_glow_warmer_and_nothing_else_may(self):
-        shade, legs = dict(was=[90.4, 1.9, 11.5], dL=-2.0, dab=8.9, da=2.1, db=8.6), dict(was=[33.5, 10.8, 17.0], dL=-4.4, dab=2.2, da=0.5, db=-2.1)
-        # k8: the lit shade went 8.9 warmer; the legs kept their hue
+        # k8 (2026-12-24), as tone_kept reads it: the shade went 8.9 warmer and is 11 lighter than the wall beside it
+        shade = dict(part='shade', was=[90.5, 1.9, 11.5], dL=-2.0, dab=8.9, da=3.2, db=8.3, now=90.6, wall=79.6)
+        legs = dict(part='rest', was=[34.4, 10.7, 16.9], dL=-4.6, dab=2.0, da=1.2, db=-1.7)
         self.assertTrue(LL.tone_ok('lamp', [shade, legs])[0])
-        # the same move on a thing that is no lamp, on the lamp's legs, or toward blue, is a colour drawn again
-        self.assertFalse(LL.tone_ok('basket', [shade, legs])[0])
+        plain = lambda t: {k: v for k, v in t.items() if k not in ('part', 'now', 'wall')}
+        # the same change on a thing that is not a lit shade (a basket; a lamp that is not marked lit) is a colour drawn again
+        self.assertFalse(LL.tone_ok('basket', [plain(shade), plain(legs)])[0])
+        self.assertFalse(LL.tone_ok('lamp', [plain(shade), plain(legs)])[0])
+        # the legs and the base are held like any thing
         self.assertFalse(LL.tone_ok('lamp', [shade, dict(legs, dab=6.0)])[0])
+        self.assertFalse(LL.tone_ok('lamp', [shade, dict(legs, dL=-13.0)])[0])
+        # the designer's corrections: toward warm only (b* up; a* between -2 and +6), by 14 in all
         self.assertFalse(LL.tone_ok('lamp', [dict(shade, da=-1.0, db=-8.8), legs])[0])
         self.assertFalse(LL.tone_ok('lamp', [dict(shade, dab=15.0, db=14.8), legs])[0])
-        # a shade that came back as dark as the legs is no lit lamp; and 17 darker (the basket of k7) is past the limit
-        self.assertFalse(LL.tone_ok('lamp', [dict(shade, was=[76.0, 1.9, 11.5], dL=-11.0, dab=1.0), dict(legs, was=[60.0, 10.8, 17.0], dL=8.0)])[0])
+        self.assertFalse(LL.tone_ok('lamp', [dict(shade, dab=9.0, da=-3.0, db=8.5), legs])[0])   # greenish
+        self.assertFalse(LL.tone_ok('lamp', [dict(shade, dab=10.6, da=7.0, db=8.0), legs])[0])   # orange
+        self.assertTrue(LL.tone_ok('lamp', [dict(shade, dab=1.8, da=0.5, db=-1.7), legs])[0])    # a fall of up to 2 is noise
+        # lightness: up by 12, down by 8 only (a shade that darkened more looks switched off)
+        self.assertTrue(LL.tone_ok('lamp', [dict(shade, dL=11.0, now=98.0), legs])[0])
+        self.assertTrue(LL.tone_ok('lamp', [dict(shade, dL=-8.0, now=84.0, wall=70.0), legs])[0])
+        self.assertFalse(LL.tone_ok('lamp', [dict(shade, dL=-9.0, now=83.0, wall=70.0), legs])[0])
+        # the lightest: by 10 at least than its legs, and by 5 at least than the wall beside it
+        self.assertFalse(LL.tone_ok('lamp', [dict(shade, was=[76.0, 1.9, 11.5], dL=-7.0, dab=1.0, da=0.2, db=1.0, now=69.0, wall=50.0), dict(legs, was=[60.0, 10.8, 17.0], dL=8.0)])[0])
+        self.assertFalse(LL.tone_ok('lamp', [dict(shade, now=83.0, wall=79.6), legs])[0])
+        # and 17 darker (the basket of k7) is past the limit
         self.assertFalse(LL.tone_ok('basket', [dict(was=[64.5, 4.7, 18.5], dL=-17.3, dab=2.3, da=1.0, db=-2.0)])[0])
+
+    def test_the_shade_is_the_largest_light_part_of_a_lamp_that_is_marked_lit(self):
+        import numpy as np
+        base = np.full((300, 300, 3), (150, 150, 150), np.uint8)
+        sent = base.copy()
+        sent[40:200, 120:180] = (225, 240, 245)      # a pale shade
+        sent[200:260, 140:160] = (60, 80, 110)       # dark legs
+        sent[262:270, 130:170] = (225, 240, 245)     # a pale base: light, but not the shade
+        came = sent.copy()
+        came[40:200, 120:180] = (205, 236, 250)      # the shade glows warmer
+        parts = LL.tone_kept(sent, came, base, [100, 20, 100, 270], lit=True)
+        self.assertEqual([t.get('part') for t in parts], ['shade', 'rest'])
+        self.assertGreater(parts[0]['db'], 3)
+        self.assertGreater(parts[0]['now'] - parts[0]['wall'], 20)
+        self.assertLess(abs(parts[1]['dab']), 1.0)
+        # a lamp that is not marked lit is parted like any thing: no part is a shade
+        self.assertFalse(any(t.get('part') for t in LL.tone_kept(sent, came, base, [100, 20, 100, 270])))
+
+    def test_a_cushion_is_the_pages_own_pixels_with_a_soft_edge(self):
+        import numpy as np
+        # a jagged outline (a step of 3 px every 6): smoothed, drawn in, soft; the corner region stays filled
+        m = np.zeros((120, 120), bool)
+        m[20:100, 20:100] = True
+        for y in range(20, 100, 6):
+            m[y:y + 3, 100:103] = True
+        a = LL.soft_edge(m)
+        self.assertGreater(float(a[60, 60]), 0.99)
+        self.assertLess(float(a[60, 104]), 0.02)
+        col = a[30:90, 101]
+        self.assertLess(float(col.max() - col.min()), 0.2)        # the steps are gone
+        self.assertGreater(float(a[25, 25]), 0.9)                 # the corner is still the cushion's
+        self.assertLess(float(a[20, 60]), 0.6)                    # drawn in by a px, and soft
+        # the studio's backdrop goes from the rim: a pale ring around a dark thing is drawn again from inside it
+        piece = np.full((120, 120, 3), 235, np.uint8)
+        piece[23:97, 23:97] = (40, 90, 60)
+        clean = LL.clean_rim(piece, m)
+        self.assertLess(int(clean[21, 60].max()), 120)
+        self.assertEqual(clean[60, 60].tolist(), [40, 90, 60])
 
     def test_a_region_never_cuts_a_thing_that_stays(self):
         # the design check of 2026-12-24: the old lamp's region took the lower half of a wall light, which came back half lit
@@ -156,6 +209,14 @@ class Harness(unittest.TestCase):
         inn = dict(of='in', box=[100, 50, 120, 300], own=[110, 90, 100, 230], keep=[[90, 310, 150, 60]])
         self.assertLess(float(LL.region_mask((400, 400), [inn], 'in')[335, 160]), 0.05)
         self.assertGreater(float(LL.region_mask((400, 400), [inn], 'in', [[120, 100, 80, 245]])[335, 160]), 0.9)
+        # after the picture came, inside a thing that stays only the product's own px are the result's (k8: the edge of the
+        # visitor's throw behind the new lamp's legs came back from the stripped room, and the legs from the result)
+        legs = np.zeros((400, 400), np.float32)
+        legs[100:345, 155:165] = 1
+        m = LL.region_mask((400, 400), [inn], 'in', [[120, 100, 80, 245]], legs)
+        self.assertGreater(float(m[335, 160]), 0.99)               # a leg, in front of the thing that stays
+        self.assertLess(float(m[335, 185]), 0.02)                  # the thing that stays, beside the leg
+        self.assertGreater(float(m[200, 185]), 0.99)               # the free wall of the region
 
     def test_a_white_woven_thing_is_cut_whole_and_a_hued_thing_loses_its_shadow(self):
         # the studio's paper (FB29): L* 92 a* 1 b* 7; its contact shadow is the paper made darker and warmer, to the right and down

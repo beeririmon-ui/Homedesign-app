@@ -11,6 +11,7 @@
  * of the paste) is the page's canvas' work.
  */
 import type { PlanOut } from './design-plan';
+import type { IconId } from './icons';
 import type { PxBox } from './providers';
 import { AGAIN_COMPOSITE, AGAIN_FRAMING, AGAIN_MARKS, type PromptItem, againMissing, againOut, againProduct, againSize } from './render-prompt';
 
@@ -269,3 +270,21 @@ export type ClientFail = (typeof CLIENT_FAILS)[number];
 export const clientAgain = (codes: readonly ClientFail[], composite = false): string[] => [
   ...new Set(codes.map((c) => (composite ? AGAIN_COMPOSITE.framing : c === 'marks' ? AGAIN_MARKS : AGAIN_FRAMING))),
 ];
+
+/**
+ * The kinds the page shows by their own pasted pixels (the designer's, 2026-12-24): three runs in a row a model drew a
+ * cushion of 50 as one of 55 to 57 and turned its weave, so its cushion is not shown; ours is, under the result's light.
+ */
+export const OWN_PIXELS: readonly IconId[] = ['cushions'];
+export const ownPixels = (kind: string): boolean => (OWN_PIXELS as readonly string[]).includes(kind);
+/**
+ * The second reader looked at the page's finished picture. A product shown by its own pixels that it calls pasted is not
+ * shown: it stays in the list only, and the model's own cushion never comes back in its place. A reader that did not
+ * answer judges nothing.
+ */
+export function listOnly(a: CheckAnswer | null, items: readonly Pick<PromptItem, 'n' | 'kind'>[]): number[] {
+  if (!a) return [];
+  return items.flatMap((i, k) => (ownPixels(i.kind) && a.products[k]?.pasted === true ? [i.n] : []));
+}
+/** what the page says when a product is in the list and not in the picture: one short line */
+export const LIST_ONLY_HE = 'לא כל המוצרים בתמונה: מה שחסר מסומן ברשימה.';

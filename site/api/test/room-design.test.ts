@@ -11,7 +11,21 @@ import { QUOTA } from '@hd/shared/room-design/quota';
 import { app } from '../src/app';
 import { LIMITS, dailyCap, roomDesignMode, roomDesignOn, settingsOf } from '../src/room-design/config';
 import { balance, grantFirst, quotaPort } from '../src/room-design/ledger';
-import { createJob, deleteJob, diagnose, failJob, openJob, photoOf, purge, runClean, runItems, runJob, sizeOf, worstTry } from '../src/room-design/service';
+import {
+  createJob,
+  deleteJob,
+  diagnose,
+  failJob,
+  openJob,
+  photoOf,
+  purge,
+  runClean,
+  runItems,
+  runJob,
+  runLook,
+  sizeOf,
+  worstTry,
+} from '../src/room-design/service';
 import { D1JobStore } from '../src/room-design/store';
 import { roomDesignCron, roomDesignPaid } from '../src/room-design/wire';
 import { createD1, migrate } from './d1-shim';
@@ -597,6 +611,18 @@ describe('the addresses, in mock mode, on the real tables', () => {
     expect(JSON.parse(run.headers.get('x-room-job')!)).toMatchObject({ state: 'done', tries: 1, counted: true });
     expect(((await (await call('GET', 'status')).json()) as StatusView).quota.left).toBe(1);
     expect(await db.prepare('SELECT COALESCE(SUM(spent_micros), 0) AS n FROM room_design_spend').first('n')).toBe(0);
+    // the page's finished picture goes to the second reader: the mock has none, so everything is shown and no line is said
+    const look = await call('POST', `jobs/${job.id}/run`, {
+      form: {
+        photo: photo(),
+        guide: new Blob([jpeg(2048, 1536, 6) as Uint8Array<ArrayBuffer>]),
+        clean: new Blob([stripped]),
+        meta: JSON.stringify({ stage: 'look', pasted }),
+      },
+      headers: token,
+    });
+    expect([look.status, look.headers.get('cache-control')]).toEqual([200, 'no-store']);
+    expect(await look.json()).toMatchObject({ list_only: [], message_he: null, job: { state: 'done', counted: true } });
     // the page's own check failed: the picture is given back
     const fail = await call('POST', `jobs/${job.id}/fail`, { json: { codes: ['seam'] }, headers: token });
     expect(await fail.json()).toMatchObject({ state: 'failed', error: 'client', counted: false, given_back: true });
@@ -828,6 +854,53 @@ describe('`clean-composite`: the room is stripped by one call, the page pastes, 
     expect(await runClean(d, m.id, { photo: jpeg(2048, 1536, 9) })).toEqual({ ok: false, refused: 'no_tries' });
     const other = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'composite' }), guest_uses: 2 } });
     expect(await runClean(other, (await made(other)).id, { photo: jpeg() })).toEqual({ ok: false, refused: 'bad_guide' });
+  });
+  it('a cushion is shown by its own pixels: the second reader looks at the page’s finished picture, and a cushion it calls pasted stays in the list only', async () => {
+    const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite', ROOM_DESIGN_CHECK: 'advise' }), guest_uses: 4 } });
+    const says = { pasted: true, down: false };
+    const looker = new (class extends FakeChecker {
+      override async check(call: Parameters<FakeChecker['check']>[0]) {
+        this.calls.push(call);
+        const items = [...d.jobs.jobs.values()].at(-1)!.body!.plan.items;
+        const products = items.map((i) => ({ there: true, same: 90, whole: true, rests: true, pasted: says.pasted && i.kind === 'cushions', boxes: [] }));
+        return { answer: says.down ? 'not json at all' : { ...verdict(), gone: [], products }, model: 'fake', cost_usd_micros: 9_000 };
+      }
+    })([]);
+    d.models = fakeModels({ checker: looker });
+    const m = await made(d);
+    expect(m.plan.own_pixels).toEqual(['cushions']);
+    const put = m.plan.pieces!.map((p) => ({ n: p.n, box: p.box }));
+    const page = { photo: jpeg(), picture: jpeg(2048, 1536, 6), clean: jpeg(2048, 1536, 7), pasted: put };
+    // before the picture came there is nothing to look at
+    expect(await runLook(d, m.id, page)).toEqual({ ok: false, refused: 'bad_guide' });
+    expect((await runJob(d, m.id, { photo: jpeg(), guide: jpeg(2048, 1536, 5), pasted: put })).ok).toBe(true);
+    // a picture of another size is not the page's, and the pieces are where the plan put them
+    expect(await runLook(d, m.id, { ...page, picture: jpeg(2304, 1728, 6) })).toEqual({ ok: false, refused: 'bad_guide' });
+    expect(await runLook(d, m.id, { ...page, pasted: put.slice(1) })).toEqual({ ok: false, refused: 'bad_guide' });
+    expect(await runLook(d, m.id, { ...page, photo: jpeg(2048, 1536, 9) })).toEqual({ ok: false, refused: 'bad_photo' });
+    const cushions = m.plan.lines.find((l) => l.icon === 'cushions')!.n;
+    const got = await runLook(d, m.id, page);
+    expect(got).toMatchObject({ ok: true, list_only: [cushions], job: { state: 'done', tries: 1, counted: true } });
+    // the reader saw the stripped room, the page's own picture and our stills; it is a check, and it is paid like one
+    const call = looker.calls.at(-1)!;
+    expect(call.images.slice(0, 2).map((i) => i.bytes)).toEqual([photoOf(jpeg(2048, 1536, 7))!.bytes, photoOf(jpeg(2048, 1536, 6))!.bytes]);
+    expect(call.prompt).toContain('pasted: true when it looks cut out and stuck on');
+    expect(d.jobs.calls.map((c) => c.role)).toEqual(['see', 'render', 'check', 'check']);
+    expect(d.jobs.days.get(DAY)!.held).toBe(0);
+    // a reader that did not answer judges nothing: everything is shown. Twice at the most, and then the plan is gone
+    says.down = true;
+    expect(await runLook(d, m.id, page)).toMatchObject({ ok: true, list_only: [] });
+    expect(await runLook(d, m.id, page)).toEqual({ ok: false, refused: 'gone' });
+    // a cushion the reader does not call pasted stays in the picture; with no reader nothing is asked and nothing is paid
+    says.down = says.pasted = false;
+    const fine = await made(d);
+    await runJob(d, fine.id, { photo: jpeg(), guide: jpeg(2048, 1536, 5), pasted: put });
+    expect(await runLook(d, fine.id, page)).toMatchObject({ ok: true, list_only: [] });
+    const quiet = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite' }), guest_uses: 2 } });
+    const q = await made(quiet);
+    await runJob(quiet, q.id, { photo: jpeg(), guide: jpeg(2048, 1536, 5), pasted: put });
+    expect(await runLook(quiet, q.id, page)).toMatchObject({ ok: true, list_only: [] });
+    expect(quiet.jobs.calls.map((c) => c.role)).toEqual(['see', 'render']);
   });
   it("a photo that is not the plan's is refused, and the setting reads", async () => {
     const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite' }), guest_uses: 2 } });

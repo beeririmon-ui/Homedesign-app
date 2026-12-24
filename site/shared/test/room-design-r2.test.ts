@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { SCALE_SURE, guessScale } from '../src/room-design/auto-scale';
-import { againWords, checkPrompt, clientAgain, judgeCheck, readCheck } from '../src/room-design/check';
+import { againWords, checkPrompt, clientAgain, judgeCheck, readCheck, LIST_ONLY_HE, OWN_PIXELS, listOnly } from '../src/room-design/check';
 import { type PlanInput, designPlan, inRegion } from '../src/room-design/design-plan';
 import type { RoomDiagnosis } from '../src/room-design/diagnosis';
 import { frameFor, shapeOk } from '../src/room-design/frame';
@@ -916,6 +916,26 @@ describe('`composite`: the products are pasted in code and the model only finish
         [],
       ).text,
     ).not.toContain('Every other lamp');
+  });
+  it('a cushion is the page’s own pixels: one the reader calls pasted goes to the list only, and nothing else does', () => {
+    const items = [
+      { n: 1, kind: 'lamp' },
+      { n: 2, kind: 'cushions' },
+      { n: 3, kind: 'basket' },
+    ];
+    const read = (pasted: boolean[]) =>
+      readCheck(
+        { same_view: true, gone: [], products: pasted.map((p) => ({ there: true, boxes: [], whole: true, rests: true, pasted: p, same: 90 })) },
+        { w: 2048, h: 1152 },
+      );
+    expect(OWN_PIXELS).toEqual(['cushions']);
+    expect(listOnly(read([false, true, false]), items)).toEqual([2]);
+    // a lamp or a basket that looks pasted is the run's own fault to judge, not a product to hide
+    expect(listOnly(read([true, false, true]), items)).toEqual([]);
+    // a reader that did not answer, or answered for fewer products, hides nothing
+    expect(listOnly(null, items)).toEqual([]);
+    expect(listOnly(read([false]), items)).toEqual([]);
+    expect(LIST_ONLY_HE.length).toBeLessThan(50);
   });
   it('the second try in `composite` names no outline, no stripe and no mark', async () => {
     const said = againWords(
