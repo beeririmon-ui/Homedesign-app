@@ -1,0 +1,1531 @@
+{
+ "id": "mediterranean-bath-B2-wheels-fb148",
+ "frame": "B2",
+ "room": "bath",
+ "style": "mediterranean",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-mediterranean-bath-B2-t0.jpg",
+ "created": "2026-12-25T19:21:19+00:00",
+ "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
+ "previous": null,
+ "layers": [
+  {
+   "slot": "vanity-sconces",
+   "product": "vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334",
+   "card": "data/products/bath/vanity-sconces/vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334.json",
+   "option": {
+    "size": "220mm",
+    "other": "warm-white-3000k"
+   },
+   "run_list_id": "RL-mediterranean-bath-B2-d-vanity-sconces",
+   "step": "d-vanity-sconces",
+   "layer": "layers/B2/vanity-sconces/vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334.png",
+   "shadow": "shadows/B2/vanity-sconces/vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.349,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 87800,
+   "alpha_255_px": 79069,
+   "shadow_px": 53935,
+   "bbox_px": [
+    1328,
+    213,
+    2455,
+    597
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 152,
+    "median_residual_px": 0.852,
+    "unchanged_share": 0.9555,
+    "affine": [
+     [
+      1.00019,
+      1e-05,
+      -0.34011
+     ],
+     [
+      -8e-05,
+      0.99233,
+      5.84009
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-vanity-sconces.json",
+   "z": 10,
+   "shadow_z": 9,
+   "default": true
+  },
+  {
+   "slot": "shower-dispensers",
+   "product": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3",
+   "card": "data/products/bath/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.json",
+   "option": null,
+   "run_list_id": "RL-mediterranean-bath-B2-d-shower-dispensers",
+   "step": "d-shower-dispensers",
+   "layer": "layers/B2/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.png",
+   "shadow": "shadows/B2/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.704,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 14750,
+   "alpha_255_px": 9814,
+   "shadow_px": 20223,
+   "bbox_px": [
+    470,
+    710,
+    597,
+    846
+   ],
+   "registration": {
+    "method": "ecc-affine",
+    "inliers": 27,
+    "median_residual_px": 0.471,
+    "unchanged_share": 0.1758,
+    "affine": [
+     [
+      1.0095200538635254,
+      0.014759999699890614,
+      -9.781109809875488
+     ],
+     [
+      0.27285999059677124,
+      1.314329981803894,
+      -319.93731689453125
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-shower-dispensers.json",
+   "z": 20,
+   "shadow_z": 19,
+   "default": true
+  },
+  {
+   "slot": "bath-mat",
+   "product": "bath-mat-cj-tufted-cotton-frame-beige-40x60",
+   "card": "data/products/bath/bath-mat/bath-mat-cj-tufted-cotton-frame-beige-40x60.json",
+   "option": {
+    "color": "Khaki"
+   },
+   "run_list_id": "RL-mediterranean-bath-B2-d-bath-mat",
+   "step": "d-bath-mat",
+   "layer": "layers/B2/bath-mat/bath-mat-cj-tufted-cotton-frame-beige-40x60.png",
+   "shadow": "shadows/B2/bath-mat/bath-mat-cj-tufted-cotton-frame-beige-40x60.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.338,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 52567,
+   "alpha_255_px": 47556,
+   "shadow_px": 23519,
+   "bbox_px": [
+    319,
+    1317,
+    717,
+    1525
+   ],
+   "registration": {
+    "method": "ecc-affine",
+    "inliers": 33,
+    "median_residual_px": 0.592,
+    "unchanged_share": 0.9048,
+    "affine": [
+     [
+      1.0003700256347656,
+      -0.00046999999904073775,
+      -0.13131999969482422
+     ],
+     [
+      0.0012600000482052565,
+      1.0043699741363525,
+      -3.45209002494812
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-bath-mat.json",
+   "z": 30,
+   "shadow_z": 29,
+   "default": true
+  },
+  {
+   "slot": "shower-curtain",
+   "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+   "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.json",
+   "option": null,
+   "run_list_id": "RL-mediterranean-bath-B2-d-shower-curtain",
+   "step": "d-shower-curtain",
+   "layer": "layers/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+   "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.193,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 534863,
+   "alpha_255_px": 515810,
+   "shadow_px": 122112,
+   "bbox_px": [
+    717,
+    14,
+    1167,
+    1480
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 191,
+    "median_residual_px": 0.813,
+    "unchanged_share": 0.7832,
+    "affine": [
+     [
+      0.99941,
+      0.0007,
+      -0.53552
+     ],
+     [
+      0.00022,
+      0.99081,
+      5.57311
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-shower-curtain.json",
+   "z": 40,
+   "shadow_z": 39,
+   "default": true
+  },
+  {
+   "slot": "floor-planter",
+   "product": null,
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-mediterranean-bath-B2-p-floor-planter",
+   "step": "p-floor-planter",
+   "placeholder": {
+    "rule": "FB145",
+    "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+   },
+   "layer": "layers/B2/floor-planter/fixed-floor-planter.png",
+   "shadow": "shadows/B2/floor-planter/fixed-floor-planter.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 1.031,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.34,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 76519,
+   "alpha_255_px": 67273,
+   "shadow_px": 18203,
+   "bbox_px": [
+    61,
+    1103,
+    355,
+    1493
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 108,
+    "median_residual_px": 0.599,
+    "unchanged_share": 0.9391,
+    "affine": [
+     [
+      1.00009,
+      0.00031,
+      -0.28167
+     ],
+     [
+      -0.0003,
+      0.99233,
+      3.03487
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-p-floor-planter.json",
+   "z": 50,
+   "shadow_z": 49,
+   "default": true
+  },
+  {
+   "slot": "towel-ladder",
+   "product": null,
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-mediterranean-bath-B2-p-towel-ladder",
+   "step": "p-towel-ladder",
+   "placeholder": {
+    "rule": "FB145",
+    "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+   },
+   "layer": "layers/B2/towel-ladder/fixed-towel-ladder.png",
+   "shadow": "shadows/B2/towel-ladder/fixed-towel-ladder.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.382,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.307,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 142838,
+   "alpha_255_px": 129672,
+   "shadow_px": 35836,
+   "bbox_px": [
+    1088,
+    630,
+    1436,
+    1497
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 292,
+    "median_residual_px": 0.847,
+    "unchanged_share": 0.9074,
+    "affine": [
+     [
+      0.99942,
+      -1e-05,
+      -0.00325
+     ],
+     [
+      -5e-05,
+      0.99104,
+      5.85887
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-p-towel-ladder.json",
+   "z": 60,
+   "shadow_z": 59,
+   "default": true
+  },
+  {
+   "slot": "bath-towels",
+   "product": "bath-towels-cj-striped-peshtemal-cotton-90x180",
+   "card": "data/products/bath/bath-towels/bath-towels-cj-striped-peshtemal-cotton-90x180.json",
+   "option": {
+    "color": "red"
+   },
+   "run_list_id": "RL-mediterranean-bath-B2-d-bath-towels",
+   "step": "d-bath-towels",
+   "layer": "layers/B2/bath-towels/bath-towels-cj-striped-peshtemal-cotton-90x180.png",
+   "shadow": "shadows/B2/bath-towels/bath-towels-cj-striped-peshtemal-cotton-90x180.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.622,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 79787,
+   "alpha_255_px": 71301,
+   "shadow_px": 26034,
+   "bbox_px": [
+    1163,
+    720,
+    1408,
+    1257
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 306,
+    "median_residual_px": 0.778,
+    "unchanged_share": 0.8756,
+    "affine": [
+     [
+      0.99981,
+      -0.00027,
+      0.27531
+     ],
+     [
+      8e-05,
+      0.99224,
+      5.2269
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-bath-towels.json",
+   "z": 70,
+   "shadow_z": 69,
+   "default": true
+  },
+  {
+   "slot": "soap-dispenser",
+   "product": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+   "card": "data/products/bath/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.json",
+   "option": null,
+   "run_list_id": "RL-mediterranean-bath-B2-d-soap-dispenser",
+   "step": "d-soap-dispenser",
+   "layer": "layers/B2/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png",
+   "shadow": "shadows/B2/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.358,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.242,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 9624,
+   "alpha_255_px": 7908,
+   "shadow_px": 5491,
+   "bbox_px": [
+    1969,
+    799,
+    2036,
+    946
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 348,
+    "median_residual_px": 0.342,
+    "unchanged_share": 0.9536,
+    "affine": [
+     [
+      1.00006,
+      -0.00028,
+      -0.00935
+     ],
+     [
+      4e-05,
+      0.99212,
+      1.95841
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-soap-dispenser.json",
+   "z": 80,
+   "shadow_z": 79,
+   "default": true
+  },
+  {
+   "slot": "toothbrush-cup",
+   "product": "toothbrush-cup-cj-silver-travertine-cup",
+   "card": "data/products/bath/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.json",
+   "option": null,
+   "run_list_id": "RL-mediterranean-bath-B2-d-toothbrush-cup",
+   "step": "d-toothbrush-cup",
+   "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+   "shadow": "shadows/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.45,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.089,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 7543,
+   "alpha_255_px": 5966,
+   "shadow_px": 5114,
+   "bbox_px": [
+    2052,
+    855,
+    2125,
+    953
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 291,
+    "median_residual_px": 0.279,
+    "unchanged_share": 0.9587,
+    "affine": [
+     [
+      0.99996,
+      0.00024,
+      -0.06025
+     ],
+     [
+      -6e-05,
+      0.9925,
+      1.98932
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-toothbrush-cup.json",
+   "z": 90,
+   "shadow_z": 89,
+   "default": true
+  },
+  {
+   "slot": "vanity-vase",
+   "product": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+   "card": "data/products/bath/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.json",
+   "option": null,
+   "run_list_id": "RL-mediterranean-bath-B2-d-vanity-vase",
+   "step": "d-vanity-vase",
+   "layer": "layers/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+   "shadow": "shadows/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.581,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.102,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 8320,
+   "alpha_255_px": 6613,
+   "shadow_px": 5950,
+   "bbox_px": [
+    2123,
+    842,
+    2206,
+    956
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 285,
+    "median_residual_px": 0.339,
+    "unchanged_share": 0.9603,
+    "affine": [
+     [
+      1.00009,
+      0.00035,
+      -0.06496
+     ],
+     [
+      -8e-05,
+      0.99243,
+      1.99676
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-vanity-vase.json",
+   "z": 100,
+   "shadow_z": 99,
+   "default": true
+  },
+  {
+   "slot": "hand-towel",
+   "product": "hand-towel-aliexpress-pure-linen-towel-38x55",
+   "card": "data/products/bath/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.json",
+   "option": {
+    "color": "Caramel"
+   },
+   "run_list_id": "RL-mediterranean-bath-B2-d-hand-towel",
+   "step": "d-hand-towel",
+   "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png",
+   "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.501,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 122111,
+   "alpha_255_px": 112964,
+   "shadow_px": 37042,
+   "bbox_px": [
+    2277,
+    782,
+    2569,
+    1460
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 321,
+    "median_residual_px": 0.668,
+    "unchanged_share": 0.8633,
+    "affine": [
+     [
+      1.0002,
+      -0.00032,
+      -0.0063
+     ],
+     [
+      -0.00032,
+      0.99105,
+      5.23145
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-hand-towel.json",
+   "z": 110,
+   "shadow_z": 109,
+   "default": true
+  }
+ ],
+ "wheels": {
+  "vanity-sconces": [
+   {
+    "slot": "vanity-sconces",
+    "product": "vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334",
+    "card": "data/products/bath/vanity-sconces/vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334.json",
+    "option": {
+     "size": "220mm",
+     "other": "warm-white-3000k"
+    },
+    "run_list_id": "RL-mediterranean-bath-B2-d-vanity-sconces",
+    "step": "d-vanity-sconces",
+    "layer": "layers/B2/vanity-sconces/vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334.png",
+    "shadow": "shadows/B2/vanity-sconces/vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.349,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 87800,
+    "alpha_255_px": 79069,
+    "shadow_px": 53935,
+    "bbox_px": [
+     1328,
+     213,
+     2455,
+     597
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 152,
+     "median_residual_px": 0.852,
+     "unchanged_share": 0.9555,
+     "affine": [
+      [
+       1.00019,
+       1e-05,
+       -0.34011
+      ],
+      [
+       -8e-05,
+       0.99233,
+       5.84009
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-vanity-sconces.json",
+    "z": 10,
+    "shadow_z": 9,
+    "default": true
+   }
+  ],
+  "shower-dispensers": [
+   {
+    "slot": "shower-dispensers",
+    "product": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3",
+    "card": "data/products/bath/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.json",
+    "option": null,
+    "run_list_id": "RL-mediterranean-bath-B2-d-shower-dispensers",
+    "step": "d-shower-dispensers",
+    "layer": "layers/B2/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.png",
+    "shadow": "shadows/B2/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.704,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 14750,
+    "alpha_255_px": 9814,
+    "shadow_px": 20223,
+    "bbox_px": [
+     470,
+     710,
+     597,
+     846
+    ],
+    "registration": {
+     "method": "ecc-affine",
+     "inliers": 27,
+     "median_residual_px": 0.471,
+     "unchanged_share": 0.1758,
+     "affine": [
+      [
+       1.0095200538635254,
+       0.014759999699890614,
+       -9.781109809875488
+      ],
+      [
+       0.27285999059677124,
+       1.314329981803894,
+       -319.93731689453125
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-shower-dispensers.json",
+    "z": 20,
+    "shadow_z": 19,
+    "default": true
+   },
+   {
+    "slot": "shower-dispensers",
+    "product": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+    "card": "data/products/bath/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.json",
+    "option": null,
+    "run_list_id": "RL-mediterranean-bath-B2-o2-shower-dispensers",
+    "step": "o2-shower-dispensers",
+    "layer": "layers/B2/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+    "shadow": "shadows/B2/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.939,
+      "rough": 0.973,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 13613,
+    "alpha_255_px": 10560,
+    "shadow_px": 9559,
+    "bbox_px": [
+     530,
+     716,
+     644,
+     844
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 125,
+     "median_residual_px": 0.28,
+     "unchanged_share": 0.9216,
+     "affine": [
+      [
+       1.00013,
+       0.00014,
+       -0.13239
+      ],
+      [
+       -0.00098,
+       0.99158,
+       2.87069
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-o2-shower-dispensers.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "bath-mat": [
+   {
+    "slot": "bath-mat",
+    "product": "bath-mat-cj-tufted-cotton-frame-beige-40x60",
+    "card": "data/products/bath/bath-mat/bath-mat-cj-tufted-cotton-frame-beige-40x60.json",
+    "option": {
+     "color": "Khaki"
+    },
+    "run_list_id": "RL-mediterranean-bath-B2-d-bath-mat",
+    "step": "d-bath-mat",
+    "layer": "layers/B2/bath-mat/bath-mat-cj-tufted-cotton-frame-beige-40x60.png",
+    "shadow": "shadows/B2/bath-mat/bath-mat-cj-tufted-cotton-frame-beige-40x60.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.338,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 52567,
+    "alpha_255_px": 47556,
+    "shadow_px": 23519,
+    "bbox_px": [
+     319,
+     1317,
+     717,
+     1525
+    ],
+    "registration": {
+     "method": "ecc-affine",
+     "inliers": 33,
+     "median_residual_px": 0.592,
+     "unchanged_share": 0.9048,
+     "affine": [
+      [
+       1.0003700256347656,
+       -0.00046999999904073775,
+       -0.13131999969482422
+      ],
+      [
+       0.0012600000482052565,
+       1.0043699741363525,
+       -3.45209002494812
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-bath-mat.json",
+    "z": 30,
+    "shadow_z": 29,
+    "default": true
+   },
+   {
+    "slot": "bath-mat",
+    "product": "bath-mat-cj-solid-wood-slatted-61x45",
+    "card": "data/products/bath/bath-mat/bath-mat-cj-solid-wood-slatted-61x45.json",
+    "option": null,
+    "run_list_id": "RL-mediterranean-bath-B2-o2-bath-mat",
+    "step": "o2-bath-mat",
+    "layer": "layers/B2/bath-mat/bath-mat-cj-solid-wood-slatted-61x45.png",
+    "shadow": "shadows/B2/bath-mat/bath-mat-cj-solid-wood-slatted-61x45.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.834,
+      "rough": 0.458,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 60533,
+    "alpha_255_px": 54064,
+    "shadow_px": 48276,
+    "bbox_px": [
+     179,
+     1311,
+     805,
+     1529
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 360,
+     "median_residual_px": 0.494,
+     "unchanged_share": 0.8894,
+     "affine": [
+      [
+       1.00009,
+       0.00018,
+       -0.1595
+      ],
+      [
+       -0.00016,
+       0.99233,
+       3.3307
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-o2-bath-mat.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "shower-curtain": [
+   {
+    "slot": "shower-curtain",
+    "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+    "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.json",
+    "option": null,
+    "run_list_id": "RL-mediterranean-bath-B2-d-shower-curtain",
+    "step": "d-shower-curtain",
+    "layer": "layers/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+    "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.193,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 534863,
+    "alpha_255_px": 515810,
+    "shadow_px": 122112,
+    "bbox_px": [
+     717,
+     14,
+     1167,
+     1480
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 191,
+     "median_residual_px": 0.813,
+     "unchanged_share": 0.7832,
+     "affine": [
+      [
+       0.99941,
+       0.0007,
+       -0.53552
+      ],
+      [
+       0.00022,
+       0.99081,
+       5.57311
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-shower-curtain.json",
+    "z": 40,
+    "shadow_z": 39,
+    "default": true
+   },
+   {
+    "slot": "shower-curtain",
+    "product": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+    "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.json",
+    "option": null,
+    "run_list_id": "RL-mediterranean-bath-B2-o2-shower-curtain",
+    "step": "o2-shower-curtain",
+    "layer": "layers/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png",
+    "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.945,
+      "rough": 0.65,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 517885,
+    "alpha_255_px": 469232,
+    "shadow_px": 149275,
+    "bbox_px": [
+     707,
+     10,
+     1317,
+     1529
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 350,
+     "median_residual_px": 0.857,
+     "unchanged_share": 0.8791,
+     "affine": [
+      [
+       0.99925,
+       -0.00017,
+       0.21499
+      ],
+      [
+       0.00019,
+       0.99107,
+       5.57096
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-o2-shower-curtain.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "floor-planter": [
+   {
+    "slot": "floor-planter",
+    "product": null,
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-mediterranean-bath-B2-p-floor-planter",
+    "step": "p-floor-planter",
+    "placeholder": {
+     "rule": "FB145",
+     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+    },
+    "layer": "layers/B2/floor-planter/fixed-floor-planter.png",
+    "shadow": "shadows/B2/floor-planter/fixed-floor-planter.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 1.031,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.34,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 76519,
+    "alpha_255_px": 67273,
+    "shadow_px": 18203,
+    "bbox_px": [
+     61,
+     1103,
+     355,
+     1493
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 108,
+     "median_residual_px": 0.599,
+     "unchanged_share": 0.9391,
+     "affine": [
+      [
+       1.00009,
+       0.00031,
+       -0.28167
+      ],
+      [
+       -0.0003,
+       0.99233,
+       3.03487
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-p-floor-planter.json",
+    "z": 50,
+    "shadow_z": 49,
+    "default": true
+   }
+  ],
+  "towel-ladder": [
+   {
+    "slot": "towel-ladder",
+    "product": null,
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-mediterranean-bath-B2-p-towel-ladder",
+    "step": "p-towel-ladder",
+    "placeholder": {
+     "rule": "FB145",
+     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+    },
+    "layer": "layers/B2/towel-ladder/fixed-towel-ladder.png",
+    "shadow": "shadows/B2/towel-ladder/fixed-towel-ladder.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.382,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.307,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 142838,
+    "alpha_255_px": 129672,
+    "shadow_px": 35836,
+    "bbox_px": [
+     1088,
+     630,
+     1436,
+     1497
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 292,
+     "median_residual_px": 0.847,
+     "unchanged_share": 0.9074,
+     "affine": [
+      [
+       0.99942,
+       -1e-05,
+       -0.00325
+      ],
+      [
+       -5e-05,
+       0.99104,
+       5.85887
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-p-towel-ladder.json",
+    "z": 60,
+    "shadow_z": 59,
+    "default": true
+   }
+  ],
+  "bath-towels": [
+   {
+    "slot": "bath-towels",
+    "product": "bath-towels-cj-striped-peshtemal-cotton-90x180",
+    "card": "data/products/bath/bath-towels/bath-towels-cj-striped-peshtemal-cotton-90x180.json",
+    "option": {
+     "color": "red"
+    },
+    "run_list_id": "RL-mediterranean-bath-B2-d-bath-towels",
+    "step": "d-bath-towels",
+    "layer": "layers/B2/bath-towels/bath-towels-cj-striped-peshtemal-cotton-90x180.png",
+    "shadow": "shadows/B2/bath-towels/bath-towels-cj-striped-peshtemal-cotton-90x180.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.622,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 79787,
+    "alpha_255_px": 71301,
+    "shadow_px": 26034,
+    "bbox_px": [
+     1163,
+     720,
+     1408,
+     1257
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 306,
+     "median_residual_px": 0.778,
+     "unchanged_share": 0.8756,
+     "affine": [
+      [
+       0.99981,
+       -0.00027,
+       0.27531
+      ],
+      [
+       8e-05,
+       0.99224,
+       5.2269
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-bath-towels.json",
+    "z": 70,
+    "shadow_z": 69,
+    "default": true
+   },
+   {
+    "slot": "bath-towels",
+    "product": "bath-towels-cj-striped-peshtemal-cotton-90x180",
+    "card": "data/products/bath/bath-towels/bath-towels-cj-striped-peshtemal-cotton-90x180.json",
+    "option": {
+     "color": "green"
+    },
+    "run_list_id": "RL-mediterranean-bath-B2-o2-bath-towels",
+    "step": "o2-bath-towels",
+    "layer": "layers/B2/bath-towels/bath-towels-cj-striped-peshtemal-cotton-90x180--green.png",
+    "shadow": "shadows/B2/bath-towels/bath-towels-cj-striped-peshtemal-cotton-90x180--green.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.622,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 79787,
+    "alpha_255_px": 71301,
+    "shadow_px": 26034,
+    "bbox_px": [
+     1163,
+     720,
+     1408,
+     1257
+    ],
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "soap-dispenser": [
+   {
+    "slot": "soap-dispenser",
+    "product": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+    "card": "data/products/bath/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.json",
+    "option": null,
+    "run_list_id": "RL-mediterranean-bath-B2-d-soap-dispenser",
+    "step": "d-soap-dispenser",
+    "layer": "layers/B2/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png",
+    "shadow": "shadows/B2/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.358,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.242,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 9624,
+    "alpha_255_px": 7908,
+    "shadow_px": 5491,
+    "bbox_px": [
+     1969,
+     799,
+     2036,
+     946
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 348,
+     "median_residual_px": 0.342,
+     "unchanged_share": 0.9536,
+     "affine": [
+      [
+       1.00006,
+       -0.00028,
+       -0.00935
+      ],
+      [
+       4e-05,
+       0.99212,
+       1.95841
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-soap-dispenser.json",
+    "z": 80,
+    "shadow_z": 79,
+    "default": true
+   },
+   {
+    "slot": "soap-dispenser",
+    "product": "soap-dispenser-cj-matte-ceramic-cream-black-pump",
+    "card": "data/products/bath/soap-dispenser/soap-dispenser-cj-matte-ceramic-cream-black-pump.json",
+    "option": null,
+    "run_list_id": "RL-mediterranean-bath-B2-o2-soap-dispenser",
+    "step": "o2-soap-dispenser",
+    "layer": "layers/B2/soap-dispenser/soap-dispenser-cj-matte-ceramic-cream-black-pump.png",
+    "shadow": "shadows/B2/soap-dispenser/soap-dispenser-cj-matte-ceramic-cream-black-pump.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.407,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.232,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 10245,
+    "alpha_255_px": 8315,
+    "shadow_px": 5473,
+    "bbox_px": [
+     1965,
+     800,
+     2041,
+     945
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 420,
+     "median_residual_px": 0.35,
+     "unchanged_share": 0.9342,
+     "affine": [
+      [
+       0.99994,
+       0.0,
+       -0.00431
+      ],
+      [
+       -0.00033,
+       0.99272,
+       1.99331
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-o2-soap-dispenser.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "toothbrush-cup": [
+   {
+    "slot": "toothbrush-cup",
+    "product": "toothbrush-cup-cj-silver-travertine-cup",
+    "card": "data/products/bath/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.json",
+    "option": null,
+    "run_list_id": "RL-mediterranean-bath-B2-d-toothbrush-cup",
+    "step": "d-toothbrush-cup",
+    "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+    "shadow": "shadows/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.45,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.089,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 7543,
+    "alpha_255_px": 5966,
+    "shadow_px": 5114,
+    "bbox_px": [
+     2052,
+     855,
+     2125,
+     953
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 291,
+     "median_residual_px": 0.279,
+     "unchanged_share": 0.9587,
+     "affine": [
+      [
+       0.99996,
+       0.00024,
+       -0.06025
+      ],
+      [
+       -6e-05,
+       0.9925,
+       1.98932
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-toothbrush-cup.json",
+    "z": 90,
+    "shadow_z": 89,
+    "default": true
+   }
+  ],
+  "vanity-vase": [
+   {
+    "slot": "vanity-vase",
+    "product": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+    "card": "data/products/bath/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.json",
+    "option": null,
+    "run_list_id": "RL-mediterranean-bath-B2-d-vanity-vase",
+    "step": "d-vanity-vase",
+    "layer": "layers/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+    "shadow": "shadows/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.581,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.102,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 8320,
+    "alpha_255_px": 6613,
+    "shadow_px": 5950,
+    "bbox_px": [
+     2123,
+     842,
+     2206,
+     956
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 285,
+     "median_residual_px": 0.339,
+     "unchanged_share": 0.9603,
+     "affine": [
+      [
+       1.00009,
+       0.00035,
+       -0.06496
+      ],
+      [
+       -8e-05,
+       0.99243,
+       1.99676
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-vanity-vase.json",
+    "z": 100,
+    "shadow_z": 99,
+    "default": true
+   },
+   {
+    "slot": "vanity-vase",
+    "product": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+    "card": "data/products/bath/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.json",
+    "option": null,
+    "run_list_id": "RL-mediterranean-bath-B2-o2-vanity-vase",
+    "step": "o2-vanity-vase",
+    "layer": "layers/B2/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png",
+    "shadow": "shadows/B2/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.593,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.169,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 11738,
+    "alpha_255_px": 9580,
+    "shadow_px": 3954,
+    "bbox_px": [
+     2131,
+     802,
+     2211,
+     956
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 338,
+     "median_residual_px": 0.34,
+     "unchanged_share": 0.9411,
+     "affine": [
+      [
+       1.00011,
+       2e-05,
+       -0.02664
+      ],
+      [
+       2e-05,
+       0.99219,
+       1.97538
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-o2-vanity-vase.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "hand-towel": [
+   {
+    "slot": "hand-towel",
+    "product": "hand-towel-aliexpress-pure-linen-towel-38x55",
+    "card": "data/products/bath/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.json",
+    "option": {
+     "color": "Caramel"
+    },
+    "run_list_id": "RL-mediterranean-bath-B2-d-hand-towel",
+    "step": "d-hand-towel",
+    "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png",
+    "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.501,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 122111,
+    "alpha_255_px": 112964,
+    "shadow_px": 37042,
+    "bbox_px": [
+     2277,
+     782,
+     2569,
+     1460
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 321,
+     "median_residual_px": 0.668,
+     "unchanged_share": 0.8633,
+     "affine": [
+      [
+       1.0002,
+       -0.00032,
+       -0.0063
+      ],
+      [
+       -0.00032,
+       0.99105,
+       5.23145
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-hand-towel.json",
+    "z": 110,
+    "shadow_z": 109,
+    "default": true
+   },
+   {
+    "slot": "hand-towel",
+    "product": "hand-towel-aliexpress-pure-linen-towel-38x55",
+    "card": "data/products/bath/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.json",
+    "option": {
+     "color": "olive"
+    },
+    "run_list_id": "RL-mediterranean-bath-B2-o2-hand-towel",
+    "step": "o2-hand-towel",
+    "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--olive.png",
+    "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--olive.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.501,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 122111,
+    "alpha_255_px": 112964,
+    "shadow_px": 37042,
+    "bbox_px": [
+     2277,
+     782,
+     2569,
+     1460
+    ],
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ]
+ },
+ "missing": [
+  {
+   "id": "RL-mediterranean-bath-B2-d-towel-ring",
+   "slot": "towel-ring",
+   "kind": "default",
+   "why": "RL-mediterranean-bath-B2-d-towel-ring waits on the Seedream still RL-still-nordic-bath-studio-still-towel-ring-3"
+  },
+  {
+   "id": "RL-mediterranean-bath-B2-o2-towel-ring",
+   "slot": "towel-ring",
+   "kind": "option",
+   "why": "waits on the default of its slot or on its still"
+  }
+ ]
+}
