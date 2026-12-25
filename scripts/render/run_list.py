@@ -35,6 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from prompts import fill as P  # noqa: E402
+from common import selection_for as P_SEL  # noqa: E402
 
 DATE = '2026-12-23'
 CANVAS = (2720, 1530)
@@ -290,7 +291,53 @@ def clay_of(style, room, frame, raw=False):
         c['products'] = [q for q in c.get('products') or [] if q['slot'] != sl] + [rec]
         c['not_visible'] = [q for q in c.get('not_visible') or [] if q != sl]
         c['no_product'] = [q for q in c.get('no_product') or [] if q['slot'] != sl]
+    for r in srcb_rows().get((style, frame), []):  # SRC-LAST round B outright defaults (2026-12-25, scripts/render/srcb_clay.py)
+        sl = r['slot']
+        c['no_product'] = [q for q in c.get('no_product') or [] if q['slot'] != sl]
+        c['missing'] = [q for q in c.get('missing') or [] if q['slot'] != sl]
+        if r.get('visible') and r.get('record'):
+            c['products'] = [q for q in c.get('products') or [] if q['slot'] != sl] + [dict(r['record'], srcb=SRCB_BOXES)]
+            c['not_visible'] = [q for q in c.get('not_visible') or [] if q != sl]
+        else:
+            c['products'] = [q for q in c.get('products') or [] if q['slot'] != sl]
+            c['not_visible'] = [q for q in c.get('not_visible') or [] if q != sl] + [sl]
+    for r in fb145_rows().get((style, frame), []):  # FB145: the placeholder boxes at the designer's size; an invisible row leaves the frame
+        sl = r['slot']
+        c['products'] = [q for q in c.get('products') or [] if q['slot'] != sl] + ([dict(r['record'], fb145=FB145_BOXES)] if r.get('visible') else [])
+        c['no_product'] = [q for q in c.get('no_product') or [] if q['slot'] != sl]
+        c['missing'] = [q for q in c.get('missing') or [] if q['slot'] != sl]
+        c['not_visible'] = [q for q in c.get('not_visible') or [] if q != sl] + ([] if r.get('visible') else [sl])
     return c
+
+
+SRCB_BOXES = 'assets/renders/fb128-rooms-2026-12-19/srcb-clay-boxes.json'  # SRC-LAST round B outright defaults (2026-12-25): scripts/render/srcb_clay.py
+_SRCB = None
+
+
+def srcb_rows():
+    global _SRCB
+    if _SRCB is None:
+        _SRCB = defaultdict(list)
+        if exists(SRCB_BOXES):
+            for r in load(SRCB_BOXES)['rows']:
+                if (r.get('visible') and r.get('record')) or r.get('visible') is False:
+                    _SRCB[(r['style'], r['frame'])].append(r)
+    return _SRCB
+
+
+FB145_BOXES = 'assets/renders/fb128-rooms-2026-12-19/fb145-clay-boxes.json'  # FB145 (owner, 2026-12-25): scripts/render/fb145_clay.py
+_FB145 = None
+
+
+def fb145_rows():
+    global _FB145
+    if _FB145 is None:
+        _FB145 = defaultdict(list)
+        if exists(FB145_BOXES):
+            for r in load(FB145_BOXES)['rows']:
+                if r.get('record') or r.get('visible') is False:
+                    _FB145[(r['style'], r['frame'])].append(r)
+    return _FB145
 
 
 def window_side(clay, frame):
@@ -538,6 +585,62 @@ A2 = 'status/design-rulings-dyr-a2-sku-2026-12-23.json'
 # stay only as no_render, leaves the option pool here, so no render job is made for it), the MC stripe towel o2 (dropped), the MC jar
 # (bath: the colour below; work desk-candle: no-render, the slot stays empty) and the boho corn husk trio box (FB67_TRIO_BOXES).
 FB67 = 'status/design-rulings-fb67-2026-12-23.json'
+# FB145 (owner, 2026-12-25, docs/studio-rules.md FB145), applied 2026-12-25 at $0 with data/selections and data/slots:
+#  (1) the 32 'fixed' slots (31 of SRC-LAST round B + the nordic entry lamp by hero_blockers if_no) are FB43-style placeholders
+#      ('coming-soon' + placeholder {spec, spec_en, cm}, rule FB145): one text-only edit and layer each (kind 'placeholder'), no still,
+#      no wheel; boxes at the spec's size in FB145_BOXES (scripts/render/fb145_clay.py);
+#  (2) the 27 'omit' slots of round B leave the frames (data/slots by_style frames [] + fb145); the 28 waived earlier stay defined, no
+#      product, not drawn (FB145_WAIVED); the 'israel' slots stay open and do not block a render (FB145_ISRAEL).
+FB145 = 'docs/studio-rules.md FB145'
+FB145_RULINGS = 'status/design-rulings-src-last-b-2026-12-23.json'
+FB145_WAIVED = {  # D_waived_27_confirmed (status/src-last-search-brief-2026-12-23.md 6, less the 5 ruled in round B) + E_extra_found door-mat
+    ('boho', 'bath', 'ceiling-light'), ('mediterranean', 'bath', 'ceiling-light'), ('modern-country', 'bath', 'ceiling-light'),
+    ('boho', 'bath', 'reed-diffuser'), ('mediterranean', 'bath', 'reed-diffuser'), ('modern-country', 'bath', 'reed-diffuser'),
+    ('japandi', 'bath', 'storage-basket'), ('modern-country', 'boy', 'floor-cushion'), ('modern-country', 'girl', 'floor-cushion'),
+    ('boho', 'boy', 'night-light'), ('boho', 'girl', 'night-light'), ('modern-country', 'boy', 'night-light'), ('modern-country', 'girl', 'night-light'),
+    ('boho', 'boy', 'skateboard'), ('mediterranean', 'boy', 'skateboard'), ('modern-country', 'boy', 'skateboard'),
+    ('japandi', 'girl', 'doll-pram'), ('mediterranean', 'girl', 'doll-pram'), ('modern-country', 'hall', 'door-mat'), ('nordic', 'hall', 'door-mat'),
+    ('boho', 'hall', 'exterior-wall-light'), ('modern-country', 'hall', 'exterior-wall-light'), ('boho', 'hall', 'picture-lights'), ('nordic', 'hall', 'picture-lights'),
+    ('boho', 'kitchen', 'step-stool'), ('mediterranean', 'kitchen', 'step-stool'), ('modern-country', 'work', 'magazine-holder'),
+    ('boho', 'hall', 'door-mat'),
+}
+FB145_ISRAEL = {  # C_not_found_46.israel, open: waits for a sold product, does not block the render (the nordic entry lamp is drawn, FB145 (3))
+    ('boho', 'kitchen', 'canisters'): 'no: the niche takes the interim acacia canisters if picked, else empty',
+    ('mediterranean', 'kitchen', 'canisters'): 'no: rendered with the niche empty and lit; a layer is added later',
+    ('boho', 'hall', 'hanging-planter'): 'no: until then the station has one signature type (B1)',
+    ('mediterranean', 'bath', 'olive-wood-soap-dish'): 'no: until then the room has one signature type (M6)',
+}
+# for_manager 1 of the round B rulings, accepted by the manager as the default (2026-12-25): a free-standing or hanging item may be
+# up to 20% smaller than its slot envelope after a clay check (fb145-clay-boxes.json undersize_default); larger stays capped at 10%
+UNDERSIZE_MAX, OVERSIZE_MAX = 0.20, 0.10
+
+
+def fb145_omitted(sdef, room=None, style=None, slot=None):
+    if sdef.get('frames') == [] and str(sdef.get('fb145') or '').startswith('omit'):
+        return True
+    if room == 'hall' and slot:  # the corridor slots of the entrance station (data/slots/corridor.json; slot_defs reads hall.json only)
+        ov = ((load('data/slots/corridor.json').get('by_style') or {}).get(style) or {}).get('slots', {}).get(slot) or {}
+        return ov.get('frames') == [] and str(ov.get('fb145') or '').startswith('omit')
+    return False
+
+
+def in_frame(sdef, frame):
+    """data/slots lists the frame for the slot (no list = every frame of the room); the hall's HT/HDx/HC read as H0 (registry.py)"""
+    fl = sdef.get('frames')
+    if not isinstance(fl, list):
+        return True
+    if not fl:
+        return False
+    al = {'HT': {'H0'}, 'HDx': {'H0'}, 'HC': {'H0', 'C0'}}.get(frame, set())
+    return bool(set(fl) & ({frame} | al))
+
+
+def corridor_def(style, slot):
+    d = load('data/slots/corridor.json')
+    base = next((x for x in d.get('slots', []) if x.get('id') == slot), None)
+    if base is None:
+        return {}
+    return dict(base, **((((d.get('by_style') or {}).get(style) or {}).get('slots') or {}).get(slot) or {}))
 
 
 def rpath(n):
@@ -735,6 +838,8 @@ class Builder:
         self.still_jobs = {}
         self.blk = dict(product=Counter(), product_jobs=Counter(), brief=[], plate=[], owner=[], designer=[], still_card=Counter(), held=[], prints=Counter(), nodims=Counter(), placeholder=Counter())
         self.fb67_out = []  # FB67 (2026-12-23): print cards kept out of a slot's pool by its data/selections fb67_prints block
+        self.rblk = defaultdict(list)  # FB145: what keeps a room (style, room) from being rendered whole: [(frame, slot, why)]
+        self.fb145 = dict(placeholder=[], omitted=Counter(), waived=Counter(), israel=Counter())
         self.done = []
         self.frames = []
         self.rid2reg = {}
@@ -860,11 +965,13 @@ class Builder:
         self.frames.append(fr)
         if not ap:
             self.blk['plate'].append(dict(style=style, room=room, frame=frame, why='no approved plate in approval3/3b'))
+            self.rblk[(style, room)].append((frame, '*', 'no approved plate'))
             return
         plate = ap.get('source')
         fr['plate'] = plate
         if not exists(plate):
             self.blk['plate'].append(dict(style=style, room=room, frame=frame, why='approved plate file missing: ' + str(plate)))
+            self.rblk[(style, room)].append((frame, '*', 'plate file missing'))
             return
         if HELD.get((style, frame, '*')):
             self.blk['held'].append(dict(style=style, frame=frame, slot='*', why=HELD[(style, frame, '*')]))
@@ -872,6 +979,7 @@ class Builder:
         clay = clay_of(style, room, frame)
         if not clay:
             self.blk['plate'].append(dict(style=style, room=room, frame=frame, why='no clay.json in $HD_SCRATCH (the boxes, fixed furniture and window come from it)'))
+            self.rblk[(style, room)].append((frame, '*', 'no clay'))
             return
         cell = next((c for c in self.reg['cells'] if c['style'] == style and c['room'] == room and frame in c['frames']), {})
         brief = cell.get('brief')
@@ -894,14 +1002,34 @@ class Builder:
         for np_ in clay.get('no_product') or []:
             if pub_slot(pub, np_['slot']):  # the tour already has it (FB128/FB130 used a pool card)
                 continue
+            if fb145_omitted(sdefs.get(np_['slot']) or {}, room, style, np_['slot']):  # FB145 (2): out of the frames, the room is whole without it
+                self.fb145['omitted'][(style, room, np_['slot'])] += 1
+                continue
+            if (style, room, np_['slot']) in FB145_WAIVED:  # FB145 (2): defined, no product, not drawn
+                self.fb145['waived'][(style, room, np_['slot'])] += 1
+                continue
+            if (style, room, np_['slot']) in FB145_ISRAEL:  # open: waits for a sold product; does not block the render
+                self.fb145['israel'][(style, room, np_['slot'])] += 1
+                self.blk['product'][(style, room, np_['slot'], 'default (israel, FB145: waits for a sold product; does not block the render)')] += 1
+                continue
+            if re.match(r'(framed-art|framed-prints|gallery-art|wall-art)(-\d+)?$', np_['slot']):  # a print: PR1 / FB67, set in code, outside this list
+                continue
+            if in_frame(sdefs.get(np_['slot']) or (corridor_def(style, np_['slot']) if room == 'hall' else {}), frame):
+                self.rblk[(style, room)].append((frame, np_['slot'], 'no product (default)'))
             self.blk['product'][(style, room, np_['slot'], 'default')] += 1
             self.blk['product_jobs'][(style, room, np_['slot'])] += 3  # its default edit and two option edits in this frame
         prods = []
         for p in clay.get('products') or []:
             if p['slot'] in nv or not p.get('px') or (p['px'][2] - p['px'][0]) < 4:
                 continue
-            if p.get('placeholder'):
+            if p.get('placeholder') and p.get('placeholder') != 'FB145':
                 self.blk['placeholder'][(style, room, p['slot'])] += 1
+                continue
+            if fb145_omitted(sdefs.get(p['slot']) or {}, room, style, p['slot']):  # FB145 (2): an omitted slot the old clay drew with a card
+                self.fb145['omitted'][(style, room, p['slot'])] += 1
+                continue
+            if (style, room, p['slot']) in FB145_WAIVED:
+                self.fb145['waived'][(style, room, p['slot'])] += 1
                 continue
             uv = p.get('uv_clipped') or p['uv']
             p['_px'] = [uv[0] * CANVAS[0], uv[2] * CANVAS[1], uv[1] * CANVAS[0], uv[3] * CANVAS[1]]
@@ -912,12 +1040,55 @@ class Builder:
         defaults = {}
         rk = (STYLE_ORDER.index(style), TIER_ROOMS.index(room) if room in TIER_ROOMS else 9)
         fo = FRAME_ORDER.get(frame, 5)
+        sel_, _, _ = P_SEL(style, room)
         for p in prods:
             slot = p['slot']
             sdef = dict(sdefs.get(slot) or {}, id=slot)
+            if p.get('placeholder') == 'FB145':  # FB145 (1): drawn as in the room from the designer's words, not sold
+                ph = (sel_.get(slot) or {}).get('placeholder') or {}
+                if not str(ph.get('rule', '')).startswith('FB145'):
+                    self.rblk[(style, room)].append((frame, slot, 'FB145 box without an FB145 placeholder in data/selections'))
+                    continue
+                if pub_slot(pub, slot):
+                    continue
+                full = (p['_px'][2] - p['_px'][0]) > 0.55 * CANVAS[0]
+                crop = crop_for(p['_px'], full=full)
+                sh, _ = share(p['_px'], crop)
+                pair = len(p.get('boxes3d') or []) == 2
+                fact = dict(placement_words=place_words(p, clay, crop, sdef, dict(placement=sdef.get('placement'), category=sdef.get('category'))),
+                            share_h=sh, shadow_side=shadow_words(side),
+                            light_words=light_words(side), fixed_words=fw)
+                if pair:
+                    fact['placement_words'] = (fact['placement_words'].replace('It goes ', 'They go ').replace('its bottom', 'the bottom of each')
+                                               .replace(', in the ', ', one on each side of the mirror, the pair spanning the ', 1))
+                prompt = P.fixed_on_plate(ph, slot, fact, pair=pair)
+                jid = f'RL-{style}-{room}-{frame}-p-{slot}'
+                deps = [prev] if prev else []
+                inputs = [dict(role='image1 crop of the approved plate' if not prev else 'image1 crop of the composite of the defaults below (the chain)',
+                               path=plate, crop_px=crop, canvas=list(CANVAS), upscale='LANCZOS to 2720x1530 (FB128)', **({'produced_by': prev} if prev else {}))]
+                j = dict(base, id=jid, tier=tier, kind='placeholder', provider='gemini', model='gemini-3.1-flash-image', slot=slot, option_n=1,
+                         card=None, card_id=None, option=None, size_cm=ph.get('cm'), box_px=[round(v) for v in p['_px']],
+                         placeholder=dict(rule=ph.get('rule'), spec=ph.get('spec'), ruling=ph.get('ruling'), site=ph.get('site'), selection=(sel_.get(slot) or {}).get('_src')),
+                         template='scripts/render/prompts/fixed_on_plate.txt', prompt=prompt, inputs=inputs,
+                         output=f'$HD_SCRATCH/fb145/{style}/{room}/{frame}/p-{slot}/raw.png', output_size='2K 16:9 (gemini imageSize 2K)', depends_on=deps,
+                         gates=['register to the crop (masks.py reg: unchanged_share >= 0.90 on a tight crop, residual <= 1 px)',
+                                'size vs the designer\'s spec cm +-5% (the clay box is at the spec size; refit in code only to shrink)',
+                                'RND2 0 outside the zone', 'pasted test (EDGE, SHADOW, SHARP 0.85-1.15, GRAIN 0.80-1.25, BLACK)', 'halo_scan (FB-R1): no rim, frame line or box edge at x1-x2',
+                                'shadow side as the frame', 'fidelity to the spec words: colour hex dE00 <= 5, shape, count (a pair = 2), the avoid list; no brand, no copied designer piece',
+                                'fixed furniture unchanged (occlude in code)', 'the site marks it "כמו בחדר, בקרוב": not sold, no price, no cart (FB145 (1))'],
+                         wheel_step=dict(kind='default', slot=slot, product=None, crop=crop, refs=[], aspect='16:9', placeholder='FB145',
+                                         zone={'boxes': [[round(p['_px'][0] - 20), round(p['_px'][1] - 20), round(p['_px'][2] + 20), round(p['_px'][3] + 20)]]}),
+                         why_provider='Gemini nano-banana-2 2K crop edit, text only (the FB128/FB130 chain; no reference image: the item has no SKU, FB145)',
+                         _order=rk + (0, fo, len(self.jobs)))
+                self.jobs.append(j)
+                self.fb145['placeholder'].append(dict(style=style, room=room, frame=frame, slot=slot, job=jid))
+                prev = jid
+                fr['jobs'] += 1
+                continue
             f = facts_for(p['card_id'], p.get('option'), slot)
             if not f:
                 self.blk['product'][(style, room, slot, 'default (card file missing)')] += 1
+                self.rblk[(style, room)].append((frame, slot, 'default card file missing'))
                 continue
             if is_print(slot, f):
                 self.blk['prints'][(style, room, slot)] += 1
@@ -926,11 +1097,14 @@ class Builder:
             if f67:  # FB67: a default print card whose designs left the slot (or stay only as no_render)
                 self.fb67_out.append(dict(f67, role='default'))
                 self.blk['product'][(style, room, slot, 'default (FB67: ' + f67['why'][:60] + ')')] += 1
+                self.rblk[(style, room)].append((frame, slot, 'FB67: the default print left the slot'))
                 continue
             held = HELD.get((style, frame, slot))
             if held:
                 self.blk['held'].append(dict(style=style, frame=frame, slot=slot, why=held, card=DEFAULT_CARD.get((style, room, slot)),
                                               **({'depends_on': [JUG_JOB]} if DEFAULT_CARD.get((style, room, slot)) in JUG_CARDS else {})))
+                if not held.startswith('out of both frames'):
+                    self.rblk[(style, room)].append((frame, slot, 'held: ' + held[:90]))
                 continue
             if pub_slot(pub, slot):  # in the tour already (whatever the by_style rule says now)
                 defaults[slot] = (dict(p, card_id=pub_slot(pub, slot)[0]) if pub_slot(pub, slot)[0] in cards() else p,
@@ -951,6 +1125,8 @@ class Builder:
             elif bsb:
                 self.blk['product'][(style, room, slot, 'default: ' + bsb)] += 1
                 self.blk['product_jobs'][(style, room, slot)] += 3
+                if not bsb.startswith('not in this style'):
+                    self.rblk[(style, room)].append((frame, slot, 'default: ' + bsb[:90]))
                 continue
             defaults[slot] = (p, f)
             if not f['size_cm']:
@@ -1007,7 +1183,7 @@ class Builder:
             self.jobs.append(j)
             prev = jid
             fr['jobs'] += 1
-        dflt_ids = [j['id'] for j in self.jobs if j.get('frame') == frame and j.get('style') == style and j['kind'] == 'default']
+        dflt_ids = [j['id'] for j in self.jobs if j.get('frame') == frame and j.get('style') == style and j['kind'] in ('default', 'placeholder')]
         # options: each wheel to 3 (default + 2); a published half wheel gets only what it lacks
         planned = {}
         for slot, (p, df) in defaults.items():
@@ -1616,18 +1792,22 @@ def summarise(jobs, M):
 PACKAGES = [10, 25, 50, 100]
 
 
-def packages(jobs):
+def packages(jobs, fixed=None):
     """cumulative in the run order: a package is the credit from zero; the jobs that fit, per provider.
-    A job whose dependency did not fit does not fit either."""
+    A job whose dependency did not fit does not fit either. fixed = {package usd: set of job ids} (the room-first membership,
+    rooms.room_first.at_2.package_<P>.job_ids_in_run_order) instead of the tier-order fill."""
     res = []
     for P_ in PACKAGES:
         spent, inn, by = 0.0, set(), defaultdict(lambda: dict(usd=0.0, calls=0, kinds=Counter(), rooms=Counter()))
         for j in jobs:
             if j['tier'] == 'a-conditional' or str(j.get('status') or '').startswith('done'):
                 continue  # a done job ($0 publish already made) is in no package
-            if any(d not in inn for d in j.get('depends_on') or [] if d):
+            if fixed is not None:
+                if j['id'] not in fixed[P_]:
+                    continue
+            elif any(d not in inn for d in j.get('depends_on') or [] if d):
                 continue
-            if spent + j['cost_with_retakes_usd'] > P_ + 1e-9:
+            elif spent + j['cost_with_retakes_usd'] > P_ + 1e-9:
                 continue
             spent += j['cost_with_retakes_usd']
             inn.add(j['id'])
@@ -1639,6 +1819,154 @@ def packages(jobs):
         res.append(dict(usd=P_, spent_with_retakes=round(spent, 2), jobs=len(inn), ids=sorted(inn),
                         per_provider={k: dict(usd=round(v['usd'], 2), calls=v['calls'], kinds=dict(v['kinds']), rooms=dict(v['rooms'])) for k, v in by.items()}))
     return res
+
+
+def room_plans(B, jobs):
+    """FB145: which rooms (style x room, all their frames) can be rendered whole now, what each costs at 2 and at 3 options, and a
+    room-first plan: greedy, the room with the least new spend first (its jobs and everything they depend on, less what is bought),
+    so a package finishes the most whole rooms per dollar. A room is ready when no frame of it lacks a plate or a clay and no default
+    of it waits on a product, a hold or a gap; omitted, waived and 'israel' slots do not count (FB145); FB43 rugs have no job here."""
+    byid = {j['id']: j for j in jobs}
+    live = [j for j in jobs if j['tier'] != 'a-conditional' and not str(j.get('status') or '').startswith('done')]
+    rooms = list(dict.fromkeys((f['style'], f['room']) for f in B.frames))
+
+    def deps(j):
+        return [d for d in (j.get('depends_on') or []) if d] + [i['produced_by'] for i in j.get('inputs') or [] if i.get('produced_by')]
+
+    def closure(ids):
+        out, st = set(), list(ids)
+        while st:
+            x = st.pop()
+            if x in out or x not in byid:
+                continue
+            out.add(x)
+            st += deps(byid[x])
+        return out
+
+    def cost(ids):
+        c = defaultdict(float)
+        for i in ids:
+            c[byid[i]['provider']] += byid[i]['cost_with_retakes_usd']
+        return {k: round(v, 2) for k, v in c.items() if v}, round(sum(c.values()), 2)
+
+    own = {lv: {r: {j['id'] for j in live if (j['style'], j['room']) == r and j['option_n'] <= lv} for r in rooms} for lv in (2, 3)}
+    frames = defaultdict(list)
+    for f in B.frames:
+        frames[(f['style'], f['room'])].append(f['frame'])
+    ready, blocked, nothing = [], [], []
+    for r in rooms:
+        why = B.rblk.get(r) or []
+        ph = sorted({x['slot'] for x in B.fb145['placeholder'] if (x['style'], x['room']) == r})
+        row = dict(style=r[0], room=r[1], frames=frames[r], placeholders_fb145=ph)
+        if why:
+            row['why'] = [dict(frame=a, slot=b, what=c) for a, b, c in why]
+            row['jobs_listed'] = len(own[3][r])
+            blocked.append(row)
+            continue
+        if not own[3][r]:
+            row['note'] = 'nothing left to render here (every default and option is published or out of the list)'
+            nothing.append(row)
+            continue
+        for lv in (2, 3):
+            cl = closure(own[lv][r])
+            by, tot = cost(cl)
+            row[f'at_{lv}'] = dict(usd=tot, per_provider=by, jobs=len(own[lv][r]), with_deps=len(cl),
+                                   kinds=dict(Counter(byid[i]['kind'] + ('' if byid[i]['option_n'] == 1 else f' o{byid[i]["option_n"]}') for i in own[lv][r])))
+        row['jobs_in_order'] = [j['id'] for j in jobs if j['id'] in own[3][r]]
+        ready.append(row)
+
+    run_rank = {}  # job id -> the room-first step (at 2 options) that buys it: a shared still runs with the first room that needs it
+
+    def plan(lv, cap=None):
+        bought, order, left = set(), [], [x for x in ready]
+        spent = defaultdict(float)
+        while left:
+            best = None
+            for x in left:
+                new = closure(own[lv][(x['style'], x['room'])]) - bought
+                by, tot = cost(new)
+                k = (tot, -len(own[lv][(x['style'], x['room'])]))
+                if best is None or k < best[0]:
+                    best = (k, x, new, by, tot)
+            _, x, new, by, tot = best
+            if cap is not None and sum(spent.values()) + tot > cap + 1e-9:
+                left.remove(x)
+                continue
+            bought |= new
+            if lv == 2 and cap is None:
+                for i in new:
+                    run_rank.setdefault(i, len(order) + 1)
+            for k, v in by.items():
+                spent[k] += v
+            order.append(dict(style=x['style'], room=x['room'], new_usd=tot, new_per_provider=by, cumulative_usd=round(sum(spent.values()), 2)))
+            left.remove(x)
+        return dict(rooms=len(order), usd=round(sum(spent.values()), 2), per_provider={k: round(v, 2) for k, v in spent.items()}, order=order,
+                    **({'job_ids_in_run_order': [j['id'] for j in jobs if j['id'] in bought]} if cap is not None else {}))
+
+    plans = {f'at_{lv}': dict(all=plan(lv), **{f'package_{P_}': plan(lv, P_) for P_ in PACKAGES}) for lv in (2, 3)}
+    # what the run-order packages (the list's own order) finish whole
+    whole = {}
+    for p in PACKAGES:
+        inn = {j['id'] for j in jobs if j.get('package_usd') is not None and j['package_usd'] <= p}
+        whole[p] = {f'at_{lv}': [f'{x["style"]}/{x["room"]}' for x in ready if own[lv][(x['style'], x['room'])] <= inn] for lv in (2, 3)}
+    top = plans['at_2']['all']['order'][:10]
+    return dict(rule='FB145 (2026-12-25): ready = every frame has its approved plate and clay, and every default is a job, a published layer or an FB145 '
+                     'placeholder; omitted, waived and israel slots do not block; FB43 rugs are not drawn by this list (blockers.placeholders_fb43)',
+                ready=ready, blocked=blocked, nothing_left=nothing, room_first=plans, run_order_packages_finish=whole,
+                top10_at_2_options=[dict(rank=i + 1, **x) for i, x in enumerate(top)], _run_rank=run_rank)
+
+
+ROUND_B_OPEN = {  # round-B rows ruled yes WITH an open condition: not decided here (2026-12-25), they wait in awaiting_decision
+    ('nordic', 'master', 'nightstand-tray'): 'A_defaults_14 A10 (yes, conditional): stock 2 units; no paid render before 10+ or a second seller, else the slot is dropped',
+    ('nordic', 'work', 'desk-tray'): 'A_defaults_14 A11 (option 2 only, stock as A10); the default is a by_style gap (BIB-FB91 (b))',
+    ('boho', 'kitchen', 'floor-vase'): 'B_conditional_9 B4 replaced_by (yes, conditional): the diameter from the supplier, else the photo ratio 21-22 after clay and the undersize rule',
+    ('boho', 'bath', 'toilet-brush'): 'B_conditional_9 B6 (yes, conditional): the holder material (plastic = the slot is dropped) and h 44.5 (+11%) clay check',
+    ('mediterranean', 'master', 'shelf-vase-left'): 'B_conditional_9 B7 (yes, conditional): d 15 against 18 (-17%, undersize clay) and the card leaves the sill-vase wheel first',
+}
+
+
+COORDINATOR_RULINGS = dict(  # the contradictions of the FB145 rebuild, ruled by the coordinator (2026-12-25); nothing here changes a binding document
+    date='2026-12-25',
+    house_plan='docs/house-plan.json stays unchanged (its fill rule against the FB145 placeholders: FB145 prevails, the plan text is not edited)',
+    mediterranean_entry_planter='stays not drawn: no mediterranean entry frame shows it (no H0; not visible in D0, HDx, HT, HC)',
+    japandi_entry_scroll='stays held (SRC_HELD B): the data/slots envelope and frame do not match the J3 scroll',
+    boho_master_floor_lamps='one job per frame where the clay shows the lamp (MB0 and MB1), as built',
+    towel_ladder='the 130-135 envelope (nordic, modern-country) is accepted')
+
+
+def awaiting_decision(B, rooms):
+    """2026-12-25 (coordinator): what still blocks a room after the round-B outright approvals went into data/selections; nothing here is
+    decided by the render-agent. One row per (room, slot): the frames, the kind of block and the ruling it waits on."""
+    rows = {}
+    for x in rooms['blocked']:
+        for w in x['why']:
+            k = (x['style'], x['room'], w['slot'])
+            r = rows.setdefault(k, dict(style=x['style'], room=x['room'], slot=w['slot'], frames=[], blocks=f"{x['style']}/{x['room']}", what=w['what']))
+            r['frames'].append(w['frame'])
+    out = []
+    for k, r in rows.items():
+        w = r['what']
+        if k in ROUND_B_OPEN:
+            r['kind'], r['waits_on'] = 'round B conditional', FB145_RULINGS + ' ' + ROUND_B_OPEN[k]
+        elif w.startswith('held'):
+            r['kind'], r['waits_on'] = 'held', w
+        elif 'gap in data/slots by_style' in w:
+            r['kind'], r['waits_on'] = 'by_style gap', w
+            pk_ = ((P_SEL(k[0], k[1])[0].get(k[2]) or {}).get('picks') or [{}])[0]
+            if str(pk_.get('ruling') or '').startswith(FB145_RULINGS):
+                r['waits_on'] += ('; the round-B card ' + pk_['card_id'] + ' (SKU ' + str(pk_.get('sku')) + ') is the default in data/selections since '
+                                  '2026-12-25, but data/slots by_style still names a gap: a binding-document change, not made here')
+        else:
+            held = next((h for h in SRC_HELD if h[1] == k[0] and k[1] in h[2] and h[3] == k[2]), None)
+            if held:
+                r['kind'], r['waits_on'] = 'SRC_HELD', f'{rpath(held[0])}: {held[6]}'
+            else:
+                r['kind'], r['waits_on'] = 'no product', 'no approved sold product and no round-B ruling that fills the default'
+        out.append(r)
+    out.sort(key=lambda r: (r['style'], r['room'], r['slot']))
+    return dict(rule='2026-12-25: only the round-B outright approvals (' + FB145_RULINGS + ' A_defaults_14: A1, A2, A3, A5, A6 replaced_by, A7, A9) went '
+                     'into data/selections; every row here is undecided (held, SRC_HELD, a certificate, a by_style gap or a conditional ruling)',
+                rooms_blocked=len(rooms['blocked']), items=out)
 
 
 def export(argv):
@@ -1720,16 +2048,30 @@ def main(argv=None):
         return export(argv[1:])
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=R('status', f'run-list-{DATE}.json'))
+    ap.add_argument('--order', choices=['room-first', 'tiers'], default='room-first',
+                    help="which order the packages (jobs[].package_usd, packages) follow: room-first at 2 options (default, 2026-12-25) "
+                         "or the old tier order; both are written (package_usd_room_first, package_usd_tiers, packages_room_first, packages_tiers)")
     a = ap.parse_args(argv)
     M = measured()
     B = Builder()
     jobs = B.build()
     totals = summarise(jobs, M)
-    pk = packages(jobs)
+    pk_t = packages(jobs)
     for j in jobs:
-        j['package_usd'] = next((p['usd'] for p in pk if j['id'] in set(p['ids'])), None)
-    for p in pk:
+        j['package_usd'] = j['package_usd_tiers'] = next((p['usd'] for p in pk_t if j['id'] in set(p['ids'])), None)
+    rooms = room_plans(B, jobs)
+    rf = rooms['room_first']['at_2']
+    fixed = {P_: set(rf[f'package_{P_}']['job_ids_in_run_order']) for P_ in PACKAGES}
+    rank = rooms.pop('_run_rank')
+    pk_r = packages(jobs, fixed)
+    for j in jobs:
+        j['package_usd_room_first'] = next((p['usd'] for p in pk_r if j['id'] in set(p['ids'])), None)
+        j['room_first_rank'] = rank.get(j['id'])  # the step of rooms.room_first.at_2.all.order that buys it (None: no ready room needs it)
+        j['package_usd'] = j['package_usd_room_first'] if a.order == 'room-first' else j['package_usd_tiers']
+    for p in pk_t + pk_r:
         p.pop('ids')
+    pk = pk_r if a.order == 'room-first' else pk_t
+    awaiting = awaiting_decision(B, rooms)
     # blockers
     prod_slots = Counter()
     for (st, rm, sl, what), n in B.blk['product'].items():
@@ -1760,6 +2102,15 @@ def main(argv=None):
         no_card_dimensions=[dict(style=k[0], room=k[1], slot=k[2], card=k[3]) for k in B.blk['nodims']],
         prints_pr1=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['prints']],
         placeholders_fb43=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['placeholder']],
+        placeholders_fb145=dict(how=FB145 + ' (1): drawn as in the room from the designer\'s words (data/selections placeholder, rule FB145), not sold; one text-only edit per frame (kind placeholder)',
+                                jobs=B.fb145['placeholder'],
+                                slots=sorted({(x['style'], x['room'], x['slot']) for x in B.fb145['placeholder']})),
+        omitted_fb145=dict(how=FB145 + ' (2): the 27 omit slots of ' + FB145_RULINGS + ' round B leave the frames (data/slots by_style frames [])',
+                           frames=[dict(style=k[0], room=k[1], slot=k[2], frames=v) for k, v in sorted(B.fb145['omitted'].items())]),
+        waived_fb145=dict(how=FB145 + ' (2): defined, no product, not drawn, until the owner decides (D_waived_27_confirmed + E door-mat)',
+                          slots=[dict(style=k[0], room=k[1], slot=k[2], in_frames=B.fb145['waived'].get(k, 0)) for k in sorted(FB145_WAIVED)]),
+        israel_open=dict(how=FB145_RULINGS + ' C_not_found_46.israel: waits for a sold product; does not block a render',
+                         slots=[dict(style=k[0], room=k[1], slot=k[2], blocks=v, in_frames=B.fb145['israel'].get(k, 0)) for k, v in sorted(FB145_ISRAEL.items())]),
         held=B.blk['held'] + getattr(B, 'a2_held', []) + [
             dict(style=st, frame=fr_['frame'], slot=sl, card=card, role=role, ruling=rpath(n), why=('DYR-A2' if str(n).startswith('A2 ') else 'FB67' if str(n).startswith('FB67 ') else 'SRC-LAST') + (', ruled: ' if str(n).startswith('FB67 ') else ', ruled yes; open: ') + why)
             for (n, st, rooms, sl, card, role, why) in SRC_HELD for rm in rooms for fr_ in B.frames if fr_['style'] == st and fr_['room'] == rm],
@@ -1783,7 +2134,7 @@ def main(argv=None):
         if ws_:
             ws_['refs'] = [B.rid2reg.get(r, r) for r in ws_['refs']]
     doc = dict(
-        id=f'run-list-{DATE}', date=DATE, by='render-agent (FB132)', status='PREPARATION ONLY: not an approval to spend (FB132). No call was made to build it.',
+        id=f'run-list-{DATE}', date=DATE, by='render-agent (FB132; rebuilt 2026-12-25 for FB145)', status='PREPARATION ONLY: not an approval to spend (FB132). No call was made to build it.',
         rule='FB132 (docs/studio-rules.md): the jobs in order, one list, the full prompt and the cost per job, Gemini and Seedream separately; on credit day only run.',
         generator='scripts/render/run_list.py (HD_SCRATCH=<scratch>/hd python3 scripts/render/run_list.py)',
         dry_run='python3 scripts/render/gemini_run.py runlist --package 25 (and seedream_run.py runlist --package 25): no network, checks inputs and placeholders',
@@ -1796,7 +2147,11 @@ def main(argv=None):
             code=dict(provider='code', why='cut, shadow, light, recolour, RND2, halo_scan: $0')),
         measured=M, refresh=dict(done_from_manifests=len(B.done), done=B.done,
                                  note='the registry statuses are stale; a slot/product already in a published manifest-wheels of its frame is done and not in the list'),
-        frames=B.frames, totals=totals, packages=pk, blockers=blockers,
+        frames=B.frames, totals=totals, order=a.order,
+        order_note=('packages and jobs[].package_usd follow ' + ('the room-first order at 2 options (rooms.room_first.at_2; a job of a room not yet '
+                    'ready has no package); runners: --order room-first (default) or --order tiers' if a.order == 'room-first' else 'the old tier order (--order tiers)')),
+        packages=pk, packages_room_first=pk_r, packages_tiers=pk_t, rooms=rooms, awaiting_decision=awaiting,
+        coordinator_rulings=COORDINATOR_RULINGS, blockers=blockers,
         counts=dict(jobs=len(jobs), by_provider=dict(Counter(j['provider'] for j in jobs)), by_kind=dict(Counter(j['kind'] for j in jobs)), by_tier=dict(Counter(j['tier'] for j in jobs))),
         jobs=jobs)
     with open(a.out, 'w', encoding='utf-8') as f:

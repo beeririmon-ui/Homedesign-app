@@ -1115,12 +1115,15 @@ def build_styles(g):
     miss_default = {(x['style'], JOB_ROOM[x['room']], x['slot']) for x in rl['blockers']['missing_product']['per_room_slot'] if x['what'].startswith('default')}
     prints = {(x['style'], JOB_ROOM[x['room']], x['slot']) for x in rl['blockers']['prints_pr1']}
     soon = {(x['style'], JOB_ROOM[x['room']], x['slot']) for x in rl['blockers']['placeholders_fb43']}
+    soon145 = {(x['style'], JOB_ROOM[x['room']], x['slot']) for x in (rl['blockers'].get('placeholders_fb145') or {}).get('jobs') or []}
+    soon |= soon145
+    g.soon145 = soon145
     held = collections.defaultdict(list)
     for x in rl['blockers']['held']:
         held[(x['style'], x['frame'], x['slot'])].append(x)
     rjobs = collections.defaultdict(list)
     for j in rl['jobs']:
-        if j['kind'] in ('default', 'option', 'recolour', 'fix-default', 'fix-option', 'publish', 'fix-code'):
+        if j['kind'] in ('default', 'placeholder', 'option', 'recolour', 'fix-default', 'fix-option', 'publish', 'fix-code'):
             rjobs[(j['style'], j['frame'], j['slot'], j['option_n'])].append(j)
     g.rl = rl
     g.stills_by_card = collections.defaultdict(list)
@@ -1243,7 +1246,8 @@ def one_frame(g, style, room, fid, state, src, jobs, miss_default, prints, soon,
         if (style, room, slot) in prints or re.match(r'(framed-art|framed-prints|gallery-art)(-\d+)?$', slot):
             s['print'] = 'PR1 / FB67: a print is set in code'
         if (style, room, slot) in soon:
-            s['placeholder'] = 'FB43: coming soon, no card'
+            s['placeholder'] = ('FB145: as in the room, coming soon ("כמו בחדר, בקרוב"), not sold, no card' if (style, room, slot) in getattr(g, 'soon145', set())
+                                else 'FB43: coming soon, no card')
         if not n_live and not dj and not (s.get('held') or s.get('print') or s.get('placeholder')):
             if not no_default:
                 s['off'] = f'{RUN_LIST} has no job and no gap for it here: its clay of the frame does not show the slot'

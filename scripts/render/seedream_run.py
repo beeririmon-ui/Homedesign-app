@@ -5,7 +5,7 @@ usage:
   python3 scripts/render/seedream_run.py run --id <job id> --prompt-file <txt> --image <png> [--image <png> ...]
         --out <png> [--model dola-seedream-5-0-pro-260628] [--size 2816x1584] [--seed N] --cap-usd 1.0
 
-  python3 scripts/render/seedream_run.py runlist [--file status/run-list-2026-12-23.json] [--package 25]
+  python3 scripts/render/seedream_run.py runlist [--file status/run-list-2026-12-23.json] [--package 25] [--order room-first|tiers]
         FB132 dry run of the Seedream jobs of the run list: no key, no network, nothing written.
   run ... --dry-run   checks the prompt file, the images and the price, and prints the request shape; no key, no network.
 
@@ -130,7 +130,12 @@ def check_job(prompt, images, size):
 
 def cmd_runlist(a):
     doc = json.load(open(a.file))
-    jobs = [j for j in doc['jobs'] if j.get('package_usd') is not None and j['package_usd'] <= float(a.package)]
+    key = 'package_usd_tiers' if getattr(a, 'order', 'room-first') == 'tiers' else 'package_usd_room_first'
+    key = key if any(key in j for j in doc['jobs']) else 'package_usd'  # an older run list: its own package_usd
+    jobs = [j for j in doc['jobs'] if j.get(key) is not None and j[key] <= float(a.package)]
+    if key == 'package_usd_room_first':  # room by room (rooms.room_first.at_2), each room in the list order
+        pos = {j['id']: n for n, j in enumerate(doc['jobs'])}
+        jobs.sort(key=lambda j: (j.get('room_first_rank') or 10 ** 6, pos[j['id']]))
     known = {j['id'] for j in jobs}
     n, fails = 0, []
     from registry_gate import Gate  # REG1: no superseded or rejected picture is ever fed to a paid call
@@ -154,7 +159,7 @@ def cmd_runlist(a):
             why.append('unknown model')
         if why:
             fails.append((j['id'], why))
-    print(f'SEEDREAM RUNLIST DRY-RUN (packages up to ${a.package}): {n} jobs checked, {n - len(fails)} pass, {len(fails)} fail; no key, no network, nothing written')
+    print(f'SEEDREAM RUNLIST DRY-RUN ({key}, packages up to ${a.package}): {n} jobs checked, {n - len(fails)} pass, {len(fails)} fail; no key, no network, nothing written')
     for jid, why in fails[:40]:
         print('  FAIL', jid, '|', '; '.join(why))
     return 1 if fails else 0
@@ -224,6 +229,7 @@ def main():
     rl = sub.add_parser('runlist')
     rl.add_argument('--file', default=os.path.join(ROOT, 'status', 'run-list-2026-12-23.json'))
     rl.add_argument('--package', default='25')
+    rl.add_argument('--order', default='room-first', choices=['room-first', 'tiers'], help='room-first at 2 options (default) or the old tier order')
     a = ap.parse_args()
     if a.cmd == 'runlist':
         return cmd_runlist(a)

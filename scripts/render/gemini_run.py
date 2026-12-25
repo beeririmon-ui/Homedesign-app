@@ -6,7 +6,7 @@ usage:
   python3 scripts/render/gemini_run.py mark <id> done --output <path> [--note ..]   a code job (clay, split, print) or a var2 row is done
   python3 scripts/render/gemini_run.py need <id>         run a conditional group edit (the hero gate failed for its group)
   python3 scripts/render/gemini_run.py preview <id>      the request body of one job, images replaced by their paths (no network)
-  python3 scripts/render/gemini_run.py runlist [--file status/run-list-2026-12-23.json] [--package 25] [--provider gemini]
+  python3 scripts/render/gemini_run.py runlist [--file status/run-list-2026-12-23.json] [--package 25] [--provider gemini] [--order room-first|tiers]
         FB132 dry run of the run list: no network, no key, nothing written. For every job of the packages up to --package:
         each input file exists (or is made by an earlier job inside the same packages), the prompt is filled (no {placeholder},
         no non-English text, no 'None'), and the request body builds for the config model and size. Exit 1 if any job fails.
@@ -545,7 +545,12 @@ def runlist(a):
     doc = C.load(a.file)
     jobs = doc['jobs']
     upto = float(a.package)
-    inpk = [j for j in jobs if j.get('package_usd') is not None and j['package_usd'] <= upto]
+    key = 'package_usd_tiers' if getattr(a, 'order', 'room-first') == 'tiers' else 'package_usd_room_first'
+    key = key if any(key in j for j in jobs) else 'package_usd'  # an older run list: its own package_usd
+    inpk = [j for j in jobs if j.get(key) is not None and j[key] <= upto]
+    if key == 'package_usd_room_first':  # run room by room (rooms.room_first.at_2), each room in the list order
+        pos = {j['id']: n for n, j in enumerate(jobs)}
+        jobs = sorted(jobs, key=lambda j: (j.get('room_first_rank') or 10 ** 6, pos[j['id']]))
     known, seen = {j['id'] for j in inpk}, set()
     done = {(d['style'], d['frame'], d['slot']) for d in (doc.get('refresh') or {}).get('done') or []}
     res, fails = [], []
@@ -599,7 +604,7 @@ def runlist(a):
         res.append(j['id'])
         if why:
             fails.append((j['id'], why))
-    print(f"RUNLIST DRY-RUN ({a.provider}, packages up to ${upto:g}): {len(res)} jobs checked, {len(res) - len(fails)} pass, {len(fails)} fail; no network, nothing written")
+    print(f"RUNLIST DRY-RUN ({a.provider}, {key}, packages up to ${upto:g}): {len(res)} jobs checked, {len(res) - len(fails)} pass, {len(fails)} fail; no network, nothing written")
     for jid, why in fails[:40]:
         print('  FAIL', jid, '|', '; '.join(why))
     return 1 if fails else 0
@@ -631,6 +636,7 @@ def main(argv=None):
     ap.add_argument('--file', default=C.rp('status', 'run-list-2026-12-23.json'), help='runlist: the run list')
     ap.add_argument('--package', default='25', help='runlist: the packages up to this many USD (10, 25, 50, 100)')
     ap.add_argument('--provider', default='gemini', help='runlist: gemini | code')
+    ap.add_argument('--order', default='room-first', choices=['room-first', 'tiers'], help='runlist: room-first at 2 options (default) or the old tier order')
     ap.add_argument('--note', default='')
     a = ap.parse_args(argv)
     if a.cmd == 'run':
