@@ -1,0 +1,617 @@
+{
+ "id": "nordic-hall-H0-wheels-fb148",
+ "frame": "H0",
+ "room": "hall",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/hall-prep/plate-nordic-hall-H0-e1.jpg",
+ "created": "2026-12-25T17:39:20+00:00",
+ "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
+ "previous": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-H0.json",
+ "layers": [
+  {
+   "slot": "bench-cushion",
+   "product": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5",
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-nordic-hall-H0-x-bench-cushion",
+   "step": "x-bench-cushion",
+   "layer": "layers/H0/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5.png",
+   "shadow": "shadows/H0/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.267,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 71492,
+   "alpha_255_px": 64233,
+   "shadow_px": 27700,
+   "bbox_px": [
+    0,
+    1187,
+    676,
+    1401
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 65,
+    "median_residual_px": 0.372,
+    "unchanged_share": 0.945,
+    "affine": [
+     [
+      1.00027,
+      0.00028,
+      -0.19504
+     ],
+     [
+      0.00043,
+      0.99135,
+      2.29597
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-hall-H0-x-bench-cushion.json",
+   "z": 10,
+   "shadow_z": 9,
+   "default": true
+  },
+  {
+   "slot": "bench-throw",
+   "product": "bench-throw-cj-cotton-waffle-blanket-150x200",
+   "z": 20,
+   "shadow_z": 19,
+   "source": "published",
+   "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-H0.json",
+   "layer": "layers/H0/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200.png",
+   "shadow": "shadows/H0/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200.png"
+  },
+  {
+   "slot": "key-tray",
+   "product": "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621",
+   "z": 30,
+   "shadow_z": 29,
+   "source": "published",
+   "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-H0.json",
+   "layer": "layers/H0/key-tray/key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621.png",
+   "shadow": "shadows/H0/key-tray/key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621.png"
+  },
+  {
+   "slot": "storage-boxes",
+   "product": "storage-boxes-cj-cotton-rope-lidded-basket-46x36-white",
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-nordic-hall-H0-x-storage-boxes",
+   "step": "x-storage-boxes",
+   "layer": "layers/H0/storage-boxes/storage-boxes-cj-cotton-rope-lidded-basket-46x36-white.png",
+   "shadow": "shadows/H0/storage-boxes/storage-boxes-cj-cotton-rope-lidded-basket-46x36-white.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.47,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.529,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 66807,
+   "alpha_255_px": 61630,
+   "shadow_px": 25150,
+   "bbox_px": [
+    1806,
+    1212,
+    2108,
+    1501
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 54,
+    "median_residual_px": 0.306,
+    "unchanged_share": 0.9632,
+    "affine": [
+     [
+      1.00005,
+      -0.00025,
+      0.02353
+     ],
+     [
+      0.00011,
+      0.99222,
+      1.96396
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-hall-H0-x-storage-boxes.json",
+   "z": 40,
+   "shadow_z": 39,
+   "default": true
+  },
+  {
+   "slot": "wall-hooks",
+   "product": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+   "z": 50,
+   "shadow_z": 49,
+   "source": "published",
+   "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-H0.json",
+   "layer": "layers/H0/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.png",
+   "shadow": "shadows/H0/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.png"
+  },
+  {
+   "slot": "wall-sconce",
+   "product": "wall-sconce-cj-white-fabric-cube-15-hall",
+   "card": "data/products/entrance/wall-sconce/wall-sconce-cj-white-fabric-cube-15-hall.json",
+   "option": null,
+   "run_list_id": "RL-nordic-hall-H0-d-wall-sconce",
+   "step": "d-wall-sconce",
+   "layer": "layers/H0/wall-sconce/wall-sconce-cj-white-fabric-cube-15-hall.png",
+   "shadow": "shadows/H0/wall-sconce/wall-sconce-cj-white-fabric-cube-15-hall.png",
+   "light": "light/H0/wall-sconce/wall-sconce-cj-white-fabric-cube-15-hall.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.28,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 16108,
+   "alpha_255_px": 13773,
+   "shadow_px": 12464,
+   "bbox_px": [
+    249,
+    149,
+    378,
+    278
+   ],
+   "registration": {
+    "method": "ecc-affine",
+    "inliers": 38,
+    "median_residual_px": 0.436,
+    "unchanged_share": 0.181,
+    "affine": [
+     [
+      0.9778500199317932,
+      0.000590000010561198,
+      15.660719871520996
+     ],
+     [
+      0.004769999999552965,
+      1.006410002708435,
+      -5.0016398429870605
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-hall-H0-d-wall-sconce.json",
+   "z": 60,
+   "shadow_z": 59,
+   "default": true
+  },
+  {
+   "slot": "basket",
+   "product": "basket-cj-jute-cotton-rope-cylinder-30-hall",
+   "card": "data/products/entrance/basket/basket-cj-jute-cotton-rope-cylinder-30-hall.json",
+   "option": {
+    "color": "cotton-white",
+    "size": "d26-h20"
+   },
+   "run_list_id": "RL-nordic-hall-H0-d-basket",
+   "step": "d-basket",
+   "layer": "layers/H0/basket/basket-cj-jute-cotton-rope-cylinder-30-hall.png",
+   "shadow": "shadows/H0/basket/basket-cj-jute-cotton-rope-cylinder-30-hall.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.514,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.286,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 33128,
+   "alpha_255_px": 28716,
+   "shadow_px": 16237,
+   "bbox_px": [
+    374,
+    1295,
+    562,
+    1515
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 131,
+    "median_residual_px": 0.297,
+    "unchanged_share": 0.9851,
+    "affine": [
+     [
+      0.99975,
+      -0.00056,
+      0.25441
+     ],
+     [
+      1e-05,
+      0.99261,
+      1.87994
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-hall-H0-d-basket.json",
+   "z": 70,
+   "shadow_z": 69,
+   "default": true
+  },
+  {
+   "slot": "table-lamp",
+   "product": null,
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-nordic-hall-H0-p-table-lamp",
+   "step": "p-table-lamp",
+   "placeholder": {
+    "rule": "FB145",
+    "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+   },
+   "layer": "layers/H0/table-lamp/fixed-table-lamp.png",
+   "shadow": "shadows/H0/table-lamp/fixed-table-lamp.png",
+   "light": "light/H0/table-lamp/fixed-table-lamp.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.303,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.272,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 46862,
+   "alpha_255_px": 41212,
+   "shadow_px": 19234,
+   "bbox_px": [
+    1607,
+    675,
+    1803,
+    1004
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 153,
+    "median_residual_px": 0.422,
+    "unchanged_share": 0.7958,
+    "affine": [
+     [
+      0.99989,
+      -0.00012,
+      0.06288
+     ],
+     [
+      -0.00011,
+      0.99249,
+      3.68863
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-hall-H0-p-table-lamp.json",
+   "z": 80,
+   "shadow_z": 79,
+   "default": true
+  }
+ ],
+ "wheels": {
+  "bench-cushion": [
+   {
+    "slot": "bench-cushion",
+    "product": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5",
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-nordic-hall-H0-x-bench-cushion",
+    "step": "x-bench-cushion",
+    "layer": "layers/H0/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5.png",
+    "shadow": "shadows/H0/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.267,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 71492,
+    "alpha_255_px": 64233,
+    "shadow_px": 27700,
+    "bbox_px": [
+     0,
+     1187,
+     676,
+     1401
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 65,
+     "median_residual_px": 0.372,
+     "unchanged_share": 0.945,
+     "affine": [
+      [
+       1.00027,
+       0.00028,
+       -0.19504
+      ],
+      [
+       0.00043,
+       0.99135,
+       2.29597
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-hall-H0-x-bench-cushion.json",
+    "z": 10,
+    "shadow_z": 9,
+    "default": true
+   }
+  ],
+  "storage-boxes": [
+   {
+    "slot": "storage-boxes",
+    "product": "storage-boxes-cj-cotton-rope-lidded-basket-46x36-white",
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-nordic-hall-H0-x-storage-boxes",
+    "step": "x-storage-boxes",
+    "layer": "layers/H0/storage-boxes/storage-boxes-cj-cotton-rope-lidded-basket-46x36-white.png",
+    "shadow": "shadows/H0/storage-boxes/storage-boxes-cj-cotton-rope-lidded-basket-46x36-white.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.47,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.529,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 66807,
+    "alpha_255_px": 61630,
+    "shadow_px": 25150,
+    "bbox_px": [
+     1806,
+     1212,
+     2108,
+     1501
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 54,
+     "median_residual_px": 0.306,
+     "unchanged_share": 0.9632,
+     "affine": [
+      [
+       1.00005,
+       -0.00025,
+       0.02353
+      ],
+      [
+       0.00011,
+       0.99222,
+       1.96396
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-hall-H0-x-storage-boxes.json",
+    "z": 40,
+    "shadow_z": 39,
+    "default": true
+   }
+  ],
+  "wall-sconce": [
+   {
+    "slot": "wall-sconce",
+    "product": "wall-sconce-cj-white-fabric-cube-15-hall",
+    "card": "data/products/entrance/wall-sconce/wall-sconce-cj-white-fabric-cube-15-hall.json",
+    "option": null,
+    "run_list_id": "RL-nordic-hall-H0-d-wall-sconce",
+    "step": "d-wall-sconce",
+    "layer": "layers/H0/wall-sconce/wall-sconce-cj-white-fabric-cube-15-hall.png",
+    "shadow": "shadows/H0/wall-sconce/wall-sconce-cj-white-fabric-cube-15-hall.png",
+    "light": "light/H0/wall-sconce/wall-sconce-cj-white-fabric-cube-15-hall.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.28,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 16108,
+    "alpha_255_px": 13773,
+    "shadow_px": 12464,
+    "bbox_px": [
+     249,
+     149,
+     378,
+     278
+    ],
+    "registration": {
+     "method": "ecc-affine",
+     "inliers": 38,
+     "median_residual_px": 0.436,
+     "unchanged_share": 0.181,
+     "affine": [
+      [
+       0.9778500199317932,
+       0.000590000010561198,
+       15.660719871520996
+      ],
+      [
+       0.004769999999552965,
+       1.006410002708435,
+       -5.0016398429870605
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-hall-H0-d-wall-sconce.json",
+    "z": 60,
+    "shadow_z": 59,
+    "default": true
+   }
+  ],
+  "basket": [
+   {
+    "slot": "basket",
+    "product": "basket-cj-jute-cotton-rope-cylinder-30-hall",
+    "card": "data/products/entrance/basket/basket-cj-jute-cotton-rope-cylinder-30-hall.json",
+    "option": {
+     "color": "cotton-white",
+     "size": "d26-h20"
+    },
+    "run_list_id": "RL-nordic-hall-H0-d-basket",
+    "step": "d-basket",
+    "layer": "layers/H0/basket/basket-cj-jute-cotton-rope-cylinder-30-hall.png",
+    "shadow": "shadows/H0/basket/basket-cj-jute-cotton-rope-cylinder-30-hall.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.514,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.286,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 33128,
+    "alpha_255_px": 28716,
+    "shadow_px": 16237,
+    "bbox_px": [
+     374,
+     1295,
+     562,
+     1515
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 131,
+     "median_residual_px": 0.297,
+     "unchanged_share": 0.9851,
+     "affine": [
+      [
+       0.99975,
+       -0.00056,
+       0.25441
+      ],
+      [
+       1e-05,
+       0.99261,
+       1.87994
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-hall-H0-d-basket.json",
+    "z": 70,
+    "shadow_z": 69,
+    "default": true
+   }
+  ],
+  "table-lamp": [
+   {
+    "slot": "table-lamp",
+    "product": null,
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-nordic-hall-H0-p-table-lamp",
+    "step": "p-table-lamp",
+    "placeholder": {
+     "rule": "FB145",
+     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+    },
+    "layer": "layers/H0/table-lamp/fixed-table-lamp.png",
+    "shadow": "shadows/H0/table-lamp/fixed-table-lamp.png",
+    "light": "light/H0/table-lamp/fixed-table-lamp.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.303,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.272,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 46862,
+    "alpha_255_px": 41212,
+    "shadow_px": 19234,
+    "bbox_px": [
+     1607,
+     675,
+     1803,
+     1004
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 153,
+     "median_residual_px": 0.422,
+     "unchanged_share": 0.7958,
+     "affine": [
+      [
+       0.99989,
+       -0.00012,
+       0.06288
+      ],
+      [
+       -0.00011,
+       0.99249,
+       3.68863
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-hall-H0-p-table-lamp.json",
+    "z": 80,
+    "shadow_z": 79,
+    "default": true
+   }
+  ]
+ },
+ "missing": [
+  {
+   "id": "RL-nordic-hall-H0-d-console-vessel",
+   "slot": "console-vessel",
+   "kind": "default",
+   "why": "RL-nordic-hall-H0-d-console-vessel waits on the Seedream still RL-still-nordic-hall-studio-still-console-vessel-1"
+  },
+  {
+   "id": "RL-nordic-hall-H0-d-umbrella-stand",
+   "slot": "umbrella-stand",
+   "kind": "default",
+   "why": "RL-nordic-hall-H0-d-umbrella-stand waits on the Seedream still RL-still-nordic-hall-studio-still-umbrella-stand-1"
+  },
+  {
+   "id": "RL-nordic-hall-H0-o2-bench-cushion",
+   "slot": "bench-cushion",
+   "kind": "option",
+   "why": "RL-nordic-hall-H0-o2-bench-cushion waits on the Seedream still RL-still-nordic-hall-studio-still-bench-cushion-2"
+  },
+  {
+   "id": "RL-nordic-hall-H0-o2-console-vessel",
+   "slot": "console-vessel",
+   "kind": "option",
+   "why": "RL-nordic-hall-H0-o2-console-vessel waits on the Seedream still RL-still-nordic-hall-studio-still-console-vessel-2"
+  }
+ ]
+}
