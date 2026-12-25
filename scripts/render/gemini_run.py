@@ -638,13 +638,19 @@ def main(argv=None):
     ap.add_argument('--provider', default='gemini', help='runlist: gemini | code')
     ap.add_argument('--order', default='room-first', choices=['room-first', 'tiers'], help='runlist: room-first at 2 options (default) or the old tier order')
     ap.add_argument('--note', default='')
+    ap.add_argument('--approval', default='', help='runlist --live only: FB148')
+    ap.add_argument('--prompt-add', default='', help='runlist --live only: one corrective sentence of a retake')
     a = ap.parse_args(argv)
     if a.cmd == 'run':
         return run(a)
     if a.cmd == 'runlist':
         if a.live:
-            print('refused: runlist is a dry run only (FB132: preparation is not an approval to spend)')
-            return 2
+            if a.approval != 'FB148' or a.cap_usd <= 0:
+                print('refused: runlist is a dry run only (FB132: preparation is not an approval to spend); the one exception is '
+                      '--approval FB148 with --cap-usd (fb148_run.py: the 13 ready rooms only)')
+                return 2
+            import fb148_run
+            return fb148_run.live(a)
         return runlist(a)
     L = Ledger(a.ledger)
     if a.cmd == 'mark':

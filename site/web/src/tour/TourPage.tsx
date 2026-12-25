@@ -49,10 +49,8 @@ import {
   isEmptyRoom,
   framesOf,
   groupOf,
-  roomCount,
   roomHeld,
-  roomSoon,
-  roomUnsold,
+  roomSold,
   saleLine,
   saleOf,
   setRoom,
@@ -461,13 +459,13 @@ function wheelHouse(s: TourSlot, leave?: Leave, openSheet?: OpenSheet): House {
       const page = o.product_id && product(o.product_id) ? productHref(o.product_id, skuOf(tour.room, s.id, pos)) : null;
       // MOCK22 (FB59): the option's own placeholder line (W0's retailers' rugs), else its slot's
       const sale = saleOf(s, o);
-      // FB45 (FB43): a placeholder of the studio's: "בקרוב, ממבחר החנויות השותפות", no price, no cart, and its own page
+      // FB45 (FB43): a placeholder of the studio's: "כמו בחדר, בקרוב", no price, no cart, and its own page
       if (sale?.state === 'soon')
         return (
           <div class="tour-info tour-held" key={pos} data-sale="soon">
             <p class="specs">
               <span class="held">{sale.label_he}</span>
-              <span class="small">{sale.why_he}</span>
+              {sale.why_he ? <span class="small">{sale.why_he}</span> : null}
               <a href={`/soon/${tour.room}/${s.id}/${pos}/`} onClick={() => leave?.(pos, null)}>
                 לעמוד המוצר
               </a>
@@ -2313,7 +2311,7 @@ export function TourPage() {
         if (due) await opening(e, m, id, !empty, fromDoor ? 'door' : inRoom ? 'frame' : 'menu');
         ui.count(items().length, true);
         atRest(e);
-        announce(inRoom && tour.frame_he ? `${ROOM_HE[id]}, ${tour.frame_he}` : `${ROOM_HE[id]}, ${roomCount(groupOf(id)).total} מוצרים למכירה בחדר`);
+        announce(inRoom && tour.frame_he ? `${ROOM_HE[id]}, ${tour.frame_he}` : `${ROOM_HE[id]}, ${roomSold(groupOf(id))} מוצרים למכירה בחדר`);
         // the frame control keeps the focus where it was (the visitor may switch back); a room's button gives it to the title
         if (!inRoom) title.current?.focus({ preventScroll: true });
       },
@@ -2733,7 +2731,7 @@ export function TourPage() {
           if (openIt) await opening(e, m, dest, !landEmpty, via);
           ui.count(items().length, true);
           atRest(e);
-          announce(`${ROOM_HE[dest]}, ${roomCount(groupOf(dest)).total} מוצרים למכירה בחדר`);
+          announce(`${ROOM_HE[dest]}, ${roomSold(groupOf(dest))} מוצרים למכירה בחדר`);
           title.current?.focus({ preventScroll: true });
         } finally {
           tripOn.current = null;
@@ -3011,7 +3009,7 @@ export function TourPage() {
     await opening(e, m, living, present, 'style');
     ui.count(items().length, true);
     atRest(e);
-    announce(`${tour.name_he}: ${ROOM_HE[living]}, ${roomCount(groupOf(living), to).total} מוצרים בחדר`);
+    announce(`${tour.name_he}: ${ROOM_HE[living]}, ${roomSold(groupOf(living), to)} מוצרים למכירה בחדר`);
     title.current?.focus({ preventScroll: true });
   }
   const goStyle = (to: string, frameIdx = 0, after?: () => void, group?: GateId) => {
@@ -3067,7 +3065,7 @@ export function TourPage() {
             ui.count(items().length, true);
             atRest(e);
             announce(
-              isEmptyRoom(dest) ? `${tour.name_he}: ${ROOM_HE[dest]}` : `${tour.name_he}: ${ROOM_HE[dest]}, ${roomCount(groupOf(dest), to).total} מוצרים בחדר`,
+              isEmptyRoom(dest) ? `${tour.name_he}: ${ROOM_HE[dest]}` : `${tour.name_he}: ${ROOM_HE[dest]}, ${roomSold(groupOf(dest), to)} מוצרים למכירה בחדר`,
             );
             title.current?.focus({ preventScroll: true });
             return;
@@ -4207,20 +4205,17 @@ export function TourPage() {
       go: toRoomBtn(g),
       // FB13: a direction shows how many products each room sells (the owner's line)
       // MOCK42 (FB128): none for a room of empty frames (its products are not in it yet)
-      n: dz && !framesIn(styleId, g).every(isEmptyRoom) ? roomCount(g, styleId).total : undefined,
+      n: dz && !framesIn(styleId, g).every(isEmptyRoom) ? roomSold(g, styleId) || undefined : undefined,
       // MOCK20 (FB53): whether the style the visitor is in has built this room (else its button opens the style's gate)
       live: framesIn(styleId, g).length > 0,
     })),
   ];
   /** MOCK5: the frames of the room the visitor is in (the frame control, when it has more than one); MOCK20: its style's */
   const frames = gateG ? [] : framesOf(room);
-  const count = roomCount(group, styleOfRoom(room));
+  // MOCK56 (MOCK55-L2): what is sold now: the same number in the room's line and on its button in the menu
+  const soldN = roomSold(group, styleOfRoom(room));
   // MOCK6: how many of them the safety rule holds (shown, not sold here or waiting for their standard)
   const heldN = roomHeld(group, styleOfRoom(room));
-  // MOCK20 (FB43): and how many are the studio's placeholders ("בקרוב")
-  const soonN = roomSoon(group, styleOfRoom(room));
-  // MOCK23 (QA M10): and how many of them show no price yet
-  const unsoldN = roomUnsold(group, styleOfRoom(room));
   // "קנה את המראה": the style's own magazine page on the site; the Artifact preview has no such page, and shows the
   // list of the room's products under the tour instead. MOCK4: only the living room has a magazine page so far
   // MOCK7: the story is the old living room's (the old table, the old camera): no link from M0-W
@@ -4249,8 +4244,8 @@ export function TourPage() {
         frame: tour.frame ?? 'M0',
         camH: tour.camera?.loc?.[2] ?? null,
         items: shown.length,
-        sale: count.total,
-        total: GROUP_IDS.reduce((n, g) => n + roomCount(g).total, 0),
+        sale: soldN,
+        total: GROUP_IDS.reduce((n, g) => n + roomSold(g), 0),
         open: open ? { n: shown.findIndex((s) => s.id === open.slot.id) + 1, of: shown.length, name: open.slot.name_he } : null,
       }
     : null;
@@ -4880,8 +4875,8 @@ export function TourPage() {
               ) : null}
               <p class="tour-sale" data-temp="" {...(inRoom && wm && !isEmptyRoom(room) ? {} : { hidden: true })}>
                 {/* MOCK55 (the designer: "14 למכירה, 1 מהם לא במכירה" says two things): what is on sale now, and only that */}
-                {count.total - soonN - unsoldN} מוצרים למכירה בחדר
-                {heldN ? <span class="tour-held-n"> · {heldN} מהם מחכים לתקן בטיחות</span> : null}
+                {soldN} מוצרים למכירה בחדר
+                {heldN ? <span class="tour-held-n"> · {heldN === 1 ? 'אחד נוסף מחכה' : `${heldN} נוספים מחכים`} לתקן בטיחות</span> : null}
               </p>
               <div>
                 {rooms.map((r, i) => (

@@ -444,7 +444,7 @@ describe('standards and safety (D9)', () => {
     expect(safetyLinesHe(publicSafety({ ip_rating: 'IP20' })).map((l) => l.text)).toEqual(['דרגת אטימות IP20']);
     expect(safetyLinesHe(publicSafety({ toy_standard: ['EN13613'] })).map((l) => l.text)).toEqual(['תקן סקייטבורד EN 13613']);
     expect(safetyLinesHe(publicSafety({ power: 'plug', plug_type: 'IL', voltage: '220-240V' })).map((l) => l.text)).toEqual([
-      'מתחברת לשקע, תקע IL',
+      'מתחברת לשקע, תקע ישראלי',
       'מתח 220-240V',
     ]);
   });

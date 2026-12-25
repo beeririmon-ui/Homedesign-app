@@ -64,10 +64,11 @@ import {
   type PublicOptions,
 } from '@hd/shared';
 import { REPO, GENERATED, repoPath, sitePath } from './lib/paths';
-import { materialsHe, colorNameHe, textureClaimSources } from './lib/hebrew';
+import { composedNameHe, materialsHe, textureClaimSources } from './lib/hebrew';
 import { loadLeadRecords } from './lib/leads';
 import { cachedFreight } from './lib/freight-cache';
-import { latinLabels, lineName, lineOf, loadLineData, optionLabel, saleOf, setComposition } from './lib/lines';
+import { latinLabels, hasLatin, latinSafety, lineName, lineOf, loadLineData, optionLabel, saleOf, setComposition } from './lib/lines';
+import { lineBaseFor } from '@hd/shared/lines';
 import { latinPublicText, publicDescription, unknownPublicText } from './lib/public-text';
 import { cjProductOf, singleSku, supplierSkuIssues } from './lib/supplier-skus';
 import { ladderInversions, skuAnchorIssue, type PriceAnchor } from './lib/price-checks';
@@ -529,7 +530,7 @@ function buildOptions(
       id,
       label_he: o.axes.map((a) => `${a.name_he}: ${labelOf(a, valueOf(a, s))}`).join(', '),
       option_label_he: line.label,
-      line_name_he: line.base,
+      line_name_he: lineBaseFor(line.base, line.label),
       set_part: sale.set_part,
       set_skus: comp?.skus ?? null,
       // MOCK35: a set of different SKUs in fixed quantities, named on the card's SKU
@@ -688,7 +689,6 @@ function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slo
   }
   const fulfillment = econ?.fulfillment_source ?? 'dropship_cj';
   const materials = materialsHe(card.materials);
-  const color = colorNameHe(card.colors.dominant_hex);
   // MOCK5: a copy is the same product: the designer's name and the line of its original when it has none of its own
   const named = designerNames[card.id] ?? designerNames[econId];
   const contents = designerContents[card.id] ?? designerContents[econId];
@@ -698,10 +698,15 @@ function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slo
   const dfltSku = card.options?.skus.find((k) => k.id === card.options!.default_sku) ?? null;
   const dfltLine = lineOf(lineData, card, (dfltSku?.values ?? {}) as Record<string, string>, '');
   const dfltLabel = dfltSku ? (dfltLine.label ?? '') : '';
+  // MOCK56 (Q54-15): the colour is the room SKU's own label, never the nearest of a few names to the photo's hex
+  const colorAxis = card.options?.axes.find((a) => a.id === 'color');
+  const colorValue = colorAxis?.values.find((x) => x.id === (dfltSku?.values as Record<string, string> | undefined)?.color);
+  const colorLabel = colorValue ? optionLabel(lineData, card.id, 'color', colorValue.id, colorValue.label_he) : '';
+  const dfltColor = colorLabel && !hasLatin(colorLabel) ? colorLabel : null;
   const base = lineData.base[card.id] ?? lineData.base[econId] ?? null;
   // S15: the slot as the site names it (tools/display-he.json), never a catalog tag such as "(סט)"
   const slotName = slotNamesHe[`${roomId}/${slot.id}`] ?? slot.name_he;
-  const name_he = named ?? (base ? lineName(base, dfltLabel) : `${slotName}${materials[0] ? ` ${materials[0]}` : ''}, ${color}`);
+  const name_he = named ?? (base ? lineName(base, dfltLabel) : composedNameHe(slotName, materials, dfltColor));
   const d = card.dimensions_cm ?? {};
   const dims = [d.width, d.depth, d.height].filter((x): x is number => typeof x === 'number');
   // S14, QA ת33: the card's data only (its texture when that is a public sentence, materials, dimensions), never its notes
@@ -1198,6 +1203,10 @@ const latin = latinLabels(publicCatalog, fullCatalog);
 console.log(
   `  lines (ת8): base names ${Object.keys(lineData.base).length}, Hebrew labels ${lineData.labels ? Object.keys(lineData.labels).length : 0} cards; not offered (sale-exclusions): ${excludedVariants} variants; parts of a set (not sold alone): ${setParts} variants; Latin in public labels: ${latin.length}`,
 );
+// MOCK56 (Q54-12): and the standards' row: a list for the catalog's editor, not a gate (a certificate's English name is
+// the listing's evidence until it has a Hebrew line of its own)
+const latinSafe = latinSafety(publicCatalog.products);
+if (latinSafe.length) console.warn(`  Latin in the standards' row (${latinSafe.length}):\n${latinSafe.map((x) => `    ${x.product}: ${x.text}`).join('\n')}`);
 if (latin.length && existsSync(LABELS_FILE)) {
   console.error(
     `build-catalog: ${latin.length} public labels carry Latin letters (ת12):\n${latin.map((x) => `  ${x.product} · ${x.where}: ${x.text}`).join('\n')}`,

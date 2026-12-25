@@ -28,7 +28,7 @@ export function ShopPage() {
     <section class="wrap page shop-page" data-ready={ready ? '' : undefined}>
       <header class="page-head">
         <h1 tabIndex={-1}>חנות</h1>
-        <p class="muted">כל מוצר בצילום סטודיו שלנו. נוגעים במוצר לפרטים, לאפשרויות, למשלוח ולהוספה לסל.</p>
+        <p class="muted">נוגעים במוצר לפרטים, לאפשרויות, למשלוח ולהוספה לסל.</p>
       </header>
       {LISTING.rooms.length > 1 ? (
         <div class="segmented shop-rooms" role="group" aria-label="חדר">

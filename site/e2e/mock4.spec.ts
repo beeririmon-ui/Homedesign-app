@@ -23,6 +23,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { failures, measure, type Measure } from '../tools/lib/encoding';
+import { soldIn } from './sold';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = resolve(SITE, '..');
@@ -202,10 +203,10 @@ test.describe('MOCK4: the house as it stands', () => {
   });
 
   // MOCK5: a mark per product of the frame (MB0 19, B2 12); the owner's line counts the room, every frame of it, a
-  // product once (the bedroom 22 with MB1, the bath 18 with B1: e2e/mock5.spec.ts; MOCK6: 19, B1's ledge planter)
-  for (const [id, count, room] of [
-    ['master', 19, 22],
-    ['bath', 12, 19],
+  // product once over the room's frames, and only what is sold now (MOCK56: e2e/sold.ts)
+  for (const [id, count, frames] of [
+    ['master', 19, ['master', 'master-mb1']],
+    ['bath', 12, ['bath-b1', 'bath']],
   ] as const) {
     test(`the ${id === 'master' ? 'bedroom' : 'bathroom'}: from the panel; the plain composition at rest; a mark per product for sale; the owner's line`, async ({
       page,
@@ -224,7 +225,7 @@ test.describe('MOCK4: the house as it stands', () => {
       expect(await hashes(page), 'the room rests on the plain composition of its layers').toEqual(want);
       await expect(page.locator('.tour-spot')).toHaveCount(count);
       for (const s of r.slots.filter((x) => x.fixed)) await expect(page.locator(`.tour-spot[data-slot="${s.id}"]`)).toHaveCount(0);
-      await expect(page.locator('#tour-more .tour-sale')).toHaveText(`${room} מוצרים למכירה בחדר`);
+      await expect(page.locator('#tour-more .tour-sale')).toHaveText(`${soldIn(frames)} מוצרים למכירה בחדר`);
       await expect(page.locator('#tour-title')).toHaveText(new RegExp(id === 'master' ? '^חדר שינה' : '^חדר רחצה'));
       // the sample slot's wheel: three options, and the room swaps the product
       await page.locator(`.tour-spot[data-slot="${r.sample}"]`).click({ force: true });

@@ -1243,10 +1243,12 @@ type Shop = {
 const shopFile = join(GENERATED, 'catalog.tour-rooms.full.json');
 if (!existsSync(shopFile)) fail(`${shopFile} is missing: npm run tour builds it first`);
 const shop = new Map(read<{ products: Shop[] }>(shopFile).products.map((p) => [p.card_id ?? p.id, p]));
+/** FB145 (2026-12-25): one line for every placeholder of the studio's, whatever it is (a rug, a lamp, a large plant) */
+const SOON = { state: 'soon' as const, label_he: 'כמו בחדר, בקרוב', why_he: '' };
 /**
  * MOCK22 (FB59, 2026-12-09): what the tour shows and does not sell now, by card (tools/tour/holds.json), in every frame
  * and style. `unsold`: "עוד לא במכירה", no price, no page (the pleated pendant without CE, the Israeli retailers'
- * table and candle until our own replace them); `soon`: FB43's placeholder, "בקרוב, ממבחר החנויות השותפות" and its
+ * table and candle until our own replace them); `soon`: FB43's placeholder, "כמו בחדר, בקרוב" and its
  * /soon/ page (the Israeli retailers' rugs). A line comes back by deleting it; a line no frame shows stops the build
  * (tools/make-tour-rooms.ts).
  */
@@ -2124,7 +2126,7 @@ const option = (slot: string, n: number, product: string, card: string | null) =
     // MOCK27 (FB78): the set's parts, each its own product (the close-up lists them, each with its page)
     ...(setOk ? { parts: set!.parts } : {}),
     // MOCK22 (FB59, FB43): a card held as the studio's placeholder ("בקרוב"): this option's own line, its /soon/ page
-    ...(hold?.state === 'soon' ? { sale: { state: 'soon' as const, label_he: 'בקרוב', why_he: 'ממבחר החנויות השותפות' } } : {}),
+    ...(hold?.state === 'soon' ? { sale: SOON } : {}),
     dims_he: p ? dimsHe(p.dimensions_cm, c.slots[slot]!.kind) : null,
     // MOCK13.2: a candle cup sold empty, a diffuser sold without reeds or oil: the close-up says it beside the price
     ...(p && card && contentsHe[card] ? { contents_he: contentsHe[card] } : {}),
@@ -2207,7 +2209,9 @@ const slots = await Promise.all(
       // MOCK24 (FB54): the mark opens no card (shown, not sold, no card and no photos of its listing)
       ...(cfg.open_card === false ? { open_card: false as const } : {}),
       // MOCK6, the safety rule: shown and not sold here, or waiting for its standard (the line the visitor reads, and why)
-      sale: cfg.sale
+      sale: cfg.sale === 'soon'
+        ? SOON
+        : cfg.sale
         ? {
             state: cfg.sale,
             label_he: cfg.sale_he ?? fail(`slot ${id}: sale without sale_he`),

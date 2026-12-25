@@ -1,0 +1,59 @@
+{
+ "id": "FB148-mediterranean-bath-B1-o2-toilet-brush-t2",
+ "run_list_id": "RL-mediterranean-bath-B1-o2-toilet-brush",
+ "take": 2,
+ "style": "mediterranean",
+ "room": "bath",
+ "frame": "B1",
+ "kind": "option",
+ "slot": "toilet-brush",
+ "product": "toilet-brush-aliexpress-striped-ceramic-holder-165620",
+ "option": {
+  "sku": "A"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with one toilet brush in a rounded glossy ceramic pot with WIDE cream white and sand beige bands and a slim steel handle, 11 cm wide and 37 cm tall, the product in image 2. It stands on the floor exactly where the old toilet brush stands now; the old one is gone. Light cream and sand colours, no brown and no mustard. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-bath-B1/o2-toilet-brush/crop.png",
+   "sha256": "17059febce3c829dfee7ec167d70fbe33638f5b5a26e1ac7963f8075905af01c"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-qa-brushA.png",
+   "sha256": "07f86d57b47fe93e38772b67b6ab061360b153bada235548aeb0c3791f044328"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB148",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-toilet-brush",
+ "crop_px": [
+  648,
+  836,
+  1881,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 373,
+  "median_residual_px": 0.421,
+  "unchanged_share": 0.9269,
+  "affine": [
+   [
+    0.99998,
+    0.00019,
+    -0.07658
+   ],
+   [
+    4e-05,
+    0.99049,
+    2.77087
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-bath-B1/o2-toilet-brush/raw.jpg"
+}

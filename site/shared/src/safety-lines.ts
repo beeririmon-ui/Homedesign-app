@@ -12,6 +12,15 @@ function splashProof(ip: string): boolean {
   return !!m && m[2] !== 'X' && Number(m[2]) >= 4;
 }
 
+/** MOCK56 (Q54-12): the plug in Hebrew; a kind not known here is not said ("IL type H (SKU chosen); …" → "ישראלי") */
+const PLUG_HE: Record<string, string> = { EU: 'אירופי', IL: 'ישראלי' };
+const plugHe = (raw: string | null | undefined): string | null => PLUG_HE[/^[A-Z]{2}\b/.exec(raw ?? '')?.[0] ?? ''] ?? null;
+/** the voltage alone, without the listing's English around it ("AC85-265V (listing: …)" → "85-265V") */
+const voltageHe = (raw: string): string => {
+  const m = /^(?:AC|DC)?\s*(\d+(?:\s*[-–]\s*\d+)?)\s*V/i.exec(raw);
+  return m ? `${m[1]}V` : raw;
+};
+
 export type SafetyLine = { text: string; href?: string };
 
 /** The Hebrew lines of the row, in a fixed order. Never a claim the card does not make. */
@@ -24,10 +33,10 @@ export function safetyLinesHe(s: PublicSafety | null | undefined): SafetyLine[] 
   if (s.ip_rating) lines.push({ text: splashProof(s.ip_rating) ? `${s.ip_rating}, מתאים לחדר רחצה` : `דרגת אטימות ${s.ip_rating}` });
   if (s.ce === true) lines.push({ text: 'CE' });
   if (s.power === 'wired') lines.push({ text: 'דורשת התקנה על ידי חשמלאי' });
-  else if (s.power === 'plug') lines.push({ text: s.plug_type ? `מתחברת לשקע, תקע ${s.plug_type}` : 'מתחברת לשקע' });
+  else if (s.power === 'plug') lines.push({ text: plugHe(s.plug_type) ? `מתחברת לשקע, תקע ${plugHe(s.plug_type)}` : 'מתחברת לשקע' });
   else if (s.power === 'battery') lines.push({ text: 'פועלת על סוללות' });
   else if (s.power === 'usb') lines.push({ text: 'הזנה בחיבור USB' });
-  if (s.voltage) lines.push({ text: `מתח ${s.voltage}` });
+  if (s.voltage) lines.push({ text: `מתח ${voltageHe(s.voltage)}` });
   for (const c of s.certificates)
     lines.push({
       text: c.seller_claim ? `${c.name}: טענת המוכר, אין מסמך` : c.verified ? `תעודה: ${c.name}` : `תעודה: ${c.name} (לפי הספק, לא אומתה)`,

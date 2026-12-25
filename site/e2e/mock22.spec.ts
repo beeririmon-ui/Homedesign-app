@@ -280,7 +280,7 @@ test.describe('MOCK22: the Japandi kitchen in the tour (FB59) and FB59’s sale 
     await expect(dialog.locator('.tour-info[data-sale="soon"]')).not.toContainText('₪');
     await dialog.getByRole('link', { name: 'לעמוד המוצר' }).click();
     await expect(page).toHaveURL(/\/soon\/work\/rug\/2\/$/);
-    await expect(page.locator('[data-soon-badge]')).toHaveText('בקרוב, ממבחר החנויות השותפות');
+    await expect(page.locator('[data-soon-badge]')).toHaveText('כמו בחדר, בקרוב');
     await expect(page.locator('.price-big')).toHaveCount(0);
     await page.getByRole('button', { name: 'חזרה לחדר' }).click();
     await ready(page);

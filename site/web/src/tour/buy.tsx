@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { formatIls } from '@hd/shared/money';
 import { product, shopExtraReady } from '../catalog';
 import { variantFromKey } from '../pdp/options';
+import { titleFor } from '../pdp/prints';
 import { defaultVariantId, variantView } from '../variants';
 import { addOutcome, addToCart, cartBusy, cartOpen, justAdded } from '../state/cart';
 import { SHARE, SHOP_SOON_HE } from '../share';
@@ -52,7 +53,7 @@ export function buyLine(frame: string, s: TourSlot, o: TourOption): BuyLine {
     const v = (sku && variantView(p, sku) ? sku : null) ?? variantFromKey(p, sku) ?? defaultVariantId(p);
     const view = variantView(p, v);
     if (!view?.available) return { slot: s.id, name, skip: 'אזל אצל הספק' };
-    items.push({ variant: v, product: p.id, name: p.name_he, price: view.price_agorot });
+    items.push({ variant: v, product: p.id, name: titleFor(p, p.name_he, v), price: view.price_agorot });
   }
   const card = pictures(s, o).studio;
   return { slot: s.id, name, items, price: items.reduce((a, x) => a + x.price, 0), still: card ? stillOf(card) : null };

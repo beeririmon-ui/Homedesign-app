@@ -12,6 +12,8 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { lineName } from '@hd/shared/lines';
+import type { PublicSafety } from '@hd/shared/safety';
+import { safetyLinesHe } from '@hd/shared/safety-lines';
 
 export type LabelsFile = { labels: Record<string, Record<string, Record<string, string>>> };
 export type NamesFile = { base_name_he?: Record<string, string>; frame_names_he?: Record<string, Record<string, string>> };
@@ -124,6 +126,17 @@ export function latinLabels(pub: PublicLike, full?: FullLike): { product: string
       add(p.id, `label ${v.id}`, v.label_he);
     }
   return out;
+}
+
+/** letters a line of standards may carry: the marks and the units themselves */
+const STANDARD_LATIN = /\b(?:CE|EN|IP[0-9X]{2}|LVD|EMC|RoHS|USB|LED|E14|E27|\d+V)\b|\d+\s*V\b/g;
+/** MOCK56 (Q54-12): the safety row's lines that still say something in English (a certificate's name), for the build's list */
+export function latinSafety(products: { id: string; safety?: PublicSafety | null }[]): { product: string; text: string }[] {
+  return products.flatMap((p) =>
+    safetyLinesHe(p.safety)
+      .filter((l) => hasLatin(l.text.replace(STANDARD_LATIN, '')))
+      .map((l) => ({ product: p.id, text: l.text })),
+  );
 }
 
 export type SetComposition = { skus: string[]; incomplete: null } | { skus: null; incomplete: string };

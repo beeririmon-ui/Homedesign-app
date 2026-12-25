@@ -5,7 +5,8 @@
  */
 import type { Cart, CheckoutRequest, OrderView, Pack, WaitlistRequest } from '@hd/shared';
 import { ORDER_STATUS_HE, type OrderStatus } from '@hd/shared/constants';
-import { lineName } from '@hd/shared/lines';
+import { lineBaseFor, lineName } from '@hd/shared/lines';
+import { titleFor } from '../pdp/prints';
 import { catalog, loadShopExtra } from '../catalog';
 import { validateCheckout } from '../validate';
 import { optionsOf, variantView } from '../variants';
@@ -81,7 +82,8 @@ function view(c: MockCart): Cart {
       {
         variant_id: i.variant_id,
         product_id: p.id,
-        name_he: p.name_he,
+        // MOCK56 (Q54-15): the option chosen, never the room's colour beside it (as the Worker)
+        name_he: lineBaseFor(titleFor(p, p.name_he, v.variant_id), v.option_he),
         option_he: v.option_he,
         pack,
         // MOCK34 (FB95): a variant sold in its own units (a pair) carries them

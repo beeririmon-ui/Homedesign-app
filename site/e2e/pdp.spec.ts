@@ -127,7 +127,7 @@ test.describe('FB45: the product page with options and sizes', () => {
 
     // FB43: a placeholder rug (the fixture: no frame has one yet): no price, no cart, back to its room
     await page.goto('/soon/living-room/rug/1/?fixture=soon');
-    await expect(page.locator('[data-soon-badge]')).toHaveText('בקרוב, ממבחר החנויות השותפות');
+    await expect(page.locator('[data-soon-badge]')).toHaveText('כמו בחדר, בקרוב');
     await expect(page.locator('.price-big')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'הוספה לסל' })).toHaveCount(0);
     await expect(page.locator('.waitlist-form')).toHaveCount(0);

@@ -118,7 +118,9 @@ test.describe('MOCK23: the share bug hunt (SB1–SB3) and the phone’s back', (
       for (const p of prints) expect(html.includes(p), `${dist} names ${p}`).toBe(true);
     }
     // a print's page in the share build, as the bedroom's mark leads to it
-    const print = read<Full>('.generated/catalog.full.json').products.find((p) => PRINT.test(p.slot) && /ממוסגרת/.test(p.name_he));
+    // (one still named "ממוסגרת" first; since the catalog's names of 2026-12-25 none is, and any print is held to the same)
+    const all = read<Full>('.generated/catalog.full.json').products.filter((p) => PRINT.test(p.slot));
+    const print = all.find((p) => /ממוסגרת/.test(p.name_he)) ?? all[0];
     expect(print, 'a print of the shop').toBeTruthy();
     const page = await newPage(browser);
     await page.goto(base);
@@ -163,7 +165,7 @@ test.describe('MOCK23: the share bug hunt (SB1–SB3) and the phone’s back', (
     await expect(page.locator('.tour-info[data-sale="soon"]')).not.toContainText('₪');
     await page.getByRole('dialog').getByRole('link', { name: 'לעמוד המוצר' }).click();
     await expect(page).toHaveURL(/\/soon\/living-room\/rug\/1\/$/);
-    await expect(page.locator('[data-soon-badge]')).toHaveText('בקרוב, ממבחר החנויות השותפות');
+    await expect(page.locator('[data-soon-badge]')).toHaveText('כמו בחדר, בקרוב');
     await expect(page.locator('.price-big')).toHaveCount(0);
     await page.context().close();
   });

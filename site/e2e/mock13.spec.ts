@@ -277,7 +277,7 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
     await expect(page.locator('.tour-info[data-sale="soon"]')).not.toContainText('₪');
     await page.getByRole('dialog').getByRole('link', { name: 'לעמוד המוצר' }).click();
     await expect(page).toHaveURL(/\/soon\/living-room--japandi\/rug\/1\/$/);
-    await expect(page.locator('[data-soon-badge]')).toHaveText('בקרוב, ממבחר החנויות השותפות');
+    await expect(page.locator('[data-soon-badge]')).toHaveText('כמו בחדר, בקרוב');
     await expect(page.locator('.soon-room img')).toHaveAttribute('src', /tour\/living-room\/japandi\/still\.1920\.webp$/);
     await expect(page.locator('.soon-room figcaption')).toContainText('ג׳אפנדי');
     await shot(page, 'mock20-rug-soon-1280.png');
