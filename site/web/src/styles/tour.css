@@ -2623,3 +2623,49 @@ section.stage.tour {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+
+/* ================= MOCK55 (2026-12-24, FB143: the audit Q54-xx and the designer's look review) =================
+   - studio rule ו.4 (Q54-21): at rest the room is clean. The marks are on while the stage says so (`data-marks`: the
+     entry's hint, a pointer that moves over the picture, a touch, a mark's focus) and fade when it stops saying it.
+     A hidden mark is a button still: the keyboard reaches it and shows it; a press anywhere on its product opens it.
+   - Q54-25: a pointer that has not moved since the room came to rest opens no label (`data-ptr`).
+   - the designer's change 5: a label sits under its own product (or over it), 12 px from it, never beside its mark
+     over another product (`--lx`, `--ly`, `data-tag`: TourPage tagPlace). */
+.stage.tour:not([data-marks]) .tour-spots .tour-spot[data-on]:not(:focus-visible) {
+  opacity: 0;
+  transition: opacity var(--d-mark-out) var(--e-standard);
+}
+.stage.tour[data-ptr]:not([data-marks]) .tour-spots .tour-spot[data-on]:hover {
+  opacity: 1;
+}
+.stage.tour:not([data-ptr]) .tour-spots .tour-spot:hover:not(:focus-visible):not([data-label]) .tag {
+  opacity: 0;
+}
+.stage.tour .tour-spots .tour-spot .tag {
+  top: 50%;
+  inset-inline: auto;
+  left: 50%;
+  right: auto;
+  max-width: 208px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translate(calc(-50% + var(--lx, 0px)), calc(var(--ly, 24px) + 6px));
+}
+.stage.tour .tour-spots .tour-spot[data-tag='above'] .tag {
+  transform: translate(calc(-50% + var(--lx, 0px)), calc(-100% + var(--ly, -24px) - 6px));
+}
+.stage.tour .tour-spots .tour-spot:is([data-label], :focus-visible, :hover) .tag {
+  transform: translate(calc(-50% + var(--lx, 0px)), var(--ly, 24px));
+}
+.stage.tour .tour-spots .tour-spot[data-tag='above']:is([data-label], :focus-visible, :hover) .tag {
+  transform: translate(calc(-50% + var(--lx, 0px)), calc(-100% + var(--ly, -24px)));
+}
+/* the mark that is pointed at or focused stands over its neighbours, with its label */
+.stage.tour .tour-spots .tour-spot:is(:hover, :focus-visible) {
+  z-index: 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage.tour:not([data-marks]) .tour-spots .tour-spot[data-on]:not(:focus-visible) {
+    transition-duration: 1ms;
+  }
+}

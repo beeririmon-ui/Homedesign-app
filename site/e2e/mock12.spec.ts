@@ -61,7 +61,7 @@ async function choose(page: Page, slot: string, pos: number, name: string) {
     await page.waitForTimeout(300);
     await shot(page, name);
   }
-  await page.getByRole('button', { name: 'בחירה והצגה בחדר' }).click();
+  await page.getByRole('button', { name: 'בחירה', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeHidden();
   await atRest(page);
 }
@@ -139,8 +139,8 @@ test.describe('MOCK12: several wheels in a frame, and the studio pictures outsid
       for (const s of d.slots.filter((x) => !x.fixed)) {
         const o = s.options[0]!;
         // MOCK13 (FB32): its studio picture, else its name — never a card
-        const want = o.studio ? 'studio' : 'name';
-        expect(kinds[s.id], `${room} ${s.id}`).toBe(want);
+        // MOCK55 (Q54-18): else the still of its product or its set, else the designed placeholder over its name
+        expect(o.studio ? ['studio'] : ['studio', 'none'], `${room} ${s.id}`).toContain(kinds[s.id]);
       }
       // the slot with studio pictures: the studio's sheet, in a tile of the studio's cream
       const tile = page.locator(`.tour-tile[data-slot="${studio}"] .pic`);

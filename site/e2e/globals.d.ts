@@ -123,6 +123,9 @@ declare global {
       house: string;
       /** MOCK3: the slot whose close-up is open, whether the picture is zoomed, whether the panel is open, the layout */
       open: string | null;
+      /** MOCK55: the option the open wheel last showed in the room; the marks over the room, on or at rest (ו.4) */
+      shown?: { slot: string; pos: number; load: number };
+      marks?: 'on' | 'rest';
       zoomed: boolean;
       more: boolean;
       lay: 'portrait' | 'rails' | 'desk';

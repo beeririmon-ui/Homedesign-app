@@ -75,7 +75,7 @@ async function audit(page: Page, label: string) {
 test.describe('MOCK48: "בחר סגנון עיצוב", the step before the tour', () => {
   test.describe.configure({ timeout: 300_000 });
 
-  test('a new visitor, a wide screen: six named houses and what each has; the pointer opens one; axe finds nothing', async ({ browser }) => {
+  test('a new visitor, a wide screen: six named houses and a line of mood; the pointer opens one; axe finds nothing', async ({ browser }) => {
     const ctx = await context(browser);
     const page = await ctx.newPage();
     await page.goto('/tour/');
@@ -84,11 +84,9 @@ test.describe('MOCK48: "בחר סגנון עיצוב", the step before the tour'
     const group = page.getByRole('group', { name: 'בחר סגנון עיצוב' });
     const doors = group.getByRole('button');
     await expect(doors).toHaveCount(menu.order.length);
-    for (const [i, id] of menu.order.entries()) await expect(doors.nth(i)).toHaveAccessibleName(new RegExp(`^${nameOf(id)}.*חדר`));
-    // the truth of a house whose rooms are not all furnished
-    await expect(group.locator('[data-style="boho"]')).toContainText('חדר אחד מתוך 8 עם מוצרים');
-    await expect(group.locator('[data-style="modern-country"]')).toContainText('3 מתוך 8 חדרים עם מוצרים');
-    await expect(group.locator(`[data-style="${menu.tour}"]`)).toContainText('הסיור המלא');
+    for (const [i, id] of menu.order.entries()) await expect(doors.nth(i)).toHaveAccessibleName(new RegExp(`^${nameOf(id)}.+`));
+    // MOCK55 (Q54-22, the designer's change 3): a name and a line of mood; never a count of what is not built yet
+    await expect(group).not.toContainText(/מתוך \d|עוד ריק|עם מוצרים/);
     // the lights are on (axe reads the colours at rest)
     await page.waitForFunction(
       () => document.getAnimations().every((a) => a.playState === 'finished' || !(a.effect as KeyframeEffect)?.target?.closest('.choose')),
@@ -161,8 +159,9 @@ test.describe('MOCK48: "בחר סגנון עיצוב", the step before the tour'
       expect(st.lite!.frames[0]).toBe(`entry--${style}`);
       expect(st.lite!.frames.length).toBeGreaterThanOrEqual(4);
       expect(st.opened?.at(-1)).toMatchObject({ room: `living-room--${style}`, via: 'style' });
-      const q = new URL(page.url()).searchParams;
-      expect([q.get('style'), q.get('room')]).toEqual([style, `living-room--${style}`]);
+      // (MOCK55: the place is a history entry of its own, pushed a few ms after the room rests: page.url() hears of it later)
+      const at = () => new URL(page.url()).searchParams;
+      await expect.poll(() => [at().get('style'), at().get('room')]).toEqual([style, `living-room--${style}`]);
       await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
       await ctx.close();
     });

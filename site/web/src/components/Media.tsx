@@ -7,6 +7,7 @@ import inRoomJson from '@generated/shop-in-room.json';
 import { layerOnSheet, type OnSheet } from '../layer-sheet';
 import { optionLabelHe, optionsOf } from '../variants';
 import type { GalleryImage } from './ProductGallery';
+import { IconNoPic } from './Icons';
 import studioByProduct from '@generated/studio-by-product.json';
 import studioByVariant from '@generated/studio-by-variant.json';
 
@@ -40,6 +41,71 @@ export function roomCrop(id: string): { src: string; at: number[]; sheet: number
   const cx = Math.min(r.w - side / 2, Math.max(side / 2, (x(u0) + x(u1)) / 2));
   const cy = Math.min(r.h - side / 2, Math.max(side / 2, (y(v0) + y(v1)) / 2));
   return { src: mediaUrl(r.src, r.w, 'webp'), at: [Math.round(cx - side / 2), Math.round(cy - side / 2), side, side], sheet: [r.w, r.h] };
+}
+
+/**
+ * MOCK55 (Q54-02, FB143; the designer's change 4, "תמונת סטודיו אחת בכל מקום"): one picture of a product everywhere
+ * outside the room — the cart's page, the drawer, "קנה את כל המראה", the shop's tiles, the product's sheet and its page's
+ * first picture — in this order (`productPic`):
+ *   1. `studio`: the still the wheel shows for that product at that option (the tour registers its wheels' stills here:
+ *      tour/stills.ts), a colour's own still (tools/make-stills.ts), else the product's one studio still;
+ *   2. `set`: a part of a set that has no still of its own (a cushion of "כריות ושמיכה"): the wheel's still of its set;
+ *   3. `room`: the room's frame cropped on the product, so the product is at least 60% of the picture (`productCrop`);
+ *   4. null: nothing of ours shows the product alone: the caller draws the designed placeholder (`NoPic`), never an
+ *      empty square and never a whole room.
+ * Nothing is generated or fetched for it: only pictures the build already ships.
+ */
+export type Still = { src: string; at: number[]; sheet: number[] };
+export type ProductPicture = Still & { kind: 'studio' | 'set' | 'room' };
+const WHEEL = {
+  variant: new Map<string, Still>(),
+  product: new Map<string, Still>(),
+  setVariant: new Map<string, Still>(),
+  setProduct: new Map<string, Still>(),
+};
+/** the tour's wheels hand in their stills (tour/stills.ts): an option's own product (`own`), or a part of its set */
+export function registerWheelStill(kind: 'own' | 'set', productId: string, variantId: string | null | undefined, still: Still): void {
+  const [byVariant, byProduct] = kind === 'own' ? [WHEEL.variant, WHEEL.product] : [WHEEL.setVariant, WHEEL.setProduct];
+  if (variantId && !byVariant.has(variantId)) byVariant.set(variantId, still);
+  if (!byProduct.has(productId)) byProduct.set(productId, still);
+}
+/** how much of the crop's side the product's longer side takes (the rule: at least 60%) */
+export const CROP_FILL = 0.72;
+/** the room's frame cropped on the product: a square of the frame's plate, the product's longer side CROP_FILL of it */
+export function productCrop(id: string): Still | null {
+  const r = IN_ROOM[id];
+  if (!r) return null;
+  const [r0, r1, r2, r3] = r.rect as [number, number, number, number];
+  const [u0, u1, v0, v1] = r.box as [number, number, number, number];
+  const x = (u: number) => ((u - r0) / (r1 - r0)) * r.w;
+  const y = (v: number) => ((v - r2) / (r3 - r2)) * r.h;
+  const side = Math.round(Math.min(r.h, r.w, Math.max(x(u1) - x(u0), y(v1) - y(v0)) / CROP_FILL));
+  if (!(side > 0)) return null;
+  const cx = Math.min(r.w - side / 2, Math.max(side / 2, (x(u0) + x(u1)) / 2));
+  const cy = Math.min(r.h - side / 2, Math.max(side / 2, (y(v0) + y(v1)) / 2));
+  return { src: mediaUrl(r.src, r.w, 'webp'), at: [Math.round(cx - side / 2), Math.round(cy - side / 2), side, side], sheet: [r.w, r.h] };
+}
+const sheetStill = (st: { src: string; sprite: number[]; sheet: number[] }): Still => ({
+  src: mediaUrl(st.src, undefined, 'webp'),
+  at: st.sprite,
+  sheet: st.sheet,
+});
+/** the one picture of product `id` (at the SKU `variantId`, where the caller knows it), or null: the placeholder */
+export function productPic(id: string, variantId?: string | null): ProductPicture | null {
+  const own = (variantId ? WHEEL.variant.get(variantId) : undefined) ?? null;
+  if (own) return { kind: 'studio', ...own };
+  const p = variantId ? productById(id) : undefined;
+  const values = p && variantId ? optionsOf(p)?.skus.find((s) => s.variant_id === variantId)?.values : undefined;
+  const colour = variantStill(id, values);
+  if (colour) return { kind: 'studio', ...sheetStill(colour) };
+  const one = __ARTIFACT__ ? STUDIO[id] : undefined;
+  if (one) return { kind: 'studio', ...sheetStill(one) };
+  const wheel = WHEEL.product.get(id);
+  if (wheel) return { kind: 'studio', ...wheel };
+  const set = (variantId ? WHEEL.setVariant.get(variantId) : undefined) ?? WHEEL.setProduct.get(id);
+  if (set) return { kind: 'set', ...set };
+  const crop = productCrop(id);
+  return crop ? { kind: 'room', ...crop } : null;
 }
 
 const FORMATS: ('avif' | 'webp')[] = __ARTIFACT__ ? ['webp'] : scene.formats;
@@ -126,25 +192,41 @@ export function galleryImages(p: PublicProduct, variantId?: string): GalleryImag
   const optImg = chosen && o && !chosen.in_room ? optionPhoto(p.id, o.skus.indexOf(chosen)) : null;
   const sup = optImg ?? supplierImage(p.id);
   const roomLabel = roomSku ? optionLabelHe(p, roomSku.values) : '';
-  // MOCK37: the chosen colour's own still first (QA passed), else the product's
-  const st = (chosen ? variantStill(p.id, chosen.values) : null) ?? (__ARTIFACT__ ? STUDIO[p.id] : undefined);
+  // MOCK37: the chosen colour's own still first (QA passed), else the product's. MOCK55 (Q54-02): the page's first
+  // picture is the product's one picture (`productPic`: the still the wheel shows for this SKU, the product's, its
+  // set's; else the room's frame cropped on it), in the builds that show our own stills (an Artifact)
+  const pic = __ARTIFACT__ ? productPic(p.id, chosen?.variant_id ?? variantId) : null;
+  const st = pic && pic.kind !== 'room' ? pic : null;
   // MOCK33 (FB97.2, "דף מוצר שנראה מכבד"): the product in its room, a crop of the tour's frame round it (the default
   // room at 2720: its own pixels, no layer cut out of it)
   const crop = roomCrop(p.id);
   // MOCK37: a still of the FB101/FB119 rooms whose room is not in the tour yet (no layer is made up): "בקרוב בחדר"
-  const soonInRoom = !!st && st.src.startsWith('tour/stills/') && !crop;
+  const soonInRoom = !!st && st.src.includes('tour/stills/') && !crop;
   if (st)
     out.push({
       kind: 'studio',
-      src: mediaUrl(st.src, undefined, 'webp'),
+      src: st.src,
       alt: `צילום סטודיו: ${p.name_he}`,
-      width: st.sprite[2]!,
-      height: st.sprite[3]!,
-      label: soonInRoom ? 'צילום סטודיו · בקרוב בחדר' : 'צילום סטודיו',
-      caption: soonInRoom ? 'המוצר כפי שהוא נמכר. בקרוב גם בחדר שלו בסיור.' : 'המוצר כפי שהוא נמכר.',
-      sprite: { at: st.sprite, sheet: st.sheet },
+      width: st.at[2]!,
+      height: st.at[3]!,
+      label: st.kind === 'set' ? 'צילום סטודיו · בסט' : soonInRoom ? 'צילום סטודיו · בקרוב בחדר' : 'צילום סטודיו',
+      caption:
+        st.kind === 'set' ? 'המוצר בתוך הסט שלו. הוא נמכר גם לבד.' : soonInRoom ? 'המוצר כפי שהוא נמכר. בקרוב גם בחדר שלו בסיור.' : 'המוצר כפי שהוא נמכר.',
+      sprite: { at: st.at, sheet: st.sheet },
     });
-  if (crop)
+  // MOCK55: no still of its own: the first picture is the frame cropped on the product (at least 60% of the picture)
+  if (pic?.kind === 'room')
+    out.push({
+      kind: 'room',
+      src: pic.src,
+      alt: `${p.name_he} בחדר`,
+      width: pic.at[2]!,
+      height: pic.at[3]!,
+      label: 'בחדר',
+      caption: 'המוצר בחדר שלו בסיור (הדמיה).',
+      sprite: { at: pic.at, sheet: pic.sheet },
+    });
+  else if (crop)
     out.push({
       kind: 'room',
       src: crop.src,
@@ -177,6 +259,22 @@ export function galleryImages(p: PublicProduct, variantId?: string): GalleryImag
       label: 'תמונת הספק',
       caption: chosenLabel ? `התמונה המקורית מהספק, באפשרות ${chosenLabel}.` : 'התמונה המקורית מהספק.',
     });
+  }
+  // MOCK55: nothing at all to show (the site's own build, a tour product at an option its room does not hold): the
+  // product's one picture, where the tour has handed its wheels' stills in; else the page draws its placeholder
+  if (!out.length) {
+    const any = productPic(p.id, chosen?.variant_id ?? variantId);
+    if (any)
+      out.push({
+        kind: any.kind === 'room' ? 'room' : 'studio',
+        src: any.src,
+        alt: any.kind === 'room' ? `${p.name_he} בחדר` : `צילום סטודיו: ${p.name_he}`,
+        width: any.at[2]!,
+        height: any.at[3]!,
+        label: any.kind === 'room' ? 'בחדר' : 'צילום סטודיו',
+        caption: any.kind === 'room' ? 'המוצר בחדר שלו בסיור (הדמיה).' : 'המוצר כפי שהוא נמכר.',
+        sprite: { at: any.at, sheet: any.sheet },
+      });
   }
   return out;
 }
@@ -214,14 +312,25 @@ export function sheetStyle(src: string, at: number[], sheet: number[]): Record<s
     backgroundPosition: `${sw === w ? 0 : (x / (sw - w)) * 100}% ${sh === h ? 0 : (y / (sh - h)) * 100}%`,
   };
 }
-/** MOCK33 (FB97.5): a product's small picture (the cart, the drawer, "קנה את כל המראה"): its studio still where the
- *  build has it, else its crop in the room, else the room's render, else an empty tile */
-export function ProductThumb({ id, class: cls = 'line-thumb' }: { id: string; class?: string }) {
-  const st = __ARTIFACT__ ? STUDIO[id] : undefined;
-  const pic = st ? { src: mediaUrl(st.src, undefined, 'webp'), at: st.sprite, sheet: st.sheet } : roomCrop(id);
-  if (pic) return <span class={`${cls} sheet`} aria-hidden="true" style={sheetStyle(pic.src, pic.at, pic.sheet)} />;
+/** MOCK55: the designed placeholder of a product nothing of ours shows alone: the studio's cream and a quiet mark, in
+ *  the tile's own shape (styles/ui.css `.pic-none`). Never an empty square. */
+export function NoPic({ class: cls }: { class?: string }) {
+  return (
+    <span class={`${cls ? `${cls} ` : ''}pic-none`} data-pic="none" aria-hidden="true">
+      <IconNoPic />
+    </span>
+  );
+}
+/** MOCK33 (FB97.5): a product's small picture (the cart, the drawer, "קנה את כל המראה", the shop's tiles). MOCK55: the
+ *  one picture rule (`productPic`: the wheel's still of the SKU, the product's still, its set's, its crop in the room);
+ *  the site's own build falls back on the old room's cut-out layer; else the designed placeholder */
+export function ProductThumb({ id, variant, still, class: cls = 'line-thumb' }: { id: string; variant?: string | null; still?: Still | null; class?: string }) {
+  const pic: ProductPicture | null = still ? { kind: 'studio', ...still } : productPic(id, variant);
+  if (pic) return <span class={`${cls} sheet`} data-pic={pic.kind} aria-hidden="true" style={sheetStyle(pic.src, pic.at, pic.sheet)} />;
+  // an Artifact shows our stills: never a layer cut out of the old room (half a lamp), never the whole room
+  if (__ARTIFACT__) return <NoPic class={cls} />;
   const cut = layerPic(id);
   if (cut) return <LayerPic pic={cut} class={cls} />;
   const img = productImage(id);
-  return img ? <img class={cls} src={img} alt="" width={64} height={64} loading="lazy" /> : <span class={cls} aria-hidden="true" />;
+  return img ? <img class={cls} src={img} alt="" width={64} height={64} loading="lazy" /> : <NoPic class={cls} />;
 }

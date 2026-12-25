@@ -423,6 +423,36 @@ export async function select(e: TourEngine, s: TourSlot, to: number, ms: number)
   if (change) e.mask();
 }
 
+// ---------- MOCK55: the wheel's option, shown in the room behind the wheel ----------
+/**
+ * The designer's change 6 and Q54-03 (2026-12-24): the ring came to rest on an option, and the room behind the open
+ * wheel shows it: the option's layer and its shadow dissolve in over the one that was there, in `ms` (the variant
+ * change's 0.3 s). The dim of the open wheel stays as it is (the selection moment lifts it: `select`). The option is
+ * shown, not yet chosen: the slot is not marked as the visitor's choice (engine.adopt), until "בחירה" (engine.confirm);
+ * closing without choosing shows the earlier one again, by the same dissolve. Reduced motion: at once.
+ */
+export async function show(e: TourEngine, s: TourSlot, to: number, ms: number): Promise<void> {
+  const from = e.selection[s.id] ?? 1;
+  if (from === to || !e.slot(s.id)) return;
+  await e.option(s.id, to);
+  await e.run(
+    'wheel-show',
+    e.reduce ? 0 : ms,
+    (t) => {
+      const k = EASE.camera(t);
+      e.pose(s.id, [
+        { pos: from, a: 1 - k, s: 1 - k },
+        { pos: to, a: k, s: k },
+      ]);
+    },
+    () => {
+      e.adopt({ [s.id]: to });
+      e.settle(s.id, true);
+    },
+  );
+  e.mask();
+}
+
 // ---------- MOCK36: the server's late choices ----------
 /**
  * The owner's choices kept on the server came after the frame opened (later than SYNC_WAIT_MS, or a login): the frame

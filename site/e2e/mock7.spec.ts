@@ -199,7 +199,9 @@ test.describe('MOCK7: the full tour in design C, with the walks between rooms', 
     await atRest(page);
   }
 
-  test('FB20, the 3D wheel: the throw on a ring over the dimmed room; turning it never changes the room; the choice is revealed', async ({ page }) => {
+  test('FB20, the 3D wheel: the throw on a ring over the dimmed room; the room under it shows the card it rests on; the choice is revealed', async ({
+    page,
+  }) => {
     await page.goto('/tour/?skip=1&room=master');
     await ready(page);
     await atRest(page);
@@ -216,7 +218,7 @@ test.describe('MOCK7: the full tour in design C, with the walks between rooms', 
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowLeft');
     await expect.poll(() => checked(page)).toMatch(/^2 מתוך 3/);
-    // a drag turns it too; the room under it stays as it was
+    // a drag turns it too; MOCK55 (Q54-03): the dimmed room under it shows the card it comes to rest on (it never changed)
     const box = (await page.locator('.arc.ring').boundingBox())!;
     await page.mouse.move(box.x + box.width * 0.35, box.y + box.height * 0.8);
     await page.mouse.down();
@@ -226,13 +228,15 @@ test.describe('MOCK7: the full tour in design C, with the walks between rooms', 
     }
     await page.mouse.up();
     await page.waitForFunction(() => !window.__hdTour!.busy && document.querySelectorAll('.arc-card[aria-checked="true"]').length === 1);
-    expect(await page.evaluate(() => window.__hdTour!.selection['throw'])).toBe(1);
+    await expect
+      .poll(async () => (await checked(page))!.startsWith(`${await page.evaluate(() => window.__hdTour!.selection['throw'])} מתוך`), { timeout: 20_000 })
+      .toBe(true);
     await page.locator('.arc-card[aria-checked="true"]').focus();
     await page.keyboard.press('Home');
     await page.keyboard.press('ArrowLeft');
     await expect.poll(() => checked(page)).toMatch(/^2 מתוך 3/);
     // the choice: the dim lifts as the product comes into the room
-    await page.getByRole('button', { name: 'בחירה והצגה בחדר' }).click();
+    await page.getByRole('button', { name: 'בחירה', exact: true }).click();
     await expect(page.getByRole('dialog')).toBeHidden();
     await atRest(page);
     const chosen = await page.evaluate(() => {

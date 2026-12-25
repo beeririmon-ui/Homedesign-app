@@ -185,6 +185,27 @@
   object-fit: contain;
   background: var(--paper-2);
 }
+/* MOCK55 (Q54-02): the placeholder of a product nothing of ours shows alone (components/Media.tsx NoPic): the paper's
+   second tone and a quiet mark in the icons' own line; the box is the tile's it stands in. Never an empty square. */
+.pic-none {
+  display: inline-grid;
+  place-items: center;
+  background: var(--paper-2);
+  color: var(--rule-control);
+}
+.pic-none > svg {
+  width: 38%;
+  height: 38%;
+  min-width: 20px;
+  min-height: 20px;
+  max-width: 56px;
+  max-height: 56px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .slot-more a,
 .cart-line .title {
   display: flex;

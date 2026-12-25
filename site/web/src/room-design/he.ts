@@ -67,9 +67,9 @@ export const CAMERA_ISSUE_HE: Record<CameraIssue, string> = {
 };
 /** behind the "?" of the first screen: the privacy, how to photograph, and what is not there yet */
 export const ABOUT_HE = [
-  'התמונה נפתחת רק בדף הזה. היא לא נשלחת ולא נשמרת, ונמחקת כשסוגרים אותו.',
-  'מצלמים ביום, מרחוק וישר, כך שרואים גם קיר וגם רצפה. לא צריך לסדר. בלי אנשים בתמונה.',
-  'בניסוי: רואים מוצרים מהחנות בגודל אמיתי בחדר שלכם. ההדמיה עצמה תגיע בהמשך.',
+  'התמונה נשארת בדף הזה: לא נשלחת ולא נשמרת.',
+  'מצלמים ביום, מרחוק: קיר ורצפה.',
+  'בניסוי: מוצרים בגודל אמיתי. ההדמיה תגיע בהמשך.',
 ] as const;
 
 export const cm = (n: number): string => String(Math.round(n * 10) / 10);

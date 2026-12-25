@@ -106,7 +106,8 @@ test.describe('MOCK53: a lamp’s light by the option that is shown', () => {
     await atRest(page);
     // the mark and its label follow the choice: the name and the price of the set in the room
     await expect(mark).toHaveAttribute('aria-label', new RegExp(`${o.name_he}, .*${ils(o.price_agorot)}`));
-    await expect(mark.locator('.tag')).toContainText(o.name_he);
+    // MOCK55 (the designer's change 5): the label says the short name (before the comma) and the price
+    await expect(mark.locator('.tag')).toContainText(o.name_he.split(',')[0]!);
     await expect(mark.locator('.tag')).toContainText(ils(o.price_agorot));
 
     // the room round the cushions against the render's approved frame of the set (the camera's part, 1920 × 1080)

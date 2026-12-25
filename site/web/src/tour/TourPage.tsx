@@ -14,7 +14,7 @@
  *  - the visitor may zoom (a pinch, a button), up to ×2.5, and comes back to the whole frame;
  *  - everything round the window is in the page from the start and changes by opacity and transform only.
  */
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { CatalogSlot } from '@hd/shared';
 import { formatIls } from '@hd/shared/money';
 import '../styles/tour.css';
@@ -29,7 +29,7 @@ import { MEDIA_BASE } from '../media';
 import { announce } from '../state/ui';
 import { NOT_FOR_SALE_HE } from '../set-copy';
 import { IconClose, IconDoor, IconOnward, IconUp, IconWhole, IconZoomIn } from '../components/Icons';
-import { Price } from '../components/Media';
+import { NoPic, Price, ProductThumb, productPic } from '../components/Media';
 import type { VariantWheel as WheelComponent } from '../components/VariantWheel';
 import { Waitlist } from '../components/Waitlist';
 import { DIM, REVEAL_MS } from '../components/ring-wheel';
@@ -100,7 +100,7 @@ import { addressAt, asPlace, heldPlace, keepPlace, placeOf, type Place } from '.
 import { CHOOSE_T, atDoor, keepDoor, keepStyle, keptStyle, startOf, type Start } from './choose';
 import { ChooseStyle, StyleOnItsWay } from './ChooseStyle';
 import { DesignRoomLink } from './DesignRoomLink';
-import { firstLoad, memoryState, path as address, replacePath } from '../router';
+import { firstLoad, markEntry, memoryState, path as address, pushPath, replacePath } from '../router';
 import { productHref } from '../pdp/options';
 import { OWNER_PREVIEW, SHARE } from '../share';
 import { STYLES, TOUR_STYLE, StyleMenu, coverPoint, frameFile, styleClip, styleOf, styleTransition, type StyleEntry } from './styles';
@@ -108,7 +108,24 @@ import type { TourEngine } from './engine';
 import { metrics, report, statLine } from './metrics';
 import { coverMap } from './push';
 import type { Reveal, Style, Swap, Ui } from './fx';
-import { MQ, ZOOM, closeReserve, doorRect, isTall, overArc, padded, pinchZoom, rubber, tapRule, wheelArc, type Layout, type Mark } from './layout';
+import {
+  MQ,
+  TAP,
+  ZOOM,
+  besideBoard,
+  boardOf,
+  closeReserve,
+  doorRect,
+  isTall,
+  overArc,
+  padded,
+  pinchZoom,
+  rubber,
+  tapRule,
+  wheelArc,
+  type Layout,
+  type Mark,
+} from './layout';
 import { design as DESIGN, type Design } from '../design/design';
 import { BandChrome, PlanBig, WinChrome, two as dz2, type ChromeData } from '../design/Chrome';
 
@@ -166,6 +183,11 @@ declare global {
       pull?: { over: number; threshold: number; go: boolean; flick: boolean };
       /** MOCK28 (FB85): how the last zoom-out of the room came (a tap beside the products, a swipe, a wheel) */
       zoomOut?: { by: 'tap' | 'swipe' | 'wheel'; t: number };
+      /** MOCK55: the option the open wheel last showed in the room behind it: its slot and position, and how long its
+       *  layer took to be ready (ms from the wheel's rest: a fetch, or 0–1 when it was loaded behind the room) */
+      shown?: { slot: string; pos: number; load: number };
+      /** MOCK55 (ו.4): the marks over the room: on (the entry's hint, a move, a touch, a focus) or at rest (a clean room) */
+      marks?: 'on' | 'rest';
     };
     /** MOCK27: the visitor has made a gesture on the page (the phone's deferred fetches start then) */
     __hdEngaged?: boolean;
@@ -274,6 +296,13 @@ const PUSH_AMP = { room: 1, frame: 0.55 } as const;
  * (rule ו.6: never a zoom-in), like the move between rooms, until the in-room moves have clips of their own.
  */
 const FRAME_FADE_MS = 600;
+/** MOCK55 (ו.4): how long the marks stay with a room that has just come to rest (the entry's hint), and after the last
+ *  move, touch or focus (ms): "a few seconds" */
+const MARKS = { hint: 4200, idle: 2600 } as const;
+/** MOCK55 (the designer's change 5): a label in the reveal: how long it stands, and how many at a time */
+const LABELS = { ms: 700, most: 2 } as const;
+/** MOCK55: the dissolve of an option's layer and shadow into the room behind the open wheel (the variant change's 0.3 s) */
+const SHOW_MS = 300;
 /** a card: its own file, or (MOCK4) its place on its room's sheet of cards, as an SVG that shows only that place.
  *  MOCK6: the place is clipped (an inner svg is its own viewport): a card much taller or wider than the square it is
  *  shown in (the kids' pendant on its cord) no longer shows its neighbours on the sheet beside it.
@@ -353,6 +382,40 @@ const stripFiles = (r: TourData): string[] => [
  *  one clear state for everything without a price (no card, no price yet, not sold now): "עוד לא במכירה", never a blank */
 const priceHe = (s: TourSlot, o: TourOption): string => saleLine(s, o) ?? (o.price_agorot && o.available ? formatIls(o.price_agorot) : NOT_FOR_SALE_HE);
 const nameHe = (s: TourSlot, o: TourOption): string => o.name_he ?? s.name_he;
+/** MOCK55 (the designer's change 5): a product's name as its label says it: what comes before the first comma or dot,
+ *  three words at the most ("זוג מנורות קיר, גליל טרוורטין על לוחית אגוז" → "זוג מנורות קיר") */
+export const shortHe = (name: string, words = 3): string =>
+  name
+    .split(/\s*[,·]\s*/)[0]!
+    .trim()
+    .split(/\s+/)
+    .slice(0, words)
+    .join(' ');
+/**
+ * MOCK55 (Q54-18, the designer's change 9): a product's tile in the strip: its studio picture, by the one picture rule
+ * (components/Media.tsx productPic: its own still, else the still of its set). FB29 holds here: never a crop of the room;
+ * where nothing of ours shows the product, the designed placeholder, its name under it. The number of its versions is a
+ * small count in the tile's corner, never over the product (it was "3 גרסאות", across the picture).
+ */
+function TilePic({ s, o }: { s: TourSlot; o: TourOption }) {
+  // the tour's products come in a file of their own: read here, so the tile is drawn again with them
+  void shopExtraReady.value;
+  const p = outside(s, o);
+  const id = o.product_id ?? o.parts?.[0]?.product_id ?? null;
+  const own = p.kind === 'name' && id ? productPic(id, o.product_id ? skuOf(tour.room, s.id, o.position) : o.parts?.[0]?.variant_id) : null;
+  const still = own && own.kind !== 'room' ? own : null;
+  const kind = p.kind !== 'name' || still ? 'studio' : 'none';
+  return (
+    <span class="pic" data-pic={kind} data-wheel={s.options.length > 1 ? String(s.options.length) : undefined}>
+      {p.kind !== 'name' ? <CardPic s={s} o={o} size={72} /> : still ? <ProductThumb id={id!} still={still} class="tile-still" /> : <NoPic />}
+      {s.options.length > 1 ? (
+        <span class="vn num" aria-hidden="true">
+          {s.options.length}
+        </span>
+      ) : null}
+    </span>
+  );
+}
 /** the slot as the wheel reads it: its options by name; the price and the way to the product are the panel's */
 const wheelSlot = (s: TourSlot): CatalogSlot =>
   ({
@@ -612,8 +675,6 @@ function wayOf(start: Start): string | null {
     ticket && (ROOM_IDS as readonly string[]).includes(ticket.room) ? styleOfRoom(ticket.room as RoomId) : (resolvePlace(placeAtStart(start))?.style ?? null);
   return style === TOUR_STYLE ? null : style;
 }
-/** the tour style's rooms and how many of them have products, as the step says them (its entrance is the door itself) */
-const TOUR_ROOMS = { all: GROUP_IDS.length, furnished: GROUP_IDS.filter((g) => framesIn(TOUR_STYLE, g).some((f) => !isEmptyRoom(f))).length };
 
 export function TourPage() {
   const stage = useRef<HTMLElement>(null);
@@ -756,6 +817,18 @@ export function TourPage() {
   const [stylesOpen, setStylesOpen] = useState(false);
   /** MOCK33 (FB97.3): the "קנה את כל המראה" sheet */
   const [lookOpen, setLookOpen] = useState(false);
+  /** MOCK55 (Q54-09): what opened the sheet: the focus goes back to it when the sheet closes */
+  const lookOpener = useRef<HTMLElement | null>(null);
+  const openLook = (from?: HTMLElement | null) => {
+    lookOpener.current = from ?? (document.activeElement as HTMLElement | null);
+    setLookOpen(true);
+  };
+  const closeLook = useCallback(() => {
+    setLookOpen(false);
+    const to = lookOpener.current;
+    lookOpener.current = null;
+    requestAnimationFrame(() => (to?.isConnected ? to : document.querySelector<HTMLElement>('.tour-buylook'))?.focus({ preventScroll: true }));
+  }, []);
   type Pane = { style: string | null; frame: number; group: GateId | null };
   const [panes, setPanes] = useState<[Pane, Pane]>([
     { style: null, frame: 0, group: null },
@@ -850,6 +923,8 @@ export function TourPage() {
       area: window.__hdTourState?.area,
       zoomOut: window.__hdTourState?.zoomOut,
       pull: window.__hdTourState?.pull,
+      shown: window.__hdTourState?.shown,
+      marks: window.__hdTourState?.marks,
       style: L.style,
       gate: window.__hdTourState?.gate ?? 0,
       gateRoom: L.gateG,
@@ -924,12 +999,98 @@ export function TourPage() {
    */
   const placed = useRef(false);
   useEffect(() => {
-    if (!placed.current || busy || phase === 'entering' || live.current.cfg.fixture || !address.value.startsWith('/tour/')) return;
+    if (live.current.cfg.fixture || !address.value.startsWith('/tour/')) return;
+    // MOCK55 (Q54-10): the step the visit begins at is the first entry, before the tour behind it is ready
+    if (choosing && decided && entryAt.current === null) {
+      entryAt.current = 'choose';
+      markEntry({ hdPlace: 'choose' });
+    }
+    if (!placed.current || busy || phase === 'entering') return;
     const p = phase === 'door' ? null : { style: styleId, room: gateG ?? room };
     keepPlace(p);
-    replacePath(addressAt(address.value, p));
+    recordPlace(p, choosing ? 'choose' : p ? `${p.style}/${p.room}` : 'door');
     // (and again when the address loses it: the wordmark's link to /tour/ from the tour itself)
-  }, [phase, busy, styleId, gateG, room, address.value]);
+  }, [phase, busy, styleId, gateG, room, address.value, choosing, decided, ready]);
+  /**
+   * MOCK55 (Q54-10): the browser's back between the step, the door and the rooms. Each place the visitor lands on adds an
+   * entry to the history (`hdPlace`: 'choose', 'door' or '<style>/<room>'), at the tour's own address of it; back (and
+   * forward) names a place, and the tour goes there by its own way (goPlace). It used to rewrite the one entry, so back
+   * from any room left the site.
+   */
+  const entryAt = useRef<string | null>(null);
+  /** the place the browser's back asked for, while the tour is on its way there */
+  const going = useRef<string | null>(null);
+  function recordPlace(p: Place | null, key: string) {
+    const to = addressAt(address.value, p);
+    if (going.current && going.current !== key) return;
+    if (entryAt.current !== null && entryAt.current !== key && !going.current) pushPath(to, { hdPlace: key });
+    else {
+      replacePath(to);
+      if (entryAt.current !== key || (history.state as { hdPlace?: unknown } | null)?.hdPlace === undefined) markEntry({ hdPlace: key });
+    }
+    entryAt.current = key;
+    going.current = null;
+  }
+  const goPlace = async (key: string): Promise<void> => {
+    going.current = key;
+    entryAt.current = key;
+    const L = live.current;
+    // a walk or a leg that is playing goes straight to its room first
+    if (L.phase === 'entering') skipWalk();
+    else if (legNow.current) skipLeg();
+    const free = async () => {
+      // a beat that is still running ends first (a walk, a room on its way)
+      for (let i = 0; i < 300 && (L.busy || L.phase === 'entering' || closing.current); i++) await new Promise((r) => setTimeout(r, 100));
+      return going.current === key;
+    };
+    if (!(await free())) return;
+    if (key === 'choose') {
+      openStep();
+      stepPushed.current = false;
+    } else {
+      if (step.current.on) {
+        await partHouses();
+        if (stepPushed.current) styleBtn.current?.focus({ preventScroll: true });
+      }
+      if (key === 'door') {
+        if (L.phase === 'room') await (L.style === TOUR_STYLE && L.gateG === null ? goOut() : goStyle(TOUR_STYLE, 0, undefined, 'entry'));
+      } else {
+        const [style, at] = key.split('/') as [string, string];
+        const known = (ROOM_IDS as readonly string[]).includes(at);
+        const frameId = known ? (at as RoomId) : null;
+        if (style === L.style && at === (L.gateG ?? L.room) && L.phase === 'room') void 0;
+        else if (frameId && L.phase === 'door' && style !== TOUR_STYLE) await enterStyle(style);
+        else if (frameId && L.gateG === null && (L.phase === 'door' || L.style === style))
+          await goRoom(frameId, L.phase === 'room' && groupOf(L.room) === groupOf(frameId));
+        else await goStyle(style, 0, undefined, frameId ? groupOf(frameId) : (at as GateId));
+      }
+    }
+    // what follows it (the way out to the door goes through the living room) is over, and the page has drawn it
+    if (!(await free())) return;
+    await new Promise((r) => setTimeout(r, 60));
+    if (!(await free())) return;
+    // it could not go there (no WebGL, a room this build does not have): the entry says where the visitor is
+    going.current = null;
+    const p = L.phase === 'door' ? null : { style: L.style, room: L.gateG ?? L.room };
+    const real = step.current.on ? 'choose' : p ? `${p.style}/${p.room}` : 'door';
+    if (real === key) return;
+    entryAt.current = real;
+    replacePath(addressAt(address.value, p));
+    markEntry({ hdPlace: real });
+  };
+  useEffect(() => {
+    const onPop = (ev: PopStateEvent) => {
+      const key = (ev.state as { hdPlace?: unknown } | null)?.hdPlace;
+      if (typeof key !== 'string' || entryAt.current === null || sheetState.open) return;
+      if (key === (going.current ?? entryAt.current)) return;
+      void goPlaceNow.current(key);
+    };
+    addEventListener('popstate', onPop);
+    return () => removeEventListener('popstate', onPop);
+  }, []);
+  /** the page's own functions, as they are at this render (the listener above is registered once) */
+  const goPlaceNow = useRef(goPlace);
+  goPlaceNow.current = goPlace;
   /** "מילוי וגרירה" is a phone's switch: a wide screen always shows the whole frame */
   const whole = () => live.current.cfg.frame === 'whole' || live.current.lay === 'desk';
   /** a phone's rules: the marks are decoration, the window is the touch target and the strip is the list */
@@ -1018,8 +1179,12 @@ export function TourPage() {
         const q = inWin(p, vp);
         el.style.transform = `translate(${(q.x - 23).toFixed(1)}px, ${(q.y - 23).toFixed(1)}px)`;
         el.style.visibility = q.on ? 'visible' : 'hidden';
-        // the label opens toward the room's middle
-        el.toggleAttribute('data-flip', p.x < vp.w * 0.3);
+        // MOCK55 (the designer's change 5): the label sits under its own product, 12 px from it, or over it where there
+        // is no room under (a tall product, the window's foot): never beside it, over another product
+        const at = tagPlace(optionOf(s, live.current.sel).box, q, cam, vp);
+        el.style.setProperty('--lx', `${at.x.toFixed(1)}px`);
+        el.style.setProperty('--ly', `${at.y.toFixed(1)}px`);
+        el.setAttribute('data-tag', at.side);
       });
       const dim = dimEls.current.get(s.id);
       if (dim) {
@@ -1031,40 +1196,41 @@ export function TourPage() {
       }
     }
   }
+  /**
+   * MOCK55 (the designer's change 5): where a product's label goes, from its mark's centre (CSS px): centred on the
+   * product, its near edge 12 px under the product's box (`below`), or 12 px over it (`above`) when the label would
+   * leave the window's foot; a product taller than half the window keeps its label by its mark (12 px under the dot).
+   * Kept inside the window sideways (a label is about 200 px wide at the most).
+   */
+  function tagPlace(
+    b: readonly number[],
+    q: { x: number; y: number },
+    cam: Cam,
+    vp: { w: number; h: number },
+  ): { x: number; y: number; side: 'below' | 'above' } {
+    const a = frameToScreen(b[0]!, b[2]!, cam, vp, tour.aspect);
+    const z = frameToScreen(b[1]!, b[3]!, cam, vp, tour.aspect);
+    const GAP = 12;
+    const H = 38;
+    const half = 104;
+    const cx = Math.min(Math.max((a.x + z.x) / 2, Math.min(half, vp.w / 2)), Math.max(vp.w - half, vp.w / 2));
+    if (z.y - a.y > vp.h * 0.5) {
+      // a curtain, a floor lamp: by its mark, inside the product
+      const under = q.y + GAP + 8 + H < vp.h;
+      return { x: cx - q.x, y: under ? GAP + 8 : -(GAP + 8), side: under ? 'below' : 'above' };
+    }
+    if (z.y + GAP + H < vp.h - 4) return { x: cx - q.x, y: z.y + GAP - q.y, side: 'below' };
+    return { x: cx - q.x, y: Math.max(a.y - GAP, H + 4) - q.y, side: 'above' };
+  }
   /** where a slot's mark is in the window now (CSS px), or null when it is out of view */
   function markOf(s: TourSlot, e: TourEngine): Mark | null {
     const [u, v] = s.anchors[0]!;
     const q = inWin(frameToScreen(u, v, e.cam, e.vp, tour.aspect), e.vp);
     return q.on ? { id: s.id, x: q.x, y: q.y } : null;
   }
-  /** the labels never cover one another: a label that would is moved up or down a row (wide screens; a phone has none) */
-  const tagW = useRef(new Map<string, number>());
-  function spread() {
-    if (narrow.current?.matches) return;
-    const placed: [number, number, number, number][] = [];
-    for (const s of tour.slots) {
-      const el = spots.current.get(s.id);
-      const tag = el?.querySelector<HTMLElement>('.tag');
-      if (!el || !tag || el.style.visibility === 'hidden') continue;
-      const text = tag.textContent ?? '';
-      let w = tagW.current.get(text);
-      // measured once per label, and never inside an effect (MOCK2: a measurement is what forces a layout): before
-      // the way in starts, and when the room rests. A label that is not laid out yet is asked again next time.
-      if (!w) {
-        w = metrics.dom(() => tag.offsetWidth);
-        if (w) tagW.current.set(text, w);
-      }
-      const m = /translate\(([-\d.]+)px, ([-\d.]+)px\)/.exec(el.style.transform);
-      if (!m || !w) continue;
-      const cx = Number(m[1]) + 23;
-      const cy = Number(m[2]) + 23;
-      const x0 = el.hasAttribute('data-flip') ? cx + 13 : cx - 13 - w;
-      const hit = (y: number) => placed.some((r) => x0 < r[1] + 6 && x0 + w! > r[0] - 6 && y - 15 < r[3] && y + 15 > r[2]);
-      const dy = [0, -30, 30, -60, 60, -90].find((d) => !hit(cy + d)) ?? 0;
-      el.style.setProperty('--ty', `${dy}px`);
-      placed.push([x0, x0 + w, cy + dy - 15, cy + dy + 15]);
-    }
-  }
+  /** MOCK55: the labels no longer stand in rows beside their marks (each sits by its own product: `tagPlace`), and at
+   *  most two are open at a time: nothing to spread */
+  function spread() {}
   const k = () => timeScale();
   /**
    * MOCK2: the first time a ring is animated the browser resolves its style and sets up a compositor animation, and
@@ -1087,6 +1253,77 @@ export function TourPage() {
     el.style.transitionDelay = delay ? `${delay * k()}ms` : '';
     el.toggleAttribute('data-on', on);
   }
+  // ---------- MOCK55 (studio rule ו.4, Q54-21): at rest the room is clean ----------
+  /**
+   * "במנוחה החדר נקי לגמרי, בלי סימנים. הסימנים הקטנים מופיעים כשמזיזים את העכבר מעל החדר או נוגעים במסך, ונעלמים אחרי
+   * כמה שניות בלי תנועה. במקלדת הם מופיעים בפוקוס. בכניסה לחדר מותר רמז קצר." The marks were left on for good. Now the
+   * stage says when they are on (`data-marks`): with the room (the entry's hint, MARKS.hint), on a pointer that moves
+   * over the picture, a touch of it or of a tile of the strip, and while a mark has the keyboard's focus; they fade
+   * MARKS.idle after the last of those (tour.css). Every product stays reachable: its mark is a button still (hidden is
+   * not gone: Tab reaches it and shows it), and a tap or a click anywhere on the product opens it (the tap mask).
+   */
+  const marksT = useRef(0);
+  const labelT = useRef(new Map<string, number>());
+  function marksOff() {
+    clearTimeout(marksT.current);
+    stage.current?.removeAttribute('data-marks');
+    if (window.__hdTourState) window.__hdTourState.marks = 'rest';
+  }
+  function marksOn(ms: number = MARKS.idle) {
+    const st = stage.current;
+    if (!st) return;
+    if (!st.hasAttribute('data-marks')) st.setAttribute('data-marks', '');
+    if (window.__hdTourState) window.__hdTourState.marks = 'on';
+    clearTimeout(marksT.current);
+    marksT.current = window.setTimeout(function rest() {
+      // a mark that holds the keyboard's focus keeps the marks on; a beat still running, too
+      const f = document.activeElement;
+      if (live.current.busy || (f instanceof HTMLElement && f.classList.contains('tour-spot') && f.matches(':focus-visible')))
+        return void (marksT.current = window.setTimeout(rest, 600));
+      marksOff();
+    }, ms * k());
+  }
+  /** MOCK55 (Q54-25): where the pointer was when the room came to rest: a label opens only from a pointer that has moved
+   *  since (after "היכנסו" it stands exactly where the coffee table's mark lands, and opened its label by itself) */
+  const ptrAt = useRef<{ x: number; y: number } | null>(null);
+  const ptrRest = useRef<{ x: number; y: number } | null>(null);
+  const wakeAt = useRef(0);
+  useEffect(() => {
+    const seen = (ev: PointerEvent) => {
+      ptrAt.current = { x: ev.clientX, y: ev.clientY };
+      const st = stage.current;
+      if (!st || ev.pointerType !== 'mouse' || st.hasAttribute('data-ptr')) return;
+      const r = ptrRest.current;
+      if (!r || Math.abs(ev.clientX - r.x) + Math.abs(ev.clientY - r.y) > 3) st.setAttribute('data-ptr', '');
+    };
+    addEventListener('pointermove', seen, { passive: true });
+    addEventListener('pointerdown', seen, { passive: true });
+    return () => {
+      removeEventListener('pointermove', seen);
+      removeEventListener('pointerdown', seen);
+      clearTimeout(marksT.current);
+      for (const t of labelT.current.values()) clearTimeout(t);
+    };
+  }, []);
+  /** the room rests: the pointer has not moved yet */
+  function ptrStill() {
+    ptrRest.current = ptrAt.current ? { ...ptrAt.current } : null;
+    stage.current?.removeAttribute('data-ptr');
+  }
+  /** a pointer that moves over the picture, or a touch of it: the marks come back (written at most every 250 ms) */
+  function marksWake(ev: PointerEvent) {
+    const L = live.current;
+    if (L.phase !== 'room' || L.busy || L.open || L.house !== WM) return;
+    if (ev.type === 'pointermove') {
+      if (ev.pointerType !== 'mouse') return;
+      const r = ptrRest.current;
+      if (r && Math.abs(ev.clientX - r.x) + Math.abs(ev.clientY - r.y) <= 3) return;
+      if (ev.timeStamp - wakeAt.current < 250) return;
+    }
+    wakeAt.current = ev.timeStamp;
+    marksOn();
+  }
+
   const ui: Ui = {
     ring(s, kind) {
       if (prefersReducedMotion()) return;
@@ -1123,11 +1360,42 @@ export function TourPage() {
       // MOCK2: on a phone the labels are not shown at all (tour.css, the designer's rule), so the attribute is not
       // written either — thirteen style recalculations inside the reveal, for something invisible
       if (narrow.current?.matches) return;
-      for (const el of s ? [spots.current.get(s.id)] : spots.current.values()) el?.toggleAttribute('data-label', on);
-      if (s && on) spots.current.get(s.id)?.setAttribute('data-on', '');
+      if (!s || !on) {
+        for (const el of s ? [spots.current.get(s.id)] : spots.current.values()) el?.removeAttribute('data-label');
+        if (!s) {
+          for (const t of labelT.current.values()) clearTimeout(t);
+          labelT.current.clear();
+        }
+        return;
+      }
+      const el = spots.current.get(s.id);
+      if (!el) return;
+      el.setAttribute('data-on', '');
+      // MOCK55 (the designer's change 5: fourteen labels at once covered the room): a name stands 700 ms as the light
+      // passes its product, and two at the most at a time; a third waits for no one, it is simply not said (the hero's
+      // always is: it takes the older one's place). After the reveal a name opens on a hover or a focus only.
+      if (labelT.current.size >= LABELS.most && !labelT.current.has(s.id)) {
+        if (!s.hero) return;
+        const [old, t] = labelT.current.entries().next().value as [string, number];
+        clearTimeout(t);
+        labelT.current.delete(old);
+        spots.current.get(old)?.removeAttribute('data-label');
+      }
+      el.setAttribute('data-label', '');
+      clearTimeout(labelT.current.get(s.id));
+      labelT.current.set(
+        s.id,
+        window.setTimeout(() => {
+          labelT.current.delete(s.id);
+          el.removeAttribute('data-label');
+        }, LABELS.ms * k()),
+      );
     },
     spots(on) {
       for (const el of spots.current.values()) el.toggleAttribute('data-on', on);
+      // MOCK55 (ו.4): the marks come with the room, and are not left on it (marksOn)
+      if (on) marksOn(MARKS.hint);
+      else marksOff();
       // the strip follows the room: whole when the room rests; gathered from the far wall to the near side, 70 ms apart
       const order = on ? items() : [...items()].sort((a, b) => b.depth_m - a.depth_m);
       order.forEach((s, i) => tile(s.id, on, on || prefersReducedMotion() ? 0 : i * 70));
@@ -1602,6 +1870,7 @@ export function TourPage() {
     otherCards(e);
     preloadLeg();
     if (e.house !== WM) return;
+    ptrStill();
     ui.spots(true);
     if (!e.zoomed) spread();
     // MOCK43 (FB130 LBL-1): the reveal's names stand a moment, then the room rests on its marks alone (a name comes back
@@ -2957,8 +3226,16 @@ export function TourPage() {
     setStylesOpen(false);
     setAgain(true);
     setChoosing(true);
+    stepPushed.current = true;
   };
-  const closeStep = () => void partHouses().then(() => styleBtn.current?.focus({ preventScroll: true }));
+  /** MOCK55: the step on the screen was opened over a place of the tour (its entry is on top of that place's) */
+  const stepPushed = useRef(false);
+  const closeStep = () => {
+    // MOCK55 (Q54-10): the step opened anew is an entry of its own: closing it is the browser's back (goPlace parts the
+    // houses), so nothing is left behind it
+    if (stepPushed.current && (history.state as { hdPlace?: unknown } | null)?.hdPlace === 'choose') return void history.back();
+    void partHouses().then(() => styleBtn.current?.focus({ preventScroll: true }));
+  };
   // a visit that began in another style: its first room is in
   const [wayGone, setWayGone] = useState(false);
   useEffect(() => {
@@ -3050,6 +3327,15 @@ export function TourPage() {
    * a gentler close-up that frames the product, centred in what the wheel leaves free, never a magnified blur
    */
   function closeCam(e: TourEngine, s: TourSlot): Cam {
+    const cam = closeCamSharp(e, s);
+    // MOCK55 (Q54-24): on a wide screen the wheel's board stands at the picture's lower left: a product under it (a third
+    // of the ribbed cushion was) is moved clear of it, as far as the frame has room to give
+    if (live.current.lay !== 'desk' || !whole() || cam.z <= e.rest.z * 1.0001) return cam;
+    const b = optionOf(s, e.selection).box;
+    const c = besideBoard(cam, b, boardOf(e.vp, !!optionOf(s, e.selection).parts?.length), e.vp, tour.aspect);
+    return c === cam ? cam : clear(e, c, b) === c ? c : cam;
+  }
+  function closeCamSharp(e: TourEngine, s: TourSlot): Cam {
     const cam = closeCamDeep(e, s);
     const { fw, fh } = coverSize(e.vp, tour.aspect);
     const cap = e.rest.z * Math.max(1, sharpCap(e.sourceFor(s.id), fw, e.rest.z, phoneScreen() ? SHARP_MIN.phone : SHARP_MIN.desk));
@@ -3225,12 +3511,37 @@ export function TourPage() {
       sharpen(e);
     });
   /**
-   * FB20: the ring rests on an option. The room does not change under the open wheel; the option's layer (a patch, in a
-   * wheel of many) is fetched now, so the selection's reveal starts at once.
+   * FB20: the ring rests on an option. MOCK55 (the designer's change 6, Q54-03: the wheel turned and the room stood
+   * still, and "הוספה לסל" added a product the room did not show): the room behind the wheel now shows the option the
+   * ring rests on. The wheel says so 150 ms after it stops (RingWheel REST_MS); the option's layer (a patch, in a wheel
+   * of many) is fetched then, and once it is on the GPU its layer and shadow dissolve in over the one shown (fx.show,
+   * SHOW_MS). The wheel never waits for it: it is DOM, and a rest that the visitor has already left is skipped (a slow
+   * layer on a phone shows the last option rested on, never one in between). "בחירה" confirms what is shown and closes;
+   * closing without choosing puts the earlier one back (closeBody).
    */
+  const shownT = useRef(0);
+  const showing = useRef<Promise<void>>(Promise.resolve());
   function preview(s: TourSlot, pos: number) {
     const e = engine.current;
-    if (e && pos !== e.selection[s.id]) void e.option(s.id, pos);
+    const m = mod.current;
+    if (!e || !m) return;
+    const t = ++shownT.current;
+    const still = () => t === shownT.current && live.current.open?.slot.id === s.id && !closing.current;
+    const t0 = performance.now();
+    void e
+      .option(s.id, pos)
+      .then(() => {
+        const load = Math.round(performance.now() - t0);
+        if (!still()) return;
+        showing.current = showing.current
+          .then(() => (still() ? m.show(e, s, pos, SHOW_MS) : undefined))
+          .then(() => {
+            // the tests and the evidence: what the room shows, and how long its layer took
+            if (window.__hdTourState && e.selection[s.id] === pos) window.__hdTourState.shown = { slot: s.id, pos, load };
+          })
+          .catch(() => undefined);
+      })
+      .catch(() => undefined);
   }
   /**
    * The wheel closes: `chosen` is the option picked (a position), or null (Escape, X, a tap outside: nothing changes).
@@ -3270,6 +3581,9 @@ export function TourPage() {
     const m = mod.current;
     picker()?.removeAttribute('data-in');
     e.setDprCap(2);
+    // MOCK55: no option is shown after this; one dissolving in now lands first
+    shownT.current++;
+    await showing.current;
     // the camera back to the whole frame; a cancel lifts the dim on the way (a choice: the reveal lifts it)
     const back = (lift: boolean) => {
       const ev0 = e.d.ev;
@@ -3298,10 +3612,16 @@ export function TourPage() {
         if (Math.abs(u - e.rest.cu) > half * 0.8) e.rest = clampCam({ ...e.rest, cu: u }, e.vp, tour.aspect);
       }
       // the reveal, then the camera back: its last stretch runs under the first of the move
+      // MOCK55: the option the wheel showed in the room is the one chosen: it is the visitor's choice from here (the
+      // reveal then only lifts the dim); another one (a choice made before its layer landed) comes in with the reveal
+      if (e.selection[o.slot.id] === chosen && chosen !== o.before) e.confirm(o.slot.id);
       const reveal = m.select(e, o.slot, chosen, REVEAL_MS);
       await e.wait(REVEAL_MS * 0.7);
       await Promise.all([reveal, back(false)]);
       setSel({ ...e.selection });
+    } else if (m && (e.selection[o.slot.id] ?? 1) !== o.before) {
+      // MOCK55: closed without choosing: the earlier option comes back into the room as the camera goes back
+      await Promise.all([m.show(e, o.slot, o.before, SHOW_MS), back(true)]);
     } else await back(true);
     e.d.ev = 0;
     e.d.vig = 0;
@@ -3580,13 +3900,19 @@ export function TourPage() {
   }
   function onPointerDown(ev: PointerEvent) {
     clearTimeout(hint.current);
+    marksWake(ev);
     const L = live.current;
     const e = engine.current;
     if (!e || L.phase !== 'room' || L.busy || (ev.target as Element).closest('button, a')) return;
     // MOCK31 (FB86): a phone fetches the frame's zoom plate at its first touch of the room (a desktop has it already)
     void e.loadPlate(1);
     // the window's place on the glass now (the page may have scrolled since it was measured): read once, at the touch
-    if (!ptrs.current.size) origin.current = metrics.dom(() => ({ x: box.current.x - scrollX, y: box.current.y - scrollY }));
+    if (!ptrs.current.size) {
+      // MOCK55: read where the window is now: on a wide screen the kept box was 23 px off (the picture's own margin), so a
+      // press was read that far above the pointer
+      const r = metrics.dom(() => win.current?.getBoundingClientRect());
+      origin.current = r ? { x: r.left, y: r.top } : { x: box.current.x - scrollX, y: box.current.y - scrollY };
+    }
     ptrs.current.set(ev.pointerId, { x: ev.clientX - origin.current.x, y: ev.clientY - origin.current.y, moved: 0 });
     if (ptrs.current.size !== 2 || L.open || !whole() || !canZoom()) return;
     // two fingers: the point of the room between them stays between them
@@ -3598,6 +3924,7 @@ export function TourPage() {
   function onPointerMove(ev: PointerEvent) {
     const p = ptrs.current.get(ev.pointerId);
     const e = engine.current;
+    if (!p) marksWake(ev);
     if (!p || !e) return;
     const x = ev.clientX - origin.current.x;
     const y = ev.clientY - origin.current.y;
@@ -3738,16 +4065,62 @@ export function TourPage() {
     }
     // "נקודות בלבד" (a switch): the first tap always zooms ×2 to the place, the second opens the product
     if (L.cfg.pick === 'dots' && canZoom() && e.cam.z < e.rest.z * ZOOM.snap) return void zoomTo(ZOOM.step, at);
+    const from = (id: string) => (L.cfg.pick === 'list' ? tiles.current.get(id) : spots.current.get(id));
+    // MOCK55 (ו.4, Q54-08): the marks are no longer left on, so a first tap anywhere on a product opens it: the product
+    // under the finger, by the tap mask (a small product next to the finger's point keeps its turn: `under`)
+    const on = e.slotAt(at.u, at.v);
+    if (on) {
+      const hit = under(x + origin.current.x, y + origin.current.y, on);
+      return void openSlot(hit, from(hit.id));
+    }
     const r = tapRule(x, y, marks(e));
     // MOCK28 (FB85): a gentle tap beside the products: into its area, or (zoomed) back to the whole room
     if (!r) return tapBeside(e, at);
-    const from = (id: string) => (L.cfg.pick === 'list' ? tiles.current.get(id) : spots.current.get(id));
     if ('open' in r) return void openSlot(e.slot(r.open), from(r.open));
     // two marks too close to tell apart: ×2 to the point, where they stand apart (and once more, up to the limit);
     // MOCK4: in a room without zoom, the nearer one opens
     const z = !canZoom() ? 0 : e.cam.z < ZOOM.step - 0.01 ? ZOOM.step : e.cam.z < ZOOM.max - 0.01 ? ZOOM.max : 0;
     if (z) void zoomTo(z, at);
     else void openSlot(e.slot(r.nearest), from(r.nearest));
+  }
+
+  /**
+   * MOCK55 (Q54-08, "the hit goes to the thing under the finger"): the product a press at (clientX, clientY) means.
+   * On a mark (10 px): the mark's own product, the nearest of two. Else the product whose pixels are under the point (the
+   * tap mask) wins; a small product (under 44 px on screen) whose mark
+   * is within 16 px of the point keeps its turn over a big one behind it (a candle holder on the coffee table: a finger
+   * is not that exact); where the mask has nothing, the nearest mark within reach, else `fallback` (the mark pressed).
+   */
+  function under(clientX: number, clientY: number, fallback: TourSlot): TourSlot {
+    const e = engine.current;
+    if (!e) return fallback;
+    // the window where it is now (the box kept from the last measure may be older than the stage's last move)
+    const o = metrics.dom(() => win.current?.getBoundingClientRect() ?? { x: 0, y: 0 });
+    const x = clientX - o.x;
+    const y = clientY - o.y;
+    const at = screenToFrame(x, y, e.cam, e.vp, tour.aspect);
+    const hits = e.slotsAt(at.u, at.v);
+    let near: Mark | null = null;
+    let d = Infinity;
+    for (const m of marks(e)) {
+      const dm = Math.hypot(m.x - x, m.y - y);
+      if (dm < d) {
+        d = dm;
+        near = m;
+      }
+    }
+    const nearSlot = near && d <= TAP.near ? e.slot(near.id) : null;
+    if (!hits.length) return nearSlot ?? fallback;
+    // on a mark itself: its own product, whatever is drawn there (a mark may stand between the two parts of a pair)
+    if (nearSlot && d <= 10) return nearSlot;
+    // two products at one depth share the mask's code: of those, the one whose mark is by the finger
+    if (nearSlot && hits.some((h) => h.id === nearSlot.id)) return nearSlot;
+    const hit = hits[0]!;
+    if (!nearSlot || d > 16) return hit;
+    const b = optionOf(nearSlot, e.selection).box;
+    const { fw, fh } = coverSize(e.vp, tour.aspect);
+    const small = Math.min((b[1] - b[0]) * fw * e.cam.z, (b[3] - b[2]) * fh * e.cam.z) < 44;
+    return small ? nearSlot : hit;
   }
 
   /** MOCK28 (FB85): a tap or a click that is on no product: zoomed, the room goes back to the whole frame; at rest, it
@@ -4183,6 +4556,8 @@ export function TourPage() {
               hidden={phase === 'door' || !wm || !!fixture || gate}
               {...(strip ? off : {})}
               key={`spots-${room}`}
+              // MOCK55 (ו.4): the keyboard's focus on a mark shows the marks
+              onFocusIn={() => marksOn()}
             >
               {shown.map((s, i) => {
                 const o = optionOf(s, sel);
@@ -4204,14 +4579,24 @@ export function TourPage() {
                     tabIndex={strip ? -1 : undefined}
                     aria-label={`${s.name_he}: ${nameHe(s, o)}${price ? `, ${price}` : ''}. ${s.options.length > 1 ? `פתיחת ${s.options.length} גרסאות` : s.closeup === false ? 'פרטים' : 'תקריב'}`}
                     disabled={busy || !!open}
-                    onClick={(ev) => void openSlot(s, ev.currentTarget)}
+                    onClick={(ev) => {
+                      // MOCK55 (Q54-08): two marks may stand on one another (the tray and the bowl, 19 px apart): a press
+                      // with a pointer opens what is under it (the tap mask), not whichever button lies on top
+                      const hit = ev.detail > 0 ? under(ev.clientX, ev.clientY, s) : s;
+                      void openSlot(hit, spots.current.get(hit.id) ?? ev.currentTarget);
+                    }}
                   >
                     <span class="mark" aria-hidden="true" />
+                    {/* MOCK55 (the designer's change 5, Q54-07): a short name and the price. No number, no "גרסאות"; the
+                        name and the price are each isolated, so a Latin letter in a name ("סט B") never turns the line */}
                     <span class="tag" aria-hidden="true">
-                      {dz ? <span class="dz-i">{dz2(i + 1)}</span> : null}
-                      {nameHe(s, o)}
-                      {price ? <span class="num"> · {price}</span> : null}
-                      {s.options.length > 1 ? <span class="vn"> · {s.options.length} גרסאות</span> : null}
+                      <bdi class="nm">{shortHe(nameHe(s, o))}</bdi>
+                      {price ? (
+                        <>
+                          <span class="sep"> · </span>
+                          <bdi class="num">{price}</bdi>
+                        </>
+                      ) : null}
                     </span>
                   </button>
                 );
@@ -4270,7 +4655,7 @@ export function TourPage() {
                 ) : null}
                 {/* MOCK33 (FB97.3): the frame's whole look, at the options its wheels are on, into the cart */}
                 {inRoom && wm && gateG === null && lookN > 0 ? (
-                  <button type="button" class="tour-buylook" data-n={lookN} disabled={busy || !!open} onClick={() => setLookOpen(true)}>
+                  <button type="button" class="tour-buylook" data-n={lookN} disabled={busy || !!open} onClick={(ev) => openLook(ev.currentTarget)}>
                     קנה את כל המראה
                   </button>
                 ) : null}
@@ -4286,7 +4671,7 @@ export function TourPage() {
                         void goStyle(
                           styleId,
                           0,
-                          () => void (lookOf(tour.room, tour.slots, engine.current?.selection ?? sel).lines.length && setLookOpen(true)),
+                          () => void (lookOf(tour.room, tour.slots, engine.current?.selection ?? sel).lines.length && openLook()),
                           'living-room',
                         )
                       }
@@ -4294,9 +4679,6 @@ export function TourPage() {
                       קנו את מראה הסלון
                     </button>
                   </p>
-                ) : null}
-                {lookOpen ? (
-                  <BuyLook frame={tour.room} slots={tour.slots} selection={engine.current?.selection ?? sel} onClose={() => setLookOpen(false)} />
                 ) : null}
               </div>
             </div>
@@ -4322,19 +4704,17 @@ export function TourPage() {
                         aria-label={`${s.name_he}: ${nameHe(s, o)}${price ? `, ${price}` : ''}. ${s.options.length > 1 ? `פתיחת ${s.options.length} גרסאות` : s.closeup === false ? 'פרטים' : 'תקריב'}`}
                         disabled={busy || !!open}
                         // the touch itself answers in the room: one ring on the product's mark ties the list to the picture
-                        onPointerDown={() => !live.current.busy && ui.ring(s, 'tile')}
+                        onPointerDown={() => {
+                          if (live.current.busy) return;
+                          // MOCK55 (ו.4): a touch of the list shows the marks again, and its own product's ring
+                          marksOn();
+                          ui.ring(s, 'tile');
+                        }}
                         onClick={(ev) => void openSlot(s, ev.currentTarget)}
                       >
-                        <span class="pic" data-pic={outside(s, o).kind} data-wheel={s.options.length > 1 ? String(s.options.length) : undefined}>
-                          <CardPic s={s} o={o} size={72} />
-                          {/* MOCK13 (FB32): "3 גרסאות", so the visitor knows there is a wheel to open */}
-                          {s.options.length > 1 ? (
-                            <span class="vn" aria-hidden="true">
-                              {s.options.length} גרסאות
-                            </span>
-                          ) : null}
-                        </span>
-                        <span class="nm">{nameHe(s, o)}</span>
+                        <TilePic s={s} o={o} />
+                        {/* MOCK55 (the designer's change 9): two words, whole; the full name is the button's own */}
+                        <span class="nm">{shortHe(nameHe(s, o), 2)}</span>
                       </button>
                     </li>
                   );
@@ -4376,11 +4756,8 @@ export function TourPage() {
                     <IconOnward />
                   </span>
                 </button>
-                {/* MOCK10: the scroll cue — a hairline that draws itself down, and a word; the scroll goes in too */}
-                <span class="tour-cue" aria-hidden="true">
-                  <i />
-                  <span>או גללו</span>
-                </span>
+                {/* MOCK55 (Q54-05, the designer's change 2): the cue "או גללו" is gone: it did not read on the door (1.4 to
+                    2.7:1) and the button is the one action. The scroll goes in as before */}
                 {/* MOCK2: the room is made ready before anything moves; the quiet line says so while it is (FB1) */}
                 <span class="tour-temp" role="status">
                   {waiting && !warm ? 'מכינים את החדר…' : ''}
@@ -4502,10 +4879,9 @@ export function TourPage() {
                 </div>
               ) : null}
               <p class="tour-sale" data-temp="" {...(inRoom && wm && !isEmptyRoom(room) ? {} : { hidden: true })}>
-                {count.total} מוצרים למכירה בחדר
+                {/* MOCK55 (the designer: "14 למכירה, 1 מהם לא במכירה" says two things): what is on sale now, and only that */}
+                {count.total - soonN - unsoldN} מוצרים למכירה בחדר
                 {heldN ? <span class="tour-held-n"> · {heldN} מהם מחכים לתקן בטיחות</span> : null}
-                {soonN ? <span class="tour-held-n"> · {soonN} מהם בקרוב</span> : null}
-                {unsoldN ? <span class="tour-held-n"> · {unsoldN} מהם עוד לא במכירה</span> : null}
               </p>
               <div>
                 {rooms.map((r, i) => (
@@ -4559,13 +4935,15 @@ export function TourPage() {
                   href="#tour-items"
                   onClick={(ev) => {
                     ev.preventDefault();
+                    // MOCK55 (Q54-28): one name for one thing: the frame's look, in its sheet
+                    if (lookN > 0) return void setMore(false, false).then(() => openLook(fold.current));
                     void setMore(false, false);
                     const h = document.getElementById('tour-items');
                     h?.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
                     h?.focus({ preventScroll: true });
                   }}
                 >
-                  קנה את המראה
+                  {lookN > 0 ? 'קנה את כל המראה' : 'מה יש בחדר'}
                 </a>
               )}
               <a class="btn btn-ghost tour-home" href="/">
@@ -4580,7 +4958,9 @@ export function TourPage() {
             ) : null}
 
             {/* the mock-up's own switches (temporary): the owner chooses between the concepts while they move */}
-            {SHARE ? null : (
+            {/* MOCK55 (Q54-26, the designer's change 3): a development tool: in the site's own build (the tests, the dev
+                server), never in an Artifact a visitor or the owner's guests open (the preview, the share build) */}
+            {SHARE || __ARTIFACT__ ? null : (
               <details class="tour-panel">
                 <summary>בקרה זמנית</summary>
                 {radios(
@@ -4728,10 +5108,15 @@ export function TourPage() {
               onCancel={() => close(null)}
               arc={wheelArc(lay, winSize, winSize.vh, cfg.frame === 'fill')}
               inline
-              chooseLabel={phone ? 'בחירה' : undefined}
+              // MOCK55 (Q54-32): one version is nothing to choose; and the room shows the option already: "בחירה", one word
+              chooseLabel={open.slot.options.length > 1 ? 'בחירה' : 'חזרה לחדר'}
               closeLabel="סגירת התקריב"
             />
           ) : null}
+          {/* MOCK55 (Q54-01): the sheet is the tour's own child, never a child of the band under the picture: there it was
+              stacked inside the band's row (z-index 4), under the route's strip (the same 4, later in the page), which
+              took the click meant for "הוספת הכול לסל". Here it is over every control of the tour, at any size. */}
+          {lookOpen ? <BuyLook frame={tour.room} slots={tour.slots} selection={engine.current?.selection ?? sel} onClose={closeLook} /> : null}
           {sheet ? (
             <ProductSheet
               key={`${sheet.slot}:${sheet.product}`}
@@ -4744,6 +5129,8 @@ export function TourPage() {
                 const pos = s?.options.find((o) => o.product_id === sheet.product && skuOf(tour.room, s.id, o.position) === variant)?.position;
                 if (pos) setWheelTo(pos);
               }}
+              // MOCK55 (Q54-11): the full page takes the close-up's entry too, not only the sheet's
+              under={zoomEntry.current ? 1 : 0}
               onFull={() => (open ? leaveFor(open.slot, wheelTo ?? sheet.pos, sheet.product) : undefined)}
               onClosed={() => setSheet(null)}
             />
@@ -4812,7 +5199,6 @@ export function TourPage() {
             opening={parting}
             again={again}
             live={decided}
-            tourRooms={TOUR_ROOMS}
             onChoose={(id) => void chooseStyle(id)}
             onClose={closeStep}
           />

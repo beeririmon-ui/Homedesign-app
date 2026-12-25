@@ -173,7 +173,7 @@ test.describe('MOCK8: the arrival by scroll, the cushion wheel, the studio pictu
     expect(hrefs.length).toBeGreaterThanOrEqual(3);
     for (const h of hrefs) expect(h).toMatch(/M0-W\/studio\.512\.webp$/);
     await page.keyboard.press('ArrowLeft');
-    await page.getByRole('button', { name: 'בחירה והצגה בחדר' }).click();
+    await page.getByRole('button', { name: 'בחירה', exact: true }).click();
     await expect(page.getByRole('dialog')).toBeHidden();
     await atRest(page);
     const a = await page.evaluate(() => window.__hdTour!.selection['cushions']);

@@ -74,7 +74,7 @@ export function CartDrawer() {
           <ul class="cd-lines" aria-label="פריטים בסל">
             {lines.map((l) => (
               <li key={`${l.variant_id}:${l.pack}`} class="cd-line">
-                <ProductThumb id={l.product_id} class="cd-thumb" />
+                <ProductThumb id={l.product_id} variant={l.variant_id} class="cd-thumb" />
                 <div class="cd-body">
                   <a class="cd-name" href={shopPath(l.product_id)} onClick={() => (cartOpen.value = false)}>
                     {l.name_he}

@@ -63,7 +63,48 @@ export function replacePath(to: string): void {
 const memory: { paths: string[]; at: number } = { paths: [path.value], at: 0 };
 /** the history state of the page shown, for an entry added on it (tour/TourPage.tsx: a close-up's) */
 export const memoryState = (): Record<string, unknown> => (MEMORY ? { hdMem: memory.at } : {});
-function memoryEntry(next: string, replace: boolean): void {
+/**
+ * MOCK55 (Q54-10): the page shown adds an entry of its own at a new address of itself (the tour: a room, the door), so
+ * the browser's back brings the visitor there and does not leave the site. Not a page change: nothing is mounted again,
+ * nothing scrolls, nothing waits. `state` is kept in the entry (the page reads it on `popstate`).
+ */
+export function pushPath(to: string, state: Record<string, unknown>): void {
+  const next = normalise(to);
+  try {
+    if (MEMORY) {
+      history.pushState({ ...state, hdMem: memory.at + 1 }, '');
+      memory.at += 1;
+      memory.paths.length = memory.at;
+      memory.paths.push(next);
+    } else history.pushState(state, '', next);
+  } catch {
+    // a host that refuses history entries: back leaves the tour as before
+    return replacePath(to);
+  }
+  path.value = next;
+}
+/** MOCK55: the entry the visitor stands on says more of itself (the tour's place), at the same address */
+export function markEntry(state: Record<string, unknown>): void {
+  try {
+    history.replaceState({ ...(history.state as object | null), ...state }, '');
+  } catch {
+    // no history: nothing to mark
+  }
+}
+function memoryEntry(next: string, replace: boolean, over = false): void {
+  // MOCK55 (Q54-11): the page takes the place of an entry the page shown added itself (a sheet's): that entry holds the
+  // page's own place in the list, so the new page gets one of its own
+  if (over) {
+    memory.at += 1;
+    memory.paths.length = memory.at;
+    memory.paths.push(next);
+    try {
+      history.replaceState({ hdMem: memory.at }, '');
+    } catch {
+      // as below
+    }
+    return;
+  }
   if (replace) memory.paths[memory.at] = next;
   else {
     memory.at += 1;
@@ -78,7 +119,8 @@ function memoryEntry(next: string, replace: boolean): void {
   }
 }
 
-export function navigate(to: string, opts: { replace?: boolean } = {}): void {
+/** `over` (MOCK55): the new page takes the place of the entry the page shown added for a sheet of its own */
+export function navigate(to: string, opts: { replace?: boolean; over?: boolean } = {}): void {
   const next = normalise(to);
   // S19, QA ת55: the cart, the checkout and the order page always load as their own document (no beacon, their own CSP)
   if (!MEMORY && typeof location !== 'undefined' && loadsAsDocument(next)) {
@@ -86,10 +128,10 @@ export function navigate(to: string, opts: { replace?: boolean } = {}): void {
     return;
   }
   if (!MEMORY && typeof history !== 'undefined') {
-    if (opts.replace) history.replaceState(null, '', next);
+    if (opts.replace || opts.over) history.replaceState(null, '', next);
     else history.pushState(null, '', next);
   }
-  if (MEMORY && typeof history !== 'undefined') memoryEntry(next, !!opts.replace);
+  if (MEMORY && typeof history !== 'undefined') memoryEntry(next, !!opts.replace, !!opts.over);
   moved = true;
   path.value = next;
   if (typeof window !== 'undefined') window.scrollTo({ top: 0 });

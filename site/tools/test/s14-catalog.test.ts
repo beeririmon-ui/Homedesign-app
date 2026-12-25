@@ -196,7 +196,7 @@ describe('ת33: the customer reads the shop’s Hebrew, never the studio’s not
     expect(publicTexture('קיימת גרסה מבריקה באותו ליסטינג')).toBeNull();
     expect(publicTexture('textured cotton')).toBeNull();
     const d = publicDescription({ texture: null, notes: 'הערת ליקוט פנימית: vid מומלץ' } as { texture: null }, ['כותנה'], [50, 70], 'כרית.');
-    expect(d).toBe('חומרים: כותנה. מידות: 50 × 70 ס"מ (לפי הספק, לא אומת).');
+    expect(d).toBe('חומרים: כותנה. מידות: 50 × 70 ס"מ.');
     expect(publicDescription({ texture: null }, [], [], 'כרית.')).toBe('כרית.');
   });
 

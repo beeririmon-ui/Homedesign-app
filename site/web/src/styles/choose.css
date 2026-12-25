@@ -309,42 +309,6 @@ html[data-start='style'] .tour[data-phase='door'] .tour-g {
   color: var(--light);
   font: 400 clamp(14px, 1.1vw, 17px) / 24px var(--f-text);
 }
-.hs-rooms {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 9px;
-  color: var(--light-2);
-  font: 400 13px / 1.4 var(--f-text);
-}
-.hs-rooms b {
-  color: var(--brass);
-  font-weight: 500;
-}
-.hs-w {
-  order: -1;
-  /* the same height with and without the words beside the windows: the names stand on one line */
-  min-height: 18px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  white-space: nowrap;
-}
-.hs-win {
-  flex: none;
-  display: flex;
-  gap: 4px;
-}
-.hs-win i {
-  /* eight of them in the narrowest slit */
-  width: clamp(4px, calc((var(--n) - 2 * var(--in) - 28px) / 8), 8px);
-  height: 12px;
-  border-radius: 1px;
-  box-shadow: inset 0 0 0 1px rgba(244, 239, 231, 0.5);
-}
-.hs-win i[data-lit] {
-  background: #f0c886;
-  box-shadow: 0 0 8px rgba(240, 200, 134, 0.55);
-}
 .hs-go {
   display: flex;
   align-items: center;
@@ -372,12 +336,11 @@ html[data-start='style'] .tour[data-phase='door'] .tour-g {
 }
 /* what only the open door says */
 .hs-line,
-.hs-go,
-.hs-more {
+.hs-go {
   opacity: 0;
   transition: opacity calc(200ms * var(--tk, 1)) linear;
 }
-.hs[data-on] :is(.hs-line, .hs-go, .hs-more) {
+.hs[data-on] :is(.hs-line, .hs-go) {
   opacity: 1;
   transition: opacity calc(420ms * var(--tk, 1)) linear calc(180ms * var(--tk, 1));
 }
@@ -527,7 +490,6 @@ html[data-start='style'] .tour[data-phase='door'] .tour-g {
     padding: 0 16px;
   }
   .hs-line,
-  .hs-n,
   .hs-go {
     grid-column: 1 / -1;
   }
@@ -547,36 +509,16 @@ html[data-start='style'] .tour[data-phase='door'] .tour-g {
   .hs-name {
     font-size: clamp(23px, 6.6vw, 38px);
   }
+  /* MOCK55 (Q54-22): the one line under the name is the house's mood (the count of rooms is gone) */
   .hs-line {
-    display: none;
+    display: block;
     width: auto;
     height: auto;
     opacity: 1;
-    font-size: 14px;
-    line-height: 1.25;
-  }
-  /* the windows beside the name, on its shade; the words under it */
-  .hs-rooms {
-    display: contents;
-  }
-  .hs-w {
-    grid-area: 1 / 2;
-    order: 0;
-    padding-top: 2px;
-  }
-  .hs-n {
     color: #ddd5c9;
     font-size: 13px;
     line-height: 1.25;
   }
-  .hs-win {
-    gap: 3px;
-  }
-  .hs-win i {
-    width: 5px;
-    height: 9px;
-  }
-  .hs-more,
   .hs-go {
     display: none;
   }
@@ -588,7 +530,7 @@ html[data-start='style'] .tour[data-phase='door'] .tour-g {
     opacity: 1;
     font-size: 13px;
   }
-  .hs[aria-busy='true'] :is(.hs-n, .hs-line) {
+  .hs[aria-busy='true'] .hs-line {
     display: none;
   }
   .choose[data-opening] .hs[data-side='before'] {
@@ -630,9 +572,6 @@ html[data-start='style'] .tour[data-phase='door'] .tour-g {
   }
   .hs-name {
     font-size: 20px;
-  }
-  .hs-rooms {
-    font-size: 12px;
   }
 }
 

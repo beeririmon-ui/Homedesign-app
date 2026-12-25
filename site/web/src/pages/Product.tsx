@@ -6,7 +6,7 @@ import type { Pack, PublicProduct } from '@hd/shared';
 import { packLabelHe, saleQtyLabelHe } from '@hd/shared/packs';
 import { catalog, product, slotOf, optionImage as optionPhoto, isTourProduct } from '../catalog';
 import { mediaUrl } from '../media';
-import { Price, galleryImages, optionImage } from '../components/Media';
+import { NoPic, Price, galleryImages, optionImage } from '../components/Media';
 import { ProductGallery } from '../components/ProductGallery';
 import { SHARE, SHOP_SOON_HE } from '../share';
 import { addToCart, cartBusy, justAdded } from '../state/cart';
@@ -60,7 +60,7 @@ const swatchOf =
  * no way back (the sheet closes instead), the bar with "הוספה לסל" always at the bottom, and a link to the full page.
  * `onVariant`: the option chosen here, so the room's wheel follows it; `onFull`: before the full page opens.
  */
-export type SheetMode = { onVariant?: (variantId: string) => void; onFull?: (variantId: string) => void };
+export type SheetMode = { onVariant?: (variantId: string) => void; onFull?: (variantId: string, href: string) => void };
 
 /** `variant`: the SKU a link names (`?v=`, the tour's wheel); the page opens on the room's and takes it once hydrated */
 export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant?: string | null; sheet?: SheetMode }) {
@@ -151,7 +151,16 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
   // FB45: back to the tour's frame, on the choice the visitor left it with (tour/back.ts; the tour takes the ticket)
   const toRoom = sheet ? (
     // MOCK34 (FB110): the full page, to share and for search engines (the sheet itself closes by X, Esc, back, a swipe)
-    <a class="btn btn-ghost psheet-full" href={productHref(p.id, v.variant_id)} onClick={() => sheet.onFull?.(v.variant_id)}>
+    <a
+      class="btn btn-ghost psheet-full"
+      href={productHref(p.id, v.variant_id)}
+      onClick={(e) => {
+        // a new tab keeps the browser's own way; else the sheet leaves for the page (ProductSheet `full`)
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !sheet.onFull) return;
+        e.preventDefault();
+        sheet.onFull(v.variant_id, productHref(p.id, v.variant_id));
+      }}
+    >
       לעמוד המלא
     </a>
   ) : back || fromTour || (TOUR && isTourProduct(p.id)) ? (
@@ -196,6 +205,8 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
           ) : (
             // MOCK23 (QA SB2): never an empty tile: the product's name on the paper (a print: and that it comes unframed)
             <div class="product-noimg" data-noimg="" aria-hidden="true">
+              {/* MOCK55: the designed placeholder (the studio's cream and its quiet mark), the name under it */}
+              <NoPic class="noimg-mark" />
               <span class="noimg-name">{title}</span>
               {print ? <span class="small">{NO_FRAME_HE}</span> : null}
             </div>

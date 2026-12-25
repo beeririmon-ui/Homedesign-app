@@ -16,7 +16,7 @@
 import { IconClose } from '../components/Icons';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentType } from 'preact';
-import { memoryState } from '../router';
+import { memoryState, navigate } from '../router';
 import { product } from '../catalog';
 import type { SheetMode } from '../pages/Product';
 import type { PublicProduct } from '@hd/shared';
@@ -36,6 +36,7 @@ export function ProductSheet({
   opener,
   onVariant,
   onFull,
+  under = 0,
   onClosed,
 }: {
   productId: string;
@@ -44,6 +45,8 @@ export function ProductSheet({
   opener: HTMLElement | null;
   onVariant: (variantId: string) => void;
   onFull: (variantId: string) => void;
+  /** MOCK55: the entries of the page's own under this sheet's (the tour's close-up: 1) that the full page replaces too */
+  under?: number;
   onClosed: () => void;
 }) {
   const [Page, setPage] = useState<ProductPage | null>(null);
@@ -79,6 +82,21 @@ export function ProductSheet({
     finish();
   };
 
+  /**
+   * MOCK55 (Q54-11): "לעמוד המלא" leaves no dead entry behind. The page takes the place of the sheet's own entry (and,
+   * over a close-up of the tour, of the close-up's too: `under`), so one "back" from it is the shop, or the room.
+   */
+  const full = (variant: string, href: string) => {
+    onFull(variant);
+    // the page change unmounts this sheet: nothing of it may take an entry back
+    done.current = true;
+    if (!entry.current) return navigate(href);
+    entry.current = false;
+    if (!under) return navigate(href, { over: true });
+    addEventListener('popstate', () => navigate(href, { over: true }), { once: true });
+    history.go(-under);
+  };
+
   useEffect(() => {
     sheetState.open = true;
     void loadPage().then((c) => setPage(() => c));
@@ -89,6 +107,8 @@ export function ProductSheet({
       entry.current = false;
     }
     const onPop = () => {
+      // (on its way to the full page: that is not a close)
+      if (done.current) return;
       entry.current = false;
       finish();
     };
@@ -175,7 +195,7 @@ export function ProductSheet({
         </div>
         <div class="psheet-body">
           {Page ? (
-            <Page p={p} variant={variantId ? variantId.slice(p.id.length + 1) : null} sheet={{ onVariant, onFull }} />
+            <Page p={p} variant={variantId ? variantId.slice(p.id.length + 1) : null} sheet={{ onVariant, onFull: full }} />
           ) : (
             <p class="psheet-loading" aria-live="polite">
               טוען את דף המוצר…

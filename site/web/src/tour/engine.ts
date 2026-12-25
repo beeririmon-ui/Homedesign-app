@@ -365,6 +365,13 @@ export class TourEngine {
   adopt(changes: Record<string, number>): void {
     this.sel = { ...this.sel, ...changes };
   }
+  /** MOCK55: the option the open wheel showed in the room (fx.ts show: adopted, not chosen) is now the visitor's choice:
+   *  marked as changed here and in this visit, and kept, exactly as a new `selection` would */
+  confirm(slotId: string): void {
+    this.touched.add(slotId);
+    markChanged(memKey(tour), [slotId]);
+    this.remember();
+  }
   /** MOCK12: the selection a frame opens with (the frame shown: its own) */
   selectionFor(r: TourData): Record<string, number> {
     if (r === tour) return this.selection;
@@ -790,8 +797,25 @@ export class TourEngine {
   }
   /** the slot under a point of the canvas, among the products in the room */
   slotAt(u: number, v: number): TourSlot | null {
+    return this.slotsAt(u, v)[0] ?? null;
+  }
+  /**
+   * MOCK55 (Q54-08): every product the mask's code at (u, v) may be: the code is the product's depth, and two products at
+   * one depth (the bedding and the throw on it) share it. Only those whose box holds the point, the smallest first.
+   */
+  slotsAt(u: number, v: number): TourSlot[] {
     const code = this.gl.codeAt(u, v);
-    return code ? (tour.slots.find((s) => !s.fixed && Math.round(s.depth_m * MASK_PER_M) === code && this.visible.has(s.id)) ?? null) : null;
+    if (!code) return [];
+    const all = tour.slots.filter((s) => !s.fixed && Math.round(s.depth_m * MASK_PER_M) === code && this.visible.has(s.id));
+    if (all.length < 2) return all;
+    const box = (s: TourSlot) => (s.options[(this.sel[s.id] ?? 1) - 1] ?? s.options[0]!).box;
+    const area = (b: Box) => (b[1] - b[0]) * (b[3] - b[2]);
+    const m = 0.004;
+    const on = all.filter((s) => {
+      const b = box(s);
+      return u >= b[0] - m && u <= b[1] + m && v >= b[2] - m && v <= b[3] + m;
+    });
+    return (on.length ? on : all).sort((p, q) => area(box(p)) - area(box(q)));
   }
   private rect(s: { rect: Box }): Px {
     const { width: w, height: h } = this.gl;

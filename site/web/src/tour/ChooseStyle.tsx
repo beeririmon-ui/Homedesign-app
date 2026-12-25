@@ -7,8 +7,7 @@
  *    still there when it opens. A phone: six low windows, one under the other, all of them on the first screen.
  *  - Each picture is that house's living room as the tour shows it, with the products it sells (tools/make-style-doors.ts,
  *    one sheet a screen: 243 KB / 119 KB). Until it is in, a door is its room's own colour: nothing waits for a picture.
- *  - What a door says is what the house has: how many of its rooms have products, and a lit window for each
- *    (tour/choose.ts roomsHe).
+ *  - What a door says is the house's name and one line of its mood (MOCK55: no count of rooms, no row of windows).
  *  - One press chooses. The houses part (the ones before it to one side, the ones after it to the other) and the chosen
  *    house's entrance is behind them. While it is on its way the door says so.
  * Six buttons with their names, in a group named by the title: Tab or the arrows, Enter. Reduced motion: nothing slides,
@@ -23,8 +22,8 @@ import { IconCheckDrawn, IconOnward } from '../components/Icons';
 import { buzz } from '../room-design/feel';
 import { DesignRoomLink } from './DesignRoomLink';
 import { FRONT_PORTRAIT_MQ } from './front';
-import { STYLES, styleRooms, type StyleEntry } from './styles';
-import { doorAfter, roomsHe, type Rooms } from './choose';
+import { STYLES } from './styles';
+import { doorAfter } from './choose';
 
 type Sheets = {
   order: string[];
@@ -53,22 +52,12 @@ const Picture = ({ i, tone, eager }: { i: number; tone: string; eager?: boolean 
   </span>
 );
 
-/** the house's rooms as windows, lit where there are products: the line beside it says the same in words */
-const Windows = ({ all, furnished }: Rooms) => (
-  <span class="hs-win" aria-hidden="true">
-    {Array.from({ length: all }, (_, k) => (
-      <i key={k} data-lit={k < furnished ? '' : undefined} />
-    ))}
-  </span>
-);
-
 export function ChooseStyle({
   current,
   chosen,
   opening,
   again,
   live,
-  tourRooms,
   onChoose,
   onClose,
 }: {
@@ -82,8 +71,6 @@ export function ChooseStyle({
   again: boolean;
   /** the page has decided where the visit begins (before it, a prerendered step may be hidden: public/tour-start.js) */
   live: boolean;
-  /** the tour style's rooms (the page counts them: tour/data.ts) */
-  tourRooms: Rooms;
   onChoose: (style: string) => void;
   onClose: () => void;
 }) {
@@ -96,7 +83,6 @@ export function ChooseStyle({
   useEffect(() => {
     if (again) doors.current[on]?.focus({ preventScroll: true });
   }, []);
-  const rooms = (s: StyleEntry): Rooms => (s.tour ? tourRooms : styleRooms(s));
   return (
     <div
       class="choose"
@@ -131,7 +117,6 @@ export function ChooseStyle({
       </div>
       <div class="choose-doors" role="group" aria-labelledby="choose-title" aria-describedby="choose-line">
         {entries.map((s, i) => {
-          const r = roomsHe(rooms(s));
           return (
             <button
               key={s.id}
@@ -163,16 +148,8 @@ export function ChooseStyle({
                 <span class="hs-cap">
                   <span class="hs-name">{s.name_he}</span>
                   <span class="hs-line">{s.concept_he}</span>
-                  <span class="hs-rooms">
-                    <span class="hs-n">
-                      {s.tour ? <b>הסיור המלא. </b> : null}
-                      {r.short}
-                    </span>
-                    <span class="hs-w">
-                      <Windows {...rooms(s)} />
-                      {r.more ? <span class="hs-more">{r.more}</span> : null}
-                    </span>
-                  </span>
+                  {/* MOCK55 (Q54-22, the designer's change 3): the name and one line of mood. The count of rooms with products
+                      and its row of windows are gone: the entry never says what is not built yet */}
                   <span class="hs-go" aria-hidden="true">
                     <span>{chosen === s.id ? 'הדלת נפתחת' : 'כניסה לבית'}</span>
                     <i />

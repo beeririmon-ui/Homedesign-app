@@ -5,9 +5,9 @@
  * to 12 options. It replaces the arc (VariantWheel) and the scroll-snap carousel (ScrollWheel) in the tour; the room
  * page keeps the arc.
  *
- * Turning the ring never changes the room: the room stays dimmed under it, and only the card the ring rests on is
- * announced (`onPreview`, which the tour uses to fetch that option's layer ahead). Choosing a card (a tap on the front
- * card, Enter, or "בחירה") hands its position to `onChoose`: the tour lifts the dim as the product appears in the room.
+ * The ring itself changes nothing: the card it rests on is announced (`onPreview`). MOCK55: the tour then shows that
+ * option in the room behind the wheel, still dimmed (TourPage `preview`). Choosing a card (a tap on the front card,
+ * Enter, or "בחירה") hands its position to `onChoose`: the tour lifts the dim and the product is the room's.
  *
  * Semantics as the arc: a modal dialog with a radio group; ← and → (and ↓ ↑) move, Home and End, Escape cancels.
  * prefers-reduced-motion: the ring turns at once, no inertia.
@@ -16,12 +16,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { prefersReducedMotion } from '../motion';
 import { IconClose, IconLeft, IconRight } from './Icons';
 import { buzz } from '../room-design/feel';
-import { RingPhysics, cardPose, ringGeom, ringIndex, type RingGeom } from './ring-wheel';
+import { NUDGE, RingPhysics, cardPose, ringGeom, ringIndex, type RingGeom } from './ring-wheel';
 import { wheelCountHe } from '../set-copy';
 import type { WheelProps } from './VariantWheel';
 
-/** how long the ring rests on a card before it is announced (a fling passes cards without fetching them) */
-const REST_MS = 140;
+/** how long the ring rests on a card before it is announced (a fling passes cards without fetching them). MOCK55: 150 ms,
+ *  the moment the tour's room starts to show the option (the designer's change 6) */
+const REST_MS = 150;
 
 export function RingWheel({ house, slot, initial, onPreview, onChoose, onCancel, chooseLabel, closeLabel, to }: WheelProps) {
   const n = slot.options.length;
@@ -80,6 +81,51 @@ export function RingWheel({ house, slot, initial, onPreview, onChoose, onCancel,
     cards.current[initial - 1]?.focus({ preventScroll: true });
   }, []);
 
+  // MOCK55 (Q54-16): the hint that the ring turns, honest and once a visit: when the wheel has come in, the ring leans
+  // a fifth of a step toward the next card and comes back (a spring, transform only). Never under reduced motion, never
+  // once the visitor has touched the ring; a tap on a side card and a swipe both turn it.
+  const touched = useRef(false);
+  useEffect(() => {
+    if (reduce || n < 2) return;
+    try {
+      if (sessionStorage.getItem('hd-wheel-hint')) return;
+    } catch {
+      // no storage: the hint plays once per wheel opened
+    }
+    const el = dialog.current;
+    let t1 = 0;
+    let t2 = 0;
+    const play = () => {
+      if (touched.current || physics.current.target !== null) return;
+      try {
+        sessionStorage.setItem('hd-wheel-hint', '1');
+      } catch {
+        // as above
+      }
+      const at = physics.current.pos;
+      physics.current.target = at + NUDGE.by;
+      run(true);
+      t2 = window.setTimeout(() => {
+        if (touched.current) return;
+        physics.current.target = at;
+        run(true);
+      }, NUDGE.backMs);
+    };
+    // the wheel is in the page before it is seen (the tour marks it `data-in` as it rises); the hint waits for that
+    const arm = () => {
+      clearTimeout(t1);
+      t1 = window.setTimeout(play, NUDGE.afterMs);
+    };
+    const mo = new MutationObserver(() => el?.hasAttribute('data-in') && arm());
+    if (el?.hasAttribute('data-in')) arm();
+    else if (el) mo.observe(el, { attributes: true, attributeFilter: ['data-in'] });
+    return () => {
+      mo.disconnect();
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, []);
+
   /** every card where the ring is now: transform and opacity only (the blurred copy and the veil are opacities) */
   function paint() {
     const G = g.current;
@@ -97,7 +143,8 @@ export function RingWheel({ house, slot, initial, onPreview, onChoose, onCancel,
   }
   useLayoutEffect(paint, [geom]);
 
-  function run() {
+  /** `hint`: the nudge's own run: the ring is on the same card when it ends, so nothing is announced */
+  function run(hint = false) {
     cancelAnimationFrame(raf.current);
     let last = performance.now();
     const tick = (now: number) => {
@@ -105,7 +152,7 @@ export function RingWheel({ house, slot, initial, onPreview, onChoose, onCancel,
       last = now;
       paint();
       if (moving) raf.current = requestAnimationFrame(tick);
-      else {
+      else if (!hint) {
         setIndex(physics.current.index);
         rest(physics.current.index);
       }
@@ -118,6 +165,7 @@ export function RingWheel({ house, slot, initial, onPreview, onChoose, onCancel,
     if (to && to - 1 !== indexRef.current && to <= n) goTo(to - 1, false);
   }, [to]);
   function goTo(i: number, focus = true) {
+    touched.current = true;
     const k = ((i % n) + n) % n;
     if (reduce) {
       physics.current.setIndex(k);
@@ -136,7 +184,13 @@ export function RingWheel({ house, slot, initial, onPreview, onChoose, onCancel,
   // ---- a finger or the mouse: drag with inertia; a tap is the card's own click ----
   const drag = useRef<{ x: number; moved: number; id: number } | null>(null);
   const pxPerItem = () => Math.max(90, (g.current?.cw ?? 120) * 1.15);
+  /** a press has begun on the ring (see the cards' click) */
+  const pressed = useRef(false);
   function onPointerDown(e: PointerEvent) {
+    pressed.current = true;
+    // a hint in flight ends where the ring belongs: the card it rests on
+    if (!touched.current && physics.current.target !== null) physics.current.setIndex(indexRef.current);
+    touched.current = true;
     drag.current = { x: e.clientX, moved: 0, id: e.pointerId };
     physics.current.startDrag(performance.now());
     cancelAnimationFrame(raf.current);
@@ -176,6 +230,7 @@ export function RingWheel({ house, slot, initial, onPreview, onChoose, onCancel,
     const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     if (!dx) return;
     e.preventDefault();
+    touched.current = true;
     cancelAnimationFrame(raf.current);
     clearTimeout(restTimer.current);
     if (reduce) {
@@ -283,7 +338,13 @@ export function RingWheel({ house, slot, initial, onPreview, onChoose, onCancel,
                 ref={(el) => {
                   cards.current[i] = el;
                 }}
-                onClick={() => (i === index ? onChoose(i + 1) : goTo(i))}
+                onClick={(e) => {
+                  // MOCK55: a finger's tap on the picture opens the wheel, whose ring may stand under that finger by the
+                  // time its click lands: a click whose press was not on the ring is not the ring's
+                  if (e.detail > 0 && !pressed.current) return;
+                  if (i === index) onChoose(i + 1);
+                  else goTo(i);
+                }}
               >
                 <span class="disc" aria-hidden="true" />
                 {pic}

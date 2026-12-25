@@ -52,5 +52,10 @@ export const IconCheckDrawn = () => (
     <IconCheck />
   </span>
 );
+/** MOCK55: the mark on the placeholder of a product without a picture of its own: a small vase, the family's line */
+export const IconNoPic = one(
+  'M10 3.500h4M10.500 3.500v2.700c0 1.500-3 2.800-3 7 0 3.600 2 6.300 4.500 6.300s4.500-2.700 4.500-6.300c0-4.200-3-5.500-3-7V3.500',
+  'ic-nopic',
+);
 export const IconZoomIn = one('M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 20 20M8 10.500h5M10.500 8v5');
 export const IconWhole = one('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');

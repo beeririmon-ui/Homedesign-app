@@ -1009,10 +1009,6 @@ html[data-design='c']:root:root :is(.bl-go, .cd-pay, .btn-primary)[aria-busy='tr
 html[data-design='c']:root:root #tour-enter[aria-busy='true'] .go {
   opacity: 0.6;
 }
-html[data-design='c']:root:root .tour-cue {
-  opacity: 0.85;
-}
-
 @keyframes ui-fade {
   from {
     opacity: 0;
@@ -1076,4 +1072,315 @@ html[data-design='c']:root:root .tour-cue {
   50% {
     translate: -4px 0;
   }
+}
+
+/* ================= 6. MOCK55 (2026-12-24, FB143): the ten changes of docs/reviews/site-look-2026-12-24.md =================
+   Section 6 there: 2 the door's title, 7 the wheel's round, 8 the product page, 9 the band under a phone's picture,
+   10 cuts and lines; and the audit's Q54-05, 06, 19, 29, 30 (docs/qa/site-audit-2026-12-24.md). */
+
+/* --- 2, Q54-05: the house's name on the door: ink on the pale stone, on a clean piece of wall, no shadow under it --- */
+html[data-design='c']:root:root .tour-t.t-door .eyebrow {
+  display: none;
+}
+html[data-design='c']:root:root .tour-t.t-door :is(h1, .h) {
+  color: #3a3a3a;
+  text-shadow: none;
+}
+@media (max-aspect-ratio: 11/10) {
+  /* a phone: under the bar and over the lintel, its line's middle about 34 px under the bar */
+  html[data-design='c']:root:root .tour[data-phase='door'] .tour-t.t-door {
+    align-self: start;
+    padding-top: 2px;
+  }
+  html[data-design='c']:root:root .tour[data-phase='door'] .tour-t.t-door :is(h1, .h) {
+    font-size: 30px;
+    line-height: 36px;
+  }
+}
+@media (min-aspect-ratio: 11/10) and (min-height: 501px) {
+  /* a wide screen: on the smooth wall at the right, over the planter, 22% of the way down */
+  html[data-design='c']:root:root .tour[data-phase='door'] .tour-top {
+    grid-area: auto;
+    top: 20cqh;
+    bottom: auto;
+  }
+}
+/* --- Q54-06: the bar over a wide screen's picture: a control over a picture stands on glass (section 2), and the
+       wordmark on a deeper fade --- */
+@media (min-aspect-ratio: 11/10) and (min-height: 501px) {
+  html[data-design='c']:root:root body:has(.tour) .site-header {
+    background: linear-gradient(to bottom, rgba(10, 9, 8, 0.66), rgba(10, 9, 8, 0.5) 50%, rgba(10, 9, 8, 0));
+  }
+  html[data-design='c']:root:root body:has(.tour) .nav a {
+    padding-inline: 16px;
+    border-radius: var(--r-pill);
+    background: var(--ui-glass);
+    box-shadow: var(--ui-edge);
+    color: var(--dz-light);
+  }
+  html[data-design='c']:root:root body:has(.tour) .nav {
+    gap: 8px;
+  }
+}
+
+/* --- 7: the wheel's round on a phone: its front card 88 -> 132, over the picture's foot. A set has a list under its
+       ring: there it grows with the screen's height --- */
+@media (max-aspect-ratio: 11/10) {
+  html[data-design='c']:root:root .tour[data-frame='whole'] .picker[data-ring] {
+    grid-template: 'head' auto 'win' minmax(0, 1fr) 'arc' clamp(150px, 34.5svh, 230px) 'name' auto 'info' auto 'go' auto / 100%;
+  }
+  html[data-design='c']:root:root .tour[data-frame='whole'] .picker[data-ring]:has(.tour-info ul) {
+    grid-template-rows: auto minmax(0, 1fr) clamp(150px, 24svh, 230px) auto auto auto;
+  }
+}
+/* --- 10: the wheel's round was cut at its left and its top: the brass line was drawn outside the card, and a card in the
+       ring's 3D is drawn no further than its own box there. The line is inside it now, and the picture ends inside the line */
+html[data-design='c']:root:root .arc.ring .arc-card[aria-checked='true'] .disc {
+  box-shadow:
+    inset 0 0 0 2px var(--brass),
+    0 14px 36px -14px rgba(0, 0, 0, 0.7);
+}
+html[data-design='c']:root:root .arc.ring .arc-card > svg.sprite.studio,
+html[data-design='c']:root:root .arc.ring .arc-card > img.studio {
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+}
+/* --- Q54-19: the words of a phone's close-up over the picture's foot stand on the night, and the price is not grey --- */
+html[data-design='c']:root:root .picker .tour-info:is(.specs, :has(> .specs)) :is(.num, [data-unpriced]) {
+  color: var(--dz-light);
+  font: 600 16px / 1.2 var(--f-text);
+}
+html[data-design='c']:root:root .picker .tour-parts li {
+  color: #d9d2c6;
+}
+@media (max-aspect-ratio: 11/10) {
+  html[data-design='c']:root:root .tour[data-frame='whole'] .picker .tour-contents {
+    color: #d9d2c6;
+  }
+  html[data-design='c']:root:root .tour[data-frame='whole'] .picker[data-ring] .tour-info {
+    gap: 4px 14px;
+    padding-block: 4px 2px;
+  }
+  /* Q54-30: the pieces of a set: a row a finger can hit, none over another (they were 17 px apart, 44 high each) */
+  html[data-design='c']:root:root .tour[data-frame='whole'] .picker .tour-parts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  html[data-design='c']:root:root .tour[data-frame='whole'] .picker .tour-parts li {
+    min-height: 26px;
+    line-height: 26px;
+  }
+  html[data-design='c']:root:root .tour[data-frame='whole'] .picker .tour-parts a {
+    margin: 0;
+    padding: 0;
+  }
+  html[data-design='c']:root:root .tour[data-frame='whole'] .picker[data-in]:has(.tour-info ul) {
+    background:
+      linear-gradient(to bottom, rgba(10, 9, 8, 0.6) 60px, rgba(10, 9, 8, 0.5) 124px, rgba(10, 9, 8, 0.2) 190px, rgba(10, 9, 8, 0) 250px),
+      linear-gradient(to top, rgba(18, 17, 15, 0.94) 290px, rgba(18, 17, 15, 0.8) 312px, rgba(18, 17, 15, 0.26) 344px, rgba(18, 17, 15, 0) 392px);
+  }
+}
+
+/* --- 8: the product page on a wide screen --- */
+html[data-design='c']:root:root .product-media .gallery-track {
+  border: 0;
+  border-radius: var(--r-card);
+  background: none;
+}
+@media (min-width: 1024px) {
+  html[data-design='c']:root:root .page:not(.psheet-page) .product {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    column-gap: clamp(32px, 5vw, 88px);
+  }
+  html[data-design='c']:root:root .psheet-page .product {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    column-gap: 36px;
+  }
+  html[data-design='c']:root:root :is(.page, .psheet-page) .product > .product-media {
+    grid-column: 1;
+    position: sticky;
+    top: 84px;
+  }
+  html[data-design='c']:root:root .psheet-page .product > .product-media {
+    top: 8px;
+  }
+  html[data-design='c']:root:root :is(.page, .psheet-page) .product > .product-info {
+    grid-column: 2;
+    position: static;
+  }
+  html[data-design='c']:root:root .page:not(.psheet-page) .product-info h1 {
+    font-size: 44px;
+    line-height: 52px;
+    text-wrap: balance;
+  }
+}
+/* the price in the bar: the sans, 20; the bar is a ground of its own, nothing reads through it */
+html[data-design='c']:root:root .buy-bar .price-big {
+  font: 600 20px / 1 var(--f-text);
+}
+html[data-design='c']:root:root .buy-bar:not([hidden]) {
+  background: var(--paper);
+}
+/* --- 10: one line of words, one line between two rows --- */
+html[data-design='c']:root:root .crumbs ol {
+  align-items: baseline;
+}
+
+/* --- 9: a phone's band under the picture: the look stands out of the row that scrolls, and covers no chip; the row
+       starts clear of the picture; a tile says two words, whole, and its count is small, in its corner --- */
+.tile-still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background-repeat: no-repeat;
+}
+.tour-tile .pic > .pic-none {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+@media (max-aspect-ratio: 11/10) {
+  html[data-design='c']:root:root .tour[data-frame='whole'] .tour-bot {
+    grid-template-rows: 50px 94px minmax(64px, 1fr);
+  }
+  html[data-design='c']:root:root .tour-row {
+    gap: 8px;
+    padding-top: 2px;
+  }
+  /* the count is the rooms menu's line too: here its place is the chips' */
+  html[data-design='c']:root:root .tour-row .tour-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  html[data-design='c']:root:root .tour-row .tour-areas {
+    margin-inline: 0;
+    padding-inline-end: 20px;
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 22px), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 22px), transparent);
+  }
+  html[data-design='c']:root:root .tour-tile {
+    grid-template-rows: 72px 16px;
+    height: 92px;
+  }
+  html[data-design='c']:root:root .tour-tile .nm {
+    display: block;
+    margin-inline: -8px;
+    overflow: visible;
+    white-space: nowrap;
+  }
+}
+html[data-design='c']:root:root .tour-tile .pic {
+  position: relative;
+}
+html[data-design='c']:root:root .tour-tile .pic .vn {
+  inset: 4px 4px auto auto;
+  margin: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font: 600 12px / 18px var(--f-text);
+  letter-spacing: 0;
+  text-align: center;
+}
+/* --- 10, the page "עצב את החדר שלך": its "?" keeps to the screen, and the line under the width is a line --- */
+html[data-design='c']:root:root .dr-private .dr-aside {
+  position: static;
+}
+html[data-design='c']:root:root .dr-private .dr-aside-more {
+  inset-inline: 16px;
+  width: auto;
+  max-width: 380px;
+  margin-inline: auto;
+}
+html[data-design='c']:root:root .dr .dr-width input:is(input, .dr) {
+  border-radius: 0;
+}
+/* --- Q54-29: the drawer on a phone: its two buttons on one row, so more of the cart is seen; no toast over its head --- */
+@media (max-width: 719.98px) {
+  html[data-design='c']:root:root .cd-foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 12px 20px 14px;
+  }
+  html[data-design='c']:root:root .cd-foot > :not(.cd-pay, .cd-full) {
+    grid-column: 1 / -1;
+  }
+  html[data-design='c']:root:root .cd-foot .cd-full {
+    min-height: var(--ctl-l);
+    padding-inline: 18px;
+  }
+}
+html[data-design='c']:root:root body:has(.cart-drawer[data-open]) .add-result[data-kind='added'] {
+  display: none;
+}
+/* --- 10: the cart and the checkout: one line between two rows, no numbers beside them, a sum's line whole --- */
+html[data-design='c']:root:root .cart-line {
+  border-top: 0;
+}
+html[data-design='c']:root:root .cart-lines {
+  border-bottom: 0;
+}
+html[data-design='c']:root:root .cart-line::before {
+  content: none;
+}
+html[data-design='c']:root:root .summary dl {
+  column-gap: 0;
+}
+html[data-design='c']:root:root .summary dt {
+  padding-inline-end: 12px;
+}
+html[data-design='c']:root:root :is(main, .psheet-panel) .qty button {
+  border: 0;
+}
+/* a phone on its side: a set's price, "הוספה לסל" beside it and its pieces under them, clear of the ring (the button was
+   under the screen's foot) */
+@media (min-aspect-ratio: 11/10) and (max-height: 500px) {
+  html[data-design='c']:root:root .tour[data-frame='whole'] .picker .tour-set {
+    align-self: end;
+    max-width: 40%;
+    justify-content: flex-end;
+    gap: 4px 14px;
+  }
+  html[data-design='c']:root:root .tour[data-frame='whole'] .picker .tour-set .tour-contents {
+    display: none;
+  }
+  html[data-design='c']:root:root .tour[data-frame='whole'] .picker .tour-parts {
+    order: 2;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: end;
+  }
+  html[data-design='c']:root:root .tour[data-frame='whole'] .picker .tour-parts li {
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 20px;
+    text-overflow: ellipsis;
+  }
+  html[data-design='c']:root:root .tour[data-frame='whole'] .picker .tour-parts a {
+    margin: 0;
+    padding: 0;
+  }
+}
+/* less motion: the drawer's parts are there with it. The page's rule gives every element a 0.01 ms transition of all its
+   properties, and an inherited `visibility` then took a frame a level to reach the sum */
+@media (prefers-reduced-motion: reduce) {
+  html[data-design='c']:root:root .cart-drawer :is(*, *::before, *::after),
+  html[data-design='c']:root:root .hs-chip :is(svg, svg *) {
+    transition-property: none;
+  }
+}
+/* --- 4: the placeholder of a product with no picture of its own: the studio's cream, its mark in the middle of any tile --- */
+html[data-design='c']:root:root .pic-none {
+  display: grid;
+  place-items: center;
+  background: #f1e8dc;
+  color: #9a8a74;
 }

@@ -122,6 +122,25 @@ export const closeReserve = (layout: Layout, winH: number, fill = false, tall = 
  *  a finger drags it, and the wheel's ring rises over the picture's foot */
 export const isTall = (layout: Layout, w: number, h: number): boolean => layout === 'portrait' && w / Math.max(1, h) < 1.5;
 
+/** MOCK55 (Q54-24): the wheel's board on a wide screen (design C: tour.css `.picker[data-ring]`, the row's end column), as
+ *  the part of the window it may take: its right edge and its top, px. A set's board holds its list, so it is taller */
+export const boardOf = (vp: Viewport, set: boolean): { x: number; y: number } => ({
+  x: (vp.w - Math.min(380, Math.max(240, vp.w * 0.32))) / 2,
+  y: vp.h - (set ? 372 : 212),
+});
+/** the camera `cam`, moved sideways so the product's box `b` stands clear of the board; `cam` itself where it does (or
+ *  where the frame has no room to give). The product never leaves the window's other side for it */
+export function besideBoard(cam: Cam, b: Box, board: { x: number; y: number }, vp: Viewport, aspect: number): Cam {
+  const { fw, fh } = coverSize(vp, aspect);
+  const x = (u: number) => vp.w / 2 + (u - cam.cu) * fw * cam.z;
+  const y = (v: number) => vp.h / 2 + (v - cam.cv) * fh * cam.z;
+  if (y(b[3]) <= board.y || x(b[0]) >= board.x + 16) return cam;
+  const dx = Math.min(board.x + 16 - x(b[0]), Math.max(0, vp.w - 24 - x(b[1])));
+  if (dx < 8) return cam;
+  const c = clampCam({ ...cam, cu: cam.cu - dx / (fw * cam.z) }, vp, aspect);
+  return Math.abs(c.cu - cam.cu) * fw * cam.z < 8 ? cam : c;
+}
+
 /** on its side the arc takes the bottom 128 px of the window (a card of 88, the name and the price under it), and a
  *  product's box ends 16 px over it at the least */
 export const ARC = { h: 128, clear: 16 } as const;

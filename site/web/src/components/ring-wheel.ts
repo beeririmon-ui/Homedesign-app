@@ -35,6 +35,11 @@ export const DIM = { ev: -1.1, vig: 0.35 } as const;
 /** the selection moment: the dim lifts as the chosen option's layer cross-fades in (the brief's 600–900 ms) */
 export const REVEAL_MS = 800;
 
+/** MOCK55 (Q54-16): how far round a card still takes a tap (a ring of three: its side cards are at 0.25) */
+export const LIVE_FRONT = 0.2;
+/** MOCK55 (Q54-16): the hint that the ring turns: once a visit, it leans this far toward the next card and comes back */
+export const NUDGE = { by: 0.2, backMs: 230, afterMs: 520 } as const;
+
 export type RingGeom = {
   n: number;
   /** a card's width at the ring's middle depth (front cards are bigger by the perspective) */
@@ -104,7 +109,7 @@ export type CardPose = {
   veil: number;
   /** the blurred copy's opacity (behind: the card goes soft) */
   soft: number;
-  /** only the front half takes a tap */
+  /** the front card and its neighbours take a tap (MOCK55); a card at the back does not */
   live: boolean;
 };
 
@@ -127,7 +132,9 @@ export function cardPose(i: number, pos: number, g: RingGeom): CardPose {
     opacity: RING.floor + (1 - RING.floor) * k,
     veil: RING.veil * back,
     soft: Math.min(1, Math.max(0, (0.62 - front) / 0.5)),
-    live: front > 0.55,
+    // MOCK55 (Q54-16): the two cards beside the front one take a tap too, in a ring of three as well (they stand at
+    // 120°, `front` 0.25): a tap on one turns the ring to it. A card at the back stays out of reach.
+    live: front > LIVE_FRONT,
   };
 }
 

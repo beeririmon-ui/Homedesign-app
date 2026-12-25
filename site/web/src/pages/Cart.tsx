@@ -2,7 +2,7 @@ import { IconMinus, IconPlus } from '../components/Icons';
 import { shopPath } from '@hd/shared/product-url';
 import { useEffect } from 'preact/hooks';
 import { catalog, livingRoom, scene } from '../catalog';
-import { LayerPic, Picture, Price, layerPic, productImage } from '../components/Media';
+import { Picture, Price, ProductThumb } from '../components/Media';
 import { shippingFor } from './shipping';
 import { cart, cartBusy, cartError, cartStatus, loadCart, setQty } from '../state/cart';
 import { CartLoading, CartUnavailable } from '../components/CartState';
@@ -56,13 +56,8 @@ export function CartPage() {
           <ul class="cart-lines" aria-label="פריטים בסל">
             {lines.map((l) => (
               <li key={`${l.variant_id}:${l.pack}`} class="cart-line">
-                {layerPic(l.product_id) ? (
-                  <LayerPic pic={layerPic(l.product_id)!} class="line-thumb" />
-                ) : productImage(l.product_id) ? (
-                  <img class="line-thumb" src={productImage(l.product_id)!} alt="" width={64} height={80} loading="lazy" />
-                ) : (
-                  <span class="line-thumb" aria-hidden="true" />
-                )}
+                {/* MOCK55 (Q54-02): the product's one picture, at the SKU of the line (components/Media.tsx productPic) */}
+                <ProductThumb id={l.product_id} variant={l.variant_id} />
                 <div>
                   <a class="title" href={shopPath(l.product_id)}>
                     {l.name_he}

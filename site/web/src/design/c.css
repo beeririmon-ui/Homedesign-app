@@ -1254,7 +1254,7 @@ html[data-design='c'] .tour-frames.segmented button[aria-pressed='true'] {
   color: #17150f;
 }
 
-/* ---------- the door: "היכנסו", and the scroll cue under it ---------- */
+/* ---------- the door: "היכנסו" ---------- */
 html[data-design='c'] .tour-door-act .btn {
   min-height: 48px;
   padding-inline: 30px;
@@ -1281,53 +1281,6 @@ html[data-design='c'] .tour-temp {
   letter-spacing: 0.06em;
   text-shadow: var(--m10-text-shadow);
 }
-.tour-cue {
-  display: none;
-}
-html[data-design='c'] .tour-cue {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  color: var(--m10-dim);
-  font: 400 11px / 1 var(--f-text);
-  letter-spacing: 0.18em;
-  text-shadow: var(--m10-text-shadow);
-  opacity: 0;
-  transition: opacity calc(700ms * var(--tk, 1)) var(--m10-ease) calc(300ms * var(--tk, 1));
-}
-/* a hairline that draws itself downward, again and again: the way in is down */
-html[data-design='c'] .tour-cue i {
-  position: relative;
-  width: 1px;
-  height: 34px;
-  overflow: hidden;
-  background: rgba(247, 242, 234, 0.16);
-}
-html[data-design='c'] .tour-cue i::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(247, 242, 234, 0), rgba(247, 242, 234, 0.9));
-  transform: translateY(-100%);
-  animation: m10-cue calc(2200ms * var(--tk, 1)) cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-@keyframes m10-cue {
-  0% {
-    transform: translateY(-100%);
-  }
-  60%,
-  100% {
-    transform: translateY(100%);
-  }
-}
-/* the cue comes once the room behind the door is ready and the logo has risen to its corner */
-html[data-design='c'] .tour[data-phase='door'] .tour-door-act:has(.btn:not([aria-busy])) .tour-cue {
-  opacity: 1;
-}
-html[data-design='c'][data-intro] .tour-cue {
-  opacity: 0 !important;
-}
-
 /* ---------- the walk in: a quiet line and two quiet buttons ---------- */
 html[data-design='c'] .tour-walk-hint {
   color: var(--m10-fg);
@@ -1817,7 +1770,6 @@ html[data-design='c'] .arc.ring .ring-track {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-design='c'] .tour-cue i::after,
   html[data-design='c'] .tour-name,
   html[data-design='c'] .tour .picker[data-in] .picker-info,
   html[data-design='c'] .tour .picker[data-in] .picker-head {

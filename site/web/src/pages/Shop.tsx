@@ -10,7 +10,6 @@ import listingJson from '@generated/shop-listing.json';
 import { loadShopExtra, product, shopExtraReady } from '../catalog';
 import { Price, ProductThumb } from '../components/Media';
 import { ProductSheet } from '../tour/ProductSheet';
-import { navigate } from '../router';
 
 type Listing = { rooms: { id: string; name_he: string; products: string[] }[] };
 const LISTING = listingJson as unknown as Listing;
@@ -48,7 +47,13 @@ export function ShopPage() {
         <ul class="shop-grid" aria-label={r ? `המוצרים ב${r.name_he}` : 'המוצרים'}>
           {items.map((p) => (
             <li key={p.id}>
-              <button type="button" class="shop-tile" data-product={p.id} aria-haspopup="dialog" onClick={(e) => setOpen({ id: p.id, opener: e.currentTarget })}>
+              <button
+                type="button"
+                class="shop-tile"
+                data-product={p.id}
+                aria-haspopup="dialog"
+                onClick={(e) => setOpen({ id: p.id, opener: e.currentTarget })}
+              >
                 <ProductThumb id={p.id} class="shop-thumb" />
                 <span class="shop-name">{p.name_he}</span>
                 <Price agorot={p.price_agorot} provisional={p.price_provisional} class="shop-price" />
@@ -63,7 +68,8 @@ export function ShopPage() {
           variantId={null}
           opener={open.opener}
           onVariant={() => undefined}
-          onFull={(v) => navigate(`/p/${open.id}/${v && v.startsWith(`${open.id}:`) ? `?v=${encodeURIComponent(v.slice(open.id.length + 1))}` : ''}`)}
+          // the sheet itself leaves for the page (MOCK55: this one navigated too, and left an entry that did nothing)
+          onFull={() => undefined}
           onClosed={() => setOpen(null)}
         />
       ) : null}

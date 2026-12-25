@@ -30,14 +30,16 @@ export function publicTexture(texture: string | null | undefined): string | null
 
 /**
  * The product's public description, from the card's data only: its texture when that is a public sentence, its
- * materials (already in Hebrew) and its dimensions as the supplier states them. Never the card's notes.
+ * materials (already in Hebrew) and its dimensions as the supplier states them. Never the card's notes. MOCK55 (Q54-13,
+ * site-art-direction §4.5: no "לא אומת" before a customer): that the sizes are the supplier's is said once, in the page's
+ * details ("לפי הספק", pages/Product.tsx), not in this sentence.
  */
 export function publicDescription(card: { texture?: string | null }, materialsHe: string[], dims: number[], fallback: string): string {
   const texture = publicTexture(card.texture);
   const text = [
     texture ? `${texture}.` : null,
     materialsHe.length ? `חומרים: ${materialsHe.join(', ')}.` : null,
-    dims.length ? `מידות: ${dims.join(' × ')} ס"מ (לפי הספק, לא אומת).` : null,
+    dims.length ? `מידות: ${dims.join(' × ')} ס"מ.` : null,
   ]
     .filter(Boolean)
     .join(' ');

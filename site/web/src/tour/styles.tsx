@@ -75,6 +75,9 @@ export const styleStatusHe = (s: StyleEntry): string => {
       ? 'שער המגזין · הסיור בקרוב'
       : 'הסיור בקרוב';
 };
+/** MOCK55 (Q54-22): what the menu shows under a style's name: its mood line; a style with no room in the tour yet says
+ *  so. Never a count of the rooms that still wait for their products (`styleStatusHe` stays the record of it). */
+export const styleLineHe = (s: StyleEntry): string => s.concept_he ?? (s.tour || s.rooms?.length ? '' : styleStatusHe(s));
 /** MOCK20: a room's name in the menu's line (the house's rooms, as tour/data.ts GROUP_HE with the article) */
 const ROOM_NAME_HE: Record<string, string> = {
   'living-room': 'הסלון',
@@ -255,7 +258,7 @@ export function StyleMenu({
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span class="nm">{s.name_he}</span>
-              <small>{styleStatusHe(s)}</small>
+              {styleLineHe(s) ? <small>{styleLineHe(s)}</small> : null}
             </button>
           </li>
         ))}

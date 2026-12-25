@@ -11,18 +11,23 @@
  */
 import { buzz } from '../room-design/feel';
 import { IconCheckDrawn, IconClose } from '../components/Icons';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { formatIls } from '@hd/shared/money';
 import { product, shopExtraReady } from '../catalog';
 import { variantFromKey } from '../pdp/options';
 import { defaultVariantId, variantView } from '../variants';
-import { addToCart, cartBusy, cartOpen, justAdded } from '../state/cart';
+import { addOutcome, addToCart, cartBusy, cartOpen, justAdded } from '../state/cart';
 import { SHARE, SHOP_SOON_HE } from '../share';
-import { ProductThumb } from '../components/Media';
+import { ProductThumb, type Still } from '../components/Media';
+import { pictures } from './pictures';
+import { stillOf } from './stills';
 import { saleOf, skuOf, type TourOption, type TourSlot } from './data';
 
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+
 export type BuyItem = { variant: string; product: string; name: string; price: number };
-export type BuyLine = { slot: string; name: string; items: BuyItem[]; price: number } | { slot: string; name: string; skip: string };
+/** `still` (MOCK55): the option's own studio picture, the one its wheel shows (a set: the set's) */
+export type BuyLine = { slot: string; name: string; items: BuyItem[]; price: number; still: Still | null } | { slot: string; name: string; skip: string };
 
 /** what an option sells: its product (or its set's parts) at the SKU shown, or why it is not sold now */
 export function buyLine(frame: string, s: TourSlot, o: TourOption): BuyLine {
@@ -49,13 +54,22 @@ export function buyLine(frame: string, s: TourSlot, o: TourOption): BuyLine {
     if (!view?.available) return { slot: s.id, name, skip: 'אזל אצל הספק' };
     items.push({ variant: v, product: p.id, name: p.name_he, price: view.price_agorot });
   }
-  return { slot: s.id, name, items, price: items.reduce((a, x) => a + x.price, 0) };
+  const card = pictures(s, o).studio;
+  return { slot: s.id, name, items, price: items.reduce((a, x) => a + x.price, 0), still: card ? stillOf(card) : null };
 }
 
-const add = async (items: BuyItem[]): Promise<boolean> => {
+const add = async (items: BuyItem[], step?: (done: number) => void): Promise<boolean> => {
   buzz();
   let ok = true;
-  for (const x of items) ok = (await addToCart(x.variant, x.name)) && ok;
+  let plain = true;
+  let n = 0;
+  for (const x of items) {
+    ok = (await addToCart(x.variant, x.name)) && ok;
+    plain = plain && addOutcome.value?.kind === 'added';
+    step?.(++n);
+  }
+  // MOCK55 (Q54-33): a set says how many pieces went in, not the last one's name only
+  if (ok && plain && items.length > 1 && addOutcome.value) addOutcome.value = { ...addOutcome.value, message_he: `נוסף לסל. ${items.length} פריטים` };
   return ok;
 };
 
@@ -105,21 +119,46 @@ export function BuyLook({
   const sold = lines.filter((l): l is Extract<BuyLine, { items: BuyItem[] }> => 'items' in l);
   const left = lines.filter((l): l is Extract<BuyLine, { skip: string }> => 'skip' in l);
   const [busy, setBusy] = useState(false);
-  // Escape closes the sheet (and nothing under it)
+  /** MOCK55: how many are in already: the button says so while it adds */
+  const [n, setN] = useState(0);
+  const panel = useRef<HTMLDivElement>(null);
+  // MOCK55 (Q54-09): a dialog like the others: the focus goes in, Tab stays inside, Escape closes it (and nothing under
+  // it), and the page gives the focus back to what opened it (TourPage: `opener`)
   useEffect(() => {
+    panel.current?.querySelector<HTMLElement>('.bl-close')?.focus({ preventScroll: true });
     const key = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      e.stopPropagation();
-      onClose();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab' || !panel.current) return;
+      const f = [...panel.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((x) => x.offsetParent !== null || x === document.activeElement);
+      if (!f.length) return;
+      const first = f[0]!;
+      const last = f[f.length - 1]!;
+      const inside = panel.current.contains(document.activeElement);
+      if (e.shiftKey && (document.activeElement === first || !inside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !inside)) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     addEventListener('keydown', key, true);
     return () => removeEventListener('keydown', key, true);
   }, [onClose]);
+  const pieces = sold.flatMap((l) => l.items);
   const all = async () => {
     setBusy(true);
-    const ok = await add(sold.flatMap((l) => l.items));
+    setN(0);
+    const ok = await add(pieces, setN);
     setBusy(false);
     if (ok) {
+      // MOCK55 (Q54-29): the drawer says it: no toast over its head
+      addOutcome.value = null;
       onClose();
       cartOpen.value = true;
     }
@@ -127,7 +166,7 @@ export function BuyLook({
   return (
     <div class="buy-look" role="dialog" aria-modal="true" aria-labelledby="bl-title">
       <div class="bl-veil" aria-hidden="true" onClick={onClose} />
-      <div class="bl-panel">
+      <div class="bl-panel" ref={panel}>
         <div class="bl-head">
           <h2 id="bl-title">קנה את כל המראה</h2>
           <button type="button" class="bl-close" aria-label="סגירה" onClick={onClose}>
@@ -140,7 +179,7 @@ export function BuyLook({
         <ul class="bl-lines" tabIndex={0} aria-label="המוצרים במראה">
           {sold.map((l) => (
             <li key={l.slot} data-slot={l.slot}>
-              <ProductThumb id={l.items[0]!.product} class="bl-thumb" />
+              <ProductThumb id={l.items[0]!.product} variant={l.items[0]!.variant} still={l.still} class="bl-thumb" />
               <span class="bl-name">{l.name}</span>
               <span class="bl-price num">{formatIls(l.price)}</span>
             </li>
@@ -161,7 +200,7 @@ export function BuyLook({
             <span class="bl-closed">{SHOP_SOON_HE}</span>
           ) : (
             <button type="button" class="bl-go" disabled={busy || !sold.length} aria-busy={busy ? 'true' : undefined} onClick={() => void all()}>
-              {busy ? 'מוסיפים…' : 'הוספת הכול לסל'}
+              {busy ? `מוסיפים ${Math.min(n + 1, pieces.length)} מתוך ${pieces.length}` : 'הוספת הכול לסל'}
             </button>
           )}
         </div>

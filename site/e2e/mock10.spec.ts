@@ -205,7 +205,7 @@ test.describe('MOCK10: no play icon, the corners, the opening', () => {
     await ctx.close();
   });
 
-  test('the opening: the night from the first frame, the door fades in, the scroll cue after the logo', async ({ page }) => {
+  test('the opening: the night from the first frame, the door fades in, and its one action after the logo', async ({ page }) => {
     await page.goto('/tour/?style=warm-modern');
     // the stage is the night at once (never the paper look first)
     const bg = await page.evaluate(() => getComputedStyle(document.querySelector('.tour')!).backgroundColor);
@@ -213,7 +213,8 @@ test.describe('MOCK10: no play icon, the corners, the opening', () => {
     await page.waitForFunction(() => window.__hdIntro === 'done', undefined, { timeout: 30_000 });
     await expect(page.locator('.tour-door-img')).toHaveAttribute('data-loaded', '');
     await warm(page);
-    await expect(page.locator('.tour-cue')).toHaveCSS('opacity', '1', { timeout: 5000 });
-    await expect(page.locator('.tour-cue')).toContainText('או גללו');
+    // MOCK55 (the designer's change 2): the scroll's cue is gone, it did not read on the door; the button is the action
+    await expect(page.locator('.tour-cue')).toHaveCount(0);
+    await expect(page.locator('#tour-enter')).toBeVisible();
   });
 });

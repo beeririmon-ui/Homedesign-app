@@ -66,9 +66,10 @@ async function freeOnGlass(page: Page, touch: boolean): Promise<{ x: number; y: 
       return (pts as { x: number; y: number }[]).map(({ x, y }) => {
         const el = document.elementFromPoint(x, y);
         if (!el || el.closest('button, a, .tour-spot')) return false;
-        if (touch) return on.every((m) => Math.hypot(m.x - x, m.y - y) >= 70);
         const u = (x - p0.x) / (p1.x - p0.x);
         const v = (y - p0.y) / (p1.y - p0.y);
+        // MOCK55 (ו.4): a tap anywhere on a product opens it, so "beside the products" is off every mark and every product
+        if (touch) return on.every((m) => Math.hypot(m.x - x, m.y - y) >= 70) && !window.__hdTour!.slotAt(u, v);
         return (
           u >= 0 && u <= 1 && v >= 0 && v <= 1 && !(boxes as Box[]).some((b) => u >= b[0] - 0.01 && u <= b[1] + 0.01 && v >= b[2] - 0.01 && v <= b[3] + 0.01)
         );

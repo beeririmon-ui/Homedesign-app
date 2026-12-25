@@ -91,8 +91,9 @@ test.describe('MOCK22: the Japandi kitchen in the tour (FB59) and FB59’s sale 
     await page.waitForFunction(() => window.__hdTourState?.room === 'dining-d2--japandi', undefined, { timeout: 60_000 });
     await atRest(page);
     expect(await state(page)).toEqual({ style: 'japandi', room: 'dining-d2--japandi', gate: null });
-    const q = new URL(page.url()).searchParams;
-    expect([q.get('style'), q.get('room')]).toEqual(['japandi', 'dining-d2--japandi']);
+    // (MOCK55: the place is a history entry of its own, pushed a few ms after the room rests)
+    const q = () => new URL(page.url()).searchParams;
+    await expect.poll(() => [q().get('style'), q().get('room')]).toEqual(['japandi', 'dining-d2--japandi']);
     // FB56: a reload, then the same address in a fresh browser (a shared link)
     await page.reload();
     await ready(page);
@@ -170,7 +171,9 @@ test.describe('MOCK22: the Japandi kitchen in the tour (FB59) and FB59’s sale 
       expect(f.slots.map((s) => s.id)).not.toContain('paper-towel-holder');
       // FB43, FB56: nothing without the shop's price is sold
       for (const s of f.slots)
-        for (const o of s.options) if ((!o.price_agorot || !o.product_id) && !(o as { parts?: unknown[] }).parts?.length) expect(o.available, `${f.room} ${s.id} ${o.position}`).toBe(false);
+        for (const o of s.options)
+          if ((!o.price_agorot || !o.product_id) && !(o as { parts?: unknown[] }).parts?.length)
+            expect(o.available, `${f.room} ${s.id} ${o.position}`).toBe(false);
     }
     const vase = slot(d1, 'centerpiece-vase').options;
     expect(vase.map((o) => o.card_id)).toEqual(['vase-cj-white-plum-hand-thrown', 'vase-cj-matte-frosted-tapered-28', 'vase-cj-coarse-sand-white-tall']);
@@ -230,7 +233,11 @@ test.describe('MOCK22: the Japandi kitchen in the tour (FB59) and FB59’s sale 
           expect(o.sale?.state ?? null, `${f.room} ${s.id} ${o.position}`).toBe(h.state === 'soon' ? 'soon' : null);
         }
     // a hold with pending_room (FB72) waits for a frame not built yet (tools/make-tour-rooms.ts)
-    expect([...seen].sort()).toEqual(Object.keys(holds).filter((k) => !holds[k].pending_room).sort());
+    expect([...seen].sort()).toEqual(
+      Object.keys(holds)
+        .filter((k) => !holds[k].pending_room)
+        .sort(),
+    );
     const pleated = (f: Frame, id: string) => slot(f, id).options.find((o) => o.card_id === 'pendant-cj-scalloped-pleated-bell');
     expect(pleated(wm('dining'), 'dining-pendant')).toBeTruthy();
     expect(pleated(wm('living-room'), 'pendant')).toBeTruthy();

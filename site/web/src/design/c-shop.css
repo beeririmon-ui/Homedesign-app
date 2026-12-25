@@ -123,7 +123,7 @@ html[data-design='c'] .cd-line {
   padding: 14px 0;
   border-bottom: 1px solid var(--dz-hair);
 }
-html[data-design='c'] :is(.cd-thumb, .bl-thumb, .cart-line .line-thumb.sheet) {
+html[data-design='c'] :is(.cd-thumb, .bl-thumb, .cart-line .line-thumb.sheet, .cart-line .line-thumb.pic-none) {
   display: block;
   width: 72px;
   height: 72px;
@@ -389,17 +389,15 @@ html[data-design='c'] .bl-lines {
   padding: 0;
   list-style: none;
 }
+/* MOCK55 (Q54-04, the designer's change 1): the picture is drawn 72 (the thumbs' one rule above), so its column is 72:
+   at 56 the first letter of every name ran 4 px under it */
 html[data-design='c'] .bl-lines li {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   padding: 8px 0;
   border-bottom: 1px solid var(--dz-hair);
-}
-html[data-design='c'] .bl-lines .bl-thumb {
-  width: 56px;
-  height: 56px;
 }
 html[data-design='c'] .bl-name {
   font: 400 15px / 1.35 var(--dz-serif);
