@@ -32,7 +32,7 @@ import { formatIls } from '@hd/shared/money';
 import { expandOptions, type FullCatalog, type FullProduct, type PublicCatalog } from '@hd/shared';
 import { availableValues, selectionOf } from '@hd/shared/picker';
 import { productSlug, publicId, shopPath, slugIndex } from '@hd/shared/product-url';
-import { colorNameHe, materialsHe } from './lib/hebrew';
+import { composedNameHe, materialsHe } from './lib/hebrew';
 import { hasLatin } from './lib/lines';
 import { GENERATED, MEDIA_OUT, repoPath, sitePath } from './lib/paths';
 import { cardOf, registerReader, rowOf, type QaFrame, type QaState } from './lib/qa-frames';
@@ -310,10 +310,8 @@ const placement = new Map<string, string>(livingSlots.map((s) => [s.id, s.placem
 const hexOf = (card: Card): string | null => (/^#[0-9a-f]{6}$/i.test(card.colors?.dominant_hex ?? '') ? card.colors.dominant_hex : null);
 /** a product without the designer's name nor the catalog's (no price yet, a draft card): named the catalog's way */
 function nameFromCard(card: Card): string {
-  const m = materialsHe(card.materials ?? [])[0];
-  const hex = hexOf(card);
-  const slot = livingSlots.find((s) => s.id === card.slot)?.name_he ?? card.slot;
-  return `${slot}${m && !slot.includes(m) ? ` ${m}` : ''}${hex ? `, ${colorNameHe(hex)}` : ''}`;
+  // MOCK56: never a colour guessed from the photo's hex (tools/lib/hebrew.ts composedNameHe)
+  return composedNameHe(livingSlots.find((s) => s.id === card.slot)?.name_he ?? card.slot, materialsHe(card.materials ?? []), null);
 }
 
 // ---------- images ----------

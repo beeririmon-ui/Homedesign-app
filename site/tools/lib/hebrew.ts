@@ -85,8 +85,11 @@ export const UNKNOWN_VALUE =
   /^(?:(?:ה?חומר|ערך|צבע|מידה|מידות)\s+)?(?:לא\s+(?:צוין|מצוין|צויין|ידוע|ידועה|ברור|ברורה|מוגדר|הוגדר)|אינו\s+ידוע|לא\s+ידוע\s+עדיין)\.?$|^(?:unknown|n\/?a|not stated|not specified|unspecified|tbd|\?+|[-–—]+)$/i;
 export const isUnknownValue = (s: string | null | undefined): boolean => !s || !s.trim() || UNKNOWN_VALUE.test(s.trim());
 
+/** MOCK56: a material the card asks to verify ("the listing field says '100% wool' - verify") is not a claim either */
+const TO_VERIFY = /[^;.()]*\bverify\b[^;.()]*/gi;
+
 export function materialHe(raw: string): string | null {
-  const text = raw.replace(HEDGED, ' ').replace(NEGATED_TEXTURE, ' ');
+  const text = raw.replace(HEDGED, ' ').replace(TO_VERIFY, ' ').replace(NEGATED_TEXTURE, ' ');
   // S19 (ה8): "הדפס במרקם" only when a clause claims the texture with no negation word in it
   for (const [re, he] of MATERIALS) if (re.test(text) && (he !== 'הדפס במרקם' || claimsTexture(raw))) return he;
   const paren = text.match(/\(([^)]*[֐-׿][^)]*)\)/);
@@ -97,39 +100,22 @@ export function materialHe(raw: string): string | null {
 /** S19 (QA ה8): the material texts of a card that read as "הדפס במרקם", for the build's list */
 export const textureClaimSources = (list: string[]): string[] => list.filter((m) => materialHe(m) === 'הדפס במרקם');
 
+/**
+ * MOCK56: a composed name: the slot's name and the product's own material, then the room SKU's colour (its label; none
+ * known: no colour, never a guess from the photo). A material the slot's name says and the card does not is left out
+ * ("זוג מנורות קיר טרוורטין" is no name for a ceramic lamp).
+ */
+export function composedNameHe(slotName: string, materials: string[], colorLabel: string | null): string {
+  const word = (m: string) => new RegExp(`(?:^|\\s)${m}(?=\\s|$)`);
+  const own = MATERIALS.map(([, he]) => he).filter((m) => word(m).test(slotName));
+  let name = slotName;
+  if (materials.length) for (const m of own) if (!materials.includes(m)) name = name.replace(word(m), '').trim();
+  const add = materials[0] && !word(materials[0]).test(name) ? ` ${materials[0]}` : '';
+  return `${name}${add}${colorLabel ? `, ${colorLabel}` : ''}`;
+}
+
 export function materialsHe(list: string[]): string[] {
   return [...new Set(list.map(materialHe).filter((m): m is string => !isUnknownValue(m)))];
-}
-
-const ANCHORS: [string, string][] = [
-  ['לבן חם', '#F4F1EC'],
-  ['שיבולת שועל', '#E6DCCB'],
-  ['אלון בהיר', '#C8A27A'],
-  ['אפור ערפל', '#D9D6D0'],
-  ['פחם', '#3A3A3A'],
-  ['מרווה', '#A7B09A'],
-  ['טבעי', '#B99B74'],
-  ['חול', '#D6C3A5'],
-];
-
-function rgb(hex: string): [number, number, number] {
-  const n = parseInt(hex.slice(1), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
-export function colorNameHe(hex: string): string {
-  const [r, g, b] = rgb(hex);
-  let best = ANCHORS[0]![0];
-  let bestD = Infinity;
-  for (const [name, h] of ANCHORS) {
-    const [R, G, B] = rgb(h);
-    const d = 2 * (r - R) ** 2 + 4 * (g - G) ** 2 + 3 * (b - B) ** 2;
-    if (d < bestD) {
-      bestD = d;
-      best = name;
-    }
-  }
-  return best;
 }
 
 export const hasHebrew = (s: string | null | undefined): boolean => !!s && /[֐-׿]/.test(s);

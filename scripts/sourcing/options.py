@@ -28,6 +28,8 @@ PRODUCTS = os.path.join(REPO, "data", "products")
 AXES = ("size", "length", "width", "color", "pattern", "finish", "style", "set", "other")
 AXIS_HE = {"size": "מידה", "length": "אורך", "width": "רוחב", "color": "צבע", "pattern": "דוגמה", "finish": "גימור",
            "style": "דגם", "set": "כמות", "other": "אפשרות"}
+# a seller's second axis of a kind keeps its own name; these are said in Hebrew (Q54: an axis read "Wattage")
+SRC_AXIS_HE = {"wattage": "הספק", "power": "הספק", "voltage": "מתח", "plug": "תקע", "plug type": "תקע"}
 # order on the product page: the look first (colour, pattern...), then the fit (size...), then quantity
 AXIS_ORDER = ("color", "pattern", "finish", "style", "size", "length", "width", "set", "other")
 VALUE_ID = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
@@ -406,7 +408,7 @@ def from_variants(rows, default_sku, source="api"):
             aid = next((a for a in ("style", "pattern", "finish", "other") if a not in used), None)
             if aid is None:
                 return None, "more properties than axis ids"
-            name_he = AXIS_HE[aid] if (not clean(n) or clean(n).startswith("#")) else clean(n)
+            name_he = AXIS_HE[aid] if (not clean(n) or clean(n).startswith("#")) else SRC_AXIS_HE.get(clean(n).lower(), clean(n))
         used.add(aid)
         vals, ids, keyed = [], {}, []
         for lab in labels[n]:

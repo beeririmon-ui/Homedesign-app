@@ -8,6 +8,8 @@
  *    the kids shell's cameras (the girl's the boy's plus girl_offset_y), and the prints (×1 only until FB67, MOCK24).
  * What the page does with them is held in the browser (e2e/mock6.spec.ts).
  */
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { MANY_FROM, RestLoader, cardLabelHe, counterHe, inReach, keyStep, nearest } from '../src/components/scroll-wheel';
 
@@ -135,6 +137,21 @@ describe('MOCK6: the kids’ rooms as built (tools/make-tour-room.ts)', () => {
     expect(d.roomCount('dining').total).toBe(23);
     expect(d.roomCount('work').total).toBe(18);
     expect(d.ROOMS['bath-b1'].slots.some((s) => s.id === 'ledge-planter')).toBe(true);
+  });
+
+  it('MOCK56 (MOCK55-L2): one count of what is sold now, the held and the unpriced left out', () => {
+    for (const g of d.GROUP_IDS) {
+      const slots = d.framesIn('warm-modern', g).flatMap((f) => d.ROOMS[f].slots.map((s) => ({ s, k: s.count_key ?? `${f}:${s.id}` })));
+      const sold = new Set(slots.filter(({ s }) => !s.fixed && !d.saleOf(s) && s.options[0]?.price_agorot && s.options[0].available).map((x) => x.k));
+      expect(d.roomSold(g), g).toBe(sold.size);
+      expect(d.roomSold(g), g).toBeLessThanOrEqual(d.roomCount(g).total);
+    }
+    expect(d.roomSold('boy')).toBeLessThanOrEqual(13 - 4);
+    // the line, the menu's button and what is announced read it, and nothing else
+    const page = readFileSync(fileURLToPath(new URL('../src/tour/TourPage.tsx', import.meta.url)), 'utf8');
+    expect(page).toContain('{soldN} מוצרים למכירה בחדר');
+    expect(page).toContain('roomSold(g, styleId) || undefined');
+    expect(page).not.toContain('roomCount(');
   });
 
   it('the safety rule: the blind and the pendant shown and not sold, the toys waiting for EN 71; never a price', () => {

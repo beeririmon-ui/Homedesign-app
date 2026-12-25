@@ -139,7 +139,8 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
   const add = () =>
     void addToCart(
       v.variant_id,
-      print ? printTitle(p.name_he) : p.name_he,
+      // MOCK56 (Q54-15): the title of the SKU chosen, not the room's
+      title,
       qty,
       pack,
       [v.option_he, p.pack ? packLabelHe(pack, p.pack.set_qty) : null, saleQtyLabelHe(v.sale_qty) || null].filter(Boolean).join(', ') || undefined,

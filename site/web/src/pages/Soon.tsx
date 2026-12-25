@@ -1,10 +1,12 @@
 /**
+ * FB145 (2026-12-25): the line reads "כמו בחדר, בקרוב", for any placeholder (rugs, lamps, large plants…), not rugs only.
+ *
  * FB45 (2026-12-04, briefs/site-pdp-options-2026-12-04.md, item 4): the page of a tour room's "coming soon" product
  * (FB43, 2026-12-03: the new living rooms' rug is a placeholder of the studio's, rendered to the style's Bible with no
  * supplier's SKU, until partner shops join; later, perhaps sofas and tables). A slot marked so in its frame's config
  * (`"sale": "soon"`, tools/tour/<frame>.json) shows it in the tour's wheel, and this page:
  *
- *  - "בקרוב, ממבחר החנויות השותפות", and no price and no cart;
+ *  - "כמו בחדר, בקרוב", and no price and no cart;
  *  - no waiting list: EMAIL1 is open (no email provider; S18 hid every such form until there is one);
  *  - the room's picture (its frame, from the walk's first frame out of it) and the style it belongs to, and the
  *    product's studio picture when it has one (never a crop of the room: FB32);
@@ -23,7 +25,7 @@ import { outside } from '../tour/pictures';
 import { LEGS } from '../tour/route';
 import { leaveTour, tourTicket } from '../tour/back';
 
-export const SOON_HE = 'בקרוב, ממבחר החנויות השותפות';
+export const SOON_HE = 'כמו בחדר, בקרוב';
 
 /** the room's picture: the first frame of the walk out of it (its frame with its products), or null */
 export function roomPicture(d: TourData): string | null {
@@ -112,7 +114,7 @@ export function Soon({ room, slot, pos }: { room: string; slot: string; pos: num
             {SOON_HE}
           </p>
           <p class="lede">
-            {s.name_he} שבחדר הוא הדמיה שעוצבה לסגנון {styleHe}. בקרוב יעלו כאן מוצרים של חנויות שותפות בישראל, עם מחיר, מידות ומשלוח.
+            {s.name_he} שבחדר הוא הדמיה שעוצבה לסגנון {styleHe}. בקרוב יעלה כאן מוצר לקנייה, עם מחיר, מידות ומשלוח.
           </p>
           <dl class="specs-list">
             <dt>סגנון</dt>

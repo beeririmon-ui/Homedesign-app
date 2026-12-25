@@ -79,7 +79,7 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
     expect(r.empty?.src).toMatch(/\/empty$/);
     expect(r.still?.src).toMatch(/\/still$/);
     const rug = r.slots.find((s) => s.id === 'rug')!;
-    expect(rug.sale).toEqual({ state: 'soon', label_he: 'בקרוב', why_he: 'ממבחר החנויות השותפות' });
+    expect(rug.sale).toEqual({ state: 'soon', label_he: 'כמו בחדר, בקרוב', why_he: '' });
     expect(rug.options.every((o) => o.price_agorot === null && !o.available)).toBe(true);
     // M0J-F5: the clay vase 589009 is hidden by its option line: the vase is the black jar alone, no wheel
     expect(exclude.some((x) => x.option === 'japandi:living-room/vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l')).toBe(true);
@@ -167,7 +167,7 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
     const rug = D.ROOMS.work.slots.find((s) => s.id === 'rug')!;
     expect(rug.sale).toBeUndefined();
     expect(rug.options.map((o) => D.saleOf(rug, o)?.state ?? null)).toEqual(['soon', 'soon', 'soon']);
-    expect(rug.options.map((o) => D.saleLine(rug, o))).toEqual(['בקרוב', 'בקרוב', 'בקרוב']);
+    expect(rug.options.map((o) => D.saleLine(rug, o))).toEqual(Array(3).fill('כמו בחדר, בקרוב'));
     expect(D.saleOf(rug)?.state).toBe('soon');
     for (const id of ['living-room', 'work', 'master-mb1'] as const)
       for (const o of D.ROOMS[id].slots.find((s) => s.id === 'rug')!.options)

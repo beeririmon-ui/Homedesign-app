@@ -1,5 +1,6 @@
 /** D1 queries shared by the routes. Prepared statements only; never string-built SQL with input. */
 import type { Cart, CartLine, Pack } from '@hd/shared';
+import { lineBaseFor } from '@hd/shared/lines';
 import { setPartsOf } from '@hd/shared/set-parts';
 import { HttpError, nowIso } from './http';
 
@@ -85,7 +86,8 @@ export async function readCart(db: D1Database, id: string, opts: { prune?: boole
     lines.push({
       variant_id: r.variant_id,
       product_id: r.product_id,
-      name_he: r.name_he,
+      // MOCK56 (Q54-15): never the room's colour beside the colour chosen (the order's snapshot is made of this line)
+      name_he: lineBaseFor(r.name_he, r.option_he),
       option_he: r.option_he,
       pack: r.pack,
       pack_qty: unit ? 1 : r.sell_qty,

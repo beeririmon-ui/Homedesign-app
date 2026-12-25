@@ -27,6 +27,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { failures, measure, type Measure } from '../tools/lib/encoding';
+import { soldIn } from './sold';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = resolve(SITE, '..');
@@ -58,7 +59,7 @@ const HELD: Record<string, string> = {
   'toy-cars': 'ממתין לתקן EN 71',
   'soft-toy': 'ממתין לתקן EN 71',
 };
-const saleLine = (room: keyof typeof KIDS) => `${KIDS[room].count} מוצרים למכירה בחדר · ${KIDS[room].held} מהם מחכים לתקן בטיחות`;
+const saleLine = (room: keyof typeof KIDS) => `${soldIn([room])} מוצרים למכירה בחדר · ${KIDS[room].held} נוספים מחכים לתקן בטיחות`;
 
 const ready = (page: Page) => page.waitForFunction(() => window.__hdTour?.ready === true, undefined, { timeout: 60_000 });
 const atRest = (page: Page) =>
@@ -300,7 +301,7 @@ test.describe('MOCK6: the kids’ rooms and the wheel of many options', () => {
     expect(bad, bad.join('\n')).toEqual([]);
   });
 
-  test('the bath: B1 with its ledge planter, the room at 19', async ({ page }) => {
+  test('the bath: B1 with its ledge planter, the room’s count', async ({ page }) => {
     const d = frame('bath-b1');
     expect(d.slots.some((s) => s.id === 'ledge-planter')).toBe(true);
     await page.goto('/tour/?skip=1&room=bath-b1');
@@ -308,7 +309,7 @@ test.describe('MOCK6: the kids’ rooms and the wheel of many options', () => {
     await atRest(page);
     await expect(page.locator('.tour-spot[data-slot="ledge-planter"]')).toHaveCount(1);
     await expect(page.locator('.tour-spot')).toHaveCount(d.for_sale);
-    await expect(page.locator('#tour-more .tour-sale')).toHaveText('19 מוצרים למכירה בחדר');
+    await expect(page.locator('#tour-more .tour-sale')).toHaveText(`${soldIn(['bath-b1', 'bath'])} מוצרים למכירה בחדר`);
   });
 
   // FB20 (2026-11-26): the wheel of many options is the 3D ring; its fixture of ten is tested in e2e/mock7.spec.ts
