@@ -8,7 +8,7 @@
   1530
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/prep-gemini/plate-nordic-girl-K-girl-fb124.jpg",
- "created": "2026-12-25T17:40:01+00:00",
+ "created": "2026-12-25T20:46:07+00:00",
  "status": "waits on QA (FB148); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
@@ -34,20 +34,10 @@
    "shadow": "shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74-r4.png"
   },
   {
-   "slot": "cushions",
-   "product": "cushions-cj-dusty-pink-corduroy-patchwork-45",
-   "z": 30,
-   "shadow_z": 29,
-   "source": "published",
-   "manifest": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
-   "layer": "layers/K-girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45-r2.png",
-   "shadow": "shadows/K-girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45-r2.png"
-  },
-  {
    "slot": "toys",
    "product": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285",
-   "z": 40,
-   "shadow_z": 39,
+   "z": 30,
+   "shadow_z": 29,
    "source": "published",
    "manifest": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
    "layer": "layers/K-girl/toys/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285-r4-h1.png",
@@ -56,38 +46,18 @@
   {
    "slot": "roman-blind",
    "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
-   "z": 50,
-   "shadow_z": 49,
+   "z": 40,
+   "shadow_z": 39,
    "source": "published",
    "manifest": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
    "layer": "layers/K-girl/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
    "shadow": "shadows/K-girl/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png"
   },
   {
-   "slot": "bookshelf",
-   "product": "bookshelf-cj-natural-wood-ledge-pair-42-x2",
-   "z": 60,
-   "shadow_z": 59,
-   "source": "published",
-   "manifest": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
-   "layer": "layers/K-girl/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2-h1.png",
-   "shadow": "shadows/K-girl/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png"
-  },
-  {
-   "slot": "desk-organizer",
-   "product": "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
-   "z": 70,
-   "shadow_z": 69,
-   "source": "published",
-   "manifest": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
-   "layer": "layers/K-girl/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r3.png",
-   "shadow": "shadows/K-girl/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r3.png"
-  },
-  {
    "slot": "toy-basket",
    "product": "toy-basket-cj-cotton-rope-white",
-   "z": 80,
-   "shadow_z": 79,
+   "z": 50,
+   "shadow_z": 49,
    "source": "published",
    "manifest": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
    "layer": "layers/K-girl/toy-basket/toy-basket-cj-cotton-rope-white.png",
@@ -112,6 +82,12 @@
      "jag": {
       "soft": 0.976,
       "rough": 0.631,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 18,
+      "torn": 7,
+      "note": false,
       "ok": true
      },
      "ok": true
@@ -163,43 +139,49 @@
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.306,
+      "rough": 0.387,
       "ok": true
      },
      "contact": {
-      "dark": 0.261,
+      "dark": 0.292,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 17505,
-    "alpha_255_px": 15025,
-    "shadow_px": 9418,
+    "alpha_px": 9393,
+    "alpha_255_px": 7608,
+    "shadow_px": 3779,
     "bbox_px": [
-     2367,
-     775,
-     2487,
-     928
+     2363,
+     824,
+     2439,
+     943
     ],
     "registration": {
      "method": "ecc-affine",
-     "inliers": 13,
-     "median_residual_px": 0.66,
-     "unchanged_share": 0.9002,
+     "inliers": 0,
+     "median_residual_px": null,
+     "unchanged_share": 0.0108,
      "affine": [
       [
-       1.0006999969482422,
-       -0.026580000296235085,
-       11.569230079650879
+       0.9946399927139282,
+       -0.02498999983072281,
+       15.108220100402832
       ],
       [
-       -7.999999797903001e-05,
-       1.0058599710464478,
-       -1.0333600044250488
+       -0.0022100000642240047,
+       1.0148099660873413,
+       -3.446700096130371
       ]
      ]
     },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-girl-K-girl-o2-desk-organizer.json",
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-girl-K-girl-o2-desk-organizer-t2.json",
     "rnd2": {
      "changed_outside": 0
     },
@@ -220,6 +202,12 @@
      "jag": {
       "soft": 0.795,
       "rough": 0.769,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 44,
+      "torn": 34,
+      "note": true,
       "ok": true
      },
      "ok": true

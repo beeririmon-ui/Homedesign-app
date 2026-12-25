@@ -1,0 +1,60 @@
+{
+ "id": "FB148-mediterranean-bath-B2-d-vanity-sconces-t2",
+ "run_list_id": "RL-mediterranean-bath-B2-d-vanity-sconces",
+ "take": 2,
+ "style": "mediterranean",
+ "room": "bath",
+ "frame": "B2",
+ "kind": "default",
+ "slot": "vanity-sconces",
+ "product": "vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334",
+ "option": {
+  "size": "220mm",
+  "other": "warm-white-3000k"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY a pair of wall lamps, exactly two: each a thin flat slab of natural travertine, 8 cm wide, 22 cm tall and 2 cm thick, that floats just in front of the wall, with warm light from behind it that washes the wall up above it and down below it, the product in image 2. One is on the wall to the left of the mirror and one to the right of the mirror, at the height of the middle of the mirror, both the same size. They are small lamps: each about 200 px tall in a 2685 px wide picture, less than a third of the height of the mirror. No box body and no frame round the stone. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-bath-B2/d-vanity-sconces/crop.png",
+   "sha256": "fcee99c1156afb234efa8f22e9e04165c0db963c7c44eb5c0cf05204eaf58ea2"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-qa-slab.png",
+   "sha256": "334405854260a32f5409904844cf8da3a28f19d650ff85e7264310f303fd18d1"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB148",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-vanity-sconces",
+ "crop_px": [
+  35,
+  0,
+  2720,
+  1510
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 82,
+  "median_residual_px": 1.466,
+  "unchanged_share": 0.8419,
+  "affine": [
+   [
+    1.00007,
+    0.00014,
+    -0.23383
+   ],
+   [
+    0.00148,
+    1.01795,
+    -1.84975
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-bath-B2/d-vanity-sconces/raw.jpg"
+}

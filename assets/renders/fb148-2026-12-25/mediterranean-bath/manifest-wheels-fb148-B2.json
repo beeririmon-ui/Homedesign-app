@@ -8,7 +8,7 @@
   1530
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-mediterranean-bath-B2-t0.jpg",
- "created": "2026-12-25T19:21:19+00:00",
+ "created": "2026-12-25T20:55:07+00:00",
  "status": "waits on QA (FB148); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
@@ -25,42 +25,49 @@
    "step": "d-vanity-sconces",
    "layer": "layers/B2/vanity-sconces/vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334.png",
    "shadow": "shadows/B2/vanity-sconces/vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334.png",
+   "light": "light/B2/vanity-sconces/vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334.png",
    "edge_gates": {
     "jag": {
      "soft": 1.0,
-     "rough": 0.349,
+     "rough": 0.288,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 87800,
-   "alpha_255_px": 79069,
-   "shadow_px": 53935,
+   "alpha_px": 29262,
+   "alpha_255_px": 24535,
+   "shadow_px": 0,
    "bbox_px": [
-    1328,
-    213,
-    2455,
-    597
+    1332,
+    389,
+    2444,
+    635
    ],
    "registration": {
     "method": "sift-affine",
-    "inliers": 152,
-    "median_residual_px": 0.852,
-    "unchanged_share": 0.9555,
+    "inliers": 82,
+    "median_residual_px": 1.466,
+    "unchanged_share": 0.8419,
     "affine": [
      [
-      1.00019,
-      1e-05,
-      -0.34011
+      1.00007,
+      0.00014,
+      -0.23383
      ],
      [
-      -8e-05,
-      0.99233,
-      5.84009
+      0.00148,
+      1.01795,
+      -1.84975
      ]
     ]
    },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-vanity-sconces.json",
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-vanity-sconces-t2.json",
    "z": 10,
    "shadow_z": 9,
    "default": true
@@ -77,39 +84,45 @@
    "edge_gates": {
     "jag": {
      "soft": 1.0,
-     "rough": 0.704,
+     "rough": 0.623,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 14750,
-   "alpha_255_px": 9814,
-   "shadow_px": 20223,
+   "alpha_px": 16426,
+   "alpha_255_px": 11285,
+   "shadow_px": 8401,
    "bbox_px": [
-    470,
+    462,
     710,
-    597,
-    846
+    622,
+    848
    ],
    "registration": {
     "method": "ecc-affine",
-    "inliers": 27,
-    "median_residual_px": 0.471,
-    "unchanged_share": 0.1758,
+    "inliers": 7,
+    "median_residual_px": 0.518,
+    "unchanged_share": 0.3512,
     "affine": [
      [
-      1.0095200538635254,
-      0.014759999699890614,
-      -9.781109809875488
+      0.9984400272369385,
+      -0.0013599999947473407,
+      0.4916999936103821
      ],
      [
-      0.27285999059677124,
-      1.314329981803894,
-      -319.93731689453125
+      0.019370000809431076,
+      1.0810199975967407,
+      -36.595611572265625
      ]
     ]
    },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-shower-dispensers.json",
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-shower-dispensers-t2.json",
    "z": 20,
    "shadow_z": 19,
    "default": true
@@ -128,39 +141,45 @@
    "edge_gates": {
     "jag": {
      "soft": 1.0,
-     "rough": 0.338,
+     "rough": 0.255,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 52567,
-   "alpha_255_px": 47556,
-   "shadow_px": 23519,
+   "alpha_px": 84733,
+   "alpha_255_px": 78432,
+   "shadow_px": 21399,
    "bbox_px": [
-    319,
-    1317,
-    717,
-    1525
+    285,
+    1301,
+    925,
+    1529
    ],
    "registration": {
-    "method": "ecc-affine",
-    "inliers": 33,
-    "median_residual_px": 0.592,
-    "unchanged_share": 0.9048,
+    "method": "sift-affine",
+    "inliers": 44,
+    "median_residual_px": 0.636,
+    "unchanged_share": 0.9403,
     "affine": [
      [
-      1.0003700256347656,
-      -0.00046999999904073775,
-      -0.13131999969482422
+      0.99935,
+      -9e-05,
+      0.33849
      ],
      [
-      0.0012600000482052565,
-      1.0043699741363525,
-      -3.45209002494812
+      0.00354,
+      1.00116,
+      0.988
      ]
     ]
    },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-bath-mat.json",
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-bath-mat-t2.json",
    "z": 30,
    "shadow_z": 29,
    "default": true
@@ -178,6 +197,12 @@
     "jag": {
      "soft": 1.0,
      "rough": 0.193,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
      "ok": true
     },
     "ok": true
@@ -237,6 +262,12 @@
      "dark": 0.34,
      "ok": true
     },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
     "ok": true
    },
    "alpha_px": 76519,
@@ -294,6 +325,12 @@
      "dark": 0.307,
      "ok": true
     },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
     "ok": true
    },
    "alpha_px": 142838,
@@ -343,6 +380,12 @@
     "jag": {
      "soft": 1.0,
      "rough": 0.622,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 3,
+     "note": false,
      "ok": true
     },
     "ok": true
@@ -398,6 +441,12 @@
      "dark": 0.242,
      "ok": true
     },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
     "ok": true
    },
    "alpha_px": 9624,
@@ -449,6 +498,12 @@
     },
     "contact": {
      "dark": 0.089,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
      "ok": true
     },
     "ok": true
@@ -504,6 +559,12 @@
      "dark": 0.102,
      "ok": true
     },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
     "ok": true
    },
    "alpha_px": 8320,
@@ -555,6 +616,12 @@
      "rough": 0.501,
      "ok": true
     },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
     "ok": true
    },
    "alpha_px": 122111,
@@ -604,42 +671,49 @@
     "step": "d-vanity-sconces",
     "layer": "layers/B2/vanity-sconces/vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334.png",
     "shadow": "shadows/B2/vanity-sconces/vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334.png",
+    "light": "light/B2/vanity-sconces/vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.349,
+      "rough": 0.288,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 87800,
-    "alpha_255_px": 79069,
-    "shadow_px": 53935,
+    "alpha_px": 29262,
+    "alpha_255_px": 24535,
+    "shadow_px": 0,
     "bbox_px": [
-     1328,
-     213,
-     2455,
-     597
+     1332,
+     389,
+     2444,
+     635
     ],
     "registration": {
      "method": "sift-affine",
-     "inliers": 152,
-     "median_residual_px": 0.852,
-     "unchanged_share": 0.9555,
+     "inliers": 82,
+     "median_residual_px": 1.466,
+     "unchanged_share": 0.8419,
      "affine": [
       [
-       1.00019,
-       1e-05,
-       -0.34011
+       1.00007,
+       0.00014,
+       -0.23383
       ],
       [
-       -8e-05,
-       0.99233,
-       5.84009
+       0.00148,
+       1.01795,
+       -1.84975
       ]
      ]
     },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-vanity-sconces.json",
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-vanity-sconces-t2.json",
     "z": 10,
     "shadow_z": 9,
     "default": true
@@ -658,39 +732,45 @@
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.704,
+      "rough": 0.623,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 14750,
-    "alpha_255_px": 9814,
-    "shadow_px": 20223,
+    "alpha_px": 16426,
+    "alpha_255_px": 11285,
+    "shadow_px": 8401,
     "bbox_px": [
-     470,
+     462,
      710,
-     597,
-     846
+     622,
+     848
     ],
     "registration": {
      "method": "ecc-affine",
-     "inliers": 27,
-     "median_residual_px": 0.471,
-     "unchanged_share": 0.1758,
+     "inliers": 7,
+     "median_residual_px": 0.518,
+     "unchanged_share": 0.3512,
      "affine": [
       [
-       1.0095200538635254,
-       0.014759999699890614,
-       -9.781109809875488
+       0.9984400272369385,
+       -0.0013599999947473407,
+       0.4916999936103821
       ],
       [
-       0.27285999059677124,
-       1.314329981803894,
-       -319.93731689453125
+       0.019370000809431076,
+       1.0810199975967407,
+       -36.595611572265625
       ]
      ]
     },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-shower-dispensers.json",
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-shower-dispensers-t2.json",
     "z": 20,
     "shadow_z": 19,
     "default": true
@@ -706,20 +786,26 @@
     "shadow": "shadows/B2/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.939,
-      "rough": 0.973,
+      "soft": 0.959,
+      "rough": 1.062,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 13613,
-    "alpha_255_px": 10560,
-    "shadow_px": 9559,
+    "alpha_px": 14067,
+    "alpha_255_px": 10845,
+    "shadow_px": 6262,
     "bbox_px": [
-     530,
+     526,
      716,
-     644,
-     844
+     655,
+     841
     ],
     "registration": {
      "method": "sift-affine",
@@ -761,39 +847,45 @@
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.338,
+      "rough": 0.255,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 52567,
-    "alpha_255_px": 47556,
-    "shadow_px": 23519,
+    "alpha_px": 84733,
+    "alpha_255_px": 78432,
+    "shadow_px": 21399,
     "bbox_px": [
-     319,
-     1317,
-     717,
-     1525
+     285,
+     1301,
+     925,
+     1529
     ],
     "registration": {
-     "method": "ecc-affine",
-     "inliers": 33,
-     "median_residual_px": 0.592,
-     "unchanged_share": 0.9048,
+     "method": "sift-affine",
+     "inliers": 44,
+     "median_residual_px": 0.636,
+     "unchanged_share": 0.9403,
      "affine": [
       [
-       1.0003700256347656,
-       -0.00046999999904073775,
-       -0.13131999969482422
+       0.99935,
+       -9e-05,
+       0.33849
       ],
       [
-       0.0012600000482052565,
-       1.0043699741363525,
-       -3.45209002494812
+       0.00354,
+       1.00116,
+       0.988
       ]
      ]
     },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-bath-mat.json",
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B2-d-bath-mat-t2.json",
     "z": 30,
     "shadow_z": 29,
     "default": true
@@ -811,6 +903,12 @@
      "jag": {
       "soft": 0.834,
       "rough": 0.458,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 3,
+      "note": false,
       "ok": true
      },
      "ok": true
@@ -865,6 +963,12 @@
       "rough": 0.193,
       "ok": true
      },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
      "ok": true
     },
     "alpha_px": 534863,
@@ -910,19 +1014,25 @@
     "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.945,
-      "rough": 0.65,
+      "soft": 0.993,
+      "rough": 0.517,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 8,
+      "torn": 37,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 517885,
-    "alpha_255_px": 469232,
-    "shadow_px": 149275,
+    "alpha_px": 558104,
+    "alpha_255_px": 530779,
+    "shadow_px": 77890,
     "bbox_px": [
-     707,
+     702,
      10,
-     1317,
+     1200,
      1529
     ],
     "registration": {
@@ -972,6 +1082,12 @@
      },
      "contact": {
       "dark": 0.34,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
@@ -1033,6 +1149,12 @@
       "dark": 0.307,
       "ok": true
      },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
      "ok": true
     },
     "alpha_px": 142838,
@@ -1086,6 +1208,12 @@
       "rough": 0.622,
       "ok": true
      },
+     "shadow": {
+      "cut": 0,
+      "torn": 3,
+      "note": false,
+      "ok": true
+     },
      "ok": true
     },
     "alpha_px": 79787,
@@ -1137,7 +1265,25 @@
       "rough": 0.622,
       "ok": true
      },
+     "shadow": {
+      "cut": 0,
+      "torn": 3,
+      "note": false,
+      "ok": true
+     },
      "ok": true
+    },
+    "recolour": {
+     "from_step": "d-bath-towels",
+     "L_gain": 1.12,
+     "d_ab": [
+      -37.6,
+      -10.0
+     ],
+     "stills": [
+      "assets/renders/fb122-post-fade-2026-12-19/R-mediterranean-bath-studio-still-bath-towels-1.webp",
+      "assets/renders/fb122-post-fade-2026-12-19/R-mediterranean-bath-studio-still-bath-towels-2.webp"
+     ]
     },
     "alpha_px": 79787,
     "alpha_255_px": 71301,
@@ -1172,6 +1318,12 @@
      },
      "contact": {
       "dark": 0.242,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
@@ -1225,6 +1377,12 @@
      },
      "contact": {
       "dark": 0.232,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 1,
+      "torn": 15,
+      "note": false,
       "ok": true
      },
      "ok": true
@@ -1283,6 +1441,12 @@
       "dark": 0.089,
       "ok": true
      },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
      "ok": true
     },
     "alpha_px": 7543,
@@ -1338,6 +1502,12 @@
       "dark": 0.102,
       "ok": true
      },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
      "ok": true
     },
     "alpha_px": 8320,
@@ -1389,6 +1559,12 @@
      },
      "contact": {
       "dark": 0.169,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
@@ -1445,6 +1621,12 @@
       "rough": 0.501,
       "ok": true
      },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
      "ok": true
     },
     "alpha_px": 122111,
@@ -1496,7 +1678,25 @@
       "rough": 0.501,
       "ok": true
      },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
      "ok": true
+    },
+    "recolour": {
+     "from_step": "d-hand-towel",
+     "L_gain": 0.97,
+     "d_ab": [
+      -18.9,
+      -18.5
+     ],
+     "stills": [
+      "$HD_SCRATCH/fb148/stills/still-new-studio-still-hand-towel-aliexpress-pure-linen-towel-38x55-color-caramel.png",
+      "assets/renders/fb122-post-fade-2026-12-19/R-mediterranean-bath-studio-still-hand-towel-2.webp"
+     ]
     },
     "alpha_px": 122111,
     "alpha_255_px": 112964,
