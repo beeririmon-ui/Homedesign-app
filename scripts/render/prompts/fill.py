@@ -491,3 +491,32 @@ def still(f: dict, unit: str | None = None) -> str:
 
 def clay(ctx: dict) -> str:
     return fill('clay', **ctx)
+
+
+def fixed_on_plate(ph: dict, slot: str, frame: dict, pair: bool = False) -> str:
+    """FB145: an 'as in the room, coming soon' placeholder added to the plate crop from the designer's words only (no reference
+    image). ph = the selection's placeholder (spec_en, cm, lit, plant, avoid); frame = {'placement_words', 'share_h', 'shadow_side',
+    'light_words', 'fixed_words', 'pot'}."""
+    item = latin(ph.get('spec_en') or '').strip().rstrip('.')
+    plant = latin(re.sub(r'\s*\(filler, not sold\)', '', ph.get('plant') or '')).strip()
+    h = frame.get('share_h')
+    if h and plant:
+        size = f'True size: the pot, from its base to its rim, is {h} of the height of image 1; draw it exactly that size, not larger and not smaller.'
+    elif h:
+        size = f'True size: from its lowest to its highest point it is {h} of the height of image 1; draw it exactly that size, not larger and not smaller.'
+    else:
+        size = 'True size: exactly the centimetres given, against the furniture of image 1, not larger and not smaller.'
+    lamp = (' It is switched on at 50%: warm 2700 K light inside the shade or the glass and a soft warm pool on the wall or surface just around it, '
+            'no beam, no hard edge, and the bulb is not visible.' if ph.get('lit') else '')
+    av = latin(ph.get('avoid') or '').strip()
+    ne = NOTHING_ELSE
+    if plant:
+        ne = ne.replace('no extra plant, ', 'no other plant, ')
+    if ph.get('lit'):
+        ne = ne.replace(' or lamp', ' or other lamp')
+    if pair:
+        item = 'a matching pair of exactly two identical lamps, one in each place (count them: 2), each ' + item
+    return fill('fixed_on_plate', count_words='', item_words=item, placement_words=frame.get('placement_words') or 'In its place in the room, as the clay box shows.',
+                true_size_line=size, plant_line=(f' The pot holds {plant}; the plant is part of the room, not a product.' if plant else ''),
+                lamp_line=lamp, light_words=frame.get('light_words') or 'the daylight of image 1', shadow_side=frame.get('shadow_side') or SHADOW_DEFAULT,
+                fixed_line=fixed_line(frame.get('fixed_words'), slot), avoid_line=(f' Not {av}.' if av else ''), nothing_else=ne)
