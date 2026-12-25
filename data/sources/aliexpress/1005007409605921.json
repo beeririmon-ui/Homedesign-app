@@ -3,7 +3,7 @@
  "id": "1005007409605921",
  "sections": {
   "product": {
-   "fetched_at": "2026-10-13T15:08:45+00:00",
+   "fetched_at": "2026-12-25T17:53:55+00:00",
    "endpoint": "aliexpress.ds.product.get",
    "params": {
     "ship_to_country": "IL",
@@ -16,13 +16,13 @@
      "ae_item_sku_info_dtos": [
       {
        "sku_attr": "14:350686#41x12x1.5cm",
-       "offer_sale_price": "13.12",
+       "offer_sale_price": "13.15",
        "sku_id": "12000040636635342",
        "price_include_tax": false,
        "currency_code": "USD",
-       "sku_price": "38.60",
-       "offer_bulk_sale_price": "13.12",
-       "sku_available_stock": 5,
+       "sku_price": "38.68",
+       "offer_bulk_sale_price": "13.15",
+       "sku_available_stock": 4,
        "id": "14:350686#41x12x1.5cm",
        "ae_sku_property_dtos": [
         {
@@ -37,13 +37,13 @@
       },
       {
        "sku_attr": "14:350853#38x19x1.5cm",
-       "offer_sale_price": "15.83",
+       "offer_sale_price": "16.65",
        "sku_id": "12000040636635343",
        "price_include_tax": false,
        "currency_code": "USD",
-       "sku_price": "47.96",
-       "offer_bulk_sale_price": "15.83",
-       "sku_available_stock": 7,
+       "sku_price": "50.45",
+       "offer_bulk_sale_price": "16.65",
+       "sku_available_stock": 3,
        "id": "14:350853#38x19x1.5cm",
        "ae_sku_property_dtos": [
         {
@@ -79,10 +79,10 @@
      "ae_item_base_info_dto": {
       "mobile_detail": "<removed; use --full>",
       "subject": "Wooden Cutting Board with Handle Kitchen Household Serving Board Wooden Cheese Board Charcuterie Board for Bread Fruit Plates",
-      "evaluation_count": "24",
-      "sales_count": "100",
+      "evaluation_count": "18",
+      "sales_count": "82",
       "product_status_type": "onSelling",
-      "avg_evaluation_rating": "4.2",
+      "avg_evaluation_rating": "3.9",
       "separated_listing": false,
       "currency_code": "CNY",
       "sl_product": false,
@@ -108,7 +108,7 @@
        "attr_name_id": 400000603,
        "attr_value_id": 23399591357,
        "attr_name": "High-concerned chemical",
-       "attr_value": "none"
+       "attr_value": "None"
       },
       {
        "attr_name_id": 324,
@@ -123,6 +123,18 @@
        "attr_value": "Wood"
       },
       {
+       "attr_name_id": 160,
+       "attr_value_id": 200001248,
+       "attr_name": "Pattern",
+       "attr_value": "Solid"
+      },
+      {
+       "attr_name_id": 200000329,
+       "attr_value_id": 200001248,
+       "attr_name": "Pattern Type",
+       "attr_value": "Solid"
+      },
+      {
        "attr_name_id": -1,
        "attr_name": "Choice",
        "attr_value": "yes"
@@ -131,16 +143,16 @@
      "ae_store_info": {
       "store_id": 1103512122,
       "shipping_speed_rating": "4.7",
-      "communication_rating": "4.6",
+      "communication_rating": "4.7",
       "store_name": "MZY Global New Life Store",
       "store_country_code": "CN",
-      "item_as_described_rating": "4.5"
+      "item_as_described_rating": "4.6"
      }
     },
     "rsp_code": 200,
     "rsp_msg": "Call succeeds",
-    "request_id": "2140c5a217919041247191789",
-    "_trace_id_": "2140da8b17919041247171005e0f14"
+    "request_id": "212e398317982212353421048",
+    "_trace_id_": "210152bd17982212353411709e0fef"
    }
   },
   "freight:12000040636635342:IL:1": {
@@ -206,6 +218,45 @@
      "request_id": "210155bd17919041268355596",
      "_trace_id_": "210152bd17919041268347565e0ed0"
     }
+   }
+  },
+  "freight:12000040636635343:IL:1": {
+   "fetched_at": "2026-12-25T17:53:57+00:00",
+   "endpoint": "aliexpress.ds.freight.query",
+   "params": {
+    "quantity": 1,
+    "shipToCountry": "IL",
+    "productId": "1005007409605921",
+    "selectedSkuId": "12000040636635343",
+    "language": "en_US",
+    "locale": "en_US",
+    "currency": "USD"
+   },
+   "payload": {
+    "options": [
+     {
+      "code": "CAINIAO_FULFILLMENT_STD",
+      "company": "AliExpress Selection Standard",
+      "fee": 1.99,
+      "currency": "USD",
+      "days_min": 8,
+      "days_max": 13,
+      "estimated": "Jan 02 - 07",
+      "tracking": true,
+      "free_shipping": false,
+      "ship_from": "CN",
+      "stock": "3",
+      "guaranteed_days": "60"
+     }
+    ],
+    "success": true,
+    "code": 200,
+    "msg": "Call succeeds",
+    "item_id": "1005007409605921",
+    "sku_id": "12000040636635343",
+    "country": "IL",
+    "qty": 1,
+    "raw": null
    }
   }
  }
