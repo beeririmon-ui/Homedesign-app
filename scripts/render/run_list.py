@@ -178,7 +178,8 @@ def approved_plates():
 def published():
     """(style, frame) -> {'keys': {(slot, product)}, 'products': {product}, 'manifests': [...], 'wheels': {slot: [order]}}"""
     out = defaultdict(lambda: dict(keys=set(), products=set(), manifests=[], wheels={}))
-    for f in sorted(glob.glob(R('assets/renders/*/*/fb12[0-9]-*/manifest-wheels-*.json')) + glob.glob(R('assets/renders/*/*/fb13[0-9]-*/manifest-wheels-*.json'))):
+    for f in sorted(glob.glob(R('assets/renders/*/*/fb12[0-9]-*/manifest-wheels-*.json')) + glob.glob(R('assets/renders/*/*/fb13[0-9]-*/manifest-wheels-*.json')) +
+                    glob.glob(R('assets/renders/fb14[0-9]-*/*/manifest-wheels-*.json'))):  # FB148 (2026-12-25): rendered, HD_PUBLIC=0; done for this list
         d = load(f)
         e = out[(d.get('style'), d.get('frame'))]
         e['manifests'].append(os.path.relpath(f, REPO))
@@ -189,6 +190,13 @@ def published():
                 e['keys'].add((r['slot'], r.get('product')))
                 e['products'].add(r.get('product'))
         for s, w in (d.get('wheels') or {}).items():
+            if isinstance(w, list):  # FB148 manifests: a wheel is the list of its rows, default first
+                e['wheels'][s] = list(dict.fromkeys(x.get('product') for x in w if isinstance(x, dict) and x.get('product')))
+                for x in w:
+                    if isinstance(x, dict) and x.get('product'):
+                        e['keys'].add((s, x['product']))
+                        e['products'].add(x['product'])
+                continue
             e['wheels'][s] = list(w.get('order') or [])
             for p, x in (w.get('sets') or {}).items():
                 e['keys'].add((s, p))
@@ -224,6 +232,20 @@ def by_style_block(sdef, card_id, cards_):
             return 'use:' + d
         return 'the clay pick is the replaced typology (' + (sdef.get('typology') or '') + '); the new default has no card yet'
     return None
+
+
+FB149_RULINGS = 'data/leads/fb147-2026-12-25/rulings.json'
+
+
+def fb149_ruled(sel_slot, card_id=None):
+    """FB149 (2026-12-26): a default the designer ruled in FB149_RULINGS blocked_slots (product / product_fb147 / as in the room)
+    stands over a stale by_style 'gap' text, and replaces the published layer of its slot when the card differs"""
+    s = sel_slot or {}
+    ph = s.get('placeholder') or {}
+    if FB149_RULINGS + ' blocked_slots' in str(ph.get('ruling') or ''):
+        return True
+    pk = (s.get('picks') or [{}])[0]
+    return FB149_RULINGS + ' blocked_slots' in str(pk.get('ruling') or '') and (card_id is None or pk.get('card_id') == card_id)
 
 
 def is_done(pub, slot, card_id):
@@ -311,6 +333,7 @@ def clay_of(style, room, frame, raw=False):
 
 
 SRCB_BOXES = 'assets/renders/fb128-rooms-2026-12-19/srcb-clay-boxes.json'  # SRC-LAST round B outright defaults (2026-12-25): scripts/render/srcb_clay.py
+FB149_BOXES = 'assets/renders/fb128-rooms-2026-12-19/fb149-clay-boxes.json'  # FB149 defaults (2026-12-26): scripts/render/fb149_clay.py
 _SRCB = None
 
 
@@ -318,10 +341,11 @@ def srcb_rows():
     global _SRCB
     if _SRCB is None:
         _SRCB = defaultdict(list)
-        if exists(SRCB_BOXES):
-            for r in load(SRCB_BOXES)['rows']:
-                if (r.get('visible') and r.get('record')) or r.get('visible') is False:
-                    _SRCB[(r['style'], r['frame'])].append(r)
+        for fp in (SRCB_BOXES, FB149_BOXES):  # FB149 (2026-12-26): the defaults ruled in data/leads/fb147-2026-12-25/rulings.json, the same record format
+            if exists(fp):
+                for r in load(fp)['rows']:
+                    if (r.get('visible') and r.get('record')) or r.get('visible') is False:
+                        _SRCB[(r['style'], r['frame'])].append(r)
     return _SRCB
 
 
@@ -556,8 +580,10 @@ FRAME_ORDER = {'D0': 0, 'H0': 1, 'HDx': 1, 'HT': 2, 'HC': 3, 'C0': 4, 'D1': 0, '
 HELD = {  # owner/designer holds (status files): never run until answered
     # FB135 (owner, 2026-12-23): the H0 basket (D26 x H20 at (0.95, 6.73)), the MC master basket ((1.25, 17.95), MB1 and MB0) and the
     # MC jug in MB1 are released: data/slots 1.2.1, boxes in FB135_BOXES (scripts/render/fb135_clay.py)
-    ('modern-country', 'MB0', 'candle-holders'): 'HOLD: d-candles card size (status/fb130-wheels.json; sourcing-agent measures the dish, the owner confirms the card)',
-    ('modern-country', 'MB1', 'candle-holders'): 'HOLD: d-candles card size (as MB0)',
+    # FB149 (2026-12-26): the MC master candle-holders hold is released: data/leads/fb147-2026-12-25/rulings.json blocked_slots makes the
+    # bronze swan chamberstick (d 13 x h 8.5, known) the default; the beige pair returns after it is measured
+    ('modern-country', 'MB1', 'floor-lamp'): 'HOLD: the MC master MB1 clay does not fit the approved plate (masks.camfit shell edges 4.78/372.5: the window wall and the corner differ); a new clay or a camera refit first (status/clay-check-mc-master-2026-12-26.md)',
+    ('modern-country', 'MB1', 'planter'): 'HOLD: as the MB1 floor-lamp (the clay does not fit the plate; status/clay-check-mc-master-2026-12-26.md)',
     ('modern-country', 'MB0', 'pendant'): 'out of both frames by the brief', ('modern-country', 'MB1', 'pendant'): 'out of both frames by the brief',
     ('nordic', 'D0', '*'): 'the D0 plate is the porch: exterior slots only (status/fb130-wheels.json rooms.entrance.D0)',
     ('nordic', 'C0', 'ceiling-lights@ceiling-lights-cj-silk-pumpkin-lantern-30'): 'design-rulings-fb132 F3: the silk pumpkin lantern is a second japandi lantern and data/slots/corridor.json replaces it in nordic; hold until the fabric/wood drum is sourced',
@@ -837,6 +863,7 @@ class Builder:
         self.jobs = []
         self.still_jobs = {}
         self.blk = dict(product=Counter(), product_jobs=Counter(), brief=[], plate=[], owner=[], designer=[], still_card=Counter(), held=[], prints=Counter(), nodims=Counter(), placeholder=Counter())
+        self.fb149_replace = []  # FB149: a ruled default that replaces a published layer
         self.fb67_out = []  # FB67 (2026-12-23): print cards kept out of a slot's pool by its data/selections fb67_prints block
         self.rblk = defaultdict(list)  # FB145: what keeps a room (style, room) from being rendered whole: [(frame, slot, why)]
         self.fb145 = dict(placeholder=[], omitted=Counter(), waived=Counter(), israel=Counter())
@@ -1045,11 +1072,15 @@ class Builder:
             slot = p['slot']
             sdef = dict(sdefs.get(slot) or {}, id=slot)
             if p.get('placeholder') == 'FB145':  # FB145 (1): drawn as in the room from the designer's words, not sold
+                if HELD.get((style, frame, slot)):
+                    self.blk['held'].append(dict(style=style, frame=frame, slot=slot, why=HELD[(style, frame, slot)]))
+                    self.rblk[(style, room)].append((frame, slot, 'held: ' + HELD[(style, frame, slot)][:90]))
+                    continue
                 ph = (sel_.get(slot) or {}).get('placeholder') or {}
                 if not str(ph.get('rule', '')).startswith('FB145'):
                     self.rblk[(style, room)].append((frame, slot, 'FB145 box without an FB145 placeholder in data/selections'))
                     continue
-                if pub_slot(pub, slot):
+                if pub_slot(pub, slot) and not fb149_ruled(sel_.get(slot)):
                     continue
                 full = (p['_px'][2] - p['_px'][0]) > 0.55 * CANVAS[0]
                 crop = crop_for(p['_px'], full=full)
@@ -1106,14 +1137,16 @@ class Builder:
                 if not held.startswith('out of both frames'):
                     self.rblk[(style, room)].append((frame, slot, 'held: ' + held[:90]))
                 continue
-            if pub_slot(pub, slot):  # in the tour already (whatever the by_style rule says now)
+            if pub_slot(pub, slot) and fb149_ruled(sel_.get(slot), p['card_id']) and pub_slot(pub, slot)[0] != p['card_id']:
+                self.fb149_replace.append(dict(style=style, room=room, frame=frame, slot=slot, published=pub_slot(pub, slot)[0], new_default=p['card_id']))
+            elif pub_slot(pub, slot):  # in the tour already (whatever the by_style rule says now)
                 defaults[slot] = (dict(p, card_id=pub_slot(pub, slot)[0]) if pub_slot(pub, slot)[0] in cards() else p,
                                   facts_for(pub_slot(pub, slot)[0], None, slot) if pub_slot(pub, slot)[0] in cards() else f)
                 fr['done'] += 1
                 self.done.append(dict(style=style, frame=frame, slot=slot, product=pub_slot(pub, slot)[0], option_n=1, by='published manifest-wheels'))
                 continue
             src_d = SRC_DEFAULT.get((style, room, slot))
-            bsb = None if src_d and src_d[0] == p['card_id'] and src_d[0] in cards() else by_style_block(sdef, p['card_id'], cards())
+            bsb = None if (src_d and src_d[0] == p['card_id'] and src_d[0] in cards()) or fb149_ruled(sel_.get(slot), p['card_id']) else by_style_block(sdef, p['card_id'], cards())
             if src_d and bsb is None:
                 p = dict(p, card_id=src_d[0], option=src_d[1], ruling=rpath(src_d[2]))
                 f = facts_for(p['card_id'], p['option'], slot)
@@ -1224,6 +1257,14 @@ class Builder:
                     continue
                 pool.append((cid, dict(id=f'src-last-{n_r}-{cid}', products=[dict(card_id=cid, option=opt)], depends_on=[], inputs=[], ruling=rpath(n_r),
                                        **({'conditional': SRC_COND[n_r], 'fb135': 'docs/studio-rules.md FB135 (4)'} if n_r in SRC_COND else {})), okey_))
+            for pk in ((sel_.get(slot) or {}).get('picks') or [])[1:]:  # FB147 (2026-12-26): the designer-approved wheel options in data/selections
+                if not pk.get('fb147') or not pk.get('card_id'):
+                    continue
+                okey_ = (pk['card_id'], json.dumps(pk.get('option'), sort_keys=True))
+                if pk['card_id'] in have or okey_ == (p['card_id'], json.dumps(p.get('option'), sort_keys=True)) or any(okey_ == x[2] for x in pool):
+                    continue
+                pool.append((pk['card_id'], dict(id='fb147-' + pk['card_id'], products=[dict(card_id=pk['card_id'], option=pk.get('option'))], depends_on=[], inputs=[],
+                                                 ruling=pk.get('ruling'), **({'priority': pk['priority']} if pk.get('priority') else {})), okey_))
             for k, (cid, wj, _) in enumerate(pool[:max(0, 3 - n_have)]):
                 planned[(slot, n_have + 1 + k)] = (p, df, wj)
             short = max(0, 3 - n_have - len(pool))
@@ -1917,11 +1958,7 @@ def room_plans(B, jobs):
 
 
 ROUND_B_OPEN = {  # round-B rows ruled yes WITH an open condition: not decided here (2026-12-25), they wait in awaiting_decision
-    ('nordic', 'master', 'nightstand-tray'): 'A_defaults_14 A10 (yes, conditional): stock 2 units; no paid render before 10+ or a second seller, else the slot is dropped',
-    ('nordic', 'work', 'desk-tray'): 'A_defaults_14 A11 (option 2 only, stock as A10); the default is a by_style gap (BIB-FB91 (b))',
-    ('boho', 'kitchen', 'floor-vase'): 'B_conditional_9 B4 replaced_by (yes, conditional): the diameter from the supplier, else the photo ratio 21-22 after clay and the undersize rule',
-    ('boho', 'bath', 'toilet-brush'): 'B_conditional_9 B6 (yes, conditional): the holder material (plastic = the slot is dropped) and h 44.5 (+11%) clay check',
-    ('mediterranean', 'master', 'shelf-vase-left'): 'B_conditional_9 B7 (yes, conditional): d 15 against 18 (-17%, undersize clay) and the card leaves the sill-vase wheel first',
+    # 2026-12-26: all five were ruled in data/leads/fb147-2026-12-25/rulings.json blocked_slots (FB149) and left this list
 }
 
 

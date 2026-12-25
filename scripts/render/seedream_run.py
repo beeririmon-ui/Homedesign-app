@@ -130,12 +130,14 @@ def check_job(prompt, images, size):
 
 def cmd_runlist(a):
     doc = json.load(open(a.file))
-    key = 'package_usd_tiers' if getattr(a, 'order', 'room-first') == 'tiers' else 'package_usd_room_first'
+    key = {'tiers': 'package_usd_tiers', 'fb149': 'package_usd_fb149'}.get(getattr(a, 'order', 'room-first'), 'package_usd_room_first')
     key = key if any(key in j for j in doc['jobs']) else 'package_usd'  # an older run list: its own package_usd
     jobs = [j for j in doc['jobs'] if j.get(key) is not None and j[key] <= float(a.package)]
     if key == 'package_usd_room_first':  # room by room (rooms.room_first.at_2), each room in the list order
         pos = {j['id']: n for n, j in enumerate(doc['jobs'])}
         jobs.sort(key=lambda j: (j.get('room_first_rank') or 10 ** 6, pos[j['id']]))
+    if key == 'package_usd_fb149':  # 2026-12-26: the order of fb149_order (scripts/render/run_list_fb149.py)
+        jobs.sort(key=lambda j: j.get('fb149_rank') or 10 ** 6)
     known = {j['id'] for j in jobs}
     n, fails = 0, []
     from registry_gate import Gate  # REG1: no superseded or rejected picture is ever fed to a paid call
@@ -229,7 +231,7 @@ def main():
     rl = sub.add_parser('runlist')
     rl.add_argument('--file', default=os.path.join(ROOT, 'status', 'run-list-2026-12-23.json'))
     rl.add_argument('--package', default='25')
-    rl.add_argument('--order', default='room-first', choices=['room-first', 'tiers'], help='room-first at 2 options (default) or the old tier order')
+    rl.add_argument('--order', default='room-first', choices=['room-first', 'tiers', 'fb149'], help='room-first at 2 options (default) or the old tier order')
     a = ap.parse_args()
     if a.cmd == 'runlist':
         return cmd_runlist(a)

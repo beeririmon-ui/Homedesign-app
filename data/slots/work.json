@@ -2,7 +2,8 @@
   "room": "work",
   "house_room_id": "work",
   "views": ["W0"],
-  "version": "1.2.1",
+  "version": "1.2.2",
+  "update_1_2_2": "2026-12-26: FB149 (owner approved, docs/studio-rules.md FB149; data/leads/fb147-2026-12-25/rulings.json blocked_slots): the 12 slots the designer filled with a product have by_style default + status 'filled (FB149)' (fb149 keeps the old status); 9 slots more leave the frames of their style (frames [] + fb145 'omit (FB149 ...)'), among them the mediterranean kitchen floor vase (the amphora at ₪959 was turned down). No geometry changed. Was 1.2.1.",
   "update_1_2_1": "2026-12-25: FB145 (owner approved, docs/studio-rules.md FB145; status/design-rulings-src-last-b-2026-12-23.json): the round B 'omit' slots of this file leave the frames of their style (by_style frames [] + fb145); the 'fixed' slots are drawn 'as in the room, coming soon' from the designer's spec, not sold (data/selections placeholder, rule FB145; no slot geometry changed for them); the 28 waived earlier stay defined. Size rule (for_manager 1, the manager's default): a free-standing or hanging item may be up to 20% smaller than its envelope after a clay check; larger stays capped at 10%. Was 1.2.0.",
   "update_1_2_0": "2026-12-17: FB114 (owner approved registering the proposed slots): the style proposals in data/slots/proposed/work.*.json (and rooms.warm-modern.json) are merged; see by_style.rule_fb114. Was 1.1.0.",
   "update_1_1_0": "2026-11-24: house plan 1.3.9, owner decision AP3-KW (approval 3 for the work room and the registration). Added by_style.warm-modern: W0 unchanged, positions, z and frames as rendered and QA-passed in assets/renders/work/warm-modern/stage1-2026-11-20/ (layers/manifest.json; qa/reports/2026-11-20-work-w0), the wall-sconce point on the built-out wall (-1.92, 6.50, 1.65) (10.3; W-HC4 no longer applies in warm modern), shelf-boxes not used, the desk lamp without a frame until its card passes, the walnut desk, shelf and chair of plan B, the art wheel, the counting; and the warm-modern-only slots framed-art-2 (placement wall), shelf-vase, shelf-object, desk-vase, desk-candle, desk-dish and chair-throw (placement surface). Every Nordic value, slot and set_of unchanged. Reasons: docs/proposals/wm-registration-1-3-9-2026-11-24.md.",
@@ -63,8 +64,10 @@
         "desk-tray": {
           "typology": "B9 mango wood tray with bark edge",
           "replaces": "the rendered tray",
-          "status": "gap",
-          "registered": "FB114 2026-12-17: data/slots/proposed/work.boho.json changed_slots.desk-tray"
+          "status": "filled (FB149, 2026-12-26): default desk-tray-cj-acacia-organic-tray-30x20",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.boho.json changed_slots.desk-tray",
+          "default": "desk-tray-cj-acacia-organic-tray-30x20",
+          "fb149": "docs/studio-rules.md FB149: the designer's product (data/leads/fb147-2026-12-25/rulings.json blocked_slots[5]); was: gap"
         },
         "desk-candle": {
           "frames": [],
@@ -97,8 +100,10 @@
         "bookends": {
           "typology": "J8 charred wood",
           "replaces": "the walnut bookends",
-          "status": "gap",
-          "registered": "FB114 2026-12-17: data/slots/proposed/work.japandi.json changed_slots.bookends"
+          "status": "filled (FB149, 2026-12-26): default bookends-cj-black-walnut-l-bookend-pair",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.japandi.json changed_slots.bookends",
+          "default": "bookends-cj-black-walnut-l-bookend-pair",
+          "fb149": "docs/studio-rules.md FB149: the designer's product (data/leads/fb147-2026-12-25/rulings.json blocked_slots[12]); was: gap"
         },
         "magazine-holder": {
           "frames": [],
@@ -111,8 +116,14 @@
         "desk-tray": {
           "typology": "M4 olive wood tray",
           "replaces": "the approved tray",
-          "status": "gap (IL)",
-          "registered": "FB114 2026-12-17: data/slots/proposed/work.mediterranean.json changed_slots.desk-tray"
+          "status": "filled (FB149, 2026-12-26): default nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.mediterranean.json changed_slots.desk-tray",
+          "default": "nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644",
+          "fb149": "docs/studio-rules.md FB149: the designer's product (data/leads/fb147-2026-12-25/rulings.json blocked_slots[21]); was: gap (IL)"
+        },
+        "basket": {
+          "frames": [],
+          "fb145": "omit (FB149, 2026-12-26; the FB145 (2) rule): not drawn, the frame is whole without it (data/leads/fb147-2026-12-25/rulings.json blocked_slots[19])"
         }
       }
     },
@@ -121,8 +132,10 @@
         "desk-candle": {
           "typology": "C5 turned-wood bobbin candlestick, single or pair, h 15-20",
           "replaces": "candle-cj-embossed-floral-cream-jar-8 (stays in the wheel)",
-          "status": "gap; the embossed jar stays the default until found",
-          "registered": "FB114 2026-12-17: data/slots/proposed/work.modern-country.json changed_slots.desk-candle"
+          "status": "filled (FB149, 2026-12-26): default candle-cj-embossed-floral-cream-jar-8",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.modern-country.json changed_slots.desk-candle",
+          "default": "candle-cj-embossed-floral-cream-jar-8",
+          "fb149": "docs/studio-rules.md FB149: the designer's product (data/leads/fb147-2026-12-25/rulings.json blocked_slots[27]); was: gap; the embossed jar stays the default until found"
         },
         "desk-vase": {
           "typology": "C2 milk jug",
@@ -182,8 +195,10 @@
             "d": [18, 26],
             "h": [2, 4]
           },
-          "status": "gap; owner point BIB-FB91 (b)",
-          "registered": "FB114 2026-12-17: data/slots/proposed/work.nordic.json changed_slots.desk-tray"
+          "status": "filled (FB149, 2026-12-26): default desk-tray-cj-travertine-organic-tray-24",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.nordic.json changed_slots.desk-tray",
+          "default": "desk-tray-cj-travertine-organic-tray-24",
+          "fb149": "docs/studio-rules.md FB149: the designer's product (data/leads/fb147-2026-12-25/rulings.json blocked_slots[32]); was: gap; owner point BIB-FB91 (b)"
         },
         "pendant": {
           "typology": "N6 small wood drum, d <= 28 (D5), bottom diffuser",

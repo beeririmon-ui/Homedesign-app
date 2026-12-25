@@ -2,7 +2,8 @@
   "room": "master",
   "house_room_id": "master",
   "views": ["MB0"],
-  "version": "1.2.2",
+  "version": "1.2.3",
+  "update_1_2_3": "2026-12-26: FB149 (owner approved, docs/studio-rules.md FB149; data/leads/fb147-2026-12-25/rulings.json blocked_slots): the 12 slots the designer filled with a product have by_style default + status 'filled (FB149)' (fb149 keeps the old status); 9 slots more leave the frames of their style (frames [] + fb145 'omit (FB149 ...)'), among them the mediterranean kitchen floor vase (the amphora at ₪959 was turned down). No geometry changed. Was 1.2.2.",
   "update_1_2_2": "2026-12-25: FB145 (owner approved, docs/studio-rules.md FB145; status/design-rulings-src-last-b-2026-12-23.json): the round B 'omit' slots of this file leave the frames of their style (by_style frames [] + fb145); the 'fixed' slots are drawn 'as in the room, coming soon' from the designer's spec, not sold (data/selections placeholder, rule FB145; no slot geometry changed for them); the 28 waived earlier stay defined. Size rule (for_manager 1, the manager's default): a free-standing or hanging item may be up to 20% smaller than its envelope after a clay check; larger stays capped at 10%. Was 1.2.1.",
   "update_1_2_0": "2026-12-17: FB114 (owner approved registering the proposed slots): the style proposals in data/slots/proposed/master.*.json (and rooms.warm-modern.json) are merged; see by_style.rule_fb114. Was 1.1.0.",
   "update_1_1_0": "2026-11-24: house plan 1.3.9, owner decision AP3-KW (registration of the approved warm-modern rooms; the master bedroom's approval 3 incl. MB1 is AP3-HOUSE2, 2026-11-19). Added by_style.warm-modern (frames MB0 and MB1, the MB1 camera, positions, z and frames as rendered and QA-passed in assets/renders/master/warm-modern/stage1-2026-11-17/ and mb1-2026-11-19/, the throw wheel, the counting) and the warm-modern-only slots wall-shelf (fixed, not sold), framed-art-2, shelf-vase-left, shelf-vase-right, magazine-holder, bench (fixed, not sold), bench-throw and bench-basket, with the filler magazines. Placement of the new slots: wall-shelf wall, framed-art-2 wall, shelf-vase-left / -right surface, magazine-holder floor, bench floor, bench-throw surface, bench-basket floor. Not registered (not rendered): pouf (MB1, 13.8 'pending'), sill-plant (gap 2). Every Nordic value, slot and set_of unchanged. Reasons: docs/proposals/wm-registration-1-3-9-2026-11-24.md.",
@@ -79,8 +80,10 @@
             "h": [60, 90]
           },
           "note": "the frame's one macrame-like piece; no macrame runner in this frame",
-          "status": "gap (all leads macrame)",
-          "registered": "FB114 2026-12-17: data/slots/proposed/master.boho.json changed_slots.framed-art"
+          "status": "filled (FB149, 2026-12-26): default wall-decor-cj-braided-corn-husk-round-40",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.boho.json changed_slots.framed-art",
+          "default": "wall-decor-cj-braided-corn-husk-round-40",
+          "fb149": "docs/studio-rules.md FB149: the designer's product (data/leads/fb147-2026-12-25/rulings.json blocked_slots[3]); was: gap (all leads macrame)"
         },
         "floor-lamp": {
           "typology": "rattan",
@@ -128,8 +131,10 @@
         "floor-lamp": {
           "typology": "J2 andon (floor or table on the nightstand)",
           "replaces": "the approved lamp",
-          "status": "gap (no non-Akari andon with CE)",
-          "registered": "FB114 2026-12-17: data/slots/proposed/master.japandi.json changed_slots.floor-lamp"
+          "status": "filled (FB149, 2026-12-26): default floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.japandi.json changed_slots.floor-lamp",
+          "default": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+          "fb149": "docs/studio-rules.md FB149: the designer's product (data/leads/fb147-2026-12-25/rulings.json blocked_slots[11]); was: gap (no non-Akari andon with CE)"
         },
         "bench-throw": {
           "typology": "J5 zabuton on the bench end",
@@ -277,6 +282,10 @@
         "bedside-carafe": {
           "frames": [],
           "fb145": "omit (FB145 (2), 2026-12-25): not drawn, the frame is whole without it (status/design-rulings-src-last-b-2026-12-23.json C_not_found_46.omit)"
+        },
+        "nightstand-tray": {
+          "frames": [],
+          "fb145": "omit (FB149, 2026-12-26; the FB145 (2) rule): not drawn, the frame is whole without it (data/leads/fb147-2026-12-25/rulings.json blocked_slots[31])"
         }
       }
     }
