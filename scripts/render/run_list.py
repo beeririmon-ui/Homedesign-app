@@ -291,6 +291,16 @@ def clay_of(style, room, frame, raw=False):
         c['products'] = [q for q in c.get('products') or [] if q['slot'] != sl] + [rec]
         c['not_visible'] = [q for q in c.get('not_visible') or [] if q != sl]
         c['no_product'] = [q for q in c.get('no_product') or [] if q['slot'] != sl]
+    for r in srcb_rows().get((style, frame), []):  # SRC-LAST round B outright defaults (2026-12-25, scripts/render/srcb_clay.py)
+        sl = r['slot']
+        c['no_product'] = [q for q in c.get('no_product') or [] if q['slot'] != sl]
+        c['missing'] = [q for q in c.get('missing') or [] if q['slot'] != sl]
+        if r.get('visible') and r.get('record'):
+            c['products'] = [q for q in c.get('products') or [] if q['slot'] != sl] + [dict(r['record'], srcb=SRCB_BOXES)]
+            c['not_visible'] = [q for q in c.get('not_visible') or [] if q != sl]
+        else:
+            c['products'] = [q for q in c.get('products') or [] if q['slot'] != sl]
+            c['not_visible'] = [q for q in c.get('not_visible') or [] if q != sl] + [sl]
     for r in fb145_rows().get((style, frame), []):  # FB145: the placeholder boxes at the designer's size; an invisible row leaves the frame
         sl = r['slot']
         c['products'] = [q for q in c.get('products') or [] if q['slot'] != sl] + ([dict(r['record'], fb145=FB145_BOXES)] if r.get('visible') else [])
@@ -298,6 +308,21 @@ def clay_of(style, room, frame, raw=False):
         c['missing'] = [q for q in c.get('missing') or [] if q['slot'] != sl]
         c['not_visible'] = [q for q in c.get('not_visible') or [] if q != sl] + ([] if r.get('visible') else [sl])
     return c
+
+
+SRCB_BOXES = 'assets/renders/fb128-rooms-2026-12-19/srcb-clay-boxes.json'  # SRC-LAST round B outright defaults (2026-12-25): scripts/render/srcb_clay.py
+_SRCB = None
+
+
+def srcb_rows():
+    global _SRCB
+    if _SRCB is None:
+        _SRCB = defaultdict(list)
+        if exists(SRCB_BOXES):
+            for r in load(SRCB_BOXES)['rows']:
+                if (r.get('visible') and r.get('record')) or r.get('visible') is False:
+                    _SRCB[(r['style'], r['frame'])].append(r)
+    return _SRCB
 
 
 FB145_BOXES = 'assets/renders/fb128-rooms-2026-12-19/fb145-clay-boxes.json'  # FB145 (owner, 2026-12-25): scripts/render/fb145_clay.py
@@ -1767,18 +1792,22 @@ def summarise(jobs, M):
 PACKAGES = [10, 25, 50, 100]
 
 
-def packages(jobs):
+def packages(jobs, fixed=None):
     """cumulative in the run order: a package is the credit from zero; the jobs that fit, per provider.
-    A job whose dependency did not fit does not fit either."""
+    A job whose dependency did not fit does not fit either. fixed = {package usd: set of job ids} (the room-first membership,
+    rooms.room_first.at_2.package_<P>.job_ids_in_run_order) instead of the tier-order fill."""
     res = []
     for P_ in PACKAGES:
         spent, inn, by = 0.0, set(), defaultdict(lambda: dict(usd=0.0, calls=0, kinds=Counter(), rooms=Counter()))
         for j in jobs:
             if j['tier'] == 'a-conditional' or str(j.get('status') or '').startswith('done'):
                 continue  # a done job ($0 publish already made) is in no package
-            if any(d not in inn for d in j.get('depends_on') or [] if d):
+            if fixed is not None:
+                if j['id'] not in fixed[P_]:
+                    continue
+            elif any(d not in inn for d in j.get('depends_on') or [] if d):
                 continue
-            if spent + j['cost_with_retakes_usd'] > P_ + 1e-9:
+            elif spent + j['cost_with_retakes_usd'] > P_ + 1e-9:
                 continue
             spent += j['cost_with_retakes_usd']
             inn.add(j['id'])
@@ -1846,6 +1875,8 @@ def room_plans(B, jobs):
         row['jobs_in_order'] = [j['id'] for j in jobs if j['id'] in own[3][r]]
         ready.append(row)
 
+    run_rank = {}  # job id -> the room-first step (at 2 options) that buys it: a shared still runs with the first room that needs it
+
     def plan(lv, cap=None):
         bought, order, left = set(), [], [x for x in ready]
         spent = defaultdict(float)
@@ -1862,6 +1893,9 @@ def room_plans(B, jobs):
                 left.remove(x)
                 continue
             bought |= new
+            if lv == 2 and cap is None:
+                for i in new:
+                    run_rank.setdefault(i, len(order) + 1)
             for k, v in by.items():
                 spent[k] += v
             order.append(dict(style=x['style'], room=x['room'], new_usd=tot, new_per_provider=by, cumulative_usd=round(sum(spent.values()), 2)))
@@ -1879,7 +1913,60 @@ def room_plans(B, jobs):
     return dict(rule='FB145 (2026-12-25): ready = every frame has its approved plate and clay, and every default is a job, a published layer or an FB145 '
                      'placeholder; omitted, waived and israel slots do not block; FB43 rugs are not drawn by this list (blockers.placeholders_fb43)',
                 ready=ready, blocked=blocked, nothing_left=nothing, room_first=plans, run_order_packages_finish=whole,
-                top10_at_2_options=[dict(rank=i + 1, **x) for i, x in enumerate(top)])
+                top10_at_2_options=[dict(rank=i + 1, **x) for i, x in enumerate(top)], _run_rank=run_rank)
+
+
+ROUND_B_OPEN = {  # round-B rows ruled yes WITH an open condition: not decided here (2026-12-25), they wait in awaiting_decision
+    ('nordic', 'master', 'nightstand-tray'): 'A_defaults_14 A10 (yes, conditional): stock 2 units; no paid render before 10+ or a second seller, else the slot is dropped',
+    ('nordic', 'work', 'desk-tray'): 'A_defaults_14 A11 (option 2 only, stock as A10); the default is a by_style gap (BIB-FB91 (b))',
+    ('boho', 'kitchen', 'floor-vase'): 'B_conditional_9 B4 replaced_by (yes, conditional): the diameter from the supplier, else the photo ratio 21-22 after clay and the undersize rule',
+    ('boho', 'bath', 'toilet-brush'): 'B_conditional_9 B6 (yes, conditional): the holder material (plastic = the slot is dropped) and h 44.5 (+11%) clay check',
+    ('mediterranean', 'master', 'shelf-vase-left'): 'B_conditional_9 B7 (yes, conditional): d 15 against 18 (-17%, undersize clay) and the card leaves the sill-vase wheel first',
+}
+
+
+COORDINATOR_RULINGS = dict(  # the contradictions of the FB145 rebuild, ruled by the coordinator (2026-12-25); nothing here changes a binding document
+    date='2026-12-25',
+    house_plan='docs/house-plan.json stays unchanged (its fill rule against the FB145 placeholders: FB145 prevails, the plan text is not edited)',
+    mediterranean_entry_planter='stays not drawn: no mediterranean entry frame shows it (no H0; not visible in D0, HDx, HT, HC)',
+    japandi_entry_scroll='stays held (SRC_HELD B): the data/slots envelope and frame do not match the J3 scroll',
+    boho_master_floor_lamps='one job per frame where the clay shows the lamp (MB0 and MB1), as built',
+    towel_ladder='the 130-135 envelope (nordic, modern-country) is accepted')
+
+
+def awaiting_decision(B, rooms):
+    """2026-12-25 (coordinator): what still blocks a room after the round-B outright approvals went into data/selections; nothing here is
+    decided by the render-agent. One row per (room, slot): the frames, the kind of block and the ruling it waits on."""
+    rows = {}
+    for x in rooms['blocked']:
+        for w in x['why']:
+            k = (x['style'], x['room'], w['slot'])
+            r = rows.setdefault(k, dict(style=x['style'], room=x['room'], slot=w['slot'], frames=[], blocks=f"{x['style']}/{x['room']}", what=w['what']))
+            r['frames'].append(w['frame'])
+    out = []
+    for k, r in rows.items():
+        w = r['what']
+        if k in ROUND_B_OPEN:
+            r['kind'], r['waits_on'] = 'round B conditional', FB145_RULINGS + ' ' + ROUND_B_OPEN[k]
+        elif w.startswith('held'):
+            r['kind'], r['waits_on'] = 'held', w
+        elif 'gap in data/slots by_style' in w:
+            r['kind'], r['waits_on'] = 'by_style gap', w
+            pk_ = ((P_SEL(k[0], k[1])[0].get(k[2]) or {}).get('picks') or [{}])[0]
+            if str(pk_.get('ruling') or '').startswith(FB145_RULINGS):
+                r['waits_on'] += ('; the round-B card ' + pk_['card_id'] + ' (SKU ' + str(pk_.get('sku')) + ') is the default in data/selections since '
+                                  '2026-12-25, but data/slots by_style still names a gap: a binding-document change, not made here')
+        else:
+            held = next((h for h in SRC_HELD if h[1] == k[0] and k[1] in h[2] and h[3] == k[2]), None)
+            if held:
+                r['kind'], r['waits_on'] = 'SRC_HELD', f'{rpath(held[0])}: {held[6]}'
+            else:
+                r['kind'], r['waits_on'] = 'no product', 'no approved sold product and no round-B ruling that fills the default'
+        out.append(r)
+    out.sort(key=lambda r: (r['style'], r['room'], r['slot']))
+    return dict(rule='2026-12-25: only the round-B outright approvals (' + FB145_RULINGS + ' A_defaults_14: A1, A2, A3, A5, A6 replaced_by, A7, A9) went '
+                     'into data/selections; every row here is undecided (held, SRC_HELD, a certificate, a by_style gap or a conditional ruling)',
+                rooms_blocked=len(rooms['blocked']), items=out)
 
 
 def export(argv):
@@ -1961,17 +2048,30 @@ def main(argv=None):
         return export(argv[1:])
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=R('status', f'run-list-{DATE}.json'))
+    ap.add_argument('--order', choices=['room-first', 'tiers'], default='room-first',
+                    help="which order the packages (jobs[].package_usd, packages) follow: room-first at 2 options (default, 2026-12-25) "
+                         "or the old tier order; both are written (package_usd_room_first, package_usd_tiers, packages_room_first, packages_tiers)")
     a = ap.parse_args(argv)
     M = measured()
     B = Builder()
     jobs = B.build()
     totals = summarise(jobs, M)
-    pk = packages(jobs)
+    pk_t = packages(jobs)
     for j in jobs:
-        j['package_usd'] = next((p['usd'] for p in pk if j['id'] in set(p['ids'])), None)
-    for p in pk:
-        p.pop('ids')
+        j['package_usd'] = j['package_usd_tiers'] = next((p['usd'] for p in pk_t if j['id'] in set(p['ids'])), None)
     rooms = room_plans(B, jobs)
+    rf = rooms['room_first']['at_2']
+    fixed = {P_: set(rf[f'package_{P_}']['job_ids_in_run_order']) for P_ in PACKAGES}
+    rank = rooms.pop('_run_rank')
+    pk_r = packages(jobs, fixed)
+    for j in jobs:
+        j['package_usd_room_first'] = next((p['usd'] for p in pk_r if j['id'] in set(p['ids'])), None)
+        j['room_first_rank'] = rank.get(j['id'])  # the step of rooms.room_first.at_2.all.order that buys it (None: no ready room needs it)
+        j['package_usd'] = j['package_usd_room_first'] if a.order == 'room-first' else j['package_usd_tiers']
+    for p in pk_t + pk_r:
+        p.pop('ids')
+    pk = pk_r if a.order == 'room-first' else pk_t
+    awaiting = awaiting_decision(B, rooms)
     # blockers
     prod_slots = Counter()
     for (st, rm, sl, what), n in B.blk['product'].items():
@@ -2047,7 +2147,11 @@ def main(argv=None):
             code=dict(provider='code', why='cut, shadow, light, recolour, RND2, halo_scan: $0')),
         measured=M, refresh=dict(done_from_manifests=len(B.done), done=B.done,
                                  note='the registry statuses are stale; a slot/product already in a published manifest-wheels of its frame is done and not in the list'),
-        frames=B.frames, totals=totals, packages=pk, rooms=rooms, blockers=blockers,
+        frames=B.frames, totals=totals, order=a.order,
+        order_note=('packages and jobs[].package_usd follow ' + ('the room-first order at 2 options (rooms.room_first.at_2; a job of a room not yet '
+                    'ready has no package); runners: --order room-first (default) or --order tiers' if a.order == 'room-first' else 'the old tier order (--order tiers)')),
+        packages=pk, packages_room_first=pk_r, packages_tiers=pk_t, rooms=rooms, awaiting_decision=awaiting,
+        coordinator_rulings=COORDINATOR_RULINGS, blockers=blockers,
         counts=dict(jobs=len(jobs), by_provider=dict(Counter(j['provider'] for j in jobs)), by_kind=dict(Counter(j['kind'] for j in jobs)), by_tier=dict(Counter(j['tier'] for j in jobs))),
         jobs=jobs)
     with open(a.out, 'w', encoding='utf-8') as f:
