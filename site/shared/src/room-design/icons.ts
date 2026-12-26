@@ -10,7 +10,7 @@
  * The ticks come ready (the designer's order, the picture's cap), so most visitors only press the button.
  */
 import { OBJECT_SURE, type RoomDiagnosis, type RoomObject } from './diagnosis';
-import { type Candidate, offers } from './pick';
+import { type Candidate, offered, offers } from './pick';
 import type { ObjectKind, RoomStyle, RoomType } from './types';
 
 export type IconId = 'art' | 'lamp' | 'cushions' | 'throw' | 'basket' | 'vase' | 'bowl' | 'candles';
@@ -88,6 +88,8 @@ export type Tile = {
   ticked: boolean;
   /** how many products of ours answer it in this style: the tile's "הבא" has something to turn to when it is over 1 */
   offers: number;
+  /** MOCK60: what its wheel turns, the best first (it is the one that comes chosen): product ids of the catalog that was asked */
+  products?: string[];
 };
 export type Menu = {
   tiles: Tile[];
@@ -150,7 +152,15 @@ export function iconMenu(d: RoomDiagnosis, room: RoomType, style: RoomStyle, can
       hidden.push({ id: icon.id, why: 'no_place' });
       continue;
     }
-    tiles.push({ id: icon.id, name_he: icon.name_he, state, objects: state === 'swap' ? found.map((o) => o.id) : [], ticked: false, offers: count });
+    tiles.push({
+      id: icon.id,
+      name_he: icon.name_he,
+      state,
+      objects: state === 'swap' ? found.map((o) => o.id) : [],
+      ticked: false,
+      offers: count,
+      products: offered(room, style, candidates, icon.kinds),
+    });
   }
   let n = 0;
   let table = 0;

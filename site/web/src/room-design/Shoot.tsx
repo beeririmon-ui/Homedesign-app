@@ -1,22 +1,25 @@
 /**
- * MOCK50 (FB138, spec 0.3 §2a): "צלמו". A finder over a furnished room of ours, one large button, the gallery beside it
- * and the example. The photo is opened and looked at on the device (§4: too dark, or out of focus, is stopped here with
- * one thing to do); a good one goes straight on, with nothing to confirm.
+ * MOCK60 (FB141, FB142; before it MOCK50 and FB139): "צלמו". A finder over a furnished room of ours, one large button, the
+ * gallery beside it and the example. The photo is opened and looked at on the device (too dark, or out of focus, is
+ * stopped here with one thing to do); a good one goes on to the one sentence that comes before it is sent (Look.tsx).
+ *
+ * Where there is no server to make a picture (the preview, the share build, the feature switched off) nothing here offers
+ * to photograph: a picture could not be made of it. The page then shows the example, and says that it is one.
  */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { PhotoFault } from '@hd/shared/room-design/photo-check';
-import { loadShopExtra } from '../catalog';
 import { mediaUrl } from '../media';
 import { announce } from '../state/ui';
 import { Camera, type CameraIssue, cameraAllowed } from './Camera';
 import { buzz } from './feel';
-import { ABOUT_HE, CAMERA_ISSUE_HE, FAULT_HE, PHOTO_ISSUE_HE } from './he';
+import { CAMERA_ISSUE_HE, FAULT_HE, PHOTO_ISSUE_HE } from './he';
 import { IconCheck, IconGallery, IconUpload } from './icons';
 import { ACCEPT, type Photo, faultOf, loadPhoto } from './image';
-import { Aside, Head } from './parts';
+import { quotaHe } from '@hd/shared/room-design/quota';
+import { Head } from './parts';
 import { Stage } from './Stage';
-import { loadSample } from './sample';
-import { forget, go, photo, takePhoto, takeSample } from './state';
+import { agreed, connect, example, look } from './flow';
+import { forget, go, left, photo, service, takePhoto } from './state';
 
 /** the room in the finder: our own living room, whole, the plate every build ships (tools/finalize-artifact.ts) */
 const ROOM = 'tour/living-room/warm-modern/M0-W/zoom';
@@ -33,7 +36,10 @@ export function Shoot() {
   const pick = useRef<HTMLInputElement>(null);
   const turn = useRef(0);
   // back here is a new start: the photo's memory is given back at once
-  useEffect(() => void (photo.value ? forget() : undefined), []);
+  useEffect(() => {
+    if (photo.value) forget();
+    void connect();
+  }, []);
 
   const use = (p: Photo) => {
     // spec §4: looked at here, before anything else: a photo that cannot work is stopped with one thing to do
@@ -42,8 +48,12 @@ export function Shoot() {
     setFault(f);
     if (f) return announce(FAULT_HE[f].title);
     buzz();
-    void loadShopExtra();
-    go('size');
+    onward();
+  };
+  /** the sentence, and then the photo is sent; whoever agreed to it before goes straight on */
+  const onward = () => {
+    go('look');
+    if (agreed()) void look();
   };
   const take = async (file: File | undefined) => {
     if (!file) return;
@@ -64,16 +74,15 @@ export function Shoot() {
     // the same file may be chosen again after a mistake
     el.value = '';
   };
-  const example = async () => {
+  const toExample = async () => {
     const mine = ++turn.current;
     buzz();
     setIssue(null);
     setBusy('sample');
     try {
-      const s = await loadSample(!matchMedia('(max-width: 719px)').matches);
+      await example();
       if (mine !== turn.current) return;
-      takeSample(s);
-      go('size');
+      go('choose');
     } catch {
       if (mine === turn.current) setIssue('הדוגמה לא נטענה. מנסים שוב.');
     } finally {
@@ -82,6 +91,8 @@ export function Shoot() {
   };
   const p = fault ? photo.value : null;
   const main = touch ? shoot : pick;
+  const on = service.value === 'on';
+  const spent = on && left.value === 0;
   return (
     <div
       class="dr-shoot"
@@ -98,7 +109,7 @@ export function Shoot() {
           <img src={mediaUrl(ROOM, 2720, 'webp')} alt="" width={2720} height={1530} />
         </div>
       )}
-      <Head title={p && fault ? FAULT_HE[fault].title : touch ? 'צלמו את החדר' : 'העלו תמונה של החדר'} at={0} first />
+      <Head title={p && fault ? FAULT_HE[fault].title : !on ? 'עצבו את הסלון שלכם' : touch ? 'צלמו את הסלון' : 'העלו תמונה של הסלון'} at={0} first />
       {live ? (
         <Camera
           onPhoto={(x) => {
@@ -111,7 +122,7 @@ export function Shoot() {
           }}
           onCancel={() => setLive(false)}
         />
-      ) : p ? null : (
+      ) : p || !on ? null : (
         <div class="dr-finder" data-busy={busy ?? undefined} aria-hidden="true">
           <i />
           <i />
@@ -134,7 +145,32 @@ export function Shoot() {
         </span>
         <input ref={shoot} type="file" accept="image/*" capture="environment" hidden data-file="camera" onChange={onFile} />
         <input ref={pick} type="file" accept={ACCEPT} hidden data-file="gallery" onChange={onFile} />
-        {live ? null : (
+        {live ? null : !on ? (
+          <>
+            <button
+              type="button"
+              class="dr-go dr-wide"
+              data-to="example"
+              aria-busy={busy === 'sample'}
+              disabled={busy === 'sample'}
+              onClick={() => void toExample()}
+            >
+              לחדר לדוגמה
+            </button>
+            {service.value === 'asking' ? null : (
+              <p class="dr-honest" data-service={service.value}>
+                {service.value === 'down' ? 'השירות לא זמין כרגע.' : 'צילום החדר שלכם עוד לא פתוח.'}
+              </p>
+            )}
+          </>
+        ) : spent ? (
+          <>
+            <p class="dr-say">{quotaHe.first(0)}</p>
+            <a class="dr-go dr-wide" href="/shop/">
+              אל החנות
+            </a>
+          </>
+        ) : (
           <div class="dr-press">
             {touch ? (
               <button type="button" class="dr-side-act" data-to="gallery" onClick={() => pick.current?.click()}>
@@ -152,7 +188,7 @@ export function Shoot() {
             <button
               type="button"
               class="dr-shutter"
-              aria-label={touch ? 'צילום החדר' : 'העלאת תמונה'}
+              aria-label={touch ? 'צילום הסלון' : 'העלאת תמונה'}
               aria-busy={busy === 'photo'}
               onClick={() => main.current?.click()}
             >
@@ -160,7 +196,7 @@ export function Shoot() {
             </button>
             {/* the blur's measure is not calibrated on real phones yet: the visitor may know better */}
             {fault === 'blurry' ? (
-              <button type="button" class="dr-side-act" data-anyway="" onClick={() => (setFault(null), void loadShopExtra(), go('size'))}>
+              <button type="button" class="dr-side-act" data-anyway="" onClick={() => (setFault(null), onward())}>
                 <IconCheck />
                 להמשיך
               </button>
@@ -171,7 +207,7 @@ export function Shoot() {
                 data-to="example"
                 aria-busy={busy === 'sample'}
                 disabled={busy === 'sample'}
-                onClick={() => void example()}
+                onClick={() => void toExample()}
               >
                 <span class="dr-side-pic" aria-hidden="true">
                   <img src={mediaUrl(ROOM, 2720, 'webp')} alt="" />
@@ -181,17 +217,7 @@ export function Shoot() {
             )}
           </div>
         )}
-        <div class="dr-private">
-          <p>התמונה נשארת במכשיר</p>
-          <Aside label="פרטיות, ואיך לצלם" face="?">
-            {ABOUT_HE.map((t) => (
-              <p key={t}>{t}</p>
-            ))}
-            <p>
-              <a href="/privacy/">מדיניות הפרטיות</a>
-            </p>
-          </Aside>
-        </div>
+        {on && !spent && !live ? <p class="dr-honest">לא צריך לסדר</p> : null}
       </div>
     </div>
   );

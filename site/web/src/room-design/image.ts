@@ -1,12 +1,13 @@
 /**
- * FB134, R0: the visitor's photo, opened on their own device and nowhere else. It is decoded, turned the way the phone
+ * FB134, R0: the visitor's photo, opened on their own device; it leaves it only after they agreed (flow.ts). It is decoded, turned the way the phone
  * held it, made smaller (2048 px on its long side) and kept as a canvas in this tab's memory: a canvas carries pixels
  * only, so the place, the time and the phone's name in the file are gone. Nothing here sends or stores anything.
  * The lens (the 35 mm equivalent) is read from the file before that, for the scale, as one number.
  */
 import { focal35Of, sniff } from '@hd/shared/room-design/jpeg';
 import { CHECK_SIDE, type PhotoFault, photoFault, photoStats } from '@hd/shared/room-design/photo-check';
-import type { PxBox } from '@hd/shared/room-design/providers';
+import { RATIOS, frameFor } from '@hd/shared/room-design/frame';
+import { focalPx } from '@hd/shared/room-design/scale';
 
 export type Photo = { canvas: HTMLCanvasElement; w: number; h: number; focal35: number | null };
 export type PhotoIssue = 'heic' | 'type' | 'size' | 'small' | 'broken';
@@ -106,35 +107,20 @@ export function faultOf(p: Photo): PhotoFault | null {
   const g = grey(p, CHECK_SIDE);
   return g ? photoFault(photoStats(g.luma, g.w, g.h)) : null;
 }
+
 /**
- * The designer's rule 4 (a lamp on the dark side, a plant by the window): which half of the photo's upper two thirds
- * is the brighter. `unknown` when the two are within a tenth of each other.
+ * MOCK60 (§12.1 step 1): the photo in a shape an image model draws, which is the only kind the server takes: the middle of
+ * it, cut to the nearest one (a phone's 4:3 is one already). The lens is told as the smaller picture sees it.
  */
-export function brighterSide(p: Photo): 'left' | 'right' | 'unknown' {
-  const g = grey(p, 96);
-  if (!g) return 'unknown';
-  let [l, r, n] = [0, 0, 0];
-  const rows = Math.round(g.h * 0.66);
-  const half = g.w >> 1;
-  for (let y = 0; y < rows; y++)
-    for (let x = 0; x < half; x++) {
-      l += g.luma[y * g.w + x]!;
-      r += g.luma[y * g.w + g.w - 1 - x]!;
-      n++;
-    }
-  if (!n) return 'unknown';
-  return Math.abs(l - r) / Math.max(1, l + r) < 0.05 ? 'unknown' : l > r ? 'left' : 'right';
-}
-/** a thing of the photo as a small picture of its own, cut from the visitor's own pixels (spec §5.1): drawn into `to` */
-export function drawCrop(p: Photo, box: PxBox, to: HTMLCanvasElement, side = 112): void {
-  const [x, y, w, h] = box;
-  // a little air round the thing, kept square, inside the photo
-  const s = Math.min(Math.max(w, h) * 1.15, p.w, p.h);
-  const cx = Math.min(p.w - s / 2, Math.max(s / 2, x + w / 2));
-  const cy = Math.min(p.h - s / 2, Math.max(s / 2, y + h / 2));
-  to.width = to.height = side;
-  const g = to.getContext('2d');
-  if (!g || !p.canvas.width) return;
-  g.imageSmoothingQuality = 'high';
-  g.drawImage(p.canvas, cx - s / 2, cy - s / 2, s, s, 0, 0, side, side);
+export function toShape(p: Photo): Photo {
+  const r = RATIOS[frameFor(p.w, p.h).ratio];
+  const [w, h] = p.w / p.h > r ? [Math.round(p.h * r), p.h] : [p.w, Math.round(p.w / r)];
+  if (Math.abs(w - p.w) < 2 && Math.abs(h - p.h) < 2) return p;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  canvas.getContext('2d')!.drawImage(p.canvas, Math.round((p.w - w) / 2), Math.round((p.h - h) / 2), w, h, 0, 0, w, h);
+  const focal35 = p.focal35 && (p.focal35 * focalPx({ w: p.w, h: p.h }, p.focal35)) / focalPx({ w, h }, p.focal35);
+  dropPhoto(p);
+  return { canvas, w, h, focal35 };
 }

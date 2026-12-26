@@ -4,7 +4,8 @@
  * room without any one thing, and has a real render of every product that can take a thing's place. That makes the
  * whole flow honest on it without a model:
  *  - "לפני": the room composed with one set of things (among them a lamp and a planter the shop does not sell);
- *  - the diagnosis: what a model would answer, written from the layers' own boxes (source `sample`);
+ *  - the diagnosis: what a model would answer, written from the layers' own boxes (source `sample`): it makes the tiles;
+ *  - the room without the old things (MOCK60): the same layers with what is changed left out;
  *  - "אחרי": the same layers composed again with what the visitor chose, the removed things left out.
  * The pictures are composed here on a canvas, the way the tour composes them (tour/engine.ts list): each thing's
  * shadow multiplied, the thing over it, and the lamps' light added in screen, never on what stands in it (MOCK53: the
@@ -81,9 +82,9 @@ const THINGS: { slot: string; kind: ObjectKind; label_he?: string; sure: number 
   { slot: 'magazine-holder', kind: 'small', label_he: 'ערימת עיתונים', sure: 0.82 },
 ];
 /** the free places, each the rectangle of the layer that can fill it */
-const FREE: { slot: string; kind: 'wall' | 'corner'; group: string }[] = [
-  { slot: 'framed-art', kind: 'wall', group: 'art' },
-  { slot: 'basket', kind: 'corner', group: 'basket' },
+const FREE: { slot: string; kind: 'wall' | 'corner' }[] = [
+  { slot: 'framed-art', kind: 'wall' },
+  { slot: 'basket', kind: 'corner' },
 ];
 /**
  * MOCK51: the wall behind a wall thing that is not there. The tour's lights are masked by every product that stands in
@@ -107,11 +108,6 @@ const WALL_X = [-2.3, 2.5] as const;
 const NEAR: readonly [number, number] = [0.34, 0.98];
 /** the plate's own lens (35 mm equivalent), for its whole width */
 const PLATE_35 = 36.7;
-/**
- * What the example's diagnosis does not see: small things are what the pilot's readers missed (DYR-R1), so the example
- * misses one too. The visitor who wants it changed touches it on the photo and says what it is, as in their own room.
- */
-const MISSED: readonly string[] = ['bowl'];
 /** the armchair and the window are part of the room's base picture: their places as shares of the picture shown */
 const ARMCHAIR: Box = [0, 0.2, 0.72, 1];
 const WINDOW: Box = [0, 0.095, 0.02, 0.74];
@@ -136,17 +132,9 @@ export type SampleOption = {
 export type Sample = {
   photo: Photo;
   diagnosis: RoomDiagnosis;
-  /** the layer behind a thing of the diagnosis, and behind a group of "מה להוסיף" */
-  slotOf: (key: string) => string | null;
-  slot_name: (slot: string) => string;
-  /** the products that can stand in a layer's place in this style, the designer's best first: sold, sized, with a still
-   *  of ours, and not what stands there now */
-  options: (slot: string, style: RoomStyle) => SampleOption[];
-  /** the things the diagnosis missed: the visitor points at them */
-  missed: readonly string[];
-  /** the free places of "מה להוסיף", on the photo: where a product that was put away left its mark */
-  place: (key: string) => PxBox | null;
-  /** the catalog as the questionnaire asks it, for this room only */
+  /** a product that can stand in this room, by its id in `candidates` */
+  option: (id: string) => SampleOption | null;
+  /** the catalog as the tiles ask it (@hd/shared/room-design/icons), for this room only */
   candidates: Candidate[];
   sofa: { a: Px; b: Px; width_cm: number };
   /** the room with these options (0 or absent in `gone`: the thing is not drawn) */
@@ -399,8 +387,6 @@ async function build(wide: boolean): Promise<Sample> {
     };
   }
   const all = new Map(t.slots.map((s) => [s.id, s.options.filter((o) => o.position !== before[s.id] && seen(px(o.box))).flatMap((o) => optionOf(s, o) ?? [])]));
-  const options = (slot: string, style: RoomStyle): SampleOption[] =>
-    (all.get(slot) ?? []).filter((o) => o.scores[style] !== undefined).sort((a, b) => b.scores[style]! - a.scores[style]! || a.pos - b.pos);
   // the questionnaire asks a catalog what may take a thing's place: here, the renders this room has
   const candidates: Candidate[] = t.slots.flatMap((s) =>
     (all.get(s.id) ?? []).flatMap((o) => {
@@ -496,14 +482,9 @@ async function build(wide: boolean): Promise<Sample> {
     // the picture itself is drawn when the example is opened (state.ts takeSample)
     photo: { canvas: document.createElement('canvas'), w: W, h: H, focal35 },
     diagnosis,
-    slotOf: (key) => (slots.has(key) ? key : (FREE.find((f) => `add:${f.group}` === key)?.slot ?? null)),
-    slot_name: (slot) => slots.get(slot)?.name_he ?? '',
-    options,
-    missed: MISSED.filter((id) => objects.some((o) => o.id === id)),
-    place: (key) => {
-      const f = FREE.find((x) => `add:${x.group}` === key);
-      const s = f && slots.get(f.slot);
-      return s ? inside(px(s.options[0]!.box)) : null;
+    option: (id) => {
+      const [slot, pos] = id.split('#');
+      return all.get(slot!)?.find((o) => String(o.pos) === pos) ?? null;
     },
     candidates,
     sofa: { a: at(SOFA.x[0], SOFA.y[1], 0), b: at(SOFA.x[1], SOFA.y[1], 0), width_cm: SOFA.width_cm },

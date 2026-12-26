@@ -1,201 +1,213 @@
 /**
- * MOCK50 (FB138, spec 0.3 §2a.10 and 11): "וואו", in the example. The wait is part of the show: a line of light goes over
- * the room and the products take their places one by one, a mark for each that is in the picture. Then "לפני" gives way
- * to "אחרי" once, by itself, the sum counts up, and from then on the line is the visitor's to drag. Under it the cart and
- * a way to share; the list is behind the sum.
+ * MOCK60 (FB142; before it MOCK50): the result. "לפני" gives way to "אחרי" once, by itself, and from then on the line is
+ * the visitor's to drag. Beside it the list: every product with its price and its own way into the cart, all of them with
+ * one button, and another try. What is not in the picture says so in its own line.
  *
- * The "אחרי" here is not a model's picture: it is our own render's layers, composed with exactly what was chosen
- * (sample.ts), so what is seen is what is counted. "דוגמה" stays on it.
+ * The example's "אחרי" is our own render's layers, composed with exactly what was chosen; "דוגמה" stays on it.
  */
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { formatIls } from '@hd/shared/money';
+import { quotaHe } from '@hd/shared/room-design/quota';
+import { IconBag } from '../components/Icons';
 import { prefersReducedMotion } from '../motion';
+import { navigate } from '../router';
 import { SHARE, SHOP_SOON_HE } from '../share';
 import { cartBusy, cartOpen } from '../state/cart';
 import { announce } from '../state/ui';
-import { buzz } from './feel';
-import { STYLE_HE } from './he';
-import { IconShare } from './icons';
-import { useFit } from './Choose';
-import { spotsFor } from './layout';
-import { List } from './List';
-import { Head, StillPic, Sum, addAll } from './parts';
-import { marksOf, plan, sampleAfter } from './plan';
+import { ProductSheet } from '../tour/ProductSheet';
+import { buzz, useRunning } from './feel';
+import { EXAMPLE_HE, STYLE_HE, TEST_HE, pieces } from './he';
+import { IconCheck, IconShare } from './icons';
+import { Illustration } from './illustrations';
+import { Head, StillPic, addAll } from './parts';
 import { shareRoom } from './save';
-import { Stage } from './Stage';
-import { photo } from './state';
+import { Pic, Stage } from './Stage';
+import { type Line, back, left, mode, photo, result } from './state';
 
-/** a product takes its place every so often; then the picture opens */
-const EACH_MS = 190;
 const SWEEP_MS = 1300;
 
 export function Wow() {
-  const p = plan.value;
-  const ph = photo.value!;
+  const r = result.value!;
+  const mine = mode.value === 'mine';
   const reduce = prefersReducedMotion();
-  const n = p.items.length;
-  const [at, setAt] = useState<'wait' | 'sweep' | 'done'>(reduce ? 'done' : 'wait');
-  const [seen, setSeen] = useState(0);
   // the whole "אחרי" from the start when nothing should move; else it comes in from "לפני"
-  const [cut, setCut] = useState(reduce ? 100 : 0);
+  const [cut, setCut] = useState(reduce ? 50 : 0);
+  const [at, setAt] = useState<'sweep' | 'done'>(reduce ? 'done' : 'sweep');
   const theirs = useRef(false);
-  const [list, setList] = useState<HTMLElement | null>(null);
-  const after = useRef<HTMLCanvasElement>(null);
-  const body = useRef<HTMLDivElement>(null);
-  const made = useMemo(() => sampleAfter(p), []);
-  const root = useRef<HTMLDivElement>(null);
-  const fit = useFit(root);
-  const marks = marksOf.value.filter((m) => m.state === 'in' && m.item);
-  // where they stood a moment ago, when they were chosen: the first thing seen here is the screen before it
-  const spots = fit ? spotsFor(marksOf.value, ph, fit, new Map()) : null;
-  useEffect(() => {
-    const el = after.current;
-    if (!el || !made) return;
-    el.width = made.width;
-    el.height = made.height;
-    el.getContext('2d')?.drawImage(made, 0, 0);
-    // the composed picture's memory, given back: the page's own canvas holds it now
-    made.width = made.height = 0;
-  }, []);
-  useEffect(() => {
-    if (at !== 'wait') return;
-    const t = window.setTimeout(() => (seen < n ? (buzz(6), setSeen(seen + 1)) : setAt('sweep')), seen ? (seen < n ? EACH_MS : 420) : 350);
-    return () => clearTimeout(t);
-  }, [at, seen]);
+  const [got, setGot] = useState<readonly string[]>([]);
+  const [sheet, setSheet] = useState<{ id: string; variant: string; opener: HTMLElement } | null>(null);
   useEffect(() => {
     if (at !== 'sweep') return;
     let raf = 0;
     const t0 = performance.now();
     const tick = (t: number) => {
       // the visitor took the line themselves: it is theirs from then on
-      const k = theirs.current ? 1 : Math.min(1, (t - t0) / SWEEP_MS);
-      if (!theirs.current) setCut(100 * (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2));
+      const k = theirs.current ? 1 : Math.min(1, (t - t0 - 350) / SWEEP_MS);
+      if (!theirs.current && k > 0) setCut(100 * (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2));
       if (k < 1) raf = requestAnimationFrame(tick);
       else {
         buzz(18);
         setAt('done');
-        announce('החדר אחרי');
+        announce('ההדמיה מוכנה');
       }
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [at]);
-  useEffect(() => {
-    if (body.current) body.current.inert = !!list;
-  }, [!!list]);
-  const buy = async () => {
+  }, []);
+  const total = r.lines.reduce((n, l) => n + l.total_agorot, 0);
+  const shown = useRunning(total, 800, 0);
+  const cart = r.lines.flatMap((l) => l.cart);
+  const add = async (l: Line) => {
     buzz();
-    if (await addAll(p.items.flatMap((i) => i.cart))) cartOpen.value = true;
+    if (await addAll(l.cart)) setGot([...got, l.icon]);
   };
+  const all = async () => {
+    buzz();
+    if (!(await addAll(r.lines.filter((l) => !got.includes(l.icon)).flatMap((l) => l.cart)))) return;
+    setGot(r.lines.map((l) => l.icon));
+    cartOpen.value = true;
+  };
+  const done = r.lines.every((l) => got.includes(l.icon));
+  const none = mine && left.value === 0;
   return (
-    <div class="dr-wow" ref={root} data-at={at} style={{ '--cut': `${cut.toFixed(2)}%` }}>
-      <div class="dr-body" ref={body}>
-        <Stage
-          photo={ph}
-          label="החדר לפני: מרוהט, כמו שצולם"
-          over={
-            <>
-              <div class="dr-after" role="img" aria-label={`החדר אחרי: ${p.items.map((i) => i.name_he).join(', ')}`}>
-                <canvas ref={after} />
-              </div>
-              {/* each product goes from beside the photo into its own place, and leaves a light there */}
-              {at === 'wait' && spots && fit ? (
-                <>
-                  <span class="dr-scan" aria-hidden="true" />
-                  <div class="dr-pins" aria-hidden="true">
-                    {marks.map((m, i) => {
-                      const s = spots.get(m.key)!;
-                      const k = fit.sw / ph.w;
-                      const [fx, fy] = s.dot ? [(s.dot.x - s.pin!.x) * k, (s.dot.y - s.pin!.y) * k] : [0, 0];
-                      const pct = (p: { x: number; y: number }) => ({ left: `${(p.x / ph.w) * 100}%`, top: `${(p.y / ph.h) * 100}%` });
-                      return (
-                        <>
-                          <span
-                            key={m.key}
-                            class="dr-pin-at"
-                            data-made={i < seen ? '' : undefined}
-                            style={{ ...pct(s.pin!), '--fx': `${fx}px`, '--fy': `${fy}px` }}
-                          >
-                            <span class="dr-pin">
-                              <StillPic still={m.item!.still} class="dr-pin-pic" />
-                            </span>
-                          </span>
-                          {i < seen ? <span key={`${m.key}:light`} class="dr-light" style={pct(s.dot ?? s.pin!)} /> : null}
-                        </>
-                      );
-                    })}
-                  </div>
-                </>
-              ) : null}
-              <span class="dr-tag">דוגמה</span>
-              {at === 'wait' ? null : (
-                <>
-                  <span class="dr-side" data-side="before" data-off={cut > 88 ? '' : undefined} aria-hidden="true">
-                    לפני
-                  </span>
-                  <span class="dr-side" data-side="after" data-off={cut < 12 ? '' : undefined} aria-hidden="true">
-                    אחרי
-                  </span>
-                  <span class="dr-cut" aria-hidden="true" />
-                  <input
-                    type="range"
-                    dir="ltr"
-                    min={0}
-                    max={100}
-                    value={Math.round(cut)}
-                    aria-label="השוואה בין לפני לאחרי"
-                    aria-valuetext={cut >= 99 ? 'אחרי' : cut <= 1 ? 'לפני' : `${Math.round(cut)}% מהתמונה אחרי`}
-                    onInput={(e) => {
-                      theirs.current = true;
-                      setCut(Number(e.currentTarget.value));
-                    }}
-                  />
-                </>
-              )}
-            </>
-          }
-        />
-        <Head title="לפני ואחרי" at={2} quiet />
-        <div class="dr-foot">
-          {at === 'done' ? (
-            <>
-              <Sum total={p.total_agorot} n={n} from={0} onOpen={setList} />
-              <div class="dr-act">
-                {SHARE ? (
-                  <span class="dr-go" data-soon="">
-                    {SHOP_SOON_HE}
-                  </span>
-                ) : (
-                  <button type="button" class="dr-go" data-add-all="" disabled={cartBusy.value || !n} onClick={() => void buy()}>
-                    הוספה לסל
-                  </button>
-                )}
-                <button type="button" class="dr-second" data-share="" onClick={() => (buzz(), void shareRoom(after.current, STYLE_HE[p.style]))}>
-                  <IconShare />
-                  שיתוף
-                </button>
-              </div>
-            </>
-          ) : (
-            <span class="sr-only" role="status">
-              מכינים את החדר
+    <div class="dr-wow" data-at={at} style={{ '--cut': `${cut.toFixed(2)}%`, '--n': r.lines.length + (r.note ? 0.4 : 0) }}>
+      <Stage
+        photo={photo.value!}
+        label={mine ? 'לפני: החדר כמו שצולם' : 'לפני: חדר הדוגמה שלנו'}
+        over={
+          <>
+            <Pic
+              of={r.after}
+              class="dr-after"
+              label={`אחרי, עם ${r.lines
+                .filter((l) => l.seen)
+                .map((l) => l.name_he)
+                .join(', ')}`}
+            />
+            {!mine || r.test ? <span class="dr-tag">{mine ? TEST_HE : EXAMPLE_HE}</span> : null}
+            <span class="dr-side" data-side="before" data-off={cut > 88 ? '' : undefined} aria-hidden="true">
+              לפני
             </span>
+            <span class="dr-side" data-side="after" data-off={cut < 12 ? '' : undefined} aria-hidden="true">
+              אחרי
+            </span>
+            <span class="dr-cut" aria-hidden="true" />
+            <input
+              type="range"
+              dir="ltr"
+              min={0}
+              max={100}
+              value={Math.round(cut)}
+              aria-label="השוואה בין לפני לאחרי"
+              aria-valuetext={cut >= 99 ? 'אחרי' : cut <= 1 ? 'לפני' : `${Math.round(cut)}% מהתמונה אחרי`}
+              onInput={(e) => {
+                theirs.current = true;
+                setCut(Number(e.currentTarget.value));
+              }}
+            />
+          </>
+        }
+      />
+      <Head title="לפני ואחרי" at={2} />
+      <div class="dr-foot dr-buy">
+        {r.note ? (
+          <p class="dr-note" role="status">
+            {r.note}
+          </p>
+        ) : null}
+        <ul class="dr-list" aria-label="המוצרים">
+          {r.lines.map((l) => (
+            <li key={l.icon} data-line={l.icon} data-seen={l.seen ? '' : undefined}>
+              {l.still ? (
+                <StillPic still={l.still} />
+              ) : (
+                <span class="dr-thumb dr-thumb-il" aria-hidden="true">
+                  <Illustration of={l.icon} />
+                </span>
+              )}
+              <div>
+                <h2>
+                  {l.product_id && l.cart[0] ? (
+                    <button
+                      type="button"
+                      aria-haspopup="dialog"
+                      onClick={(e) => setSheet({ id: l.product_id!, variant: l.cart[0]!.variant_id, opener: e.currentTarget })}
+                    >
+                      {l.name_he}
+                    </button>
+                  ) : (
+                    l.name_he
+                  )}
+                </h2>
+                <p>
+                  <strong class="num">{formatIls(l.total_agorot)}</strong>
+                  {l.cart.length > 1 ? <span> · {l.cart.length} יחידות</span> : null}
+                  {l.seen ? null : <span class="dr-only"> · לא בתמונה</span>}
+                </p>
+              </div>
+              {SHARE || !l.cart.length ? null : (
+                <button
+                  type="button"
+                  class="dr-add"
+                  data-add={l.icon}
+                  data-got={got.includes(l.icon) ? '' : undefined}
+                  disabled={cartBusy.value || got.includes(l.icon)}
+                  aria-label={got.includes(l.icon) ? `נוסף לסל: ${l.name_he}` : `הוספה לסל: ${l.name_he}`}
+                  onClick={() => void add(l)}
+                >
+                  {got.includes(l.icon) ? <IconCheck /> : <IconBag />}
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div class="dr-act">
+          {SHARE ? (
+            <span class="dr-go" data-soon="">
+              {SHOP_SOON_HE}
+            </span>
+          ) : done && cart.length ? (
+            <button type="button" class="dr-go" data-to-cart="" onClick={() => (cartOpen.value = true)}>
+              <IconCheck />
+              אל הסל
+            </button>
+          ) : (
+            <button type="button" class="dr-go" data-add-all="" data-sum={total} disabled={cartBusy.value || !cart.length} onClick={() => void all()}>
+              הוספה לסל
+              <strong class="num" aria-label={`${pieces(r.lines.length)}, ${formatIls(total)}`}>
+                {formatIls(shown)}
+              </strong>
+            </button>
           )}
-          <p class="dr-honest">הדמיה. הגודל והגוון בקירוב.</p>
+          <button
+            type="button"
+            class="dr-second"
+            data-share=""
+            aria-label="שיתוף"
+            onClick={() => (buzz(), void shareRoom(r.after, STYLE_HE[r.style], mine ? 'הדמיה' : 'הדמיה לדוגמה'))}
+          >
+            <IconShare />
+          </button>
         </div>
+        {none ? (
+          <p class="dr-honest" data-spent="">
+            {quotaHe.after(0)}
+          </p>
+        ) : (
+          <button type="button" class="dr-again" data-again="" onClick={() => (buzz(), back())}>
+            {mine ? 'ניסיון נוסף' : 'לבחור אחרת'}
+          </button>
+        )}
+        <p class="dr-honest">הדמיה. הגודל והגוון בקירוב.</p>
       </div>
-      {list ? (
-        <List
-          p={p}
-          onClose={() => {
-            const from = list;
-            setList(null);
-            if (body.current) body.current.inert = false;
-            requestAnimationFrame(() => from.focus({ preventScroll: true }));
-          }}
-          onAll={() => {
-            setList(null);
-            void buy();
-          }}
+      {sheet ? (
+        <ProductSheet
+          productId={sheet.id}
+          variantId={sheet.variant}
+          opener={sheet.opener}
+          onVariant={() => undefined}
+          onFull={() => navigate(`/p/${sheet.id}/`)}
+          onClosed={() => setSheet(null)}
         />
       ) : null}
     </div>

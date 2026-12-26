@@ -1,17 +1,34 @@
 /**
- * MOCK50 (FB138, spec 0.3 §2a.1): the screen is the photo. It takes all the width there is, and past its edges the room
- * goes on: the wall above it and the floor under it, soft, the photo's own, mirrored, so a wide photo on a tall
- * phone still fills the screen. The controls sit on those, never on the room. Every step after the photo draws it here,
- * in the same place, so nothing jumps between them.
+ * MOCK60 (FB141, FB142): the room, in the page's one place for it. The photo is shown as it is: nothing is drawn on it, no
+ * frame and no point. Past its edges the room goes on, soft and darker (its own picture, mirrored), so a wide photo on a
+ * tall phone still fills the screen; every step after the photo draws it here, so nothing jumps between them.
  */
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
-import type { Px } from '@hd/shared/room-design/types';
 import type { Photo } from './image';
-import { type Handle, PhotoStage } from './PhotoStage';
 
-/** the room past the photo's edges: a small picture of the whole screen, blurred by the stylesheet */
-function Around({ photo, view }: { photo: Photo; view: View | undefined }) {
+/** a canvas of the page's own, shown; no more pixels than a sharp screen has for it */
+export function Pic({ of, label, class: cls = '' }: { of: HTMLCanvasElement; label?: string; class?: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = ref.current;
+    if (!c || !of.width) return;
+    const k = Math.min(1, 1600 / Math.max(of.width, of.height));
+    c.width = Math.round(of.width * k);
+    c.height = Math.round(of.height * k);
+    const g = c.getContext('2d');
+    if (!g) return;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(of, 0, 0, c.width, c.height);
+  }, [of]);
+  return (
+    <div class={`dr-pic ${cls}`} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' })}>
+      <canvas ref={ref} />
+    </div>
+  );
+}
+
+function Around({ photo }: { photo: Photo }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current;
@@ -29,30 +46,27 @@ function Around({ photo, view }: { photo: Photo; view: View | undefined }) {
       c.width = Math.max(1, Math.round(o.width * k));
       c.height = Math.max(1, Math.round(o.height * k));
       const [x, y, w, h] = [(s.left - o.left) * k, (s.top - o.top) * k, s.width * k, s.height * k];
-      const { canvas } = photo;
-      const [sx, sy, W, H] = view ?? [0, 0, photo.w, photo.h];
-      // the photo mirrored past each of its edges, as far as the screen goes: the wall goes on up, the floor on down
-      const flip = (fx: number, fy: number, dx: number, dy: number) => {
-        g.setTransform(fx, 0, 0, fy, dx, dy);
-        g.drawImage(canvas, sx, sy, W, H, x, y, w, h);
-        g.setTransform(1, 0, 0, 1, 0, 0);
-      };
       for (const [fx, dx] of [
         [1, 0],
         [-1, 2 * x],
         [-1, 2 * (x + w)],
-      ] as const) {
-        flip(fx, -1, dx, 2 * y);
-        flip(fx, -1, dx, 2 * (y + h));
-        flip(fx, 1, dx, 0);
-      }
-      g.drawImage(canvas, sx, sy, W, H, x, y, w, h);
+      ] as const)
+        for (const [fy, dy] of [
+          [-1, 2 * y],
+          [-1, 2 * (y + h)],
+          [1, 0],
+        ] as const) {
+          g.setTransform(fx, 0, 0, fy, dx, dy);
+          g.drawImage(photo.canvas, x, y, w, h);
+        }
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.drawImage(photo.canvas, x, y, w, h);
     };
     draw();
     const ro = new ResizeObserver(draw);
     ro.observe(root);
     return () => ro.disconnect();
-  }, [photo, view]);
+  }, [photo]);
   return (
     <div class="dr-around" aria-hidden="true">
       <canvas ref={ref} />
@@ -60,43 +74,15 @@ function Around({ photo, view }: { photo: Photo; view: View | undefined }) {
   );
 }
 
-type View = readonly [number, number, number, number];
-export function Stage({
-  photo,
-  view,
-  label,
-  handles,
-  onHandle,
-  children,
-  over,
-  around,
-  ...at
-}: {
-  photo: Photo;
-  /** the part of it that is shown, px; absent: all of it */
-  view?: View;
-  label: string;
-  handles?: Handle[];
-  onHandle?: (id: string, to: Px) => void;
-  /** SVG, in the photo's px */
-  children?: ComponentChildren;
-  /** HTML over the photo */
-  over?: ComponentChildren;
-  /** HTML over the room round the photo */
-  around?: ComponentChildren;
-  onPointerDown?: (e: PointerEvent) => void;
-  onPointerMove?: (e: PointerEvent) => void;
-  onPointerUp?: (e: PointerEvent) => void;
-  onPointerCancel?: (e: PointerEvent) => void;
-}) {
+export function Stage({ photo, label, over }: { photo: Photo; label: string; /** over the photo */ over?: ComponentChildren }) {
   return (
     <>
-      <Around photo={photo} view={view} />
-      <div class="dr-room" {...at}>
-        <PhotoStage photo={photo} view={view} label={label} handles={handles} onHandle={onHandle} over={over}>
-          {children}
-        </PhotoStage>
-        {around}
+      <Around photo={photo} />
+      <div class="dr-room">
+        <div class="dr-stage" style={{ '--ar': String(photo.w / photo.h) }} data-stage="">
+          <Pic of={photo.canvas} label={label} />
+          {over}
+        </div>
       </div>
     </>
   );

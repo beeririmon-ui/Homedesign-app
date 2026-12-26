@@ -1,19 +1,19 @@
 /**
  * DYR-R2 (FB141): the page's calls to the server's half of "עצב את החדר שלך" (site/api/src/room-design/routes.ts), typed
- * by the shapes both sides share (@hd/shared/room-design/api). A new file: nothing of the page calls it yet; the page's
- * rework (docs/specs/design-your-room.md 0.4 §12) wires it in.
+ * by the shapes both sides share (@hd/shared/room-design/api). The visit that calls it: flow.ts (MOCK60; docs/specs/design-your-room.md 0.4 §12.1).
  *
  * The order of one visit:
  *   1. `status()`      null: the feature is off here, and the page shows its example only.
  *   2. `diagnose()`    the photo, once, with the consent. Its answer is the whole second screen: the tiles with their
  *                      ready ticks for every style, and `ask` (the one width) when the photo's own scale is not sure.
  *   3. `createJob()`   the ticks, the style and the width. The plan comes back: the list, what leaves, the regions.
- *   4. `run()`         the same photo again (the server keeps none). The picture comes back as it left the model: the
- *                      page fits it to the photo's size and puts the visitor's own pixels back outside `plan.regions`.
- *   5. `run(again)` once more when the page's own check fails (the framing moved, a mark was left), then `fail()`.
+ *   4. `run({ stage: 'clean' })` when `plan.steps` begins with it: the same photo again (the server keeps none), and the
+ *                      room without the old things comes back.
+ *   5. `run()`         the photo, the page's picture (`guide`) and the stripped room (`clean`): the finished picture.
+ *   6. `look()`        only when `plan.soft`: the page's finished picture is looked at once more.
  * Every error is an `ApiError` with the server's code and its Hebrew line, ready to show.
  */
-import type { DiagnoseMeta, DiagnoseView, JobCreated, JobRequest, JobView, RunFailed, RunMeta, StatusView } from '@hd/shared/room-design/api';
+import type { DiagnoseMeta, DiagnoseView, JobCreated, JobRequest, JobView, LookResult, RunFailed, RunMeta, StatusView } from '@hd/shared/room-design/api';
 import type { ClientFail } from '@hd/shared/room-design/check';
 import { ApiError } from '../api/types';
 
@@ -45,6 +45,30 @@ const form = (parts: Record<string, Blob | string | undefined>): FormData => {
 const token = (t: string): Record<string, string> => ({ 'x-room-token': t });
 
 export type RunDone = { image: Blob; job: JobView };
+/** `photo`: the very bytes that were diagnosed; `guide` and `clean`: at the photo's own size */
+export type RunParts = { photo: Blob; guide?: Blob; clean?: Blob };
+export class RunError extends ApiError {
+  constructor(
+    status: number,
+    code: string,
+    message: string | undefined,
+    public job: JobView | null,
+  ) {
+    super(status, code, message);
+  }
+}
+async function runSend(id: string, jobToken: string, parts: RunParts, meta: RunMeta, signal?: AbortSignal): Promise<Response> {
+  const stop = AbortSignal.timeout(RUN_TIMEOUT_MS);
+  const res = await send(`/jobs/${encodeURIComponent(id)}/run`, {
+    method: 'POST',
+    headers: { ...OURS, ...token(jobToken), accept: 'image/*, application/json' },
+    body: form({ ...parts, meta: JSON.stringify(meta) }),
+    signal: signal ? AbortSignal.any([signal, stop]) : stop,
+  });
+  if (res.ok) return res;
+  const body = (await res.json().catch(() => ({}))) as Partial<RunFailed>;
+  throw new RunError(res.status, body.error ?? 'error', body.message_he, body.job ?? null);
+}
 export const roomApi = {
   /** the mode, the meter and what a photo must be; null where the feature is off (the address is not there) */
   async status(): Promise<StatusView | null> {
@@ -61,23 +85,11 @@ export const roomApi = {
     return json<JobCreated>(await send('/jobs', { method: 'POST', headers: { ...OURS, 'content-type': 'application/json' }, body: JSON.stringify(request) }));
   },
   /**
-   * Asks for the picture. `guide`: the page's drawing over the photo, only when `plan.guide_mode` is `over`.
-   * `again`: what the page's own check found wrong with the first picture (one more try, never a third).
-   * A job that failed its gate throws an `ApiError` whose code is the job's (`gate`, `provider`); it cost the visitor nothing.
+   * Asks for a picture. A job that failed throws a `RunError`: the server's code (`gate`, `provider`), its Hebrew line, and
+   * the job as it stands now (whether a try is left); it cost the visitor nothing.
    */
-  async run(id: string, jobToken: string, photo: Blob, o: { guide?: Blob; again?: ClientFail[]; signal?: AbortSignal } = {}): Promise<RunDone> {
-    const meta: RunMeta = o.again?.length ? { again: o.again } : {};
-    const stop = AbortSignal.timeout(RUN_TIMEOUT_MS);
-    const res = await send(`/jobs/${encodeURIComponent(id)}/run`, {
-      method: 'POST',
-      headers: { ...OURS, ...token(jobToken), accept: 'image/*, application/json' },
-      body: form({ photo, guide: o.guide, meta: JSON.stringify(meta) }),
-      signal: o.signal ? AbortSignal.any([o.signal, stop]) : stop,
-    });
-    if (!res.ok) {
-      const body = (await res.json().catch(() => ({}))) as Partial<RunFailed>;
-      throw new ApiError(res.status, body.error ?? 'error', body.message_he);
-    }
+  async run(id: string, jobToken: string, parts: RunParts, meta: RunMeta = {}, signal?: AbortSignal): Promise<RunDone> {
+    const res = await runSend(id, jobToken, parts, meta, signal);
     let job: JobView;
     try {
       job = JSON.parse(res.headers.get('x-room-job') ?? '') as JobView;
@@ -85,6 +97,10 @@ export const roomApi = {
       throw new ApiError(502, 'bad_answer', 'ההדמיה לא הצליחה הפעם. היא לא נספרה לכם.');
     }
     return { image: await res.blob(), job };
+  },
+  /** the finished picture, looked at once more: what to do with each soft product */
+  async look(id: string, jobToken: string, parts: RunParts, meta: RunMeta = {}, signal?: AbortSignal): Promise<LookResult> {
+    return (await (await runSend(id, jobToken, parts, { ...meta, stage: 'look' }, signal)).json()) as LookResult;
   },
   /** the page's own check failed and no try is left: the picture is given back to the visitor's number (once a day) */
   async fail(id: string, jobToken: string, codes: ClientFail[]): Promise<JobView & { given_back: boolean }> {

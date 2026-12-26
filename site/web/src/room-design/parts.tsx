@@ -1,21 +1,19 @@
 /** FB134, FB137 and FB138: the small pieces the steps share: the line at the top (the way back, the step's few words, the
- *  pictures that are left), a product's still, the running sum, the styles as filters, the cart. */
+ *  pictures that are left), a product's still, the styles, the cart. */
 import type { ComponentChildren } from 'preact';
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import doors from '@generated/style-doors.json';
-import { formatIls } from '@hd/shared/money';
 import { quotaHe } from '@hd/shared/room-design/quota';
 import { ROOM_STYLES, type RoomStyle } from '@hd/shared/room-design/types';
-import { IconClose, IconLeft, IconRight } from '../components/Icons';
+import { IconClose } from '../components/Icons';
 import { sheetStyle } from '../components/Media';
 import { MEDIA_BASE, mediaUrl } from '../media';
 import { addToCart } from '../state/cart';
-import { buzz, useRunning } from './feel';
+import { buzz } from './feel';
 import { STYLE_HE } from './he';
-import { IconBack, IconTray } from './icons';
-import type { CartLine } from './plan';
+import { IconBack } from './icons';
 import type { Still } from './products';
-import { back, mode, quota } from './state';
+import { type CartLine, type Trouble, back, left, mode } from './state';
 
 /** a small round control whose words open under it, and close by themselves: what the screen itself does not say */
 export function Aside({ label, face, class: cls = '', children }: { label: string; face: ComponentChildren; class?: string; children: ComponentChildren }) {
@@ -55,26 +53,26 @@ export function Aside({ label, face, class: cls = '', children }: { label: strin
   );
 }
 
-/** spec §8 and §2a.12: the pictures that are left are a mark, "2 ✦"; what it means is a touch away */
+/** FB137: the pictures that are left are a mark, "2 ✦"; what it means is a touch away. Nothing in the example, which uses none */
 export function Meter() {
-  const left = quota.value.left;
+  const n = left.value;
+  if (mode.value === 'sample' || n === null) return <span aria-hidden="true" />;
   return (
     <Aside
       class="dr-meter"
-      label={`${quotaHe.first(left)}${mode.value === 'sample' ? ' בדוגמה לא יורדת הדמיה.' : ''}`}
+      label={quotaHe.first(n)}
       face={
-        <span class="num" data-left={left}>
-          {left} ✦
+        <span class="num" data-left={n}>
+          {n} ✦
         </span>
       }
     >
-      <p>{quotaHe.first(left)}</p>
-      {mode.value === 'sample' ? <p>בדוגמה לא יורדת הדמיה.</p> : null}
+      <p>{quotaHe.first(n)}</p>
     </Aside>
   );
 }
 
-const PLACES = ['צלמו', 'בחרו', 'וואו'] as const;
+const PLACES = ['צילום', 'בחירה', 'הדמיה'] as const;
 /** the line at the top: the way back, four words at most (focused when the step opens, so a screen reader says where we
  *  are), three dots, and the pictures that are left */
 export function Head({
@@ -82,13 +80,13 @@ export function Head({
   at,
   first,
   quiet,
-  meter = true,
+  still,
 }: {
   title: string;
   /** 0..2 */ at: number;
   first?: boolean;
   /** said, not shown */ quiet?: boolean;
-  meter?: boolean;
+  /** a picture is on its way: there is no way back from here */ still?: boolean;
 }) {
   const h = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -102,6 +100,8 @@ export function Head({
         <a class="dr-ic" href="/tour/" aria-label="סגירה, אל הסיור">
           <IconClose />
         </a>
+      ) : still ? (
+        <span aria-hidden="true" />
       ) : (
         <button type="button" class="dr-ic" data-back="" aria-label="חזרה" onClick={back}>
           <IconBack />
@@ -117,7 +117,7 @@ export function Head({
           ))}
         </p>
       </div>
-      {meter ? <Meter /> : <span class="dr-ic" aria-hidden="true" />}
+      <Meter />
     </header>
   );
 }
@@ -135,77 +135,41 @@ export function StillPic({ still, name, class: cls = 'dr-thumb' }: { still: Stil
   );
 }
 
-/** the sum, running to its new value, and the way to the list behind it: a touch, or a pull up */
-export function Sum({ total, n, onOpen, from }: { total: number; /** the products in it */ n: number; onOpen: (from: HTMLElement) => void; from?: number }) {
-  const shown = useRunning(total, from === undefined ? 350 : 800, from);
-  const y = useRef<number | null>(null);
-  const el = useRef<HTMLButtonElement>(null);
-  return (
-    <button
-      type="button"
-      class="dr-sum"
-      ref={el}
-      data-sum={total}
-      aria-haspopup="dialog"
-      aria-label={`רשימת הקנייה: ${n === 1 ? 'מוצר אחד' : `${n} מוצרים`}, ${formatIls(total)}`}
-      onPointerDown={(e) => {
-        y.current = e.clientY;
-        e.currentTarget.setPointerCapture(e.pointerId);
-      }}
-      onPointerUp={(e) => {
-        // pulled up: the same as a touch, whose own click does not come after a long pull on every phone
-        if (y.current !== null && y.current - e.clientY > 24) onOpen(e.currentTarget);
-        y.current = null;
-      }}
-      onPointerCancel={() => (y.current = null)}
-      onClick={(e) => onOpen(e.currentTarget)}
-    >
-      <IconTray />
-      <strong class="num">{formatIls(shown)}</strong>
-    </button>
-  );
-}
-
 type Doors = { order: string[]; strips: { src: string }; styles: Record<string, { tone: string }> };
 const D = doors as unknown as Doors;
 /** the styles in the tour's own order, "בחר סגנון עיצוב" */
 export const STYLE_ORDER = D.order.filter((s): s is RoomStyle => (ROOM_STYLES as readonly string[]).includes(s));
-export const styleBy = (s: RoomStyle, n: number): RoomStyle => STYLE_ORDER[(STYLE_ORDER.indexOf(s) + n + STYLE_ORDER.length) % STYLE_ORDER.length]!;
-/**
- * §2a.5: a style is a filter: the photo is swiped, and the six are small round pictures under it (the tour's own, off the
- * sheet its first step loads), the one that is on larger. The way without a swipe: a touch of a picture, the two arrows
- * beside them, or the keyboard's (they are radio buttons).
- */
-export function Styles({ value, onPick }: { value: RoomStyle; onPick: (s: RoomStyle, by: number) => void }) {
-  const at = STYLE_ORDER.indexOf(value);
+/** FB142 (3): the design line is one of the shop's styles: small round pictures (the tour's own, off the sheet its first
+ *  step loads); a radio group, so the keyboard's arrows turn it */
+export function Styles({
+  of,
+  value,
+  onPick,
+}: {
+  /** the styles that can fill this room */ of: readonly RoomStyle[];
+  value: RoomStyle;
+  onPick: (s: RoomStyle) => void;
+}) {
   return (
-    <div class="dr-styles" style={{ '--n': D.order.length, '--strips': `url("${MEDIA_BASE}${D.strips.src}.webp")` }}>
-      <button type="button" class="dr-ic" data-style-prev="" aria-label="הסגנון הקודם" onClick={() => onPick(styleBy(value, -1), -1)}>
-        <IconRight />
-      </button>
-      <fieldset>
-        <legend class="sr-only">סגנון</legend>
-        {STYLE_ORDER.map((s, i) => (
-          <label key={s} data-on={value === s ? '' : undefined} title={STYLE_HE[s]}>
-            <input
-              type="radio"
-              name="dr-style"
-              value={s}
-              checked={value === s}
-              aria-label={STYLE_HE[s]}
-              onChange={() => {
-                buzz();
-                onPick(s, i > at ? 1 : -1);
-              }}
-            />
-            <span aria-hidden="true" style={{ '--i': D.order.indexOf(s), backgroundColor: D.styles[s]?.tone }} />
-          </label>
-        ))}
-      </fieldset>
-      <button type="button" class="dr-ic" data-style-next="" aria-label="הסגנון הבא" onClick={() => onPick(styleBy(value, 1), 1)}>
-        <IconLeft />
-      </button>
-    </div>
+    <fieldset class="dr-styles" style={{ '--n': D.order.length, '--strips': `url("${MEDIA_BASE}${D.strips.src}.webp")` }}>
+      <legend class="sr-only">סגנון</legend>
+      {STYLE_ORDER.filter((s) => of.includes(s)).map((s) => (
+        <label key={s} data-on={value === s ? '' : undefined} title={STYLE_HE[s]}>
+          <input
+            type="radio"
+            name="dr-style"
+            value={s}
+            checked={value === s}
+            aria-label={STYLE_HE[s]}
+            onChange={() => {
+              buzz();
+              onPick(s);
+            }}
+          />
+          <span aria-hidden="true" style={{ '--i': D.order.indexOf(s), backgroundColor: D.styles[s]?.tone }} />
+        </label>
+      ))}
+    </fieldset>
   );
 }
 
@@ -216,4 +180,19 @@ export async function addAll(lines: readonly CartLine[]): Promise<boolean> {
   let ok = by.size > 0;
   for (const [variant, l] of by) ok = (await addToCart(variant, l.name, l.qty)) && ok;
   return ok;
+}
+
+/** FB138 "בלי טעויות": what stopped the visit, over the room, with the one thing to do about it */
+export function Stop({ t, onAct }: { t: Trouble; onAct: () => void }) {
+  const go = useRef<HTMLButtonElement>(null);
+  useEffect(() => go.current?.focus({ preventScroll: true }), [t]);
+  return (
+    <div class="dr-stop" data-trouble={t.code} role="group" aria-labelledby="dr-stop-h">
+      <h2 id="dr-stop-h">{t.title}</h2>
+      {t.say ? <p>{t.say}</p> : null}
+      <button type="button" class="dr-go" data-act={t.act} ref={go} onClick={onAct}>
+        {t.label}
+      </button>
+    </div>
+  );
 }

@@ -9,6 +9,7 @@
  */
 import type { PublicProduct } from '../catalog';
 import type { Mount, RoomStyle, RoomType, SizeCm } from './types';
+import { slotHold } from '../sale-hold';
 import { CEILING_CM, type Kind, type Placed, RULES, type Side, type Spots, artCount, factsOf } from './place';
 
 /** a product of the catalog, with what the site knows beside its card */
@@ -177,6 +178,11 @@ function rowsOf(room: RoomType, style: RoomStyle, candidates: readonly Candidate
       out(f.why);
       continue;
     }
+    // MOCK60: the safety rule (sale-hold.ts) again, by the slot: a catalog file older than the rule offers nothing it holds
+    if (slotHold(c.product.slot)) {
+      out('not_sold');
+      continue;
+    }
     const listed = SHOP_ROOM[room].some((r) => c.shop_rooms.includes(r));
     // a thing that lies on something is named by its place ("אגרטל על השידה"): only in the shop's own room for it. A
     // lamp, a basket or a picture goes between rooms, but not out of the bathroom (its lamps are made for it)
@@ -214,6 +220,14 @@ export function groupsOffered(room: RoomType, style: RoomStyle, candidates: read
 /** a room is opened only when it can get its fewest products in at least one style (the kids' room: four) */
 export function roomOpen(room: RoomType, candidates: readonly Candidate[], styles: readonly RoomStyle[]): boolean {
   return styles.some((s) => groupsOffered(room, s, candidates).length >= ROOM_MIN[room]);
+}
+/** MOCK60: the products of these kinds the catalog has in this style, the designer's best first, a wheel of them at most */
+export function offered(room: RoomType, style: RoomStyle, candidates: readonly Candidate[], kinds: readonly string[]): string[] {
+  return rowsOf(room, style, candidates)
+    .rows.filter((r) => kinds.includes(r.kind.id))
+    .sort((a, b) => b.score - a.score || a.c.product.id.localeCompare(b.c.product.id))
+    .slice(0, RING_MAX)
+    .map((r) => r.c.product.id);
 }
 /** whether the catalog has, in this style, a product to put in the place of a thing of these kinds (spec §5.1) */
 export function offers(room: RoomType, style: RoomStyle, candidates: readonly Candidate[], kinds: readonly string[]): number {

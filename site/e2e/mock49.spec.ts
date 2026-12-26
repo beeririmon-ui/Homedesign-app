@@ -191,7 +191,7 @@ test.describe('MOCK49: the way to "עצב את החדר שלך", in the owner’
     await expect(design(page)).toBeVisible({ timeout: 30_000 });
     // the example is composed from the room's own layers: the preview has them at one width only (MOCK30)
     await page.locator('[data-to=example]').tap();
-    await expect(page.locator('.dr[data-step=size]')).toBeVisible({ timeout: 60_000 });
+    await expect(page.locator('.dr[data-step=choose]')).toBeVisible({ timeout: 60_000 });
     await expect(page.getByRole('img', { name: /^חדר הדוגמה/ }).locator('canvas')).toBeVisible();
     expect(missing).toEqual([]);
     expect(errors).toEqual([]);
