@@ -28,7 +28,7 @@ export function Make() {
           </>
         }
       />
-      <Head title={t ? 'רגע' : mine ? 'מעצבים, לוקח כדקה' : 'ככה זה נראה'} at={2} still={!t} quiet={!!t} />
+      <Head title={t ? 'רגע' : mine ? 'מעצבים, דקה-שתיים' : 'ככה זה נראה'} at={2} still={!t} quiet={!!t} />
       <div class="dr-foot">
         {t ? (
           <Stop t={t} onAct={() => void solve(t)} />
