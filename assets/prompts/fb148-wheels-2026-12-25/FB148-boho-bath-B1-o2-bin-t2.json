@@ -1,0 +1,57 @@
+{
+ "id": "FB148-boho-bath-B1-o2-bin-t2",
+ "run_list_id": "RL-boho-bath-B1-o2-bin",
+ "take": 2,
+ "style": "boho",
+ "room": "bath",
+ "frame": "B1",
+ "kind": "option",
+ "slot": "bin",
+ "product": "waste-basket-aliexpress-water-hyacinth-bin-19x28-pair-057684",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with exactly two identical round tall waste baskets of chunky straw-gold water hyacinth, plaits running vertically, each 19 cm across and 28 cm tall, the product in image 2. They stand on the floor side by side, touching, in the place where the one wooden bin stands in image 1, against the tiled wall right of the toilet. The wooden bin is gone. Each is as tall as the old bin and clearly taller than wide; both have the same weave, the same height and the same colour. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/boho-bath-B1/o2-bin/crop.png",
+   "sha256": "f34c213a7ccafc008c43943d30c6b7a140782718ef54a34f047d2ae06a7d31fb"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-hyacinth-round.png",
+   "sha256": "0a257138e6725c9fc05ead9ef3f72ae690d7f8dde124cb3bbcd0cb5523c101ab"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-bin",
+ "crop_px": [
+  679,
+  946,
+  1717,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 403,
+  "median_residual_px": 0.422,
+  "unchanged_share": 0.8619,
+  "affine": [
+   [
+    0.99999,
+    -0.00016,
+    0.04871
+   ],
+   [
+    0.00022,
+    0.99087,
+    2.10882
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/boho-bath-B1/o2-bin/raw.jpg"
+}

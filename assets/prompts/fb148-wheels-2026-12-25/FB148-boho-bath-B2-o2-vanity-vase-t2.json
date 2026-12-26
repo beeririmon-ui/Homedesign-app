@@ -1,0 +1,57 @@
+{
+ "id": "FB148-boho-bath-B2-o2-vanity-vase-t2",
+ "run_list_id": "RL-boho-bath-B2-o2-vanity-vase",
+ "take": 2,
+ "style": "boho",
+ "room": "bath",
+ "frame": "B2",
+ "kind": "option",
+ "slot": "vanity-vase",
+ "product": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with one small MATTE unglazed off-white bisque bottle vase, 14 cm tall and 7.5 cm across, chalky like plaster with no gloss and no reflections, the product in image 2. It stands on the wooden vanity top in the place where the small grey vase stands in image 1, right of the cup and the tray. It is LOW: only a little taller than the cup next to it (7 cm) doubled, and shorter than the soap bottle. The grey vase is gone. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/boho-bath-B2/o2-vanity-vase/crop.png",
+   "sha256": "031c948e9eef7ee900accb2f74038f4813187d469b49d77310fe9b3ad01a804c"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-bisque-bottle.png",
+   "sha256": "a3b905094605aeee9db2ecf26ef5732237c75707351a5a1633d16decbcf7ebb5"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-vanity-vase",
+ "crop_px": [
+  1716,
+  632,
+  2616,
+  1138
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 266,
+  "median_residual_px": 0.378,
+  "unchanged_share": 0.901,
+  "affine": [
+   [
+    0.99991,
+    0.00073,
+    -0.14337
+   ],
+   [
+    -7e-05,
+    0.99258,
+    1.9144
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/boho-bath-B2/o2-vanity-vase/raw.jpg"
+}

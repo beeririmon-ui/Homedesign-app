@@ -8,7 +8,7 @@
   1530
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-boho-bath-B1-r1.jpg",
- "created": "2026-12-26T13:03:13+00:00",
+ "created": "2026-12-26T13:24:47+00:00",
  "status": "waits on QA (FB148); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
@@ -426,127 +426,6 @@
    "default": true
   },
   {
-   "slot": "towel-ladder",
-   "product": null,
-   "card": null,
-   "option": null,
-   "run_list_id": "RL-boho-bath-B1-p-towel-ladder",
-   "step": "p-towel-ladder",
-   "placeholder": {
-    "rule": "FB145",
-    "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
-   },
-   "layer": "layers/B1/towel-ladder/fixed-towel-ladder.png",
-   "shadow": "shadows/B1/towel-ladder/fixed-towel-ladder.png",
-   "edge_gates": {
-    "jag": {
-     "soft": 1.0,
-     "rough": 0.538,
-     "ok": true
-    },
-    "contact": {
-     "dark": 0.321,
-     "ok": true
-    },
-    "shadow": {
-     "cut": 12,
-     "torn": 20,
-     "note": false,
-     "ok": false
-    },
-    "ok": false
-   },
-   "alpha_px": 275646,
-   "alpha_255_px": 258288,
-   "shadow_px": 159916,
-   "bbox_px": [
-    2172,
-    422,
-    2687,
-    1529
-   ],
-   "registration": {
-    "method": "sift-affine",
-    "inliers": 291,
-    "median_residual_px": 0.799,
-    "unchanged_share": 0.8713,
-    "affine": [
-     [
-      0.99919,
-      4e-05,
-      0.07804
-     ],
-     [
-      -0.00016,
-      0.99056,
-      6.26823
-     ]
-    ]
-   },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B1-p-towel-ladder.json",
-   "z": 80,
-   "shadow_z": 79,
-   "default": true
-  },
-  {
-   "slot": "bath-towels",
-   "product": "bath-towels-cj-diamond-peshtemal-cotton-90x180",
-   "card": "data/products/bath/bath-towels/bath-towels-cj-diamond-peshtemal-cotton-90x180.json",
-   "option": {
-    "color": "Dark Orange"
-   },
-   "run_list_id": "RL-boho-bath-B1-d-bath-towels",
-   "step": "d-bath-towels",
-   "sku": "CJYD190473330DW",
-   "layer": "layers/B1/bath-towels/bath-towels-cj-diamond-peshtemal-cotton-90x180.png",
-   "shadow": "shadows/B1/bath-towels/bath-towels-cj-diamond-peshtemal-cotton-90x180.png",
-   "edge_gates": {
-    "jag": {
-     "soft": 1.0,
-     "rough": 0.818,
-     "ok": true
-    },
-    "shadow": {
-     "cut": 0,
-     "torn": 0,
-     "note": false,
-     "ok": true
-    },
-    "ok": true
-   },
-   "alpha_px": 157234,
-   "alpha_255_px": 139670,
-   "shadow_px": 41208,
-   "bbox_px": [
-    2270,
-    786,
-    2719,
-    1406
-   ],
-   "registration": {
-    "method": "sift-affine",
-    "inliers": 268,
-    "median_residual_px": 0.776,
-    "unchanged_share": 0.8606,
-    "affine": [
-     [
-      0.99928,
-      -4e-05,
-      0.00031
-     ],
-     [
-      -1e-05,
-      0.99077,
-      6.10122
-     ]
-    ]
-   },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B1-d-bath-towels.json",
-   "z": 90,
-   "shadow_z": 89,
-   "default": true
-  },
-  {
    "slot": "bin",
    "product": "bin-aliexpress-wood-veneer-round-bin-23x30",
    "card": "data/products/bath/bin/bin-aliexpress-wood-veneer-round-bin-23x30.json",
@@ -604,8 +483,8 @@
     ]
    },
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B1-d-bin.json",
-   "z": 100,
-   "shadow_z": 99,
+   "z": 80,
+   "shadow_z": 79,
    "default": true
   },
   {
@@ -620,8 +499,8 @@
    "shadow": "shadows/B1/window-sill-vase/nightstand-vase-cj-unglazed-white-amphora-26.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.792,
+     "soft": 0.903,
+     "rough": 1.003,
      "ok": true
     },
     "shadow": {
@@ -632,14 +511,14 @@
     },
     "ok": true
    },
-   "alpha_px": 30900,
-   "alpha_255_px": 25571,
-   "shadow_px": 14164,
+   "alpha_px": 11231,
+   "alpha_255_px": 8930,
+   "shadow_px": 5494,
    "bbox_px": [
-    412,
-    587,
-    622,
-    884
+    514,
+    664,
+    602,
+    834
    ],
    "registration": {
     "method": "sift-affine",
@@ -660,8 +539,8 @@
     ]
    },
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B1-d-window-sill-vase.json",
-   "z": 110,
-   "shadow_z": 109,
+   "z": 90,
+   "shadow_z": 89,
    "default": true
   }
  ],
@@ -1265,190 +1144,6 @@
     "default": true
    }
   ],
-  "towel-ladder": [
-   {
-    "slot": "towel-ladder",
-    "product": null,
-    "card": null,
-    "option": null,
-    "run_list_id": "RL-boho-bath-B1-p-towel-ladder",
-    "step": "p-towel-ladder",
-    "placeholder": {
-     "rule": "FB145",
-     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
-    },
-    "layer": "layers/B1/towel-ladder/fixed-towel-ladder.png",
-    "shadow": "shadows/B1/towel-ladder/fixed-towel-ladder.png",
-    "edge_gates": {
-     "jag": {
-      "soft": 1.0,
-      "rough": 0.538,
-      "ok": true
-     },
-     "contact": {
-      "dark": 0.321,
-      "ok": true
-     },
-     "shadow": {
-      "cut": 12,
-      "torn": 20,
-      "note": false,
-      "ok": false
-     },
-     "ok": false
-    },
-    "alpha_px": 275646,
-    "alpha_255_px": 258288,
-    "shadow_px": 159916,
-    "bbox_px": [
-     2172,
-     422,
-     2687,
-     1529
-    ],
-    "registration": {
-     "method": "sift-affine",
-     "inliers": 291,
-     "median_residual_px": 0.799,
-     "unchanged_share": 0.8713,
-     "affine": [
-      [
-       0.99919,
-       4e-05,
-       0.07804
-      ],
-      [
-       -0.00016,
-       0.99056,
-       6.26823
-      ]
-     ]
-    },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B1-p-towel-ladder.json",
-    "z": 80,
-    "shadow_z": 79,
-    "default": true
-   }
-  ],
-  "bath-towels": [
-   {
-    "slot": "bath-towels",
-    "product": "bath-towels-cj-diamond-peshtemal-cotton-90x180",
-    "card": "data/products/bath/bath-towels/bath-towels-cj-diamond-peshtemal-cotton-90x180.json",
-    "option": {
-     "color": "Dark Orange"
-    },
-    "run_list_id": "RL-boho-bath-B1-d-bath-towels",
-    "step": "d-bath-towels",
-    "sku": "CJYD190473330DW",
-    "layer": "layers/B1/bath-towels/bath-towels-cj-diamond-peshtemal-cotton-90x180.png",
-    "shadow": "shadows/B1/bath-towels/bath-towels-cj-diamond-peshtemal-cotton-90x180.png",
-    "edge_gates": {
-     "jag": {
-      "soft": 1.0,
-      "rough": 0.818,
-      "ok": true
-     },
-     "shadow": {
-      "cut": 0,
-      "torn": 0,
-      "note": false,
-      "ok": true
-     },
-     "ok": true
-    },
-    "alpha_px": 157234,
-    "alpha_255_px": 139670,
-    "shadow_px": 41208,
-    "bbox_px": [
-     2270,
-     786,
-     2719,
-     1406
-    ],
-    "registration": {
-     "method": "sift-affine",
-     "inliers": 268,
-     "median_residual_px": 0.776,
-     "unchanged_share": 0.8606,
-     "affine": [
-      [
-       0.99928,
-       -4e-05,
-       0.00031
-      ],
-      [
-       -1e-05,
-       0.99077,
-       6.10122
-      ]
-     ]
-    },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B1-d-bath-towels.json",
-    "z": 90,
-    "shadow_z": 89,
-    "default": true
-   },
-   {
-    "slot": "bath-towels",
-    "product": "bath-towels-cj-honeycomb-waffle-cotton-70x140",
-    "card": "data/products/bath/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.json",
-    "option": {
-     "color": "Coffee"
-    },
-    "run_list_id": "RL-boho-bath-B1-o2-bath-towels",
-    "step": "o2-bath-towels",
-    "sku": "CJJJJFMJ00164-Coffee-70x140cm",
-    "layer": "layers/B1/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
-    "shadow": "shadows/B1/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
-    "edge_gates": {
-     "jag": {
-      "soft": 1.0,
-      "rough": 0.642,
-      "ok": true
-     },
-     "shadow": {
-      "cut": 0,
-      "torn": 27,
-      "note": false,
-      "ok": true
-     },
-     "ok": true
-    },
-    "alpha_px": 165656,
-    "alpha_255_px": 149397,
-    "shadow_px": 49490,
-    "bbox_px": [
-     2229,
-     784,
-     2719,
-     1414
-    ],
-    "registration": {
-     "method": "sift-affine",
-     "inliers": 235,
-     "median_residual_px": 0.755,
-     "unchanged_share": 0.8558,
-     "affine": [
-      [
-       0.99923,
-       0.00021,
-       -0.00349
-      ],
-      [
-       -6e-05,
-       0.99007,
-       6.60762
-      ]
-     ]
-    },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B1-o2-bath-towels.json",
-    "rnd2": {
-     "changed_outside": 0
-    },
-    "default": false
-   }
-  ],
   "bin": [
    {
     "slot": "bin",
@@ -1508,8 +1203,8 @@
      ]
     },
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B1-d-bin.json",
-    "z": 100,
-    "shadow_z": 99,
+    "z": 80,
+    "shadow_z": 79,
     "default": true
    },
    {
@@ -1525,11 +1220,11 @@
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.552,
+      "rough": 0.49,
       "ok": true
      },
      "contact": {
-      "dark": 0.127,
+      "dark": 0.276,
       "ok": true
      },
      "shadow": {
@@ -1540,34 +1235,34 @@
      },
      "ok": true
     },
-    "alpha_px": 47946,
-    "alpha_255_px": 43148,
-    "shadow_px": 23685,
+    "alpha_px": 56832,
+    "alpha_255_px": 51157,
+    "shadow_px": 30927,
     "bbox_px": [
-     1079,
-     1217,
-     1396,
-     1410
+     1084,
+     1169,
+     1457,
+     1409
     ],
     "registration": {
      "method": "sift-affine",
-     "inliers": 353,
-     "median_residual_px": 0.359,
-     "unchanged_share": 0.8778,
+     "inliers": 403,
+     "median_residual_px": 0.422,
+     "unchanged_share": 0.8619,
      "affine": [
       [
-       0.99983,
-       -0.00012,
-       0.1814
+       0.99999,
+       -0.00016,
+       0.04871
       ],
       [
-       -9e-05,
-       0.99084,
-       2.33944
+       0.00022,
+       0.99087,
+       2.10882
       ]
      ]
     },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B1-o2-bin.json",
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B1-o2-bin-t2.json",
     "rnd2": {
      "changed_outside": 0
     },
@@ -1587,8 +1282,8 @@
     "shadow": "shadows/B1/window-sill-vase/nightstand-vase-cj-unglazed-white-amphora-26.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.792,
+      "soft": 0.903,
+      "rough": 1.003,
       "ok": true
      },
      "shadow": {
@@ -1599,14 +1294,14 @@
      },
      "ok": true
     },
-    "alpha_px": 30900,
-    "alpha_255_px": 25571,
-    "shadow_px": 14164,
+    "alpha_px": 11231,
+    "alpha_255_px": 8930,
+    "shadow_px": 5494,
     "bbox_px": [
-     412,
-     587,
-     622,
-     884
+     514,
+     664,
+     602,
+     834
     ],
     "registration": {
      "method": "sift-affine",
@@ -1627,18 +1322,36 @@
      ]
     },
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B1-d-window-sill-vase.json",
-    "z": 110,
-    "shadow_z": 109,
+    "z": 90,
+    "shadow_z": 89,
     "default": true
    }
   ]
  },
  "missing": [
   {
+   "id": "RL-boho-bath-B1-p-towel-ladder",
+   "slot": "towel-ladder",
+   "kind": "placeholder",
+   "why": "RL-boho-bath-B1-p-towel-ladder is not drawn: QA round 7 and the manager: the ladder blocks the basin and the tap, and there is no free wall in B1 (sconce, bin and planter on the left wall)"
+  },
+  {
+   "id": "RL-boho-bath-B1-d-bath-towels",
+   "slot": "bath-towels",
+   "kind": "default",
+   "why": "RL-boho-bath-B1-d-bath-towels is not drawn: QA round 7 and the manager: the ladder blocks the basin and the tap, and there is no free wall in B1 (sconce, bin and planter on the left wall)"
+  },
+  {
    "id": "RL-boho-bath-B1-d-ledge-planter",
    "slot": "ledge-planter",
    "kind": "default",
    "why": "RL-boho-bath-B1-d-ledge-planter waits on the Seedream still RL-still-boho-bath-studio-still-ledge-planter-1"
+  },
+  {
+   "id": "RL-boho-bath-B1-o2-bath-towels",
+   "slot": "bath-towels",
+   "kind": "option",
+   "why": "RL-boho-bath-B1-o2-bath-towels is not drawn: QA round 7 and the manager: the ladder blocks the basin and the tap, and there is no free wall in B1 (sconce, bin and planter on the left wall)"
   },
   {
    "id": "RL-boho-bath-B1-o2-ledge-planter",

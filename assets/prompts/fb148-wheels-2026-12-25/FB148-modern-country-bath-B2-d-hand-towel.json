@@ -1,0 +1,60 @@
+{
+ "id": "FB148-modern-country-bath-B2-d-hand-towel",
+ "run_list_id": "RL-modern-country-bath-B2-d-hand-towel",
+ "take": 1,
+ "style": "modern-country",
+ "room": "bath",
+ "frame": "B2",
+ "kind": "default",
+ "slot": "hand-towel",
+ "product": "hand-towel-aliexpress-pure-linen-towel-38x55",
+ "option": {
+  "color": "linen",
+  "set": "2pc"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it, and add no window, door or opening. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one towel, hanging (one of the set of two that is sold): Pure washed linen hand towel 38 x 55, the product in image 2: 38 x 55 cm (a flat textile), 100% linen, washed linen, soft crumple, plain double hem, linen (#D9CDB8). It goes standing in its place, in the lower right of image 1, centred at about 0.86 of its width from the left and 0.67 of its height from the top.\nTrue size: from its lowest to its highest point it is about 38% of the height of image 1 and about 16% of its width; draw it exactly that size, not larger and not smaller. Exactly one towel in the frame. \nLit only by the light already in image 1 (soft daylight from the window on the left); no new light source and no sun patch that is not already there. Its contact shadow and any cast shadow fall to the right and slightly toward the camera, away from the window on the left, the same way as the shadows of the furniture already in image 1; soft edges, no hard black shadow. The fixed furniture (the vanity, the wc ledge, the wc, the mirror, the shower cladding) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered.\nNo glow, light rim or pale outline around the product, and no rectangular patch, box edge or seam anywhere: the surface around it continues exactly as before. No lettering, logo, label or brand name anywhere. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the furniture, the colours and the light. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it hangs open from its ring or rail, in natural vertical folds.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/modern-country-bath-B2/d-hand-towel/crop.png",
+   "sha256": "b7f40133dc3ab80aea4d056f753fdb85372019494aac0cf783b424121de07aa6"
+  },
+  {
+   "path": "assets/renders/wheel-studio/warm-modern/bath/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55-linen.png",
+   "sha256": "e28a5a073c831b63b383219755bac159c08cbee8be1a02aa6abd8748adcb2257"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-hand-towel",
+ "crop_px": [
+  342,
+  192,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 492,
+  "median_residual_px": 0.694,
+  "unchanged_share": 0.8067,
+  "affine": [
+   [
+    0.99979,
+    3e-05,
+    0.19952
+   ],
+   [
+    -0.00033,
+    0.99059,
+    5.85701
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/modern-country-bath-B2/d-hand-towel/raw.jpg"
+}

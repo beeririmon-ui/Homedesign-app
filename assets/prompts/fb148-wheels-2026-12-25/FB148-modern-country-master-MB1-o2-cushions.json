@@ -1,0 +1,59 @@
+{
+ "id": "FB148-modern-country-master-MB1-o2-cushions",
+ "run_list_id": "RL-modern-country-master-MB1-o2-cushions",
+ "take": 1,
+ "style": "modern-country",
+ "room": "master",
+ "frame": "MB1",
+ "kind": "option",
+ "slot": "cushions",
+ "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+ "option": {
+  "color": "sage"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the cushions in linen (warm tone) with one cushions in 100% linen (sage) from image 2: 50 cm wide and 30 cm tall, about 1.7 times as wide as it is tall, 100% linen, stone washed, sage. Same spot and same height as the cushions in linen, true to its card size, about 0.67 times the height of the old one: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the bed; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands, the wall shelf, the bench) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered; where the bedding meets the bed frame, the frame stays in front: the footboard and the rails are never covered, lowered or redrawn. Where the old object was and the new one is not, the bed continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/modern-country-master-MB1/o2-cushions/crop.png",
+   "sha256": "786cec726edce7938a3a27bf73bedea57d4e7c8cfeaf1eb87e226792e0618e52"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-sage-lumbar.png",
+   "sha256": "b4581361398cb4763e45709e27cd236449fab8a58ba3d58bc492c73e38234dc3"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-cushions",
+ "crop_px": [
+  771,
+  528,
+  1682,
+  1040
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 485,
+  "median_residual_px": 0.269,
+  "unchanged_share": 0.8144,
+  "affine": [
+   [
+    1.00003,
+    -5e-05,
+    -0.03097
+   ],
+   [
+    7e-05,
+    0.99255,
+    1.83006
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/modern-country-master-MB1/o2-cushions/raw.jpg"
+}
