@@ -29,16 +29,9 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
     expect(all).toHaveLength(27);
     const used = new Set(all.flatMap((x) => files(x.m)));
     for (const f of used) if (f.includes('/fb148-2026-12-25/')) expect(passed(f), f).toBe(true);
-    // a layer whose card is still in the pool waits for a page (make-fb148-rooms NO_PAGE); the ribbed pump bottles wait for
-    // their line in tools/studio-exclude.json (EXCLUDED)
+    // a layer whose card is still in the pool waits for a page (make-fb148-rooms NO_PAGE);
     for (const r of gate)
-      if (
-        r.scope !== 'still' &&
-        !r.replaces &&
-        passed(r.layer) &&
-        !/\/pool-(aliexpress-satin-gold|cj-acacia-notched)-/.test(r.layer) &&
-        !/\/shower-dispensers-cj-ribbed-terracotta-/.test(r.layer)
-      )
+      if (r.scope !== 'still' && !r.replaces && passed(r.layer) && !/\/pool-(aliexpress-satin-gold|cj-acacia-notched)-/.test(r.layer))
         expect(used.has(r.layer), `${r.layer} passed and is not in`).toBe(true);
   });
   it('the repaired layers: 37, each with its files, none QA kept out', () => {
@@ -49,7 +42,10 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
   });
   it('a failed default gives its place to the option that passed; without one the slot is not there', () => {
     for (const f of ['bath--mediterranean', 'bath-b1--mediterranean'])
-      expect(slot(f, 'shower-dispensers')!.options.map((o) => o.card_id)).toEqual(['shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3']);
+      expect(slot(f, 'shower-dispensers')!.options.map((o) => o.card_id)).toEqual([
+        'shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3',
+        'shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3',
+      ]);
     expect(slot('entry-ht--boho', 'wall-sconce')!.options.map((o) => o.card_id)).toEqual(['kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712']);
     expect(slot('work--japandi', 'curtains')!.options.map((o) => o.card_id)).toEqual(['curtains-aliexpress-1pc-japanese-folk-wabi-212463']);
     for (const [f, s] of [

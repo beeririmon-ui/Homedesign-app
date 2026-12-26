@@ -720,7 +720,12 @@ for (const [id, ps] of pieces) {
       seenProduct.set(o.product, k);
       return true;
     })
-    .filter((o) => !(hiddenOpts.has(`${OPT_SCOPE}/${ms}/${o.product}`) && hidden.push(`${OPT_SCOPE}/${ms}/${o.product}`)));
+    // MOCK59: a line may name the tour style too (`warm-modern:bath/…`): it holds there and leaves the other styles free
+    .filter((o) => {
+      const line = [OPT_SCOPE, `${c.style}:${GROUP}`].map((x) => `${x}/${ms}/${o.product}`).find((k) => hiddenOpts.has(k));
+      if (line) hidden.push(line);
+      return !line;
+    });
   if (!uniq.length) continue;
   optsOf.set(
     id,

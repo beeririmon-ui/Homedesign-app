@@ -259,6 +259,9 @@ const FB148_SKU: Record<string, Record<string, string>> = {
   'still-qa-brushA': { color: 'stripes-cream-sand' },
   'still-sku-taper': { color: 'tyzt-m-hei' },
 };
+/** MOCK59: the FB148 stills that take the place of an earlier one of the same product (the coordinator, 2026-12-26: the
+ *  ribbed terracotta set, whose room layers were drawn to this still) */
+const FB148_REPLACES = new Set(['still-l2-ribbed']);
 type FileCard = { options?: { skus?: { id: string; in_room?: boolean; values?: Record<string, string> }[] } };
 /** a card under a room and a slot, not the shared pool's (the shop makes that one no page) */
 let cardFiles: Map<string, string> | null = null;
@@ -626,6 +629,15 @@ async function rowsPhase(): Promise<void> {
       const { size, set: _, ...choice } = own?.values ?? {};
       // the size only where it is all the card chooses by: a still has no scale
       const option: Record<string, string> = Object.keys(choice).length || !size ? choice : { size };
+      const old = FB148_REPLACES.has(r.still) ? rows.slice(0, shot).findIndex((x) => x.variant === r.card_id) : -1;
+      if (old >= 0) {
+        const was = rows[old]!;
+        rows[old] = { ...was, webp: repoPath(r.layer), job, style: 'fb148', qa: relative(REPO, FB148_QA) };
+        report.used = report.used.filter((x) => x.job !== was.job);
+        report.used.push({ job, card_id: r.card_id, variant: was.variant });
+        report.skipped.push({ job: was.job, reason: `replaced by ${job}`, card_id: r.card_id });
+        continue;
+      }
       const taken = (v: string) => rows.slice(0, shot).some((x) => x.variant === v);
       const named = [r.card_id, ...Object.values(option)].join('-');
       // an earlier still of the card that names no colour keeps the card's name; this one goes by its colour

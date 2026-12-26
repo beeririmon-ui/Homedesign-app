@@ -93,6 +93,7 @@ E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts", "e2e/pdp.spec.ts",  # FB
              "e2e/mock53.spec.ts",  # MOCK53: a lamp's light by the option shown; the mark follows the wheel's choice
              "e2e/mock55.spec.ts",  # MOCK55 (FB143): the look's button whole at three sizes, the wheel in the room, back, a clean room at rest
              "e2e/mock57.spec.ts",  # MOCK57 (FB148): the new rooms (MOCK58: 27 frames): their products, a wheel, the cart
+             "e2e/mock59.spec.ts",  # MOCK59: what the safety rule holds is never sold (page, server); the measure labels
              "e2e/mock43.spec.ts"]  # MOCK43 (FB130): the approved D0 first, no veil, cover-fit; every style's arrival lite; a phone's 3 MB
 KNOWN_FLAKES = [  # status/backlog-low.md: a failure here is reported as known, never as a pass or a block
     {"id": "MOCK11-L1", "file": "mock7.spec.ts", "title": re.compile(r"^FB20, the 3D wheel: the throw on a ring"),
