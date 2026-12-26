@@ -4,8 +4,9 @@
  * The example walks the same screens on the device alone: no request is made for it, and nothing is said to be AI's.
  */
 import { batch } from '@preact/signals';
-import { CONSENT_VERSION, type JobCreated, type JobView } from '@hd/shared/room-design/api';
+import { CONSENT_VERSION, type JobCreated, type JobView, type PlanView } from '@hd/shared/room-design/api';
 import type { PlanLine } from '@hd/shared/room-design/design-plan';
+import type { RoomDiagnosis } from '@hd/shared/room-design/diagnosis';
 import { LIST_ONLY_HE } from '@hd/shared/room-design/check';
 import { quotaHe } from '@hd/shared/room-design/quota';
 import { ApiError } from '../api/types';
@@ -16,9 +17,13 @@ import { defaultVariantId, variantView } from '../variants';
 import { RunError, roomApi } from './api';
 import { STAGE_HE, STOP_HE, sizeOfProduct } from './he';
 import { toShape } from './image';
-import { LIVE_READY, atSize, freeCanvas, jpegOf, putBack, takeOut } from './paste';
+import type { ProductFiles } from './bench';
+import { openBench } from './bench-client';
+import type { Room } from './paste';
+import { jpegOf } from './pixel-io';
 import { piecesOf, stillOf } from './products';
 import { loadSample } from './sample';
+import { seatProducts } from './seat';
 import {
   type Line,
   type Making,
@@ -48,6 +53,12 @@ import {
   width,
 } from './state';
 
+/**
+ * MOCK61: the one setting of the page: `HD_ROOM_DESIGN=live` when the site is built (vite.config.ts; it also puts the products'
+ * files on the site, tools/make-room-design.ts). Without it a server in `live` is a server switched off for this page: the
+ * example only, and no visitor's picture is spent.
+ */
+const LIVE: boolean = typeof __ROOM_LIVE__ !== 'undefined' && __ROOM_LIVE__;
 const wait = (ms: number): Promise<void> => new Promise((ok) => setTimeout(ok, ms));
 
 // ---------- the service ----------
@@ -57,7 +68,7 @@ export async function connect(): Promise<void> {
   if (service.value === 'off') return;
   try {
     const s = await roomApi.status();
-    const on = !!s && (s.mode === 'mock' || LIVE_READY);
+    const on = !!s && (s.mode === 'mock' || LIVE);
     batch(() => {
       status.value = on ? s : null;
       left.value = on ? s.quota.left : null;
@@ -89,6 +100,8 @@ function agree(on: boolean): void {
 // ---------- what stopped the visit ----------
 const AGAIN = 'ניסיון נוסף';
 function troubleOf(e: unknown): Trouble {
+  // no refusal of the server's: the page's own fault (its words alone, nothing of the photo)
+  if (!(e instanceof ApiError)) console.error('room-design:', e instanceof Error ? e.message : 'failed');
   const code = e instanceof ApiError ? e.code : 'error';
   const say = e instanceof ApiError ? e.messageHe : undefined;
   switch (code) {
@@ -118,6 +131,8 @@ function troubleOf(e: unknown): Trouble {
     case 'not_a_room':
       return { code, title: 'צריך תמונה חדשה', say, act: 'photo', label: 'צילום חדש' };
     case 'gate':
+    case 'bad_guide':
+    case 'no_tries':
     case 'provider':
     case 'client':
       return { code, title: 'לא יצא מדויק', say: 'ההדמיה לא נספרה לכם.', act: 'again', label: AGAIN };
@@ -178,7 +193,7 @@ export async function example(): Promise<void> {
 // ---------- the picture ----------
 const stage = (o: Partial<Making>): void => void (making.value && (making.value = { ...making.value, ...o }));
 /** a job that has a try left, for the same wishes: another try goes on from it, and what was cleaned is not cleaned again */
-let open: { key: string; job: JobCreated; clean: { canvas: HTMLCanvasElement; file: Blob } | null } | null = null;
+let open: { key: string; job: JobCreated; /** the first call's picture, as it came */ clean: Blob | null } | null = null;
 
 export async function make(): Promise<void> {
   if (busy.value || !ticks.value.length) return;
@@ -270,13 +285,40 @@ async function watched<T>(run: Promise<T>): Promise<T> {
   }
 }
 
+/** our studio picture and its approved mask, for each product of the picture (tools/make-room-design.ts puts them on the site) */
+async function filesOf(plan: PlanView): Promise<ProductFiles[]> {
+  const get = async (path: string): Promise<Response> => {
+    const r = await fetch(`/room-design/${path}`).catch(() => null);
+    // a host that answers a missing file with a page of its own
+    if (!r?.ok || r.headers.get('content-type')?.includes('html')) throw new ApiError(503, 'not_enabled');
+    return r;
+  };
+  const words = ((await (await get('catalog.json')).json()) as { products: { product: { id: string }; words: { kelvin?: number } }[] }).products;
+  return Promise.all(
+    plan.lines
+      .filter((l) => l.n !== null)
+      .map(async (l) => {
+        const [still, mask] = await Promise.all([get(`stills/${l.product_id}.jpg`), get(`cutouts/${l.product_id}.png`)]);
+        // a lamp whose words carry a colour of light is asked to glow
+        const lit = l.icon === 'lamp' && !!words.find((w) => w.product.id === l.product_id)?.words.kelvin;
+        return { n: l.n!, kind: l.icon, still: await still.blob(), mask: await mask.blob(), lit };
+      }),
+  );
+}
+/** what stays in the room and may lie in front of a cushion; the light's side: the diagnosis's own */
+const roomOf = (plan: PlanView, d: RoomDiagnosis): Room => ({
+  regions: plan.regions,
+  light: d.structure.light === 'left' || d.structure.light === 'right' ? d.structure.light : null,
+  stays: d.objects.filter((o) => o.kind === 'throw' && !plan.outs.some((x) => x.id === o.id)).map((o) => ({ kind: o.kind, mask: o.mask ?? [] })),
+});
+
 async function makeMine(): Promise<void> {
   const p = photo.value!;
   const { answer, file } = view.value!;
   const wants = Object.fromEntries(ticks.value.map((i) => [`icon:${i}`, choiceOf(i)!.id]));
   const key = JSON.stringify([answer.seal, style.value, width.value, wants]);
   if (open?.key !== key) {
-    freeCanvas(open?.clean?.canvas);
+    open = null;
     open = {
       key,
       clean: null,
@@ -297,95 +339,99 @@ async function makeMine(): Promise<void> {
   }
   const { job } = open;
   const { plan } = job;
-  const stages = [...(plan.steps[0] === 'clean' ? [STAGE_HE.clean] : []), STAGE_HE.place, STAGE_HE.check];
+  const strips = plan.steps[0] === 'clean';
+  const stages = [...(strips ? [STAGE_HE.clean] : []), STAGE_HE.place, STAGE_HE.check];
   const placeAt = stages.length - 2;
   making.value = { stages, done: 0, slow: false, bare: null };
   let last: JobView | null = null;
+  let roomFile: Blob | null = null;
+  const bench = await openBench();
   try {
-    // 1. the room without what leaves it: outside those places it is the photo itself, pixel for pixel
-    if (plan.steps[0] === 'clean' && !open.clean) {
-      const got = await watched(roomApi.run(job.id, job.token, { photo: file }, { stage: 'clean' }));
-      const drawn = await atSize(got.image, p.w, p.h);
-      const canvas = putBack(
-        p.canvas,
-        drawn,
-        plan.regions.filter((r) => r.of === 'out'),
-      );
-      freeCanvas(drawn);
-      open.clean = { canvas, file: await jpegOf(canvas) };
-    }
-    const room = open.clean?.canvas ?? p.canvas;
-    const roomFile = open.clean?.file ?? file;
-    stage({ bare: open.clean ? copyOf(room) : null, done: placeAt });
-
-    // 2. the products (paste.ts says what of their paste is not here yet). The server says when it began to check
-    const pasted = (plan.pieces ?? []).map((x) => ({ n: x.n, box: x.box }));
-    const poll = setInterval(
-      () =>
-        void roomApi.view(job.id, job.token).then(
-          (v) => v.state === 'checking' && stage({ done: placeAt + 1 }),
-          () => undefined,
-        ),
-      2000,
-    );
-    const got = await watched(roomApi.run(job.id, job.token, { photo: file, guide: roomFile, clean: roomFile }, { pasted })).finally(() => clearInterval(poll));
-    last = got.job;
-    if (got.job.counted) left.value = Math.max(0, (left.value ?? 1) - 1);
-    const drawn = await atSize(got.image, p.w, p.h);
-    const after = putBack(
-      room,
-      drawn,
-      plan.regions.filter((r) => r.of === 'in'),
-    );
-    freeCanvas(drawn);
-    stage({ done: placeAt + 1 });
-
-    // 3. a cushion or a throw is looked at once more: one that is not right leaves the picture and stays in the list
-    const off = new Set<number>();
-    if (plan.soft?.length) {
-      const seen = await watched(roomApi.look(job.id, job.token, { photo: file, guide: await jpegOf(after), clean: roomFile }, { pasted })).catch(() => null);
-      for (const s of seen?.soft ?? []) if (s.next !== 'show' && s.next !== 'colour') off.add(s.n);
-      if (off.size)
-        takeOut(
-          after,
-          room,
-          (plan.pieces ?? []).filter((x) => off.has(x.n)).map((x) => x.box),
+    // (asked for before anything is paid: a product that cannot be pasted stops the visit here)
+    const products = await filesOf(plan);
+    await bench.start(file, roomOf(plan, answer.diagnosis));
+    // 1. the room without what leaves it, on the photo; one that does not sit on it is asked for once more
+    if (strips) {
+      let bare: Blob | null = open.clean ? await bench.strip(open.clean) : null;
+      for (let i = 0; i < 2 && !bare; i++) {
+        const got = await watched(roomApi.run(job.id, job.token, { photo: file }, { stage: 'clean' }));
+        bare = await bench.strip(got.image);
+        if (bare) open.clean = got.image;
+      }
+      if (!bare) throw new ApiError(409, 'gate');
+      stage({ bare: await pictureFrom(bare, p), done: placeAt });
+      roomFile = bare;
+    } else roomFile = file;
+    // 2. our products on it, and the picture; 3. held to the gate, looked at, and what failed asked for once more
+    const { file: guide, pasted } = await bench.paste(products, plan.pieces ?? []);
+    const seated = await seatProducts({
+      bench,
+      numbers: products.map((x) => x.n).sort((a, b) => a - b),
+      kinds: new Map(products.map((x) => [x.n, x.kind])),
+      run: async (meta) => {
+        // the server says when it began to check the picture it has
+        const poll = setInterval(
+          () =>
+            void roomApi.view(job.id, job.token).then(
+              (v) => v.state === 'checking' && stage({ done: placeAt + 1 }),
+              () => undefined,
+            ),
+          2000,
         );
-    }
+        const got = await watched(roomApi.run(job.id, job.token, { photo: file, guide, clean: roomFile! }, { ...meta, pasted })).finally(() =>
+          clearInterval(poll),
+        );
+        if (got.job.counted && !last?.counted) left.value = Math.max(0, (left.value ?? 1) - 1);
+        last = got.job;
+        stage({ done: placeAt + 1 });
+        return got;
+      },
+      look: (picture, own, drift) =>
+        watched(roomApi.look(job.id, job.token, { photo: file, guide: picture, clean: roomFile! }, { pasted, own, drift })).then(
+          (r) => r.soft,
+          () => null,
+        ),
+    });
+    if (!seated) throw new ApiError(409, 'gate');
     stage({ done: stages.length });
-    const lines = plan.lines.map((l) => lineOf(l, l.n !== null && !off.has(l.n)));
+    const lines = plan.lines.map((l) => lineOf(l, l.n !== null && !seated.only.includes(l.n)));
     const swapped = plan.lines.some((l) => wants[`icon:${l.icon}`] !== l.product_id);
     result.value = {
-      after,
+      after: await pictureFrom(seated.file, p),
       lines,
       style: style.value,
       note: lines.some((l) => !l.seen) || plan.unmet.length ? LIST_ONLY_HE : swapped ? 'הוחלף מוצר שלא התאים בגודל.' : null,
       test: status.value?.mode === 'mock',
     };
     open = null;
-    freeCanvas(room === p.canvas ? null : room);
     // the number as the server's book has it now
     void roomApi.status().then(
       (s) => s && (left.value = s.quota.left),
       () => undefined,
     );
   } catch (e) {
-    // a try that is left is used by "ניסיון נוסף"; else it begins anew
+    const seen = last as JobView | null;
     // a picture that was counted and could not be shown is given back
-    if (last?.counted) void roomApi.fail(job.id, job.token, ['framing']).catch(() => undefined);
-    const now = e instanceof RunError ? e.job : last;
-    if (!(now && now.tries < 2 && e instanceof RunError && e.code === 'provider')) {
-      freeCanvas(open?.clean?.canvas);
-      open = null;
-    }
+    if (seen?.counted)
+      void roomApi.fail(job.id, job.token, ['framing']).then(
+        (v) => v.given_back && left.value !== null && left.value++,
+        () => undefined,
+      );
+    // a try that is left is used by "ניסיון נוסף"; else it begins anew
+    const now = e instanceof RunError ? e.job : seen;
+    if (!(now && now.tries < 2 && !seen?.counted && e instanceof RunError && e.code === 'provider')) open = null;
     throw e;
+  } finally {
+    bench.end();
   }
 }
-/** the wait shows its own copy: the page's one is given back when the picture is done */
-function copyOf(c: HTMLCanvasElement): HTMLCanvasElement {
-  const o = Object.assign(document.createElement('canvas'), { width: c.width, height: c.height });
-  o.getContext('2d')!.drawImage(c, 0, 0);
-  return o;
+/** a file of the page's own, on a canvas of the photo's size */
+async function pictureFrom(f: Blob, p: { w: number; h: number }): Promise<HTMLCanvasElement> {
+  const b = await createImageBitmap(f);
+  const c = Object.assign(document.createElement('canvas'), { width: p.w, height: p.h });
+  c.getContext('2d')!.drawImage(b, 0, 0, p.w, p.h);
+  b.close();
+  return c;
 }
 
 /** the one thing to do, done */

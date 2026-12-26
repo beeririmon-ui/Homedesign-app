@@ -7,6 +7,7 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { type Browser, type Page, expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { sitePath } from '../tools/lib/paths';
 import { type Site, roomSite } from './room-server';
@@ -35,7 +36,8 @@ test.beforeAll(async () => {
 test.afterAll(() => site.close());
 test.beforeEach(() => site.reset());
 
-const step = (page: Page, s: string) => expect(page.locator(`.dr[data-step=${s}]`)).toBeVisible({ timeout: 20_000 });
+/** (the picture is really made now: the page's own work on the px is before the last step) */
+const step = (page: Page, s: string) => expect(page.locator(`.dr[data-step=${s}]`)).toBeVisible({ timeout: s === 'wow' ? 90_000 : 20_000 });
 async function open(browser: Browser, where: Where, o: { still?: boolean; base?: string } = {}): Promise<Page> {
   const ctx = await browser.newContext({ ...VIEWS[where], locale: 'he-IL', reducedMotion: o.still ? 'reduce' : 'no-preference' });
   const page = await ctx.newPage();
@@ -196,19 +198,21 @@ for (const where of ['phone', 'computer'] as const) {
       await expect(now_).toHaveText('מושיבים את המוצרים');
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/${where}-8-stripped.png` });
       await step(page, 'wow');
-      expect(site.asked.map((a) => a.split(' ').slice(0, 2).join(' ')).filter((a) => /run|jobs$/.test(a))).toEqual([
-        'POST /jobs',
-        'POST /jobs/*/run#clean',
-        'POST /jobs/*/run',
-        'POST /jobs/*/run#look',
-      ]);
+      // (the test's products are plain shapes: the gate may ask for one of them once more)
+      expect(
+        site.asked
+          .map((a) => a.split(' ').slice(0, 2).join(' '))
+          .filter((a) => /run|jobs$/.test(a))
+          .slice(0, 4),
+      ).toEqual(['POST /jobs', 'POST /jobs/*/run#clean', 'POST /jobs/*/run', 'POST /jobs/*/run#look']);
 
       // before and after, the list, and the meter one less. The test's server draws nothing, and the page says so
       await expect(page.locator('.dr-wow[data-at=done]')).toBeVisible();
-      await expect(page.locator('.dr-tag')).toHaveText('בדיקה: התמונה לא שונתה');
+      await expect(page.locator('.dr-tag')).toHaveText('בדיקה, לא הדמיה');
       await expect(page.locator('.dr-meter [data-left]')).toHaveText('1 ✦');
       expect(await page.locator('.dr-list li').count()).toBeGreaterThanOrEqual(3);
-      await screen(page, `${where}-9-result`, 17);
+      // (a plain shape may end in the list only: one more sentence)
+      await screen(page, `${where}-9-result`, 26);
       const line = page.getByRole('slider', { name: 'השוואה בין לפני לאחרי' });
       await line.fill('50');
       await expect(line).toHaveAttribute('aria-valuetext', '50% מהתמונה אחרי');
@@ -301,6 +305,90 @@ for (const where of ['phone', 'computer'] as const) {
     });
   });
 }
+
+for (const where of ['phone', 'computer'] as const)
+  test(`${where}: the pilot’s own answers: a room is stripped, a bad try is asked for again for what failed alone, and the picture is of the visitor’s room`, async ({
+    browser,
+  }) => {
+    test.setTimeout(150_000);
+    site.saved = { tries: ['try-strangers', 'try-good'] };
+    const page = await open(browser, where);
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    const saved = readFileSync(sitePath('web/test/fixtures/room-design/photo.jpg'));
+    await give(page, saved);
+    await page.locator('[data-agree]').click();
+    await step(page, 'choose');
+    if (await page.locator('.dr-widths').count()) await oneWidth(page);
+    // the page's own thread is never held for long while the px are worked on
+    await page.evaluate(() => {
+      const w = window as unknown as { longest: number };
+      w.longest = 0;
+      new PerformanceObserver((l) => l.getEntries().forEach((e) => (w.longest = Math.max(w.longest, e.duration)))).observe({ entryTypes: ['longtask'] });
+    });
+    const t0 = Date.now();
+    await page.locator('[data-make]').click();
+    await expect(page.locator('.dr-make[data-bare]')).toBeVisible({ timeout: 60_000 });
+    if (SHOTS) {
+      await page.waitForTimeout(1100);
+      await page.screenshot({ path: `${SHOTS}/${where}-40-saved-stripped.png` });
+    }
+    await expect(page.locator('.dr[data-step=wow]')).toBeVisible({ timeout: 120_000 });
+    console.log(
+      `${where}: the page's own work on the saved answers: ${Date.now() - t0} ms, the longest task on the page ${await page.evaluate(() => Math.round((window as unknown as { longest: number }).longest))} ms`,
+    );
+    await expect(page.locator('.dr-wow[data-at=done]')).toBeVisible();
+    const runs = site.asked.filter((a) => /run/.test(a)).map((a) => a.split(' ')[1]);
+    expect(runs).toEqual(['/jobs/*/run#clean', '/jobs/*/run', '/jobs/*/run#look', '/jobs/*/run']);
+    // every file under what a phone's line can carry
+    for (const a of site.asked.filter((x) => /run/.test(x))) expect(Number(a.split(' ')[2])).toBeLessThan(3 * 720 * 1024);
+    await expect(page.locator('.dr-list li[data-seen]')).toHaveCount(3);
+    await expect(page.locator('.dr-only')).toHaveCount(0);
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/${where}-41-saved-result.png` });
+    // the left of the room, where nothing was asked, is the photo; the lamp's place is not
+    const diff = await page.evaluate(() => {
+      const [a, b] = Array.from(document.querySelectorAll<HTMLCanvasElement>('.dr-stage canvas')).map((c) =>
+        c.getContext('2d')!.getImageData(0, 0, c.width, c.height),
+      );
+      const mean = (x0: number, x1: number, y0: number, y1: number): number => {
+        let [s, n] = [0, 0];
+        for (let y = Math.floor(y0 * a!.height); y < y1 * a!.height; y++)
+          for (let x = Math.floor(x0 * a!.width); x < x1 * a!.width; x++, n++)
+            s += Math.abs(a!.data[(y * a!.width + x) * 4]! - b!.data[(y * a!.width + x) * 4]!);
+        return s / n;
+      };
+      return { left: mean(0, 0.3, 0.1, 0.9), lamp: mean(0.79, 0.84, 0.5, 0.65) };
+    });
+    expect(diff.left).toBeLessThan(2);
+    expect(diff.lamp).toBeGreaterThan(8);
+    await page.getByRole('slider').fill('50');
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/${where}-42-saved-half.png` });
+    expect(errors).toEqual([]);
+    await page.context().close();
+  });
+
+test('a product that failed twice stays in the list; no picture that sits on the room: nothing is counted', async ({ browser }) => {
+  test.setTimeout(150_000);
+  const page = await open(browser, 'phone', { still: true });
+  const saved = readFileSync(sitePath('web/test/fixtures/room-design/photo.jpg'));
+  site.saved = { tries: ['try-strangers', 'try-strangers'] };
+  await give(page, saved);
+  await page.locator('[data-agree]').click();
+  await step(page, 'choose');
+  if (await page.locator('.dr-widths').count()) await oneWidth(page);
+  await page.locator('[data-make]').click();
+  await expect(page.locator('.dr[data-step=wow]')).toBeVisible({ timeout: 100_000 });
+  await expect(page.locator('.dr-list li:not([data-seen])')).toHaveCount(2);
+  await expect(page.locator('.dr-note')).toBeVisible();
+  // the provider gives nothing: it says so, and the number stays
+  site.reset();
+  site.saved = { tries: [null] };
+  await page.locator('[data-again]').click();
+  await step(page, 'choose');
+  await page.locator('[data-make]').click();
+  await expect(page.locator('[data-trouble=provider]')).toBeVisible({ timeout: 60_000 });
+  await page.context().close();
+});
 
 test('every way it stops has one thing to do', async ({ browser }) => {
   test.setTimeout(180_000);

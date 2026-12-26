@@ -258,10 +258,14 @@ export default defineConfig(({ mode }) => {
       __TOUR__: JSON.stringify(!PUBLIC),
       // MOCK13 (FB34): the share-safe preview
       __SHARE__: JSON.stringify(artifact && SHARE),
+      // MOCK61: "עצב את החדר שלך" makes a visitor's picture only in a build that says so (room-design/flow.ts LIVE)
+      __ROOM_LIVE__: JSON.stringify(!artifact && process.env.HD_ROOM_DESIGN === 'live'),
     },
     resolve: {
       alias: [
         // S15: the public build reads the supplier pictures it may ship, never the full manifest
+        // MOCK61: the Artifact has no server to make a picture: it carries no worker either
+        ...(artifact ? [{ find: /^\.\/pixel-spawn$/, replacement: r('src/room-design/pixel-none.ts') }] : []),
         ...(PUBLIC ? [{ find: /^@generated\/supplier-images\.json$/, replacement: PUBLIC_SUPPLIER }] : []),
         // MOCK13 (FB34): the share build knows no supplier photo at all
         ...(artifact && SHARE ? [{ find: /^@generated\/supplier-images(\.public)?\.json$/, replacement: r('../tools/share/supplier-images.none.json') }] : []),

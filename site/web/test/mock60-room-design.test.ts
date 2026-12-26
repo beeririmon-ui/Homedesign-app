@@ -9,7 +9,6 @@ import type { RoomDiagnosis } from '@hd/shared/room-design/diagnosis';
 import { iconMenu } from '@hd/shared/room-design/icons';
 import type { Candidate } from '@hd/shared/room-design/pick';
 import { ROOM_STYLES } from '@hd/shared/room-design/types';
-import { regionMask } from '../src/room-design/paste';
 import type { Photo } from '../src/room-design/image';
 
 vi.hoisted(() => Object.assign(globalThis, { __ARTIFACT__: false, __SHARE__: false, __MEDIA_BASE__: '/media/', __TOUR__: true, __HD_PUBLIC__: false }));
@@ -97,14 +96,5 @@ describe('what the visitor ticks', async () => {
     S.setStyle('boho');
     expect(S.ticks.value).toEqual(was);
     expect(S.choiceOf('lamp')!.id).toBe('lamp-b');
-  });
-});
-
-describe('the photo’s own pixels', () => {
-  it('a cell belongs to a region only when all of it does, and a thing that stays is cut out of it', () => {
-    const m = regionMask([{ of: 'in', box: [60, 60, 240, 240], own: [60, 60, 60, 60], keep: [[180, 180, 60, 60]] }], 600, 480, 6);
-    expect([m.w, m.h]).toEqual([100, 80]);
-    const at = (x: number, y: number) => m.on[Math.floor(y / 6) * m.w + Math.floor(x / 6)];
-    expect([at(50, 100), at(100, 100), at(200, 200), at(310, 100)]).toEqual([0, 1, 0, 0]);
   });
 });

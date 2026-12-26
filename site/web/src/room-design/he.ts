@@ -72,7 +72,7 @@ export const STAGE_HE = { clean: 'מפנים את הישן', place: 'מושיב�
 export const SLOW_HE = 'זה לוקח יותר מהרגיל';
 /** the words on a picture that is not the visitor's own, or is no design yet */
 export const EXAMPLE_HE = 'דוגמה: החדר שלנו';
-export const TEST_HE = 'בדיקה: התמונה לא שונתה';
+export const TEST_HE = 'בדיקה, לא הדמיה';
 
 export const cm = (n: number): string => String(Math.round(n * 10) / 10);
 /** a product's size in a line: "רוחב 37, גובה 158 ס״מ", or its two sides when it lies */
