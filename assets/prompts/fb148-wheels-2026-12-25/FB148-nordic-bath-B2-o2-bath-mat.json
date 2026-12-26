@@ -1,0 +1,57 @@
+{
+ "id": "FB148-nordic-bath-B2-o2-bath-mat",
+ "run_list_id": "RL-nordic-bath-B2-o2-bath-mat",
+ "take": 1,
+ "style": "nordic",
+ "room": "bath",
+ "frame": "B2",
+ "kind": "option",
+ "slot": "bath-mat",
+ "product": "bath-mat-aliexpress-white-hotel-cotton-40x60",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the bath mat in microfiber (warm tone) with one bath mat in cotton (neutral tone) from image 2: width 40 cm, depth 60 cm, COTTON, neutral tone, #F0EEE8. Same spot and same height as the bath mat in microfiber, true to its card size: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the floor; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the vanity, the wc ledge, the wc, the mirror, the shower cladding) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the floor continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it lies flat and open on the floor.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/nordic-bath-B2/o2-bath-mat/crop.png",
+   "sha256": "a1c99b4aa313908a1a04895a0334f78cbc922b356d1d4a99ac10001a5f526e4f"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-hotel-mat.png",
+   "sha256": "73e078f1a98ec22d7983d293f0e6127059db78b05bbb1b4c83ad540937ccf46e"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-bath-mat",
+ "crop_px": [
+  0,
+  687,
+  1499,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 397,
+  "median_residual_px": 0.47,
+  "unchanged_share": 0.866,
+  "affine": [
+   [
+    1.00014,
+    0.00011,
+    -0.21755
+   ],
+   [
+    -4e-05,
+    0.99224,
+    3.28977
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/nordic-bath-B2/o2-bath-mat/raw.jpg"
+}

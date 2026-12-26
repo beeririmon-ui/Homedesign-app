@@ -1,0 +1,1303 @@
+{
+ "id": "nordic-bath-B1-wheels-fb148",
+ "frame": "B1",
+ "room": "bath",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
+ "created": "2026-12-26T11:48:23+00:00",
+ "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
+ "previous": "assets/renders/bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B1.json",
+ "layers": [
+  {
+   "slot": "shower-curtain",
+   "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+   "z": 10,
+   "shadow_z": 9,
+   "source": "published",
+   "manifest": "assets/renders/bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B1.json",
+   "layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+   "shadow": "shadows/B1/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png"
+  },
+  {
+   "slot": "reed-diffuser",
+   "product": "reed-diffuser-cj-travertine-look-bamboo-lid-milktea",
+   "z": 20,
+   "shadow_z": 19,
+   "source": "published",
+   "manifest": "assets/renders/bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B1.json",
+   "layer": "layers/B1/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea-h1.png",
+   "shadow": "shadows/B1/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea.png"
+  },
+  {
+   "slot": "toilet-paper-stand",
+   "product": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with",
+   "z": 30,
+   "shadow_z": 29,
+   "source": "published",
+   "manifest": "assets/renders/bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B1.json",
+   "layer": "layers/B1/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with-r2.png",
+   "shadow": "shadows/B1/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with-r2.png"
+  },
+  {
+   "slot": "toilet-brush",
+   "product": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996",
+   "z": 40,
+   "shadow_z": 39,
+   "source": "published",
+   "manifest": "assets/renders/bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B1.json",
+   "layer": "layers/B1/toilet-brush/toilet-brush-aliexpress-matte-black-steel-cylinder-245996.png",
+   "shadow": "shadows/B1/toilet-brush/toilet-brush-aliexpress-matte-black-steel-cylinder-245996.png"
+  },
+  {
+   "slot": "bath-mat",
+   "product": "bath-mat-aliexpress-waffle-bath-mat-248198",
+   "z": 50,
+   "shadow_z": 49,
+   "source": "published",
+   "manifest": "assets/renders/bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B1.json",
+   "layer": "layers/B1/bath-mat/bath-mat-aliexpress-waffle-bath-mat-248198.png",
+   "shadow": "shadows/B1/bath-mat/bath-mat-aliexpress-waffle-bath-mat-248198.png"
+  },
+  {
+   "slot": "candle",
+   "product": "candle-cj-matte-footed-ceramic-cup-12",
+   "card": "data/products/bath/candle/candle-cj-matte-footed-ceramic-cup-12.json",
+   "option": {
+    "color": "beige"
+   },
+   "run_list_id": "RL-fix-nordic-bath-B1-d-candle",
+   "step": "d-candle",
+   "sku": "CJJT137211302BY",
+   "layer": "layers/B1/candle/candle-cj-matte-footed-ceramic-cup-12.png",
+   "shadow": "shadows/B1/candle/candle-cj-matte-footed-ceramic-cup-12.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.824,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.285,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 5162,
+   "alpha_255_px": 3791,
+   "shadow_px": 1686,
+   "bbox_px": [
+    742,
+    755,
+    829,
+    827
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 88,
+    "median_residual_px": 0.255,
+    "unchanged_share": 0.9665,
+    "affine": [
+     [
+      0.99993,
+      0.00021,
+      -0.0349
+     ],
+     [
+      -0.00013,
+      0.9929,
+      1.79051
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-fix-nordic-bath-B1-d-candle.json",
+   "z": 60,
+   "shadow_z": 59,
+   "default": true
+  },
+  {
+   "slot": "vanity-sconces",
+   "product": null,
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-nordic-bath-B1-p-vanity-sconces",
+   "step": "p-vanity-sconces",
+   "placeholder": {
+    "rule": "FB145",
+    "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+   },
+   "layer": "layers/B1/vanity-sconces/fixed-vanity-sconces.png",
+   "shadow": "shadows/B1/vanity-sconces/fixed-vanity-sconces.png",
+   "light": "light/B1/vanity-sconces/fixed-vanity-sconces.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.237,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 36020,
+   "alpha_255_px": 30800,
+   "shadow_px": 0,
+   "bbox_px": [
+    2410,
+    209,
+    2670,
+    420
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 102,
+    "median_residual_px": 0.502,
+    "unchanged_share": 0.8796,
+    "affine": [
+     [
+      1.00006,
+      -0.00011,
+      0.00552
+     ],
+     [
+      0.00043,
+      0.99089,
+      3.7265
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-p-vanity-sconces.json",
+   "z": 70,
+   "shadow_z": 69,
+   "default": true
+  },
+  {
+   "slot": "wall-sconce",
+   "product": null,
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-nordic-bath-B1-p-wall-sconce",
+   "step": "p-wall-sconce",
+   "placeholder": {
+    "rule": "FB145",
+    "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+   },
+   "layer": "layers/B1/wall-sconce/fixed-wall-sconce.png",
+   "shadow": "shadows/B1/wall-sconce/fixed-wall-sconce.png",
+   "light": "light/B1/wall-sconce/fixed-wall-sconce.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.295,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 12380,
+   "alpha_255_px": 10296,
+   "shadow_px": 0,
+   "bbox_px": [
+    1177,
+    321,
+    1263,
+    458
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 77,
+    "median_residual_px": 0.288,
+    "unchanged_share": 0.8832,
+    "affine": [
+     [
+      0.99996,
+      -0.00031,
+      0.09938
+     ],
+     [
+      -0.00024,
+      0.99137,
+      2.19526
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-p-wall-sconce.json",
+   "z": 80,
+   "shadow_z": 79,
+   "default": true
+  },
+  {
+   "slot": "shower-dispensers",
+   "product": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+   "card": "data/products/bath/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.json",
+   "option": null,
+   "run_list_id": "RL-nordic-bath-B1-d-shower-dispensers",
+   "step": "d-shower-dispensers",
+   "sku": "CJYD301460604DW",
+   "layer": "layers/B1/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+   "shadow": "shadows/B1/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.954,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 15861,
+   "alpha_255_px": 12936,
+   "shadow_px": 7179,
+   "bbox_px": [
+    1798,
+    1197,
+    1932,
+    1335
+   ],
+   "registration": {
+    "method": "ecc-affine",
+    "inliers": 35,
+    "median_residual_px": 0.187,
+    "unchanged_share": 0.2418,
+    "affine": [
+     [
+      1.003059983253479,
+      0.0026599999982863665,
+      -2.3115499019622803
+     ],
+     [
+      0.08535999804735184,
+      1.179229974746704,
+      -156.68853759765625
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-d-shower-dispensers.json",
+   "z": 90,
+   "shadow_z": 89,
+   "default": true
+  },
+  {
+   "slot": "shower-stool",
+   "product": null,
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-nordic-bath-B1-p-shower-stool",
+   "step": "p-shower-stool",
+   "placeholder": {
+    "rule": "FB145",
+    "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+   },
+   "layer": "layers/B1/shower-stool/fixed-shower-stool.png",
+   "shadow": "shadows/B1/shower-stool/fixed-shower-stool.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.781,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 4,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 34956,
+   "alpha_255_px": 23167,
+   "shadow_px": 41689,
+   "bbox_px": [
+    1937,
+    1140,
+    2263,
+    1503
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 198,
+    "median_residual_px": 0.409,
+    "unchanged_share": 0.9142,
+    "affine": [
+     [
+      0.99991,
+      -0.00016,
+      0.06821
+     ],
+     [
+      -0.0004,
+      0.99204,
+      3.43048
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-p-shower-stool.json",
+   "z": 100,
+   "shadow_z": 99,
+   "default": true
+  },
+  {
+   "slot": "floor-planter",
+   "product": null,
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-nordic-bath-B1-p-floor-planter",
+   "step": "p-floor-planter",
+   "placeholder": {
+    "rule": "FB145",
+    "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+   },
+   "layer": "layers/B1/floor-planter/fixed-floor-planter.png",
+   "shadow": "shadows/B1/floor-planter/fixed-floor-planter.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 1.18,
+     "ok": false
+    },
+    "contact": {
+     "dark": 0.441,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": false
+   },
+   "alpha_px": 39348,
+   "alpha_255_px": 31950,
+   "shadow_px": 19164,
+   "bbox_px": [
+    1371,
+    1007,
+    1567,
+    1370
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 199,
+    "median_residual_px": 0.194,
+    "unchanged_share": 0.9799,
+    "affine": [
+     [
+      1.00014,
+      1e-05,
+      -0.16976
+     ],
+     [
+      -0.00011,
+      0.99089,
+      2.567
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-p-floor-planter.json",
+   "z": 110,
+   "shadow_z": 109,
+   "default": true
+  },
+  {
+   "slot": "towel-ladder",
+   "product": null,
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-nordic-bath-B1-p-towel-ladder",
+   "step": "p-towel-ladder",
+   "placeholder": {
+    "rule": "FB145",
+    "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+   },
+   "layer": "layers/B1/towel-ladder/fixed-towel-ladder.png",
+   "shadow": "shadows/B1/towel-ladder/fixed-towel-ladder.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.364,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.101,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 43,
+     "torn": 0,
+     "note": true,
+     "ok": false
+    },
+    "ok": false
+   },
+   "alpha_px": 112396,
+   "alpha_255_px": 89520,
+   "shadow_px": 129786,
+   "bbox_px": [
+    2224,
+    485,
+    2647,
+    1489
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 331,
+    "median_residual_px": 0.775,
+    "unchanged_share": 0.8916,
+    "affine": [
+     [
+      0.99927,
+      -0.0,
+      -0.0484
+     ],
+     [
+      -0.0001,
+      0.99102,
+      5.93241
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-p-towel-ladder.json",
+   "z": 120,
+   "shadow_z": 119,
+   "default": true
+  },
+  {
+   "slot": "bath-towels",
+   "product": "bath-towels-cj-waffle-cotton-milky-white-70x140",
+   "card": "data/products/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.json",
+   "option": null,
+   "run_list_id": "RL-nordic-bath-B1-d-bath-towels",
+   "step": "d-bath-towels",
+   "sku": "CJYD178122202BY",
+   "layer": "layers/B1/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.png",
+   "shadow": "shadows/B1/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.655,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 225,
+     "torn": 0,
+     "note": true,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 129767,
+   "alpha_255_px": 109643,
+   "shadow_px": 86825,
+   "bbox_px": [
+    2307,
+    642,
+    2659,
+    1335
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 330,
+    "median_residual_px": 0.768,
+    "unchanged_share": 0.8804,
+    "affine": [
+     [
+      0.99932,
+      2e-05,
+      -0.13008
+     ],
+     [
+      0.00017,
+      0.99081,
+      5.76723
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-d-bath-towels-t2.json",
+   "z": 130,
+   "shadow_z": 129,
+   "default": true
+  },
+  {
+   "slot": "bin",
+   "product": "bin-cj-bent-walnut-round-swing-lid",
+   "card": "data/products/bath/bin/bin-cj-bent-walnut-round-swing-lid.json",
+   "option": {
+    "style": "willow-swing-lid"
+   },
+   "run_list_id": "RL-nordic-bath-B1-d-bin",
+   "step": "d-bin",
+   "sku": "CJJT102413505EV",
+   "layer": "layers/B1/bin/bin-cj-bent-walnut-round-swing-lid.png",
+   "shadow": "shadows/B1/bin/bin-cj-bent-walnut-round-swing-lid.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.319,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.207,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 34672,
+   "alpha_255_px": 29357,
+   "shadow_px": 8173,
+   "bbox_px": [
+    1120,
+    990,
+    1281,
+    1397
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 294,
+    "median_residual_px": 0.314,
+    "unchanged_share": 0.9545,
+    "affine": [
+     [
+      0.99918,
+      -0.00028,
+      0.21209
+     ],
+     [
+      0.00011,
+      0.99088,
+      2.37915
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-d-bin.json",
+   "z": 140,
+   "shadow_z": 139,
+   "default": true
+  }
+ ],
+ "wheels": {
+  "candle": [
+   {
+    "slot": "candle",
+    "product": "candle-cj-matte-footed-ceramic-cup-12",
+    "card": "data/products/bath/candle/candle-cj-matte-footed-ceramic-cup-12.json",
+    "option": {
+     "color": "beige"
+    },
+    "run_list_id": "RL-fix-nordic-bath-B1-d-candle",
+    "step": "d-candle",
+    "sku": "CJJT137211302BY",
+    "layer": "layers/B1/candle/candle-cj-matte-footed-ceramic-cup-12.png",
+    "shadow": "shadows/B1/candle/candle-cj-matte-footed-ceramic-cup-12.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.824,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.285,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 5162,
+    "alpha_255_px": 3791,
+    "shadow_px": 1686,
+    "bbox_px": [
+     742,
+     755,
+     829,
+     827
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 88,
+     "median_residual_px": 0.255,
+     "unchanged_share": 0.9665,
+     "affine": [
+      [
+       0.99993,
+       0.00021,
+       -0.0349
+      ],
+      [
+       -0.00013,
+       0.9929,
+       1.79051
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-fix-nordic-bath-B1-d-candle.json",
+    "z": 60,
+    "shadow_z": 59,
+    "default": true
+   },
+   {
+    "slot": "candle",
+    "product": "candle-cj-ribbed-matte-ceramic-candle-cup-9",
+    "card": "data/products/bath/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9.json",
+    "option": null,
+    "run_list_id": "RL-nordic-bath-B1-o2-candle",
+    "step": "o2-candle",
+    "sku": "CJJT120250201AZ",
+    "layer": "layers/B1/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9.png",
+    "shadow": "shadows/B1/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.594,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.298,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 6451,
+    "alpha_255_px": 5019,
+    "shadow_px": 2296,
+    "bbox_px": [
+     755,
+     734,
+     823,
+     830
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 80,
+     "median_residual_px": 0.254,
+     "unchanged_share": 0.9867,
+     "affine": [
+      [
+       0.99965,
+       0.00028,
+       0.10344
+      ],
+      [
+       -0.00016,
+       0.99222,
+       2.0101
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-o2-candle-t2.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "vanity-sconces": [
+   {
+    "slot": "vanity-sconces",
+    "product": null,
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-nordic-bath-B1-p-vanity-sconces",
+    "step": "p-vanity-sconces",
+    "placeholder": {
+     "rule": "FB145",
+     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+    },
+    "layer": "layers/B1/vanity-sconces/fixed-vanity-sconces.png",
+    "shadow": "shadows/B1/vanity-sconces/fixed-vanity-sconces.png",
+    "light": "light/B1/vanity-sconces/fixed-vanity-sconces.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.237,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 36020,
+    "alpha_255_px": 30800,
+    "shadow_px": 0,
+    "bbox_px": [
+     2410,
+     209,
+     2670,
+     420
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 102,
+     "median_residual_px": 0.502,
+     "unchanged_share": 0.8796,
+     "affine": [
+      [
+       1.00006,
+       -0.00011,
+       0.00552
+      ],
+      [
+       0.00043,
+       0.99089,
+       3.7265
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-p-vanity-sconces.json",
+    "z": 70,
+    "shadow_z": 69,
+    "default": true
+   }
+  ],
+  "wall-sconce": [
+   {
+    "slot": "wall-sconce",
+    "product": null,
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-nordic-bath-B1-p-wall-sconce",
+    "step": "p-wall-sconce",
+    "placeholder": {
+     "rule": "FB145",
+     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+    },
+    "layer": "layers/B1/wall-sconce/fixed-wall-sconce.png",
+    "shadow": "shadows/B1/wall-sconce/fixed-wall-sconce.png",
+    "light": "light/B1/wall-sconce/fixed-wall-sconce.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.295,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 12380,
+    "alpha_255_px": 10296,
+    "shadow_px": 0,
+    "bbox_px": [
+     1177,
+     321,
+     1263,
+     458
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 77,
+     "median_residual_px": 0.288,
+     "unchanged_share": 0.8832,
+     "affine": [
+      [
+       0.99996,
+       -0.00031,
+       0.09938
+      ],
+      [
+       -0.00024,
+       0.99137,
+       2.19526
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-p-wall-sconce.json",
+    "z": 80,
+    "shadow_z": 79,
+    "default": true
+   }
+  ],
+  "shower-dispensers": [
+   {
+    "slot": "shower-dispensers",
+    "product": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+    "card": "data/products/bath/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.json",
+    "option": null,
+    "run_list_id": "RL-nordic-bath-B1-d-shower-dispensers",
+    "step": "d-shower-dispensers",
+    "sku": "CJYD301460604DW",
+    "layer": "layers/B1/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+    "shadow": "shadows/B1/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.954,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 15861,
+    "alpha_255_px": 12936,
+    "shadow_px": 7179,
+    "bbox_px": [
+     1798,
+     1197,
+     1932,
+     1335
+    ],
+    "registration": {
+     "method": "ecc-affine",
+     "inliers": 35,
+     "median_residual_px": 0.187,
+     "unchanged_share": 0.2418,
+     "affine": [
+      [
+       1.003059983253479,
+       0.0026599999982863665,
+       -2.3115499019622803
+      ],
+      [
+       0.08535999804735184,
+       1.179229974746704,
+       -156.68853759765625
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-d-shower-dispensers.json",
+    "z": 90,
+    "shadow_z": 89,
+    "default": true
+   }
+  ],
+  "shower-stool": [
+   {
+    "slot": "shower-stool",
+    "product": null,
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-nordic-bath-B1-p-shower-stool",
+    "step": "p-shower-stool",
+    "placeholder": {
+     "rule": "FB145",
+     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+    },
+    "layer": "layers/B1/shower-stool/fixed-shower-stool.png",
+    "shadow": "shadows/B1/shower-stool/fixed-shower-stool.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.781,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 4,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 34956,
+    "alpha_255_px": 23167,
+    "shadow_px": 41689,
+    "bbox_px": [
+     1937,
+     1140,
+     2263,
+     1503
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 198,
+     "median_residual_px": 0.409,
+     "unchanged_share": 0.9142,
+     "affine": [
+      [
+       0.99991,
+       -0.00016,
+       0.06821
+      ],
+      [
+       -0.0004,
+       0.99204,
+       3.43048
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-p-shower-stool.json",
+    "z": 100,
+    "shadow_z": 99,
+    "default": true
+   }
+  ],
+  "floor-planter": [
+   {
+    "slot": "floor-planter",
+    "product": null,
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-nordic-bath-B1-p-floor-planter",
+    "step": "p-floor-planter",
+    "placeholder": {
+     "rule": "FB145",
+     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+    },
+    "layer": "layers/B1/floor-planter/fixed-floor-planter.png",
+    "shadow": "shadows/B1/floor-planter/fixed-floor-planter.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 1.18,
+      "ok": false
+     },
+     "contact": {
+      "dark": 0.441,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": false
+    },
+    "alpha_px": 39348,
+    "alpha_255_px": 31950,
+    "shadow_px": 19164,
+    "bbox_px": [
+     1371,
+     1007,
+     1567,
+     1370
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 199,
+     "median_residual_px": 0.194,
+     "unchanged_share": 0.9799,
+     "affine": [
+      [
+       1.00014,
+       1e-05,
+       -0.16976
+      ],
+      [
+       -0.00011,
+       0.99089,
+       2.567
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-p-floor-planter.json",
+    "z": 110,
+    "shadow_z": 109,
+    "default": true
+   }
+  ],
+  "towel-ladder": [
+   {
+    "slot": "towel-ladder",
+    "product": null,
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-nordic-bath-B1-p-towel-ladder",
+    "step": "p-towel-ladder",
+    "placeholder": {
+     "rule": "FB145",
+     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+    },
+    "layer": "layers/B1/towel-ladder/fixed-towel-ladder.png",
+    "shadow": "shadows/B1/towel-ladder/fixed-towel-ladder.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.364,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.101,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 43,
+      "torn": 0,
+      "note": true,
+      "ok": false
+     },
+     "ok": false
+    },
+    "alpha_px": 112396,
+    "alpha_255_px": 89520,
+    "shadow_px": 129786,
+    "bbox_px": [
+     2224,
+     485,
+     2647,
+     1489
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 331,
+     "median_residual_px": 0.775,
+     "unchanged_share": 0.8916,
+     "affine": [
+      [
+       0.99927,
+       -0.0,
+       -0.0484
+      ],
+      [
+       -0.0001,
+       0.99102,
+       5.93241
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-p-towel-ladder.json",
+    "z": 120,
+    "shadow_z": 119,
+    "default": true
+   }
+  ],
+  "bath-towels": [
+   {
+    "slot": "bath-towels",
+    "product": "bath-towels-cj-waffle-cotton-milky-white-70x140",
+    "card": "data/products/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.json",
+    "option": null,
+    "run_list_id": "RL-nordic-bath-B1-d-bath-towels",
+    "step": "d-bath-towels",
+    "sku": "CJYD178122202BY",
+    "layer": "layers/B1/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.png",
+    "shadow": "shadows/B1/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.655,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 225,
+      "torn": 0,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 129767,
+    "alpha_255_px": 109643,
+    "shadow_px": 86825,
+    "bbox_px": [
+     2307,
+     642,
+     2659,
+     1335
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 330,
+     "median_residual_px": 0.768,
+     "unchanged_share": 0.8804,
+     "affine": [
+      [
+       0.99932,
+       2e-05,
+       -0.13008
+      ],
+      [
+       0.00017,
+       0.99081,
+       5.76723
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-d-bath-towels-t2.json",
+    "z": 130,
+    "shadow_z": 129,
+    "default": true
+   }
+  ],
+  "bin": [
+   {
+    "slot": "bin",
+    "product": "bin-cj-bent-walnut-round-swing-lid",
+    "card": "data/products/bath/bin/bin-cj-bent-walnut-round-swing-lid.json",
+    "option": {
+     "style": "willow-swing-lid"
+    },
+    "run_list_id": "RL-nordic-bath-B1-d-bin",
+    "step": "d-bin",
+    "sku": "CJJT102413505EV",
+    "layer": "layers/B1/bin/bin-cj-bent-walnut-round-swing-lid.png",
+    "shadow": "shadows/B1/bin/bin-cj-bent-walnut-round-swing-lid.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.319,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.207,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 34672,
+    "alpha_255_px": 29357,
+    "shadow_px": 8173,
+    "bbox_px": [
+     1120,
+     990,
+     1281,
+     1397
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 294,
+     "median_residual_px": 0.314,
+     "unchanged_share": 0.9545,
+     "affine": [
+      [
+       0.99918,
+       -0.00028,
+       0.21209
+      ],
+      [
+       0.00011,
+       0.99088,
+       2.37915
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-d-bin.json",
+    "z": 140,
+    "shadow_z": 139,
+    "default": true
+   }
+  ],
+  "bath-mat": [
+   {
+    "slot": "bath-mat",
+    "product": "bath-mat-aliexpress-white-hotel-cotton-40x60",
+    "card": "data/products/bath/bath-mat/bath-mat-aliexpress-white-hotel-cotton-40x60.json",
+    "option": null,
+    "run_list_id": "RL-nordic-bath-B1-o2-bath-mat",
+    "step": "o2-bath-mat",
+    "sku": "12000033611986404",
+    "layer": "layers/B1/bath-mat/bath-mat-aliexpress-white-hotel-cotton-40x60.png",
+    "shadow": "shadows/B1/bath-mat/bath-mat-aliexpress-white-hotel-cotton-40x60.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.432,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 60107,
+    "alpha_255_px": 55559,
+    "shadow_px": 15427,
+    "bbox_px": [
+     1136,
+     1376,
+     1685,
+     1529
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 273,
+     "median_residual_px": 0.483,
+     "unchanged_share": 0.9536,
+     "affine": [
+      [
+       1.00009,
+       -2e-05,
+       -0.0854
+      ],
+      [
+       3e-05,
+       0.99248,
+       2.64835
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-bath-B1-o2-bath-mat.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ]
+ },
+ "missing": [
+  {
+   "id": "RL-nordic-bath-B1-o2-bath-towels",
+   "slot": "bath-towels",
+   "kind": "option",
+   "why": "RL-nordic-bath-B1-o2-bath-towels needs --approval FB150"
+  },
+  {
+   "id": "RL-nordic-bath-B1-o2-toilet-paper-stand",
+   "slot": "toilet-paper-stand",
+   "kind": "option",
+   "why": "RL-nordic-bath-B1-o2-toilet-paper-stand needs --approval FB150"
+  }
+ ]
+}

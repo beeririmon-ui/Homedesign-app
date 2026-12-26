@@ -41,6 +41,7 @@ MIN_FREE_GB = 1.0
 FIX_USD = 5.0
 QA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fb148_qa.json')
 QA3_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fb148_qa3.json')
+F150_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fb150_sku.json')
 L2_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fb148_l2.json')
 SKU_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fb148_sku.json')
 RUNLIST2 = os.path.join(REPO, 'status/run-list-2026-12-26.json')
@@ -50,6 +51,15 @@ ROOMS = [('nordic', 'hall'), ('nordic', 'girl'), ('nordic', 'boy'), ('modern-cou
          ('modern-country', 'girl'), ('boho', 'boy'), ('boho', 'girl'), ('mediterranean', 'boy'), ('mediterranean', 'girl'),
          ('japandi', 'girl'), ('japandi', 'boy'), ('mediterranean', 'bath')]
 ROOMS += NEXT
+# FB150 (docs/studio-rules.md, the owner, 2026-12-26: no budget limit), for status/run-list-2026-12-26.json and the open QA rows only. The coordinator's
+# working stop: $125 of new money over both providers, counted from the ledgers at that moment.
+FB150_GOOGLE = 123.6211
+FB150_SEEDREAM = 9.579
+FB150_NEW = 125.0
+FB150_CAP = round(FB150_GOOGLE + FB150_NEW, 4)
+SEEDREAM_LEDGER = os.path.join(REPO, 'status/seedream-ledger.json')
+MORE = [('nordic', 'work'), ('nordic', 'master'), ('nordic', 'bath'), ('modern-country', 'master'), ('modern-country', 'bath'), ('japandi', 'master'), ('japandi', 'bath'),
+        ('mediterranean', 'kitchen'), ('mediterranean', 'master'), ('boho', 'kitchen'), ('boho', 'master')]
 HOLD_ROOMS = {('modern-country', 'master'): 'waits on the original clay (branch claude/render-gemini-run)'}
 PUB = {('nordic', 'master', 'MB0'): 'assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json',
        ('nordic', 'master', 'MB1'): 'assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json',
@@ -57,6 +67,11 @@ PUB = {('nordic', 'master', 'MB0'): 'assets/renders/master/nordic/fb128-2026-12-
        ('nordic', 'hall', 'H0'): 'assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-H0.json',
        ('nordic', 'boy', 'K-boy'): 'assets/renders/boy/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-boy.json',
        ('nordic', 'girl', 'K-girl'): 'assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json'}
+for _s, _r, _f, _m in (('modern-country', 'master', 'MB0', 'master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r3-MB0.json'),
+                       ('nordic', 'bath', 'B2', 'bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B2.json'),
+                       ('nordic', 'bath', 'B1', 'bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B1.json'),
+                       ('nordic', 'work', 'W0', 'work/nordic/fb130-2026-12-20/manifest-wheels-fb130-W0.json')):
+    PUB[(_s, _r, _f)] = 'assets/renders/' + _m
 BELOW = {'bedspread': 'cushions'}   # a new default that lies under a published one
 CANVAS = (2720, 1530)
 CODE_SLOTS = {'framed-prints'}   # FB67/FB78: the seller's artwork by homography in code, $0 (an edit from text would invent another picture)
@@ -99,7 +114,34 @@ def scr():
 
 
 def total():
-    return round(sum(json.load(open(p))['spent_usd'] for p in (MAIN, SWEEP)), 4)
+    sd = json.load(open(SEEDREAM_LEDGER))['spent_usd'] - FB150_SEEDREAM       # Seedream money since FB150 counts in the same stop
+    return round(sum(json.load(open(p))['spent_usd'] for p in (MAIN, SWEEP)) + max(0, sd), 4)
+
+
+def _refix(j):
+    """a fix job names the published composite and the plate as inputs: here the base is built from the cfg, so only the still stays; the crop goes round the published layer"""
+    pub = PUB.get((j['style'], j['room'], j['frame']))
+    if not pub:
+        return
+    m = json.load(open(os.path.join(REPO, pub)))
+    j['plate'] = m['plate']
+    r = next((r for r in m['layers'] if r['slot'] == j['slot']), None)
+    b = j.get('box_px')
+    if not b and r:
+        import cv2
+        import numpy as np
+        ys, xs = np.nonzero(cv2.imread(os.path.join(REPO, os.path.dirname(pub), r['layer']), -1)[..., 3] > 127)
+        b = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
+    crop = j['inputs'][0].get('crop_px')
+    if not crop and b:
+        w = min(2720, max(900, 2.4 * (b[2] - b[0]), 2.2 * (b[3] - b[1]) * 16 / 9))
+        h = w * 9 / 16
+        x, y = min(max((b[0] + b[2] - w) / 2, 0), 2720 - w), min(max((b[1] + b[3] - h) / 2, 0), 1530 - h)
+        crop = [int(x), int(y), int(x + w), int(y + h)]
+    j.update(box_px=b, inputs=[j['inputs'][0], j['inputs'][-1]], wheel_step=dict(kind=j['kind'], slot=j['slot'], product=j['card_id'], crop=crop, aspect='16:9'))
+    if j['kind'] == 'default':
+        import re
+        j['prompt'] = re.sub(r', at the spot of the [^.;]*; replace that [a-z ]+\.', '.', j['prompt'])
 
 
 def runlist(path=RUNLIST):
@@ -146,15 +188,31 @@ def runlist(path=RUNLIST):
                 more.append(k)
     for i, j in J2.items():
         J.setdefault(i, j)
+    fb150, PLACE = [], json.load(open(F150_FILE, encoding='utf-8')).get('place', {})
+    for i, j in J2.items():         # FB150: the whole list; a fix job is a default or an option that takes the place of the published one
+        if j['provider'] == 'code' or i in had or i in more:
+            continue
+        j = dict(j, fb150=True)
+        j.pop('qa', None)          # in the list it is a note, here it is a QA file
+        if j['kind'].startswith('fix-'):
+            j.update(kind=j['kind'][4:], refix=True, extra=True)
+            _refix(j)
+        pl = PLACE.get(i)
+        if pl:                      # a fix job whose slot has no row in the published manifest: the place by hand
+            j.update(box_px=pl['box'], wheel_step=dict(j['wheel_step'], crop=pl['crop']))
+            for old in (', to the right of the basin, at the same spot as now; replace the one that stands there now.', 'where the candle stands in image 1; replace it with the beige one.'):
+                j['prompt'] = j['prompt'].replace(old, pl['text'])
+        J[i] = j
+        fb150.append(i)
     # QA rounds: a new still where it does not match the SKU, then one more edit with a corrected text
     t0 = J['RL-still-new-studio-still-desk-organizer-cj-cave-stone-pen-cup-8x11']
     tail = t0['prompt'][t0['prompt'].index('Shot on a seamless'):]
     fix_s = []
-    for Q, qf in ((json.load(open(f, encoding='utf-8')), f) for f in (QA_FILE, L2_FILE, SKU_FILE, QA3_FILE)):
+    for Q, qf in ((json.load(open(f, encoding='utf-8')), f) for f in (QA_FILE, L2_FILE, SKU_FILE, QA3_FILE, F150_FILE)):
         tag = Q.get('tag', 'qa')
         for n, x in Q['stills'].items():
             place = 'It stands on the floor of the backdrop. ' if x['stand'] else 'It is fixed on the plain backdrop wall, seen at a slight angle. '
-            J[f'RL-still-{tag}-{n}'] = dict(t0, id=f'RL-still-{tag}-{n}', slot=n, card_id=x['card'], card=None, max_takes=1, extra=True, qa=qf,
+            J[f'RL-still-{tag}-{n}'] = dict(t0, id=f'RL-still-{tag}-{n}', slot=n, card_id=x['card'], card=None, max_takes=Q.get('still_takes', 1), extra=True, qa=qf,
                                             prompt='Studio product photograph of one product exactly as described (same shape, proportions, colours and materials): '
                                             f"{x['text']} Main colour about {x['hex']}. {place}" + tail)
             fix_s.append(f'RL-still-{tag}-{n}')
@@ -171,7 +229,9 @@ def runlist(path=RUNLIST):
                 J[k].update(card_id=x['card_id'], card=x['card'], option=x.get('option'), extra=True, fix_card=True)
                 J[k]['wheel_step']['product'] = x['card_id']
     U = json.load(open(SKU_FILE, encoding='utf-8'))         # the still each card of the opened rooms is drawn from, after the look at the SKU photos
-    for i in more:
+    U2 = json.load(open(F150_FILE, encoding='utf-8'))
+    U = dict(U, drop={**U['drop'], **U2['drop']}, use={**U['use'], **U2['use']})
+    for i in more + fb150:
         j = J[i]
         if i in U['drop']:
             J[i] = dict(j, dropped=U['drop'][i])
@@ -186,7 +246,7 @@ def runlist(path=RUNLIST):
             else:
                 new['path'] = os.path.join(scr(), 'fb148', 'stills', u + '.png')
             J[i] = dict(J[i], inputs=[j['inputs'][0], new])
-    ids = ids + [i for i in more if i not in had]
+    ids = ids + [i for i in more if i not in had] + fb150
     return J, ids + list(EXTRA) + fix + fix_s
 
 
@@ -207,6 +267,8 @@ STAGED = {   # FB20: folded in the studio, in use in the room (the first pillowc
     'bedspread': 'In the room it lies open across the lower half of the bed, over the duvet, with natural folds, hanging a little over the long front side only; '
                  'it is clearly a separate layer over the duvet and stays INSIDE the bed, behind the footboard, which stays fully visible from top to floor',
     'bench-throw': 'In the room it is laid loosely over one end of the bench, with natural folds and one corner hanging',
+    'chair-throw': 'In the room it is OPEN: thrown over the back rest of the chair, hanging down in soft folds',
+    'throw': 'In the room it is OPEN: laid across the lower half of the bed in natural soft folds, one side hanging over the front of the bed',
     'bath-towels': 'In the room the towels hang open from their rail or ladder, in natural vertical folds',
     'hand-towel': 'In the room it hangs open from its ring or rail, in natural vertical folds',
     'shower-curtain': 'In the room it hangs open from its rod in vertical folds',
@@ -220,6 +282,10 @@ STAGED = {   # FB20: folded in the studio, in use in the room (the first pillowc
 def staging(j):
     if j['slot'] == 'soft-toy' and j['kind'] in ('default', 'option'):
         return 'The soft toy SITS on the bed, leaning back against the pillow with its legs stretched out in front of it, soft and relaxed; it never stands.'
+    if j['slot'].endswith('tray') and j['kind'] in ('default', 'option'):
+        return 'The tray lies FLAT, its whole base on the surface; it never stands upright or leans on the wall.'
+    if 'curtain' in j['slot'] and j['slot'] != 'shower-curtain' and j['kind'] in ('default', 'option'):
+        return 'The curtain hangs open at full length in soft vertical folds, with its own weave, sheerness and edge finish, never folded.'
     s = STAGED.get(j['slot'])
     return '' if j.get('fix') else FOLDED + s + '.' if s and j['kind'] in ('default', 'option') else ''
 
@@ -230,18 +296,21 @@ def verdicts():
 
 def guard(jid, cap, approval, J, ids, spent, led, retake=False):
     """every rule of the FB148 approval, before a call; raises Refused. Pure: no network, no writes. Returns the take number."""
-    if approval != 'FB148':
-        raise Refused('a live run list needs --approval FB148')
+    if approval not in ('FB148', 'FB150'):
+        raise Refused('a live run list needs --approval FB148 or FB150')
     if not cap or cap <= 0:
         raise Refused('a live run needs --cap-usd > 0')
-    if cap > BASE_USD + NEW_USD + 1e-6:
-        raise Refused(f'--cap-usd {cap} is over the approved {BASE_USD + NEW_USD:.4f} (start {BASE_USD} + {NEW_USD})')
+    top = FB150_CAP if approval == 'FB150' else BASE_USD + NEW_USD
+    if cap > top + 1e-6:
+        raise Refused(f'--cap-usd {cap} is over the approved {top:.4f}')
     j = J.get(jid)
     if j is None or jid not in ids:
         raise Refused(f'{jid} is not in the FB148 part of the run list')
-    if j['provider'] != 'gemini':
+    if j.get('fb150') and approval != 'FB150':
+        raise Refused(f'{jid} needs --approval FB150')
+    if j['provider'] != 'gemini' and not (approval == 'FB150' and j['provider'] == 'seedream' and j['kind'] == 'still'):
         raise Refused(f'{jid} is a {j["provider"]} job')
-    if j.get('qa'):
+    if j.get('qa') and os.path.exists(j['qa']):          # a QA round file; in the list the same key is only a note
         Q = json.load(open(j['qa'], encoding='utf-8'))
         done = sum(v.get('cost_usd', 0) for k, v in led.items() if k.startswith(f"FB148-still-{Q.get('tag', 'qa')}-") or (k.endswith(f"-t{Q.get('take', 2)}") and 'RL-' + k[6:-3] in Q['edits']))
         if done + j['cost_per_call_usd'] > Q['usd']:
@@ -249,9 +318,9 @@ def guard(jid, cap, approval, J, ids, spent, led, retake=False):
     if j.get('fix'):
         if sum(v.get('cost_usd', 0) for k, v in led.items() if k.startswith('FB148-') and '-f-' in k) + j['cost_per_call_usd'] > FIX_USD:
             raise Refused(f'CAP: the repair round has ${FIX_USD}')
-    elif (j['style'], j['room']) in HOLD_ROOMS and not j.get('next'):
+    elif (j['style'], j['room']) in HOLD_ROOMS and not j.get('next') and approval != 'FB150':
         raise Refused(f'{jid} {HOLD_ROOMS[(j["style"], j["room"])]}')
-    if j['kind'] != 'still' and not j.get('fix') and (j['style'], j['room']) not in ROOMS:
+    if j['kind'] != 'still' and not j.get('fix') and (j['style'], j['room']) not in ROOMS + (MORE if approval == 'FB150' else []):
         raise Refused(f'{jid} is not in the 13 rooms')
     if j.get('dropped'):
         raise Refused(f"{jid} is not drawn: {j['dropped']}")
@@ -259,9 +328,9 @@ def guard(jid, cap, approval, J, ids, spent, led, retake=False):
         raise Refused(f'{jid} is drawn in code (FB67/FB78, fb148_print.py)')
     for i in j.get('inputs') or []:
         p = i.get('produced_by')
-        if p and J[p]['provider'] == 'seedream':
+        if p and J[p]['provider'] == 'seedream' and approval != 'FB150':
             raise Refused(f'{jid} waits on the Seedream still {p}')
-        if p and (J[p]['style'], J[p]['room']) in HOLD_ROOMS and not J[p].get('next'):
+        if p and (J[p]['style'], J[p]['room']) in HOLD_ROOMS and not J[p].get('next') and approval != 'FB150':
             raise Refused(f'{jid} waits on {p}, which {HOLD_ROOMS[(J[p]["style"], J[p]["room"])]}')
     n = takes(jid, led)
     if n and not retake:
@@ -342,7 +411,7 @@ def make_cfg(style, room, frame):
             if k in old.get(sid, {}):
                 st[k] = old[sid][k]
         if j.get('extra') and not j.get('fix_card'):
-            if st.get('dropped') or st['kind'] == 'option':
+            if st.get('dropped') or st['kind'] == 'option' or 'pub-' + j['slot'] not in steps:
                 steps[sid] = st
             else:       # in the z place of the published row it replaces; the published one stays as the backup
                 steps = {(sid if k == 'pub-' + j['slot'] else k): (st if k == 'pub-' + j['slot'] else v) for k, v in steps.items()}
@@ -418,6 +487,7 @@ def free_gb():
 
 
 _last = [0.0]
+APPROVAL = ['FB148']
 
 
 def send(j, prompt, paths, take, aspect, size, extra):
@@ -435,12 +505,12 @@ def send(j, prompt, paths, take, aspect, size, extra):
     wait = 60.0 / g.CFG['runner']['rpm'] - (time.time() - _last[0])
     if wait > 0:
         time.sleep(wait)
-    lset(lid, state='sending', model=model, cost_usd=est, attempts=1, started=g.now(), stage='fb148', approval='FB148',
+    lset(lid, state='sending', model=model, cost_usd=est, attempts=1, started=g.now(), stage='fb148', approval=APPROVAL[0],
          note=f"FB148 {j['style']} {j['room']} {j['frame']} {j['kind']} {j['slot']} {j.get('card_id')} take {take}")
     rec = dict(id=lid, run_list_id=j['id'], take=take, style=j['style'], room=j['room'], frame=j['frame'], kind=j['kind'], slot=j['slot'],
                product=j.get('card_id'), option=j.get('option'), model=model, image_size=size, aspect_ratio=aspect, seed=None, prompt=prompt, usd=est,
                refs=[dict(path=p.replace(REPO + '/', '').replace(scr(), '$HD_SCRATCH'), sha256=hashlib.sha256(open(p, 'rb').read()).hexdigest()) for p in paths],
-               ledger='status/render-ledger.json', approval='FB148', note='refs are our own plate composite and our own studio stills only (no SKU photo)', **extra)
+               ledger='status/render-ledger.json', approval=APPROVAL[0], note='refs are our own plate composite and our own studio stills only (no SKU photo)', **extra)
     _last[0] = time.time()
     try:
         img, resp = g.call(model, payload)
@@ -466,6 +536,35 @@ def send(j, prompt, paths, take, aspect, size, extra):
     return 0, img, rec
 
 
+def seedream_still(j, prompt, take, out):
+    """one 2048x2048 text-only still, in seedream-ledger.json; a mirror row at $0 in the main ledger, for the take count. rc as send()"""
+    import seedream_run as sd
+    lid, size = lid_of(j['id'], take), '2048x2048'
+    L = sd.ledger()
+    e = dict(job=lid, model=sd.DEFAULT_MODEL, size=size, inputs=[], prompt_sha=hashlib.sha256(prompt.encode()).hexdigest()[:16], state='sending',
+             cost_usd=sd.price(sd.DEFAULT_MODEL, size, 0), started=sd.now(), approval=APPROVAL[0])
+    L['calls'].append(e)
+    sd.save(L)
+    st, d = sd.call('POST', '/images/generations', dict(model=sd.DEFAULT_MODEL, prompt=prompt, size=size, output_format='png', response_format='b64_json', watermark=False))
+    e.update(http=st, updated=sd.now())
+    if st != 200 or not d.get('data'):
+        import re
+        e.update(state='failed', error=re.sub(r'account \d+', 'account <id>', (d.get('error') or {}).get('message', ''))[:300])
+        if 400 <= st < 500:
+            e['cost_usd'] = 0.0
+        sd.save(L)
+        print('ERR seedream', lid, st, e['error'])
+        return 5
+    e.update(state='generated', output=out.replace(scr(), '$HD_SCRATCH'), out_size=d['data'][0].get('size'), usage=d.get('usage'))
+    sd.save(L)
+    import base64
+    open(out, 'wb').write(base64.b64decode(d['data'][0]['b64_json']))
+    lset(lid, state='generated', model=sd.DEFAULT_MODEL, cost_usd=0, stage='fb148', approval=APPROVAL[0], output=e['output'], finished=g.now(), note='billed in status/seedream-ledger.json')
+    save_rec(dict(id=lid, run_list_id=j['id'], take=take, kind='still', slot=j['slot'], product=j.get('card_id'), option=j.get('option'), model=sd.DEFAULT_MODEL, image_size=size,
+                  seed=None, prompt=prompt, usd=e['cost_usd'], refs=[], ledger='status/seedream-ledger.json', approval=APPROVAL[0], output=e['output']))
+    return 0
+
+
 def save_rec(rec):
     os.makedirs(PROMPTS, exist_ok=True)
     json.dump(rec, open(os.path.join(PROMPTS, rec['id'] + '.json'), 'w'), indent=1, ensure_ascii=False)
@@ -473,16 +572,26 @@ def save_rec(rec):
 
 def one(jid, cap, approval, retake=False, prompt_add=''):
     J, ids = runlist()
+    APPROVAL[0] = approval
     led = json.load(open(MAIN))['jobs']
     take = guard(jid, cap, approval, J, set(ids), total(), led, retake)
     if free_gb() < MIN_FREE_GB:
         raise Refused(f'disk: {free_gb():.2f} GB free')
     from registry_gate import Gate
     j = J[jid]
-    why = [] if j.get('extra') else Gate().why(j)     # an extra uses only the approved plate and a QA-passed still
+    why = [] if j.get('extra') and not j.get('refix') else Gate().why(j)     # an extra uses only the approved plate and a QA-passed still
     if why:
         raise Refused(f'registry gate: {why}')
     prompt = ' '.join(x for x in (j['prompt'], staging(j), prompt_add) if x)
+    if j['kind'] == 'still' and j['provider'] == 'seedream':
+        out = still_png(jid)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        if os.path.exists(out):
+            shutil.copy(out, out.replace('.png', f'-t{take - 1}.png'))
+        rc = seedream_still(j, prompt, take, out)
+        if not rc:
+            print(jid, 'still ok (seedream) take', take, 'total', total(), flush=True)
+        return rc
     if j['kind'] == 'still':
         rc, img, rec = send(j, prompt, [], take, '1:1', '1K', {})
         if rc:
@@ -549,19 +658,19 @@ def live(a):
     return 0
 
 
-def chain(frame, which, cap):
+def chain(frame, which, cap, approval='FB148'):
     cp = make_cfg(*frame.split('/'))
     J, _ = runlist()
     for sid, s in list(json.load(open(cp))['steps'].items()):
         jid = s.get('run_list_id')
         if s.get('dropped'):
             continue
-        if not jid or J[jid]['provider'] != 'gemini' or (s['kind'] == 'default') != (which == 'd'):
+        if not jid or J[jid]['provider'] != 'gemini' or (s['kind'] == 'default') != (which == 'd') or (J[jid].get('option_n') or 1) > 2:
             continue
         if takes(jid, json.load(open(MAIN))['jobs']):
             continue
         try:
-            rc = one(jid, cap, 'FB148')
+            rc = one(jid, cap, approval)
         except Refused as e:
             print('SKIP', e, flush=True)
             if str(e).startswith(('CAP', 'disk')):
@@ -606,10 +715,10 @@ def main():
     elif a[0] == 'cut':
         cut_step(os.path.join(scr(), 'fb148', a[1].replace('/', '-'), 'cfg.json'), a[2])
     elif a[0] == 'chain':
-        return chain(a[1], a[2], float(a[a.index('--cap-usd') + 1]))
+        return chain(a[1], a[2], float(a[a.index('--cap-usd') + 1]), a[a.index('--approval') + 1] if '--approval' in a else 'FB148')
     elif a[0] == 'status':
         t = total()
-        print(f'combined ${t}, new ${t - BASE_USD:.4f} of ${NEW_USD}, cap at ${BASE_USD + NEW_USD:.4f}, disk {free_gb():.2f} GB')
+        print(f'combined ${t}, FB150 ${t - FB150_GOOGLE:.4f} of ${FB150_NEW}, cap at ${FB150_CAP}, disk {free_gb():.2f} GB')
     return 0
 
 

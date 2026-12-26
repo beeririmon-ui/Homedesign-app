@@ -37,7 +37,7 @@ class FB148(unittest.TestCase):
                 self.assertEqual(self.J[i]['max_takes'], 1)
                 with self.assertRaises(F.Refused):
                     self.g(i, led={'FB148-x-f-y': dict(state='generated', cost_usd=F.FIX_USD)})
-            elif self.J[i]['kind'] != 'still':
+            elif self.J[i]['kind'] != 'still' and not self.J[i].get('fb150'):
                 self.assertIn((self.J[i]['style'], self.J[i]['room']), F.ROOMS)
 
     def test_refuses(self):

@@ -8,7 +8,7 @@
   1530
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/prep-gemini/plate-nordic-girl-K-girl-fb124.jpg",
- "created": "2026-12-26T03:41:00+00:00",
+ "created": "2026-12-26T11:48:26+00:00",
  "status": "waits on QA (FB148); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
@@ -201,6 +201,65 @@
     "z": 30,
     "shadow_z": 29,
     "default": true
+   },
+   {
+    "slot": "bedspread",
+    "product": "bedspread-cj-six-layer-gauze-quilt",
+    "card": "data/products/kids/bedspread/bedspread-cj-six-layer-gauze-quilt.json",
+    "option": {
+     "color": "Beige Khaki"
+    },
+    "run_list_id": "RL-nordic-girl-K-girl-o2-bedspread",
+    "step": "o2-bedspread",
+    "sku": "CJYD2786250",
+    "layer": "layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+    "shadow": "shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.877,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 74,
+      "torn": 7,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 233433,
+    "alpha_255_px": 204464,
+    "shadow_px": 103330,
+    "bbox_px": [
+     626,
+     886,
+     1439,
+     1511
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 276,
+     "median_residual_px": 0.8,
+     "unchanged_share": 0.8886,
+     "affine": [
+      [
+       0.99934,
+       -0.00047,
+       0.38837
+      ],
+      [
+       5e-05,
+       0.99074,
+       5.97043
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-girl-K-girl-o2-bedspread.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
    }
   ],
   "cushions": [
@@ -386,6 +445,69 @@
     },
     "default": false
    }
+  ],
+  "toy-basket": [
+   {
+    "slot": "toy-basket",
+    "product": "basket-zendrop-seagrass-belly-38x34",
+    "card": "data/products/basket/basket-zendrop-seagrass-belly-38x34.json",
+    "option": null,
+    "run_list_id": "RL-nordic-girl-K-girl-o2-toy-basket",
+    "step": "o2-toy-basket",
+    "sku": "1775329665785880587",
+    "layer": "layers/K-girl/toy-basket/basket-zendrop-seagrass-belly-38x34.png",
+    "shadow": "shadows/K-girl/toy-basket/basket-zendrop-seagrass-belly-38x34.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.597,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.592,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 250,
+      "torn": 4,
+      "note": true,
+      "ok": false
+     },
+     "ok": false
+    },
+    "alpha_px": 112340,
+    "alpha_255_px": 104347,
+    "shadow_px": 59151,
+    "bbox_px": [
+     1348,
+     1079,
+     1746,
+     1465
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 479,
+     "median_residual_px": 0.658,
+     "unchanged_share": 0.9063,
+     "affine": [
+      [
+       1.00049,
+       -0.00036,
+       -0.22119
+      ],
+      [
+       0.00011,
+       0.99223,
+       4.49018
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-girl-K-girl-o2-toy-basket.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
   ]
  },
  "missing": [
@@ -394,12 +516,6 @@
    "slot": "wall-sconce",
    "kind": "default",
    "why": "RL-nordic-girl-K-girl-d-wall-sconce waits on the Seedream still RL-still-nordic-boy-studio-still-wall-sconce-1"
-  },
-  {
-   "id": "RL-nordic-girl-K-girl-o2-bedspread",
-   "slot": "bedspread",
-   "kind": "option",
-   "why": "waits on the default of its slot or on its still"
   },
   {
    "id": "RL-nordic-girl-K-girl-o2-bookshelf",
@@ -412,6 +528,24 @@
    "slot": "wall-sconce",
    "kind": "option",
    "why": "waits on the default of its slot or on its still"
+  },
+  {
+   "id": "RL-nordic-girl-K-girl-o3-bedding",
+   "slot": "bedding",
+   "kind": "option",
+   "why": "RL-nordic-girl-K-girl-o3-bedding needs --approval FB150"
+  },
+  {
+   "id": "RL-nordic-girl-K-girl-o3-bedspread",
+   "slot": "bedspread",
+   "kind": "option",
+   "why": "RL-nordic-girl-K-girl-o3-bedspread needs --approval FB150"
+  },
+  {
+   "id": "RL-nordic-girl-K-girl-o3-roman-blind",
+   "slot": "roman-blind",
+   "kind": "option",
+   "why": "RL-nordic-girl-K-girl-o3-roman-blind needs --approval FB150"
   },
   {
    "id": "RL-nordic-girl-K-girl-f-cushions",

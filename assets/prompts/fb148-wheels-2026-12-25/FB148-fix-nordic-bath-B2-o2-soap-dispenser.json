@@ -1,0 +1,57 @@
+{
+ "id": "FB148-fix-nordic-bath-B2-o2-soap-dispenser",
+ "run_list_id": "RL-fix-nordic-bath-B2-o2-soap-dispenser",
+ "take": 1,
+ "style": "nordic",
+ "room": "bath",
+ "frame": "B2",
+ "kind": "option",
+ "slot": "soap-dispenser",
+ "product": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the soap dispenser in ceramic (warm tone) with one Ribbed Sand Ceramic Soap Dispenser, 7.5 x 16.5 cm, 350 ml (warm tone) from image 2: 7.5 cm wide and 16.5 cm tall, about 2.2 times as tall as it is wide, ceramic, sand-speckled matte stoneware-look glaze with fine vertical ribs, matte black plastic pump, warm tone, #D3BC90. Same spot and same height as the soap dispenser in ceramic, true to its card size, about 1.32 times the height of the old one; from its lowest to its highest point it is about 27% of the height of image 1: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the surface it stands on; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. Where the old object was and the new one is not, the surface it stands on continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Only the soap dispenser changes; the cup and the vase beside it stay exactly as they are.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/nordic-bath-B2/o2-soap-dispenser/crop.png",
+   "sha256": "abfcb36d6911aa5ac45b3b80c785197a79518645b08c9fd0ea124d1c1277ed4f"
+  },
+  {
+   "path": "assets/renders/wheel-studio/warm-modern/dining/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png",
+   "sha256": "d4e0e376c32df768460f560b0d8f560998043ab4be315f32fbbec8981cd42081"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-soap-dispenser",
+ "crop_px": [
+  1615,
+  632,
+  2515,
+  1138
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 407,
+  "median_residual_px": 0.294,
+  "unchanged_share": 0.8925,
+  "affine": [
+   [
+    1.0002,
+    0.00032,
+    -0.15146
+   ],
+   [
+    -0.00013,
+    0.99205,
+    2.03717
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/nordic-bath-B2/o2-soap-dispenser/raw.jpg"
+}

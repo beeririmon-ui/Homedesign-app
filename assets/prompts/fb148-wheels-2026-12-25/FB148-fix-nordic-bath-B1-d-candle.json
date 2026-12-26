@@ -1,0 +1,59 @@
+{
+ "id": "FB148-fix-nordic-bath-B1-d-candle",
+ "run_list_id": "RL-fix-nordic-bath-B1-d-candle",
+ "take": 1,
+ "style": "nordic",
+ "room": "bath",
+ "frame": "B1",
+ "kind": "default",
+ "slot": "candle",
+ "product": "candle-cj-matte-footed-ceramic-cup-12",
+ "option": {
+  "color": "beige"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it, and add no window, door or opening. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one candle in ceramic, the product in image 2: 11.7 cm wide and 7.4 cm tall, about 1.6 times as wide as it is tall, ceramic, full matte glaze, smooth matte bowl on a short foot ring, beige (#D9CBB3). It stands on the stone ledge above the toilet, left of the reed diffuser, in the middle of the ledge.\nTrue size: from its lowest to its highest point it is about 8% of the height of image 1; draw it exactly that size, not larger and not smaller. \nLit only by the light already in image 1 (soft daylight from the window on the left); no new light source and no sun patch that is not already there. Its contact shadow and any cast shadow fall to the right and slightly toward the camera, away from the window on the left, the same way as the shadows of the furniture already in image 1; soft edges, no hard black shadow.\nNo glow, light rim or pale outline around the product, and no rectangular patch, box edge or seam anywhere: the surface around it continues exactly as before. No lettering, logo, label or brand name anywhere. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the furniture, the colours and the light. Full frame: keep the whole of image 1 unchanged except this candle.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/nordic-bath-B1/d-candle/crop.png",
+   "sha256": "24226baf4f14e3e5c65c3afb19de026959eff6e0d12fb23e0bd716fa6fbd2545"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-qa-bowl.png",
+   "sha256": "72d65a3af7e49e00f2a5b37849cd5fbddc6b0102518bf7e8d90342edb472ac38"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-candle",
+ "crop_px": [
+  358,
+  551,
+  1258,
+  1057
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 88,
+  "median_residual_px": 0.255,
+  "unchanged_share": 0.9665,
+  "affine": [
+   [
+    0.99993,
+    0.00021,
+    -0.0349
+   ],
+   [
+    -0.00013,
+    0.9929,
+    1.79051
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/nordic-bath-B1/d-candle/raw.jpg"
+}

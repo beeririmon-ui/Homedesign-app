@@ -1,0 +1,57 @@
+{
+ "id": "FB148-nordic-master-MB1-o2-bench-throw",
+ "run_list_id": "RL-nordic-master-MB1-o2-bench-throw",
+ "take": 1,
+ "style": "nordic",
+ "room": "master",
+ "frame": "MB1",
+ "kind": "option",
+ "slot": "bench-throw",
+ "product": "bench-throw-aliexpress-muslin-6-layer-light-gray-130x150-556353",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the sofa cover in cotton (warm tone) with one bench throw in 100% cotton (neutral tone) from image 2: 130 x 150 cm (a flat textile), 100% Cotton, neutral tone, #BEBDB9. Same spot and same height as the sofa cover in cotton, true to its card size, about 0.01 times the height of the old one: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the bench seat; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands, the bench) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered; where the bedding meets the bed frame, the frame stays in front: the footboard and the rails are never covered, lowered or redrawn. Where the old object was and the new one is not, the bench seat continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it is laid loosely over one end of the bench, with natural folds and one corner hanging.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/nordic-master-MB1/o2-bench-throw/crop.png",
+   "sha256": "8f098a0f4a956a0455977b387b05f57869202b5191f7774f6b5d090dc5354cce"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-nordic-master-studio-still-bench-throw-3.png",
+   "sha256": "a41f6bf01eb7909984b5a8ccdb5af523517d1381e6e2da503676b22cf49582f1"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-bench-throw",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 466,
+  "median_residual_px": 0.813,
+  "unchanged_share": 0.8081,
+  "affine": [
+   [
+    0.99923,
+    0.00054,
+    -0.25359
+   ],
+   [
+    -5e-05,
+    0.99102,
+    6.01819
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/nordic-master-MB1/o2-bench-throw/raw.jpg"
+}

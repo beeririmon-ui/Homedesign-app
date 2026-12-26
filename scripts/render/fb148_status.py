@@ -83,7 +83,7 @@ def left():
                   '| חדר | עמדה | תפקיד | כרטיס | מה צריך | למה | סכום |', '| --- | --- | --- | --- | --- | --- | --- |'] + det_
 
 
-for st, rm in F.ROOMS:
+for st, rm in F.ROOMS + F.MORE:
     fs = sorted(glob.glob(os.path.join(F.REPO, f'assets/renders/fb148-2026-12-25/{st}-{rm}/manifest-wheels-fb148-*.json')))
     if not fs:
         o.append(f'| {st} {rm} | | | | עוד לא רץ | |')

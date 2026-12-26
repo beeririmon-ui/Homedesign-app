@@ -1,0 +1,57 @@
+{
+ "id": "FB148-fix-nordic-bath-B2-d-vanity-vase",
+ "run_list_id": "RL-fix-nordic-bath-B2-d-vanity-vase",
+ "take": 1,
+ "style": "nordic",
+ "room": "bath",
+ "frame": "B2",
+ "kind": "default",
+ "slot": "vanity-vase",
+ "product": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it, and add no window, door or opening. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one vanity vase in ceramic with a fine sand-textured matte glaze, the product in image 2: 7.6 cm wide and 12.8 cm tall, about 1.7 times as tall as it is wide, ceramic with a fine sand-textured matte glaze, fine sandy speckle, matte, warm tone (#D9C8AE). It stands alone on the stone top of the oak washstand, to the right of the basin, just to the RIGHT of the soap bottle, near the right end of the top, and nothing is taken away.\nTrue size: from its lowest to its highest point it is about 21% of the height of image 1; draw it exactly that size, not larger and not smaller. \nLit only by the light already in image 1 (soft daylight from the window on the left); no new light source and no sun patch that is not already there. Its contact shadow and any cast shadow fall to the right and slightly toward the camera, away from the window on the left, the same way as the shadows of the furniture already in image 1; soft edges, no hard black shadow.\nNo glow, light rim or pale outline around the product, and no rectangular patch, box edge or seam anywhere: the surface around it continues exactly as before. No lettering, logo, label or brand name anywhere. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the furniture, the colours and the light. Only this one object changes; the soap dispenser and the other object stay exactly as they are.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/nordic-bath-B2/d-vanity-vase/crop.png",
+   "sha256": "48b0f68ac2db6e05ac1146c88124187637493418d7665d69f8ec0abeb916fbe8"
+  },
+  {
+   "path": "assets/renders/wheel-studio/warm-modern/bath/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png",
+   "sha256": "1598b7c5caed5b6963f0249b00f55b79925844f9bad135fd8f892023971d8ada"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-vanity-vase",
+ "crop_px": [
+  1615,
+  631,
+  2515,
+  1137
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 420,
+  "median_residual_px": 0.276,
+  "unchanged_share": 0.902,
+  "affine": [
+   [
+    1.00005,
+    -4e-05,
+    -0.00824
+   ],
+   [
+    0.00014,
+    0.99231,
+    1.87407
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/nordic-bath-B2/d-vanity-vase/raw.jpg"
+}

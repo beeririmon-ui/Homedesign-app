@@ -647,7 +647,7 @@ def main(argv=None):
         return run(a)
     if a.cmd == 'runlist':
         if a.live:
-            if a.approval != 'FB148' or a.cap_usd <= 0:
+            if a.approval not in ('FB148', 'FB150') or a.cap_usd <= 0:
                 print('refused: runlist is a dry run only (FB132: preparation is not an approval to spend); the one exception is '
                       '--approval FB148 with --cap-usd (fb148_run.py: the 13 ready rooms only)')
                 return 2
