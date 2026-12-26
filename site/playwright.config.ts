@@ -26,7 +26,7 @@ export default defineConfig({
     {
       name: 'e2e',
       testMatch:
-        /(flow|perf|swap-diff|hotspots|options|test-page|story|system|public-scan|house|wheel|lines|encoding|your-room|operations|copy-seo|mock1|mock2|mock3|mock4|mock5|mock6|mock7|mock8|mock9|mock10|mock11|mock12|mock13|mock22|mock23|mock24|mock25|mock26|mock27|mock28|mock31|mock33|mock34|mock35|mock36|mock37|mock43|mock45|mock48|mock49|mock53|mock55|mock57|pdp|fb56|\/s16|\/s18|\/s19|\/s20|\/s21|\/s22|\/s23)\.spec\.ts/,
+        /(flow|perf|swap-diff|hotspots|options|test-page|story|system|public-scan|house|wheel|lines|encoding|your-room|operations|copy-seo|mock1|mock2|mock3|mock4|mock5|mock6|mock7|mock8|mock9|mock10|mock11|mock12|mock13|mock22|mock23|mock24|mock25|mock26|mock27|mock28|mock31|mock33|mock34|mock35|mock36|mock37|mock43|mock45|mock48|mock49|mock53|mock55|mock57|mock59|pdp|fb56|\/s16|\/s18|\/s19|\/s20|\/s21|\/s22|\/s23)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], launchOptions },
     },
     { name: 'a11y', testMatch: /a11y\.spec\.ts/, use: { ...devices['Desktop Chrome'], launchOptions } },

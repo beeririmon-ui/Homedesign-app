@@ -63,7 +63,9 @@ import {
   type FullVariant,
   type PublicOptions,
 } from '@hd/shared';
+import { SAFETY_REASONS, slotHold } from '@hd/shared/sale-hold';
 import { REPO, GENERATED, repoPath, sitePath } from './lib/paths';
+import { readTourPlaces, safetyHolds } from './lib/tour-safety';
 import { composedNameHe, materialsHe, textureClaimSources } from './lib/hebrew';
 import { loadLeadRecords } from './lib/leads';
 import { cachedFreight } from './lib/freight-cache';
@@ -626,6 +628,8 @@ const mirrorOf = (card: ProductCard): string | null => {
  * products, the rugs) are sold nowhere: no product page in any build, so no way to one (a tour's link, "עוד בעמדה הזו",
  * the room tool) shows a price the tour says is not on sale. A card held as a copy's original holds the copy too.
  */
+/** MOCK59: the tour's safety rule (a toy, a Roman blind, a lamp without CE it holds): the product keeps its page and is not sold */
+const tourSafety = safetyHolds(readTourPlaces(), (id) => cards.find((c) => c.card.id === id)?.card.safety?.ce === true);
 const tourHolds = (readJson(sitePath('tools/tour/holds.json')) as { cards: Record<string, { state: string; decision: string }> }).cards;
 function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slot, fillerNames: string[]): FullProduct | HiddenProduct {
   const held = tourHolds[card.id] ?? (mirrorOf(card) ? tourHolds[mirrorOf(card)!] : undefined);
@@ -801,16 +805,19 @@ function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slo
   // shown "המלאי אינו זמין כעת" with the waiting list (PRE1); the stored price stays. A slot on hold (AU2, R6Q2) too.
   const highest = highestComparableIls(econ);
   const hold = onHold.get(`${roomId}/${slot.id}`);
-  const [availability, availabilityNote]: [Availability, string | null] = hold
-    ? [{ status: 'unavailable', reason: 'slot-on-hold' }, `העמדה בהמתנה (${hold.decision}): ${hold.note_he}`]
-    : ship.express_only
-      ? [{ status: 'unavailable', reason: 'nl2-express-only' }, 'הספק שולח רק באקספרס; לא נמכר עד שיש מקור זול יותר (NL2)']
-      : highest !== null && noLoss > ilsToAgorot(highest) * 2
-        ? [
-            { status: 'unavailable', reason: 'nl2-above-market' },
-            `המחיר שלא מפסיד (₪${noLoss / 100}) גבוה מפי 2 מההשוואה הגבוהה בישראל (₪${highest}); לא נמכר עד שיש מקור זול יותר (NL2)`,
-          ]
-        : [{ status: 'available', reason: null }, null];
+  const unsafe = slotHold(slot.id) ?? tourSafety.holds.get(card.id) ?? null;
+  const [availability, availabilityNote]: [Availability, string | null] = unsafe
+    ? [{ status: 'unavailable', reason: unsafe.reason }, unsafe.why_he]
+    : hold
+      ? [{ status: 'unavailable', reason: 'slot-on-hold' }, `העמדה בהמתנה (${hold.decision}): ${hold.note_he}`]
+      : ship.express_only
+        ? [{ status: 'unavailable', reason: 'nl2-express-only' }, 'הספק שולח רק באקספרס; לא נמכר עד שיש מקור זול יותר (NL2)']
+        : highest !== null && noLoss > ilsToAgorot(highest) * 2
+          ? [
+              { status: 'unavailable', reason: 'nl2-above-market' },
+              `המחיר שלא מפסיד (₪${noLoss / 100}) גבוה מפי 2 מההשוואה הגבוהה בישראל (₪${highest}); לא נמכר עד שיש מקור זול יותר (NL2)`,
+            ]
+          : [{ status: 'available', reason: null }, null];
   return {
     id: card.id,
     room: roomId,
@@ -1167,7 +1174,7 @@ console.log(
     `  shipping line source: ${['manual', 'cj', 'zendrop', 'aliexpress', 'card', 'cache', 'leads'].map((k) => `${k} ${fullProducts.filter((p) => p.shipping_source === k).length}`).join(', ')} (no default figure)`,
     `  price source: ${['owner', 'studio', 'initial-card', 'initial-leads'].map((k) => `${k} ${fullProducts.filter((p) => p.price_source === k).length}`).join(', ')}`,
     `  no-loss floor (SITE1): ${flooredVariants} option prices and ${flooredUnits} single-piece prices raised to their own no-loss price; studio prices that lose on the site's reading: ${studioLosing.length}${studioLosing.length ? ' · ' + studioLosing.map((x) => `${x.variant_id} ₪${x.price_agorot / 100} < ₪${x.no_loss_agorot / 100}`).join('; ') : ''}`,
-    `  not sold (PRE1): ${['nl2-above-market', 'nl2-express-only', 'slot-on-hold'].map((k) => `${k} ${fullProducts.filter((p) => p.availability.reason === k).length}`).join(', ')}; slots on hold: ${[...onHold.keys()].join(', ') || 'none'}`,
+    `  not sold (PRE1): ${['nl2-above-market', 'nl2-express-only', 'slot-on-hold', ...SAFETY_REASONS].map((k) => `${k} ${fullProducts.filter((p) => p.availability.reason === k).length}`).join(', ')}; slots on hold: ${[...onHold.keys()].join(', ') || 'none'}`,
     `  economics defaults used: ${defaults_used.length ? defaults_used.join(', ') : 'none'}`,
     `  supplier images (FR-I): ${fullProducts.filter((p) => p.supplier_image.url).length} with a url · usage rights ${['confirmed', 'unclear', 'none']
       .map((r) => `${r} ${fullProducts.filter((p) => p.supplier_image.usage_rights === r).length}`)

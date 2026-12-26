@@ -1,4 +1,5 @@
 /** D1 queries shared by the routes. Prepared statements only; never string-built SQL with input. */
+import { slotHold } from '@hd/shared/sale-hold';
 import type { Cart, CartLine, Pack } from '@hd/shared';
 import { lineBaseFor } from '@hd/shared/lines';
 import { setPartsOf } from '@hd/shared/set-parts';
@@ -64,7 +65,7 @@ export async function readCart(db: D1Database, id: string, opts: { prune?: boole
               v.option_label_he AS option_he, COALESCE(v.sell_qty, p.sell_qty) AS sell_qty, v.sell_qty AS sku_sell_qty, v.set_skus_json,
               ${VARIANT_PRICE_SQL},
               CASE WHEN v.id IS NOT NULL AND v.active = 1 AND v.set_part = 0 AND v.set_incomplete IS NULL AND p.visible = 1
-                        AND p.retail_agorot IS NOT NULL AND p.availability = 'available' THEN 1 ELSE 0 END AS sold
+                        AND p.retail_agorot IS NOT NULL AND p.availability = 'available' THEN 1 ELSE 0 END AS sold, p.slot_id
        FROM cart_items ci
        LEFT JOIN product_variants v ON v.id = ci.variant_id
        LEFT JOIN products p ON p.id = v.product_id
@@ -72,14 +73,15 @@ export async function readCart(db: D1Database, id: string, opts: { prune?: boole
        ORDER BY ci.added_at, ci.rowid`,
     )
     .bind(id)
-    .all<LineRow & { sold: number }>();
+    .all<LineRow & { sold: number; slot_id: string | null }>();
   const lines: CartLine[] = [];
   const dead: { variant_id: string; pack: Pack }[] = [];
   for (const r of results) {
     const unit = r.pack === 'unit';
     const price = unit ? r.unit_retail_agorot : r.retail_agorot;
     // a single-piece line whose product no longer has a unit option is dropped, like an unavailable product
-    if (!r.sold || price === null) {
+    // MOCK59: the safety rule by the thing itself too (a toy, a Roman blind), whatever an older seed says of it
+    if (!r.sold || price === null || slotHold(r.slot_id ?? '')) {
       dead.push({ variant_id: r.variant_id, pack: r.pack });
       continue;
     }
@@ -129,12 +131,19 @@ export async function setCartItem(db: D1Database, cartId: string, variantId: str
   } else {
     const row = await db
       .prepare(
-        `SELECT ${VARIANT_PRICE_SQL}, v.set_part, v.set_incomplete, COALESCE(v.sell_qty, p.sell_qty) AS sell_qty FROM product_variants v JOIN products p ON p.id = v.product_id
+        `SELECT ${VARIANT_PRICE_SQL}, v.set_part, v.set_incomplete, COALESCE(v.sell_qty, p.sell_qty) AS sell_qty, p.slot_id FROM product_variants v JOIN products p ON p.id = v.product_id
          WHERE v.id = ? AND v.active = 1 AND p.visible = 1 AND p.retail_agorot IS NOT NULL AND p.availability = 'available'`,
       )
       .bind(variantId)
-      .first<{ retail_agorot: number; unit_retail_agorot: number | null; set_part: number; set_incomplete: string | null; sell_qty: number }>();
-    if (!row) throw new HttpError(404, 'variant_not_found', 'המוצר לא זמין.');
+      .first<{
+        retail_agorot: number;
+        unit_retail_agorot: number | null;
+        set_part: number;
+        set_incomplete: string | null;
+        sell_qty: number;
+        slot_id: string | null;
+      }>();
+    if (!row || slotHold(row.slot_id ?? '')) throw new HttpError(404, 'variant_not_found', 'המוצר לא זמין.');
     // ת9: a part of a set of distinct SKUs (one print of a triptych) is not sold on its own
     if (row.set_part === 1) throw new HttpError(422, 'set_part', 'הפריט הזה נמכר רק כחלק מהסט.');
     // S12 (S11 question 2): a set whose card does not name the SKUs of its parts is not sold: never N × one of them

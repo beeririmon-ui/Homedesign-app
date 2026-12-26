@@ -25,6 +25,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { safetyHold } from '@hd/shared/sale-hold';
 import { REPO, repoPath, sitePath } from './lib/paths';
 import { passed } from './lib/layer-gate';
 
@@ -153,8 +154,6 @@ const KIND: Record<string, [kind: 'floor' | 'wall' | 'surface' | 'hang', height:
   'desk-candle': ['surface', 0.75, 'נר על השולחן'],
   'chair-throw': ['surface', 0.8],
 };
-const TOYS = new Set(['toy-cars', 'soft-toy', 'doll', 'doll-pram', 'toys']);
-const LAMPS = new Set(['wall-sconce', 'vanity-sconces', 'picture-lights', 'pendant', 'table-lamp', 'desk-lamp', 'ceiling-lights', 'ceiling-light']);
 const KIDS = new Set(['boy', 'girl']);
 
 // ---------- the cards ----------
@@ -400,23 +399,14 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
         (() => {
           throw new Error(`${mf}: no kind for ${s.slot}`);
         })();
-      const noCe = LAMPS.has(s.slot) && s.items.some((x) => x.card && cardOf(x.card).safety?.ce !== true);
+      // the safety rule is the shop's too (shared/src/sale-hold.ts)
+      const held = safetyHold(s.slot, !s.items.some((x) => x.card && cardOf(x.card).safety?.ce !== true), KIDS.has(m.room));
       return {
         card,
         kind,
         ...(name ? { name_he: name } : {}),
         depth_m: depth(m.frame, s.slot, s.items[0]!.bbox, m.canvas),
-        ...(!card
-          ? { sale: 'soon', sale_he: 'כמו בחדר, בקרוב' }
-          : TOYS.has(s.slot)
-            ? { sale: 'notify', sale_he: 'ממתין לתקן EN 71', sale_why_he: 'צעצוע נמכר רק אחרי דוח בדיקה לתקן הבטיחות לצעצועים (EN 71).' }
-            : s.slot === 'roman-blind'
-              ? { sale: 'blocked', sale_he: 'לא במכירה', sale_why_he: 'הווילון מוצג בחדר בלבד: עוד אין אישור בכתב שהמנגנון שלו בלי חבל (תקן EN 13120).' }
-              : noCe
-                ? KIDS.has(m.room)
-                  ? { sale: 'blocked', sale_he: 'לא במכירה לחדר ילדים', sale_why_he: 'למנורה אין סימון CE מוצהר, ולכן היא לא נמכרת לחדר ילדים.' }
-                  : { sale: 'blocked', sale_he: 'לא במכירה', sale_why_he: 'למנורה אין סימון CE מוצהר, ולכן היא לא נמכרת.' }
-                : {}),
+        ...(!card ? { sale: 'soon', sale_he: 'כמו בחדר, בקרוב' } : held ? { sale: held.state, sale_he: held.label_he, sale_why_he: held.why_he } : {}),
       };
     };
     const up = `${plate}`;

@@ -33,6 +33,7 @@ import { NoPic, Price, ProductThumb, productPic } from '../components/Media';
 import type { VariantWheel as WheelComponent } from '../components/VariantWheel';
 import { Waitlist } from '../components/Waitlist';
 import { DIM, REVEAL_MS } from '../components/ring-wheel';
+import { dimsShown, type DimBox } from './dims';
 import { outside, wheelCard, type Outside } from './pictures';
 import {
   FRAMES,
@@ -692,6 +693,7 @@ export function TourPage() {
   /** a phone, upright or on its side: no labels over the room, and a ring of 32 px at most (tour.css: the same query) */
   const narrow = useRef(typeof matchMedia === 'function' ? matchMedia('(max-width: 700px), (max-height: 500px)') : null);
   const dimEls = useRef(new Map<string, HTMLSpanElement>());
+  const dimW = useRef(new Map<string, number>());
   const title = useRef<HTMLHeadingElement>(null);
   /** MOCK4: the arrival's walk, its labels, and the rest on HC for reduced motion */
   const video = useRef<HTMLVideoElement>(null);
@@ -1164,6 +1166,7 @@ export function TourPage() {
       if (hcImg.current) hcImg.current.style.objectPosition = rv.style.objectPosition;
     }
     lift.current = null;
+    const dims: DimBox[] = [];
     for (const s of tour.slots) {
       s.anchors.forEach(([u, v], i) => {
         const p = frameToScreen(u, v, cam, vp, tour.aspect);
@@ -1189,10 +1192,24 @@ export function TourPage() {
         const b = optionOf(s, live.current.sel).box;
         const a = frameToScreen(b[0], b[3], cam, vp, tour.aspect);
         const z = frameToScreen(b[1], b[3], cam, vp, tour.aspect);
-        dim.style.transform = `translate(${a.x.toFixed(1)}px, ${Math.min(vp.h - 30, a.y + 6).toFixed(1)}px)`;
-        dim.style.width = `${Math.max(0, z.x - a.x).toFixed(1)}px`;
+        const y = Math.min(vp.h - 30, a.y + 6);
+        const w = Math.max(0, z.x - a.x);
+        dim.style.transform = `translate(${a.x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+        dim.style.width = `${w.toFixed(1)}px`;
+        const text = dim.textContent ?? '';
+        // the label's width is read once a text, never on every frame of a move
+        let label = dimW.current.get(text);
+        if (!label) {
+          label = (dim.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0;
+          if (label) dimW.current.set(text, label);
+          else label = text.length * 7 + 16;
+        }
+        // a line whose foot is under the window's edge is at the edge: it is not where its product is
+        dims.push({ id: s.id, x: a.x, y: a.y + 6 > vp.h ? -1 : y, w, label, hero: s.hero, area: (b[1] - b[0]) * (b[3] - b[2]) });
       }
     }
+    const on = dimsShown(dims, vp);
+    for (const d of dims) dimEls.current.get(d.id)!.style.visibility = on.has(d.id) ? 'visible' : 'hidden';
   }
   /**
    * MOCK55 (the designer's change 5): where a product's label goes, from its mark's centre (CSS px): centred on the

@@ -3,6 +3,7 @@
  * Same contract as api/http.ts; prices come from the bundled catalog, state lives in localStorage
  * (wrapped in try/catch: storage can be unavailable), and payment is simulated by /mock-pay.
  */
+import { holdOfReason } from '@hd/shared/sale-hold';
 import type { Cart, CheckoutRequest, OrderView, Pack, WaitlistRequest } from '@hd/shared';
 import { ORDER_STATUS_HE, type OrderStatus } from '@hd/shared/constants';
 import { lineBaseFor, lineName } from '@hd/shared/lines';
@@ -144,7 +145,8 @@ function ownerView(c: MockCart): OwnerCart {
 function verified(variant_id: string, pack: Pack): number {
   const p = variantIndex.get(variant_id);
   if (!p) throw new ApiError(404, 'variant_not_found', 'המוצר הזה לא נמצא בקטלוג.');
-  if (p.availability.status !== 'available') throw new ApiError(409, 'not_for_sale', 'המוצר הזה לא זמין כרגע להזמנה.');
+  if (p.availability.status !== 'available')
+    throw new ApiError(409, 'not_for_sale', holdOfReason(p.availability.reason)?.why_he ?? 'המוצר הזה לא זמין כרגע להזמנה.');
   const v = variantView(p, variant_id);
   if (!v || !v.available) throw new ApiError(409, 'option_unavailable', 'האפשרות שבחרתם אזלה אצל הספק. אפשר לבחור אפשרות אחרת.');
   if (pack === 'unit' && (!p.pack || v.unit_price_agorot === null)) throw new ApiError(422, 'pack_unavailable', 'המוצר הזה נמכר רק כסט.');

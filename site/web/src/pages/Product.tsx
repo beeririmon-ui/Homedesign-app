@@ -1,3 +1,4 @@
+import { holdOfReason } from '@hd/shared/sale-hold';
 import { IconCheckDrawn, IconMinus, IconPlus } from '../components/Icons';
 import { shopPath } from '@hd/shared/product-url';
 import { setPieces } from '@hd/shared/set-parts';
@@ -118,6 +119,7 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
   const size = po && sku ? skuSize(po, sku) : null;
   const kind = fitKind(p);
   const pieces = piecesPerUnit(po, sku, p.name_he);
+  const held = holdOfReason(p.availability.reason);
   const buyable = !SHARE && p.availability.status === 'available' && v.available;
   // §9.1, the phone: the paper band with "הוספה לסל" appears once the page's own button has left the screen
   const buy = useRef<HTMLDivElement>(null);
@@ -235,8 +237,15 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
             ) : null}
           </div>
           <div class="price-row" aria-live="polite">
-            <Price class="price-big" agorot={price} provisional={v.price_provisional && !estimated} />
-            {estimated ? <span class="small">מחיר משוער</span> : null}
+            {/* MOCK59: a product the safety rule holds says that in the price's place, as the tour does */}
+            {held ? (
+              <span class="price-held" data-held={held.reason}>
+                {held.label_he}
+              </span>
+            ) : (
+              <Price class="price-big" agorot={price} provisional={v.price_provisional && !estimated} />
+            )}
+            {estimated && !held ? <span class="small">מחיר משוער</span> : null}
             {p.pack ? <span class="small">{packLabelHe(pack, p.pack.set_qty)}</span> : null}
             {/* MOCK34 (FB95): a SKU sold in its own units, a pair of the same colour */}
             {v.sale_qty ? (
@@ -244,13 +253,13 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
                 {saleQtyLabelHe(v.sale_qty)}
               </span>
             ) : null}
-            {p.compare_at_agorot && pack === 'set' && v.in_room ? (
+            {!held && p.compare_at_agorot && pack === 'set' && v.in_room ? (
               <span class="price-old">
                 <span class="sr-only">מחיר קודם: </span>
                 <Price agorot={p.compare_at_agorot} />
               </span>
             ) : null}
-            <span class="small muted">כולל מע״מ</span>
+            {held ? null : <span class="small muted">כולל מע״מ</span>}
           </div>
           <p class="lede">{p.description_he}</p>
           {/* MOCK35: a set of different pieces (the plate wall): "סט של 7" and what is in it */}
@@ -299,7 +308,7 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
                         )}
                         <span class="detail">
                           {[knownValues(op.materials_he)[0], op.id === p.id ? 'הדף הזה' : null].filter(Boolean).join(' · ')} ·{' '}
-                          <Price agorot={op.price_agorot} />
+                          {holdOfReason(op.availability.reason)?.label_he ?? <Price agorot={op.price_agorot} />}
                         </span>
                       </span>
                     ) : (
@@ -361,7 +370,7 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
               ))}
             </ul>
           ) : null}
-          {SHARE ? (
+          {SHARE && !held ? (
             // MOCK13 (FB34): the share build's shop is closed; the price is shown, and where the cart would be, this
             <div class="buy-row">
               <p class="shop-soon">{SHOP_SOON_HE}</p>
@@ -370,7 +379,7 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
           ) : p.availability.status !== 'available' ? (
             // PRE1 (NL2, AU2, R6Q2): no cart button; the reason in the customer's words and the waiting list
             <div class="buy-row">
-              <Waitlist product_id={p.id} id={`wl-${p.id}`} />
+              <Waitlist product_id={p.id} id={`wl-${p.id}`} status={held?.why_he} />
               {toRoom}
             </div>
           ) : (

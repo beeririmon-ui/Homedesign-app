@@ -149,7 +149,8 @@ export function headFor(route: Route): Head {
         material: p.materials_he.join(', ') || undefined,
       };
       // No offer markup while the price is provisional: search engines must never index a price we do not sell at.
-      if (!p.price_provisional) {
+      // MOCK59: nor for a product that is not sold now.
+      if (!p.price_provisional && p.availability.status === 'available') {
         // supplier options (2026-10-11): one offer range over the options sold at a final price
         const sold = optionsOf(p)?.skus.filter((s) => s.available && !s.price_provisional) ?? [];
         const prices = sold.map((s) => s.price_agorot);

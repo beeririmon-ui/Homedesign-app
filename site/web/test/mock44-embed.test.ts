@@ -80,21 +80,18 @@ const DRAFT = [
   // MOCK57 (FB148): no price in data/economics yet
   'table-lamp-aliexpress-solid-wood-table-lamp-045552',
   'ledge-planter-aliexpress-terracotta-rim-pot-4pk-14x12',
-  'bookends-aliexpress-bamboo-bookends-897382',
+  // MOCK59: six of MOCK57's and MOCK58's are priced (data/economics); the rest wait: a draft card, no shipping, one
+  // piece or a pair, or a price far above the market (the owner's)
   // MOCK58: no price yet, or a draft card; the reed roll is priced in shekels (an Israeli shop's), the candle held (FB59)
   'gallery-stool-aliexpress-round-solid-wood-stool-875719',
   'bench-cushion-aliexpress-piped-bench-pad-110x40',
-  'wall-hooks-aliexpress-black-rail-5-tri-hooks-40',
   'candle-holder-aliexpress-retro-black-iron-taper-holder-943321',
   'curtains-aliexpress-1pc-japanese-folk-wabi-212463',
   'curtains-decorel-bamboo-roll-pecan',
   'planter-aliexpress-nordic-style-natural-seagrass-839727',
   'shelf-boxes-aliexpress-hyacinth-lidded-28x21x14',
-  'shelf-vase-left-cj-rustic-pottery-20x31',
   'bookends-cj-stepped-arch-wood-18',
-  'shelf-vase-cj-ink-brushed-pottery-19x30',
-  'shelf-boxes-aliexpress-cream-lidded-box-30x20x14',
-  'chair-throw-aliexpress-dark-grey-waffle-100x150',
+  // MOCK59: the picture holds one crate and the slot sells a pair: its words first, then its price
   'shelf-boxes-aliexpress-wood-crate-29x20x13',
   'nightstand-objects-foxhome-hiba-ceramic-candle-500g-cream',
 ];

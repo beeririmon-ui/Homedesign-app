@@ -17,6 +17,7 @@ import { HttpError, nowIso } from './http';
 import { createCart, readCart, VARIANT_PRICE_SQL } from './store';
 import type { Owner } from './identity';
 import { randomToken } from '@hd/shared';
+import { holdOfReason, slotHold } from '@hd/shared/sale-hold';
 
 export const STOCK_FRESH_HOURS = 24;
 export const MAX_LINE_QTY = 20;
@@ -31,6 +32,7 @@ type VariantRow = {
   set_incomplete: string | null;
   fulfillment_source: string;
   stock_qty: number | null;
+  slot_id: string | null;
   visible: number;
   availability: string;
   availability_reason: string | null;
@@ -44,7 +46,7 @@ async function variantRow(db: D1Database, variantId: string): Promise<VariantRow
   return db
     .prepare(
       `SELECT v.id AS variant_id, p.id AS product_id, v.active, v.set_part, v.set_incomplete, v.fulfillment_source, v.stock_qty,
-              p.visible, p.availability, p.availability_reason, p.retail_agorot AS product_retail,
+              p.slot_id, p.visible, p.availability, p.availability_reason, p.retail_agorot AS product_retail,
               COALESCE(v.sell_qty, p.sell_qty) AS sell_qty, ${VARIANT_PRICE_SQL}
        FROM product_variants v JOIN products p ON p.id = v.product_id WHERE v.id = ?`,
     )
@@ -66,6 +68,10 @@ function stockAllows(v: Pick<VariantRow, 'fulfillment_source' | 'stock_qty' | 's
 /** step 1–2 of the verification: the variant is sold; returns its price for this pack */
 export function sellable(v: VariantRow | null, pack: Pack): number {
   if (!v) throw new HttpError(404, 'variant_not_found', 'המוצר הזה לא נמצא בקטלוג.');
+  // MOCK59: the safety rule by the thing itself (a toy, a Roman blind), whatever an older seed says of it, and in its
+  // own words: a toy waiting for EN 71 is not out of stock
+  const hold = slotHold(v.slot_id ?? '') ?? holdOfReason(v.availability_reason);
+  if (hold) throw new HttpError(409, 'not_for_sale', hold.why_he);
   if (v.availability !== 'available')
     throw new HttpError(
       409,

@@ -70,7 +70,7 @@ test.describe('MOCK57: the FB148 rooms', () => {
       await expect(marks).toHaveCount(f.slots.reduce((n, s) => n + ((s as Slot & { anchors?: unknown[] }).anchors?.length ?? 1), 0));
       for (const s of f.slots) expect(s.name_he.trim(), s.id).not.toBe('');
       // no empty label over the picture: a product without a size has none
-      expect((await page.locator('.tour-dim').allInnerTexts()).filter((t) => !t.trim())).toEqual([]);
+      expect((await page.locator('.tour-dim').allTextContents()).filter((t) => !t.trim())).toEqual([]);
       if (SHOTS) {
         mkdirSync(SHOTS, { recursive: true });
         await page.screenshot({ path: join(SHOTS, `${f.room}.desktop.png`) });

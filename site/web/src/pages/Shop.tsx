@@ -5,6 +5,7 @@
  * page as a sheet over the shop (FB110: tour/ProductSheet.tsx), with its options, its shipping and "הוספה לסל" through
  * the server's verified cart (FB112). A product with no picture of its own is not listed (it keeps its /p/ page).
  */
+import { holdOfReason } from '@hd/shared/sale-hold';
 import { useEffect, useState } from 'preact/hooks';
 import listingJson from '@generated/shop-listing.json';
 import { loadShopExtra, product, shopExtraReady } from '../catalog';
@@ -56,7 +57,12 @@ export function ShopPage() {
               >
                 <ProductThumb id={p.id} class="shop-thumb" />
                 <span class="shop-name">{p.name_he}</span>
-                <Price agorot={p.price_agorot} provisional={p.price_provisional} class="shop-price" />
+                {/* MOCK59: shown, not sold (the safety rule): its line, never a price */}
+                {holdOfReason(p.availability.reason) ? (
+                  <span class="shop-price">{holdOfReason(p.availability.reason)!.label_he}</span>
+                ) : (
+                  <Price agorot={p.price_agorot} provisional={p.price_provisional} class="shop-price" />
+                )}
               </button>
             </li>
           ))}

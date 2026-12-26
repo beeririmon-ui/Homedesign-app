@@ -1181,8 +1181,11 @@ section.stage.tour {
   text-align: center;
 }
 .tour-dim b {
-  position: relative;
-  top: 12px;
+  /* MOCK59: centred on its line whatever its width (tour/dims.ts places it by the same numbers) */
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
   padding: 2px 8px;
   border-radius: var(--r-control);
   background: var(--label);

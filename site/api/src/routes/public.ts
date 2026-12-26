@@ -1,4 +1,5 @@
 /** Public API: catalog, cart, checkout, order status. */
+import { slotHold } from '@hd/shared/sale-hold';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import {
@@ -45,7 +46,7 @@ publicApi.get('/catalog/prices', async (c) => {
   if (!list.length) return c.json({ prices: [] });
   const placeholders = list.map(() => '?').join(',');
   const { results } = await c.env.DB.prepare(
-    `SELECT id, retail_agorot AS price_agorot, compare_at_agorot, price_provisional, unit_retail_agorot, unit_price_estimated, sell_qty, visible, availability
+    `SELECT id, retail_agorot AS price_agorot, compare_at_agorot, price_provisional, unit_retail_agorot, unit_price_estimated, sell_qty, visible, availability, slot_id
      FROM products WHERE id IN (${placeholders})`,
   )
     .bind(...list)
@@ -59,6 +60,7 @@ publicApi.get('/catalog/prices', async (c) => {
       sell_qty: number;
       visible: number;
       availability: 'available' | 'unavailable';
+      slot_id: string | null;
     }>();
   c.header('Cache-Control', 'public, max-age=60');
   return c.json({
@@ -71,7 +73,7 @@ publicApi.get('/catalog/prices', async (c) => {
       set_qty: r.unit_retail_agorot !== null ? r.sell_qty : null,
       unit_price_agorot: r.visible ? r.unit_retail_agorot : null,
       unit_price_estimated: r.unit_price_estimated === 1,
-      available: r.visible === 1 && r.price_agorot !== null && r.availability === 'available',
+      available: r.visible === 1 && r.price_agorot !== null && r.availability === 'available' && !slotHold(r.slot_id ?? ''),
     })),
   });
 });

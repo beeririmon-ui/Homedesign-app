@@ -6,6 +6,7 @@
  *   PublicCatalog  · shipped to the browser. No supplier, no cost, no margin.
  *   FullCatalog    · build-time only: D1 seed and admin. Never imported by web code.
  */
+import { SAFETY_REASONS } from './sale-hold';
 import { z } from 'zod';
 import { PublicSafetySchema } from './safety';
 import { PublicOptionsSchema } from './options';
@@ -74,11 +75,12 @@ export const PublicProductSchema = z.object({
   /**
    * Whether the product is sold (2026-11-03). 'unavailable' is shown as "המלאי אינו זמין כעת" with the waiting list
    * (PRE1) and is never added to a cart: NL2 (the no-loss price is more than twice the highest Israeli comparable, or
-   * the supplier ships express only), or the slot itself is on hold (AU2, R6Q2). The stored price never changes.
+   * the supplier ships express only), the slot itself is on hold (AU2, R6Q2), or the safety rule (MOCK59, sale-hold.ts:
+   * shown with its own words, not "אזל"). The stored price never changes.
    */
   availability: z.object({
     status: z.enum(['available', 'unavailable']),
-    reason: z.enum(['nl2-above-market', 'nl2-express-only', 'slot-on-hold']).nullable(),
+    reason: z.enum(['nl2-above-market', 'nl2-express-only', 'slot-on-hold', ...SAFETY_REASONS]).nullable(),
   }),
 });
 export type PublicProduct = z.infer<typeof PublicProductSchema>;
