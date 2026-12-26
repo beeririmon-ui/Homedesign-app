@@ -40,6 +40,7 @@ MAX_TAKES = 2
 MIN_FREE_GB = 1.0
 FIX_USD = 5.0
 QA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fb148_qa.json')
+QA3_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fb148_qa3.json')
 L2_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fb148_l2.json')
 SKU_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fb148_sku.json')
 RUNLIST2 = os.path.join(REPO, 'status/run-list-2026-12-26.json')
@@ -149,7 +150,7 @@ def runlist(path=RUNLIST):
     t0 = J['RL-still-new-studio-still-desk-organizer-cj-cave-stone-pen-cup-8x11']
     tail = t0['prompt'][t0['prompt'].index('Shot on a seamless'):]
     fix_s = []
-    for Q, qf in ((json.load(open(f, encoding='utf-8')), f) for f in (QA_FILE, L2_FILE, SKU_FILE)):
+    for Q, qf in ((json.load(open(f, encoding='utf-8')), f) for f in (QA_FILE, L2_FILE, SKU_FILE, QA3_FILE)):
         tag = Q.get('tag', 'qa')
         for n, x in Q['stills'].items():
             place = 'It stands on the floor of the backdrop. ' if x['stand'] else 'It is fixed on the plain backdrop wall, seen at a slight angle. '

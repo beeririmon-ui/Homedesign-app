@@ -274,6 +274,15 @@ def cut(c, sid):
         n_[:] = np.median(q.reshape(-1, 3), 0)
         n_ += np.random.default_rng(1).normal(0, 1.2, (H, Wd, 1))
         E = np.clip(E * (1 - w_) + n_ * w_ + .5, 0, 255).astype(np.uint8)
+    if o.get('solid'):         # [poly, b_min]: the see-through gaps of a piece that is solid in the product: shaded wood, not the room behind
+        q = np.zeros((H, Wd), np.uint8)
+        cv2.fillPoly(q, [np.array(o['solid'][0], np.int32)], 1)
+        b_ = cv2.cvtColor(cv2.GaussianBlur(E, (0, 0), .8).astype(np.float32) / 255, cv2.COLOR_BGR2LAB)[..., 2]
+        gap = cv2.dilate(((b_ < o['solid'][1]) & (q > 0)).astype(np.uint8), K(3)) & q
+        wd_ = ((q > 0) & (gap == 0)).astype(np.float32)
+        fl = cv2.GaussianBlur(E.astype(np.float32) * wd_[..., None], (0, 0), 6) / np.maximum(cv2.GaussianBlur(wd_, (0, 0), 6), 1e-3)[..., None]
+        w_ = cv2.GaussianBlur(gap.astype(np.float32), (0, 0), .7)[..., None]
+        E = np.clip(E * (1 - w_) + fl * o['solid'][2] * w_ + .5, 0, 255).astype(np.uint8)
     for t_ in o.get('texture', []):      # [poly, dx, dy]: a smeared part takes the weave of a clean part of the same product, its own tone kept
         q = np.zeros((H, Wd), np.uint8)
         cv2.fillPoly(q, [np.array(t_[0], np.int32)], 1)
@@ -417,6 +426,29 @@ def cut(c, sid):
         a = L[..., 3].astype(np.float32) / 255
         dist = cv2.distanceTransform(1 - sm, cv2.DIST_L2, 5)
     warp_ = M_ if o.get('scale') or o.get('move') else None
+    if o.get('pieces'):        # dict(k, polys, shadow=[dx, dy, blur, strength]): a set of small pieces, each shrunk about its own middle; its drop shadow in code
+        P_, N_, sh_ = o['pieces'], np.zeros_like(L, np.float32), np.zeros((H, Wd), np.float32)
+        big = E.astype(np.float32)
+        for pl in P_['polys']:
+            q_ = np.zeros((H, Wd), np.float32)
+            cv2.fillPoly(q_, [np.array(pl, np.int32)], 1)
+            if P_.get('round'):
+                q_ = (cv2.GaussianBlur(q_, (0, 0), P_['round']) > .45).astype(np.float32)
+            ax, ay = (np.array(pl, np.float32).min(0) + np.array(pl, np.float32).max(0)) / 2
+            sx_, sy_ = ax, ay
+            if P_.get('same'):     # one piece hides part of the next in the edit: the first, whole one stands for all
+                q_ = q0_ = q_ if pl is P_['polys'][0] else q0_
+                sx_, sy_ = (np.array(P_['polys'][0], np.float32).min(0) + np.array(P_['polys'][0], np.float32).max(0)) / 2
+            A_ = np.float32([[P_['k'], 0, ax - P_['k'] * sx_], [0, P_['k'], ay - P_['k'] * sy_]])
+            a_ = cv2.warpAffine(cv2.GaussianBlur(cv2.erode(q_, K(3)), (0, 0), .8), A_, (Wd, H), flags=cv2.INTER_AREA)
+            c_ = cv2.warpAffine(cv2.GaussianBlur(big, (0, 0), .5), A_, (Wd, H), flags=cv2.INTER_LINEAR)
+            N_ = np.where(a_[..., None] > 0, np.dstack([c_, a_ * 255]), N_)
+            sh_ = np.maximum(sh_, a_)
+        L = np.clip(N_ + .5, 0, 255).astype(np.uint8)
+        L[L[..., 3] == 0] = 0
+        dx_, dy_, bl_, st_ = P_['shadow']
+        sh_ = cv2.GaussianBlur(cv2.warpAffine(sh_, np.float32([[1, 0, dx_], [0, 1, dy_]]), (Wd, H)), (0, 0), bl_)
+        S = np.clip(255 * (1 - st_ * sh_) + .5, 0, 255).astype(np.uint8)
     if o.get('shadow_fade'):   # [y0, y1]: the edit's shadow runs out softly before the crop edge
         ya_, yb_ = o['shadow_fade']
         S = (255 - (255.0 - S) * np.clip((yb_ - np.arange(H)) / (yb_ - ya_), 0, 1)[:, None] + .5).astype(np.uint8)
@@ -454,6 +486,10 @@ def cut(c, sid):
         col = np.array(o.get('light_bgr', [0.62, 0.88, 1.08]), np.float32)
         g = np.clip(lum[..., None] * col * o.get('light_gain', 1.0), 0, 0.6)
         cv2.imwrite(lp, (g * 255 + 0.5).astype(np.uint8))
+        if o.get('halo'):      # [[x, y, rx, ry, k], ...]: the glow of the edit came with a border; a soft one in code, in the same warm colour
+            yy_, xx_ = np.mgrid[0:H, 0:Wd].astype(np.float32)
+            g = sum(np.exp(-(((xx_ - x_) / rx_) ** 2 + ((yy_ - y_) / ry_) ** 2))[..., None] * col * k_ for x_, y_, rx_, ry_, k_ in o['halo'])
+            cv2.imwrite(lp, (np.clip(np.where(g < .004, 0, g), 0, .6) * 255 + 0.5).astype(np.uint8))
         S = np.where(boxmask((H, Wd), [o['shadow_box']]) if o.get('shadow_box') and not isinstance(o['shadow_box'][0], list) else True, S, 255).astype(np.uint8)
     cv2.imwrite(os.path.join(d, 'layer.png'), L)
     cv2.imwrite(os.path.join(d, 'shadow.png'), S)
