@@ -8,7 +8,7 @@
   1530
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/master-prep/plate-nordic-master-MB0.jpg",
- "created": "2026-12-26T11:48:23+00:00",
+ "created": "2026-12-26T12:14:21+00:00",
  "status": "waits on QA (FB148); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json",
@@ -94,14 +94,68 @@
    "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png"
   },
   {
-   "slot": "floor-lamp",
-   "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+   "slot": "candle-holders",
+   "product": "candle-holders-cj-travertine-pedestal",
    "z": 90,
    "shadow_z": 89,
-   "source": "published",
-   "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json",
-   "layer": "layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10-m46.png",
-   "shadow": "shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10-m46.png"
+   "source": "fixes",
+   "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB0/candle-holders/candle-holders-cj-travertine-pedestal-r9-fix2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB0/candle-holders/candle-holders-cj-travertine-pedestal-r9-fix2-shadow.png"
+  },
+  {
+   "slot": "floor-lamp",
+   "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-nordic-master-MB0-d-floor-lamp",
+   "step": "d-floor-lamp",
+   "layer": "layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+   "shadow": "shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.248,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 69163,
+   "alpha_255_px": 57114,
+   "shadow_px": 48372,
+   "bbox_px": [
+    2389,
+    633,
+    2537,
+    1339
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 411,
+    "median_residual_px": 0.488,
+    "unchanged_share": 0.8059,
+    "affine": [
+     [
+      0.99991,
+      0.0,
+      0.05149
+     ],
+     [
+      -6e-05,
+      0.99287,
+      3.24734
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB0-d-floor-lamp.json",
+   "z": 100,
+   "shadow_z": 99,
+   "default": true
   },
   {
    "slot": "magazine-holder",
@@ -155,8 +209,8 @@
     ]
    },
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-fix-nordic-master-MB0-d-magazine-holder.json",
-   "z": 100,
-   "shadow_z": 99,
+   "z": 110,
+   "shadow_z": 109,
    "default": true
   },
   {
@@ -172,11 +226,11 @@
    "edge_gates": {
     "jag": {
      "soft": 1.0,
-     "rough": 0.557,
+     "rough": 0.386,
      "ok": true
     },
     "contact": {
-     "dark": 0.514,
+     "dark": 0.521,
      "ok": true
     },
     "shadow": {
@@ -187,40 +241,97 @@
     },
     "ok": true
    },
-   "alpha_px": 61007,
-   "alpha_255_px": 55800,
-   "shadow_px": 18576,
+   "alpha_px": 63475,
+   "alpha_255_px": 56209,
+   "shadow_px": 22524,
    "bbox_px": [
-    2257,
-    1252,
-    2536,
-    1514
+    2202,
+    1184,
+    2467,
+    1511
    ],
    "registration": {
     "method": "sift-affine",
-    "inliers": 386,
-    "median_residual_px": 0.443,
-    "unchanged_share": 0.6938,
+    "inliers": 381,
+    "median_residual_px": 0.442,
+    "unchanged_share": 0.6476,
     "affine": [
      [
-      1.0,
-      4e-05,
-      -0.00065
+      1.00004,
+      -0.00054,
+      0.11009
      ],
      [
-      -0.00017,
-      0.9927,
-      2.94599
+      -0.00018,
+      0.99268,
+      2.94365
      ]
     ]
    },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB0-d-planter.json",
-   "z": 110,
-   "shadow_z": 109,
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB0-d-planter-t2.json",
+   "z": 120,
+   "shadow_z": 119,
    "default": true
   }
  ],
  "wheels": {
+  "floor-lamp": [
+   {
+    "slot": "floor-lamp",
+    "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-nordic-master-MB0-d-floor-lamp",
+    "step": "d-floor-lamp",
+    "layer": "layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+    "shadow": "shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.248,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 69163,
+    "alpha_255_px": 57114,
+    "shadow_px": 48372,
+    "bbox_px": [
+     2389,
+     633,
+     2537,
+     1339
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 411,
+     "median_residual_px": 0.488,
+     "unchanged_share": 0.8059,
+     "affine": [
+      [
+       0.99991,
+       0.0,
+       0.05149
+      ],
+      [
+       -6e-05,
+       0.99287,
+       3.24734
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB0-d-floor-lamp.json",
+    "z": 100,
+    "shadow_z": 99,
+    "default": true
+   }
+  ],
   "magazine-holder": [
    {
     "slot": "magazine-holder",
@@ -274,8 +385,8 @@
      ]
     },
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-fix-nordic-master-MB0-d-magazine-holder.json",
-    "z": 100,
-    "shadow_z": 99,
+    "z": 110,
+    "shadow_z": 109,
     "default": true
    }
   ],
@@ -353,11 +464,11 @@
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.557,
+      "rough": 0.386,
       "ok": true
      },
      "contact": {
-      "dark": 0.514,
+      "dark": 0.521,
       "ok": true
      },
      "shadow": {
@@ -368,36 +479,36 @@
      },
      "ok": true
     },
-    "alpha_px": 61007,
-    "alpha_255_px": 55800,
-    "shadow_px": 18576,
+    "alpha_px": 63475,
+    "alpha_255_px": 56209,
+    "shadow_px": 22524,
     "bbox_px": [
-     2257,
-     1252,
-     2536,
-     1514
+     2202,
+     1184,
+     2467,
+     1511
     ],
     "registration": {
      "method": "sift-affine",
-     "inliers": 386,
-     "median_residual_px": 0.443,
-     "unchanged_share": 0.6938,
+     "inliers": 381,
+     "median_residual_px": 0.442,
+     "unchanged_share": 0.6476,
      "affine": [
       [
-       1.0,
-       4e-05,
-       -0.00065
+       1.00004,
+       -0.00054,
+       0.11009
       ],
       [
-       -0.00017,
-       0.9927,
-       2.94599
+       -0.00018,
+       0.99268,
+       2.94365
       ]
      ]
     },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB0-d-planter.json",
-    "z": 110,
-    "shadow_z": 109,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB0-d-planter-t2.json",
+    "z": 120,
+    "shadow_z": 119,
     "default": true
    }
   ],
@@ -414,9 +525,9 @@
     "shadow": "shadows/MB0/candle-holders/candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.751,
-      "ok": true
+      "soft": 0.832,
+      "rough": 1.129,
+      "ok": false
      },
      "shadow": {
       "cut": 0,
@@ -424,11 +535,11 @@
       "note": false,
       "ok": true
      },
-     "ok": true
+     "ok": false
     },
-    "alpha_px": 5556,
-    "alpha_255_px": 3599,
-    "shadow_px": 6802,
+    "alpha_px": 1862,
+    "alpha_255_px": 1198,
+    "shadow_px": 3564,
     "bbox_px": [
      2002,
      969,

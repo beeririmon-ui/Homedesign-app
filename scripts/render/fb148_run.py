@@ -204,6 +204,11 @@ def runlist(path=RUNLIST):
                 j['prompt'] = j['prompt'].replace(old, pl['text'])
         J[i] = j
         fb150.append(i)
+    for i, x in json.load(open(F150_FILE, encoding='utf-8')).get('new', {}).items():      # a published layer that QA sent back and the list has no job for
+        j = J[x['like']]
+        J[i] = dict(j, id=i, slot=x['slot'], card_id=x['card_id'], card=None, option=None, option_n=1, box_px=x['box'], extra=True, refix=True, why=x['why'],
+                    wheel_step=dict(j['wheel_step'], slot=x['slot'], product=x['card_id'], crop=x['crop']))
+        fb150.append(i)
     # QA rounds: a new still where it does not match the SKU, then one more edit with a corrected text
     t0 = J['RL-still-new-studio-still-desk-organizer-cj-cave-stone-pen-cup-8x11']
     tail = t0['prompt'][t0['prompt'].index('Shot on a seamless'):]
@@ -222,7 +227,7 @@ def runlist(path=RUNLIST):
             ws = dict(j['wheel_step'], **({'crop': x['crop']} if x.get('crop') else {}))
             inp = j['inputs'] if not (x.get('still') or x.get('path')) else [j['inputs'][0], dict(role='our studio still, checked against the SKU', **(
                 dict(produced_by=f"RL-still-{tag}-{x['still']}") if x.get('still') else dict(path=os.path.expandvars(x['path']))))]
-            J[k] = dict(j, qa=qf, max_takes=Q.get('take', 2), wheel_step=ws, inputs=inp,
+            J[k] = dict(j, qa=qf, max_takes=x.get('max', Q.get('take', 2)), wheel_step=ws, inputs=inp,
                         prompt=_HEAD + f"In image 1, {verb} {x['what']}, the product in image 2. {x['where']} True to its size in centimetres against the furniture. "
                         'Real materials, crisp natural edges, a soft contact shadow where it touches. ' + _TAIL)
             if x.get('card_id'):

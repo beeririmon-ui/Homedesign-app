@@ -51,7 +51,7 @@ def frame(spec):
     J, ids = F.runlist()
     cp = os.path.join(F.scr(), 'fb148', f'{st}-{rm}-{fr}', 'cfg.json')
     c = W.load_cfg(cp)
-    c['steps'] = {k: v for k, v in c['steps'].items() if not k.startswith('f-')}        # the repair round of the published layers goes to fixes/, never into a room
+    c['steps'] = {k: v for k, v in c['steps'].items() if not k.startswith('f-') or v['kind'] == 'default'}        # a repaired default stays in the room picture (its file is in fixes/); the repair round of the published layers goes to fixes/, never into a room
     out = os.path.join(F.REPO, ROOT, f'{st}-{rm}')
     pub = F.PUB.get((st, rm, fr))
     pm = json.load(open(os.path.join(F.REPO, pub))) if pub else None
@@ -63,6 +63,12 @@ def frame(spec):
     for sid, s in c['steps'].items():
         d = W.sdir(c, sid)
         if not os.path.exists(os.path.join(d, 'layer.png')):
+            continue
+        if sid.startswith('f-'):      # the repaired default: a row that points to fixes/, nothing is written here
+            fx = json.load(open(os.path.join(F.REPO, ROOT, 'fixes/index.json')))['rows']
+            r = next((r for r in fx if r['slot'] == s['slot'] and f'/{st}-{rm}-{fr}/' in r['layer'] and r['role'] == 'default'), None)
+            z += 10
+            layers.append(dict(slot=s['slot'], product=s['product'], z=z, shadow_z=z - 1, source='fixes', **({'layer': r['layer'], 'shadow': r['shadow']} if r else {'missing': 'no row in fixes/index.json'})))
             continue
         if s.get('published'):
             z += 10
@@ -190,8 +196,10 @@ def x2(specs, path, w=470, h=300):
     for spec in specs:
         name = spec.replace('/', '-')
         c = W.load_cfg(os.path.join(F.scr(), 'fb148', name, 'cfg.json'))
-        c['steps'] = {k: v for k, v in c['steps'].items() if not k.startswith('f-')}
+        c['steps'] = {k: v for k, v in c['steps'].items() if not k.startswith('f-') or v['kind'] == 'default'}
         for sid, s in c['steps'].items():
+            if sid.startswith('f-'):
+                continue
             d = W.sdir(c, sid)
             if not os.path.exists(os.path.join(d, 'layer.png')) or (s.get('published') and not os.path.exists(os.path.join(d, 'layer.fb128.png'))):
                 continue

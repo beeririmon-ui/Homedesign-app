@@ -8,7 +8,7 @@
   1530
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-boho-hall-HT-t0.jpg",
- "created": "2026-12-26T04:09:09+00:00",
+ "created": "2026-12-26T12:14:10+00:00",
  "status": "waits on QA (FB148); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
@@ -82,7 +82,7 @@
    "edge_gates": {
     "jag": {
      "soft": 1.0,
-     "rough": 0.66,
+     "rough": 0.81,
      "ok": true
     },
     "shadow": {
@@ -93,34 +93,34 @@
     },
     "ok": true
    },
-   "alpha_px": 20340,
-   "alpha_255_px": 16762,
-   "shadow_px": 9940,
+   "alpha_px": 26936,
+   "alpha_255_px": 21311,
+   "shadow_px": 31013,
    "bbox_px": [
-    1635,
-    253,
-    1790,
-    465
+    1880,
+    150,
+    2060,
+    419
    ],
    "registration": {
     "method": "ecc-affine",
-    "inliers": 14,
-    "median_residual_px": 0.526,
-    "unchanged_share": 0.0818,
+    "inliers": 33,
+    "median_residual_px": 0.271,
+    "unchanged_share": 0.8575,
     "affine": [
      [
-      0.7126299738883972,
-      0.010579999536275864,
-      244.85716247558594
+      1.0003600120544434,
+      0.0002500000118743628,
+      -0.30880001187324524
      ],
      [
-      -0.07638999819755554,
-      1.0483499765396118,
-      13.990900039672852
+      9.000000136438757e-05,
+      1.0085699558258057,
+      -2.0155599117279053
      ]
     ]
    },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-hall-HT-d-wall-sconce.json",
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-hall-HT-d-wall-sconce-t2.json",
    "z": 20,
    "shadow_z": 19,
    "default": true
@@ -316,7 +316,7 @@
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.66,
+      "rough": 0.81,
       "ok": true
      },
      "shadow": {
@@ -327,34 +327,34 @@
      },
      "ok": true
     },
-    "alpha_px": 20340,
-    "alpha_255_px": 16762,
-    "shadow_px": 9940,
+    "alpha_px": 26936,
+    "alpha_255_px": 21311,
+    "shadow_px": 31013,
     "bbox_px": [
-     1635,
-     253,
-     1790,
-     465
+     1880,
+     150,
+     2060,
+     419
     ],
     "registration": {
      "method": "ecc-affine",
-     "inliers": 14,
-     "median_residual_px": 0.526,
-     "unchanged_share": 0.0818,
+     "inliers": 33,
+     "median_residual_px": 0.271,
+     "unchanged_share": 0.8575,
      "affine": [
       [
-       0.7126299738883972,
-       0.010579999536275864,
-       244.85716247558594
+       1.0003600120544434,
+       0.0002500000118743628,
+       -0.30880001187324524
       ],
       [
-       -0.07638999819755554,
-       1.0483499765396118,
-       13.990900039672852
+       9.000000136438757e-05,
+       1.0085699558258057,
+       -2.0155599117279053
       ]
      ]
     },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-hall-HT-d-wall-sconce.json",
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-hall-HT-d-wall-sconce-t2.json",
     "z": 20,
     "shadow_z": 19,
     "default": true
@@ -605,6 +605,24 @@
    "slot": "wall-hooks",
    "kind": "option",
    "why": "RL-boho-hall-HT-o2-wall-hooks waits on the Seedream still RL-still-boho-hall-studio-still-wall-hooks-2"
+  },
+  {
+   "id": "RL-boho-hall-HT-o3-bench-throw",
+   "slot": "bench-throw",
+   "kind": "option",
+   "why": "RL-boho-hall-HT-o3-bench-throw needs --approval FB150"
+  },
+  {
+   "id": "RL-boho-hall-HT-o3-wall-hooks",
+   "slot": "wall-hooks",
+   "kind": "option",
+   "why": "RL-boho-hall-HT-o3-wall-hooks needs --approval FB150"
+  },
+  {
+   "id": "RL-boho-hall-HT-o3-wall-sconce",
+   "slot": "wall-sconce",
+   "kind": "option",
+   "why": "RL-boho-hall-HT-o3-wall-sconce needs --approval FB150"
   }
  ]
 }

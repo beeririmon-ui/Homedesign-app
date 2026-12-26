@@ -8,7 +8,7 @@
   1530
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/master/plate-nordic-master-MB1.jpg",
- "created": "2026-12-26T11:48:53+00:00",
+ "created": "2026-12-26T12:14:57+00:00",
  "status": "waits on QA (FB148); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json",
@@ -84,14 +84,41 @@
    "shadow": "shadows/MB1/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim.png"
   },
   {
-   "slot": "trinket-dish",
-   "product": "trinket-dish-cj-organic-ceramic-tray-black",
+   "slot": "nightstand-vase",
+   "product": "vase-cj-white-plum-hand-thrown",
    "z": 80,
    "shadow_z": 79,
+   "source": "fixes",
+   "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/nightstand-vase/vase-cj-white-plum-hand-thrown-r3-fix2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/nightstand-vase/vase-cj-white-plum-hand-thrown-r3-fix2-shadow.png"
+  },
+  {
+   "slot": "trinket-dish",
+   "product": "trinket-dish-cj-organic-ceramic-tray-black",
+   "z": 90,
+   "shadow_z": 89,
    "source": "published",
    "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json",
    "layer": "layers/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
    "shadow": "shadows/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png"
+  },
+  {
+   "slot": "candle-holders",
+   "product": "candle-holders-cj-travertine-pedestal",
+   "z": 100,
+   "shadow_z": 99,
+   "source": "fixes",
+   "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/candle-holders/candle-holders-cj-travertine-pedestal-r4-fix2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/candle-holders/candle-holders-cj-travertine-pedestal-r4-fix2-shadow.png"
+  },
+  {
+   "slot": "floor-lamp",
+   "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+   "z": 110,
+   "shadow_z": 109,
+   "source": "fixes",
+   "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r9-fix2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r9-fix2-shadow.png"
   },
   {
    "slot": "planter",
@@ -106,11 +133,11 @@
    "edge_gates": {
     "jag": {
      "soft": 1.0,
-     "rough": 0.428,
+     "rough": 0.421,
      "ok": true
     },
     "contact": {
-     "dark": 0.514,
+     "dark": 0.513,
      "ok": true
     },
     "shadow": {
@@ -121,36 +148,36 @@
     },
     "ok": true
    },
-   "alpha_px": 82595,
-   "alpha_255_px": 77250,
-   "shadow_px": 25084,
+   "alpha_px": 56514,
+   "alpha_255_px": 50394,
+   "shadow_px": 25289,
    "bbox_px": [
-    2416,
-    1173,
-    2719,
-    1489
+    2465,
+    1168,
+    2710,
+    1485
    ],
    "registration": {
     "method": "sift-affine",
-    "inliers": 587,
-    "median_residual_px": 0.577,
-    "unchanged_share": 0.7682,
+    "inliers": 596,
+    "median_residual_px": 0.574,
+    "unchanged_share": 0.7521,
     "affine": [
      [
-      1.00003,
-      -7e-05,
-      -0.04562
+      1.00006,
+      -0.00038,
+      -0.01111
      ],
      [
-      -8e-05,
-      0.99104,
-      3.70606
+      -5e-05,
+      0.991,
+      3.70783
      ]
     ]
    },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB1-d-planter.json",
-   "z": 90,
-   "shadow_z": 89,
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB1-d-planter-t2.json",
+   "z": 120,
+   "shadow_z": 119,
    "default": true
   },
   {
@@ -205,8 +232,8 @@
     ]
    },
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB1-d-magazine-holder.json",
-   "z": 100,
-   "shadow_z": 99,
+   "z": 130,
+   "shadow_z": 129,
    "default": true
   },
   {
@@ -222,7 +249,7 @@
    "edge_gates": {
     "jag": {
      "soft": 1.0,
-     "rough": 0.658,
+     "rough": 0.635,
      "ok": true
     },
     "shadow": {
@@ -233,9 +260,9 @@
     },
     "ok": true
    },
-   "alpha_px": 166854,
-   "alpha_255_px": 147607,
-   "shadow_px": 84722,
+   "alpha_px": 176063,
+   "alpha_255_px": 161309,
+   "shadow_px": 77944,
    "bbox_px": [
     109,
     1050,
@@ -261,8 +288,8 @@
     ]
    },
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB1-d-bench-throw.json",
-   "z": 110,
-   "shadow_z": 109,
+   "z": 140,
+   "shadow_z": 139,
    "default": true
   }
  ],
@@ -341,11 +368,11 @@
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.428,
+      "rough": 0.421,
       "ok": true
      },
      "contact": {
-      "dark": 0.514,
+      "dark": 0.513,
       "ok": true
      },
      "shadow": {
@@ -356,36 +383,36 @@
      },
      "ok": true
     },
-    "alpha_px": 82595,
-    "alpha_255_px": 77250,
-    "shadow_px": 25084,
+    "alpha_px": 56514,
+    "alpha_255_px": 50394,
+    "shadow_px": 25289,
     "bbox_px": [
-     2416,
-     1173,
-     2719,
-     1489
+     2465,
+     1168,
+     2710,
+     1485
     ],
     "registration": {
      "method": "sift-affine",
-     "inliers": 587,
-     "median_residual_px": 0.577,
-     "unchanged_share": 0.7682,
+     "inliers": 596,
+     "median_residual_px": 0.574,
+     "unchanged_share": 0.7521,
      "affine": [
       [
-       1.00003,
-       -7e-05,
-       -0.04562
+       1.00006,
+       -0.00038,
+       -0.01111
       ],
       [
-       -8e-05,
-       0.99104,
-       3.70606
+       -5e-05,
+       0.991,
+       3.70783
       ]
      ]
     },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB1-d-planter.json",
-    "z": 90,
-    "shadow_z": 89,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB1-d-planter-t2.json",
+    "z": 120,
+    "shadow_z": 119,
     "default": true
    }
   ],
@@ -442,8 +469,8 @@
      ]
     },
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB1-d-magazine-holder.json",
-    "z": 100,
-    "shadow_z": 99,
+    "z": 130,
+    "shadow_z": 129,
     "default": true
    }
   ],
@@ -461,7 +488,7 @@
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.658,
+      "rough": 0.635,
       "ok": true
      },
      "shadow": {
@@ -472,9 +499,9 @@
      },
      "ok": true
     },
-    "alpha_px": 166854,
-    "alpha_255_px": 147607,
-    "shadow_px": 84722,
+    "alpha_px": 176063,
+    "alpha_255_px": 161309,
+    "shadow_px": 77944,
     "bbox_px": [
      109,
      1050,
@@ -500,8 +527,8 @@
      ]
     },
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB1-d-bench-throw.json",
-    "z": 110,
-    "shadow_z": 109,
+    "z": 140,
+    "shadow_z": 139,
     "default": true
    },
    {
@@ -517,25 +544,25 @@
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.835,
+      "rough": 0.264,
       "ok": true
      },
      "shadow": {
-      "cut": 22,
-      "torn": 8,
+      "cut": 0,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 181672,
-    "alpha_255_px": 141411,
-    "shadow_px": 152728,
+    "alpha_px": 110052,
+    "alpha_255_px": 101273,
+    "shadow_px": 0,
     "bbox_px": [
-     108,
-     1056,
-     1538,
-     1529
+     184,
+     1077,
+     758,
+     1496
     ],
     "registration": {
      "method": "sift-affine",
@@ -575,26 +602,26 @@
     "shadow": "shadows/MB1/candle-holders/candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.614,
+      "soft": 0.989,
+      "rough": 0.662,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 5,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 7609,
-    "alpha_255_px": 5051,
-    "shadow_px": 10648,
+    "alpha_px": 2439,
+    "alpha_255_px": 1372,
+    "shadow_px": 2705,
     "bbox_px": [
-     1781,
-     883,
-     2012,
-     922
+     1834,
+     892,
+     1959,
+     913
     ],
     "registration": {
      "method": "sift-affine",

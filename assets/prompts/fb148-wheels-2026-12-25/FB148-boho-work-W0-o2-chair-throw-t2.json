@@ -1,0 +1,59 @@
+{
+ "id": "FB148-boho-work-W0-o2-chair-throw-t2",
+ "run_list_id": "RL-boho-work-W0-o2-chair-throw",
+ "take": 2,
+ "style": "boho",
+ "room": "work",
+ "frame": "W0",
+ "kind": "option",
+ "slot": "chair-throw",
+ "product": "bedspread-cj-waffle-gauze-fringe-150x200",
+ "option": {
+  "color": "Coffee"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with one coffee-brown waffle gauze cotton blanket, 150 x 200 cm, with a clearly visible 2 cm frayed FRINGE along all its edges, the product in image 2. It is thrown loosely and diagonally over the back rest of the chair, one corner lower than the other, the fringe hanging free and well seen along the lower edges. Never folded. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it is OPEN: thrown over the back rest of the chair, hanging down in soft folds.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/boho-work-W0/o2-chair-throw/crop.png",
+   "sha256": "40ff925144849ca5cccf796405ee0c10f9e5a5bf368e15eea2f6381f93dabcce"
+  },
+  {
+   "path": "assets/renders/wheel-studio/warm-modern/boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-coffee.png",
+   "sha256": "9d20e9a161addf7407a386f3dcf4cafde8d1811cbe349ab034898813da4cba87"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-chair-throw",
+ "crop_px": [
+  567,
+  577,
+  2154,
+  1470
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 819,
+  "median_residual_px": 0.581,
+  "unchanged_share": 0.7365,
+  "affine": [
+   [
+    0.99999,
+    -9e-05,
+    0.01764
+   ],
+   [
+    0.00011,
+    0.99108,
+    3.33653
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/boho-work-W0/o2-chair-throw/raw.jpg"
+}

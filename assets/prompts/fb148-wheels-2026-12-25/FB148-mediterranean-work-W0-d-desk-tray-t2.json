@@ -1,0 +1,59 @@
+{
+ "id": "FB148-mediterranean-work-W0-d-desk-tray-t2",
+ "run_list_id": "RL-mediterranean-work-W0-d-desk-tray",
+ "take": 2,
+ "style": "mediterranean",
+ "room": "work",
+ "frame": "W0",
+ "kind": "default",
+ "slot": "desk-tray",
+ "product": "nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644",
+ "option": {
+  "size": "25"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one small acacia wood tray, 30 x 20 cm and only 2 cm high, with four clearly rounded corners and a low rim, the product in image 2. It lies FLAT on the white desk top, seen from a low angle as a thin flat ellipse-like rounded rectangle, to the right of the pen cup. It never stands upright and never leans on the wall. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light. The tray lies FLAT, its whole base on the surface; it never stands upright or leans on the wall.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-work-W0/d-desk-tray/crop.png",
+   "sha256": "2c0acbc1ab251ce9be414c27bd184d958bb55ed0ff240297a98d5cf039008d0a"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-round-tray.png",
+   "sha256": "6d35fcdabb09cd7ab6a3558ce3d2dc69abb98c684d8426d26fb1dcd3991e793b"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-desk-tray",
+ "crop_px": [
+  630,
+  631,
+  1530,
+  1137
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 295,
+  "median_residual_px": 0.329,
+  "unchanged_share": 0.9278,
+  "affine": [
+   [
+    1.00002,
+    9e-05,
+    -0.07149
+   ],
+   [
+    0.00011,
+    0.9924,
+    1.83655
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-work-W0/d-desk-tray/raw.jpg"
+}

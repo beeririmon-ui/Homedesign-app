@@ -1,0 +1,59 @@
+{
+ "id": "FB148-nordic-bath-B1-d-bin-t2",
+ "run_list_id": "RL-nordic-bath-B1-d-bin",
+ "take": 2,
+ "style": "nordic",
+ "room": "bath",
+ "frame": "B1",
+ "kind": "default",
+ "slot": "bin",
+ "product": "bin-cj-bent-walnut-round-swing-lid",
+ "option": {
+  "style": "willow-swing-lid"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one round waste bin of light natural willow veneer, 26 cm wide and 32 cm tall, with a completely FLAT round top: a flat wooden ring and a flat round lid lying level inside it, one thin dark circle between them, the product in image 2. It stands on the floor under the toilet paper holder, left of the black toilet brush. The wall behind it stays clean, with no vertical stripe. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/nordic-bath-B1/d-bin/crop.png",
+   "sha256": "7fbaf124348df32c436a7fa72dc157fd3d159e9ea10cae4291eb19f03b0940c4"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-lid-bin.png",
+   "sha256": "91c1b65dae4a3fdd6d030e2e496b72d4bdc969e599537926d5bc24836b0cc397"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-bin",
+ "crop_px": [
+  639,
+  899,
+  1760,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 317,
+  "median_residual_px": 0.293,
+  "unchanged_share": 0.9563,
+  "affine": [
+   [
+    0.99908,
+    -0.00041,
+    0.29076
+   ],
+   [
+    -2e-05,
+    0.9909,
+    2.46962
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/nordic-bath-B1/d-bin/raw.jpg"
+}

@@ -1,0 +1,57 @@
+{
+ "id": "FB148-nordic-master-MB0-d-floor-lamp",
+ "run_list_id": "RL-nordic-master-MB0-d-floor-lamp",
+ "take": 1,
+ "style": "nordic",
+ "room": "master",
+ "frame": "MB0",
+ "kind": "default",
+ "slot": "floor-lamp",
+ "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one slim cocoon floor lamp, 128 cm tall: a very narrow tall glowing linen cylinder, only 17.5 cm wide, with three slender oak legs that hug the outside of its lower half and run down to the floor, the product in image 2. It stands on the floor at the right, right of the bedside table, behind the felt basket. Its top reaches only a little above the wooden wall rail: it is about twice as tall as the bedside table. Warm soft light, evenly lit. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/nordic-master-MB0/d-floor-lamp/crop.png",
+   "sha256": "a86dd4f21531872687b1def4cd06ab1a9889f56b6c9f0585c2396ab988f45c5d"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-cocoon-lamp.png",
+   "sha256": "2dab1338c1caba8e154d14f5dd2230d69a31afa69c94bd3aacd63c7c1cd1d950"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-floor-lamp",
+ "crop_px": [
+  1100,
+  520,
+  2720,
+  1431
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 411,
+  "median_residual_px": 0.488,
+  "unchanged_share": 0.8059,
+  "affine": [
+   [
+    0.99991,
+    0.0,
+    0.05149
+   ],
+   [
+    -6e-05,
+    0.99287,
+    3.24734
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/nordic-master-MB0/d-floor-lamp/raw.jpg"
+}

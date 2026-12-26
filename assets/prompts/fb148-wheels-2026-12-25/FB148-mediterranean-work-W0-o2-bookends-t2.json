@@ -1,0 +1,57 @@
+{
+ "id": "FB148-mediterranean-work-W0-o2-bookends-t2",
+ "run_list_id": "RL-mediterranean-work-W0-o2-bookends",
+ "take": 2,
+ "style": "mediterranean",
+ "room": "work",
+ "frame": "W0",
+ "kind": "option",
+ "slot": "bookends",
+ "product": "bookends-cj-stepped-arch-wood-18",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with one SOLID stepped-arch beech bookend, a closed block of five nested arches like a staircase, 12 cm wide and 18 cm tall, with no gaps between the arches, the product in image 2. It stands on the wooden wall shelf in the middle of image 1. It is smaller than the vase beside it: 18 cm against 28 cm. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-work-W0/o2-bookends/crop.png",
+   "sha256": "5a33e40a9268936ef88edf5dff5f3131a36108d0ce2583ed1a273a144536ee4b"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-arch-solid.png",
+   "sha256": "c545803dc08ac869d60ca400ce0b14a81c2a9edc7b474dfb170ac5ecf37d454e"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-bookends",
+ "crop_px": [
+  891,
+  123,
+  1791,
+  629
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 175,
+  "median_residual_px": 0.295,
+  "unchanged_share": 0.9507,
+  "affine": [
+   [
+    0.99995,
+    2e-05,
+    0.01817
+   ],
+   [
+    0.00027,
+    0.99239,
+    1.88472
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-work-W0/o2-bookends/raw.jpg"
+}

@@ -1,0 +1,59 @@
+{
+ "id": "FB148-boho-work-W0-d-planter-t2",
+ "run_list_id": "RL-boho-work-W0-d-planter",
+ "take": 2,
+ "style": "boho",
+ "room": "work",
+ "frame": "W0",
+ "kind": "default",
+ "slot": "planter",
+ "product": "planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737",
+ "option": {
+  "size": "xxl-diameter-30cm"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one folded-belly seagrass basket, 38 cm wide and 35 cm tall, natural light straw, with a sharp horizontal fold line round its middle and two small rope loop handles, the product in image 2. It stands on the floor in the lower left of image 1, left of the desk, empty. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/boho-work-W0/d-planter/crop.png",
+   "sha256": "f8bfbc6132c7f35133447daad30e8ba4751dcefc38efafad0bd042c142d02dbf"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-belly-basket.png",
+   "sha256": "41767b13a0f15f0228b84fdacf309cfe8325a441d5a5a9ca3f603b89156278bd"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-planter",
+ "crop_px": [
+  87,
+  836,
+  1320,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 490,
+  "median_residual_px": 0.315,
+  "unchanged_share": 0.664,
+  "affine": [
+   [
+    0.99996,
+    -0.00018,
+    0.02385
+   ],
+   [
+    0.00015,
+    0.99118,
+    2.58226
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/boho-work-W0/d-planter/raw.jpg"
+}

@@ -89,7 +89,7 @@ for st, rm in F.ROOMS + F.MORE:
         o.append(f'| {st} {rm} | | | | עוד לא רץ | |')
     for f in fs:
         m = json.load(open(f))
-        nd = [r['slot'] for r in m['layers'] if r['source'] != 'published'] if all('source' in r for r in m['layers']) else [r['slot'] for r in m['layers'] if r.get('source') != 'published']
+        nd = [r['slot'] for r in m['layers'] if r['source'] not in ('published', 'fixes')] if all('source' in r for r in m['layers']) else [r['slot'] for r in m['layers'] if r.get('source') not in ('published', 'fixes')]
         no = [f"{s}" for s, w in m['wheels'].items() for r in w if not r.get('default')]
         o.append(f"| {st} {rm} | {m['frame']} | {len(nd)} | {len(no)} | {len(m['missing'])} | `assets/renders/fb148-2026-12-25/sheets/{st}-{rm}.jpg` |")
         det += ['', f"### {st} {rm} {m['frame']}", '', '- **נכנסו:** ' + (', '.join(nd) or 'אין') + ('. אפשרות 2: ' + ', '.join(no) if no else '') + '.']
