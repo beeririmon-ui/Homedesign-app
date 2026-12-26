@@ -1,0 +1,1154 @@
+{
+ "job": "R-modern-country-master-MB0-clay-all-0",
+ "style": "modern-country",
+ "room": "master",
+ "frame": "MB0",
+ "tool": "scripts/render/clay_fb101.py",
+ "image_calls": 0,
+ "camera": {
+  "id": "MB0",
+  "loc": [
+   -0.7,
+   21.05,
+   1.05
+  ],
+  "yaw_deg_left": 0.0,
+  "u0": 0.5,
+  "v0": 0.46,
+  "lens_mm": 24,
+  "tilt": 0,
+  "src": "docs/house-plan.json cameras.MB0",
+  "job_camera": "docs/house-plan.json cameras.MB0: loc [-0.7, 21.05, 1.05], yaw 0, u0 0.5, v0 0.46",
+  "note": null,
+  "projection": "u = u0 + 0.6667 x/d, v = v0 + 1.1852 (Hc - Z)/d; the camera frame fills the canvas (as clay_mbmc.py); uv below are frame fractions of this camera, px = uv x canvas"
+ },
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box_registry": [
+  77.49,
+  43.43,
+  2642.51,
+  1486.57
+ ],
+ "depth": "depth.png: uint16 planar forward distance d in metres x 5000; 65535 = nothing",
+ "ids": {
+  "file": "ids-MB0.png",
+  "json": "ids-MB0.json",
+  "labels": 23,
+  "dtype": "uint8",
+  "rule": "one label per slot id (masks.ids_masks); fixed furniture as fixed-<slot>, the shell as shell-*"
+ },
+ "fixed": [
+  {
+   "name": "fixed-bed",
+   "box": [
+    -1.6,
+    0.2,
+    17.66,
+    19.66,
+    0.06,
+    0.32
+   ],
+   "src": "frame"
+  },
+  {
+   "name": "fixed-bed",
+   "box": [
+    -1.58,
+    0.18,
+    17.68,
+    19.64,
+    0.32,
+    0.5
+   ],
+   "src": "mattress"
+  },
+  {
+   "name": "fixed-bed",
+   "box": [
+    -1.6,
+    0.2,
+    17.66,
+    17.71,
+    0,
+    1.15
+   ],
+   "src": "head"
+  },
+  {
+   "name": "fixed-nightstands",
+   "box": [
+    -2.1,
+    -1.65,
+    17.66,
+    18.06,
+    0.0,
+    0.55
+   ],
+   "src": "plan_m"
+  },
+  {
+   "name": "fixed-nightstands",
+   "box": [
+    0.25,
+    0.7,
+    17.66,
+    18.06,
+    0.0,
+    0.55
+   ],
+   "src": "plan_m"
+  },
+  {
+   "name": "fixed-wall-shelf",
+   "box": [
+    -1.6,
+    0.2,
+    17.66,
+    17.9,
+    1.46,
+    1.5
+   ],
+   "src": "plan_m"
+  },
+  {
+   "name": "fixed-bench",
+   "box": [
+    -1.35,
+    -0.05,
+    19.76,
+    20.16,
+    0.0,
+    0.45
+   ],
+   "src": "plan_m"
+  }
+ ],
+ "fixed_notes": [
+  "selection fixed text: not sold, not counted (to register in the clay): a bed with a milk-painted wood headboard and a turned leg; honey oak nightstands with a brass knob; a bench at the bed foot; an oak shelf on brass brackets in mb1",
+  "wall-shelf: fixed-product of ['warm-modern'], drawn because the selection fixed text names it",
+  "bench: fixed-product of ['warm-modern'], drawn because the selection fixed text names it"
+ ],
+ "products": [
+  {
+   "slot": "framed-art",
+   "card_id": "framed-art-2-aliexpress-misty-landscape-386242-master",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 60.0,
+    "depth": 0.1,
+    "height": 40.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      -1.0,
+      -0.4,
+      17.66,
+      17.661,
+      1.5,
+      1.9
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.441,
+    0.559,
+    0.1627,
+    0.3027
+   ],
+   "uv_clipped": [
+    0.441,
+    0.559,
+    0.1627,
+    0.3027
+   ],
+   "px": [
+    1200,
+    249,
+    1522,
+    445
+   ],
+   "px_area": 31322,
+   "label": 7,
+   "note": null
+  },
+  {
+   "slot": "bedside-sconces",
+   "card_id": "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 15.0,
+    "depth": 22.0,
+    "height": 29.0
+   },
+   "size_src": "card W x H x D",
+   "boxes3d": [
+    {
+     "box": [
+      -1.95,
+      -1.8,
+      17.66,
+      17.88,
+      1.195,
+      1.485
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      0.4,
+      0.55,
+      17.66,
+      17.88,
+      1.195,
+      1.485
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.2371,
+    0.7629,
+    0.2974,
+    0.4093
+   ],
+   "uv_clipped": [
+    0.2371,
+    0.7629,
+    0.2974,
+    0.4093
+   ],
+   "px": [
+    645,
+    455,
+    2076,
+    627
+   ],
+   "px_area": 42817,
+   "label": 8,
+   "note": null
+  },
+  {
+   "slot": "bedding",
+   "card_id": "bedding-cj-washed-linen-natural-set",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {},
+   "size_src": "plan envelope (card has no dimensions)",
+   "boxes3d": [
+    {
+     "box": [
+      -1.57,
+      0.17,
+      18.3,
+      19.68,
+      0.5,
+      0.58
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.0766,
+    0.9234,
+    0.6626,
+    0.9358
+   ],
+   "uv_clipped": [
+    0.0766,
+    0.9234,
+    0.6626,
+    0.9358
+   ],
+   "px": [
+    208,
+    1014,
+    2513,
+    1433
+   ],
+   "px_area": 460929,
+   "label": 9,
+   "note": null
+  },
+  {
+   "slot": "pillowcases",
+   "card_id": "pillowcases-cj-linen-pair-coconut-button",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 74.0,
+    "height": 48.0
+   },
+   "size_src": "card WxH, plan for the rest; pair card: two items in the plan box",
+   "boxes3d": [
+    {
+     "box": [
+      -1.47,
+      -0.73,
+      17.735,
+      18.215,
+      0.5,
+      0.66
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      -0.67,
+      0.07,
+      17.735,
+      18.215,
+      0.5,
+      0.66
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.3189,
+    0.6811,
+    0.5994,
+    0.6899
+   ],
+   "uv_clipped": [
+    0.3189,
+    0.6811,
+    0.5994,
+    0.6899
+   ],
+   "px": [
+    868,
+    917,
+    1854,
+    1014
+   ],
+   "px_area": 54347,
+   "label": 10,
+   "note": null
+  },
+  {
+   "slot": "cushions",
+   "card_id": "cushions-aliexpress-farmhouse-floral-pillow-covers-166217",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 45.0,
+    "height": 45.0
+   },
+   "size_src": "plan envelope (flat textile card 45 x 45 cm folded/draped)",
+   "boxes3d": [
+    {
+     "box": [
+      -1.0,
+      -0.4,
+      18.2,
+      18.32,
+      0.58,
+      0.95
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.4267,
+    0.5733,
+    0.5016,
+    0.664
+   ],
+   "uv_clipped": [
+    0.4267,
+    0.5733,
+    0.5016,
+    0.664
+   ],
+   "px": [
+    1161,
+    767,
+    1560,
+    1016
+   ],
+   "px_area": 99324,
+   "label": 11,
+   "note": null
+  },
+  {
+   "slot": "throw",
+   "card_id": "throw-cj-cotton-waffle-ruffle-khaki-150x200",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 150.0,
+    "height": 200.0
+   },
+   "size_src": "plan envelope (flat textile card 150 x 200 cm folded/draped)",
+   "boxes3d": [
+    {
+     "box": [
+      -1.61,
+      0.21,
+      19.25,
+      19.65,
+      0.58,
+      0.61
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.0667,
+    0.9333,
+    0.7497,
+    0.8579
+   ],
+   "uv_clipped": [
+    0.0667,
+    0.9333,
+    0.7497,
+    0.8579
+   ],
+   "px": [
+    181,
+    1147,
+    2540,
+    1314
+   ],
+   "px_area": 358295,
+   "label": 12,
+   "note": null
+  },
+  {
+   "slot": "curtains",
+   "card_id": "curtains-aliexpress-natural-linen-curtains-84-784378",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {},
+   "size_src": "plan envelope (card has no dimensions)",
+   "boxes3d": [
+    {
+     "box": [
+      -2.3,
+      -2.18,
+      17.88,
+      18.1,
+      0.0,
+      2.82
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      -2.3,
+      -2.18,
+      19.6,
+      19.82,
+      0.0,
+      2.82
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -0.3672,
+    0.1887,
+    -1.2455,
+    1.4717
+   ],
+   "uv_clipped": [
+    0.0,
+    0.1887,
+    0.0,
+    1.0
+   ],
+   "px": [
+    377,
+    0,
+    514,
+    1179
+   ],
+   "px_area": 156901,
+   "label": 13,
+   "note": null
+  },
+  {
+   "slot": "sill-vase",
+   "card_id": "sill-vase-cj-cream-fluted-column-25",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 8.5,
+    "depth": 8.5,
+    "height": 24.7
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      -2.4925,
+      -2.4075,
+      18.2575,
+      18.3425,
+      0.75,
+      0.997
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.0586,
+    0.0924,
+    0.4825,
+    0.5913
+   ],
+   "uv_clipped": [
+    0.0586,
+    0.0924,
+    0.4825,
+    0.5913
+   ],
+   "px": [
+    173,
+    738,
+    240,
+    905
+   ],
+   "px_area": 11106,
+   "label": 14,
+   "note": null
+  },
+  {
+   "slot": "floor-lamp",
+   "card_id": "floor-lamp-aliexpress-pleated-walnut-37x158-062736",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 37.0,
+    "depth": 37.0,
+    "height": 158.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      0.765,
+      1.135,
+      18.065,
+      18.435,
+      0.0,
+      1.58
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.8272,
+    0.9678,
+    0.2198,
+    0.9359
+   ],
+   "uv_clipped": [
+    0.8272,
+    0.9678,
+    0.2198,
+    0.9359
+   ],
+   "px": [
+    2294,
+    336,
+    2573,
+    1432
+   ],
+   "px_area": 253125,
+   "label": 15,
+   "note": null
+  },
+  {
+   "slot": "pendant",
+   "card_id": "pendant-aliexpress-pleated-cone-shade-41",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 41.0,
+    "depth": 41.0
+   },
+   "size_src": "card W, plan z for the height",
+   "boxes3d": [
+    {
+     "box": [
+      0.195,
+      0.605,
+      19.455,
+      19.865,
+      2.1,
+      2.45
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.8741,
+    1.2342,
+    -0.9402,
+    -0.3202
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "nightstand-tray",
+   "card_id": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 23.0,
+    "depth": 23.0,
+    "height": 2.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      -1.995,
+      -1.765,
+      17.725,
+      17.955,
+      0.55,
+      0.57
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.2211,
+    0.2865,
+    0.6311,
+    0.6515
+   ],
+   "uv_clipped": [
+    0.2211,
+    0.2865,
+    0.6311,
+    0.6515
+   ],
+   "px": [
+    601,
+    966,
+    780,
+    997
+   ],
+   "px_area": 2882,
+   "label": 16,
+   "note": null
+  },
+  {
+   "slot": "nightstand-vase",
+   "card_id": "nightstand-vase-cj-unglazed-white-amphora-26",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 12.0,
+    "depth": 12.0,
+    "height": 26.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      -2.01,
+      -1.89,
+      17.78,
+      17.9,
+      0.57,
+      0.83
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.2228,
+    0.2574,
+    0.5397,
+    0.6406
+   ],
+   "uv_clipped": [
+    0.2228,
+    0.2574,
+    0.5397,
+    0.6406
+   ],
+   "px": [
+    618,
+    826,
+    691,
+    981
+   ],
+   "px_area": 11153,
+   "label": 17,
+   "note": null
+  },
+  {
+   "slot": "trinket-dish",
+   "card_id": "trinket-dish-cj-cream-petal-dish-9",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 9.0,
+    "depth": 9.0
+   },
+   "size_src": "card W, plan z for the height",
+   "boxes3d": [
+    {
+     "box": [
+      -1.835,
+      -1.745,
+      17.855,
+      17.945,
+      0.57,
+      0.61
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.2563,
+    0.282,
+    0.6232,
+    0.6432
+   ],
+   "uv_clipped": [
+    0.2563,
+    0.282,
+    0.6232,
+    0.6432
+   ],
+   "px": [
+    705,
+    954,
+    761,
+    985
+   ],
+   "px_area": 1626,
+   "label": 18,
+   "note": null
+  },
+  {
+   "slot": "candle-holders",
+   "card_id": "candle-holders-cj-ceramic-chamberstick-beige-pair",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {},
+   "size_src": "plan centre + z, slot envelope r 0.15 (card has no dimensions)",
+   "boxes3d": [
+    {
+     "box": [
+      0.35,
+      0.65,
+      17.73,
+      18.03,
+      0.55,
+      0.77
+     ],
+     "shape": "cyl"
+    },
+    {
+     "box": [
+      0.46,
+      0.76,
+      17.67,
+      17.97,
+      0.55,
+      0.77
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.7108,
+    0.816,
+    0.5582,
+    0.6562
+   ],
+   "uv_clipped": [
+    0.7108,
+    0.816,
+    0.5582,
+    0.6562
+   ],
+   "px": [
+    1956,
+    854,
+    2189,
+    1005
+   ],
+   "px_area": 33421,
+   "label": 19,
+   "note": null
+  },
+  {
+   "slot": "basket",
+   "card_id": "basket-aliexpress-seagrass-belly-handles-l-32x27-827735",
+   "option": {
+    "size": "xxl-diameter-30cm"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 32.0,
+    "depth": 32.0,
+    "height": 27.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      0.79,
+      1.11,
+      19.94,
+      20.26,
+      0.0,
+      0.27
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    1.3949,
+    2.0274,
+    1.2928,
+    2.0352
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "framed-art-2",
+   "card_id": "framed-art-aliexpress-vintage-sketch-885707-work",
+   "option": {
+    "design": "another design"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 60.0,
+    "depth": 0.1,
+    "height": 40.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      -0.715,
+      -0.115,
+      17.7145,
+      17.7155,
+      1.469,
+      1.869
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.497,
+    0.617,
+    0.1689,
+    0.3111
+   ],
+   "uv_clipped": [
+    0.497,
+    0.617,
+    0.1689,
+    0.3111
+   ],
+   "px": [
+    1352,
+    258,
+    1679,
+    445
+   ],
+   "px_area": 61149,
+   "label": 20,
+   "note": null
+  },
+  {
+   "slot": "shelf-vase-left",
+   "card_id": "vase-cj-french-matte-white-35",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 20.0,
+    "depth": 20.0,
+    "height": 35.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      -1.495,
+      -1.295,
+      17.68,
+      17.88,
+      1.5,
+      1.85
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.3328,
+    0.3823,
+    0.1609,
+    0.3017
+   ],
+   "uv_clipped": [
+    0.3328,
+    0.3823,
+    0.1609,
+    0.3017
+   ],
+   "px": [
+    918,
+    246,
+    1032,
+    445
+   ],
+   "px_area": 22290,
+   "label": 21,
+   "note": null
+  },
+  {
+   "slot": "shelf-vase-right",
+   "card_id": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 15.5,
+    "depth": 12.5,
+    "height": 24.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      -0.0775,
+      0.0775,
+      17.7175,
+      17.8425,
+      1.5,
+      1.74
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.6245,
+    0.6616,
+    0.205,
+    0.3
+   ],
+   "uv_clipped": [
+    0.6245,
+    0.6616,
+    0.205,
+    0.3
+   ],
+   "px": [
+    1699,
+    314,
+    1801,
+    445
+   ],
+   "px_area": 13265,
+   "label": 22,
+   "note": null
+  },
+  {
+   "slot": "bench-throw",
+   "card_id": "bench-throw-cj-waffle-blanket-200x230-beige",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 230.0,
+    "depth": 200.0
+   },
+   "size_src": "plan envelope (flat textile card 230 x 200 cm folded/draped)",
+   "boxes3d": [
+    {
+     "box": [
+      -1.3,
+      -0.75,
+      19.8,
+      20.16,
+      0.45,
+      0.47
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.0506,
+    0.4733,
+    1.0099,
+    1.259
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "bench-basket",
+   "card_id": "basket-cj-jute-rope-cylinder",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 35.0,
+    "depth": 35.0,
+    "height": 39.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      -0.575,
+      -0.225,
+      19.785,
+      20.135,
+      0.0,
+      0.39
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.5659,
+    0.8461,
+    1.0784,
+    1.82
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "rug",
+   "card_id": null,
+   "option": null,
+   "placeholder": true,
+   "card_cm": {},
+   "size_src": "FB43 placeholder: plan envelope (no card)",
+   "boxes3d": [
+    {
+     "box": [
+      -2.2,
+      0.8,
+      18.7,
+      20.9,
+      0.0,
+      0.012
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -6.1667,
+    7.1667,
+    0.9835,
+    8.7563
+   ],
+   "uv_clipped": [
+    0.0,
+    1.0,
+    0.9835,
+    1.0
+   ],
+   "px": [
+    168,
+    1505,
+    2553,
+    1530
+   ],
+   "px_area": 2136,
+   "label": 23,
+   "note": null
+  }
+ ],
+ "missing": [],
+ "no_product": [
+  {
+   "slot": "planter",
+   "why": "no pick (buyable: [])"
+  },
+  {
+   "slot": "bedside-carafe",
+   "why": "no pick (buyable: [])"
+  },
+  {
+   "slot": "magazine-holder",
+   "why": "no pick (buyable: [])"
+  }
+ ],
+ "not_visible": [
+  "pendant",
+  "basket",
+  "bench-throw",
+  "bench-basket"
+ ],
+ "sources": {
+  "house_plan": "docs/house-plan.json (rooms, footprint.porch, openings, windows, fixed_1_1, cameras)",
+  "slots": [
+   "data/slots/master.json"
+  ],
+  "selection": [
+   "data/selections/master.modern-country.json"
+  ],
+  "brief": "briefs/scene-modern-country-master-2026-12-16.md",
+  "cards": [
+   "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on",
+   "basket-aliexpress-seagrass-belly-handles-l-32x27-827735",
+   "basket-cj-jute-rope-cylinder",
+   "bedding-cj-washed-linen-natural-set",
+   "bench-throw-cj-waffle-blanket-200x230-beige",
+   "candle-holders-cj-ceramic-chamberstick-beige-pair",
+   "curtains-aliexpress-natural-linen-curtains-84-784378",
+   "cushions-aliexpress-farmhouse-floral-pillow-covers-166217",
+   "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge",
+   "floor-lamp-aliexpress-pleated-walnut-37x158-062736",
+   "framed-art-2-aliexpress-misty-landscape-386242-master",
+   "framed-art-aliexpress-vintage-sketch-885707-work",
+   "nightstand-vase-cj-unglazed-white-amphora-26",
+   "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+   "pendant-aliexpress-pleated-cone-shade-41",
+   "pillowcases-cj-linen-pair-coconut-button",
+   "sill-vase-cj-cream-fluted-column-25",
+   "throw-cj-cotton-waffle-ruffle-khaki-150x200",
+   "trinket-dish-cj-cream-petal-dish-9",
+   "vase-cj-french-matte-white-35"
+  ],
+  "method": "clay_mbmc.py / clay_kids.py, generalised"
+ },
+ "shell_note": "house-plan base geometry (interior faces, 0.35 window reveals, closed leaves per the plan); style finishes (panelling, colour blocks, stone, arches) are the brief's words for the plate, not drawn here",
+ "plate_labels": [
+  "fixed-bed",
+  "fixed-nightstands",
+  "fixed-wall-shelf",
+  "shell-ceiling",
+  "shell-door-leaf",
+  "shell-floor",
+  "shell-reveal",
+  "shell-wall",
+  "shell-window"
+ ]
+}

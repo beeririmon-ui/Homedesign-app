@@ -545,12 +545,14 @@ def runlist(a):
     doc = C.load(a.file)
     jobs = doc['jobs']
     upto = float(a.package)
-    key = 'package_usd_tiers' if getattr(a, 'order', 'room-first') == 'tiers' else 'package_usd_room_first'
+    key = {'tiers': 'package_usd_tiers', 'fb149': 'package_usd_fb149'}.get(getattr(a, 'order', 'room-first'), 'package_usd_room_first')
     key = key if any(key in j for j in jobs) else 'package_usd'  # an older run list: its own package_usd
     inpk = [j for j in jobs if j.get(key) is not None and j[key] <= upto]
     if key == 'package_usd_room_first':  # run room by room (rooms.room_first.at_2), each room in the list order
         pos = {j['id']: n for n, j in enumerate(jobs)}
         jobs = sorted(jobs, key=lambda j: (j.get('room_first_rank') or 10 ** 6, pos[j['id']]))
+    if key == 'package_usd_fb149':  # 2026-12-26: the order of fb149_order (scripts/render/run_list_fb149.py)
+        jobs = sorted(jobs, key=lambda j: j.get('fb149_rank') or 10 ** 6)
     known, seen = {j['id'] for j in inpk}, set()
     done = {(d['style'], d['frame'], d['slot']) for d in (doc.get('refresh') or {}).get('done') or []}
     res, fails = [], []
@@ -636,7 +638,7 @@ def main(argv=None):
     ap.add_argument('--file', default=C.rp('status', 'run-list-2026-12-23.json'), help='runlist: the run list')
     ap.add_argument('--package', default='25', help='runlist: the packages up to this many USD (10, 25, 50, 100)')
     ap.add_argument('--provider', default='gemini', help='runlist: gemini | code')
-    ap.add_argument('--order', default='room-first', choices=['room-first', 'tiers'], help='runlist: room-first at 2 options (default) or the old tier order')
+    ap.add_argument('--order', default='room-first', choices=['room-first', 'tiers', 'fb149'], help='runlist: room-first at 2 options (default) or the old tier order')
     ap.add_argument('--note', default='')
     ap.add_argument('--approval', default='', help='runlist --live only: FB148')
     ap.add_argument('--prompt-add', default='', help='runlist --live only: one corrective sentence of a retake')

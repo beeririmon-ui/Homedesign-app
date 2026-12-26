@@ -3,7 +3,8 @@
   "house_room_id": "kitchen-dining",
   "views": ["D1", "D2"],
   "camera_point": "PD",
-  "version": "0.4.1",
+  "version": "0.4.2",
+  "update_0_4_2": "2026-12-26: FB149 (owner approved, docs/studio-rules.md FB149; data/leads/fb147-2026-12-25/rulings.json blocked_slots): the 12 slots the designer filled with a product have by_style default + status 'filled (FB149)' (fb149 keeps the old status); 9 slots more leave the frames of their style (frames [] + fb145 'omit (FB149 ...)'), among them the mediterranean kitchen floor vase (the amphora at ₪959 was turned down). No geometry changed. Was 0.4.1.",
   "update_0_4_1": "2026-12-25: FB145 (owner approved, docs/studio-rules.md FB145; status/design-rulings-src-last-b-2026-12-23.json): the round B 'omit' slots of this file leave the frames of their style (by_style frames [] + fb145); the 'fixed' slots are drawn 'as in the room, coming soon' from the designer's spec, not sold (data/selections placeholder, rule FB145; no slot geometry changed for them); the 28 waived earlier stay defined. Size rule (for_manager 1, the manager's default): a free-standing or hanging item may be up to 20% smaller than its envelope after a clay check; larger stays capped at 10%. Was 0.4.0.",
   "update_0_4_0": "2026-12-17: FB114 (owner approved registering the proposed slots): the style proposals in data/slots/proposed/dining-room.*.json (and rooms.warm-modern.json) are merged; see by_style.rule_fb114. Was 0.3.0.",
   "update_0_3_0": "2026-11-24: house plan 1.3.9, owner decision AP3-KW (approval 3 for the kitchen-dining and the registration). Added by_style.warm-modern: D1 unchanged and D2 at yaw -86 [KD-15] (the Nordic D2 above stays -91), positions, z and frames as rendered and QA-passed in assets/renders/dining/warm-modern/stage1-2026-11-20/ (manifest.json; qa/reports/2026-11-20-kitchen-dining and 2026-11-24-kitchen-d2-stage), [KD-13] and [KD-17] (the frame 64 x 49 at Y 0.80-1.44, the moon jar at Y 1.735, the tableware and canisters in the widened niche, the tea towels a set of 2, mugs at Y 3.50-3.70), herb-pots not used, the empty slots, the walnut table, chairs and bench of plan B, the pendant wheel V1 / V3, the counting; and the warm-modern-only slots serving-boards and counter-vessel (placement surface for both). Not registered (not rendered): dining-rug, kitchen-runner, utensil-crock, step-stool (gaps), the AE mills, boards, bench pad and silk dome. Every Nordic value, slot and set_of unchanged. Reasons: docs/proposals/wm-registration-1-3-9-2026-11-24.md.",
@@ -136,7 +137,9 @@
           "typology": "M1 amphora (exclusive)",
           "replaces": "the approved floor vase",
           "status": "gap (IL)",
-          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.mediterranean.json changed_slots.floor-vase"
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.mediterranean.json changed_slots.floor-vase",
+          "frames": [],
+          "fb145": "omit (FB149, 2026-12-26; the FB145 (2) rule): not drawn, the frame is whole without it (data/leads/fb147-2026-12-25/rulings.json blocked_slots[17])"
         },
         "table-runner": {
           "typology": "M6 peshtemal / fouta runner",
@@ -147,8 +150,10 @@
         "cutting-boards": {
           "typology": "M4 olive wood with handle",
           "replaces": "the approved boards",
-          "status": "gap (IL)",
-          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.mediterranean.json changed_slots.cutting-boards"
+          "status": "filled (FB149, 2026-12-26): default cutting-boards-cj-olive-wood-irregular-paddle",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.mediterranean.json changed_slots.cutting-boards",
+          "default": "cutting-boards-cj-olive-wood-irregular-paddle",
+          "fb149": "docs/studio-rules.md FB149: the designer's product (data/leads/fb147-2026-12-25/rulings.json blocked_slots[16]); was: gap (IL)"
         },
         "open-shelf-ceramics": {
           "typology": "M10 unglazed clay water jug",

@@ -4,7 +4,7 @@
  "by": "render-agent (REG1 finish plan A3, $0, no image call)",
  "rule": "docs/ops/assets-and-replacement.md 4.ב step 3: the clay of the 54 FB101 frames, kept in the repo next to the approved plate (this folder). Each folder: guide-plate.png (the clay the plate was made from), guide-hero.png, ids-<frame>.png + ids-<frame>.json (one label per slot, masks.ids_masks), depth.png (uint16, planar forward distance in metres x 5000, 65535 = nothing) and clay.json (camera, boxes, sources). Read by scripts/render/run_list.py before the scratch copy.",
  "format": "PNG lossless at zlib level 9 (the scratch PNGs were written uncompressed: depth 2.3 MB a frame -> about 30 KB, the same pixels). No downscale and no quantisation: every file decodes to the scratch pixels (pixels_sha16). JSON copied byte for byte.",
- "total_bytes": 5700597,
+ "total_bytes": 5952580,
  "scratch_bytes_of_the_same_files": 126573874,
  "verified": {
   "exact": 33,
@@ -2502,6 +2502,116 @@
      "sha256": "5156670acd94066ed64b05d07034f3e0dea5900c5533f363d3c00cf0b7d7d2d6"
     }
    }
+  },
+  {
+   "style": "modern-country",
+   "room": "master",
+   "frame": "MB0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/modern-country/clay/master-MB0",
+   "plate": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB0MC.png",
+   "plate_source": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB0MC.png",
+   "from_": "scratch",
+   "verified": "camfit only (the approved plate predates FB101; it was not made from this clay)",
+   "evidence": "scratch $HD_SCRATCH/fb101/modern-country/master/MB0/clay (clay-run ok, 12 slots visible). Used for the FB130 MC master wheel boxes. masks.camfit(plate, guide-plate) = {'median_px': 10.51, 'p90_px': 127.0, 'scope': 'all clay edges', 'gate': 'fail'}",
+   "bytes": 103084,
+   "files": {
+    "clay.json": {
+     "bytes": 18369,
+     "copied": "byte for byte"
+    },
+    "depth.png": {
+     "bytes": 30663,
+     "scratch_bytes": 667580,
+     "pixels_sha16": "f2d1e0164601e20b",
+     "pixels_sha16_method": "sha256(cv2 IMREAD_UNCHANGED bytes)[:16]",
+     "dtype": "uint16"
+    },
+    "guide-hero.png": {
+     "bytes": 23559,
+     "scratch_bytes": 111705,
+     "pixels_sha16": "75af0b6aa2966f6b",
+     "pixels_sha16_method": "sha256(cv2 IMREAD_UNCHANGED bytes)[:16]",
+     "dtype": "uint8"
+    },
+    "guide-plate.png": {
+     "bytes": 20811,
+     "scratch_bytes": 41888,
+     "pixels_sha16": "401a051665aac34e",
+     "pixels_sha16_method": "sha256(cv2 IMREAD_UNCHANGED bytes)[:16]",
+     "dtype": "uint8"
+    },
+    "ids-MB0.json": {
+     "bytes": 435,
+     "copied": "byte for byte"
+    },
+    "ids-MB0.png": {
+     "bytes": 9247,
+     "scratch_bytes": 32157,
+     "pixels_sha16": "57e213d3ac81d897",
+     "pixels_sha16_method": "sha256(cv2 IMREAD_UNCHANGED bytes)[:16]",
+     "dtype": "uint8"
+    }
+   }
+  },
+  {
+   "style": "modern-country",
+   "room": "master",
+   "frame": "MB1",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/modern-country/clay/master-MB1",
+   "plate": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB1MC.png",
+   "plate_source": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB1MC.png",
+   "from_": "scratch",
+   "verified": "camfit only (the approved plate predates FB101; it was not made from this clay)",
+   "evidence": "scratch $HD_SCRATCH/fb101/modern-country/master/MB1/clay (clay-run ok, 12 slots visible). Used for the FB130 MC master wheel boxes. masks.camfit(plate, guide-plate) = {'median_px': 4.78, 'p90_px': 372.5, 'scope': 'shell edges only', 'gate': 'fail'}",
+   "bytes": 148899,
+   "files": {
+    "clay.json": {
+     "bytes": 19320,
+     "copied": "byte for byte"
+    },
+    "depth.png": {
+     "bytes": 56498,
+     "scratch_bytes": 2810031,
+     "pixels_sha16": "9235f4fe888da250",
+     "pixels_sha16_method": "sha256(cv2 IMREAD_UNCHANGED bytes)[:16]",
+     "dtype": "uint16"
+    },
+    "guide-hero.png": {
+     "bytes": 32691,
+     "scratch_bytes": 118590,
+     "pixels_sha16": "8a2f751d13c2c727",
+     "pixels_sha16_method": "sha256(cv2 IMREAD_UNCHANGED bytes)[:16]",
+     "dtype": "uint8"
+    },
+    "guide-plate.png": {
+     "bytes": 27217,
+     "scratch_bytes": 63550,
+     "pixels_sha16": "e55895e63a645c72",
+     "pixels_sha16_method": "sha256(cv2 IMREAD_UNCHANGED bytes)[:16]",
+     "dtype": "uint8"
+    },
+    "ids-MB1.json": {
+     "bytes": 406,
+     "copied": "byte for byte"
+    },
+    "ids-MB1.png": {
+     "bytes": 12767,
+     "scratch_bytes": 36317,
+     "pixels_sha16": "4f099278def10251",
+     "pixels_sha16_method": "sha256(cv2 IMREAD_UNCHANGED bytes)[:16]",
+     "dtype": "uint8"
+    }
+   }
+  }
+ ],
+ "added": [
+  {
+   "date": "2026-12-25",
+   "frames": [
+    "modern-country/master/MB0",
+    "modern-country/master/MB1"
+   ],
+   "why": "coordinator request: the MC master clay was scratch-only, so run_list dropped its jobs without HD_SCRATCH"
   }
  ]
 }
