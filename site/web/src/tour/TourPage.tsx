@@ -4529,7 +4529,7 @@ export function TourPage() {
                 )),
               )}
               {shown
-                .filter((s) => s.options.some((o) => o.dims_he))
+                .filter((s) => optionOf(s, sel).dims_he)
                 .map((s) => (
                   <span
                     key={s.id}

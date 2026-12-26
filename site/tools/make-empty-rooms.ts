@@ -37,6 +37,8 @@ type Cfg = {
   styles: string[];
   keep: string[];
   products?: string[];
+  /** MOCK57: a frame's approved plate with a defect repaired in a file of its own (2720 wide or 1920), drawn in its place */
+  repairs?: Record<string, { plate: string; sha256: string; why: string }>;
   rooms: Record<string, { group: string; frames: Record<string, { key: string; camera: string; frame_he: string | null }> }>;
   cameras: Record<string, Cam | string>;
 };
@@ -67,7 +69,7 @@ const ASSETS = repoPath(cfg.plates, '..');
 const OUT = join(MEDIA_OUT, 'tour/empty');
 mkdirSync(OUT, { recursive: true });
 
-type Row = Plate & { group: string; key: string; id: string; camera: Cam; frame_he: string | null; order: number };
+type Row = Plate & { group: string; key: string; id: string; camera: Cam; frame_he: string | null; order: number; repaired?: string };
 const rows: Row[] = plates.frames.map((p) => {
   const room = cfg.rooms[p.room];
   if (!room) throw new Error(`${cfg.plates}: ${p.style} ${p.room} ${p.frame}: no room "${p.room}" in tools/tour/empty-rooms.json`);
@@ -90,6 +92,19 @@ const rows: Row[] = plates.frames.map((p) => {
     order: ORDER.indexOf(room.group) * 100 + Object.keys(room.frames).indexOf(p.frame),
   };
 });
+for (const [id, x] of Object.entries(cfg.repairs ?? {})) {
+  const r = rows.find((y) => y.id === id);
+  if (!r) throw new Error(`tools/tour/empty-rooms.json: repairs names ${id}, which no plate is`);
+  const sha = createHash('sha256')
+    .update(readFileSync(repoPath(x.plate)))
+    .digest('hex');
+  if (sha !== x.sha256) throw new Error(`${x.plate}: its bytes are not tools/tour/empty-rooms.json's (sha256)`);
+  // the sheet's key follows the repaired file
+  Object.assign(r, { sha256: sha, repaired: x.plate });
+}
+/** the frame's plate, at the sheet's size */
+const plateOf = async (r: Row): Promise<string | Buffer> =>
+  r.repaired ? sharp(repoPath(r.repaired)).resize(W, H, { kernel: 'lanczos3' }).png().toBuffer() : join(ASSETS, r.file);
 const ids = new Set<string>();
 for (const r of rows) {
   if (ids.has(r.id)) throw new Error(`two plates are frame ${r.id}`);
@@ -106,7 +121,8 @@ for (const k of products) {
   if (!ids.has(k)) throw new Error(`tools/tour/empty-rooms.json: products names ${k}, which no plate is`);
   if (cfg.keep.includes(k)) throw new Error(`tools/tour/empty-rooms.json: ${k} is both kept and in products`);
   const [key, style] = k.split('--');
-  if (!existsSync(sitePath(`tools/tour/${key}.${style}.json`))) throw new Error(`tools/tour/empty-rooms.json: products names ${k}: no tools/tour/${key}.${style}.json`);
+  if (!existsSync(sitePath(`tools/tour/${key}.${style}.json`)))
+    throw new Error(`tools/tour/empty-rooms.json: products names ${k}: no tools/tour/${key}.${style}.json`);
 }
 const live = rows.filter((r) => !cfg.keep.includes(r.id));
 const held = rows.filter((r) => cfg.keep.includes(r.id));
@@ -146,7 +162,7 @@ for (const sh of sheets) {
   const out = join(OUT, `${sh.name}.${W}.webp`);
   if (stamp[sh.name] === key && existsSync(out)) continue;
   await sharp({ create: { width: sw, height: shh, channels: 3, background: { r: 0, g: 0, b: 0 } }, limitInputPixels: false })
-    .composite(sh.rows.map((r, i) => ({ input: join(ASSETS, r.file), left: (i % cols) * W, top: Math.floor(i / cols) * H })))
+    .composite((await Promise.all(sh.rows.map(plateOf))).map((input, i) => ({ input, left: (i % cols) * W, top: Math.floor(i / cols) * H })))
     .webp({ quality: QUALITY, effort: 6 })
     .toFile(out);
   wrote++;
@@ -158,7 +174,12 @@ writeFileSync(stampFile, JSON.stringify(nextStamp, null, 1) + '\n');
 // ---------- the frames as the page reads them ----------
 const styleName = (s: string): string => read<{ name_he: string }>(join(GENERATED, `tour.living-room.${s}.json`)).name_he;
 const placeholder = async (r: Row): Promise<string> =>
-  `data:image/webp;base64,${(await sharp(join(ASSETS, r.file)).resize(48, 27).webp({ quality: 50 }).toBuffer()).toString('base64')}`;
+  `data:image/webp;base64,${(
+    await sharp(await plateOf(r))
+      .resize(48, 27)
+      .webp({ quality: 50 })
+      .toBuffer()
+  ).toString('base64')}`;
 const frames: Record<string, unknown> = {};
 /** MOCK44: a frame with its products: its base is its place on its sheet */
 const bases: Record<string, { src: string; width: number; rect: [number, number, number, number]; w: number; h: number; placeholder: string }> = {};

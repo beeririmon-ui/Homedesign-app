@@ -44,6 +44,15 @@ export function itemSku(o: ItemCardOptions | undefined, product: string, cardId?
       const own = best.filter((v) => inName(suffix, v));
       if (own.length === 1) best = own;
     }
+    // MOCK57: a value read only from the card's own id (`…-light-brown`) gives way to the one the option's suffix names
+    // (`…-light-brown-red`: the red set)
+    if (best.length === 1 && cardId && product.startsWith(`${cardId}-`) && inName(new Set(words(cardId)), best[0]!)) {
+      const suffix = new Set(words(product.slice(cardId.length + 1)));
+      const said = hit.filter((v) => inName(suffix, v));
+      const top = Math.max(0, ...said.map((v) => words(v).length));
+      const own = said.filter((v) => words(v).length === top);
+      if (own.length === 1) best = own;
+    }
     // MOCK34: the product named by its card alone, on a value the room's own SKU extends (`beige` and the room's
     // `beige-2pcs`: the card `…-beige-45x65-pair` is the beige pair, never the single beige towel), is the room's
     const h = home?.values[a.id];

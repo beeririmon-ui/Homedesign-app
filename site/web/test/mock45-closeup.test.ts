@@ -94,7 +94,9 @@ describe('MOCK45: the files of the Artifact builds', () => {
     }, 0);
   for (const name of ['dist-share', 'dist-artifact']) {
     const dist = url(`../../${name}/`);
-    it.skipIf(!existsSync(new URL('media/shop/layers.webp', dist)))(`${name}: 40 files or more are free for the next rooms (of 500)`, () => {
+    // MOCK57: a release of the preview alone (scripts/release.py --only preview) does not hold the share build it leaves out
+    const leftOut = name === 'dist-share' && process.env.HD_RELEASE_ONLY === 'preview';
+    it.skipIf(leftOut || !existsSync(new URL('media/shop/layers.webp', dist)))(`${name}: 40 files or more are free for the next rooms (of 500)`, () => {
       expect(count(dist.pathname)).toBeLessThanOrEqual(460);
       expect(existsSync(new URL('media/rooms/living-room/nordic/M0/slots', dist))).toBe(false);
     });

@@ -74,7 +74,14 @@ type Cfg = {
 /** the slots a frame shows: its tour file's, less the ones it hides (MOCK47: `hide`) */
 const shown = (c: Cfg) => Object.keys(c.slots).filter((id) => !c.hide?.includes(id));
 /** the cards the shop holds back as drafts (data/products: DS API colours and visual weight unfilled) */
-const DRAFT = ['curtains-aliexpress-cotton-linen-curtain-look-902882', 'desk-lamp-aliexpress-solid-wood-table-lamp-045552'];
+const DRAFT = [
+  'curtains-aliexpress-cotton-linen-curtain-look-902882',
+  'desk-lamp-aliexpress-solid-wood-table-lamp-045552',
+  // MOCK57 (FB148): no price in data/economics yet
+  'table-lamp-aliexpress-solid-wood-table-lamp-045552',
+  'ledge-planter-aliexpress-terracotta-rim-pot-4pk-14x12',
+  'bookends-aliexpress-bamboo-bookends-897382',
+];
 const cfgs = readdirSync(url('../../tools/tour/'))
   .filter((n) => /^[a-z0-9-]+\.[a-z0-9-]+\.json$/.test(n))
   .map((n) => ({ n, c: read<Cfg>(`../../tools/tour/${n}`) }))
@@ -82,7 +89,12 @@ const cfgs = readdirSync(url('../../tools/tour/'))
 
 describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => {
   it('the eleven frames of FB128 / FB130 have their tour files, in their style’s pool', () => {
-    expect(cfgs.map((x) => `${x.c.room}--${x.c.style}`).sort()).toEqual(
+    expect(
+      cfgs
+        .filter((x) => x.c.pool === 'm44')
+        .map((x) => `${x.c.room}--${x.c.style}`)
+        .sort(),
+    ).toEqual(
       [
         'bath--nordic',
         'bath-b1--nordic',
@@ -98,7 +110,9 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
       ].sort(),
     );
     // one pool for the eleven (the Artifact's file limit: the pages of two styles share their space)
-    for (const { c } of cfgs) expect(c.pool).toBe('m44');
+    // MOCK57 (FB148): the twelve new frames share a pool of their own
+    expect(cfgs.filter((x) => x.c.pool === 'm57')).toHaveLength(12);
+    for (const { c } of cfgs) expect(['m44', 'm57']).toContain(c.pool);
   });
   for (const { n, c } of cfgs)
     it(`${n}: its layers, a mark on every product, its wheels and its count`, () => {
@@ -131,8 +145,9 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
         for (const o of s.options) if (!s.sale && !o.price_agorot) expect(DRAFT, `${id} ${s.id} ${o.position}: ${o.card_id} has no price`).toContain(o.card_id);
       }
       // every option is sold as its own card (the wheel's sets name theirs: `variant_cards`), never the slot's default
+      // MOCK57: or as another colour of the same card, its own SKU (its variant names the colour)
       for (const sl of r.slots)
-        if (sl.options.length > 1) expect(new Set(sl.options.map((o) => o.card_id)).size, `${id} ${sl.id}: options share a card`).toBe(sl.options.length);
+        if (sl.options.length > 1) expect(new Set(sl.options.map((o) => o.variant)).size, `${id} ${sl.id}: options share a SKU`).toBe(sl.options.length);
       // the wheels: the manifest's, each of two options at least, every option on the pool's pages
       expect(r.wheels).toEqual(c.wheels);
       for (const w of c.wheels) {
@@ -160,13 +175,15 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
     expect(D.isEmptyRoom('entry-c0--nordic' as RoomId)).toBe(false);
   });
   it('products per frame (the owner’s count)', () => {
-    const counts = Object.fromEntries(cfgs.map(({ c }) => [`${c.room}--${c.style}`, D.ROOMS[`${c.room}--${c.style}` as RoomId].slots.length]));
+    const counts = Object.fromEntries(
+      cfgs.filter((x) => x.c.pool === 'm44').map(({ c }) => [`${c.room}--${c.style}`, D.ROOMS[`${c.room}--${c.style}` as RoomId].slots.length]),
+    );
     expect(counts).toEqual({
       'bath--nordic': 5,
       'bath-b1--nordic': 5,
-      'boy--nordic': 8,
+      'boy--nordic': 9,
       'entry-c0--nordic': 1,
-      'entry-h0--nordic': 5,
+      'entry-h0--nordic': 8,
       'girl--nordic': 8,
       'master--modern-country': 7,
       'master--nordic': 10,

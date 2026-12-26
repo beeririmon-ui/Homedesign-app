@@ -72,6 +72,7 @@ import { basename, isAbsolute, join, relative } from 'node:path';
 import { GENERATED, MEDIA_OUT, REPO, repoPath, sitePath } from './lib/paths';
 import { nearness, type DepthCfg } from './lib/depth';
 import { CUT, hardenRim, mainPiece, rimCut } from './lib/cards';
+import { fixOf } from './lib/layer-gate';
 
 type Box = [number, number, number, number];
 type SlotCfg = {
@@ -347,6 +348,24 @@ for (const x of (Array.isArray(m.light) ? m.light : [m.light]) as (Light & { lig
   if (/^screen x \(1 - every alpha\)$/.test(x.blend)) x.blend = 'screen';
 }
 for (const l of m.layers) if (!l.shadow) l.shadow = NO_SHADOW;
+/** MOCK57 (FB148): a published FB128 / FB130 layer whose repaired take QA let in is read as that take, wherever a manifest
+ *  names it (a row, a wheel's set): the render folder's own files and manifest never change */
+const swapped = new Set<string>();
+const swapFixes = (x: unknown): void => {
+  if (!x || typeof x !== 'object') return;
+  const r = x as { layer?: unknown; shadow?: unknown };
+  if (typeof r.layer === 'string' && typeof r.shadow === 'string') {
+    const f = fixOf(join(dir, r.layer));
+    if (f) {
+      swapped.add(basename(r.layer));
+      r.layer = relative(dir, f.layer);
+      r.shadow = relative(dir, f.shadow);
+    }
+  }
+  for (const v of Object.values(x)) swapFixes(v);
+};
+swapFixes(m);
+if (swapped.size) console.log(`make-tour-room ${CFG}: repaired layers in place of the published ones: ${[...swapped].join(', ')}`);
 /** MOCK22: the option of its card a layer shows (`variants`), else the manifest's own name */
 const named = (product: string): string => c.variants?.[product] ?? product;
 // MOCK47: the config's `hide`: the slots leave the config and the manifest's lists before anything reads them
@@ -600,7 +619,9 @@ if (c.wheel_sets && !isSpec((m[c.wheel_sets] as { wheel?: unknown } | undefined)
 const wheelFiles = [...new Set([...(c.wheel_manifest ? [c.wheel_manifest] : []), ...(c.wheel_manifests ?? [])])];
 const wms = wheelFiles.map((f) => {
   if (!existsSync(join(dir, f))) fail(`the wheel manifest ${f} is not in ${c.layers}`);
-  return { file: f, mm: read<Manifest>(join(dir, f)) };
+  const mm = read<Manifest>(join(dir, f));
+  swapFixes(mm);
+  return { file: f, mm };
 });
 /** a row list's key: two options with the same rows are one option */
 const rowsKey = (rows: Row[]) => rows.map((r) => `${r.layer}|${r.shadow}`).join(';');
@@ -1483,6 +1504,15 @@ const itemOf = (cardId: string, product: string): ItemOpt | null => {
     if (best.length > 1 && product.startsWith(`${cardId}-`)) {
       const suffix = new Set(words(product.slice(cardId.length + 1)));
       const own = best.filter((v) => inName(suffix, v));
+      if (own.length === 1) best = own;
+    }
+    // MOCK57: a value read only from the card's own id (`…-light-brown`) gives way to the one the option's suffix names
+    // (`…-light-brown-red`: the red set)
+    if (best.length === 1 && product.startsWith(`${cardId}-`) && inName(new Set(words(cardId)), best[0]!)) {
+      const suffix = new Set(words(product.slice(cardId.length + 1)));
+      const said = hit.filter((v) => inName(suffix, v));
+      const top = Math.max(0, ...said.map((v) => words(v).length));
+      const own = said.filter((v) => words(v).length === top);
       if (own.length === 1) best = own;
     }
     const v = best.length === 1 ? best[0] : home?.values[a.id];

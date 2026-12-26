@@ -4,6 +4,7 @@
     python3.12 scripts/release.py                  # everything: builds, guards, scan, tests, the publish plan
     python3.12 scripts/release.py --only admin     # the admin page only (a decision, a price): no site build, no tests
     python3.12 scripts/release.py --only site      # the preview and the share build only
+    python3.12 scripts/release.py --only preview   # the preview only: the share is built and scanned, never planned
     python3.12 scripts/release.py refresh ARTIFACT --from-plan            # after a publish: what the plan sent is live
     python3.12 scripts/release.py refresh ARTIFACT --listing FILE [--version N]   # from the Artifact files listing
 
@@ -91,6 +92,7 @@ E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts", "e2e/pdp.spec.ts",  # FB
              "e2e/design-your-room.spec.ts",  # MOCK52 (FB134, FB138): the page "עצב את החדר שלך" itself; every style sells something
              "e2e/mock53.spec.ts",  # MOCK53: a lamp's light by the option shown; the mark follows the wheel's choice
              "e2e/mock55.spec.ts",  # MOCK55 (FB143): the look's button whole at three sizes, the wheel in the room, back, a clean room at rest
+             "e2e/mock57.spec.ts",  # MOCK57 (FB148): the fifteen new rooms: their products, a wheel, the cart
              "e2e/mock43.spec.ts"]  # MOCK43 (FB130): the approved D0 first, no veil, cover-fit; every style's arrival lite; a phone's 3 MB
 KNOWN_FLAKES = [  # status/backlog-low.md: a failure here is reported as known, never as a pass or a block
     {"id": "MOCK11-L1", "file": "mock7.spec.ts", "title": re.compile(r"^FB20, the 3D wheel: the throw on a ring"),
@@ -441,8 +443,11 @@ def scan(names: list[str]) -> dict:
 # ====================================================================================================================
 # the tests
 # ====================================================================================================================
-def tests() -> dict:
-    text = re.sub(r"\x1b\[[0-9;]*m", "", run("vitest", ["npx", "--no-install", "vitest", "run"], SITE))
+def tests(only: str | None = None) -> dict:
+    # MOCK57: with --only preview the share build is built and scanned but not released, so its own reserve of free
+    # files (mock45-closeup.test.ts, 40 of 500) does not stop the preview. A run that releases the share still holds it
+    env = {"HD_RELEASE_ONLY": "preview"} if only == "preview" else None
+    text = re.sub(r"\x1b\[[0-9;]*m", "", run("vitest", ["npx", "--no-install", "vitest", "run"], SITE, env))
     m = re.search(r"Tests\s+(\d+) passed(?: \| (\d+) skipped)?(?: \((\d+)\))?", text)
     vitest = {"passed": int(m.group(1)) if m else None, "skipped": int(m.group(2) or 0) if m else None}
     say(f"ok    vitest: {vitest['passed']} passed, {vitest['skipped']} skipped")
@@ -722,7 +727,7 @@ def refresh(args: argparse.Namespace) -> int:
 # ====================================================================================================================
 def release(args: argparse.Namespace) -> int:
     t0 = time.time()
-    names = {"site": ["preview", "share"], "admin": ["admin"]}.get(args.only, ["preview", "share", "admin"])
+    names = {"site": ["preview", "share"], "preview": ["preview"], "admin": ["admin"]}.get(args.only, ["preview", "share", "admin"])
     if PLAN.exists():
         PLAN.unlink()  # never a stale plan: it is written again only when this run passes
     meta = preflight(args.only)
@@ -735,11 +740,11 @@ def release(args: argparse.Namespace) -> int:
         checks["builds"] = build_site()
         checks["studio_exclude"] = guard_exclude()
     admin_build = None
-    if args.only != "site":
+    if args.only not in ("site", "preview"):
         admin_build = build_admin()
-    checks["scan"] = scan(names)
+    checks["scan"] = scan(["preview", "share"] if args.only == "preview" else names)
     if args.only != "admin":
-        checks["tests"] = tests()
+        checks["tests"] = tests(args.only)
     plan = write_plan(meta, names, admin_build, checks)
     summary(plan)
     say(f"\nrelease ok in {(time.time() - t0) / 60:.1f} min")
@@ -749,7 +754,8 @@ def release(args: argparse.Namespace) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd")
-    ap.add_argument("--only", choices=["site", "admin"], help="release only the two site builds, or only the admin page")
+    ap.add_argument("--only", choices=["site", "preview", "admin"],
+                    help="release only the two site builds, only the preview (the share is built, not planned), or only the admin page")
     r = sub.add_parser("refresh", help="refresh an artifact's tracked listing after a publish")
     r.add_argument("artifact", choices=list(ARTIFACTS))
     g = r.add_mutually_exclusive_group(required=True)

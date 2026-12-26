@@ -4,18 +4,19 @@
   "frame_he": null,
   "style": "nordic",
   "name_he": "חדר הילד",
-  "layers": "assets/renders/boy/nordic/fb130-2026-12-20",
-  "manifest": "manifest-wheels-fb130-K-boy.json",
+  "layers": ".",
+  "manifest": "site/tools/tour/fb148/boy.nordic.manifest.json",
   "canvas": [
     2720,
     1530
   ],
-  "source_commit": "4f1738c37dcf011ec9721849b93b72ad711c7e42",
-  "note": "MOCK44 (2026-12-20, FB-R1: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים\"): nordic K-boy, the approved empty frame of approval 3 (FB127, FB128) with the QA-passed layers of manifest-wheels-fb130-K-boy.json (QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)). Every default row and every wheel set of that manifest has a PASS as its latest verdict in its QA file (checked when this file was written); a wheel is the manifest's, half wheels included. The plate is the approved 1920 frame, read at the canvas's size as the render tools cut on it (`plate_upscale`); the folder keeps no composed default frame, so the frame is the manifest's own stack (`gate` self). The camera is the house plan's (tools/tour/empty-rooms.json `cameras`: FB119, the cameras did not move); a slot's depth is an estimate from its silhouette's foot on that camera, for the reveal's order and the close-up. HD_PUBLIC=0 (rule 7). Its media pool with the style's other MOCK44 frames (tools/make-style-pools.ts: the Artifact's file limit).",
-  "truth": "../../../fb119-rooms-2026-12-18/boy/plate-nordic-boy-K-boy.jpg",
-  "plate": "../../../fb119-rooms-2026-12-18/boy/plate-nordic-boy-K-boy.jpg",
+  "source_commit": "124f20cf2ca3fe857bd69ca2732bb49a8fbc2d2a",
+  "note": "MOCK57 (2026-12-25, FB148): nordic K-boy with the layers QA passed (docs/qa/fb148-2026-12-25.json). Written by tools/make-fb148-rooms.ts: run it again after the gate changes, never edit by hand. HD_PUBLIC=0 (rule 7).",
+  "fb148": "assets/renders/fb148-2026-12-25/nordic-boy/manifest-wheels-fb148-K-boy.json",
+  "truth": "assets/renders/fb119-rooms-2026-12-18/boy/plate-nordic-boy-K-boy.jpg",
+  "plate": "assets/renders/fb119-rooms-2026-12-18/boy/plate-nordic-boy-K-boy.jpg",
   "plate_upscale": true,
-  "empty_plate": "../../../fb119-rooms-2026-12-18/boy/plate-nordic-boy-K-boy.jpg",
+  "empty_plate": "assets/renders/fb119-rooms-2026-12-18/boy/plate-nordic-boy-K-boy.jpg",
   "gate": {
     "kind": "self"
   },
@@ -38,14 +39,22 @@
   "styles": false,
   "slots_file": "data/slots/kids.json",
   "names": "slot-when-provisional",
-  "sample": "roman-blind",
+  "sample": "bedding",
   "wheels": [
+    "bedding",
+    "pillowcase",
+    "bedspread",
+    "cushions",
     "roman-blind",
-    "bedding"
+    "desk-organizer"
   ],
   "variant_cards": {
+    "bedding-cj-muslin-cotton-duvet-dune": "bedding-cj-muslin-cotton-duvet-dune",
+    "pillowcase-cj-washed-linen-envelope-pair-48x74-half-white": "pillowcase-cj-washed-linen-envelope-pair-48x74-half-white",
+    "bedspread-cj-six-layer-gauze-quilt-16-matcha-green": "bedspread-cj-six-layer-gauze-quilt",
+    "cushions-cj-boucle-teddy-white-45x45": "cushions-cj-boucle-teddy",
     "roman-blind-aliexpress-modern-beige-color-flat-868827": "roman-blind-aliexpress-modern-beige-color-flat-868827",
-    "bedding-cj-muslin-cotton-duvet-dune": "bedding-cj-muslin-cotton-duvet-dune"
+    "desk-organizer-cj-cave-stone-pen-cup-8x11": "desk-organizer-cj-cave-stone-pen-cup-8x11"
   },
   "pool": "m44",
   "slots": {
@@ -58,6 +67,12 @@
       "card": "pillowcase-cj-pure-linen-envelope-pair-48x74",
       "kind": "surface",
       "depth_m": 2.47
+    },
+    "bedspread": {
+      "card": "bedspread-cj-muslin-blanket-beige-150x200",
+      "kind": "surface",
+      "name_he": "שמיכה מקופלת",
+      "depth_m": 1.32
     },
     "cushions": {
       "card": "cushions-cj-corduroy-patchwork-kids",

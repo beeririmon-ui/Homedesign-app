@@ -81,7 +81,7 @@ describe('MOCK31 (FB86): every frame has a sharp zoom plate, and no area zooms p
           if (!rights && v.z > AREA_ZFLOOR + 1e-6) expect(ratio, `${sc.name} ${a.id}`).toBeGreaterThanOrEqual(sc.min - 1e-6);
           // and the products of the area are still in its view
           const b = areaBox(d, a);
-          const mid = [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2];
+          const mid = [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2] as const;
           expect(mid[0] >= v.view[0] && mid[0] <= v.view[1] && mid[1] >= v.view[2] && mid[1] <= v.view[3], `${sc.name} ${a.id}`).toBe(true);
         }
       }

@@ -45,7 +45,7 @@ type Frame = {
   zoom_plate?: unknown;
 };
 
-const VERSION = 'mock44-6';
+const VERSION = 'mock57-1';
 const W = 1920;
 const STUDIO = 512;
 /** a pool's page: the GPU's safe texture size on every card that runs the tour */
@@ -62,9 +62,9 @@ const cfgs = readdirSync(sitePath('tools/tour'))
     const c = read<{ room?: string; style?: string; pool?: string }>(sitePath('tools/tour', n));
     return c.pool ? [{ id: `${c.room}--${c.style}`, gen: join(GENERATED, `tour.${c.room}.${c.style}.json`), pool: c.pool, cfg: n }] : [];
   });
-const emptyJson = read<{ bases?: Record<string, { src: string; width: number; rect: [number, number, number, number]; w: number; h: number; placeholder: string }> }>(
-  join(GENERATED, 'tour.empty.json'),
-);
+const emptyJson = read<{
+  bases?: Record<string, { src: string; width: number; rect: [number, number, number, number]; w: number; h: number; placeholder: string }>;
+}>(join(GENERATED, 'tour.empty.json'));
 const pools = [...new Set(cfgs.map((c) => c.pool))];
 const stampFile = join(GENERATED, 'style-pools.stamp.json');
 const stamp: Record<string, { key: string; out: unknown }> = existsSync(stampFile) ? read(stampFile) : {};
@@ -126,9 +126,54 @@ function pack(sizes: { w: number; h: number }[], max: number): { page: number; x
       if (u.y + u.h < f.y + f.h) next.push({ x: f.x, y: u.y + u.h, w: f.w, h: f.y + f.h - u.y - u.h });
     }
     pages[best.p] = next.filter(
-      (a, ai) => !next.some((b, bi) => bi !== ai && a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h && (bi < ai || a.w !== b.w || a.h !== b.h || a.x !== b.x || a.y !== b.y)),
+      (a, ai) =>
+        !next.some(
+          (b, bi) =>
+            bi !== ai &&
+            a.x >= b.x &&
+            a.y >= b.y &&
+            a.x + a.w <= b.x + b.w &&
+            a.y + a.h <= b.y + b.h &&
+            (bi < ai || a.w !== b.w || a.h !== b.h || a.x !== b.x || a.y !== b.y),
+        ),
     );
   }
+  return at;
+}
+/** MOCK57 (FB148): the pieces of the frames (`f`, in order) on pages where a frame never straddles two unless it alone
+ *  fills one: a room reads one page of a kind, and a phone's room stays under 3 MB. Small frames share a page (the file
+ *  limit) while it stays about half full */
+const SHARE_FILL = 0.5;
+function packFrames(sizes: { w: number; h: number; f: number }[], max: number): { page: number; x: number; y: number }[] {
+  const at: { page: number; x: number; y: number }[] = [];
+  const area = (ix: number[]) => ix.reduce((s, i) => s + sizes[i]!.w * sizes[i]!.h, 0);
+  let base = 0;
+  let cur: number[] = [];
+  const flush = () => {
+    if (!cur.length) return;
+    const got = pack(
+      cur.map((i) => sizes[i]!),
+      max,
+    );
+    cur.forEach((i, j) => (at[i] = { ...got[j]!, page: got[j]!.page + base }));
+    base += Math.max(...got.map((g) => g.page)) + 1;
+    cur = [];
+  };
+  for (const f of [...new Set(sizes.map((s) => s.f))]) {
+    const mine = sizes.flatMap((s, i) => (s.f === f ? [i] : []));
+    const both = [...cur, ...mine];
+    if (
+      cur.length &&
+      (area(both) > SHARE_FILL * max * max ||
+        pack(
+          both.map((i) => sizes[i]!),
+          max,
+        ).some((g) => g.page > 0))
+    )
+      flush();
+    cur.push(...mine);
+  }
+  flush();
   return at;
 }
 /** MOCK44: what a piece draws (a product: its alpha; a shadow: below white; a light: above black), and one pixel
@@ -167,7 +212,22 @@ function trim(p: { data: Buffer; w: number; ch: number }, x: number, y: number, 
 type Kind = 'product' | 'shadow' | 'light' | 'studio';
 /** a piece: its page's file and its place there, trimmed (`t`: the trim's place inside the original piece, whose
  *  size is `ow` × `oh`) */
-type Piece = { kind: Kind; from: string; x: number; y: number; w: number; h: number; ch: 3 | 4; ow: number; oh: number; t: Box; hash?: string; sw: number; sh: number; f: number };
+type Piece = {
+  kind: Kind;
+  from: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  ch: 3 | 4;
+  ow: number;
+  oh: number;
+  t: Box;
+  hash?: string;
+  sw: number;
+  sh: number;
+  f: number;
+};
 /** a lamp's light is a smooth glow: on the page at half its size (the GPU's filter draws it back to its rectangle) */
 const LIGHT_SCALE = 0.5;
 /** the pages a kind of piece goes on: MOCK44, the lights on the shadows' pages (lossless; half size, they take little
@@ -206,13 +266,33 @@ for (const pool of pools) {
       const px = await pixels(from, ch);
       // the products, shadows and lights trimmed to what they draw; a studio picture whole, once by its pixels
       const t: Box = kind === 'studio' ? [0, 0, w, h] : trim(px, x, y, w, h, kind);
-      const hash = kind === 'studio' ? createHash('sha1').update(crop(px, x, y, w, h)).digest('hex') : undefined;
+      const hash =
+        kind === 'studio'
+          ? createHash('sha1')
+              .update(crop(px, x, y, w, h))
+              .digest('hex')
+          : undefined;
       const same = hash ? pieces.findIndex((p) => p.hash === hash) : -1;
       const k2 = kind === 'light' ? LIGHT_SCALE : 1;
       i =
         same >= 0
           ? same
-          : pieces.push({ kind, from, x: x + t[0], y: y + t[1], w: t[2], h: t[3], ch, ow: w, oh: h, t, hash, sw: Math.max(1, Math.round(t[2] * k2)), sh: Math.max(1, Math.round(t[3] * k2)), f: frameNo }) - 1;
+          : pieces.push({
+              kind,
+              from,
+              x: x + t[0],
+              y: y + t[1],
+              w: t[2],
+              h: t[3],
+              ch,
+              ow: w,
+              oh: h,
+              t,
+              hash,
+              sw: Math.max(1, Math.round(t[2] * k2)),
+              sh: Math.max(1, Math.round(t[3] * k2)),
+              f: frameNo,
+            }) - 1;
       index.set(k, i);
     }
     return i;
@@ -222,13 +302,20 @@ for (const pool of pools) {
     const lightPages = new Set((d.lights ?? []).map((l) => l.atlas[String(W)]![0]));
     const slotShadowPages = new Set(d.slots.flatMap((s) => [s.atlas?.[String(W)]?.shadow[0], ...(s.atlas_opts?.[String(W)] ?? []).map((o) => o.shadow[0])]));
     const of = (kind: 'product' | 'shadow', r: Ref, light = false): Promise<number> => {
-      const pg = pages[kind][r[0] - 1] ?? (() => { throw new Error(`${d.room}: no ${kind} page ${r[0]}`); })();
+      const pg =
+        pages[kind][r[0] - 1] ??
+        (() => {
+          throw new Error(`${d.room}: no ${kind} page ${r[0]}`);
+        })();
       const k: Kind = kind === 'product' ? 'product' : light && !slotShadowPages.has(r[0]) ? 'light' : 'shadow';
       return add(k, file(pg.src, W), r[1], r[2], r[3], r[4], kind === 'product' ? 4 : 3);
     };
     return { of, lightPages };
   };
-  type Plan = { slots: { atlas: { product: number; shadow: number } | null; opts: { product: number; shadow: number }[]; studio: (number | null)[] }[]; lights: number[] };
+  type Plan = {
+    slots: { atlas: { product: number; shadow: number } | null; opts: { product: number; shadow: number }[]; studio: (number | null)[] }[];
+    lights: number[];
+  };
   const plan: Plan[] = [];
   let frameNo = 0;
   for (const [fi, d] of frames.entries()) {
@@ -273,10 +360,8 @@ for (const pool of pools) {
         .map((p, i) => ({ p, i }))
         .filter((x) => pageKind(x.p.kind) === k)
         .sort((a, b) => a.p.f - b.p.f || b.p.sw * b.p.sh - a.p.sw * a.p.sh || a.i - b.i);
-      const at = pack(
-        mine.map((x) => ({ w: x.p.sw + 2 * padOf(x.p.kind), h: x.p.sh + 2 * padOf(x.p.kind) })),
-        k === 'studio' ? STUDIO * 8 : PAGE,
-      );
+      const sizes = mine.map((x) => ({ w: x.p.sw + 2 * padOf(x.p.kind), h: x.p.sh + 2 * padOf(x.p.kind), f: x.p.f }));
+      const at = k === 'studio' ? pack(sizes, STUDIO * 8) : packFrames(sizes, PAGE);
       const pages: [number, number][] = [];
       const byPage = new Map<number, { p: Piece; at: { page: number; x: number; y: number } }[]>();
       mine.forEach((x, j) => byPage.set(at[j]!.page, [...(byPage.get(at[j]!.page) ?? []), { p: x.p, at: at[j]! }]));
