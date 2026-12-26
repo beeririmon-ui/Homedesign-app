@@ -45,7 +45,7 @@ type Frame = {
   zoom_plate?: unknown;
 };
 
-const VERSION = 'mock57-1';
+const VERSION = 'mock58-1';
 const W = 1920;
 const STUDIO = 512;
 /** a pool's page: the GPU's safe texture size on every card that runs the tour */
@@ -144,7 +144,9 @@ function pack(sizes: { w: number; h: number }[], max: number): { page: number; x
  *  fills one: a room reads one page of a kind, and a phone's room stays under 3 MB. Small frames share a page (the file
  *  limit) while it stays about half full */
 const SHARE_FILL = 0.5;
-function packFrames(sizes: { w: number; h: number; f: number }[], max: number): { page: number; x: number; y: number }[] {
+/** MOCK58: the shadows' pages weigh a fifth of the products': fuller ones save files at a few KB a room */
+const SHADOW_FILL = 0.85;
+function packFrames(sizes: { w: number; h: number; f: number }[], max: number, fill: number): { page: number; x: number; y: number }[] {
   const at: { page: number; x: number; y: number }[] = [];
   const area = (ix: number[]) => ix.reduce((s, i) => s + sizes[i]!.w * sizes[i]!.h, 0);
   let base = 0;
@@ -164,7 +166,7 @@ function packFrames(sizes: { w: number; h: number; f: number }[], max: number): 
     const both = [...cur, ...mine];
     if (
       cur.length &&
-      (area(both) > SHARE_FILL * max * max ||
+      (area(both) > fill * max * max ||
         pack(
           both.map((i) => sizes[i]!),
           max,
@@ -361,7 +363,7 @@ for (const pool of pools) {
         .filter((x) => pageKind(x.p.kind) === k)
         .sort((a, b) => a.p.f - b.p.f || b.p.sw * b.p.sh - a.p.sw * a.p.sh || a.i - b.i);
       const sizes = mine.map((x) => ({ w: x.p.sw + 2 * padOf(x.p.kind), h: x.p.sh + 2 * padOf(x.p.kind), f: x.p.f }));
-      const at = k === 'studio' ? pack(sizes, STUDIO * 8) : packFrames(sizes, PAGE);
+      const at = k === 'studio' ? pack(sizes, STUDIO * 8) : packFrames(sizes, PAGE, k === 'shadow' ? SHADOW_FILL : SHARE_FILL);
       const pages: [number, number][] = [];
       const byPage = new Map<number, { p: Piece; at: { page: number; x: number; y: number } }[]>();
       mine.forEach((x, j) => byPage.set(at[j]!.page, [...(byPage.get(at[j]!.page) ?? []), { p: x.p, at: at[j]! }]));

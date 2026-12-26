@@ -105,7 +105,8 @@ describe.skipIf(!built)('MOCK38: the retakes on the built site', () => {
     // MOCK37's published stills are all still there, from MOCK37's post
     const report = read<{ used: { job: string; qa?: string }[] }>(join(GENERATED, 'stills.report.json'));
     for (const u of report.used.filter((x) => !x.qa)) expect(old.includes(u.job), u.job).toBe(true);
-    for (const r of rows.filter((x) => x.qa !== QA_REL))
+    // MOCK58: and the FB148 stills, from their own folder
+    for (const r of rows.filter((x) => x.qa !== QA_REL && !x.job?.startsWith('FB148-')))
       expect(r.webp.startsWith(join(REPO, 'assets/renders/fb122-post-2026-12-18')) || r.webp.startsWith(FADE_POST) || r.webp.startsWith(FB123_POST) || r.webp.startsWith(`${R2_POST}/`), r.job).toBe(true); // MOCK41: + the r2 folder
   });
 

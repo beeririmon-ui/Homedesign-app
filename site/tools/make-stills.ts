@@ -129,7 +129,11 @@ export function fb123Ok(
   const fixed =
     !!rec?.colour_fix && rec.colour_fix.de00_after <= COLOUR_FIX_MAX_DE00 && /^borderline\b/i.test(String(v?.verdict ?? '')) && colourOnly(v?.reasons);
   if (!passed(v) && !fixed)
-    return { ok: false, why: `QA: ${String(v?.verdict ?? 'no verdict')}${rec?.colour_fix && !colourOnly(v?.reasons) ? ' (not colour alone: a colour fix does not make it faithful)' : ''}`, fixed };
+    return {
+      ok: false,
+      why: `QA: ${String(v?.verdict ?? 'no verdict')}${rec?.colour_fix && !colourOnly(v?.reasons) ? ' (not colour alone: a colour fix does not make it faithful)' : ''}`,
+      fixed,
+    };
   if (!rec || rec.set !== 'fb123') return { ok: false, why: 'not through the studio post (studio.py + check2.py) yet', fixed: false };
   if (!rec.ok || rec.use !== 'fade' || !rec.webp) return { ok: false, why: rec.why || `post: ${rec.decision ?? 'did not clear'}`, fixed };
   if (!rawEdgeOk(rec)) return { ok: false, why: `raw edge: dL ${rec.check2?.raw_edge?.dL_max ?? 'not measured'} > ${RAW_EDGE_MAX}`, fixed };
@@ -244,6 +248,29 @@ export type StudioRow = {
 };
 /** the render registry's room → the tour's room group (tools/tour/*.json `group`) */
 const GROUP_OF: Record<string, string> = { kitchen: 'dining', hall: 'entrance' };
+
+export const FB148_QA = process.env.HD_STILLS_FB148_QA ?? repoPath('docs/qa/fb148-2026-12-25.json');
+type Fb148Row = { scope?: string; still: string; card_id: string; verdict: string; on_site_allowed?: boolean; layer: string };
+/** MOCK58: the stills of another SKU than their card's own (the prompt's option, checked by eye against the room's layer) */
+const FB148_SKU: Record<string, Record<string, string>> = {
+  'still-boho-hall-studio-still-bench-throw-2': { color: 'beige' },
+  'still-new-studio-still-pillowcases-aliexpress-french-flax-linen-envelope-50x70-color-olive-green': { color: 'olive-green-1pcs' },
+  'still-nordic-master-studio-still-bench-throw-2': { color: 'white' },
+  'still-qa-brushA': { color: 'stripes-cream-sand' },
+  'still-sku-taper': { color: 'tyzt-m-hei' },
+};
+type FileCard = { options?: { skus?: { id: string; in_room?: boolean; values?: Record<string, string> }[] } };
+/** a card under a room and a slot, not the shared pool's (the shop makes that one no page) */
+let cardFiles: Map<string, string> | null = null;
+const cardFile = (id: string): FileCard | undefined => {
+  cardFiles ??= new Map(
+    readdirSync(repoPath('data/products'), { recursive: true, encoding: 'utf8' })
+      .filter((f) => f.endsWith('.json') && !f.startsWith('pool/'))
+      .map((f) => [f.replace(/^.*\//, '').slice(0, -5), repoPath('data/products', f)] as const),
+  );
+  const f = cardFiles.get(id);
+  return f ? read<FileCard>(f) : undefined;
+};
 
 type Job = {
   id: string;
@@ -581,6 +608,46 @@ async function rowsPhase(): Promise<void> {
     r2Used++;
     report.used.push({ job, card_id: rec.card_id, variant: found.variant ?? rec.card_id, qa: base.qa!, alias_of: rec.of! });
   }
+  // MOCK58: the FB148 stills QA passed (docs/qa/fb148-2026-12-25.json `scope: "still"`), pictures only: they add no
+  // product to the shop. Each is one SKU of its card: the card's own (`in_room`), or the one FB148_SKU names
+  const fb148 = read<{ rows: Fb148Row[] }>(FB148_QA).rows.filter((r) => r.scope === 'still');
+  const shot = rows.length;
+  for (const r of fb148) {
+    const job = `FB148-${r.still}`;
+    const skip = (reason: string) => report.skipped.push({ job, reason, card_id: r.card_id, qa: relative(REPO, FB148_QA) });
+    const card = cardFile(r.card_id);
+    if (r.verdict !== 'pass' || r.on_site_allowed === false) skip(`QA: ${r.verdict}`);
+    else if (!card) skip('its card is in the shared pool only');
+    else {
+      const skus = card.options?.skus ?? [];
+      const want = FB148_SKU[r.still];
+      const own = skus.find((k) => (want ? Object.entries(want).every(([a, v]) => k.values?.[a] === v) : k.in_room));
+      if (want && !own) throw new Error(`stills: ${r.card_id} has no SKU ${JSON.stringify(want)}`);
+      const { size, set: _, ...choice } = own?.values ?? {};
+      // the size only where it is all the card chooses by: a still has no scale
+      const option: Record<string, string> = Object.keys(choice).length || !size ? choice : { size };
+      const taken = (v: string) => rows.slice(0, shot).some((x) => x.variant === v);
+      const named = [r.card_id, ...Object.values(option)].join('-');
+      // an earlier still of the card that names no colour keeps the card's name; this one goes by its colour
+      const variant = want || taken(r.card_id) ? named : r.card_id;
+      if (taken(variant)) {
+        skip('the product has a still already: never replaced');
+        continue;
+      }
+      const m = /^still-([a-z-]+?)-(bath|boy|girl|kitchen|master|work|hall)-studio-still-(.+)-\d+$/.exec(r.still);
+      rows.push({
+        variant,
+        room: m ? (GROUP_OF[m[2]!] ?? m[2]!) : '',
+        slot: m?.[3] ?? '',
+        webp: repoPath(r.layer),
+        products: [{ card_id: r.card_id, sku: own?.id ?? null, ...(Object.keys(option).length ? { option } : {}) }],
+        job,
+        style: 'fb148',
+        qa: relative(REPO, FB148_QA),
+      });
+      report.used.push({ job, card_id: r.card_id, variant: rows[rows.length - 1]!.variant });
+    }
+  }
   // the cards these stills show, the ones the no-loss audit sells (every scenario at the site's price), for the shop
   const audit = join(GENERATED, 'no-loss.mock37.json');
   try {
@@ -592,7 +659,7 @@ async function rowsPhase(): Promise<void> {
     throw new Error('stills: scripts/economics/no_loss.py --check --check-derived failed: no new product is added while a product loses');
   }
   const status = new Map(read<{ rows: { id: string; status: string }[] }>(audit).rows.map((r) => [r.id, r.status]));
-  const cards = [...new Set(rows.map((r) => r.products[0]!.card_id))];
+  const cards = [...new Set(rows.slice(0, shot).map((r) => r.products[0]!.card_id))];
   const sold = cards.filter((c) => status.get(c) === 'ok');
   const unsold = cards.filter((c) => status.get(c) !== 'ok').map((c) => ({ card_id: c, no_loss: status.get(c) ?? 'not in the audit' }));
   writeFileSync(join(GENERATED, 'stills.rows.json'), JSON.stringify({ rows }, null, 1));
@@ -697,6 +764,14 @@ async function shopPhase(): Promise<void> {
   const byStyle = new Map<string, StudioRow[]>();
   for (const r of [...need.values()].sort((a, b) => (a.job ?? '').localeCompare(b.job ?? '')))
     byStyle.set(r.style ?? 'x', [...(byStyle.get(r.style ?? 'x') ?? []), r]);
+  // MOCK58: the styles' last, partly filled sheets share sheets of their own (`mix`): the same cells, fewer files
+  const N = PER_ROW * PER_ROW;
+  const mix: StudioRow[] = [];
+  for (const [style, list] of [...byStyle.entries()].sort()) {
+    mix.push(...list.splice(Math.floor(list.length / N) * N));
+    if (!list.length) byStyle.delete(style);
+  }
+  if (mix.length) byStyle.set('mix', mix);
   for (const [style, list] of [...byStyle.entries()].sort()) {
     for (let k = 0; k * PER_ROW * PER_ROW < list.length; k++) {
       const part = list.slice(k * PER_ROW * PER_ROW, (k + 1) * PER_ROW * PER_ROW);
@@ -705,7 +780,14 @@ async function shopPhase(): Promise<void> {
       const W = cols * CELL + (cols - 1) * GAP;
       const H = rowsN * CELL + (rowsN - 1) * GAP;
       const src = `tour/stills/${style}-${String.fromCharCode(97 + k)}.${CELL}`;
-      const composite = part.map((r, i) => ({ input: r.webp, left: (i % PER_ROW) * (CELL + GAP), top: Math.floor(i / PER_ROW) * (CELL + GAP) }));
+      const composite = await Promise.all(
+        part.map(async (r, i) => ({
+          // an FB148 still is 1024 wide; the others are the cell's own size
+          input: r.style === 'fb148' ? await sharp(r.webp).resize(CELL, CELL, { fit: 'cover' }).png().toBuffer() : r.webp,
+          left: (i % PER_ROW) * (CELL + GAP),
+          top: Math.floor(i / PER_ROW) * (CELL + GAP),
+        })),
+      );
       await sharp({ create: { width: W, height: H, channels: 3, background: '#F0E7DB' } })
         .composite(composite)
         .webp({ quality: 84, effort: 5 })

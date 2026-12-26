@@ -52,11 +52,14 @@ async function openSlot(page: Page, slot: string): Promise<void> {
   await page.waitForFunction(() => !!window.__hdTourState?.open, undefined, { timeout: 60_000 });
   await expect(page.locator('.picker[data-in]')).toBeVisible();
 }
+/** the frames that sell nothing yet: the Japandi corridor's stool has no price in data/economics */
+const NO_SALE = ['entry-hc--japandi'];
 const sold = (s: Slot) => !s.sale && s.options.some((o) => o.price_agorot && o.available);
 
 test.describe('MOCK57: the FB148 rooms', () => {
   test.describe.configure({ timeout: 300_000 });
-  test('all fifteen frames are in the tour', () => expect(FRAMES).toHaveLength(15));
+  // MOCK58 (2026-12-26): and the halls' and the work rooms' twelve
+  test('all twenty-seven frames are in the tour', () => expect(FRAMES).toHaveLength(27));
 
   for (const f of FRAMES)
     test(`${f.room}: its products, a wheel, the cart`, async ({ browser }) => {
@@ -87,13 +90,20 @@ test.describe('MOCK57: the FB148 rooms', () => {
         );
       } else expect(f.wheels, `${f.room}: only a frame without a wheel skips it`).toEqual([]);
       const buy = wheel && sold(wheel) ? wheel : f.slots.find(sold);
-      expect(buy, `${f.room} sells something`).toBeDefined();
+      // MOCK58: a frame whose products all wait for a price sells nothing yet: its card opens, with no way to the cart
+      if (!buy) {
+        expect(NO_SALE, `${f.room} sells something`).toContain(f.room);
+        if (!wheel) await openSlot(page, f.slots[0]!.id);
+        await expect(page.locator('.picker .tour-add')).toHaveCount(0);
+        await page.context().close();
+        return;
+      }
       if (buy !== wheel) {
         if (wheel) {
           await page.keyboard.press('Escape');
           await atRest(page);
         }
-        await openSlot(page, buy!.id);
+        await openSlot(page, buy.id);
       }
       const add = page.locator('.picker .tour-add');
       await add.click();

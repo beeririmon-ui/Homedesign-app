@@ -81,6 +81,22 @@ const DRAFT = [
   'table-lamp-aliexpress-solid-wood-table-lamp-045552',
   'ledge-planter-aliexpress-terracotta-rim-pot-4pk-14x12',
   'bookends-aliexpress-bamboo-bookends-897382',
+  // MOCK58: no price yet, or a draft card; the reed roll is priced in shekels (an Israeli shop's), the candle held (FB59)
+  'gallery-stool-aliexpress-round-solid-wood-stool-875719',
+  'bench-cushion-aliexpress-piped-bench-pad-110x40',
+  'wall-hooks-aliexpress-black-rail-5-tri-hooks-40',
+  'candle-holder-aliexpress-retro-black-iron-taper-holder-943321',
+  'curtains-aliexpress-1pc-japanese-folk-wabi-212463',
+  'curtains-decorel-bamboo-roll-pecan',
+  'planter-aliexpress-nordic-style-natural-seagrass-839727',
+  'shelf-boxes-aliexpress-hyacinth-lidded-28x21x14',
+  'shelf-vase-left-cj-rustic-pottery-20x31',
+  'bookends-cj-stepped-arch-wood-18',
+  'shelf-vase-cj-ink-brushed-pottery-19x30',
+  'shelf-boxes-aliexpress-cream-lidded-box-30x20x14',
+  'chair-throw-aliexpress-dark-grey-waffle-100x150',
+  'shelf-boxes-aliexpress-wood-crate-29x20x13',
+  'nightstand-objects-foxhome-hiba-ceramic-candle-500g-cream',
 ];
 const cfgs = readdirSync(url('../../tools/tour/'))
   .filter((n) => /^[a-z0-9-]+\.[a-z0-9-]+\.json$/.test(n))
@@ -110,8 +126,8 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
       ].sort(),
     );
     // one pool for the eleven (the Artifact's file limit: the pages of two styles share their space)
-    // MOCK57 (FB148): the twelve new frames share a pool of their own
-    expect(cfgs.filter((x) => x.c.pool === 'm57')).toHaveLength(12);
+    // MOCK57 (FB148): the twelve new frames share a pool of their own; MOCK58: and the halls' and the work rooms' twelve
+    expect(cfgs.filter((x) => x.c.pool === 'm57')).toHaveLength(24);
     for (const { c } of cfgs) expect(['m44', 'm57']).toContain(c.pool);
   });
   for (const { n, c } of cfgs)
@@ -184,7 +200,7 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
       'boy--nordic': 9,
       'entry-c0--nordic': 1,
       'entry-h0--nordic': 8,
-      'girl--nordic': 8,
+      'girl--nordic': 9,
       'master--modern-country': 7,
       'master--nordic': 10,
       'master-mb1--modern-country': 8,

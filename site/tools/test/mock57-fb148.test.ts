@@ -1,5 +1,6 @@
 /**
- * MOCK57 (2026-12-25, FB148): the new rooms are what the QA gate lets in, and nothing else.
+ * MOCK57 (2026-12-25, FB148): the new rooms are what the QA gate lets in, and nothing else. MOCK58 (2026-12-26): the halls'
+ * and the work rooms' twelve frames, the layers QA's third and fourth rounds let in, and the stills (`scope: "still"`).
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -9,11 +10,12 @@ import { repoPath, sitePath } from '../lib/paths';
 import { fixes, GATE, passed } from '../lib/layer-gate';
 
 const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
+type GateRow = { layer: string; verdict: string; replaces?: string; scope?: string; still?: string; card_id: string };
 type M = { layers: { slot: string; product: string; layer: string }[]; wheels: Record<string, { sets: Record<string, { layer: string }> }> };
 const dir = sitePath('tools/tour/fb148');
 const all = readdirSync(dir).map((n) => ({ n, m: read<M>(join(dir, n)) }));
 const files = (m: M) => [...m.layers.map((l) => l.layer), ...Object.values(m.wheels).flatMap((w) => Object.values(w.sets).map((s) => s.layer))];
-const gate = read<{ rows: { layer: string; verdict: string; replaces?: string }[] }>(repoPath(GATE)).rows;
+const gate = read<{ rows: GateRow[] }>(repoPath(GATE)).rows;
 type Opt = { variant: string; card_id: string | null; contents_he?: string; price_agorot: number | null };
 type Frame = { slots: { id: string; sale?: { state: string; label_he: string }; options: Opt[] }[] };
 const frames = read<{ frames: Record<string, Frame> }>(sitePath('.generated/tour.styles.json')).frames;
@@ -23,31 +25,49 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
   it('the tour files are the gate’s of today (make-fb148-rooms --check)', () => {
     execFileSync(sitePath('node_modules/.bin/tsx'), [sitePath('tools/make-fb148-rooms.ts'), '--check'], { cwd: sitePath(), stdio: 'pipe' });
   }, 60_000);
-  it('fifteen frames, every FB148 layer passed, every passed layer is in', () => {
-    expect(all).toHaveLength(15);
+  it('twenty-seven frames, every FB148 layer passed, every passed layer is in', () => {
+    expect(all).toHaveLength(27);
     const used = new Set(all.flatMap((x) => files(x.m)));
     for (const f of used) if (f.includes('/fb148-2026-12-25/')) expect(passed(f), f).toBe(true);
-    // the picture light whose card is still in the pool waits for a page (make-fb148-rooms NO_PAGE)
+    // a layer whose card is still in the pool waits for a page (make-fb148-rooms NO_PAGE); the ribbed pump bottles wait for
+    // their line in tools/studio-exclude.json (EXCLUDED)
     for (const r of gate)
-      if (!r.replaces && passed(r.layer) && !r.layer.includes('/pool-aliexpress-satin-gold-'))
+      if (
+        r.scope !== 'still' &&
+        !r.replaces &&
+        passed(r.layer) &&
+        !/\/pool-(aliexpress-satin-gold|cj-acacia-notched)-/.test(r.layer) &&
+        !/\/shower-dispensers-cj-ribbed-terracotta-/.test(r.layer)
+      )
         expect(used.has(r.layer), `${r.layer} passed and is not in`).toBe(true);
   });
-  it('the repaired layers: 36, each with its files, none QA kept out', () => {
+  it('the repaired layers: 37, each with its files, none QA kept out', () => {
     const f = fixes();
-    expect(f.size).toBe(36);
+    expect(f.size).toBe(37);
     for (const x of f.values()) for (const p of [x.layer, x.shadow]) expect(existsSync(repoPath(p)), p).toBe(true);
     for (const r of gate) if (r.replaces && !/^pass/.test(r.verdict)) expect(f.has(normalize(r.replaces)), r.replaces).toBe(false);
   });
   it('a failed default gives its place to the option that passed; without one the slot is not there', () => {
     for (const f of ['bath--mediterranean', 'bath-b1--mediterranean'])
       expect(slot(f, 'shower-dispensers')!.options.map((o) => o.card_id)).toEqual(['shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3']);
-    expect(slot('entry-h0--modern-country', 'bench-throw')!.options.map((o) => o.card_id)).toEqual(['bedspread-cj-muslin-grid-gauze-sage-160x220']);
+    expect(slot('entry-ht--boho', 'wall-sconce')!.options.map((o) => o.card_id)).toEqual(['kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712']);
+    expect(slot('work--japandi', 'curtains')!.options.map((o) => o.card_id)).toEqual(['curtains-aliexpress-1pc-japanese-folk-wabi-212463']);
     for (const [f, s] of [
-      ['girl--mediterranean', 'cushions'],
-      ['girl--mediterranean', 'soft-toy'],
-      ['entry-c0--modern-country', 'gallery-stool'],
+      ['entry-hc--mediterranean', 'ceiling-lights'],
+      ['entry-hdx--mediterranean', 'wall-sconce'],
+      ['work--mediterranean', 'curtains'],
+      ['work--mediterranean', 'bookends'],
+      ['work--modern-country', 'curtains'],
+      ['work--boho', 'desk-dish'],
     ] as const)
       expect(slot(f, s), `${f} ${s}`).toBeUndefined();
+  });
+  it('MOCK58: a still QA failed is nowhere; one it passed is the picture of a product that had none', () => {
+    const stills = gate.filter((r) => r.scope === 'still');
+    const rows = read<{ rows: { job?: string; products: { card_id: string }[] }[] }>(sitePath('.generated/stills.rows.json')).rows;
+    const shown = new Set(rows.map((r) => r.job));
+    for (const r of stills) if (r.verdict !== 'pass') expect(shown.has(`FB148-${r.still}`), r.still).toBe(false);
+    expect(rows.filter((r) => r.job?.startsWith('FB148-')).length).toBeGreaterThan(30);
   });
   it('what is not sold says why: placeholders, toys, blinds, lamps without CE', () => {
     for (const [id, f] of Object.entries(frames))
@@ -89,6 +109,18 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
       ['girl--japandi', 'bedspread', 1, /beige-khaki/],
       ['bath-b1--mediterranean', 'toilet-brush', 2, /stripes-cream-sand/],
       ['girl--japandi', 'cushions', 1, /dusty-pink/],
+      // MOCK58: the beech cup and the white throw were sold as walnut and khaki
+      ['boy--nordic', 'desk-organizer', 1, /beech/],
+      ['girl--nordic', 'desk-organizer', 1, /beech/],
+      ['entry-h0--nordic', 'bench-throw', 1, /white/],
+      ['entry-ht--japandi', 'bench-cushion', 1, /off-white/],
+      ['entry-ht--japandi', 'bench-throw', 2, /matcha/],
+      ['entry-hdx--boho', 'bench-throw', 1, /deep-chestnut/],
+      ['entry-hdx--boho', 'bench-throw', 2, /beige/],
+      ['work--modern-country', 'chair-throw', 1, /beige-khaki/],
+      ['entry-ht--mediterranean', 'bench-throw', 1, /red/],
+      ['entry-hc--boho', 'gallery-stool', 1, /walnut/],
+      ['work--boho', 'chair-throw', 1, /pecan/],
     ] as const)
       expect(skus[f]?.[s]?.[String(n)], `${f} ${s} ${n}`).toMatch(colour);
   });

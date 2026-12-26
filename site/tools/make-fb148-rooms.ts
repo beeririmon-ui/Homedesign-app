@@ -83,6 +83,10 @@ const NAMES: Record<string, { name_he: string; slots_file: string; room_plan: st
   bath: { name_he: 'חדר רחצה', slots_file: 'data/slots/bath.json', room_plan: 'bath' },
   H0: { name_he: 'כניסה', slots_file: 'data/slots/hall.json', room_plan: 'hall' },
   C0: { name_he: 'כניסה', slots_file: 'data/slots/corridor.json', room_plan: 'corridor' },
+  HDx: { name_he: 'כניסה', slots_file: 'data/slots/hall.json', room_plan: 'hall' },
+  HT: { name_he: 'כניסה', slots_file: 'data/slots/hall.json', room_plan: 'hall' },
+  HC: { name_he: 'כניסה', slots_file: 'data/slots/corridor.json', room_plan: 'hall' },
+  work: { name_he: 'חדר עבודה', slots_file: 'data/slots/work.json', room_plan: 'work' },
 };
 /** each slot: what it stands on, the height of that (m, for its depth's estimate) and, where the slots' file has none or a
  *  long one, its name */
@@ -133,9 +137,24 @@ const KIND: Record<string, [kind: 'floor' | 'wall' | 'surface' | 'hang', height:
   'soap-dispenser': ['surface', 0.85],
   'toothbrush-cup': ['surface', 0.85],
   'vanity-vase': ['surface', 0.85],
+  // MOCK58: the halls' other frames and the work rooms
+  'framed-art': ['wall', 0, 'עיטור לקיר'],
+  'ceiling-lights': ['hang', 0, 'מנורות תקרה'],
+  curtains: ['wall', 0, 'וילון'],
+  'magazine-holder': ['floor', 0],
+  'shelf-vase': ['wall', 0],
+  'shelf-boxes': ['wall', 0, 'קופסאות על המדף'],
+  'shelf-object': ['wall', 0, 'קערה על המדף'],
+  'candle-holder': ['surface', 0.75],
+  'desk-lamp': ['surface', 0.75, 'מנורת שולחן'],
+  'desk-vase': ['surface', 0.75],
+  'desk-tray': ['surface', 0.75],
+  'desk-dish': ['surface', 0.75],
+  'desk-candle': ['surface', 0.75, 'נר על השולחן'],
+  'chair-throw': ['surface', 0.8],
 };
 const TOYS = new Set(['toy-cars', 'soft-toy', 'doll', 'doll-pram', 'toys']);
-const LAMPS = new Set(['wall-sconce', 'vanity-sconces', 'picture-lights', 'pendant', 'table-lamp', 'ceiling-lights', 'ceiling-light']);
+const LAMPS = new Set(['wall-sconce', 'vanity-sconces', 'picture-lights', 'pendant', 'table-lamp', 'desk-lamp', 'ceiling-lights', 'ceiling-light']);
 const KIDS = new Set(['boy', 'girl']);
 
 // ---------- the cards ----------
@@ -169,16 +188,36 @@ const WORDS: Record<string, string> = {
   'hand-towel-aliexpress-pure-linen-towel-38x55/olive': 'moss-green',
   // docs/qa/fb148-2026-12-25.md, the coordinator: the cushion is drawn, shown and sold in cream, not sage
   'bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3/sage': '1-off-white',
+  // MOCK58: data/selections/hall.japandi.json says stone; the still's prompt and the layer QA passed are the off-white SKU
+  'bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3/stone': '1-off-white',
+  'gallery-stool-cj-cane-seat-round-stool-32x45/Walnut Color': 'walnut',
   // the room draws natural beech, the large arch: SKU 7 (the card's notes); its default, SKU 9, is walnut
   'bookends-aliexpress-solid-beech-arch-bookends-with-black-steel/natural': '7',
 };
+/** MOCK58: layers named by their card alone that draw another colour than the card's own SKU: the cart took walnut for the
+ *  beech cup, khaki for the white throw (data/selections says beech and white; the layers are). By the card */
+const DRAWN: Record<string, string> = {
+  'pen-cup-cj-walnut-beech-square-pen-cup-8x11': 'beech',
+  'bench-throw-cj-cotton-waffle-blanket-150x200': 'white',
+  // the country rooms and the mediterranean girl's: a warm beige, never the card's matcha green
+  'bedspread-cj-six-layer-gauze-quilt': '04-beige-khaki',
+};
+/** the options tools/studio-exclude.json keeps off the site, in any style (scripts/release.py guards it): they wait here too,
+ *  whatever this gate says, until the list changes (MOCK58: the ribbed terracotta pump bottles, QA passed in rounds 3-4) */
+const EXCLUDED = new Set(
+  read<{ exclude: { option?: string }[] }>(sitePath('tools/studio-exclude.json')).exclude.flatMap((x) =>
+    x.option && !x.option.includes(':') ? [x.option.split('/').pop()!] : [],
+  ),
+);
+const drawn = (name: string) => (DRAWN[name] ? `${name}-${DRAWN[name]}` : name);
 /** a passed option whose card is still in the shared pool (no room, no slot, no price: the shop can make it no page), in
  *  a slot with another passed option: it waits for its card (FB43: what is shown is for sale). Delete the line then */
-const NO_PAGE = new Set(['pool-aliexpress-satin-gold-rechargeable-picture-light-40']);
+const NO_PAGE = new Set(['pool-aliexpress-satin-gold-rechargeable-picture-light-40', 'pool-cj-acacia-notched-corner-tray-30x20']);
 /** a layer's product as the tour names it: its card and the card's own words for the option drawn, so it is that SKU
  *  everywhere (its price, its page, its line in the cart). A colour the card does not have stops the run */
 const productName = (r: Row): string => {
   if (!r.product) return `placeholder-${r.slot}`;
+  if (!r.option && DRAWN[r.product]) return drawn(r.product);
   const axes = cardOf(r.product).options?.axes ?? [];
   const words = Object.entries(r.option ?? {}).flatMap(([k, v0]) => {
     // `sku`: the listing's own label ("A"), where the card has it; else a remark, not a value
@@ -257,8 +296,8 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
     const out: string[] = [];
     const keep = (r: Row): Item[] => {
       const x = item(r);
-      if (passed(x.layer)) return [x];
-      out.push(`${r.slot}${r.default ? '' : ' (option)'}`);
+      if (passed(x.layer) && !EXCLUDED.has(x.product)) return [x];
+      out.push(`${r.slot}${r.default ? '' : ' (option)'}${EXCLUDED.has(x.product) ? ' (studio-exclude.json)' : ''}`);
       return [];
     };
     // the frame's slots: the new defaults and options that passed, over the earlier manifest's own products
@@ -269,7 +308,7 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
       const p = read<Prev>(repoPath(m.previous));
       const pItem = (r: { slot: string; product: string; layer: string; shadow: string; bbox_px?: Row['bbox_px'] }): Item => ({
         slot: r.slot,
-        product: r.product,
+        product: drawn(r.product),
         card: r.product,
         layer: `${pd}/${r.layer}`,
         shadow: `${pd}/${r.shadow}`,
@@ -391,7 +430,7 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
       manifest: `site/${mrel}`,
       canvas: m.canvas,
       source_commit: CHECK && was ? was.source_commit : commit,
-      note: `MOCK57 (2026-12-25, FB148): ${m.style} ${m.frame} with the layers QA passed (docs/qa/fb148-2026-12-25.json). Written by tools/make-fb148-rooms.ts: run it again after the gate changes, never edit by hand. HD_PUBLIC=0 (rule 7).`,
+      note: `${/^(H(Dx|T|C)|W0)$/.test(m.frame) ? 'MOCK58' : 'MOCK57'} (2026-12-25, FB148): ${m.style} ${m.frame} with the layers QA passed (docs/qa/fb148-2026-12-25.json). Written by tools/make-fb148-rooms.ts: run it again after the gate changes, never edit by hand. HD_PUBLIC=0 (rule 7).`,
       fb148: `${base}/${mf}`,
       truth: up,
       plate: up,

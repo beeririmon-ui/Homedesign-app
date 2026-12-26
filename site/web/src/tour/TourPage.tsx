@@ -4389,7 +4389,7 @@ export function TourPage() {
                   : wm
                     ? isEmptyRoom(room)
                       ? `${PLACE_HE[group]} ב${houseHe}${tour.frame_he ? ` (${tour.frame_he})` : ''}, ריק: המוצרים שלו עוד לא בחדר.`
-                      : `${PLACE_HE[group]} ב${houseHe}${tour.frame_he ? ` (${tour.frame_he})` : ''}, עם ${shown.length} פריטים. הרשימה שמתחת לחדר מפרטת אותם.`
+                      : `${PLACE_HE[group]} ב${houseHe}${tour.frame_he ? ` (${tour.frame_he})` : ''}, עם ${shown.length === 1 ? 'פריט אחד' : `${shown.length} פריטים`}. הרשימה שמתחת לחדר מפרטת אותם.`
                     : 'הסלון בבית הנורדי, בתמונות זמניות.'
               }
             />

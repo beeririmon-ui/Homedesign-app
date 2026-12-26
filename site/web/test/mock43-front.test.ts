@@ -174,18 +174,18 @@ describe('MOCK43 ROUTE-1: the corridor plays faster', () => {
 });
 
 describe('MOCK43 EMPTY-1: the style menu counts every room of the tour', () => {
-  it('a style with 6 rooms with products and 2 empty ones: "8 חדרים בסיור · 6 עם מוצרים"', () => {
+  it('a style with 7 rooms with products and 1 empty one: "8 חדרים בסיור · 7 עם מוצרים"', () => {
     // MOCK44 (FB-R1): the modern-country bedroom has its products now (living room, kitchen, bedroom), and every
     // Nordic room has some: its line is the rooms alone. MOCK57 (FB148): and its entrance, boy's and girl's rooms; the
-    // boho house has its boy's and girl's rooms beside its living room
+    // boho house has its boy's and girl's rooms beside its living room. MOCK58: and both, their work room; the boho its entrance
     const mc = S.STYLES.find((s) => s.id === 'modern-country')!;
-    expect(S.styleRooms(mc)).toEqual({ all: 8, furnished: 6 });
-    expect(S.styleStatusHe(mc)).toBe('8 חדרים בסיור · 6 עם מוצרים');
+    expect(S.styleRooms(mc)).toEqual({ all: 8, furnished: 7 });
+    expect(S.styleStatusHe(mc)).toBe('8 חדרים בסיור · 7 עם מוצרים');
     const nordic = S.STYLES.find((s) => s.id === 'nordic')!;
     expect(S.styleRooms(nordic)).toEqual({ all: 8, furnished: 8 });
     expect(S.styleStatusHe(nordic)).toBe('8 חדרים בסיור');
     const boho = S.STYLES.find((s) => s.id === 'boho')!;
-    expect(S.styleStatusHe(boho)).toMatch(/^8 חדרים בסיור · 3 עם מוצרים$/);
+    expect(S.styleStatusHe(boho)).toMatch(/^8 חדרים בסיור · 5 עם מוצרים$/);
     expect(S.styleStatusHe(S.STYLES[0]!)).toBe('הסיור המלא');
   });
 });
