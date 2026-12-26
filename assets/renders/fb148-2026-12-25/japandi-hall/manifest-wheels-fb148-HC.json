@@ -1,0 +1,161 @@
+{
+ "id": "japandi-hall-HC-wheels-fb148",
+ "frame": "HC",
+ "room": "hall",
+ "style": "japandi",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-japandi-hall-HC-r1.jpg",
+ "created": "2026-12-26T03:43:07+00:00",
+ "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
+ "previous": null,
+ "layers": [
+  {
+   "slot": "gallery-stool",
+   "product": "gallery-stool-aliexpress-round-solid-wood-stool-875719",
+   "card": "data/products/corridor/gallery-stool/gallery-stool-aliexpress-round-solid-wood-stool-875719.json",
+   "option": null,
+   "run_list_id": "RL-japandi-hall-HC-d-gallery-stool",
+   "step": "d-gallery-stool",
+   "sku": "12000059479416606",
+   "layer": "layers/HC/gallery-stool/gallery-stool-aliexpress-round-solid-wood-stool-875719.png",
+   "shadow": "shadows/HC/gallery-stool/gallery-stool-aliexpress-round-solid-wood-stool-875719.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.499,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.318,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 35785,
+   "alpha_255_px": 31467,
+   "shadow_px": 37251,
+   "bbox_px": [
+    1447,
+    1051,
+    1613,
+    1300
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 68,
+    "median_residual_px": 0.284,
+    "unchanged_share": 0.9268,
+    "affine": [
+     [
+      1.00007,
+      9e-05,
+      -0.02907
+     ],
+     [
+      -4e-05,
+      0.99213,
+      1.99788
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-hall-HC-d-gallery-stool.json",
+   "z": 10,
+   "shadow_z": 9,
+   "default": true
+  }
+ ],
+ "wheels": {
+  "gallery-stool": [
+   {
+    "slot": "gallery-stool",
+    "product": "gallery-stool-aliexpress-round-solid-wood-stool-875719",
+    "card": "data/products/corridor/gallery-stool/gallery-stool-aliexpress-round-solid-wood-stool-875719.json",
+    "option": null,
+    "run_list_id": "RL-japandi-hall-HC-d-gallery-stool",
+    "step": "d-gallery-stool",
+    "sku": "12000059479416606",
+    "layer": "layers/HC/gallery-stool/gallery-stool-aliexpress-round-solid-wood-stool-875719.png",
+    "shadow": "shadows/HC/gallery-stool/gallery-stool-aliexpress-round-solid-wood-stool-875719.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.499,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.318,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 35785,
+    "alpha_255_px": 31467,
+    "shadow_px": 37251,
+    "bbox_px": [
+     1447,
+     1051,
+     1613,
+     1300
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 68,
+     "median_residual_px": 0.284,
+     "unchanged_share": 0.9268,
+     "affine": [
+      [
+       1.00007,
+       9e-05,
+       -0.02907
+      ],
+      [
+       -4e-05,
+       0.99213,
+       1.99788
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-hall-HC-d-gallery-stool.json",
+    "z": 10,
+    "shadow_z": 9,
+    "default": true
+   }
+  ]
+ },
+ "missing": [
+  {
+   "id": "RL-japandi-hall-HC-d-ceiling-lights",
+   "slot": "ceiling-lights",
+   "kind": "default",
+   "why": "RL-japandi-hall-HC-d-ceiling-lights waits on the Seedream still RL-still-nordic-hall-studio-still-ceiling-lights-2"
+  },
+  {
+   "id": "RL-japandi-hall-HC-o2-ceiling-lights",
+   "slot": "ceiling-lights",
+   "kind": "option",
+   "why": "waits on the default of its slot or on its still"
+  },
+  {
+   "id": "RL-japandi-hall-HC-o2-gallery-stool",
+   "slot": "gallery-stool",
+   "kind": "option",
+   "why": "RL-japandi-hall-HC-o2-gallery-stool is not drawn: the same round dark stackable stool as the default to the eye (775105 against 875719): not drawn, the designer picks another"
+  }
+ ]
+}

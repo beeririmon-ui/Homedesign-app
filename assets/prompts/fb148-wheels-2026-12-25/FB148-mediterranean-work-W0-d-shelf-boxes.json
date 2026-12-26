@@ -1,0 +1,59 @@
+{
+ "id": "FB148-mediterranean-work-W0-d-shelf-boxes",
+ "run_list_id": "RL-mediterranean-work-W0-d-shelf-boxes",
+ "take": 1,
+ "style": "mediterranean",
+ "room": "work",
+ "frame": "W0",
+ "kind": "default",
+ "slot": "shelf-boxes",
+ "product": "shelf-boxes-aliexpress-wood-crate-29x20x13",
+ "option": {
+  "size": "m"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it, and add no window, door or opening. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one shelf boxes in wood, the product in image 2: 29 cm wide and 13 cm tall, 20.5 cm deep, about 2.2 times as wide as it is tall, Wood, Wood, m (#B68A5C). It goes standing on the shelf, in the upper centre of image 1, centred at about 0.50 of its width from the left and 0.35 of its height from the top.\nTrue size: exactly its card size in centimetres against the furniture of image 1, not larger and not smaller. It is sold empty and shown empty: nothing inside it or on it (no towels, toys, teddy, ball, blanket, books, plants or props). \nLit only by the light already in image 1 (soft daylight from the window on the left); no new light source and no sun patch that is not already there. Its contact shadow and any cast shadow fall to the right and slightly toward the camera, away from the window on the left, the same way as the shadows of the furniture already in image 1; soft edges, no hard black shadow. The fixed furniture (the desk, the shelf, the chair) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered.\nNo glow, light rim or pale outline around the product, and no rectangular patch, box edge or seam anywhere: the surface around it continues exactly as before. No lettering, logo, label or brand name anywhere. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp, and nothing inside the shelf boxes. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the furniture, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-work-W0/d-shelf-boxes/crop.png",
+   "sha256": "cc381e4561790237f6c6c2e186e7fa162919d9ea59ff171558e1369ce439ff7b"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-sku-crate.png",
+   "sha256": "da8a9f0c7114331f63c220fa7df437950161a7658e8d0d597d7b4ef9154781c7"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB148",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-shelf-boxes",
+ "crop_px": [
+  390,
+  0,
+  2329,
+  1091
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 157,
+  "median_residual_px": 1.147,
+  "unchanged_share": 0.9094,
+  "affine": [
+   [
+    0.99917,
+    0.00051,
+    0.36938
+   ],
+   [
+    -0.00134,
+    1.00906,
+    0.35561
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-work-W0/d-shelf-boxes/raw.jpg"
+}

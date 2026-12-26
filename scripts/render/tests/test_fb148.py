@@ -30,8 +30,8 @@ class FB148(unittest.TestCase):
     def test_allows_an_approved_job(self):
         self.assertEqual(self.g(self.ok), 1)
 
-    def test_every_edit_is_in_the_13_rooms(self):
-        self.assertEqual(len(F.ROOMS), 13)
+    def test_every_edit_is_in_the_approved_rooms(self):
+        self.assertEqual(len(F.ROOMS), 21)      # 13 of the first run and the 8 of the second (2026-12-26)
         for i in self.ids:
             if self.J[i].get('fix'):          # the repair round of the published layers: its own list, one take, its own $5
                 self.assertEqual(self.J[i]['max_takes'], 1)
@@ -43,7 +43,7 @@ class FB148(unittest.TestCase):
     def test_refuses(self):
         other = next(i for i, j in self.J.items() if i not in self.ids and j['provider'] == 'gemini')
         see = next(i for i in self.ids if self.J[i]['provider'] == 'seedream')
-        held = next(i for i in self.ids if (self.J[i]['style'], self.J[i]['room']) in F.HOLD_ROOMS and not self.J[i].get('fix'))
+        held = next(i for i in self.ids if (self.J[i]['style'], self.J[i]['room']) in F.HOLD_ROOMS and not self.J[i].get('fix') and not self.J[i].get('next'))
         for kw in (dict(jid=other), dict(jid=see), dict(jid=held), dict(jid='RL-nope'), dict(jid=self.ok, approval=''), dict(jid=self.ok, cap=0),
                    dict(jid=self.ok, cap=self.cap + 1), dict(jid=self.ok, spent=self.cap - 0.05), dict(jid='RL-nordic-hall-H0-d-umbrella-stand')):
             with self.assertRaises(F.Refused, msg=str(kw)):

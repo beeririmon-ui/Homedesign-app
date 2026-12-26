@@ -267,7 +267,7 @@ def cut(c, sid):
     for t_ in o.get('paint', []):        # [poly, sample box]: a plain part hidden behind a neighbour in the edit, in the product's own colour
         q = np.zeros((H, Wd), np.uint8)
         cv2.fillPoly(q, [np.array(t_[0], np.int32)], 1)
-        w_ = cv2.GaussianBlur(q.astype(np.float32), (0, 0), 1.2)[..., None]
+        w_ = cv2.GaussianBlur(q.astype(np.float32), (0, 0), o.get('paint_blur', 1.2))[..., None]
         x0_, y0_, x1_, y1_ = t_[1]
         q = E[y0_:y1_, x0_:x1_]
         n_ = np.pad(np.zeros((1, 1, 3), np.float32), ((0, H - 1), (0, Wd - 1), (0, 0)))
@@ -331,6 +331,20 @@ def cut(c, sid):
     L = np.dstack([E, (np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)])
     L[L[..., 3] == 0] = 0
     S = (s * 255 + 0.5).astype(np.uint8)
+    for x0_, x1_, y0_, y1_ in o.get('rod', []):      # a straight leg where something was taken off it: the profile above runs into the profile below, colour and rim
+        pm_ = L[:, x0_:x1_].astype(np.float32)
+        pm_[..., :3] *= pm_[..., 3:] / 255
+        up_, dn_ = pm_[y0_ - 8:y0_].mean(0), pm_[y1_:y1_ + 8].mean(0)
+        k_ = min(24, y1_ - y0_ + 8)
+        gr_ = pm_[y0_ - k_:y0_, :, :3] - cv2.GaussianBlur(pm_[y0_ - k_:y0_, :, :3], (1, 19), 0, sigmaY=3)      # the wood grain only
+        for yy in range(y0_, y1_):
+            t_ = (yy - y0_ + 1) / (y1_ - y0_ + 1)
+            r_ = up_ * (1 - t_) + dn_ * t_
+            q = (yy - y0_) % (2 * k_)
+            rgb_ = r_[:, :3] / np.maximum(r_[:, 3:], 1) * 255 + gr_[k_ - 1 - q if q < k_ else q - k_] * (r_[:, 3:] > 250)
+            L[yy, x0_:x1_, :3] = np.clip(rgb_ + .5, 0, 255)
+            L[yy, x0_:x1_, 3] = np.clip(r_[:, 3] + .5, 0, 255)
+        L[L[..., 3] == 0] = 0
     if o.get('clone'):         # [x0, y0, x1, y1, dx, dy, x_max]: the part the crop edge cut off, from the twin piece beside it, below what is there
         bx0, by0, bx1, by1, dx_, dy_, xm = o['clone']
         q = np.where(boxmask((H, Wd), [[bx0, by0, bx1, by1]])[..., None], L, 0)
@@ -403,7 +417,15 @@ def cut(c, sid):
         a = L[..., 3].astype(np.float32) / 255
         dist = cv2.distanceTransform(1 - sm, cv2.DIST_L2, 5)
     warp_ = M_ if o.get('scale') or o.get('move') else None
-    if o.get('contact'):       # the edit's own contact shadow is too faint: one that follows the base, in code
+    if o.get('shadow_fade'):   # [y0, y1]: the edit's shadow runs out softly before the crop edge
+        ya_, yb_ = o['shadow_fade']
+        S = (255 - (255.0 - S) * np.clip((yb_ - np.arange(H)) / (yb_ - ya_), 0, 1)[:, None] + .5).astype(np.uint8)
+    if o.get('feet'):          # [[x, y, rx, k], ...]: a piece on legs: a soft contact under each foot, none between them
+        for fx, fy, rx_, k_ in o['feet']:
+            q_ = np.zeros((H, Wd), np.float32)
+            cv2.ellipse(q_, (int(fx), int(fy)), (int(rx_), max(2, int(rx_ * .35))), 0, 0, 360, 1, -1)
+            S = np.clip(S * (1 - k_ * cv2.GaussianBlur(q_, (0, 0), max(1.2, rx_ * .22))) + .5, 0, 255).astype(np.uint8)
+    elif o.get('contact'):       # the edit's own contact shadow is too faint: one that follows the base, in code
         S = ED.contact_shadow(L, S, **(o['contact'] if isinstance(o['contact'], dict) else {}))
     elif st['slot'] in ED.STANDING and (L[..., 3] > 127).any() and not ED.contact(L, S)['ok']:     # too faint in the edit: a mild one
         S = ED.contact_shadow(L, S, .32, .14)

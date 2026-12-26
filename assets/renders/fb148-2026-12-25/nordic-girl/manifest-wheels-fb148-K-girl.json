@@ -8,7 +8,7 @@
   1530
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/prep-gemini/plate-nordic-girl-K-girl-fb124.jpg",
- "created": "2026-12-25T20:46:07+00:00",
+ "created": "2026-12-26T03:41:00+00:00",
  "status": "waits on QA (FB148); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
@@ -34,10 +34,78 @@
    "shadow": "shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74-r4.png"
   },
   {
-   "slot": "toys",
-   "product": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285",
+   "slot": "bedspread",
+   "product": "bedspread-cj-six-layer-gauze-150x200-light-gray",
+   "card": "data/products/kids/bedspread/bedspread-cj-six-layer-gauze-150x200-light-gray.json",
+   "option": {
+    "other": "room"
+   },
+   "run_list_id": "RL-nordic-girl-K-girl-d-bedspread",
+   "step": "d-bedspread",
+   "sku": "CJYD278625011KP",
+   "layer": "layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-150x200-light-gray.png",
+   "shadow": "shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-150x200-light-gray.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 0.886,
+     "rough": 0.452,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 4,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 234452,
+   "alpha_255_px": 224236,
+   "shadow_px": 48023,
+   "bbox_px": [
+    626,
+    882,
+    1395,
+    1440
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 173,
+    "median_residual_px": 0.856,
+    "unchanged_share": 0.9047,
+    "affine": [
+     [
+      0.99928,
+      -0.00031,
+      0.16135
+     ],
+     [
+      0.00029,
+      0.991,
+      5.59158
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-girl-K-girl-d-bedspread-t3.json",
    "z": 30,
    "shadow_z": 29,
+   "default": true
+  },
+  {
+   "slot": "cushions",
+   "product": "cushions-cj-dusty-pink-corduroy-patchwork-45",
+   "z": 40,
+   "shadow_z": 39,
+   "source": "published",
+   "manifest": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
+   "layer": "layers/K-girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45-r2.png",
+   "shadow": "shadows/K-girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45-r2.png"
+  },
+  {
+   "slot": "toys",
+   "product": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285",
+   "z": 50,
+   "shadow_z": 49,
    "source": "published",
    "manifest": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
    "layer": "layers/K-girl/toys/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285-r4-h1.png",
@@ -46,18 +114,28 @@
   {
    "slot": "roman-blind",
    "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
-   "z": 40,
-   "shadow_z": 39,
+   "z": 60,
+   "shadow_z": 59,
    "source": "published",
    "manifest": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
    "layer": "layers/K-girl/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
    "shadow": "shadows/K-girl/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png"
   },
   {
+   "slot": "desk-organizer",
+   "product": "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
+   "z": 70,
+   "shadow_z": 69,
+   "source": "published",
+   "manifest": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
+   "layer": "layers/K-girl/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r3.png",
+   "shadow": "shadows/K-girl/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r3.png"
+  },
+  {
    "slot": "toy-basket",
    "product": "toy-basket-cj-cotton-rope-white",
-   "z": 50,
-   "shadow_z": 49,
+   "z": 80,
+   "shadow_z": 79,
    "source": "published",
    "manifest": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
    "layer": "layers/K-girl/toy-basket/toy-basket-cj-cotton-rope-white.png",
@@ -65,6 +143,66 @@
   }
  ],
  "wheels": {
+  "bedspread": [
+   {
+    "slot": "bedspread",
+    "product": "bedspread-cj-six-layer-gauze-150x200-light-gray",
+    "card": "data/products/kids/bedspread/bedspread-cj-six-layer-gauze-150x200-light-gray.json",
+    "option": {
+     "other": "room"
+    },
+    "run_list_id": "RL-nordic-girl-K-girl-d-bedspread",
+    "step": "d-bedspread",
+    "sku": "CJYD278625011KP",
+    "layer": "layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-150x200-light-gray.png",
+    "shadow": "shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-150x200-light-gray.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.886,
+      "rough": 0.452,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 4,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 234452,
+    "alpha_255_px": 224236,
+    "shadow_px": 48023,
+    "bbox_px": [
+     626,
+     882,
+     1395,
+     1440
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 173,
+     "median_residual_px": 0.856,
+     "unchanged_share": 0.9047,
+     "affine": [
+      [
+       0.99928,
+       -0.00031,
+       0.16135
+      ],
+      [
+       0.00029,
+       0.991,
+       5.59158
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-girl-K-girl-d-bedspread-t3.json",
+    "z": 30,
+    "shadow_z": 29,
+    "default": true
+   }
+  ],
   "cushions": [
    {
     "slot": "cushions",
@@ -76,6 +214,7 @@
     },
     "run_list_id": "RL-nordic-girl-K-girl-o2-cushions",
     "step": "o2-cushions",
+    "sku": "CJZT228600103CX",
     "layer": "layers/K-girl/cushions/cushions-cj-boucle-teddy.png",
     "shadow": "shadows/K-girl/cushions/cushions-cj-boucle-teddy.png",
     "edge_gates": {
@@ -134,6 +273,7 @@
     "option": null,
     "run_list_id": "RL-nordic-girl-K-girl-o2-desk-organizer",
     "step": "o2-desk-organizer",
+    "sku": "CJYD283029403CX",
     "layer": "layers/K-girl/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11.png",
     "shadow": "shadows/K-girl/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11.png",
     "edge_gates": {
@@ -196,6 +336,7 @@
     "option": null,
     "run_list_id": "RL-nordic-girl-K-girl-o2-pillowcase",
     "step": "o2-pillowcase",
+    "sku": "CJYD223749804DW",
     "layer": "layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white.png",
     "shadow": "shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white.png",
     "edge_gates": {
@@ -255,12 +396,6 @@
    "why": "RL-nordic-girl-K-girl-d-wall-sconce waits on the Seedream still RL-still-nordic-boy-studio-still-wall-sconce-1"
   },
   {
-   "id": "RL-nordic-girl-K-girl-d-bedspread",
-   "slot": "bedspread",
-   "kind": "default",
-   "why": "two takes failed: the beige muslin merges with the muslin duvet; take 1 covered the footboard"
-  },
-  {
    "id": "RL-nordic-girl-K-girl-o2-bedspread",
    "slot": "bedspread",
    "kind": "option",
@@ -277,6 +412,12 @@
    "slot": "wall-sconce",
    "kind": "option",
    "why": "waits on the default of its slot or on its still"
+  },
+  {
+   "id": "RL-nordic-girl-K-girl-f-cushions",
+   "slot": "cushions",
+   "kind": "default",
+   "why": "QA 2026-12-25 round 2: hidden behind the bunny; the published cushion stays"
   }
  ]
 }

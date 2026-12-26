@@ -1,0 +1,59 @@
+{
+ "id": "FB148-mediterranean-work-W0-d-desk-tray",
+ "run_list_id": "RL-mediterranean-work-W0-d-desk-tray",
+ "take": 1,
+ "style": "mediterranean",
+ "room": "work",
+ "frame": "W0",
+ "kind": "default",
+ "slot": "desk-tray",
+ "product": "nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644",
+ "option": {
+  "size": "25"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it, and add no window, door or opening. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one nightstand tray in wood, the product in image 2: width 30 cm, depth 20 cm, Wood, acacia, strong two-tone grain, oiled, 25cm. It goes standing on the desk, in the middle of image 1, centred at about 0.50 of its width from the left and 0.50 of its height from the top.\nTrue size: from end to end it is about 20% of the width of image 1; draw it exactly that size, not larger and not smaller. It is sold empty and shown empty: nothing inside it or on it (no towels, toys, teddy, ball, blanket, books, plants or props). \nLit only by the light already in image 1 (soft daylight from the window on the left); no new light source and no sun patch that is not already there. Its contact shadow and any cast shadow fall to the right and slightly toward the camera, away from the window on the left, the same way as the shadows of the furniture already in image 1; soft edges, no hard black shadow. The fixed furniture (the desk, the shelf, the chair) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered.\nNo glow, light rim or pale outline around the product, and no rectangular patch, box edge or seam anywhere: the surface around it continues exactly as before. No lettering, logo, label or brand name anywhere. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp, and nothing inside the nightstand tray. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the furniture, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-work-W0/d-desk-tray/crop.png",
+   "sha256": "5cf3f1e407545d783027f1312572d6f67a3bbd53fc9d3b6a001e54c4fc6992b7"
+  },
+  {
+   "path": "assets/renders/fb122-post-fade-2026-12-19/R-boho-master-studio-still-nightstand-tray-1.webp",
+   "sha256": "28e1f540014ca5e3683e260e5479a55fe349686f98a599b6af7573d36e0a70a7"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB148",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-desk-tray",
+ "crop_px": [
+  630,
+  631,
+  1530,
+  1137
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 280,
+  "median_residual_px": 0.269,
+  "unchanged_share": 0.9254,
+  "affine": [
+   [
+    1.00004,
+    6e-05,
+    -0.0333
+   ],
+   [
+    7e-05,
+    0.99257,
+    1.80617
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-work-W0/d-desk-tray/raw.jpg"
+}

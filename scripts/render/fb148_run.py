@@ -40,9 +40,15 @@ MAX_TAKES = 2
 MIN_FREE_GB = 1.0
 FIX_USD = 5.0
 QA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fb148_qa.json')
+L2_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fb148_l2.json')
+SKU_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fb148_sku.json')
+RUNLIST2 = os.path.join(REPO, 'status/run-list-2026-12-26.json')
+# the second run (the coordinator, 2026-12-26, inside the same $46): the rooms FB149 opened, in this order
+NEXT = [('japandi', 'hall'), ('mediterranean', 'hall'), ('boho', 'hall'), ('japandi', 'work'), ('mediterranean', 'work'), ('modern-country', 'work'), ('boho', 'work'), ('boho', 'bath')]
 ROOMS = [('nordic', 'hall'), ('nordic', 'girl'), ('nordic', 'boy'), ('modern-country', 'hall'), ('modern-country', 'boy'),
          ('modern-country', 'girl'), ('boho', 'boy'), ('boho', 'girl'), ('mediterranean', 'boy'), ('mediterranean', 'girl'),
          ('japandi', 'girl'), ('japandi', 'boy'), ('mediterranean', 'bath')]
+ROOMS += NEXT
 HOLD_ROOMS = {('modern-country', 'master'): 'waits on the original clay (branch claude/render-gemini-run)'}
 PUB = {('nordic', 'master', 'MB0'): 'assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json',
        ('nordic', 'master', 'MB1'): 'assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json',
@@ -120,25 +126,66 @@ def runlist(path=RUNLIST):
                     inputs=[dict(role='image1 crop'), dict(role='our QA-passed studio still', path=x['still'])],
                     wheel_step=dict(kind=x['kind'], slot=x['slot'], product=x['card_id'], crop=x['crop'], aspect='16:9'))
         fix.append(k)
-    # QA round (docs/qa/fb148-2026-12-25.json): a new still where it does not match the SKU, then the second and last take of the edit with a corrected text
-    Q = json.load(open(QA_FILE, encoding='utf-8'))
+    # the 2026-12-26 list: the opened rooms and their stills
+    d2 = json.load(open(RUNLIST2, encoding='utf-8'))
+    J2, had = {j['id']: j for j in d2['jobs']}, set(ids)
+    more = []
+    for u in next(g_ for g_ in d2['fb149_order']['groups'] if g_['group'] == 'b')['items']:
+        if (u['style'], u['room']) not in NEXT:
+            continue
+        for i in u['jobs']:
+            if i not in had and i not in more:
+                J[i] = dict(J2[i], next=True)       # a still of a held room is text only: it does not need that room's clay
+                more.append(i)
+    for i in list(more):                 # a still another room of the list pays for first
+        for x in J[i].get('inputs') or []:
+            k = x.get('produced_by')
+            if k and k not in had and k not in more:
+                J[k] = dict(J2.get(k, J.get(k)), next=True)
+                more.append(k)
+    for i, j in J2.items():
+        J.setdefault(i, j)
+    # QA rounds: a new still where it does not match the SKU, then one more edit with a corrected text
     t0 = J['RL-still-new-studio-still-desk-organizer-cj-cave-stone-pen-cup-8x11']
     tail = t0['prompt'][t0['prompt'].index('Shot on a seamless'):]
     fix_s = []
-    for n, x in Q['stills'].items():
-        place = 'It stands on the floor of the backdrop. ' if x['stand'] else 'It is fixed on the plain backdrop wall, seen at a slight angle. '
-        J[f'RL-still-qa-{n}'] = dict(t0, id=f'RL-still-qa-{n}', slot=n, card_id=x['card'], card=None, max_takes=1, extra=True, qa=True,
-                                     prompt='Studio product photograph of one product exactly as described (same shape, proportions, colours and materials): '
-                                     f"{x['text']} Main colour about {x['hex']}. {place}" + tail)
-        fix_s.append(f'RL-still-qa-{n}')
-    for k, x in Q['edits'].items():
-        j = J[k]
-        verb = 'replace ONLY the product in that spot with' if j['kind'] == 'option' else 'add ONLY'
-        ws = dict(j['wheel_step'], **({'crop': x['crop']} if x.get('crop') else {}))
-        J[k] = dict(j, qa=True, wheel_step=ws,
-                    inputs=[j['inputs'][0], dict(role='our studio still, checked against the SKU', produced_by=f"RL-still-qa-{x['still']}")] if x.get('still') else j['inputs'],
-                    prompt=_HEAD + f"In image 1, {verb} {x['what']}, the product in image 2. {x['where']} True to its size in centimetres against the furniture. "
-                    'Real materials, crisp natural edges, a soft contact shadow where it touches. ' + _TAIL)
+    for Q, qf in ((json.load(open(f, encoding='utf-8')), f) for f in (QA_FILE, L2_FILE, SKU_FILE)):
+        tag = Q.get('tag', 'qa')
+        for n, x in Q['stills'].items():
+            place = 'It stands on the floor of the backdrop. ' if x['stand'] else 'It is fixed on the plain backdrop wall, seen at a slight angle. '
+            J[f'RL-still-{tag}-{n}'] = dict(t0, id=f'RL-still-{tag}-{n}', slot=n, card_id=x['card'], card=None, max_takes=1, extra=True, qa=qf,
+                                            prompt='Studio product photograph of one product exactly as described (same shape, proportions, colours and materials): '
+                                            f"{x['text']} Main colour about {x['hex']}. {place}" + tail)
+            fix_s.append(f'RL-still-{tag}-{n}')
+        for k, x in Q['edits'].items():
+            j = J[k]
+            verb = 'replace ONLY the product in that spot with' if j['kind'] == 'option' else 'add ONLY'
+            ws = dict(j['wheel_step'], **({'crop': x['crop']} if x.get('crop') else {}))
+            inp = j['inputs'] if not (x.get('still') or x.get('path')) else [j['inputs'][0], dict(role='our studio still, checked against the SKU', **(
+                dict(produced_by=f"RL-still-{tag}-{x['still']}") if x.get('still') else dict(path=os.path.expandvars(x['path']))))]
+            J[k] = dict(j, qa=qf, max_takes=Q.get('take', 2), wheel_step=ws, inputs=inp,
+                        prompt=_HEAD + f"In image 1, {verb} {x['what']}, the product in image 2. {x['where']} True to its size in centimetres against the furniture. "
+                        'Real materials, crisp natural edges, a soft contact shadow where it touches. ' + _TAIL)
+            if x.get('card_id'):
+                J[k].update(card_id=x['card_id'], card=x['card'], option=x.get('option'), extra=True, fix_card=True)
+                J[k]['wheel_step']['product'] = x['card_id']
+    U = json.load(open(SKU_FILE, encoding='utf-8'))         # the still each card of the opened rooms is drawn from, after the look at the SKU photos
+    for i in more:
+        j = J[i]
+        if i in U['drop']:
+            J[i] = dict(j, dropped=U['drop'][i])
+        o_ = '|'.join(str(v) for v in (j.get('option') or {}).values())
+        u = U['use'].get(f"{j.get('card_id')}|{o_}") or U['use'].get(j.get('card_id'))
+        if j['kind'] in ('default', 'option') and u:
+            new = dict(role='our studio still, checked against the SKU')
+            if u.startswith('path:'):
+                new['path'] = u[5:]
+            elif 'RL-' + u in J:
+                new['produced_by'] = 'RL-' + u
+            else:
+                new['path'] = os.path.join(scr(), 'fb148', 'stills', u + '.png')
+            J[i] = dict(J[i], inputs=[j['inputs'][0], new])
+    ids = ids + [i for i in more if i not in had]
     return J, ids + list(EXTRA) + fix + fix_s
 
 
@@ -194,24 +241,26 @@ def guard(jid, cap, approval, J, ids, spent, led, retake=False):
     if j['provider'] != 'gemini':
         raise Refused(f'{jid} is a {j["provider"]} job')
     if j.get('qa'):
-        Q = json.load(open(QA_FILE, encoding='utf-8'))
-        done = sum(v.get('cost_usd', 0) for k, v in led.items() if k.startswith('FB148-still-qa-') or (k.endswith('-t2') and 'RL-' + k[6:-3] in Q['edits']))
+        Q = json.load(open(j['qa'], encoding='utf-8'))
+        done = sum(v.get('cost_usd', 0) for k, v in led.items() if k.startswith(f"FB148-still-{Q.get('tag', 'qa')}-") or (k.endswith(f"-t{Q.get('take', 2)}") and 'RL-' + k[6:-3] in Q['edits']))
         if done + j['cost_per_call_usd'] > Q['usd']:
-            raise Refused(f"CAP: the QA round has ${Q['usd']}")
+            raise Refused(f"the QA round has ${Q['usd']}")
     if j.get('fix'):
         if sum(v.get('cost_usd', 0) for k, v in led.items() if k.startswith('FB148-') and '-f-' in k) + j['cost_per_call_usd'] > FIX_USD:
             raise Refused(f'CAP: the repair round has ${FIX_USD}')
-    elif (j['style'], j['room']) in HOLD_ROOMS:
+    elif (j['style'], j['room']) in HOLD_ROOMS and not j.get('next'):
         raise Refused(f'{jid} {HOLD_ROOMS[(j["style"], j["room"])]}')
     if j['kind'] != 'still' and not j.get('fix') and (j['style'], j['room']) not in ROOMS:
         raise Refused(f'{jid} is not in the 13 rooms')
+    if j.get('dropped'):
+        raise Refused(f"{jid} is not drawn: {j['dropped']}")
     if j['slot'] in CODE_SLOTS:
         raise Refused(f'{jid} is drawn in code (FB67/FB78, fb148_print.py)')
     for i in j.get('inputs') or []:
         p = i.get('produced_by')
         if p and J[p]['provider'] == 'seedream':
             raise Refused(f'{jid} waits on the Seedream still {p}')
-        if p and (J[p]['style'], J[p]['room']) in HOLD_ROOMS:
+        if p and (J[p]['style'], J[p]['room']) in HOLD_ROOMS and not J[p].get('next'):
             raise Refused(f'{jid} waits on {p}, which {HOLD_ROOMS[(J[p]["style"], J[p]["room"])]}')
     n = takes(jid, led)
     if n and not retake:
@@ -291,7 +340,7 @@ def make_cfg(style, room, frame):
         for k in KEEP:
             if k in old.get(sid, {}):
                 st[k] = old[sid][k]
-        if j.get('extra'):
+        if j.get('extra') and not j.get('fix_card'):
             if st.get('dropped') or st['kind'] == 'option':
                 steps[sid] = st
             else:       # in the z place of the published row it replaces; the published one stays as the backup
@@ -336,7 +385,21 @@ def auto_zone(W, c, sid, pad=True):
 def cut_step(cp, sid):
     import fb148_cut
     import wheel_fb128 as W
-    return fb148_cut.cut(W.load_cfg(cp), sid)
+    r = fb148_cut.cut(W.load_cfg(cp), sid)
+    for grow in (.5, 1.0, 1.8):          # the card box was too tight for what was drawn: a wider zone, as far as the piece goes
+        st = json.load(open(cp))['steps'][sid]
+        o = st.get('c148') or {}
+        if not (r.get('clipped') or not r.get('bbox_px')) or o.get('poly') or (o.get('box') and not o.get('auto_box')):
+            break
+        c = W.load_cfg(cp)
+        x0, y0, x1, y1 = W.crop_box(c, st)
+        b = auto_zone(W, c, sid)
+        gx, gy = grow * max(b[2] - b[0], 80), grow * max(b[3] - b[1], 80)
+        q = json.load(open(cp))
+        q['steps'][sid]['c148'] = dict(o, box=[int(max(b[0] - gx, x0)), int(max(b[1] - gy, y0)), int(min(b[2] + gx, x1)), int(min(b[3] + gy, y1))], auto_box=True)
+        json.dump(q, open(cp, 'w'), indent=1, ensure_ascii=False)
+        r = fb148_cut.cut(W.load_cfg(cp), sid)
+    return r
 
 
 # ---------------------------------------------------------------- the paid call

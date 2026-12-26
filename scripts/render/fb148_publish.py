@@ -82,6 +82,12 @@ def frame(spec):
         if s.get('recolour') or (j.get('option') and s['kind'] == 'option' and j.get('default_card') == name):
             name += '--' + '-'.join(str(v) for v in (j.get('option') or {}).values()).lower().replace(' ', '-').replace('/', '-')
         row = dict(slot=s['slot'], product=s.get('product'), card=j.get('card'), option=j.get('option'), run_list_id=s['run_list_id'], step=sid)
+        cp_ = os.path.join(F.REPO, j['card']) if j.get('card') else ''
+        if os.path.isfile(cp_):
+            cd = json.load(open(cp_))
+            o_ = cd.get('options')
+            hit = [v for v in (o_ if isinstance(o_, list) else []) if isinstance(v, dict) and v.get('sku') and j.get('option') and all(str(q) in json.dumps(v, ensure_ascii=False) for q in j['option'].values())]
+            row['sku'] = hit[0]['sku'] if hit else (cd.get('supplier') or {}).get('sku')        # the drawn look is this SKU (null: the shop gives none)
         if s.get('placeholder'):
             row['placeholder'] = dict(rule='FB145', site=j['placeholder'].get('site') if j.get('placeholder') else None)
         if s.get('qa'):

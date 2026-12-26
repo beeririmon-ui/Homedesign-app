@@ -1,0 +1,59 @@
+{
+ "id": "FB148-japandi-hall-HT-o2-bench-throw",
+ "run_list_id": "RL-japandi-hall-HT-o2-bench-throw",
+ "take": 1,
+ "style": "japandi",
+ "room": "hall",
+ "frame": "HT",
+ "kind": "option",
+ "slot": "bench-throw",
+ "product": "bedspread-cj-six-layer-gauze-quilt",
+ "option": {
+  "color": "Matcha"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the bedspread in 100% cotton gauze (warm tone) with one bedspread in cotton gauze / muslin (16 matcha green) from image 2: 150 x 200 cm (a flat textile), cotton gauze / muslin, 6 layers, 16 matcha green, #C9C7B2. Same spot and same height as the bedspread in 100% cotton gauze, true to its card size: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the bench cushion; the shadow falls to the left and slightly toward the camera, away from the window on the right, the same way as the shadows already in image 1. The fixed furniture (the console, the bench) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the bench cushion continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it is laid loosely over one end of the bench, with natural folds and one corner hanging.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-hall-HT/o2-bench-throw/crop.png",
+   "sha256": "194df87504c5d9da9158cca985a93d576c24f74281c75bcf8406d7a396309a19"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-nordic-master-studio-still-throw-3.png",
+   "sha256": "8114eeec7c96b5dc03b9441ead11ca9bb57c5daf986ab69265a3d79ca7199794"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB148",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-bench-throw",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 125,
+  "median_residual_px": 0.745,
+  "unchanged_share": 0.7792,
+  "affine": [
+   [
+    0.99935,
+    -9e-05,
+    -0.1048
+   ],
+   [
+    1e-05,
+    0.99073,
+    6.21818
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-hall-HT/o2-bench-throw/raw.jpg"
+}

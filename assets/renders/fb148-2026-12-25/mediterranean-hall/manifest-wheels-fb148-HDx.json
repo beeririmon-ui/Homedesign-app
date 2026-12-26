@@ -1,0 +1,582 @@
+{
+ "id": "mediterranean-hall-HDx-wheels-fb148",
+ "frame": "HDx",
+ "room": "hall",
+ "style": "mediterranean",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-mediterranean-hall-HDx-t0.jpg",
+ "created": "2026-12-26T03:43:09+00:00",
+ "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
+ "previous": null,
+ "layers": [
+  {
+   "slot": "wall-sconce",
+   "product": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+   "card": "data/products/entrance/wall-sconce/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.json",
+   "option": null,
+   "run_list_id": "RL-mediterranean-hall-HDx-d-wall-sconce",
+   "step": "d-wall-sconce",
+   "sku": "12000058820511399",
+   "layer": "layers/HDx/wall-sconce/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.png",
+   "shadow": "shadows/HDx/wall-sconce/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 0.958,
+     "rough": 0.69,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 127,
+     "torn": 0,
+     "note": true,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 33436,
+   "alpha_255_px": 28160,
+   "shadow_px": 26453,
+   "bbox_px": [
+    323,
+    92,
+    545,
+    349
+   ],
+   "registration": {
+    "method": "ecc-affine",
+    "inliers": 0,
+    "median_residual_px": null,
+    "unchanged_share": 0.8156,
+    "affine": [
+     [
+      1.0001200437545776,
+      0.00018000000272877514,
+      -0.015720000490546227
+     ],
+     [
+      -0.020759999752044678,
+      1.063289999961853,
+      -7.010009765625
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-hall-HDx-d-wall-sconce.json",
+   "z": 10,
+   "shadow_z": 9,
+   "default": true
+  },
+  {
+   "slot": "table-lamp",
+   "product": null,
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-mediterranean-hall-HDx-p-table-lamp",
+   "step": "p-table-lamp",
+   "placeholder": {
+    "rule": "FB145",
+    "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+   },
+   "layer": "layers/HDx/table-lamp/fixed-table-lamp.png",
+   "shadow": "shadows/HDx/table-lamp/fixed-table-lamp.png",
+   "light": "light/HDx/table-lamp/fixed-table-lamp.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.309,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.438,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 116515,
+   "alpha_255_px": 107469,
+   "shadow_px": 8374,
+   "bbox_px": [
+    2221,
+    808,
+    2556,
+    1309
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 113,
+    "median_residual_px": 0.875,
+    "unchanged_share": 0.8365,
+    "affine": [
+     [
+      0.99884,
+      0.00043,
+      0.10097
+     ],
+     [
+      9e-05,
+      0.9909,
+      5.9375
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-hall-HDx-p-table-lamp.json",
+   "z": 20,
+   "shadow_z": 19,
+   "default": true
+  },
+  {
+   "slot": "bench-throw",
+   "product": "bath-towels-cj-striped-peshtemal-cotton-90x180",
+   "card": "data/products/bath/bath-towels/bath-towels-cj-striped-peshtemal-cotton-90x180.json",
+   "option": {
+    "color": "red"
+   },
+   "run_list_id": "RL-mediterranean-hall-HDx-d-bench-throw",
+   "step": "d-bench-throw",
+   "sku": "CJJT314741704DW",
+   "layer": "layers/HDx/bench-throw/bath-towels-cj-striped-peshtemal-cotton-90x180.png",
+   "shadow": "shadows/HDx/bench-throw/bath-towels-cj-striped-peshtemal-cotton-90x180.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.294,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 12,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 107861,
+   "alpha_255_px": 99024,
+   "shadow_px": 75603,
+   "bbox_px": [
+    69,
+    1130,
+    748,
+    1500
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 113,
+    "median_residual_px": 0.748,
+    "unchanged_share": 0.7146,
+    "affine": [
+     [
+      0.99864,
+      0.00089,
+      0.23011
+     ],
+     [
+      5e-05,
+      0.99148,
+      5.34237
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-hall-HDx-d-bench-throw.json",
+   "z": 30,
+   "shadow_z": 29,
+   "default": true
+  },
+  {
+   "slot": "wall-hooks",
+   "product": "wall-hooks-aliexpress-black-rail-5-tri-hooks-40",
+   "card": "data/products/entrance/wall-hooks/wall-hooks-aliexpress-black-rail-5-tri-hooks-40.json",
+   "option": {
+    "color": "1pc"
+   },
+   "run_list_id": "RL-mediterranean-hall-HDx-d-wall-hooks",
+   "step": "d-wall-hooks",
+   "sku": "12000045922399150",
+   "layer": "layers/HDx/wall-hooks/wall-hooks-aliexpress-black-rail-5-tri-hooks-40.png",
+   "shadow": "shadows/HDx/wall-hooks/wall-hooks-aliexpress-black-rail-5-tri-hooks-40.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 1.152,
+     "ok": false
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 30,
+     "note": false,
+     "ok": true
+    },
+    "ok": false
+   },
+   "alpha_px": 5565,
+   "alpha_255_px": 3346,
+   "shadow_px": 11518,
+   "bbox_px": [
+    17,
+    108,
+    198,
+    162
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 84,
+    "median_residual_px": 0.301,
+    "unchanged_share": 0.9801,
+    "affine": [
+     [
+      0.9987,
+      0.00107,
+      0.32542
+     ],
+     [
+      0.00043,
+      0.98872,
+      3.24383
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-hall-HDx-d-wall-hooks.json",
+   "z": 40,
+   "shadow_z": 39,
+   "default": true
+  }
+ ],
+ "wheels": {
+  "wall-sconce": [
+   {
+    "slot": "wall-sconce",
+    "product": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+    "card": "data/products/entrance/wall-sconce/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.json",
+    "option": null,
+    "run_list_id": "RL-mediterranean-hall-HDx-d-wall-sconce",
+    "step": "d-wall-sconce",
+    "sku": "12000058820511399",
+    "layer": "layers/HDx/wall-sconce/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.png",
+    "shadow": "shadows/HDx/wall-sconce/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.958,
+      "rough": 0.69,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 127,
+      "torn": 0,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 33436,
+    "alpha_255_px": 28160,
+    "shadow_px": 26453,
+    "bbox_px": [
+     323,
+     92,
+     545,
+     349
+    ],
+    "registration": {
+     "method": "ecc-affine",
+     "inliers": 0,
+     "median_residual_px": null,
+     "unchanged_share": 0.8156,
+     "affine": [
+      [
+       1.0001200437545776,
+       0.00018000000272877514,
+       -0.015720000490546227
+      ],
+      [
+       -0.020759999752044678,
+       1.063289999961853,
+       -7.010009765625
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-hall-HDx-d-wall-sconce.json",
+    "z": 10,
+    "shadow_z": 9,
+    "default": true
+   }
+  ],
+  "table-lamp": [
+   {
+    "slot": "table-lamp",
+    "product": null,
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-mediterranean-hall-HDx-p-table-lamp",
+    "step": "p-table-lamp",
+    "placeholder": {
+     "rule": "FB145",
+     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+    },
+    "layer": "layers/HDx/table-lamp/fixed-table-lamp.png",
+    "shadow": "shadows/HDx/table-lamp/fixed-table-lamp.png",
+    "light": "light/HDx/table-lamp/fixed-table-lamp.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.309,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.438,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 116515,
+    "alpha_255_px": 107469,
+    "shadow_px": 8374,
+    "bbox_px": [
+     2221,
+     808,
+     2556,
+     1309
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 113,
+     "median_residual_px": 0.875,
+     "unchanged_share": 0.8365,
+     "affine": [
+      [
+       0.99884,
+       0.00043,
+       0.10097
+      ],
+      [
+       9e-05,
+       0.9909,
+       5.9375
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-hall-HDx-p-table-lamp.json",
+    "z": 20,
+    "shadow_z": 19,
+    "default": true
+   }
+  ],
+  "bench-throw": [
+   {
+    "slot": "bench-throw",
+    "product": "bath-towels-cj-striped-peshtemal-cotton-90x180",
+    "card": "data/products/bath/bath-towels/bath-towels-cj-striped-peshtemal-cotton-90x180.json",
+    "option": {
+     "color": "red"
+    },
+    "run_list_id": "RL-mediterranean-hall-HDx-d-bench-throw",
+    "step": "d-bench-throw",
+    "sku": "CJJT314741704DW",
+    "layer": "layers/HDx/bench-throw/bath-towels-cj-striped-peshtemal-cotton-90x180.png",
+    "shadow": "shadows/HDx/bench-throw/bath-towels-cj-striped-peshtemal-cotton-90x180.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.294,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 12,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 107861,
+    "alpha_255_px": 99024,
+    "shadow_px": 75603,
+    "bbox_px": [
+     69,
+     1130,
+     748,
+     1500
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 113,
+     "median_residual_px": 0.748,
+     "unchanged_share": 0.7146,
+     "affine": [
+      [
+       0.99864,
+       0.00089,
+       0.23011
+      ],
+      [
+       5e-05,
+       0.99148,
+       5.34237
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-hall-HDx-d-bench-throw.json",
+    "z": 30,
+    "shadow_z": 29,
+    "default": true
+   },
+   {
+    "slot": "bench-throw",
+    "product": "bedspread-cj-muslin-blanket-beige-150x200",
+    "card": "data/products/kids/bedspread/bedspread-cj-muslin-blanket-beige-150x200.json",
+    "option": null,
+    "run_list_id": "RL-mediterranean-hall-HDx-o2-bench-throw",
+    "step": "o2-bench-throw",
+    "sku": "CJCS2355084",
+    "layer": "layers/HDx/bench-throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+    "shadow": "shadows/HDx/bench-throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.622,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 248767,
+    "alpha_255_px": 236339,
+    "shadow_px": 80155,
+    "bbox_px": [
+     0,
+     1071,
+     901,
+     1529
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 143,
+     "median_residual_px": 0.878,
+     "unchanged_share": 0.8545,
+     "affine": [
+      [
+       0.99906,
+       0.00024,
+       0.1097
+      ],
+      [
+       -3e-05,
+       0.99129,
+       5.68214
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-hall-HDx-o2-bench-throw.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "wall-hooks": [
+   {
+    "slot": "wall-hooks",
+    "product": "wall-hooks-aliexpress-black-rail-5-tri-hooks-40",
+    "card": "data/products/entrance/wall-hooks/wall-hooks-aliexpress-black-rail-5-tri-hooks-40.json",
+    "option": {
+     "color": "1pc"
+    },
+    "run_list_id": "RL-mediterranean-hall-HDx-d-wall-hooks",
+    "step": "d-wall-hooks",
+    "sku": "12000045922399150",
+    "layer": "layers/HDx/wall-hooks/wall-hooks-aliexpress-black-rail-5-tri-hooks-40.png",
+    "shadow": "shadows/HDx/wall-hooks/wall-hooks-aliexpress-black-rail-5-tri-hooks-40.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 1.152,
+      "ok": false
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 30,
+      "note": false,
+      "ok": true
+     },
+     "ok": false
+    },
+    "alpha_px": 5565,
+    "alpha_255_px": 3346,
+    "shadow_px": 11518,
+    "bbox_px": [
+     17,
+     108,
+     198,
+     162
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 84,
+     "median_residual_px": 0.301,
+     "unchanged_share": 0.9801,
+     "affine": [
+      [
+       0.9987,
+       0.00107,
+       0.32542
+      ],
+      [
+       0.00043,
+       0.98872,
+       3.24383
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-hall-HDx-d-wall-hooks.json",
+    "z": 40,
+    "shadow_z": 39,
+    "default": true
+   }
+  ]
+ },
+ "missing": [
+  {
+   "id": "RL-mediterranean-hall-HDx-d-bench-cushion",
+   "slot": "bench-cushion",
+   "kind": "default",
+   "why": "RL-mediterranean-hall-HDx-d-bench-cushion waits on the Seedream still RL-still-nordic-hall-studio-still-bench-cushion-2"
+  },
+  {
+   "id": "RL-mediterranean-hall-HDx-o2-bench-cushion",
+   "slot": "bench-cushion",
+   "kind": "option",
+   "why": "waits on the default of its slot or on its still"
+  },
+  {
+   "id": "RL-mediterranean-hall-HDx-o2-wall-hooks",
+   "slot": "wall-hooks",
+   "kind": "option",
+   "why": "RL-mediterranean-hall-HDx-o2-wall-hooks waits on the Seedream still RL-still-nordic-hall-studio-still-wall-hooks-2"
+  },
+  {
+   "id": "RL-mediterranean-hall-HDx-o2-wall-sconce",
+   "slot": "wall-sconce",
+   "kind": "option",
+   "why": "RL-mediterranean-hall-HDx-o2-wall-sconce waits on the Seedream still RL-still-boho-boy-studio-still-wall-sconce-1"
+  }
+ ]
+}

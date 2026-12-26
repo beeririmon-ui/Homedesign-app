@@ -1,0 +1,57 @@
+{
+ "id": "FB148-mediterranean-work-W0-o2-curtains",
+ "run_list_id": "RL-mediterranean-work-W0-o2-curtains",
+ "take": 1,
+ "style": "mediterranean",
+ "room": "work",
+ "frame": "W0",
+ "kind": "option",
+ "slot": "curtains",
+ "product": "curtains-aliexpress-natural-linen-curtains-84-784378",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the curtains in 100% polyester (its card tone) with one natural linen-look curtain panel, 140 x 260 cm (natural oatmeal beige) from image 2: 140 x 260 cm (a flat textile), 100% Polyester, natural oatmeal beige, #CBC0B7. Same spot and same height as the curtains in 100% polyester, true to its card size: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the window reveal; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the desk, the shelf, the chair) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the window reveal continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-work-W0/o2-curtains/crop.png",
+   "sha256": "b861be0321bc104de9ec814a4e649f90e618169092357ea27717bf2aa5db77cc"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-modern-country-master-studio-still-curtains-1.png",
+   "sha256": "3718c3051aae5efab6f3bbe6aeccef46f54c675d1ef58294bd8add380634f521"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB148",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-curtains",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 336,
+  "median_residual_px": 0.77,
+  "unchanged_share": 0.8689,
+  "affine": [
+   [
+    0.99919,
+    -1e-05,
+    -0.01702
+   ],
+   [
+    0.00016,
+    0.9908,
+    5.84195
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-work-W0/o2-curtains/raw.jpg"
+}
