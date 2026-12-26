@@ -1,0 +1,59 @@
+{
+ "id": "FB148-boho-bath-B2-o2-bath-mat-t2",
+ "run_list_id": "RL-boho-bath-B2-o2-bath-mat",
+ "take": 2,
+ "style": "boho",
+ "room": "bath",
+ "frame": "B2",
+ "kind": "option",
+ "slot": "bath-mat",
+ "product": "bath-mat-aliexpress-waffle-bath-mat-248198",
+ "option": {
+  "color": "olive green"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the bath mat in microfiber (khaki) with one bath mat in microfiber (olive green) from image 2: width 43 cm, depth 61 cm, microfiber, non-slip backing, olive green, #77784A. Same spot and same height as the bath mat in microfiber, true to its card size: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the floor; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the vanity, the wc ledge, the wc, the mirror, the shower cladding) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the floor continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it lies flat and open on the floor. The new mat is exactly the one in image 2: a deep open square WAFFLE grid in dark olive-forest green, and a short thick green FRINGE along all four sides, clearly visible all round. It is not a plush, smooth or terry mat and has no rounded corners. The old beige mat is gone completely, its fringe too.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/boho-bath-B2/o2-bath-mat/crop.png",
+   "sha256": "cee234d990088ce1872657d295833bf80df6f57457761fecb44a9936269db5c9"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-green-mat.png",
+   "sha256": "c86b74d7fcbc86ba21554b32cb3fbf07a429f57e9d89b1bd5ebf86e59a2715af"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-bath-mat",
+ "crop_px": [
+  0,
+  757,
+  1374,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 656,
+  "median_residual_px": 0.516,
+  "unchanged_share": 0.7803,
+  "affine": [
+   [
+    0.99997,
+    0.0,
+    -0.00579
+   ],
+   [
+    -7e-05,
+    0.99105,
+    2.97712
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/boho-bath-B2/o2-bath-mat/raw.jpg"
+}

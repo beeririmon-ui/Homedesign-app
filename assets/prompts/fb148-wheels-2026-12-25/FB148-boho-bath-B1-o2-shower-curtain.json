@@ -1,0 +1,57 @@
+{
+ "id": "FB148-boho-bath-B1-o2-shower-curtain",
+ "run_list_id": "RL-boho-bath-B1-o2-shower-curtain",
+ "take": 1,
+ "style": "boho",
+ "room": "bath",
+ "frame": "B1",
+ "kind": "option",
+ "slot": "shower-curtain",
+ "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the shower curtain in polyester fabric (warm tone) with one shower curtain in 100% polyester linen-look (warm tone) from image 2: 200 x 270 cm (a flat textile), 100% polyester linen-look, warm tone, #E4DACB. Same spot and same height as the shower curtain in polyester fabric, true to its card size, about 1.29 times the height of the old one: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the ceiling L-track; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the vanity, the wc ledge, the wc, the mirror, the shower cladding) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the ceiling L-track continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it hangs open from its rod in vertical folds.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/boho-bath-B1/o2-shower-curtain/crop.png",
+   "sha256": "0a89901a4f0071cde1d519f1559376e2ea1a2197681addff39683247f972f405"
+  },
+  {
+   "path": "assets/renders/wheel-studio/warm-modern/bath/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+   "sha256": "3140121acd94ddf67bae2cf611a13f7e464cbd044828a755ff4c1a218c8b3a16"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-shower-curtain",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 302,
+  "median_residual_px": 0.955,
+  "unchanged_share": 0.8544,
+  "affine": [
+   [
+    0.99928,
+    0.00017,
+    -0.04531
+   ],
+   [
+    0.00012,
+    0.99133,
+    5.28325
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/boho-bath-B1/o2-shower-curtain/raw.jpg"
+}

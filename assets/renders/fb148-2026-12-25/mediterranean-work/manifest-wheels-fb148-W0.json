@@ -8,7 +8,7 @@
   1530
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/prep-gemini/plate-mediterranean-work-W0-fb124.jpg",
- "created": "2026-12-26T12:18:37+00:00",
+ "created": "2026-12-26T13:03:35+00:00",
  "status": "waits on QA (FB148); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
@@ -26,7 +26,7 @@
    "edge_gates": {
     "jag": {
      "soft": 1.0,
-     "rough": 0.0,
+     "rough": 0.001,
      "ok": true
     },
     "shadow": {
@@ -37,8 +37,8 @@
     },
     "ok": true
    },
-   "alpha_px": 395929,
-   "alpha_255_px": 380033,
+   "alpha_px": 405570,
+   "alpha_255_px": 389460,
    "shadow_px": 0,
    "bbox_px": [
     599,
@@ -783,7 +783,7 @@
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.0,
+      "rough": 0.001,
       "ok": true
      },
      "shadow": {
@@ -794,8 +794,8 @@
      },
      "ok": true
     },
-    "alpha_px": 395929,
-    "alpha_255_px": 380033,
+    "alpha_px": 405570,
+    "alpha_255_px": 389460,
     "shadow_px": 0,
     "bbox_px": [
      599,
@@ -839,7 +839,7 @@
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.361,
+      "rough": 0.374,
       "ok": true
      },
      "shadow": {
@@ -850,8 +850,8 @@
      },
      "ok": true
     },
-    "alpha_px": 361255,
-    "alpha_255_px": 341539,
+    "alpha_px": 370968,
+    "alpha_255_px": 351074,
     "shadow_px": 0,
     "bbox_px": [
      580,
@@ -1895,63 +1895,6 @@
     "z": 120,
     "shadow_z": 119,
     "default": true
-   },
-   {
-    "slot": "shelf-boxes",
-    "product": "shelf-boxes-cj-lined-straw-basket-28x21x17-pair",
-    "card": "data/products/work/shelf-boxes/shelf-boxes-cj-lined-straw-basket-28x21x17-pair.json",
-    "option": null,
-    "run_list_id": "RL-mediterranean-work-W0-o2-shelf-boxes",
-    "step": "o2-shelf-boxes",
-    "sku": "CJYD198970501AZ",
-    "layer": "layers/W0/shelf-boxes/shelf-boxes-cj-lined-straw-basket-28x21x17-pair.png",
-    "shadow": "shadows/W0/shelf-boxes/shelf-boxes-cj-lined-straw-basket-28x21x17-pair.png",
-    "edge_gates": {
-     "jag": {
-      "soft": 1.0,
-      "rough": 0.612,
-      "ok": true
-     },
-     "shadow": {
-      "cut": 1024,
-      "torn": 72,
-      "note": true,
-      "ok": true
-     },
-     "ok": true
-    },
-    "alpha_px": 41104,
-    "alpha_255_px": 34603,
-    "shadow_px": 20506,
-    "bbox_px": [
-     918,
-     249,
-     1398,
-     452
-    ],
-    "registration": {
-     "method": "sift-affine",
-     "inliers": 187,
-     "median_residual_px": 1.571,
-     "unchanged_share": 0.8746,
-     "affine": [
-      [
-       0.99993,
-       -0.0002,
-       0.12797
-      ],
-      [
-       -0.00168,
-       1.00513,
-       2.25628
-      ]
-     ]
-    },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-work-W0-o2-shelf-boxes-t2.json",
-    "rnd2": {
-     "changed_outside": 0
-    },
-    "default": false
    }
   ],
   "desk-tray": [
@@ -2084,6 +2027,12 @@
    "slot": "pendant",
    "kind": "option",
    "why": "RL-mediterranean-work-W0-o2-pendant waits on the Seedream still RL-still-boho-boy-studio-still-pendant-3"
+  },
+  {
+   "id": "RL-mediterranean-work-W0-o2-shelf-boxes",
+   "slot": "shelf-boxes",
+   "kind": "option",
+   "why": "RL-mediterranean-work-W0-o2-shelf-boxes is not drawn: QA round 6: a set of two boxes, the shelf has room for one; the designer picks another"
   },
   {
    "id": "RL-mediterranean-work-W0-o3-curtains",

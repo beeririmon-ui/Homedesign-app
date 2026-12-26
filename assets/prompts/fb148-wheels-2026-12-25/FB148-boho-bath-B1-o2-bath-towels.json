@@ -1,0 +1,59 @@
+{
+ "id": "FB148-boho-bath-B1-o2-bath-towels",
+ "run_list_id": "RL-boho-bath-B1-o2-bath-towels",
+ "take": 1,
+ "style": "boho",
+ "room": "bath",
+ "frame": "B1",
+ "kind": "option",
+ "slot": "bath-towels",
+ "product": "bath-towels-cj-honeycomb-waffle-cotton-70x140",
+ "option": {
+  "color": "Coffee"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the Turkish peshtemal towel (soft coral pink (salmon pink) diamond weave with the white band and white fringe; not burnt orange, not rust) with one Honeycomb Waffle Bath Towel, 100% cotton, 70 x 140 cm (coffee) from image 2: 70 x 140 cm (a flat textile), 100% cotton, coffee, #6F4E37. Same spot and same height as the Turkish peshtemal towel, true to its card size, about 0.78 times the height of the old one: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the towel ladder; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the vanity, the wc ledge, the wc, the mirror, the shower cladding) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the towel ladder continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room the towels hang open from their rail or ladder, in natural vertical folds.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/boho-bath-B1/o2-bath-towels/crop.png",
+   "sha256": "0a89901a4f0071cde1d519f1559376e2ea1a2197681addff39683247f972f405"
+  },
+  {
+   "path": "assets/renders/wheel-studio/warm-modern/bath/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+   "sha256": "a7dc77bb6e4e9c027ef14534d347f665245a82f38def1af328c0b54a4fe07c7a"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-bath-towels",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 235,
+  "median_residual_px": 0.755,
+  "unchanged_share": 0.8558,
+  "affine": [
+   [
+    0.99923,
+    0.00021,
+    -0.00349
+   ],
+   [
+    -6e-05,
+    0.99007,
+    6.60762
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/boho-bath-B1/o2-bath-towels/raw.jpg"
+}
