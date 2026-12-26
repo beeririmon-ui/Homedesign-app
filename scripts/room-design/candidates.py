@@ -2,12 +2,15 @@
 """candidates.py: cut-outs that wait for an eye (MOCK62). $0, no network. Nothing here reaches the export.
 
   python3 scripts/room-design/candidates.py build [product id ...]    the masks and the index
-  python3 scripts/room-design/candidates.py sheet <folder>            the sheets: dark, light and coloured ground, x2, with sizes
+  python3 scripts/room-design/candidates.py sheet <folder> [id ...]   the sheets: dark, light and coloured ground, x2, with sizes
+  python3 scripts/room-design/candidates.py approve <qa file>         what QA passed goes to the folder above and to names.json
 
 `assets/room-design/cutouts/candidates/<product id>.png` is the mask over the still (1024 px, JPEG 92, as in cutouts.py), and
 `index.json` beside it says of which still, on what evidence that still passed QA, how it was cut, and what is missing before it
 can be used. export_catalog.py and make-room-design.ts read only the folder above, so a candidate is not on the page until
-someone else said yes to it and moved it there. `eye` is written by hand, by whoever looked; this file never writes it.
+someone else said yes to it. `approve` reads that from the QA file (rows of `id`, `verdict`, `reason`), never from here. It moves
+only a product whose still is the one the registry gives it (pilot.still_of): the others keep their `eye` and wait, and the same
+command takes them once the registry has the still. A product with a `hold` in candidates.json does not go in at all.
 
 A cut starts from one of the cutters of cutouts.py (or, for a lit lamp, whose shade has the paper's own light, from an outline
 drawn by hand), and then:
@@ -34,6 +37,7 @@ M = PL.M
 DIR = os.path.join(CU.DIR, 'candidates')
 INDEX = os.path.join(DIR, 'index.json')
 HINTS = os.path.join(HERE, 'cut_hints.json')
+BY = 'candidates.py'
 LIST = os.path.join(HERE, 'candidates.json')
 
 
@@ -189,17 +193,55 @@ def one(row):
 def build(only):
     os.makedirs(DIR, exist_ok=True)
     old = PL.load(INDEX)['products'] if os.path.exists(INDEX) else {}
-    rows = [r for r in PL.load(LIST)['products'] if not only or r['id'] in only]
+    kept = CU.index()['products']
+    rows = [r for r in PL.load(LIST)['products'] if (r['id'] in only if only else (kept.get(r['id']) or {}).get('by') != BY)]
     with Pool(4) as p:
         made = dict(p.imap(one, rows))
     for pid, r in made.items():
         was = old.get(pid) or {}
-        same = was.get('still_sha') == r['still_sha'] and was.get('from') == r['from'] and was.get('box') == r['box']
+        with open(os.path.join(DIR, pid + '.png'), 'rb') as f:
+            same = was.get('seen') == PL.sha(f.read()) and was.get('still_sha') == r['still_sha']
         r.pop('id')
-        old[pid] = dict(r, over_plan=was.get('over_plan') if same else None, eye=was.get('eye') if same else None, why=was.get('why') if same else None)
-    with open(INDEX, 'w') as f:
-        json.dump(dict(version=1, note='candidates only: no eye has approved them, and the export does not read this folder', products=dict(sorted(old.items()))), f, ensure_ascii=False, indent=1)
+        # `seen` stays: it is the mask QA read, and tells `approve` that this one is another
+        old[pid] = dict(r, over_plan=None, eye=was.get('eye') if same else None, why=was.get('why') if same else None, **{k: was[k] for k in ('seen', 'qa_cut') if k in was})
+    save(old)
+
+
+def save(products):
+    note = 'candidates only: the export does not read this folder; `eye` is what QA said'
+    with open(INDEX, 'w', encoding='utf-8') as f:
+        json.dump(dict(version=1, note=note, products=dict(sorted(products.items()))), f, ensure_ascii=False, indent=1)
         f.write('\n')
+
+
+def approve(qa):
+    said = {r['id']: r for r in PL.load(qa)}
+    idx, kept, words = PL.load(INDEX)['products'], CU.index(), PL.names()
+    hold = {r['id']: r['hold'] for r in PL.load(LIST)['products'] if r.get('hold')}
+    for pid in list(idx):
+        r, q = idx[pid], said.get(pid)
+        # a candidate cut again after that QA is not the one QA saw: `seen` holds the mask of the first reading
+        f = os.path.join(DIR, pid + '.png')
+        sha = PL.sha(open(f, 'rb').read())
+        if not q or r.get('seen', sha) != sha:
+            continue
+        r.update(eye='ok' if q['verdict'] == 'pass' else 'fails', why=q['reason'], qa_cut=os.path.relpath(os.path.abspath(qa), PL.REPO), seen=sha)
+        if r['eye'] != 'ok':
+            continue
+        path, why = PL.still_of(pid)
+        wait = hold.get(pid) or (None if path == r['still'] else f"its still is not the product's in the registry yet ({why or path})")
+        if wait:
+            print(f'waits  {pid}: {wait}')
+            continue
+        os.replace(f, os.path.join(CU.DIR, pid + '.png'))
+        kept['products'][pid] = dict(still=r['still'], still_sha=r['still_sha'], **{'from': r['from']}, by=BY, eye='ok', why=r['why'], qa=r['qa_cut'])
+        words[r['card']] = r['words']
+        del idx[pid]
+        print(f'in     {pid}')
+    kept['products'] = dict(sorted(kept['products'].items()))
+    PL.save(CU.INDEX, kept)
+    PL.save(os.path.join(HERE, 'names.json'), dict(sorted(words.items())))
+    save(idx)
 
 
 GROUNDS = [('dark', (38, 34, 32)), ('light', (246, 248, 250)), ('coloured', (150, 96, 40))]
@@ -215,11 +257,11 @@ def pasted(im, m, ground, size):
     return cv2.resize(v.clip(0, 255).astype(np.uint8), None, fx=f, fy=f, interpolation=cv2.INTER_AREA if f < 1 else cv2.INTER_CUBIC)
 
 
-def sheet(folder, per=3, size=560):
+def sheet(folder, only=(), per=3, size=560):
     """x2: the longer side of the thing is 560 pixels, about twice what it gets in the made picture"""
     os.makedirs(folder, exist_ok=True)
     idx = PL.load(INDEX)['products']
-    order = sorted(idx, key=lambda k: (idx[k]['icon'], k))
+    order = sorted((k for k in idx if not only or k in only), key=lambda k: (idx[k]['icon'], k))
     for n in range(0, len(order), per):
         lines = []
         for pid in order[n: n + per]:
@@ -244,7 +286,9 @@ def sheet(folder, per=3, size=560):
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'build':
         build(sys.argv[2:])
-    elif len(sys.argv) == 3 and sys.argv[1] == 'sheet':
-        sheet(sys.argv[2])
+    elif len(sys.argv) > 2 and sys.argv[1] == 'sheet':
+        sheet(sys.argv[2], sys.argv[3:])
+    elif len(sys.argv) == 3 and sys.argv[1] == 'approve':
+        approve(sys.argv[2])
     else:
         sys.exit(__doc__)

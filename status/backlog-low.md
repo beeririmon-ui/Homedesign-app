@@ -449,3 +449,4 @@
 - MOCK60-L1 — הכרית cushions-washed-cotton-frayed-ws8a6 נקראת "חלודה" וה-SKU ירוק: תיקון נתונים. ROOM_DESIGN_GUEST_USES=2 בהפעלה. אין מסך התחברות לקונים. נוסח הפרטיות משתנה אם Seedream משתתף; תקופת המחיקה של Google לא ידועה.
 - MOCK62-L1 — שמיכת 0iz5d: שנהב / pecan / חום, להכריע ה-SKU. 5 סטילים שעברו QA לא רשומים כסטיל המוצר (jesuk, d7wrb, j7xyk, 1zkyw, 0iz5d). קערות: הסטיל מלמעלה מול תוכנית מהצד.
 - MOCK62-L2 — סטילס לתיקון, גם בחנות: מנורות הקפלים brass-97xz2, dxyh7, master-lq4pc (חסרים צוואר פליז ושרשרת), קערת bowl-matte-black. להוסיף לרשימת הרינדור הבאה (כ-$0.35, לא ברשימת FB150).
+- MOCK62-L3 — אחרי שחרור MOCK63: לעדכן ב-data/registry/assets.json את סטיל המוצר (jesuk, d7wrb, j7xyk; prza0 ו-1zkyw אחרי QA לחיתוך), שם lqcd8 "ציפית מותן אחת" ו-set_of, ולהכריע שנהב או פקאן ב-0iz5d; אז candidates.py approve. 7 חיתוכים מתוקנים מחכים ל-QA בעין (scratch m62/fix).

@@ -317,7 +317,9 @@ def build(sheet, only=None):
         if im is None:
             continue
         sha, old, f = PL.sha(im.tobytes()), idx['products'].get(pid) or {}, os.path.join(DIR, pid + '.png')
-        if (old.get('from') == 'hand' or (only and pid not in only)) and os.path.exists(f):
+        if old.get('by') == 'candidates.py' and old.get('still_sha') == sha and os.path.exists(f):
+            m = cv2.imread(f, cv2.IMREAD_GRAYSCALE) > 127  # cut by candidates.py and passed by QA: kept as it is while its still is the same
+        elif (old.get('from') == 'hand' or (only and pid not in only)) and os.path.exists(f):
             m = cv2.imread(f, cv2.IMREAD_GRAYSCALE) > 127
             idx['products'][pid] = dict(old, still=path, still_sha=sha)
         else:
