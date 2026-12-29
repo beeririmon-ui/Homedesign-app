@@ -1,0 +1,61 @@
+{
+ "id": "FB148-warm-modern-bath-B1-o4-shower-curtain-t2",
+ "run_list_id": "RL-warm-modern-bath-B1-o4-shower-curtain",
+ "take": 2,
+ "style": "warm-modern",
+ "room": "bath",
+ "frame": "B1",
+ "kind": "option",
+ "slot": "shower-curtain",
+ "product": "shower-curtain-cj-linen-look-charcoal-200x240",
+ "option": {
+  "color": "linen-gray-large-hole",
+  "size": "200x240"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one OPAQUE shower curtain in neutral dark CHARCOAL grey linen-look cloth with short lighter slubs, matt, never blue, the product in image 2. It comes down from ABOVE the picture: no rod, no rings and no top edge are visible. It hangs in the MIDDLE of image 1, from x = 35 % to x = 65 % of the width, a bundle of 6 to 7 loose vertical folds, exactly 30 % wide, just left of the shower head and the niche, which stay fully visible at its right. Its straight hem is 5 cm above the floor, about 97 % down from the top of image 1, no puddle. The room side of the cloth is lit softly, a soft shadow falls to the right. No light glows through the cloth. The walls, the tiles, the floor, the shower head and the niche stay exactly as they are, in their places. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light. In the room it hangs open from the top of the picture, in vertical folds.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/warm-modern-bath-B1/o4-shower-curtain/crop.png",
+   "sha256": "391227b4905b05ac9a85be9bcd91ef14a486d797b450d063e211049516f8f386"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-c-charcoal.png",
+   "sha256": "56c2028b327e18084afe9efcee3c8da7f9dc18fc18563e9984ec85f148ab7ef6"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o4-shower-curtain",
+ "crop_px": [
+  1420,
+  523,
+  2280,
+  1007
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 61,
+  "median_residual_px": 0.292,
+  "unchanged_share": 0.5065,
+  "affine": [
+   [
+    1.00016,
+    0.00281,
+    -0.68812
+   ],
+   [
+    -0.00046,
+    0.99051,
+    2.313
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/warm-modern-bath-B1/o4-shower-curtain/raw.jpg"
+}

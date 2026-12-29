@@ -1,0 +1,62 @@
+{
+ "id": "FB148-warm-modern-master-MB0-o5-curtains",
+ "run_list_id": "RL-warm-modern-master-MB0-o5-curtains",
+ "take": 1,
+ "style": "warm-modern",
+ "room": "master",
+ "frame": "MB0",
+ "kind": "option",
+ "slot": "curtains",
+ "product": "curtains-cj-japanese-linen-half-shade-200x260-brown",
+ "option": {
+  "color": "brown",
+  "size": "200x260",
+  "style": "hook"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one curtain panel in half sheer linen-look cloth, deep warm WALNUT brown, with a clearly seen open slub weave, the product in image 2. It comes down from ABOVE the picture: no rod, no rings and no top edge are visible. It hangs on the LEFT side wall right after the window, before the corner of the room, from x = 13.5 % to x = 19 % of the width of image 1, a narrow bundle of 6 to 7 regular folds, and ends in a straight 5 cm hem 22 cm above the floor: under the hem a strip of the wall and the baseboard is seen. Its lower right part is hidden by the bed. The window, the walls and the bed stay exactly as they are. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light. In the room it hangs open, drawn to one side as a bundle of soft vertical folds.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/warm-modern-master-MB0/o5-curtains/crop.png",
+   "sha256": "28ae59c1827f45697dbf09f04d8c2a9c793a9c7b846a7500415994f5e6b006db"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-c-walnut.png",
+   "sha256": "af89d9aff3abbd6ebed70ec73bce8497d0c377a8a46f42c72dc7122d48d3eecc"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o5-curtains",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 683,
+  "median_residual_px": 0.803,
+  "unchanged_share": 0.6985,
+  "affine": [
+   [
+    0.9992,
+    0.00021,
+    0.02135
+   ],
+   [
+    4e-05,
+    0.99074,
+    6.00925
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/warm-modern-master-MB0/o5-curtains/raw.jpg"
+}

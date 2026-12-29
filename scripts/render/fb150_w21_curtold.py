@@ -15,41 +15,44 @@ from fb150_w21_solids import save  # noqa: E402
 H, WD = B.H, B.WD
 lab = lambda c: cv2.cvtColor(np.float32(c) / 255, cv2.COLOR_BGR2LAB)  # noqa: E731
 bgr = lambda c: np.clip(cv2.cvtColor(np.float32(c), cv2.COLOR_LAB2BGR) * 255, 0, 255)  # noqa: E731
-WALNUT, GRAY, AMBER, LINEN = (39, 14.5, 17), (74, -.6, 6.5), (57, 8.5, 25), (71, 2.6, 14)
+WALNUT, GRAY, AMBER, LINEN = (42, 14.5, 17), (81, 1.2, 10), (62, 13, 26), (79, 4.6, 15)
 # target Lab as seen in the finished picture, weave, contrast of the folds, hem: (x0, y0, slope) or None = as the cloth that hangs there now
 JOBS = {
- ('warm-modern-kitchen-D1', 'o4-curtains'): dict(lab=WALNUT, weave='slub', g=1.15, comp=[[367, -5], [366, 400], [366, 858], [440, 861], [505, 866], [509, 922], [560, 910], [620, 899], [681, 890], [679, 400], [676, -5]],
-                                                 under=[[367, 986], [387, 988], [387, 1040], [367, 1043]], under2=[[415, 992], [470, 998], [556, 1002], [556, 1061], [500, 1048], [440, 1038], [415, 1038]]),
- ('warm-modern-work-W0', 'o4-curtains'): dict(lab=AMBER, weave='hopsack', g=1.05),
- ('warm-modern-master-MB0', 'o4-curtains'): dict(lab=LINEN, weave='hopsack', g=1.05),
- ('warm-modern-master-MB1', 'o4-curtains'): dict(lab=LINEN, weave='hopsack', g=1.05),
- ('warm-modern-master-MB0', 'o5-curtains'): dict(lab=WALNUT, weave='slub', g=1.15, hem=(369, 1197, -.6)),
- ('warm-modern-master-MB1', 'o5-curtains'): dict(lab=WALNUT, weave='slub', g=1.15, hem=(200, 979, -.17)),
- ('nordic-living-M0-N', 'o4-curtains'): dict(lab=GRAY, weave='slub', g=.95),
- ('japandi-living-M0-J', 'o4-curtains'): dict(lab=(48, -.4, 5.5), weave='slub', g=.95),
- ('mediterranean-living-M0-MED', 'o4-curtains'): dict(lab=(70, 1.6, 9), weave='slub', g=.8, braid=1),
- ('warm-modern-bath-B1', 'o4-shower-curtain'): dict(lab=(36, 1.5, 6), weave='slub', g=1.05),
- ('warm-modern-bath-B2', 'o4-shower-curtain'): dict(lab=(36, 1.5, 6), weave='slub', g=1.05),
- ('warm-modern-bath-B1', 'o5-shower-curtain'): dict(lab=(24, 10, 9.5), weave='waffle', g=1.05),
- ('warm-modern-bath-B2', 'o5-shower-curtain'): dict(lab=(24, 10, 9.5), weave='waffle', g=1.05),
+ ('warm-modern-work-W0', 'o4-curtains'): dict(lab=AMBER, weave='hopsack', g=1.25, y=(0, 1330)),
+ ('warm-modern-master-MB0', 'o4-curtains'): dict(lab=LINEN, weave='hopsack', g=1.2),
+ ('warm-modern-master-MB1', 'o4-curtains'): dict(lab=LINEN, weave='hopsack', g=1.2, y=(0, 1012), xr=(120, 264)),
+ ('nordic-living-M0-N', 'o4-curtains'): dict(lab=GRAY, weave='slub', g=1., fill=1),
+ ('japandi-living-M0-J', 'o4-curtains'): dict(lab=GRAY, weave='slub', g=1., fill=1),
 }
 _g = {}
 
 
 def grade(n):
-    """our composite -> the finished picture: a smooth colour map fitted on the whole frame"""
-    if n not in _g:
-        a = cv2.resize(B.room(n)[43:1487, 77:2643], (640, 360), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-        t = cv2.resize(cv2.imread(B.man(n)['truth']), (640, 360), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-        f = lambda c: np.stack([np.ones_like(c[..., 0]), c[..., 0], c[..., 1], c[..., 2], c[..., 0] ** 2, c[..., 1] ** 2, c[..., 2] ** 2, c[..., 0] * c[..., 1], c[..., 1] * c[..., 2]], -1)  # noqa: E731
-        X, Y = f(a).reshape(-1, 9), t.reshape(-1, 3)
-        w = np.ones(len(X), bool)
-        for _ in range(4):
-            M = np.linalg.lstsq(X[w], Y[w], rcond=None)[0]
-            e = np.abs(X @ M - Y).max(1)
-            w = e < max(np.percentile(e, 70), .02)
-        _g[n] = lambda im: np.clip(f(np.float32(im) / 255) @ M, 0, 1) * 255
-    return _g[n]
+    """our composite -> the finished picture: the frame's own house light (fb16: its Lab grade, then its glows over the whole picture); the other living rooms have none"""
+    if n in _g:
+        return _g[n]
+    m = B.man(n)
+    man = os.path.join(m['root'], m['tour']['manifest'])
+    M = json.load(open(man))
+    if 'fb16' not in M:
+        _g[n] = lambda im: np.float32(im)
+        return _g[n]
+    sys.path[:0] = [f'{B.REPO}/assets/renders/tools/fb16']
+    from fb16 import apply_grade
+    fs = M['fb16']['frames']
+    fr = fs[n.split('-')[-1]] if n.split('-')[-1] in fs else next(iter(fs.values()))
+    ok = lambda p: next(q for q in (os.path.join(os.path.dirname(man), p), os.path.join(m['root'], p), os.path.join(m['root'], 'layers', p)) if os.path.exists(q))  # noqa: E731
+
+    def go(im):
+        rgb = np.clip(np.rint(im), 0, 255).astype(np.uint8)[..., ::-1].copy()
+        c = apply_grade(rgb, fr['grade'])
+        if c.shape[:2] == (H, WD):
+            for g in fr['glows']:
+                q = cv2.imread(ok(g['file']))[..., ::-1].astype(np.float32) / 255
+                c = np.rint(c * q).clip(0, 255) if g['blend'] == 'multiply' else np.rint(255 - (255 - c.astype(np.float32)) * (1 - q)).clip(0, 255)
+        return np.float32(c)[..., ::-1]
+    _g[n] = go
+    return go
 
 
 def weave(kind, sc=1.):
@@ -63,16 +66,100 @@ def weave(kind, sc=1.):
     a, b = (16, 11) if kind == 'slub' else (6, 6)
     h, v = cv2.GaussianBlur(h, (0, 0), sigmaX=a, sigmaY=.7), cv2.GaussianBlur(v, (0, 0), sigmaX=.6, sigmaY=b)
     f = cv2.GaussianBlur(r.normal(size=(H, WD)).astype(np.float32), (0, 0), .75)
-    k = (.032, .028, .012) if kind == 'slub' else (.032, .032, .028)
+    k = (.017, .015, .008) if kind == 'slub' else (.017, .017, .016)
     return h / h.std() * k[0] + v / v.std() * k[1] + f / f.std() * k[2]
+
+
+# the neighbours that stand before the curtain carry pieces of it: the cloth is made whole and the pieces go (QA round 16)
+FILL = {'nordic-living-M0-N': dict(slot='planter', cloth=[[484, 480], [545, 480], [545, 725], [484, 725]], frm=-315, keep=lambda l: (l[..., 0] < 27) | (l[..., 1] < 1.5), box=(470, 480, 548, 760), spots=[[448, 575, 470, 600]]),
+        'japandi-living-M0-J': dict(slot='vase', cloth=[[628, 838], [700, 838], [700, 935], [628, 935]], frm=-105, keep=lambda l: l[..., 0] < 24, box=(612, 825, 700, 970), spots=[])}
+
+
+def whole(n):
+    q = FILL[n]
+    L = B.img(n, 'pub-curtains').astype(np.float32).copy()
+    x0, y0, x1, y1 = q['box']
+    core = L[..., 3] > 200
+    up = np.roll(L, -q['frm'], 0) if False else cv2.warpAffine(L, np.float32([[1, 0, 0], [0, 1, -q['frm']]]), (WD, H))      # the same folds from higher up
+    if n.startswith('nordic'):
+        r0 = [int(np.nonzero(core[y])[0].max()) for y in range(300, 470)] + [int(np.nonzero(core[y])[0].max()) for y in range(800, 980)]
+        e = np.polyval(np.polyfit(list(range(300, 470)) + list(range(800, 980)), r0, 1), np.arange(H))
+        m = np.zeros((H, WD), bool)
+        for y in range(470, 795):
+            m[y, 474:int(e[y])] = True
+        m &= (~core) | (lab(L[..., :3])[..., 1] < 1.5)
+        for a, b, c, d in q['spots']:
+            m[b:d, a:c] = True
+    else:
+        r0 = [int(np.nonzero(core[y])[0].min()) for y in range(700, 820)] + [int(np.nonzero(core[y])[0].min()) for y in range(950, 1040)]
+        e = np.polyval(np.polyfit(list(range(700, 820)) + list(range(950, 1040)), r0, 2), np.arange(H))
+        m = np.zeros((H, WD), bool)
+        l = lab(L[..., :3])[..., 0]
+        lo = cv2.GaussianBlur(l, (0, 0), 6)
+        for y in range(820, 960):
+            m[y, int(e[y]):705] = True
+        m &= (~core) | (cv2.dilate((l < lo - 7).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0)
+    w = cv2.GaussianBlur(cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1.5)[..., None]
+    k = cv2.GaussianBlur(L[..., :3] * core[..., None], (0, 0), 25) / np.maximum(cv2.GaussianBlur(core.astype(np.float32), (0, 0), 25), 1e-3)[..., None]
+    u = cv2.GaussianBlur(up[..., :3] * (up[..., 3:] > 200), (0, 0), 25) / np.maximum(cv2.GaussianBlur((up[..., 3] > 200).astype(np.float32), (0, 0), 25), 1e-3)[..., None]
+    c = L[..., :3] * (1 - w) + np.clip(up[..., :3] * k / np.maximum(u, 1), 0, 255) * w
+    a = np.maximum(L[..., 3], cv2.GaussianBlur(m.astype(np.float32), (0, 0), .7) * 255)
+    return np.dstack([c, a])
+
+
+def neighbours(n):
+    q = FILL[n]
+    S = B.img(n, 'pub-curtains', 'shadow').astype(np.float32) / 255
+    save(n, 'fix-curtains', whole(n), S, 'fb150_w21_curtold.py', dict(method='the published curtain made whole behind the ' + q['slot']))
+    k = 'pub-' + q['slot']
+    L = B.img(n, k).astype(np.float32).copy()
+    x0, y0, x1, y1 = q['box']
+    l = lab(L[y0:y1, x0:x1, :3])
+    a = cv2.GaussianBlur(q['keep'](l).astype(np.float32), (0, 0), .6)
+    L[y0:y1, x0:x1, 3] *= np.clip(a * 1.15, 0, 1)
+    save(n, 'fix-' + q['slot'], np.dstack([L[..., :3], L[..., 3] / 255]), B.img(n, k, 'shadow').astype(np.float32) / 255, 'fb150_w21_curtold.py', dict(method='pieces of the old curtain taken out from between the twigs'))
 
 
 def cloth(n, s):
     q = JOBS[(n, s)]
     d = 'pub-shower-curtain' if 'shower' in s else 'pub-curtains'
     L, S = B.img(n, d).astype(np.float32), B.img(n, d, 'shadow').astype(np.float32) / 255
+    if q.get('fill'):
+        L = whole(n)
     a, c = L[..., 3] / 255, L[..., :3].copy()
+    if q.get('xr'):
+        a = a * ((xx_ := np.arange(WD)[None]) >= q['xr'][0]) * (xx_ <= q['xr'][1])
+    if q.get('y'):                         # calm side edges: a straight line through the ragged ones, the cloth carried out to it
+        y0, y1 = q['y']
+        t = np.arange(y0, y1)
+        ed = []
+        for sd in (0, -1):
+            e = np.float32([np.nonzero(a[y] > .6)[0][sd] if (a[y] > .6).any() else np.nan for y in t])
+            ok = ~np.isnan(e)
+            for _ in range(6):
+                p = np.polyfit(t[ok], e[ok], 1)
+                r_ = (e - np.polyval(p, t)) * (1 if sd == 0 else -1)      # the outer line of the cloth, bites left out
+                ok = ~np.isnan(e) & (r_ < 2.5) & (r_ > -4)
+                if ok.sum() < 80:
+                    ok = ~np.isnan(e)
+                    break
+            ed.append(np.polyval(p, np.arange(H)))
+        for y in t:
+            l_, r_ = int(round(ed[0][y])) + 1, int(round(ed[1][y])) - 1
+            on = np.nonzero(a[y] > .95)[0]
+            on = on[(on >= l_) & (on <= r_)]
+            if len(on) < 5:
+                continue
+            ix = on[np.clip(np.searchsorted(on, np.arange(l_, r_ + 1)), 0, len(on) - 1)]
+            c[y, l_:r_ + 1] = c[y, ix]
+            a[y] = 0
+            a[y, l_:r_ + 1] = 1
+            a[y, l_ - 1] = a[y, r_ + 1] = .5
+            c[y, l_ - 1], c[y, r_ + 1] = c[y, l_], c[y, r_]
     yy, xx = np.mgrid[0:H, 0:WD].astype(np.float32)
+    if q.get('xr'):
+        from fb150_w21_curt import shade
+        S = shade(a.astype(np.float32), [12, 5, 10, .24])
     if q.get('comp'):                                # a half-clear layer over the window: the cloth as the picture shows it
         skip = ('dining-pendant', 'candle-holders', 'centerpiece-vase', 'table-runner')
         E = B.room(n, skip=skip)
@@ -89,7 +176,8 @@ def cloth(n, s):
     core = a > .9
     med = np.median(c[core], 0)
     # the layer colour whose graded value is the target
-    tgt = np.float32(q['lab'])
+    k = float(np.clip(lab(G(med[None, None]))[0, 0, 0] / 82, .3, 1.02))     # how much light this place gets: the cloth that hangs there is a light linen (L about 82 in full light)
+    tgt = np.float32(q['lab']) * (k, k ** .6, k ** .6)
     now = tgt.copy()
     for _ in range(40):
         g = lab(G(bgr(now[None, None]).astype(np.float32)))[0, 0]
@@ -99,8 +187,9 @@ def cloth(n, s):
     lum = np.clip(lum, .05, 1.9)
     hue = (c / np.maximum(c.mean(2, keepdims=True), 1)) / (med / med.mean())      # the colour of the light stays, softly
     w = 1 + weave(q['weave'])
-    out = base[None, None] * (lum ** q['g'] * w)[..., None] * hue ** .4
-    out = 255 * (1 - np.exp(-out / 255 * 1.0)) / (1 - np.exp(-1.0)) if base.max() > 150 else out     # soft shoulder: a light cloth does not burn
+    out = base[None, None] * (lum ** q['g'] * w)[..., None] * hue ** .3
+    tp = max(float(np.percentile(out[core], 60)) * 1.4, 70)
+    out = np.where(out > tp, tp + 60 * (1 - np.exp(-(out - tp) / 60)), out)     # soft shoulder: a light cloth does not burn
     if q.get('hem'):
         x0, y0, k = q['hem']
         y = y0 + k * (xx - x0) + 2 * np.sin(xx / 6.)
@@ -121,8 +210,8 @@ def cloth(n, s):
         ed = np.exp(-((np.abs(u) - 1.15) / .2) ** 2) * .16
         out *= (1 - ed)[..., None]
     out = np.clip(out, 0, 255)
-    got = np.median(lab(G(out))[core & (a > .9)], 0)
-    print(n, s, 'default', lab(med[None, None].astype(np.float32))[0, 0].round(1), 'seen', got.round(1), 'target', q['lab'], flush=True)
+    got = np.median(lab(G(out[core & (a > .9)][None]))[0], 0)
+    print(n, s, 'default', lab(med[None, None].astype(np.float32))[0, 0].round(1), 'seen', got.round(1), 'target', tgt.round(1), 'k', round(k, 2), flush=True)
     save(n, s, np.dstack([out, a]), S, 'fb150_w21_curtold.py', dict(method='the folds of the published curtain, colour and weave of this SKU in code, hem at the sold length', recolour_of=d))
 
 
@@ -131,3 +220,5 @@ if __name__ == '__main__':
     for n, s in JOBS:
         if not w or f'{n}:{s}' in w:
             cloth(n, s)
+            if n in FILL:
+                neighbours(n)

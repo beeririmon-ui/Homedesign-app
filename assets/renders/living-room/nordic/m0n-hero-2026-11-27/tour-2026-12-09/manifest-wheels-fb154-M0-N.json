@@ -1,0 +1,168 @@
+{
+ "id": "nordic-living-room-m0n-tour-2026-12-09-wheels-fb154",
+ "frame": "M0-N",
+ "frames": [
+  "M0-N"
+ ],
+ "room": "living-room",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "note": "FB154-FB156 curtains (2026-12-29); options only, waits for QA. The layers are in the space of the frame before its fb16 grade, like every layer here",
+ "layers": [],
+ "wheels": {
+  "curtains": {
+   "slot": "curtains",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "curtains-cj-japanese-linen-half-shade",
+   "order": [
+    "curtains-cj-japanese-linen-half-shade",
+    "curtains-cj-japanese-linen-light-gray-150x260"
+   ],
+   "sets": {
+    "curtains-cj-japanese-linen-half-shade": {
+     "default": true,
+     "layer": "../layers/curtains/curtains-cj-japanese-linen-half-shade.png",
+     "shadow": "../shadows/curtains/curtains-cj-japanese-linen-half-shade.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "curtains-cj-japanese-linen-light-gray-150x260": {
+     "products": [
+      {
+       "card_id": "curtains-cj-japanese-linen-light-gray-150x260",
+       "card": "data/leads/curtains-2026-12-29/cards/curtains-cj-japanese-linen-light-gray-150x260.json",
+       "sku": "CJYD218713937KP",
+       "option": {
+        "color": "light-gray",
+        "size": "200x260",
+        "style": "hook"
+       },
+       "role": "curtain"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb154/layers/M0-N/curtains/curtains-cj-japanese-linen-light-gray-150x260.png",
+     "shadow": "fb154/shadows/M0-N/curtains/curtains-cj-japanese-linen-light-gray-150x260.png",
+     "alpha_px": 163658,
+     "alpha_255_px": 153578,
+     "shadow_px": 7008,
+     "bbox_px": [
+      373,
+      0,
+      540,
+      1027
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 1.0,
+       "rough": 0.203,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 6,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "made": "scripts/render/fb150_w21_curtold.py",
+     "method": "the folds of the published curtain, colour and weave of this SKU in code, hem at the sold length",
+     "hem_above_floor_m": 0.22,
+     "step": "o4-curtains",
+     "rnd2": {
+      "changed_outside": 0
+     }
+    }
+   }
+  }
+ },
+ "neighbours": [
+  {
+   "slot": "curtains",
+   "product": "curtains-cj-japanese-linen-half-shade",
+   "z": 10,
+   "replaces": {
+    "layer": "../layers/curtains/curtains-cj-japanese-linen-half-shade.png",
+    "shadow": "../shadows/curtains/curtains-cj-japanese-linen-half-shade.png"
+   },
+   "layer": "fb154/layers/M0-N/curtains/curtains-cj-japanese-linen-half-shade-whole.png",
+   "shadow": "fb154/shadows/M0-N/curtains/curtains-cj-japanese-linen-half-shade-whole.png",
+   "alpha_px": 165897,
+   "alpha_255_px": 165893,
+   "shadow_px": 7008,
+   "bbox_px": [
+    370,
+    0,
+    543,
+    1030
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.001,
+     "rough": 0.193,
+     "ok": false
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 4,
+     "note": false,
+     "ok": true
+    },
+    "ok": false
+   },
+   "made": "scripts/render/fb150_w21_curtold.py",
+   "method": "the published curtain made whole behind the planter"
+  },
+  {
+   "slot": "planter",
+   "product": "planter-cj-seagrass-belly",
+   "z": 32,
+   "replaces": {
+    "layer": "layers/planter/planter-cj-seagrass-belly.png",
+    "shadow": "../shadows/planter/planter-cj-seagrass-belly.png"
+   },
+   "layer": "fb154/layers/M0-N/planter/planter-cj-seagrass-belly-whole.png",
+   "shadow": "fb154/shadows/M0-N/planter/planter-cj-seagrass-belly-whole.png",
+   "alpha_px": 47802,
+   "alpha_255_px": 31224,
+   "shadow_px": 23060,
+   "bbox_px": [
+    481,
+    433,
+    811,
+    1189
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.528,
+     "rough": 1.406,
+     "ok": false
+    },
+    "contact": {
+     "dark": 0.299,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 20,
+     "note": false,
+     "ok": true
+    },
+    "ok": false
+   },
+   "made": "scripts/render/fb150_w21_curtold.py",
+   "method": "pieces of the old curtain taken out from between the twigs"
+  }
+ ]
+}

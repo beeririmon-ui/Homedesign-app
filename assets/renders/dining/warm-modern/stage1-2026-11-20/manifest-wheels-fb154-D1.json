@@ -1,0 +1,93 @@
+{
+ "id": "wm-kitchen-dining-stage1-2026-11-20-wheels-fb154",
+ "frame": "D1",
+ "frames": [
+  "D1"
+ ],
+ "room": "dining-room",
+ "style": "warm-modern",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box": [
+  77.4882,
+  43.4301,
+  2642.5118,
+  1486.5699
+ ],
+ "note": "FB154-FB156 curtains (2026-12-29); options only, waits for QA. The layers are in the space of the frame before its fb16 grade, like every layer here",
+ "layers": [],
+ "wheels": {
+  "curtains": {
+   "slot": "curtains",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "order": [
+    "curtains-aliexpress-linen-blend-s-fold-180502",
+    "curtains-cj-japanese-linen-half-shade-200x260-brown"
+   ],
+   "sets": {
+    "curtains-aliexpress-linen-blend-s-fold-180502": {
+     "default": true,
+     "layer": "layers/D1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "shadow": "shadows/D1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "curtains-cj-japanese-linen-half-shade-200x260-brown": {
+     "products": [
+      {
+       "card_id": "curtains-cj-japanese-linen-half-shade-200x260-brown",
+       "card": "data/products/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown.json",
+       "sku": "CJYD218713910JQ",
+       "option": {
+        "color": "brown",
+        "size": "200x260",
+        "style": "hook"
+       },
+       "role": "curtain"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb154/layers/D1/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown.png",
+     "shadow": "fb154/shadows/D1/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown.png",
+     "alpha_px": 285753,
+     "alpha_255_px": 281281,
+     "shadow_px": 314852,
+     "bbox_px": [
+      367,
+      0,
+      682,
+      1062
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.651,
+       "rough": 0.208,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 11,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "made": "scripts/render/fb150_w21_refit.py",
+     "method": "the cloth of the bought room edit set between the side edges of the curtain of this place, hem at the sold height",
+     "hem_above_floor_m": 0.22,
+     "step": "o4-curtains",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "prompt_records": [
+      "assets/prompts/fb148-wheels-2026-12-25/FB148-warm-modern-kitchen-D1-o4-curtains.json"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -55,11 +55,12 @@ ROOMS += NEXT
 # working stop: $125 of new money over both providers, counted from the ledgers at that moment.
 FB150_GOOGLE = 123.6211
 FB150_SEEDREAM = 9.579
-FB150_NEW = 125.0
+FB150_NEW = 276.3789      # was 125.0: FB153 (the owner, 2026-12-29) removed the working stop of $248.62; the stop is a 402 from Google. The runner still wants a number: $400 in all
 FB150_CAP = round(FB150_GOOGLE + FB150_NEW, 4)
 SEEDREAM_LEDGER = os.path.join(REPO, 'status/seedream-ledger.json')
 MORE = [('nordic', 'work'), ('nordic', 'master'), ('nordic', 'bath'), ('modern-country', 'master'), ('modern-country', 'bath'), ('japandi', 'master'), ('japandi', 'bath'),
-        ('mediterranean', 'kitchen'), ('mediterranean', 'master'), ('boho', 'kitchen'), ('boho', 'master')]
+        ('mediterranean', 'kitchen'), ('mediterranean', 'master'), ('boho', 'kitchen'), ('boho', 'master'),
+        ('warm-modern', 'kitchen'), ('warm-modern', 'boy'), ('warm-modern', 'girl'), ('warm-modern', 'bath'), ('warm-modern', 'master'), ('mediterranean', 'living')]      # FB154 curtains, 2026-12-29
 HOLD_ROOMS = {('modern-country', 'master'): 'waits on the original clay (branch claude/render-gemini-run)'}
 PUB = {('nordic', 'master', 'MB0'): 'assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json',
        ('nordic', 'master', 'MB1'): 'assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json',
@@ -198,7 +199,7 @@ def _place(J):
         x = F_.get(j['slot'], {})
         if j['kind'] == 'option':
             o = x.get('options', {}).get(j.get('card_id'), {})
-            j = dict(j, auto_crop=not x.get('crop'), wheel_step=dict(j['wheel_step'], **({'crop': x['crop']} if x.get('crop') else {})))
+            j = dict(j, auto_crop=not x.get('crop'), wheel_step=dict(j['wheel_step'], **({'crop': x['crop']} if x.get('crop') else {}), **({'aspect': x['aspect']} if x.get('aspect') else {})))
             j['prompt'] = re.sub(r'; from its lowest to its highest point it is about [^:;.]*: not larger and not smaller', ': not larger and not smaller', j['prompt'])
             w_ = o.get('desc') or seen(j)
             if w_:
@@ -322,6 +323,8 @@ def runlist(path=RUNLIST):
         j = J[x['like']]
         J[i] = dict(j, id=i, slot=x['slot'], card_id=x['card_id'], card=None, option=None, option_n=1, box_px=x['box'], extra=True, refix=True, why=x['why'], kind=x.get('kind', j['kind']),
                     wheel_step=dict(j['wheel_step'], slot=x['slot'], product=x['card_id'], crop=x['crop'], kind=x.get('kind', j['wheel_step']['kind'])))
+        if x.get('home'):           # FB154: a frame of the first houses, whose rows live in other manifests (fb150_w21_lib.OLD)
+            J[i].update(x['home'])
         fb150.append(i)
     # QA rounds: a new still where it does not match the SKU, then one more edit with a corrected text
     t0 = J['RL-still-new-studio-still-desk-organizer-cj-cave-stone-pen-cup-8x11']
@@ -500,14 +503,14 @@ KEEP = ('c148', 'edit_of', 'edge_ok', 'cut', 'zone', 'zone_set', 'refit', 'dropp
 def make_cfg(style, room, frame):
     J, ids = runlist()
     inp = set(ids) | {i for i in J if J[i]['kind'] == 'recolour' and style in ('mediterranean', 'boho')}      # the $0 recolours are not in the paid run order
-    js = [J[i] for i in J if i in inp and (J[i]['style'], J[i]['room'], J[i]['frame']) == (style, room, frame) and J[i]['kind'] != 'still']
+    js = [J[i] for i in J if i in inp and (J[i]['style'], J[i]['room'], J[i]['frame']) == (style, room, frame) and J[i]['kind'] != 'still' and J[i].get('wheel_step')]
     root = fdir(js[0])
     os.makedirs(root, exist_ok=True)
     cp = os.path.join(root, 'cfg.json')
     old = json.load(open(cp))['steps'] if os.path.exists(cp) else {}
     steps = {}
     pub = PUB.get((style, room, frame))
-    plate = js[0]['plate']
+    plate = next(j['plate'] for j in js if j.get('plate'))
     if pub:
         import cv2
         import numpy as np

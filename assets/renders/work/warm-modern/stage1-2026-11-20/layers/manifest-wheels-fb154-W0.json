@@ -1,0 +1,89 @@
+{
+ "id": "wm-work-w0-stage1-2026-11-20-fix1-wheels-fb154",
+ "frame": "W0",
+ "frames": [
+  "W0"
+ ],
+ "room": "work",
+ "style": "warm-modern",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box": [
+  77.4882,
+  43.4301,
+  2642.5118,
+  1486.5699
+ ],
+ "note": "FB154-FB156 curtains (2026-12-29); options only, waits for QA. The layers are in the space of the frame before its fb16 grade, like every layer here",
+ "layers": [],
+ "wheels": {
+  "curtains": {
+   "slot": "curtains",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "order": [
+    "curtains-aliexpress-linen-blend-s-fold-180502",
+    "curtains-cj-wabi-linen-sheer-132x274-amber"
+   ],
+   "sets": {
+    "curtains-aliexpress-linen-blend-s-fold-180502": {
+     "default": true,
+     "layer": "layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "shadow": "shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "curtains-cj-wabi-linen-sheer-132x274-amber": {
+     "products": [
+      {
+       "card_id": "curtains-cj-wabi-linen-sheer-132x274-amber",
+       "card": "data/products/curtains/curtains-cj-wabi-linen-sheer-132x274-amber.json",
+       "sku": "CJYD370939225YB",
+       "option": {
+        "color": "amber",
+        "size": "132x274"
+       },
+       "role": "curtain"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "../fb154/layers/W0/curtains/curtains-cj-wabi-linen-sheer-132x274-amber.png",
+     "shadow": "../fb154/shadows/W0/curtains/curtains-cj-wabi-linen-sheer-132x274-amber.png",
+     "alpha_px": 167839,
+     "alpha_255_px": 164635,
+     "shadow_px": 38512,
+     "bbox_px": [
+      379,
+      0,
+      506,
+      1383
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.525,
+       "rough": 0.012,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "made": "scripts/render/fb150_w21_curtold.py",
+     "method": "the folds of the published curtain, colour and weave of this SKU in code, hem at the sold length",
+     "hem_above_floor_m": 0.08,
+     "step": "o4-curtains",
+     "rnd2": {
+      "changed_outside": 0
+     }
+    }
+   }
+  }
+ }
+}

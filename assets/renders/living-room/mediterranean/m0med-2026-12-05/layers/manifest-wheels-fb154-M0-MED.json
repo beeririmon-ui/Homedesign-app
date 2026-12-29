@@ -1,0 +1,92 @@
+{
+ "id": "mediterranean-living-room-m0med-2026-12-05-fix4-wheels-fb154",
+ "frame": "M0-MED",
+ "frames": [
+  "M0-MED"
+ ],
+ "room": "living-room",
+ "style": "mediterranean",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "note": "FB154-FB156 curtains (2026-12-29); options only, waits for QA. The layers are in the space of the frame before its fb16 grade, like every layer here",
+ "layers": [],
+ "wheels": {
+  "curtains": {
+   "slot": "curtains",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "order": [
+    "curtains-aliexpress-linen-blend-s-fold-180502",
+    "curtains-cj-jute-braid-edge-150x300"
+   ],
+   "sets": {
+    "curtains-aliexpress-linen-blend-s-fold-180502": {
+     "default": true,
+     "layer": "layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502-fix1.png",
+     "shadow": "shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502-fix1.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "curtains-cj-jute-braid-edge-150x300": {
+     "products": [
+      {
+       "card_id": "curtains-cj-jute-braid-edge-150x300",
+       "card": "data/leads/curtains-2026-12-29/cards/curtains-cj-jute-braid-edge-150x300.json",
+       "sku": "CJYD241248724XC",
+       "option": {
+        "color": "jute-lace-wear-rod-type",
+        "size": "150x300"
+       },
+       "role": "curtain"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "../fb154/layers/M0-MED/curtains/curtains-cj-jute-braid-edge-150x300.png",
+     "shadow": "../fb154/shadows/M0-MED/curtains/curtains-cj-jute-braid-edge-150x300.png",
+     "alpha_px": 206946,
+     "alpha_255_px": 204918,
+     "shadow_px": 254364,
+     "bbox_px": [
+      0,
+      0,
+      150,
+      1509
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.527,
+       "rough": 0.057,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "made": "scripts/render/fb150_w21_refit.py",
+     "method": "the cloth of the bought room edit set between the side edges of the curtain of this place, hem at the sold height",
+     "hem_above_floor_m": 0.0,
+     "step": "o4-curtains",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "prompt_records": [
+      "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-living-M0-MED-o4-curtains.json"
+     ]
+    }
+   }
+  }
+ }
+}

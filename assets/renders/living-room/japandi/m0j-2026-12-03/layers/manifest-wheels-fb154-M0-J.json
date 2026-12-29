@@ -1,0 +1,164 @@
+{
+ "id": "japandi-living-room-m0j-2026-12-04-fix1-wheels-fb154",
+ "frame": "M0-J",
+ "frames": [
+  "M0-J"
+ ],
+ "room": "living-room",
+ "style": "japandi",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "note": "FB154-FB156 curtains (2026-12-29); options only, waits for QA. The layers are in the space of the frame before its fb16 grade, like every layer here",
+ "layers": [],
+ "wheels": {
+  "curtains": {
+   "slot": "curtains",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "order": [
+    "curtains-aliexpress-linen-blend-s-fold-180502",
+    "curtains-cj-japanese-linen-light-gray-150x260"
+   ],
+   "sets": {
+    "curtains-aliexpress-linen-blend-s-fold-180502": {
+     "default": true,
+     "layer": "layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "shadow": "shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "curtains-cj-japanese-linen-light-gray-150x260": {
+     "products": [
+      {
+       "card_id": "curtains-cj-japanese-linen-light-gray-150x260",
+       "card": "data/leads/curtains-2026-12-29/cards/curtains-cj-japanese-linen-light-gray-150x260.json",
+       "sku": "CJYD218713937KP",
+       "option": {
+        "color": "light-gray",
+        "size": "200x260",
+        "style": "hook"
+       },
+       "role": "curtain"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "../fb154/layers/M0-J/curtains/curtains-cj-japanese-linen-light-gray-150x260.png",
+     "shadow": "../fb154/shadows/M0-J/curtains/curtains-cj-japanese-linen-light-gray-150x260.png",
+     "alpha_px": 103634,
+     "alpha_255_px": 94714,
+     "shadow_px": 13961,
+     "bbox_px": [
+      627,
+      223,
+      764,
+      1145
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 1.0,
+       "rough": 0.211,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 13,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "made": "scripts/render/fb150_w21_curtold.py",
+     "method": "the folds of the published curtain, colour and weave of this SKU in code, hem at the sold length",
+     "hem_above_floor_m": 0.22,
+     "step": "o4-curtains",
+     "rnd2": {
+      "changed_outside": 0
+     }
+    }
+   }
+  }
+ },
+ "neighbours": [
+  {
+   "slot": "curtains",
+   "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "z": 10,
+   "replaces": {
+    "layer": "layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+    "shadow": "shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+   },
+   "layer": "../fb154/layers/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502-whole.png",
+   "shadow": "../fb154/shadows/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502-whole.png",
+   "alpha_px": 105713,
+   "alpha_255_px": 105713,
+   "shadow_px": 13961,
+   "bbox_px": [
+    624,
+    219,
+    767,
+    1148
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.0,
+     "rough": 0.212,
+     "ok": false
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 13,
+     "note": false,
+     "ok": true
+    },
+    "ok": false
+   },
+   "made": "scripts/render/fb150_w21_curtold.py",
+   "method": "the published curtain made whole behind the vase"
+  },
+  {
+   "slot": "vase",
+   "product": "vase-cj-black-matte-stoneware-jar-30-style4",
+   "z": 16,
+   "replaces": {
+    "layer": "layers/vase/vase-cj-black-matte-stoneware-jar-30-style4-fix1.png",
+    "shadow": "shadows/vase/vase-cj-black-matte-stoneware-jar-30-style4.png"
+   },
+   "layer": "../fb154/layers/M0-J/vase/vase-cj-black-matte-stoneware-jar-30-style4-whole.png",
+   "shadow": "../fb154/shadows/M0-J/vase/vase-cj-black-matte-stoneware-jar-30-style4-whole.png",
+   "alpha_px": 13071,
+   "alpha_255_px": 9304,
+   "shadow_px": 2167,
+   "bbox_px": [
+    542,
+    839,
+    691,
+    1164
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.617,
+     "rough": 1.258,
+     "ok": false
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 42,
+     "note": false,
+     "ok": true
+    },
+    "ok": false
+   },
+   "made": "scripts/render/fb150_w21_curtold.py",
+   "method": "pieces of the old curtain taken out from between the twigs"
+  }
+ ]
+}
