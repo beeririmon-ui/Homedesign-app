@@ -28,3 +28,6 @@ export const fixOf = (file: string): { layer: string; shadow: string } | null =>
   const f = (fixed ??= fixes()).get(normalize(relative(REPO, file)));
   return f ? { layer: join(REPO, f.layer), shadow: join(REPO, f.shadow) } : null;
 };
+/** MOCK63: QA has looked at something of this frame (`base`: its render folder). A folder rendered after the last round is not
+ *  the tour's yet: the build reads what the gate lists, never what a render run is writing now */
+export const judged = (base: string, frame: string): boolean => rows().some((r) => normalize(r.layer).startsWith(normalize(`${base}/layers/${frame}/`)));

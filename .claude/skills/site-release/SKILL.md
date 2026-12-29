@@ -44,6 +44,9 @@ python3.12 scripts/release.py --only site        # שתי הבניות של הא
   - `null` מסיר נתיב.
   - הדף נשלח בכל קריאה, כי הוא ה-`file_path`.
 - **דף הניהול:** בלי `capabilities`, כדי ש-db ו-user יישמרו.
+- **אם אין כלי `Artifact` (מאז 2026-12-29):** מפרסמים ב-`mcp__claude-artifacts__publish_files` (`as` + נתיב מלא ב-`path`, ‏`remove`, ‏`base_version` מ-`get_artifact`).
+  - **הכלי הזה לא עוטף את הדף.** בלי העטיפה העברית נשברת. כותבים קודם את `PAGE_WRAP[0] + index.html + PAGE_WRAP[1]` (מ-`scripts/release.py`) אל `site/.generated/publish/index.html`, ומפרסמים את הקובץ הזה כ-`index.html`.
+  - שולחים קודם את קובצי המדיה, ואת הדף עם ההסרות בפרסום האחרון. מוודאים מול `list_files` שכל ה-hash תואמים. מספר הגרסה ל-`refresh` הוא `seq` מהתשובה.
 - **"nothing to publish":** לא מפרסמים את ה-Artifact הזה.
 - **לא בונים מחדש** בין הפרסום לרענון.
 - **לא עורכים את `files` ידנית.** אם משהו חסר, מתקנים ומריצים שוב.

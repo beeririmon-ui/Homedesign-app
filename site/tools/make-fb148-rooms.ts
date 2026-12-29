@@ -29,7 +29,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { safetyHold } from '@hd/shared/sale-hold';
 import { REPO, repoPath, sitePath } from './lib/paths';
-import { passed } from './lib/layer-gate';
+import { judged, passed } from './lib/layer-gate';
 
 const SRC = 'assets/renders/fb148-2026-12-25';
 const CHECK = process.argv.includes('--check');
@@ -308,6 +308,10 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
     : []) {
     const m = read<Src>(repoPath(SRC, folder, mf));
     const base = `${SRC}/${folder}`;
+    if (!judged(base, m.frame)) {
+      said.push(`${folder} ${m.frame}: not in the QA list yet, left out`);
+      continue;
+    }
     const item = (r: Row): Item => ({
       slot: r.slot,
       product: productName(r),
