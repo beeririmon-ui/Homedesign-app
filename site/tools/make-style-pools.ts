@@ -45,9 +45,12 @@ type Frame = {
   zoom_plate?: unknown;
 };
 
-const VERSION = 'mock63-1';
+const VERSION = 'mock63-2';
 const W = 1920;
 const STUDIO = 512;
+/** MOCK63: the studio pictures' sheets, 5 × 5 of them: another room's strip may show one picture of a pool (a product whose
+ *  own frame has no still of it), and a phone then read a whole sheet of 64 (0.8 MB: the kids' rooms passed 3 MB) */
+const STUDIO_SHEET = STUDIO * 5 + 8;
 /** a pool's page: the GPU's safe texture size on every card that runs the tour */
 const PAGE = 2048;
 const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
@@ -359,7 +362,7 @@ for (const pool of pools) {
         .filter((x) => pageKind(x.p.kind) === k)
         .sort((a, b) => a.p.f - b.p.f || b.p.sw * b.p.sh - a.p.sw * a.p.sh || a.i - b.i);
       const sizes = mine.map((x) => ({ w: x.p.sw + 2 * padOf(x.p.kind), h: x.p.sh + 2 * padOf(x.p.kind), f: x.p.f }));
-      const at = k === 'studio' ? pack(sizes, STUDIO * 8) : packFrames(sizes, PAGE, k === 'shadow' ? SHADOW_FILL : SHARE_FILL);
+      const at = k === 'studio' ? pack(sizes, STUDIO_SHEET) : packFrames(sizes, PAGE, k === 'shadow' ? SHADOW_FILL : SHARE_FILL);
       const pages: [number, number][] = [];
       const byPage = new Map<number, { p: Piece; at: { page: number; x: number; y: number } }[]>();
       mine.forEach((x, j) => byPage.set(at[j]!.page, [...(byPage.get(at[j]!.page) ?? []), { p: x.p, at: at[j]! }]));
