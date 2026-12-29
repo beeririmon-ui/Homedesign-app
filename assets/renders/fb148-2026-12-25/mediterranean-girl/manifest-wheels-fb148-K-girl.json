@@ -1038,12 +1038,12 @@
     "run_list_id": "RL-mediterranean-girl-K-girl-o2-doll",
     "step": "o2-doll",
     "sku": "12000049866060828",
-    "layer": "layers/K-girl/doll/doll-aliexpress-cotton-filled-waldorf-doll-512465.png",
-    "shadow": "shadows/K-girl/doll/doll-aliexpress-cotton-filled-waldorf-doll-512465.png",
+    "layer": "layers/K-girl/doll/doll-aliexpress-cotton-filled-waldorf-doll-512465--fix15.png",
+    "shadow": "shadows/K-girl/doll/doll-aliexpress-cotton-filled-waldorf-doll-512465--fix15.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.954,
-      "rough": 0.887,
+      "soft": 0.999,
+      "rough": 0.793,
       "ok": true
      },
      "shadow": {
@@ -1054,14 +1054,14 @@
      },
      "ok": true
     },
-    "alpha_px": 28723,
-    "alpha_255_px": 25168,
-    "shadow_px": 15263,
+    "alpha_px": 19153,
+    "alpha_255_px": 16470,
+    "shadow_px": 14035,
     "bbox_px": [
      1894,
      689,
-     2079,
-     908
+     2023,
+     909
     ],
     "registration": {
      "method": "sift-affine",
@@ -1085,7 +1085,19 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 15 fix, 2026-12-29",
+     "by": "scripts/render/fb150_fix15_clean.py",
+     "how": {
+      "method": "wall and the outline of the default bookend out of the layer; the shadow of the doll in the shadow layer"
+     },
+     "what": "wall and the outline of the default bookend are out of the layer; one soft shadow",
+     "previous": {
+      "layer": "layers/K-girl/doll/doll-aliexpress-cotton-filled-waldorf-doll-512465.png",
+      "shadow": "shadows/K-girl/doll/doll-aliexpress-cotton-filled-waldorf-doll-512465.png"
+     }
+    }
    }
   ],
   "bookends": [

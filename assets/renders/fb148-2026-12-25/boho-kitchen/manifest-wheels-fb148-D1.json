@@ -418,12 +418,12 @@
    "run_list_id": "RL-boho-kitchen-D1-d-utensil-crock",
    "step": "d-utensil-crock",
    "sku": "12000057861869086",
-   "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png",
-   "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png",
+   "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--fix15.png",
+   "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--fix15.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.525,
-     "rough": 0.836,
+     "soft": 0.712,
+     "rough": 0.733,
      "ok": true
     },
     "shadow": {
@@ -434,14 +434,14 @@
     },
     "ok": true
    },
-   "alpha_px": 1515,
-   "alpha_255_px": 1263,
-   "shadow_px": 3098,
+   "alpha_px": 1640,
+   "alpha_255_px": 1323,
+   "shadow_px": 3325,
    "bbox_px": [
-    1674,
-    694,
-    1705,
-    740
+    1672,
+    698,
+    1708,
+    742
    ],
    "registration": {
     "method": "sift-affine",
@@ -466,15 +466,24 @@
    "shadow_z": 69,
    "default": true,
    "fix": {
-    "round": "QA round 12",
-    "by": "scripts/render/fb150_fix12.py",
-    "what": "drawn at 10 cm, its size in the listing (it was 25 cm); clean outline, the straw tone of the SKU, a contact shadow",
+    "round": "QA round 15 fix, 2026-12-29",
+    "by": "scripts/render/fb150_fix15.py",
+    "how": {
+     "mat": "the paid edit of this row, boho-kitchen D1",
+     "x": 1690,
+     "y": 741,
+     "ppm": 430
+    },
+    "what": "the weave of the paid edit on a body of 8 x 10 cm seen at the height of the counter: the mouth is almost shut",
     "previous": {
-     "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png",
-     "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png"
+     "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png",
+     "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png"
     }
    },
-   "needs_paid_edit": "perspective: the inside shows; at this height the rim is almost a line. The size and outline were fixed this round, the view was not; the only take is the source of the layer"
+   "needs_paid_edit": "perspective: the inside shows; at this height the rim is almost a line. The size and outline were fixed this round, the view was not; the only take is the source of the layer",
+   "rnd2": {
+    "changed_outside": 0
+   }
   },
   {
    "slot": "paper-towel-holder",
@@ -863,19 +872,19 @@
   },
   {
    "slot": "candle-holders",
-   "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
-   "card": "data/products/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.json",
+   "product": "candle-holders-cj-clay-low-pillar-9-5x7",
+   "card": "data/products/dining/candle-holders/candle-holders-cj-clay-low-pillar-9-5x7.json",
    "option": null,
-   "run_list_id": "RL-boho-kitchen-D1-d-candle-holders",
-   "step": "d-candle-holders",
-   "sku": "12000060196401772",
-   "layer": "layers/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v3.png",
-   "shadow": "shadows/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v3.png",
+   "run_list_id": "RL-boho-kitchen-D1-o2-candle-holders",
+   "step": "o2-candle-holders",
+   "sku": "CJYD386306802BY",
+   "layer": "layers/D1/candle-holders/candle-holders-cj-clay-low-pillar-9-5x7.png",
+   "shadow": "shadows/D1/candle-holders/candle-holders-cj-clay-low-pillar-9-5x7.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.804,
-     "rough": 1.268,
-     "ok": false
+     "soft": 0.639,
+     "rough": 1.051,
+     "ok": true
     },
     "shadow": {
      "cut": 0,
@@ -883,66 +892,43 @@
      "note": false,
      "ok": true
     },
-    "ok": false
+    "ok": true
    },
-   "alpha_px": 5690,
-   "alpha_255_px": 3180,
-   "shadow_px": 7360,
+   "alpha_px": 4830,
+   "alpha_255_px": null,
+   "shadow_px": 10358,
    "bbox_px": [
-    511,
-    855,
-    751,
-    924
+    514,
+    866,
+    672,
+    933
    ],
    "registration": {
     "method": "sift-affine",
-    "inliers": 255,
-    "median_residual_px": 0.328,
-    "unchanged_share": 0.9106,
+    "inliers": 299,
+    "median_residual_px": 0.295,
+    "unchanged_share": 0.9046,
     "affine": [
      [
-      1.00009,
-      -0.00024,
-      -0.01794
+      0.99988,
+      -0.00046,
+      0.10492
      ],
      [
-      -2e-05,
-      0.99277,
-      1.80453
+      -3e-05,
+      0.99229,
+      1.94278
      ]
     ]
    },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-candle-holders-t2.json",
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-o2-candle-holders.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "default": true,
    "z": 140,
    "shadow_z": 139,
-   "default": true,
-   "fix": {
-    "round": "FB157 perspective, 2026-12-29",
-    "by": "scripts/render/fb150_w21_solids.py",
-    "how": {
-     "kind": "swan",
-     "at": [
-      [
-       557,
-       920,
-       740,
-       0
-      ],
-      [
-       703,
-       905,
-       700,
-       0
-      ]
-     ],
-     "method": "3D body at card size through the camera of the frame (FB157)"
-    },
-    "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame, with the opening its surface gives",
-    "previous": {
-     "layer": "layers/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v2.png",
-     "shadow": "shadows/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v2.png"
-    }
-   }
+   "default_why": "coordinator, 2026-12-29: the default until the swan pair / tall sand vase pass QA"
   },
   {
    "slot": "dining-pendant",
@@ -1585,29 +1571,29 @@
     "run_list_id": "RL-boho-kitchen-D1-o2-mug-set",
     "step": "o2-mug-set",
     "sku": "CJJT143244902BY",
-    "layer": "layers/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v3.png",
-    "shadow": "shadows/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v3.png",
+    "layer": "layers/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--fix15.png",
+    "shadow": "shadows/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--fix15.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.726,
-      "rough": 0.641,
+      "soft": 0.641,
+      "rough": 0.678,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 12,
+      "torn": 16,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 8312,
-    "alpha_255_px": 6955,
-    "shadow_px": 10465,
+    "alpha_px": 8776,
+    "alpha_255_px": 7748,
+    "shadow_px": 11182,
     "bbox_px": [
-     2525,
-     360,
-     2717,
+     2521,
+     357,
+     2710,
      418
     ],
     "registration": {
@@ -1635,16 +1621,15 @@
     "default": false,
     "needs_paid_edit": "perspective: stands on a shelf above the horizon and the openings show; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too",
     "fix": {
-     "round": "FB157 perspective, 2026-12-29",
-     "by": "scripts/render/fb150_w21_skin.py",
+     "round": "QA round 15 fix, 2026-12-29",
+     "by": "scripts/render/fb150_fix15.py",
      "how": {
-      "kind": "M2w",
-      "method": "3D body at card size through the camera of the frame, material of the paid shelf edits laid on it (FB157)"
+      "mat": "f150-square-mugs-white"
      },
-     "what": "FB157: silhouette, size and angle of the 3D body; glaze, shade and highlights from the paid shelf edits, colours to the SKU photo; contact line and wall shadow",
+     "what": "body, rim, foot and handle from our own still of this SKU colour; cream handle with a brown edge, clear dots",
      "previous": {
-      "layer": "layers/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v2.png",
-      "shadow": "shadows/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v2.png"
+      "layer": "layers/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v3.png",
+      "shadow": "shadows/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v3.png"
      }
     }
    },
@@ -2129,12 +2114,12 @@
     "run_list_id": "RL-boho-kitchen-D1-d-utensil-crock",
     "step": "d-utensil-crock",
     "sku": "12000057861869086",
-    "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png",
-    "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png",
+    "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--fix15.png",
+    "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--fix15.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.525,
-      "rough": 0.836,
+      "soft": 0.712,
+      "rough": 0.733,
       "ok": true
      },
      "shadow": {
@@ -2145,14 +2130,14 @@
      },
      "ok": true
     },
-    "alpha_px": 1515,
-    "alpha_255_px": 1263,
-    "shadow_px": 3098,
+    "alpha_px": 1640,
+    "alpha_255_px": 1323,
+    "shadow_px": 3325,
     "bbox_px": [
-     1674,
-     694,
-     1705,
-     740
+     1672,
+     698,
+     1708,
+     742
     ],
     "registration": {
      "method": "sift-affine",
@@ -2177,15 +2162,24 @@
     "shadow_z": 69,
     "default": true,
     "fix": {
-     "round": "QA round 12",
-     "by": "scripts/render/fb150_fix12.py",
-     "what": "drawn at 10 cm, its size in the listing (it was 25 cm); clean outline, the straw tone of the SKU, a contact shadow",
+     "round": "QA round 15 fix, 2026-12-29",
+     "by": "scripts/render/fb150_fix15.py",
+     "how": {
+      "mat": "the paid edit of this row, boho-kitchen D1",
+      "x": 1690,
+      "y": 741,
+      "ppm": 430
+     },
+     "what": "the weave of the paid edit on a body of 8 x 10 cm seen at the height of the counter: the mouth is almost shut",
      "previous": {
-      "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png",
-      "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png"
+      "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png",
+      "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png"
      }
     },
-    "needs_paid_edit": "perspective: the inside shows; at this height the rim is almost a line. The size and outline were fixed this round, the view was not; the only take is the source of the layer"
+    "needs_paid_edit": "perspective: the inside shows; at this height the rim is almost a line. The size and outline were fixed this round, the view was not; the only take is the source of the layer",
+    "rnd2": {
+     "changed_outside": 0
+    }
    }
   ],
   "paper-towel-holder": [
@@ -3067,12 +3061,12 @@
     "run_list_id": "RL-boho-kitchen-D1-d-candle-holders",
     "step": "d-candle-holders",
     "sku": "12000060196401772",
-    "layer": "layers/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v3.png",
-    "shadow": "shadows/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v3.png",
+    "layer": "layers/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--fix15.png",
+    "shadow": "shadows/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--fix15.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.804,
-      "rough": 1.268,
+      "soft": 0.794,
+      "rough": 1.288,
       "ok": false
      },
      "shadow": {
@@ -3083,13 +3077,13 @@
      },
      "ok": false
     },
-    "alpha_px": 5690,
-    "alpha_255_px": 3180,
-    "shadow_px": 7360,
+    "alpha_px": 5991,
+    "alpha_255_px": 3756,
+    "shadow_px": 6970,
     "bbox_px": [
      511,
-     855,
-     751,
+     849,
+     759,
      924
     ],
     "registration": {
@@ -3113,33 +3107,33 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-candle-holders-t2.json",
     "z": 140,
     "shadow_z": 139,
-    "default": true,
+    "default": false,
     "fix": {
-     "round": "FB157 perspective, 2026-12-29",
-     "by": "scripts/render/fb150_w21_solids.py",
+     "round": "QA round 15 fix, 2026-12-29",
+     "by": "scripts/render/fb150_fix15.py",
      "how": {
-      "kind": "swan",
+      "mat": "f150-scroll-chamberstick (body), f150-swan-level (handle)",
       "at": [
        [
         557,
         920,
-        740,
-        0
+        740
        ],
        [
         703,
         905,
-        700,
-        0
+        700
        ]
-      ],
-      "method": "3D body at card size through the camera of the frame (FB157)"
+      ]
      },
-     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame, with the opening its surface gives",
+     "what": "bronze from our own stills: ridged saucer and fluted socket, S handle with the curl of the SKU, metal highlights",
      "previous": {
-      "layer": "layers/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v2.png",
-      "shadow": "shadows/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v2.png"
+      "layer": "layers/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v3.png",
+      "shadow": "shadows/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v3.png"
      }
+    },
+    "rnd2": {
+     "changed_outside": 0
     }
    },
    {
@@ -3197,7 +3191,10 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": true,
+    "z": 140,
+    "shadow_z": 139,
+    "default_why": "coordinator, 2026-12-29: the default until the swan pair / tall sand vase pass QA"
    }
   ],
   "dining-pendant": [

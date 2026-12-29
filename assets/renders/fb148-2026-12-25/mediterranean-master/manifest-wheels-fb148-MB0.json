@@ -2515,25 +2515,25 @@
     "run_list_id": "RL-mediterranean-master-MB0-o3-trinket-dish",
     "step": "o3-trinket-dish",
     "sku": "12000041568292076",
-    "layer": "layers/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v3.png",
-    "shadow": "shadows/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v3.png",
+    "layer": "layers/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--fix15.png",
+    "shadow": "shadows/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--fix15.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.81,
-      "rough": 0.737,
+      "soft": 0.73,
+      "rough": 0.704,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 0,
+      "torn": 4,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 1784,
-    "alpha_255_px": 1394,
-    "shadow_px": 2362,
+    "alpha_px": 1947,
+    "alpha_255_px": 1582,
+    "shadow_px": 2100,
     "bbox_px": [
      700,
      959,
@@ -2564,23 +2564,18 @@
     },
     "default": false,
     "fix": {
-     "round": "FB157 perspective, 2026-12-29",
-     "by": "scripts/render/fb150_w21_solids.py",
+     "round": "QA round 15 fix, 2026-12-29",
+     "by": "scripts/render/fb150_fix15.py",
      "how": {
-      "kind": "dish-speck",
-      "at": [
-       [
-        735,
-        985,
-        733
-       ]
-      ],
-      "method": "3D body at card size through the camera of the frame (FB157)"
+      "mat": "f150-cream-dish, dots of the SKU",
+      "x": 735,
+      "y": 985,
+      "ppm": 733
      },
-     "what": "FB157: seen now at the height of its surface (no opening over the horizon, the right one under it), foot on the surface, new contact and shadow; body at card size, material from our own still or layer",
+     "what": "white-grey glaze, dense dark dots, brown clay rim, straight wall",
      "previous": {
-      "layer": "layers/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v2.png",
-      "shadow": "shadows/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v2.png"
+      "layer": "layers/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v3.png",
+      "shadow": "shadows/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v3.png"
      }
     },
     "sku_fix": {
@@ -2718,13 +2713,13 @@
     "run_list_id": "RL-mediterranean-master-MB0-o3-candle-holders",
     "step": "o3-candle-holders",
     "sku": "CJJT141541304DW",
-    "layer": "layers/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--v2.png",
-    "shadow": "shadows/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--v2.png",
+    "layer": "layers/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--fix15.png",
+    "shadow": "shadows/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--fix15.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.821,
-      "rough": 1.158,
-      "ok": false
+      "soft": 0.806,
+      "rough": 0.994,
+      "ok": true
      },
      "shadow": {
       "cut": 0,
@@ -2732,16 +2727,16 @@
       "note": false,
       "ok": true
      },
-     "ok": false
+     "ok": true
     },
-    "alpha_px": 3217,
-    "alpha_255_px": 2166,
-    "shadow_px": 4724,
+    "alpha_px": 3840,
+    "alpha_255_px": 2688,
+    "shadow_px": 4336,
     "bbox_px": [
-     1958,
-     977,
-     2171,
-     1006
+     1963,
+     967,
+     2168,
+     1005
     ],
     "registration": {
      "method": "sift-affine",
@@ -2767,28 +2762,29 @@
     },
     "default": false,
     "fix": {
-     "round": "FB157 perspective, 2026-12-29",
-     "by": "scripts/render/fb150_w21_solids.py",
+     "round": "QA round 15 fix, 2026-12-29",
+     "by": "scripts/render/fb150_fix15.py",
      "how": {
-      "kind": "chamber",
+      "mat": "the paid edit of this row, MB1",
       "at": [
        [
         2003,
         1000,
-        600
+        600,
+        1
        ],
        [
         2126,
         1001,
-        600
+        600,
+        0
        ]
-      ],
-      "method": "3D body at card size through the camera of the frame (FB157)"
+      ]
      },
-     "what": "FB157: seen now at the height of its surface (no opening over the horizon, the right one under it), foot on the surface, new contact and shadow; body at card size, material from our own still or layer",
+     "what": "speckled clay from the paid edit; deep saucer; the handle goes from the saucer up to the cup, as in the SKU",
      "previous": {
-      "layer": "layers/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair.png",
-      "shadow": "shadows/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair.png"
+      "layer": "layers/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--v2.png",
+      "shadow": "shadows/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--v2.png"
      }
     }
    }

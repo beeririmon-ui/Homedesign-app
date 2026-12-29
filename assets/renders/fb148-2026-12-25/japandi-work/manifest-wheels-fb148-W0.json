@@ -624,34 +624,34 @@
    "run_list_id": "RL-japandi-work-W0-d-bookends",
    "step": "d-bookends",
    "sku": "CJJT153259701AZ",
-   "layer": "layers/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--v2.png",
-   "shadow": "shadows/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--v2.png",
+   "layer": "layers/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--fix15.png",
+   "shadow": "shadows/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--fix15.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.999,
-     "rough": 0.684,
+     "soft": 0.779,
+     "rough": 0.328,
      "ok": true
     },
     "contact": {
-     "dark": 0.392,
+     "dark": 0.166,
      "ok": true
     },
     "shadow": {
      "cut": 0,
-     "torn": 17,
+     "torn": 0,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 7987,
-   "alpha_255_px": 5990,
-   "shadow_px": 12278,
+   "alpha_px": 11570,
+   "alpha_255_px": 10179,
+   "shadow_px": 15840,
    "bbox_px": [
-    1398,
-    319,
-    1506,
-    416
+    1380,
+    306,
+    1490,
+    418
    ],
    "registration": {
     "method": "sift-affine",
@@ -676,16 +676,24 @@
    "shadow_z": 109,
    "default": true,
    "fix": {
-    "round": "FB157 perspective, 2026-12-29",
-    "by": "scripts/render/fb150_w21_set.py",
+    "round": "QA round 15 fix, 2026-12-29",
+    "by": "scripts/render/fb150_fix15.py",
     "how": {
-     "method": "our own cut, turned to the height of the shelf and set on its front edge (FB157)"
+     "mat": "qa-walnut",
+     "x": [
+      1403,
+      1463
+     ],
+     "ppm": 775
     },
-    "what": "FB157: seen now at the height of its surface (no opening over the horizon, the right one under it), foot on the surface, new contact and shadow; body at card size, material from our own still or layer",
+    "what": "two boards of 10 x 15.3 cm as 3D blocks with the walnut of our own still, seen from under: no metal foot over the shelf, no white line; true size (they were about 30% too small)",
     "previous": {
-     "layer": "layers/W0/bookends/bookends-cj-black-walnut-l-bookend-pair.png",
-     "shadow": "shadows/W0/bookends/bookends-cj-black-walnut-l-bookend-pair.png"
+     "layer": "layers/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--v2.png",
+     "shadow": "shadows/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--v2.png"
     }
+   },
+   "rnd2": {
+    "changed_outside": 0
    }
   },
   {
@@ -1193,30 +1201,30 @@
     "run_list_id": "RL-japandi-work-W0-o2-shelf-boxes",
     "step": "o2-shelf-boxes",
     "sku": "12000053139806365",
-    "layer": "layers/W0/shelf-boxes/shelf-boxes-aliexpress-cream-lidded-box-30x20x14.png",
-    "shadow": "shadows/W0/shelf-boxes/shelf-boxes-aliexpress-cream-lidded-box-30x20x14.png",
+    "layer": "layers/W0/shelf-boxes/shelf-boxes-aliexpress-cream-lidded-box-30x20x14--fix15.png",
+    "shadow": "shadows/W0/shelf-boxes/shelf-boxes-aliexpress-cream-lidded-box-30x20x14--fix15.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.616,
+      "rough": 0.144,
       "ok": true
      },
      "shadow": {
-      "cut": 4094,
-      "torn": 638,
+      "cut": 1589,
+      "torn": 286,
       "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 48450,
-    "alpha_255_px": 40261,
-    "shadow_px": 31050,
+    "alpha_px": 34591,
+    "alpha_255_px": 30991,
+    "shadow_px": 19953,
     "bbox_px": [
      994,
      286,
-     1573,
-     425
+     1257,
+     420
     ],
     "registration": {
      "method": "sift-affine",
@@ -1240,7 +1248,19 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 15 fix, 2026-12-29",
+     "by": "scripts/render/fb150_fix15_clean.py",
+     "how": {
+      "method": "wall, old bookends, vase foot and bowl rim out of the layer; one soft shadow on the wall"
+     },
+     "what": "not on the list: wall, corners of the old bookends and the foot of the default vase were baked into this layer and showed under bookends or vase 2; out, soft wall shadow",
+     "previous": {
+      "layer": "layers/W0/shelf-boxes/shelf-boxes-aliexpress-cream-lidded-box-30x20x14.png",
+      "shadow": "shadows/W0/shelf-boxes/shelf-boxes-aliexpress-cream-lidded-box-30x20x14.png"
+     }
+    }
    }
   ],
   "shelf-object": [
@@ -1327,30 +1347,30 @@
     "run_list_id": "RL-japandi-work-W0-o2-shelf-object",
     "step": "o2-shelf-object",
     "sku": "CJYD2389779",
-    "layer": "layers/W0/shelf-object/bowl-cj-glutinous-white-belly-bowl-21--v2.png",
-    "shadow": "shadows/W0/shelf-object/bowl-cj-glutinous-white-belly-bowl-21--v2.png",
+    "layer": "layers/W0/shelf-object/bowl-cj-glutinous-white-belly-bowl-21--fix15.png",
+    "shadow": "shadows/W0/shelf-object/bowl-cj-glutinous-white-belly-bowl-21--fix15.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.732,
-      "rough": 0.497,
+      "soft": 0.72,
+      "rough": 0.44,
       "ok": true
      },
      "shadow": {
-      "cut": 17,
-      "torn": 27,
+      "cut": 0,
+      "torn": 6,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 7702,
-    "alpha_255_px": 6914,
-    "shadow_px": 11912,
+    "alpha_px": 7659,
+    "alpha_255_px": 6899,
+    "shadow_px": 11391,
     "bbox_px": [
-     1634,
-     359,
-     1799,
-     417
+     1626,
+     362,
+     1789,
+     418
     ],
     "registration": {
      "method": "sift-affine",
@@ -1376,22 +1396,17 @@
     },
     "default": false,
     "fix": {
-     "round": "FB157 perspective, 2026-12-29",
-     "by": "scripts/render/fb150_w21_dress.py",
+     "round": "QA round 15 fix, 2026-12-29",
+     "by": "scripts/render/fb150_fix15.py",
      "how": {
-      "kind": "belly",
-      "at": [
-       1716,
-       423,
-       760
-      ],
-      "method": "3D body at card size through the camera of the frame, material of our own still laid on it (FB157)",
-      "material": "assets/renders/wheel-studio/warm-modern/dining/bowl/bowl-cj-glutinous-white-belly-bowl-21.webp"
+      "mat": "the paid edit of this row (outer wall)",
+      "x": 1718,
+      "ppm": 775
      },
-     "what": "FB157: seen now at the height of its surface (no opening over the horizon, the right one under it), foot on the surface, new contact and shadow; body at card size, material from our own still or layer",
+     "what": "soft shade to the foot, tone of the room, no sharp light edge",
      "previous": {
-      "layer": "layers/W0/shelf-object/bowl-cj-glutinous-white-belly-bowl-21.png",
-      "shadow": "shadows/W0/shelf-object/bowl-cj-glutinous-white-belly-bowl-21.png"
+      "layer": "layers/W0/shelf-object/bowl-cj-glutinous-white-belly-bowl-21--v2.png",
+      "shadow": "shadows/W0/shelf-object/bowl-cj-glutinous-white-belly-bowl-21--v2.png"
      }
     }
    }
@@ -1816,34 +1831,34 @@
     "run_list_id": "RL-japandi-work-W0-d-bookends",
     "step": "d-bookends",
     "sku": "CJJT153259701AZ",
-    "layer": "layers/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--v2.png",
-    "shadow": "shadows/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--v2.png",
+    "layer": "layers/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--fix15.png",
+    "shadow": "shadows/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--fix15.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.999,
-      "rough": 0.684,
+      "soft": 0.779,
+      "rough": 0.328,
       "ok": true
      },
      "contact": {
-      "dark": 0.392,
+      "dark": 0.166,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 17,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 7987,
-    "alpha_255_px": 5990,
-    "shadow_px": 12278,
+    "alpha_px": 11570,
+    "alpha_255_px": 10179,
+    "shadow_px": 15840,
     "bbox_px": [
-     1398,
-     319,
-     1506,
-     416
+     1380,
+     306,
+     1490,
+     418
     ],
     "registration": {
      "method": "sift-affine",
@@ -1868,16 +1883,24 @@
     "shadow_z": 109,
     "default": true,
     "fix": {
-     "round": "FB157 perspective, 2026-12-29",
-     "by": "scripts/render/fb150_w21_set.py",
+     "round": "QA round 15 fix, 2026-12-29",
+     "by": "scripts/render/fb150_fix15.py",
      "how": {
-      "method": "our own cut, turned to the height of the shelf and set on its front edge (FB157)"
+      "mat": "qa-walnut",
+      "x": [
+       1403,
+       1463
+      ],
+      "ppm": 775
      },
-     "what": "FB157: seen now at the height of its surface (no opening over the horizon, the right one under it), foot on the surface, new contact and shadow; body at card size, material from our own still or layer",
+     "what": "two boards of 10 x 15.3 cm as 3D blocks with the walnut of our own still, seen from under: no metal foot over the shelf, no white line; true size (they were about 30% too small)",
      "previous": {
-      "layer": "layers/W0/bookends/bookends-cj-black-walnut-l-bookend-pair.png",
-      "shadow": "shadows/W0/bookends/bookends-cj-black-walnut-l-bookend-pair.png"
+      "layer": "layers/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--v2.png",
+      "shadow": "shadows/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--v2.png"
      }
+    },
+    "rnd2": {
+     "changed_outside": 0
     }
    }
   ],

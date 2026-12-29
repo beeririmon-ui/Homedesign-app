@@ -1,0 +1,984 @@
+{
+ "FOR-QA-FB150-R15-FIX": {
+  "date": "2026-12-29",
+  "by": "render-agent",
+  "cost_usd": 0,
+  "status": "waits on QA; not merged",
+  "method": "scripts/render/fb150_fix15.py (3D bodies, colour baked from our own stills and paid edits, fb150_fix15_lib.py), fb150_fix15_clean.py (pieces of neighbours out of old layers), fb150_fix15_publish.py; every old file stays, the new ones end in --fix15",
+  "notes": [
+   "Nothing was dropped and no row needs a paid edit.",
+   "Two rows are extra: lidded boxes 2 in japandi work and in modern-country work carried pieces of the wall and of their neighbours; with the new bookends and the new bowl they would have shown.",
+   "Default swaps are in the manifests; the swan pair and the tall sand vase are now drawn for a switch back after QA.",
+   "Three cards mark another variant as in_room than the one drawn here: taper holder (L, drawn M), raw rim dish 8.5 (caramel, drawn white), ribbed pot (26681-1, drawn 26681-3). Cards were not changed.",
+   "The utensil crock is drawn at 8 x 10 cm (SKU A, size picture of the supplier); it is small in the frame because it is small."
+  ],
+  "default_swaps": [
+   {
+    "frame": "boho-kitchen-D1",
+    "slot": "candle-holders",
+    "old": "d-candle-holders",
+    "new": "o2-candle-holders"
+   },
+   {
+    "frame": "boho-master-MB0",
+    "slot": "candle-holders",
+    "old": "d-candle-holders",
+    "new": "o2-candle-holders"
+   },
+   {
+    "frame": "boho-master-MB0",
+    "slot": "sill-vase",
+    "old": "d-sill-vase",
+    "new": "o2-sill-vase"
+   },
+   {
+    "frame": "boho-master-MB1",
+    "slot": "candle-holders",
+    "old": "d-candle-holders",
+    "new": "o2-candle-holders"
+   },
+   {
+    "frame": "boho-master-MB1",
+    "slot": "sill-vase",
+    "old": "d-sill-vase",
+    "new": "o2-sill-vase"
+   }
+  ],
+  "sku_changes": [
+   {
+    "frame": "japandi-bath-B1",
+    "step": "o2-ledge-planter",
+    "product": "ledge-planter-aliexpress-ribbed-stoneware-pot-13x11-302453",
+    "old": "12000058389302453",
+    "new": "12000058389302454",
+    "why": "the drawn pot is 26681-3; the card still marks 26681-1 (…453) as in_room"
+   },
+   {
+    "frame": "japandi-master-MB1",
+    "step": "o3-trinket-dish",
+    "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+    "old": "12000043383204410",
+    "new": "12000043383204411",
+    "why": "the drawn dish is the white one with the beige rim; the card still marks caramel (…410) as in_room"
+   },
+   {
+    "frame": "mediterranean-kitchen-D1",
+    "step": "o3-bowl",
+    "product": "bowl-cj-speckled-ivory-wide-bowl-21",
+    "old": "CJCJ2413348",
+    "new": "CJCJ241334805EV",
+    "why": "variant id instead of the parent id"
+   },
+   {
+    "frame": "mediterranean-kitchen-D2",
+    "step": "o3-bowl",
+    "product": "bowl-cj-speckled-ivory-wide-bowl-21",
+    "old": "CJCJ2413348",
+    "new": "CJCJ241334805EV",
+    "why": "variant id instead of the parent id"
+   },
+   {
+    "frame": "mediterranean-work-W0",
+    "step": "d-candle-holder",
+    "product": "candle-holder-aliexpress-retro-black-iron-taper-holder-943321",
+    "old": "12000059804185932",
+    "new": "12000059804185933",
+    "why": "M, 26 cm: the option of the row; the card still marks L (…932) as in_room"
+   },
+   {
+    "frame": "nordic-work-W0",
+    "step": "d-desk-tray",
+    "product": "desk-tray-cj-travertine-organic-tray-24",
+    "old": "CJYD2389790",
+    "new": "CJYD238979001AZ",
+    "why": "variant id instead of the parent id"
+   }
+  ],
+  "rows": [
+   {
+    "frame": "boho-girl K-girl",
+    "slot": "bedding",
+    "step": "d-bedding",
+    "product": "bedding-cj-muslin-cotton-duvet-dune",
+    "default": true,
+    "layer": "assets/renders/fb148-2026-12-25/boho-girl/layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-girl/shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/boho-girl/layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune--f14b.png",
+     "shadow": "assets/renders/fb148-2026-12-25/boho-girl/shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune--f14b.png"
+    },
+    "what_changed": "the loose pale patch over the right pillow is out",
+    "material": null,
+    "what_was_wrong": null,
+    "was": null,
+    "bbox_px": [
+     433,
+     864,
+     1636,
+     1478
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": null
+   },
+   {
+    "frame": "boho-kitchen D1",
+    "slot": "candle-holders",
+    "step": "d-candle-holders",
+    "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-kitchen/shadows/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v3.png",
+     "shadow": "assets/renders/fb148-2026-12-25/boho-kitchen/shadows/D1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v3.png"
+    },
+    "what_changed": "bronze from our own stills: ridged saucer and fluted socket, S handle with the curl of the SKU, metal highlights",
+    "material": "f150-scroll-chamberstick (body), f150-swan-level (handle)",
+    "what_was_wrong": "נראה כחימר חום מט ולא כמתכת: הברונזה, הברק והחריצים של הגביע נעלמו, ובגביע כתמים לבנים. נראה ב-×1. הזווית תוקנה. להניח את החומר מהצילום שלנו still-f150-swan-level",
+    "was": "fail",
+    "bbox_px": [
+     511,
+     849,
+     759,
+     924
+    ],
+    "edge_ok": false,
+    "rnd2_far_px": 0,
+    "sku": "12000060196401772"
+   },
+   {
+    "frame": "boho-kitchen D1",
+    "slot": "mug-set",
+    "step": "o2-mug-set",
+    "product": "mug-set-cj-speckled-stoneware-mug-raw-rim-set3",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-kitchen/shadows/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v3.png",
+     "shadow": "assets/renders/fb148-2026-12-25/boho-kitchen/shadows/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v3.png"
+    },
+    "what_changed": "body, rim, foot and handle from our own still of this SKU colour; cream handle with a brown edge, clear dots",
+    "material": "f150-square-mugs-white",
+    "what_was_wrong": "הידית כולה כתומה-חומה, נראה ב-×1, והגוף לבן חלק; במק\"ט הידית שמנת עם שפה חומה והגוף מנומר בבירור. הזווית תקינה",
+    "was": "fail",
+    "bbox_px": [
+     2521,
+     357,
+     2710,
+     418
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJJT143244902BY"
+   },
+   {
+    "frame": "boho-kitchen D1",
+    "slot": "utensil-crock",
+    "step": "d-utensil-crock",
+    "product": "desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819",
+    "default": true,
+    "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-kitchen/shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/boho-kitchen/shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png"
+    },
+    "what_changed": "the weave of the paid edit on a body of 8 x 10 cm seen at the height of the counter: the mouth is almost shut",
+    "material": "the paid edit of this row, boho-kitchen D1",
+    "what_was_wrong": null,
+    "was": null,
+    "bbox_px": [
+     1672,
+     698,
+     1708,
+     742
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "12000057861869086"
+   },
+   {
+    "frame": "boho-kitchen D2",
+    "slot": "mug-set",
+    "step": "o2-mug-set",
+    "product": "mug-set-cj-speckled-stoneware-mug-raw-rim-set3",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-kitchen/shadows/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v3.png",
+     "shadow": "assets/renders/fb148-2026-12-25/boho-kitchen/shadows/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v3.png"
+    },
+    "what_changed": "body, rim, foot and handle from our own still of this SKU colour; cream handle with a brown edge, clear dots",
+    "material": "f150-square-mugs-white",
+    "what_was_wrong": "הידית כולה כתומה-חומה, נראה ב-×1, והגוף לבן חלק; במק\"ט הידית שמנת עם שפה חומה והגוף מנומר בבירור. הזווית תקינה",
+    "was": "fail",
+    "bbox_px": [
+     1300,
+     435,
+     1473,
+     477
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJJT143244902BY"
+   },
+   {
+    "frame": "boho-kitchen D2",
+    "slot": "utensil-crock",
+    "step": "d-utensil-crock",
+    "product": "desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819",
+    "default": true,
+    "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D2/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-kitchen/shadows/D2/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D2/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/boho-kitchen/shadows/D2/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png"
+    },
+    "what_changed": "the weave of the paid edit on a body of 8 x 10 cm seen at the height of the counter: the mouth is almost shut",
+    "material": "the paid edit of this row, boho-kitchen D1",
+    "what_was_wrong": null,
+    "was": null,
+    "bbox_px": [
+     373,
+     713,
+     413,
+     758
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "12000057861869086"
+   },
+   {
+    "frame": "boho-master MB0",
+    "slot": "candle-holders",
+    "step": "d-candle-holders",
+    "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-master/shadows/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/boho-master/shadows/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v2.png"
+    },
+    "what_changed": "bronze from our own stills: ridged saucer and fluted socket, S handle with the curl of the SKU, metal highlights",
+    "material": "f150-scroll-chamberstick (body), f150-swan-level (handle)",
+    "what_was_wrong": "נראה כחימר חום מט ולא כמתכת: הברונזה, הברק והחריצים של הגביע נעלמו, ובגביע כתמים לבנים. נראה ב-×1. הזווית תוקנה. להניח את החומר מהצילום שלנו still-f150-swan-level",
+    "was": "fail",
+    "bbox_px": [
+     1940,
+     925,
+     2175,
+     989
+    ],
+    "edge_ok": false,
+    "rnd2_far_px": 0,
+    "sku": "12000060196401772"
+   },
+   {
+    "frame": "boho-master MB0",
+    "slot": "sill-vase",
+    "step": "d-sill-vase",
+    "product": "vase-cj-coarse-sand-white-tall",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB0/sill-vase/vase-cj-coarse-sand-white-tall--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-master/shadows/MB0/sill-vase/vase-cj-coarse-sand-white-tall--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB0/sill-vase/vase-cj-coarse-sand-white-tall.png",
+     "shadow": "assets/renders/fb148-2026-12-25/boho-master/shadows/MB0/sill-vase/vase-cj-coarse-sand-white-tall.png"
+    },
+    "what_changed": "mouth shut at the height of the horizon; the rest of the vase is unchanged",
+    "material": "the pixels of the published layer; the mouth shut at the height of the frame",
+    "what_was_wrong": null,
+    "was": null,
+    "bbox_px": [
+     174,
+     729,
+     286,
+     921
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJJT280712502BY"
+   },
+   {
+    "frame": "boho-master MB1",
+    "slot": "candle-holders",
+    "step": "d-candle-holders",
+    "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-master/shadows/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/boho-master/shadows/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v2.png"
+    },
+    "what_changed": "bronze from our own stills: ridged saucer and fluted socket, S handle with the curl of the SKU, metal highlights",
+    "material": "f150-scroll-chamberstick (body), f150-swan-level (handle)",
+    "what_was_wrong": "נראה כחימר חום מט ולא כמתכת: הברונזה, הברק והחריצים של הגביע נעלמו, ובגביע כתמים לבנים. נראה ב-×1. הזווית תוקנה. להניח את החומר מהצילום שלנו still-f150-swan-level",
+    "was": "fail",
+    "bbox_px": [
+     1804,
+     858,
+     1997,
+     918
+    ],
+    "edge_ok": false,
+    "rnd2_far_px": 0,
+    "sku": "12000060196401772"
+   },
+   {
+    "frame": "boho-master MB1",
+    "slot": "sill-vase",
+    "step": "d-sill-vase",
+    "product": "vase-cj-coarse-sand-white-tall",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB1/sill-vase/vase-cj-coarse-sand-white-tall--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-master/shadows/MB1/sill-vase/vase-cj-coarse-sand-white-tall--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB1/sill-vase/vase-cj-coarse-sand-white-tall--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/boho-master/shadows/MB1/sill-vase/vase-cj-coarse-sand-white-tall--v2.png"
+    },
+    "what_changed": "mouth shut at the height of the horizon; the rest of the vase is unchanged",
+    "material": "the pixels of the published layer; the mouth shut at the height of the frame",
+    "what_was_wrong": null,
+    "was": null,
+    "bbox_px": [
+     464,
+     655,
+     540,
+     784
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJJT280712502BY"
+   },
+   {
+    "frame": "boho-work W0",
+    "slot": "shelf-object",
+    "step": "o2-shelf-object",
+    "product": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/boho-work/layers/W0/shelf-object/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-work/shadows/W0/shelf-object/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/boho-work/layers/W0/shelf-object/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/boho-work/shadows/W0/shelf-object/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--v2.png"
+    },
+    "what_changed": "rounded wall on a small foot, tan rim, no paper corners",
+    "material": "f150-satin-bowl",
+    "what_was_wrong": "טרפז שטוח עם פינות חדות, נראה כמו גזיר נייר ב-×1; במוצר דופן מעוגלת ורגל קטנה. הבסיס יושב נכון",
+    "was": "fail",
+    "bbox_px": [
+     1707,
+     341,
+     1890,
+     411
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "12000057617920298"
+   },
+   {
+    "frame": "japandi-master MB1",
+    "slot": "trinket-dish",
+    "step": "d-trinket-dish",
+    "product": "trinket-dish-cj-organic-ceramic-tray-black",
+    "default": true,
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black--v2.png"
+    },
+    "what_changed": "cut again by hand from the paid edit: the pale blue wedge is out",
+    "material": "the paid edit of this row (t2), cut again by hand",
+    "what_was_wrong": "השכבה נושאת טריז תכלת מימין לצלוחית, שמכסה את השידה, ב-×2. הצלוחית והזווית תקינות",
+    "was": "fail",
+    "bbox_px": [
+     970,
+     820,
+     1049,
+     845
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJYD314160102BY"
+   },
+   {
+    "frame": "japandi-master MB1",
+    "slot": "trinket-dish",
+    "step": "o2-trinket-dish",
+    "product": "trinket-dish-cj-travertine-rough-edge-10x10",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10--v2.png"
+    },
+    "what_changed": "slab of 10 x 10 cm flat on the table with its edges along the table, contact shadow, darker stone",
+    "material": "the paid edit of this row",
+    "what_was_wrong": "הלוח מרחף: אין צל מגע והוא נשען חצי על המגש, והוא בהיר מכל מה שסביבו. נראה ב-×1–×2",
+    "was": "fail",
+    "bbox_px": [
+     994,
+     827,
+     1081,
+     842
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJYD227511501AZ"
+   },
+   {
+    "frame": "japandi-master MB1",
+    "slot": "trinket-dish",
+    "step": "o3-trinket-dish",
+    "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--v2.png"
+    },
+    "what_changed": "white glaze, beige raw rim, straight wall, small dots; stands on the table to the right of the tray",
+    "material": "f150-white-speck-dish",
+    "what_was_wrong": "צויר שמנת, והמק\"ט בשורה (…410) הוא קרמל; שמנת הוא 12000043383204411. גם הדופן נפתחת מדי, ובלי הנקודות",
+    "was": "fail",
+    "bbox_px": [
+     1022,
+     820,
+     1075,
+     840
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "12000043383204411"
+   },
+   {
+    "frame": "japandi-work W0",
+    "slot": "bookends",
+    "step": "d-bookends",
+    "product": "bookends-cj-black-walnut-l-bookend-pair",
+    "default": true,
+    "layer": "assets/renders/fb148-2026-12-25/japandi-work/layers/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-work/shadows/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/japandi-work/layers/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/japandi-work/shadows/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--v2.png"
+    },
+    "what_changed": "two boards of 10 x 15.3 cm as 3D blocks with the walnut of our own still, seen from under: no metal foot over the shelf, no white line; true size (they were about 30% too small)",
+    "material": "qa-walnut",
+    "what_was_wrong": "עדיין נראה מלמעלה: פלטות המתכת גלויות מעל גובה העין והפינות התחתונות יורדות לתוך חזית המדף, כמו בגרסה הקודמת. נראה ב-×1. גם פס לבן על הלוח הימני",
+    "was": "fail",
+    "bbox_px": [
+     1380,
+     306,
+     1490,
+     418
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJJT153259701AZ"
+   },
+   {
+    "frame": "japandi-work W0",
+    "slot": "shelf-object",
+    "step": "o2-shelf-object",
+    "product": "bowl-cj-glutinous-white-belly-bowl-21",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/japandi-work/layers/W0/shelf-object/bowl-cj-glutinous-white-belly-bowl-21--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-work/shadows/W0/shelf-object/bowl-cj-glutinous-white-belly-bowl-21--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/japandi-work/layers/W0/shelf-object/bowl-cj-glutinous-white-belly-bowl-21--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/japandi-work/shadows/W0/shelf-object/bowl-cj-glutinous-white-belly-bowl-21--v2.png"
+    },
+    "what_changed": "soft shade to the foot, tone of the room, no sharp light edge",
+    "material": "the paid edit of this row (outer wall)",
+    "what_was_wrong": "מאיר בלבן-כחלחל מול חדר חשוך, עם שוליים מחודדים: נראה כמו ענן נייר ולא כקערה, ב-×1",
+    "was": "fail",
+    "bbox_px": [
+     1626,
+     362,
+     1789,
+     418
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJYD2389779"
+   },
+   {
+    "frame": "japandi-work W0",
+    "slot": "shelf-boxes",
+    "step": "o2-shelf-boxes",
+    "product": "shelf-boxes-aliexpress-cream-lidded-box-30x20x14",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/japandi-work/layers/W0/shelf-boxes/shelf-boxes-aliexpress-cream-lidded-box-30x20x14--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-work/shadows/W0/shelf-boxes/shelf-boxes-aliexpress-cream-lidded-box-30x20x14--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/japandi-work/layers/W0/shelf-boxes/shelf-boxes-aliexpress-cream-lidded-box-30x20x14.png",
+     "shadow": "assets/renders/fb148-2026-12-25/japandi-work/shadows/W0/shelf-boxes/shelf-boxes-aliexpress-cream-lidded-box-30x20x14.png"
+    },
+    "what_changed": "not on the list: wall, corners of the old bookends and the foot of the default vase were baked into this layer and showed under bookends or vase 2; out, soft wall shadow",
+    "material": null,
+    "what_was_wrong": null,
+    "was": null,
+    "bbox_px": [
+     994,
+     286,
+     1257,
+     420
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "12000053139806365"
+   },
+   {
+    "frame": "mediterranean-girl K-girl",
+    "slot": "doll",
+    "step": "o2-doll",
+    "product": "doll-aliexpress-cotton-filled-waldorf-doll-512465",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-girl/layers/K-girl/doll/doll-aliexpress-cotton-filled-waldorf-doll-512465--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-girl/shadows/K-girl/doll/doll-aliexpress-cotton-filled-waldorf-doll-512465--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/mediterranean-girl/layers/K-girl/doll/doll-aliexpress-cotton-filled-waldorf-doll-512465.png",
+     "shadow": "assets/renders/fb148-2026-12-25/mediterranean-girl/shadows/K-girl/doll/doll-aliexpress-cotton-filled-waldorf-doll-512465.png"
+    },
+    "what_changed": "wall and the outline of the default bookend are out of the layer; one soft shadow",
+    "material": null,
+    "what_was_wrong": null,
+    "was": null,
+    "bbox_px": [
+     1894,
+     689,
+     2023,
+     909
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "12000049866060828"
+   },
+   {
+    "frame": "mediterranean-kitchen D1",
+    "slot": "mug-set",
+    "step": "o2-mug-set",
+    "product": "mug-set-cj-speckled-stoneware-mug-raw-rim-set3",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v3.png",
+     "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v3.png"
+    },
+    "what_changed": "body, rim, foot and handle from our own still of this SKU colour; the handle has the olive of the body, a thin brown edge",
+    "material": "f150-square-mug-green",
+    "what_was_wrong": "הידית בצבע אדום-חום שונה מהגוף, נראה ב-×1; במק\"ט הידית ירוק-זית כהה כמו הגוף, עם שפה חומה דקה. הגוף, הגודל והזווית תקינים",
+    "was": "fail",
+    "bbox_px": [
+     2514,
+     381,
+     2706,
+     438
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJJT143244903CX"
+   },
+   {
+    "frame": "mediterranean-kitchen D2",
+    "slot": "mug-set",
+    "step": "o2-mug-set",
+    "product": "mug-set-cj-speckled-stoneware-mug-raw-rim-set3",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v3.png",
+     "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v3.png"
+    },
+    "what_changed": "body, rim, foot and handle from our own still of this SKU colour; the handle has the olive of the body, a thin brown edge",
+    "material": "f150-square-mug-green",
+    "what_was_wrong": "הידית בצבע אדום-חום שונה מהגוף, נראה ב-×1; במק\"ט הידית ירוק-זית כהה כמו הגוף, עם שפה חומה דקה. הגוף, הגודל והזווית תקינים",
+    "was": "fail",
+    "bbox_px": [
+     1313,
+     508,
+     1476,
+     548
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJJT143244903CX"
+   },
+   {
+    "frame": "mediterranean-master MB0",
+    "slot": "candle-holders",
+    "step": "o3-candle-holders",
+    "product": "candle-holders-cj-ceramic-chamberstick-beige-pair",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--v2.png"
+    },
+    "what_changed": "speckled clay from the paid edit; deep saucer; the handle goes from the saucer up to the cup, as in the SKU",
+    "material": "the paid edit of this row, MB1",
+    "what_was_wrong": "נראה כפלסטיק כתום שטוח, בלי הנקודות ובלי עומק הצלוחית; במוצר הידית עולה מהצלוחית אל הבית. נראה ב-×1",
+    "was": "fail",
+    "bbox_px": [
+     1963,
+     967,
+     2168,
+     1005
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJJT141541304DW"
+   },
+   {
+    "frame": "mediterranean-master MB0",
+    "slot": "trinket-dish",
+    "step": "o3-trinket-dish",
+    "product": "trinket-dish-aliexpress-speckled-clay-rim-dish-9",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v3.png",
+     "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v3.png"
+    },
+    "what_changed": "white-grey glaze, dense dark dots, brown clay rim, straight wall",
+    "material": "f150-cream-dish, dots of the SKU",
+    "what_was_wrong": "אפור חלק עם שפה כתומה; המק\"ט לבן-אפור עם נקודות שחורות צפופות ושפה חומה. קריא ב-×2, והגרסה הקודמת כן הראתה נקודות",
+    "was": "fail",
+    "bbox_px": [
+     700,
+     959,
+     770,
+     989
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "12000041568292076"
+   },
+   {
+    "frame": "mediterranean-master MB1",
+    "slot": "candle-holders",
+    "step": "o3-candle-holders",
+    "product": "candle-holders-cj-ceramic-chamberstick-beige-pair",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair--v2.png"
+    },
+    "what_changed": "speckled clay from the paid edit; deep saucer; the handle goes from the saucer up to the cup, as in the SKU",
+    "material": "the paid edit of this row, MB1",
+    "what_was_wrong": "נראה כפלסטיק כתום שטוח, בלי הנקודות ובלי עומק הצלוחית; במוצר הידית עולה מהצלוחית אל הבית. נראה ב-×1",
+    "was": "fail",
+    "bbox_px": [
+     1778,
+     884,
+     1957,
+     931
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJJT141541304DW"
+   },
+   {
+    "frame": "mediterranean-master MB1",
+    "slot": "trinket-dish",
+    "step": "o3-trinket-dish",
+    "product": "trinket-dish-aliexpress-speckled-clay-rim-dish-9",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v3.png",
+     "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v3.png"
+    },
+    "what_changed": "white-grey glaze, dense dark dots, brown clay rim, straight wall",
+    "material": "f150-cream-dish, dots of the SKU",
+    "what_was_wrong": "אפור חלק עם שפה כתומה; המק\"ט לבן-אפור עם נקודות שחורות צפופות ושפה חומה. קריא ב-×2, והגרסה הקודמת כן הראתה נקודות",
+    "was": "fail",
+    "bbox_px": [
+     991,
+     815,
+     1051,
+     838
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "12000041568292076"
+   },
+   {
+    "frame": "mediterranean-work W0",
+    "slot": "candle-holder",
+    "step": "d-candle-holder",
+    "product": "candle-holder-aliexpress-retro-black-iron-taper-holder-943321",
+    "default": true,
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-work/layers/W0/candle-holder/candle-holder-aliexpress-retro-black-iron-taper-holder-943321--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-work/shadows/W0/candle-holder/candle-holder-aliexpress-retro-black-iron-taper-holder-943321--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/mediterranean-work/layers/W0/candle-holder/candle-holder-aliexpress-retro-black-iron-taper-holder-943321--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/mediterranean-work/shadows/W0/candle-holder/candle-holder-aliexpress-retro-black-iron-taper-holder-943321--v2.png"
+    },
+    "what_changed": "the M size, 26 cm: slim column, thin dish at the top, wide domed foot; black iron of our own still",
+    "material": "sku-taper",
+    "what_was_wrong": "גוש שחור מט: הפרטים והברק נעלמו, ובמוצר עמוד דק עם צלחית קטנה בקצה ולא חרוזים עבים. נראה ב-×1. גם מק\"ט של L על אפשרות M",
+    "was": "fail",
+    "bbox_px": [
+     1173,
+     225,
+     1236,
+     413
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "12000059804185933"
+   },
+   {
+    "frame": "mediterranean-work W0",
+    "slot": "shelf-boxes",
+    "step": "d-shelf-boxes",
+    "product": "shelf-boxes-aliexpress-wood-crate-29x20x13",
+    "default": true,
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-work/layers/W0/shelf-boxes/shelf-boxes-aliexpress-wood-crate-29x20x13--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-work/shadows/W0/shelf-boxes/shelf-boxes-aliexpress-wood-crate-29x20x13--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/mediterranean-work/layers/W0/shelf-boxes/shelf-boxes-aliexpress-wood-crate-29x20x13--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/mediterranean-work/shadows/W0/shelf-boxes/shelf-boxes-aliexpress-wood-crate-29x20x13--v2.png"
+    },
+    "what_changed": "3D crate 29 x 20.5 x 13: boards and corner posts of one wood on the front and on the side, posts joined to the boards",
+    "material": "sku-crate",
+    "what_was_wrong": "הדופן הימנית אפורה ומופרדת בקו אפור מהחזית הרוויה, ויתדות העמודים צפות מעל הקרש. נראה ב-×1–×2. הזווית תקינה",
+    "was": "fail",
+    "bbox_px": [
+     943,
+     326,
+     1156,
+     413
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "12000061049664284"
+   },
+   {
+    "frame": "modern-country-master MB0",
+    "slot": "candle-holders",
+    "step": "o2-candle-holders",
+    "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+    "default": true,
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v2.png"
+    },
+    "what_changed": "bronze from our own stills: ridged saucer and fluted socket, S handle with the curl of the SKU, metal highlights",
+    "material": "f150-scroll-chamberstick (body), f150-swan-level (handle)",
+    "what_was_wrong": "נראה כחימר חום מט ולא כמתכת: הברונזה, הברק והחריצים של הגביע נעלמו, ובגביע כתמים לבנים. נראה ב-×1. הזווית תוקנה. להניח את החומר מהצילום שלנו still-f150-swan-level",
+    "was": "fail",
+    "bbox_px": [
+     1901,
+     942,
+     2107,
+     1006
+    ],
+    "edge_ok": false,
+    "rnd2_far_px": 0,
+    "sku": "12000060196401772"
+   },
+   {
+    "frame": "modern-country-master MB0",
+    "slot": "shelf-vase-left",
+    "step": "o2-shelf-vase-left",
+    "product": "vase-cj-relief-milk-jug-large",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/shelf-vase-left/vase-cj-relief-milk-jug-large--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/shelf-vase-left/vase-cj-relief-milk-jug-large--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/shelf-vase-left/vase-cj-relief-milk-jug-large--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/shelf-vase-left/vase-cj-relief-milk-jug-large--v2.png"
+    },
+    "what_changed": "whole rim, scroll handle joined to the rim and the belly, foot on the edge of the shelf, no light rim",
+    "material": "f150-milk-jug-squat (body), sku-relief-jug (handle)",
+    "what_was_wrong": "השפה נחתכה ולכן ראש הידית תלוי באוויר, מנותק מהצוואר: הקנקן נראה שבור, ב-×1. גם הילה בהירה מימין לבטן",
+    "was": "fail",
+    "bbox_px": [
+     2244,
+     190,
+     2384,
+     336
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJJT276753701AZ"
+   },
+   {
+    "frame": "modern-country-master MB1",
+    "slot": "candle-holders",
+    "step": "o2-candle-holders",
+    "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+    "default": true,
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--v2.png"
+    },
+    "what_changed": "bronze from our own stills: ridged saucer and fluted socket, S handle with the curl of the SKU, metal highlights",
+    "material": "f150-scroll-chamberstick (body), f150-swan-level (handle)",
+    "what_was_wrong": "נראה כחימר חום מט ולא כמתכת: הברונזה, הברק והחריצים של הגביע נעלמו, ובגביע כתמים לבנים. נראה ב-×1. הזווית תוקנה. להניח את החומר מהצילום שלנו still-f150-swan-level",
+    "was": "fail",
+    "bbox_px": [
+     1728,
+     874,
+     1884,
+     932
+    ],
+    "edge_ok": false,
+    "rnd2_far_px": 0,
+    "sku": "12000060196401772"
+   },
+   {
+    "frame": "modern-country-master MB1",
+    "slot": "shelf-vase-left",
+    "step": "o2-shelf-vase-left",
+    "product": "vase-cj-relief-milk-jug-large",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/shelf-vase-left/vase-cj-relief-milk-jug-large--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/shelf-vase-left/vase-cj-relief-milk-jug-large--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/shelf-vase-left/vase-cj-relief-milk-jug-large--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/shelf-vase-left/vase-cj-relief-milk-jug-large--v2.png"
+    },
+    "what_changed": "whole rim, scroll handle joined to the rim and the belly, foot on the edge of the shelf, no light rim",
+    "material": "f150-milk-jug-squat (body), sku-relief-jug (handle)",
+    "what_was_wrong": "השפה נחתכה ולכן ראש הידית תלוי באוויר, מנותק מהצוואר: הקנקן נראה שבור, ב-×1. גם הילה בהירה מימין לבטן",
+    "was": "fail",
+    "bbox_px": [
+     2065,
+     121,
+     2204,
+     273
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJJT276753701AZ"
+   },
+   {
+    "frame": "modern-country-work W0",
+    "slot": "shelf-object",
+    "step": "o2-shelf-object",
+    "product": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-work/layers/W0/shelf-object/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-work/shadows/W0/shelf-object/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/modern-country-work/layers/W0/shelf-object/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/modern-country-work/shadows/W0/shelf-object/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--v2.png"
+    },
+    "what_changed": "rounded wall on a small foot, tan rim, no paper corners",
+    "material": "f150-satin-bowl",
+    "what_was_wrong": "טרפז שטוח עם פינות חדות, נראה כמו גזיר נייר ב-×1; במוצר דופן מעוגלת ורגל קטנה. הבסיס יושב נכון",
+    "was": "fail",
+    "bbox_px": [
+     1602,
+     351,
+     1780,
+     419
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "12000057617920298"
+   },
+   {
+    "frame": "modern-country-work W0",
+    "slot": "shelf-boxes",
+    "step": "o2-shelf-boxes",
+    "product": "shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair",
+    "default": true,
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-work/layers/W0/shelf-boxes/shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-work/shadows/W0/shelf-boxes/shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/modern-country-work/layers/W0/shelf-boxes/shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair.png",
+     "shadow": "assets/renders/fb148-2026-12-25/modern-country-work/shadows/W0/shelf-boxes/shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair.png"
+    },
+    "what_changed": "not on the list: wall and the rim of the old bowl were baked into this layer and showed over bowl 2; out, soft wall shadow",
+    "material": null,
+    "what_was_wrong": null,
+    "was": null,
+    "bbox_px": [
+     1086,
+     244,
+     1624,
+     434
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "12000039962837083"
+   },
+   {
+    "frame": "nordic-girl K-girl",
+    "slot": "pillowcase",
+    "step": "o2-pillowcase",
+    "product": "pillowcase-cj-washed-linen-envelope-pair-48x74-half-white",
+    "default": false,
+    "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--v2.png"
+    },
+    "what_changed": "the piece of headboard is out of the cloth layer; one shadow in the shadow layer, no pink streak",
+    "material": null,
+    "what_was_wrong": null,
+    "was": null,
+    "bbox_px": [
+     458,
+     739,
+     961,
+     1007
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJYD223749804DW"
+   },
+   {
+    "frame": "nordic-work W0",
+    "slot": "desk-tray",
+    "step": "d-desk-tray",
+    "product": "desk-tray-cj-travertine-organic-tray-24",
+    "default": true,
+    "layer": "assets/renders/fb148-2026-12-25/nordic-work/layers/W0/desk-tray/desk-tray-cj-travertine-organic-tray-24--fix15.png",
+    "shadow": "assets/renders/fb148-2026-12-25/nordic-work/shadows/W0/desk-tray/desk-tray-cj-travertine-organic-tray-24--fix15.png",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/nordic-work/layers/W0/desk-tray/desk-tray-cj-travertine-organic-tray-24--v2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/nordic-work/shadows/W0/desk-tray/desk-tray-cj-travertine-organic-tray-24--v2.png"
+    },
+    "what_changed": "thick rounded rim, sunk floor, pink-beige travertine, 24 x 17 x 1.8 cm",
+    "material": "f150-travertine-disc",
+    "what_was_wrong": "נראה כמו פרוסת שעם דקה: שפה תחתונה סדוקה וקצה שמאלי שבור, ב-×2; במוצר שפה עבה ומעוגלת וגוון בז'-ורדרד. בשורה רשום מספר האב; המק\"ט CJYD238979001AZ",
+    "was": "fail",
+    "bbox_px": [
+     1063,
+     890,
+     1172,
+     906
+    ],
+    "edge_ok": true,
+    "rnd2_far_px": 0,
+    "sku": "CJYD238979001AZ"
+   }
+  ]
+ }
+}
