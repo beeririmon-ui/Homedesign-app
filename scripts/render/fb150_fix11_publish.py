@@ -1,4 +1,4 @@
-"""fb150_fix11_publish.py [write] ($0): the fixes of fb150_fix11.py into the repo: new --v<n> files, and only the changed rows in the manifests of the
+"""fb150_fix11_publish.py [b] [write] ($0): the fixes of fb150_fix11.py into the repo: new --v<n> files, and only the changed rows in the manifests of the
 mediterranean kitchen and master; the SKU corrections (only ids and prices that the stored cards hold); status/fb150-fix11-2026-12-29.json. No file is written over."""
 import datetime as dt
 import glob
@@ -13,6 +13,8 @@ import fb150_fix11_lib as A
 from fb150_fix11_lib import H, K1, K2, M0, M1, REPO, ROOT, SC, WD
 
 GO = 'write' in sys.argv
+B = 'b' in sys.argv          # the second round (fb150_fix11b.py), on docs/qa/fb150-round11-fix
+RND = 'QA round 11, second code round' if B else 'QA round 11'
 RUN = 'table-runner-aliexpress-french-linen-stonewash-40x140'
 LONG = 'the runner hangs over both ends of a 160 cm table (about 220 cm): the sold variant is now the long one'
 WRONG = 'the recorded id was of another colour'
@@ -32,7 +34,7 @@ for n_ in (M0, M1):
     DATA.update({(n_, 'd-cushions'): (OLI, {'color': 'olive green'}, WRONG + ' (pea-green)'), (n_, 'o2-cushions'): (RED, {'color': 'rust red'}, WRONG + ' (pea-green)'),
                  (n_, 'd-pillowcases'): ('CJYD223749802BY', {'color': 'Caramel'}, WRONG), (n_, 'o2-pillowcases'): ('12000048653852398', {'color': 'rust red'}, WRONG + ' (linen)'),
                  (n_, 'o3-trinket-dish'): ('12000041568292076', {'style': 'e'}, 'recorded as "b, orange"; the id and the drawing are style e, speckled grey white')})
-QA = {(r['room'], r['frame'], r['step']): r for r in json.load(open(os.path.join(REPO, 'docs/qa/fb150-round11-2026-12-29.json')))['rows']}
+QA = {(r['room'], r['frame'], r['step']): r for r in json.load(open(os.path.join(REPO, 'docs/qa/fb150-round11-fix-2026-12-29.json' if B else 'docs/qa/fb150-round11-2026-12-29.json')))['rows']}
 out = []
 
 
@@ -50,7 +52,7 @@ for n in [a for a in sys.argv[1:] if a in (K1, K2, M0, M1)] or (K1, K2, M0, M1):
     mp = os.path.join(root, f'manifest-wheels-fb148-{fr}.json')
     m = json.load(open(mp))
     ch = {}
-    for sid in sorted(set(os.listdir(f'{SC}/out/{n}')) | {s for a, s in DATA if a == n}):
+    for sid in sorted(set(os.listdir(f'{SC}/out/{n}') if os.path.isdir(f'{SC}/out/{n}') else []) | {s for a, s in DATA if a == n and not B}):
         rows = [r for r in m['layers'] + [r for w in m['wheels'].values() for r in w] if r.get('step') == sid]
         if not rows:
             raise SystemExit('no row ' + sid)
@@ -76,9 +78,9 @@ for n in [a for a in sys.argv[1:] if a in (K1, K2, M0, M1)] or (K1, K2, M0, M1):
             for r in rows:
                 r.update({k: q for k, (_, q) in new.items()})
                 r.update({k: cj[k] for k in ('alpha_px', 'alpha_255_px', 'shadow_px', 'bbox_px', 'edge_gates')})
-                r['fix'] = dict(round='QA round 11', by='scripts/render/fb150_fix11.py', what=cj['fix'], previous={k: a for k, (a, _) in new.items()})
+                r['fix'] = dict(round=RND, by='scripts/render/fb150_fix11b.py' if B else 'scripts/render/fb150_fix11.py', what=cj['fix'], previous={k: a for k, (a, _) in new.items()})
             rec.update(what_changed=cj['fix'], edge_gate_ok=cj['edge_gates']['ok'], previous={k: a for k, (a, _) in new.items()}, **{k: f'{ROOT}/{room}/{q}' for k, (_, q) in new.items()})
-        if (n, sid) in DATA:
+        if (n, sid) in DATA and not B:
             i, op, why = DATA[(n, sid)]
             s = card_sku(rows[0]['card'], i)
             was = dict(sku=rows[0].get('sku'), option=rows[0].get('option'))
@@ -102,6 +104,13 @@ for n in [a for a in sys.argv[1:] if a in (K1, K2, M0, M1)] or (K1, K2, M0, M1):
             m.setdefault('dropped', []).append(dict(old[0], default=False, why='QA round 11: not the shade of the product (closed lattice, a broken patch); option 2 took its place'))
             ch['o2-dining-pendant'] = dict(room=room, frame=fr, slot='dining-pendant', step='o2-dining-pendant', option=None, product=nw['product'], layer=f"{ROOT}/{room}/{nw['layer']}", shadow=f"{ROOT}/{room}/{nw['shadow']}",
                                            light=f"{ROOT}/{room}/{nw['light']}", previous=dict(default='d-dining-pendant (dropped)'), what_changed='the allowed option 2 is the default now, no px changed; the old default is dropped', edge_gate_ok=True)
+    if B and rm == 'master':
+        w = m['wheels']['bedding']
+        for r in [r for r in w if r['step'] == 'o3-bedding']:
+            w.remove(r)
+            m.setdefault('dropped', []).append(dict(r, why='QA round 11-fix: cannot be told from the default (the same folds, nearly the same tone)'))
+            ch['o3-bedding'] = dict(room=room, frame=fr, slot='bedding', step='o3-bedding', option=r.get('option'), product=r['product'], dropped=True, previous=dict(layer=r['layer'], shadow=r['shadow']),
+                                    what_changed='moved to dropped; the files stay')
     # the room from the files of the manifest; RND2 of every option again
     A._m[n] = dict(m, dir=root, steps={r['step']: r for w in m['wheels'].values() for r in w})
     m2 = A._m[n]
@@ -126,7 +135,7 @@ for n in [a for a in sys.argv[1:] if a in (K1, K2, M0, M1)] or (K1, K2, M0, M1):
             if r['step'] in ch:
                 ch[r['step']]['rnd2_outside_px'] = r['rnd2']['changed_outside']
     m['updated'] = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
-    m['status'] = 'waits on QA (QA round 11 fixes); HD_PUBLIC=0 only'
+    m['status'] = f'waits on QA ({RND} fixes); HD_PUBLIC=0 only'
     if GO:
         v = 2
         while os.path.exists(q := os.path.join(root, f'defaults-{fr}--v{v}.webp')):

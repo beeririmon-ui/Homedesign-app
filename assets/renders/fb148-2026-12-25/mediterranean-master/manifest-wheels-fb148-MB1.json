@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/master/plate-mediterranean-master-MB1.jpg",
  "created": "2026-12-29T16:25:07+00:00",
- "status": "waits on QA (QA round 11 fixes); HD_PUBLIC=0 only",
+ "status": "waits on QA (QA round 11, second code round fixes); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
  "layers": [
@@ -811,12 +811,12 @@
    "run_list_id": "RL-mediterranean-master-MB1-d-bedding",
    "step": "d-bedding",
    "sku": "CJCS2783876",
-   "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png",
-   "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png",
+   "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set--v3.png",
+   "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set--v3.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.989,
-     "rough": 0.491,
+     "soft": 0.99,
+     "rough": 0.495,
      "ok": true
     },
     "shadow": {
@@ -827,9 +827,9 @@
     },
     "ok": true
    },
-   "alpha_px": 448016,
-   "alpha_255_px": 429678,
-   "shadow_px": 94513,
+   "alpha_px": 448813,
+   "alpha_255_px": 429992,
+   "shadow_px": 94147,
    "bbox_px": [
     273,
     839,
@@ -859,12 +859,12 @@
    "shadow_z": 139,
    "default": true,
    "fix": {
-    "round": "QA round 11",
-    "by": "scripts/render/fb150_fix11.py",
-    "what": "cut to the duvet only: pieces of the curtain, of the sill jar, of the pillows and of the floor are out of the layer; one clean edge beside the nightstand",
+    "round": "QA round 11, second code round",
+    "by": "scripts/render/fb150_fix11b.py",
+    "what": "the sliver of the blue mattress at the far left is closed with the wall of the return behind the duvet",
     "previous": {
-     "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
-     "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png"
+     "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png"
     }
    }
   },
@@ -2782,12 +2782,12 @@
     "run_list_id": "RL-mediterranean-master-MB1-d-bedding",
     "step": "d-bedding",
     "sku": "CJCS2783876",
-    "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png",
-    "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png",
+    "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set--v3.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set--v3.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.989,
-      "rough": 0.491,
+      "soft": 0.99,
+      "rough": 0.495,
       "ok": true
      },
      "shadow": {
@@ -2798,9 +2798,9 @@
      },
      "ok": true
     },
-    "alpha_px": 448016,
-    "alpha_255_px": 429678,
-    "shadow_px": 94513,
+    "alpha_px": 448813,
+    "alpha_255_px": 429992,
+    "shadow_px": 94147,
     "bbox_px": [
      273,
      839,
@@ -2830,12 +2830,12 @@
     "shadow_z": 139,
     "default": true,
     "fix": {
-     "round": "QA round 11",
-     "by": "scripts/render/fb150_fix11.py",
-     "what": "cut to the duvet only: pieces of the curtain, of the sill jar, of the pillows and of the floor are out of the layer; one clean edge beside the nightstand",
+     "round": "QA round 11, second code round",
+     "by": "scripts/render/fb150_fix11b.py",
+     "what": "the sliver of the blue mattress at the far left is closed with the wall of the return behind the duvet",
      "previous": {
-      "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
-      "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png"
+      "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png",
+      "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png"
      }
     }
    },
@@ -2902,72 +2902,6 @@
      "previous": {
       "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
       "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png"
-     }
-    }
-   },
-   {
-    "slot": "bedding",
-    "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
-    "card": "data/products/master/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.json",
-    "option": null,
-    "run_list_id": "RL-mediterranean-master-MB1-o3-bedding",
-    "step": "o3-bedding",
-    "sku": "CJYD2199788",
-    "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
-    "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
-    "edge_gates": {
-     "jag": {
-      "soft": 0.993,
-      "rough": 0.542,
-      "ok": true
-     },
-     "shadow": {
-      "cut": 0,
-      "torn": 0,
-      "note": false,
-      "ok": true
-     },
-     "ok": true
-    },
-    "alpha_px": 447219,
-    "alpha_255_px": 426774,
-    "shadow_px": 96566,
-    "bbox_px": [
-     270,
-     835,
-     1702,
-     1424
-    ],
-    "registration": {
-     "method": "sift-affine",
-     "inliers": 352,
-     "median_residual_px": 0.898,
-     "unchanged_share": 0.7588,
-     "affine": [
-      [
-       0.99955,
-       -0.00081,
-       0.21658
-      ],
-      [
-       2e-05,
-       0.99081,
-       5.79431
-      ]
-     ]
-    },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-o3-bedding.json",
-    "rnd2": {
-     "changed_outside": 0
-    },
-    "default": false,
-    "fix": {
-     "round": "QA round 11",
-     "by": "scripts/render/fb150_fix11.py",
-     "what": "one whole cover: the holes of the default throw and cushion are filled with its own cloth and folds; pieces of the curtain, of the sill jar, of the pillows and of the floor are out of the layer; one clean edge beside the nightstand",
-     "previous": {
-      "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
-      "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png"
      }
     }
    }
@@ -3298,7 +3232,7 @@
     "run_list_id": "RL-mediterranean-master-MB1-o3-throw",
     "step": "o3-throw",
     "sku": "12000058941431810",
-    "layer": "layers/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353--v2.png",
+    "layer": "layers/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353--v3.png",
     "shadow": "shadows/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353--v2.png",
     "edge_gates": {
      "jag": {
@@ -3347,12 +3281,11 @@
     },
     "default": false,
     "fix": {
-     "round": "QA round 11",
-     "by": "scripts/render/fb150_fix11.py",
-     "what": "the torn white spots in the sun are blue cloth again; cut to the blanket only, no pieces of the duvet, the nightstand or the frame",
+     "round": "QA round 11, second code round",
+     "by": "scripts/render/fb150_fix11b.py",
+     "what": "the torn pale marks near the corner are blue cloth in the shade, with its own weave",
      "previous": {
-      "layer": "layers/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353.png",
-      "shadow": "shadows/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353.png"
+      "layer": "layers/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353--v2.png"
      }
     }
    }
@@ -3436,5 +3369,74 @@
    "why": "RL-mediterranean-master-MB1-o3-nightstand-tray needs --approval FB150"
   }
  ],
- "updated": "2026-12-29T18:16:24+00:00"
+ "updated": "2026-12-29T18:43:23+00:00",
+ "dropped": [
+  {
+   "slot": "bedding",
+   "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+   "card": "data/products/master/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.json",
+   "option": null,
+   "run_list_id": "RL-mediterranean-master-MB1-o3-bedding",
+   "step": "o3-bedding",
+   "sku": "CJYD2199788",
+   "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
+   "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 0.993,
+     "rough": 0.542,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 447219,
+   "alpha_255_px": 426774,
+   "shadow_px": 96566,
+   "bbox_px": [
+    270,
+    835,
+    1702,
+    1424
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 352,
+    "median_residual_px": 0.898,
+    "unchanged_share": 0.7588,
+    "affine": [
+     [
+      0.99955,
+      -0.00081,
+      0.21658
+     ],
+     [
+      2e-05,
+      0.99081,
+      5.79431
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-o3-bedding.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "default": false,
+   "fix": {
+    "round": "QA round 11",
+    "by": "scripts/render/fb150_fix11.py",
+    "what": "one whole cover: the holes of the default throw and cushion are filled with its own cloth and folds; pieces of the curtain, of the sill jar, of the pillows and of the floor are out of the layer; one clean edge beside the nightstand",
+    "previous": {
+     "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png"
+    }
+   },
+   "why": "QA round 11-fix: cannot be told from the default (the same folds, nearly the same tone)"
+  }
+ ]
 }

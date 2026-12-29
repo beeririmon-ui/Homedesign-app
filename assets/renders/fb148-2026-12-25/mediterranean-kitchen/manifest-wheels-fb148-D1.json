@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/kitchen/plate-mediterranean-kitchen-D1.jpg",
  "created": "2026-12-29T15:51:21+00:00",
- "status": "waits on QA (QA round 11 fixes); HD_PUBLIC=0 only",
+ "status": "waits on QA (QA round 11, second code round fixes); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
  "layers": [
@@ -2304,12 +2304,12 @@
     "run_list_id": "RL-mediterranean-kitchen-D1-o3-table-runner",
     "step": "o3-table-runner",
     "sku": "CJYD242507906FU",
-    "layer": "layers/D1/table-runner/table-runner-cj-linen-look-sage-fringe--v2.png",
-    "shadow": "shadows/D1/table-runner/table-runner-cj-linen-look-sage-fringe--v2.png",
+    "layer": "layers/D1/table-runner/table-runner-cj-linen-look-sage-fringe--v3.png",
+    "shadow": "shadows/D1/table-runner/table-runner-cj-linen-look-sage-fringe--v3.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.986,
-      "rough": 0.664,
+      "soft": 0.978,
+      "rough": 0.628,
       "ok": true
      },
      "shadow": {
@@ -2320,9 +2320,9 @@
      },
      "ok": true
     },
-    "alpha_px": 110717,
-    "alpha_255_px": 92230,
-    "shadow_px": 129481,
+    "alpha_px": 111180,
+    "alpha_255_px": 93102,
+    "shadow_px": 130192,
     "bbox_px": [
      235,
      843,
@@ -2353,12 +2353,12 @@
     },
     "default": false,
     "fix": {
-     "round": "QA round 11",
-     "by": "scripts/render/fb150_fix11.py",
-     "what": "the default candle holders and the edge of the default vase are out of the cloth; cut to the runner and its tassels only",
+     "round": "QA round 11, second code round",
+     "by": "scripts/render/fb150_fix11b.py",
+     "what": "the tassels of the far end are whole and hang from the hem again",
      "previous": {
-      "layer": "layers/D1/table-runner/table-runner-cj-linen-look-sage-fringe.png",
-      "shadow": "shadows/D1/table-runner/table-runner-cj-linen-look-sage-fringe.png"
+      "layer": "layers/D1/table-runner/table-runner-cj-linen-look-sage-fringe--v2.png",
+      "shadow": "shadows/D1/table-runner/table-runner-cj-linen-look-sage-fringe--v2.png"
      }
     },
     "sku_fix": {
@@ -3185,5 +3185,5 @@
    "why": "QA round 11: not the shade of the product (closed lattice, a broken patch); option 2 took its place"
   }
  ],
- "updated": "2026-12-29T18:11:13+00:00"
+ "updated": "2026-12-29T18:40:29+00:00"
 }
