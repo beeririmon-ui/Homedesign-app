@@ -753,19 +753,21 @@
   },
   {
    "slot": "dining-pendant",
-   "product": "dining-pendant-cj-wild-grass-shade-40",
-   "card": "data/products/dining/dining-pendant/dining-pendant-cj-wild-grass-shade-40.json",
+   "product": "dining-pendant-cj-woven-straw-dome-50",
+   "card": "data/products/dining/dining-pendant/dining-pendant-cj-woven-straw-dome-50.json",
    "option": null,
-   "run_list_id": "RL-mediterranean-kitchen-D1-o2-dining-pendant",
-   "step": "o2-dining-pendant",
-   "sku": "CJYD219411301AZ",
-   "layer": "layers/D1/dining-pendant/dining-pendant-cj-wild-grass-shade-40.png",
-   "shadow": "shadows/D1/dining-pendant/dining-pendant-cj-wild-grass-shade-40.png",
-   "light": "light/D1/dining-pendant/dining-pendant-cj-wild-grass-shade-40.png",
+   "run_list_id": "RL-mediterranean-kitchen-D1-d-dining-pendant",
+   "step": "d-dining-pendant",
+   "sku": "CJYD315620823WD",
+   "substitution": "default by the designer ruling (data/leads/fb150-design-rulings-2026-12-29.md)",
+   "first_choice": "pendant-aliexpress-dense-woven-rattan-dome-pendant",
+   "layer": "layers/D1/dining-pendant/dining-pendant-cj-woven-straw-dome-50.png",
+   "shadow": "shadows/D1/dining-pendant/dining-pendant-cj-woven-straw-dome-50.png",
+   "light": "light/D1/dining-pendant/dining-pendant-cj-woven-straw-dome-50.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.246,
+     "soft": 0.626,
+     "rough": 0.223,
      "ok": true
     },
     "shadow": {
@@ -776,38 +778,23 @@
     },
     "ok": true
    },
-   "alpha_px": 72725,
-   "alpha_255_px": 65138,
+   "alpha_px": 46643,
+   "alpha_255_px": 44062,
    "shadow_px": 0,
    "bbox_px": [
-    727,
+    718,
     0,
-    1048,
-    523
+    1066,
+    512
    ],
-   "registration": {
-    "method": "sift-affine",
-    "inliers": 335,
-    "median_residual_px": 0.678,
-    "unchanged_share": 0.7409,
-    "affine": [
-     [
-      0.99998,
-      -0.00024,
-      0.06066
-     ],
-     [
-      0.00011,
-      0.99268,
-      3.64382
-     ]
-    ]
-   },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D1-o2-dining-pendant.json",
    "default": true,
    "z": 130,
    "shadow_z": 129,
-   "role_fix": "QA round 11: the allowed option 2 is the default now"
+   "fix": {
+    "round": "QA round 11",
+    "by": "scripts/render/fb150_stillplace.py",
+    "what": "our own studio still, checked against the SKU photo, set in code at 50 cm; no paid room edit"
+   }
   },
   {
    "slot": "cutting-boards",
@@ -2888,6 +2875,51 @@
   "dining-pendant": [
    {
     "slot": "dining-pendant",
+    "product": "dining-pendant-cj-woven-straw-dome-50",
+    "card": "data/products/dining/dining-pendant/dining-pendant-cj-woven-straw-dome-50.json",
+    "option": null,
+    "run_list_id": "RL-mediterranean-kitchen-D1-d-dining-pendant",
+    "step": "d-dining-pendant",
+    "sku": "CJYD315620823WD",
+    "substitution": "default by the designer ruling (data/leads/fb150-design-rulings-2026-12-29.md)",
+    "first_choice": "pendant-aliexpress-dense-woven-rattan-dome-pendant",
+    "layer": "layers/D1/dining-pendant/dining-pendant-cj-woven-straw-dome-50.png",
+    "shadow": "shadows/D1/dining-pendant/dining-pendant-cj-woven-straw-dome-50.png",
+    "light": "light/D1/dining-pendant/dining-pendant-cj-woven-straw-dome-50.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.626,
+      "rough": 0.223,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 46643,
+    "alpha_255_px": 44062,
+    "shadow_px": 0,
+    "bbox_px": [
+     718,
+     0,
+     1066,
+     512
+    ],
+    "default": true,
+    "z": 130,
+    "shadow_z": 129,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_stillplace.py",
+     "what": "our own studio still, checked against the SKU photo, set in code at 50 cm; no paid room edit"
+    }
+   },
+   {
+    "slot": "dining-pendant",
     "product": "dining-pendant-cj-wild-grass-shade-40",
     "card": "data/products/dining/dining-pendant/dining-pendant-cj-wild-grass-shade-40.json",
     "option": null,
@@ -2939,10 +2971,8 @@
      ]
     },
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D1-o2-dining-pendant.json",
-    "default": true,
-    "z": 130,
-    "shadow_z": 129,
-    "role_fix": "QA round 11: the allowed option 2 is the default now"
+    "default": false,
+    "role_fix": "option 2 again: the designer ruling of 2026-12-29"
    }
   ],
   "cutting-boards": [

@@ -1,0 +1,60 @@
+{
+ "id": "FB148-boho-kitchen-D1-o3-table-runner",
+ "run_list_id": "RL-boho-kitchen-D1-o3-table-runner",
+ "take": 1,
+ "style": "boho",
+ "room": "kitchen",
+ "frame": "D1",
+ "kind": "option",
+ "slot": "table-runner",
+ "product": "table-runner-aliexpress-french-linen-stonewash-40x140",
+ "option": {
+  "color": "caramel"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the table runner in 100% linen (its card tone) with one table runner in 100% linen (caramel) from image 2: 40 x 140 cm (a flat textile), 100% linen, caramel, #B07A44. Same spot and same height as the table runner in 100% linen, true to its card size: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the dining table; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the dining table, the dining chairs, the dining bench, the kitchen run) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the dining table continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/boho-kitchen-D1/o3-table-runner/crop.png",
+   "sha256": "90b34d36aafaf7ab3d444990f1662f78d379375887f8d7facabc40e2bbbac0f2"
+  },
+  {
+   "path": "assets/renders/wheel-studio/warm-modern/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+   "sha256": "8e53c6672bb63a9415a9e37fff6eb98c90bd5d94ee54a0648060c2cbe3be5dd0"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-table-runner",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 395,
+  "median_residual_px": 0.849,
+  "unchanged_share": 0.7232,
+  "affine": [
+   [
+    0.99913,
+    -0.00081,
+    1.0181
+   ],
+   [
+    -0.00016,
+    0.99066,
+    6.59543
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/boho-kitchen-D1/o3-table-runner/raw.jpg"
+}

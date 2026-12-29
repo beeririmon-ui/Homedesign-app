@@ -1,0 +1,58 @@
+{
+ "id": "FB148-boho-kitchen-D2-o3-bowl-t2",
+ "run_list_id": "RL-boho-kitchen-D2-o3-bowl",
+ "take": 2,
+ "style": "boho",
+ "room": "kitchen",
+ "frame": "D2",
+ "kind": "option",
+ "slot": "bowl",
+ "product": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the product that is in that spot now, all of its pieces, with this product from image 2: one serving bowl, 23 cm across and 7.5 cm tall, empty: a wide open shape, sides that run out in a soft straight slope from a small foot of 10 cm to a thin, gently wavy organic rim. SMOOTH satin glaze in warm cream beige, with a thin golden brown line on the lip. No ribs, no throwing rings, no grooves, not yellow (main colour #CDBBA2). It is not a smooth plain bowl. Same spot as the old one, true to its card size: not larger and not smaller. It is sold empty and shown empty: nothing inside it or on it (no towels, toys, teddy, ball, blanket, books, plants or props). Lit by the room's own light, with a soft contact shadow on the counter right of the hob; the shadow falls away from the window light, the same way as the shadows already in image 1. The fixed furniture (the dining table, the dining chairs, the dining bench, the kitchen run) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the counter right of the hob continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp, and nothing inside the bowl. Everything else in image 1 stays exactly the same.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/boho-kitchen-D2/o3-bowl/crop.png",
+   "sha256": "a0642b1df5a8c24c56f758806b080a8283889dfae0037a22d2c73753b6adbe55"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-satin-bowl.png",
+   "sha256": "f57dc617c52dab99991f9a9e6cbad551d97f13c5d713140740e3503efc5c96a4"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-bowl",
+ "crop_px": [
+  1004,
+  485,
+  1904,
+  991
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 370,
+  "median_residual_px": 0.335,
+  "unchanged_share": 0.9153,
+  "affine": [
+   [
+    1.00015,
+    0.00024,
+    -0.12859
+   ],
+   [
+    2e-05,
+    0.99185,
+    2.05586
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/boho-kitchen-D2/o3-bowl/raw.jpg"
+}

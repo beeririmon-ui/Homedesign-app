@@ -256,11 +256,23 @@ def cut(c, sid):
         nb = np.isin(l_, [q for q in range(1, n_) if t_[q, 4] >= 120])
         m[cv2.dilate(nb.astype(np.uint8), K(5)) > 0] = 0
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, K(3))
+    if o.get('no_green') is not None:      # a green neighbour under a warm cloth: its px at the rim are not the product
+        gn_ = cv2.morphologyEx((W.lab(cv2.GaussianBlur(E, (0, 0), 1.0))[..., 1] < o['no_green']).astype(np.uint8), cv2.MORPH_OPEN, K(3))
+        m[cv2.dilate(gn_, K(3)) > 0] = 0
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, K(5))
     if o.get('as_default') and st['kind'] != 'default':      # a cover or a pillow in the same place: the silhouette of the default (a hand-checked one) holds, where the edit has the piece too
         d0_ = next(k for k in W.order(c) if c['steps'][k]['slot'] == st['slot'])
         q_ = (W.lay(c, d0_)[0][..., 3] > 127).astype(np.uint8)
         g_ = int(o['as_default'])
         m = (q_ | (m & cv2.dilate(q_, K(2 * g_ + 1)))).astype(np.uint8) if g_ > 1 else q_
+    if o.get('no_wall'):       # [b, x0, y0, x1, y1]: the cool wall that the shared silhouette takes in where this cloth lies a little lower: b under this in the box
+        bv_, x0_, y0_, x1_, y1_ = o['no_wall']
+        wl_ = (cv2.cvtColor(cv2.GaussianBlur(E, (0, 0), 1.0).astype(np.float32) / 255, cv2.COLOR_BGR2LAB)[..., 2] < bv_) & boxmask((H, Wd), [[x0_, y0_, x1_, y1_]])
+        m[cv2.dilate(cv2.morphologyEx(wl_.astype(np.uint8), cv2.MORPH_OPEN, K(3)), K(3)) > 0] = 0
+    if o.get('no_red') is not None:        # what is still the red neighbour of the edit at the rim
+        rd_ = (W.lab(cv2.GaussianBlur(E, (0, 0), 1.0))[..., 1] > o['no_red']).astype(np.uint8)
+        rd_[int(o.get('no_red_y', H)):] = 0
+        m[cv2.dilate(cv2.morphologyEx(rd_, cv2.MORPH_OPEN, K(2)), K(3)) > 0] = 0
     # a silhouette without pixel stairs, one px wider than the diff, then a soft edge with the edit's own pixels
     sm = (cv2.GaussianBlur(m.astype(np.float32), (0, 0), o.get('smooth', 2.0)) > 0.5).astype(np.uint8)
     if o.get('erode'):         # a piece that moves must not carry a rim of its old wall
@@ -272,7 +284,10 @@ def cut(c, sid):
     for sl_ in o.get('yield', []):       # a layer that lies on this one in the room but below it in the stack (pillows on a spread)
         for k in W.order(c):
             if c['steps'][k]['slot'] == sl_ and os.path.exists(os.path.join(W.sdir(c, k), 'layer.png')):
-                a = a * (1 - W.lay(c, k)[0][..., 3].astype(np.float32) / 255)
+                y_ = W.lay(c, k)[0][..., 3]
+                if o.get('yield_in'):        # it goes a little way under that layer, so no gap opens when another option lies there
+                    y_ = cv2.erode(y_, K(2 * int(o['yield_in']) + 1))
+                a = a * (1 - y_.astype(np.float32) / 255)
     a[a < 0.02] = 0
     # the shadow: darkening only, near the product
     Y = lambda im: cv2.GaussianBlur((0.299 * im[..., 2] + 0.587 * im[..., 1] + 0.114 * im[..., 0]).astype(np.float32), (0, 0), 1.2) + 1  # noqa: E731
@@ -332,6 +347,37 @@ def cut(c, sid):
         lo_ = lambda i: cv2.GaussianBlur(i, (0, 0), 7)  # noqa: E731
         e_ = E.astype(np.float32)
         E = np.clip(e_ * (1 - w_) + (lo_(e_) + src - lo_(src)) * w_ + .5, 0, 255).astype(np.uint8)
+    for t_ in o.get('from_default', []):     # [poly, ...]: where a neighbour stood before the product in the edit: the default's own clean px, in this option's colour
+        d0_ = next(k for k in W.order(c) if c['steps'][k]['slot'] == st['slot'])
+        q = np.zeros((H, Wd), np.uint8)
+        cv2.fillPoly(q, [np.array(t_, np.int32)], 1)
+        DL = W.lay(c, d0_)[0]
+        ok_ = (DL[..., 3] > 240) & (q == 0) & (a > .9)
+        r_ = np.median(E[ok_], 0) / np.maximum(np.median(DL[ok_][:, :3], 0), 1)
+        w_ = (cv2.GaussianBlur(q.astype(np.float32), (0, 0), 2) * (DL[..., 3] > 200))[..., None]
+        E = np.clip(E * (1 - w_) + DL[..., :3].astype(np.float32) * r_ * w_ + .5, 0, 255).astype(np.uint8)
+    for t_ in o.get('drape', []):            # [poly, dx, dy]: cloth hidden by a neighbour in the edit: the light and folds of the default layer (low tone), this cloth's own weave (from dx, dy) and its own colour
+        d0_ = next(k for k in W.order(c) if c['steps'][k]['slot'] == st['slot'])
+        q = np.zeros((H, Wd), np.uint8)
+        cv2.fillPoly(q, [np.array(t_[0], np.int32)], 1)
+        DL = W.lay(c, d0_)[0].astype(np.float32)
+        da_ = cv2.erode((DL[..., 3] > 200).astype(np.uint8), K(15)).astype(np.float32)[..., None]        # without the dark rim px of the default's edge
+        lf_ = cv2.GaussianBlur(DL[..., :3] * da_, (0, 0), 9) / np.maximum(cv2.GaussianBlur(da_, (0, 0), 9), 1e-3)[..., None]
+        near = (cv2.dilate(q, K(121)) > 0) & (cv2.dilate(q, K(25)) == 0) & (da_[..., 0] > 0) & (a > .95)
+        r_ = np.median(E[near], 0) / np.maximum(np.median(lf_[near], 0), 1)
+        src = np.roll(E, (-t_[2], -t_[1]), (0, 1)).astype(np.float32)
+        hf_ = np.clip(src - cv2.GaussianBlur(src, (0, 0), 7), -14, 14) * (cv2.GaussianBlur(np.roll(a, (-t_[2], -t_[1]), (0, 1)).astype(np.float32), (0, 0), 9) > .9)[..., None]
+        w_ = cv2.GaussianBlur(q.astype(np.float32), (0, 0), 5)[..., None]
+        E = np.clip(E * (1 - w_) + (lf_ * r_ + hf_) * w_ + .5, 0, 255).astype(np.uint8)
+    for t_ in o.get('relabel', []):        # [poly, dx, dy]: a label the still carried: the clean weave beside it, light matched
+        q = np.zeros((H, Wd), np.uint8)
+        cv2.fillPoly(q, [np.array(t_[0], np.int32)], 1)
+        ring = (cv2.dilate(q, K(13)) > 0) & (q == 0)
+        src = np.roll(E, (-t_[2], -t_[1]), (0, 1)).astype(np.float32)
+        if len(t_) < 4:            # a 4th value: the source is the very same cloth in the same light, no matching to a rim that is another product
+            src = src * (np.median(E[ring], 0) / np.maximum(np.median(src[ring], 0), 1))
+        w_ = cv2.GaussianBlur(q.astype(np.float32), (0, 0), 1.5)[..., None]
+        E = np.clip(E * (1 - w_) + src * w_ + .5, 0, 255).astype(np.uint8)
     if o.get('heal'):          # a piece of the room in front of the product (a chair knob) that a move would carry along: filled from the product
         hm = np.zeros((H, Wd), np.uint8)
         for q in o['heal']:
@@ -431,12 +477,14 @@ def cut(c, sid):
         parts_ = []
         ks_ = o['scale_each'] if isinstance(o['scale_each'], list) else None        # one factor, or one per piece from left to right
         order_ = sorted([q for q in range(1, n3) if (l3 == q).sum() >= o['min_area']], key=lambda q: np.nonzero(l3 == q)[1].min())
+        dd_ = np.stack([cv2.distanceTransform((l3 != q).astype(np.uint8), cv2.DIST_L2, 5) for q in order_])       # every shadow px belongs to its nearest piece only
+        own_ = np.array(order_)[dd_.argmin(0)]
         for q3 in range(1, n3):
             pc = (cv2.dilate((l3 == q3).astype(np.uint8), K(5)) > 0)
             if (l3 == q3).sum() < o['min_area']:
                 continue
             ys, xs = np.nonzero(l3 == q3)
-            near = boxmask((H, Wd), [[xs.min() - 34, ys.min() - 12, xs.max() + 34, ys.max() + 40]])
+            near = boxmask((H, Wd), [[xs.min() - 34, ys.min() - 12, xs.max() + 34, ys.max() + 40]]) & (own_ == q3)
             kk = float(ks_[order_.index(q3)] if ks_ else o['scale_each'])
             cx_, cy_ = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
             Mq = np.float32([[kk, 0, cx_ * (1 - kk)], [0, kk, cy_ * (1 - kk)]])

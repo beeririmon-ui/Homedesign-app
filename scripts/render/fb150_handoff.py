@@ -24,6 +24,8 @@ for a in sys.argv[3:]:
         row = dict(room=f'{s}-{r}', frame=f, step=k, slot=x['slot'], product=x.get('product'), sku=x.get('sku'), option=x.get('option'), layer=f'{d}/{x["layer"]}', shadow=f'{d}/{x["shadow"]}',
                    still=(f'assets/renders/fb148-2026-12-25/stills/{os.path.basename(p[0])[:-4]}.webp' if p and '/stills/' in p[0] else p[0].replace(F.REPO + '/', '') if p else None),
                    edge_ok=(x.get('edge_gates') or {}).get('ok'), prompt_record=x.get('prompt_record'))
+        if x.get('substitution'):
+            row['note'] = x['substitution']
         if x.get('light'):
             row['light'] = f'{d}/{x["light"]}'
         if x.get('rnd2'):

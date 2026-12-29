@@ -1,0 +1,3360 @@
+{
+ "id": "boho-master-MB1-wheels-fb148",
+ "frame": "MB1",
+ "room": "master",
+ "style": "boho",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/master/plate-boho-master-MB1.jpg",
+ "created": "2026-12-29T18:46:14+00:00",
+ "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
+ "previous": null,
+ "layers": [
+  {
+   "slot": "curtains",
+   "product": "curtains-aliexpress-natural-reed-roller-blind",
+   "card": "data/products/curtains/curtains-aliexpress-natural-reed-roller-blind.json",
+   "option": null,
+   "run_list_id": "RL-boho-master-MB1-d-curtains",
+   "step": "d-curtains",
+   "sku": "12000059845228744",
+   "layer": "layers/MB1/curtains/curtains-aliexpress-natural-reed-roller-blind.png",
+   "shadow": "shadows/MB1/curtains/curtains-aliexpress-natural-reed-roller-blind.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.862,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 140,
+     "torn": 25,
+     "note": true,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 167584,
+   "alpha_255_px": 156513,
+   "shadow_px": 58802,
+   "bbox_px": [
+    247,
+    0,
+    685,
+    519
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 250,
+    "median_residual_px": 0.783,
+    "unchanged_share": 0.7218,
+    "affine": [
+     [
+      1.00018,
+      -0.00019,
+      -0.07951
+     ],
+     [
+      -0.00012,
+      0.99215,
+      4.66586
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-curtains.json",
+   "z": 10,
+   "shadow_z": 9,
+   "default": true
+  },
+  {
+   "slot": "bedside-sconces",
+   "product": "wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943",
+   "card": "data/products/work/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.json",
+   "option": null,
+   "run_list_id": "RL-boho-master-MB1-d-bedside-sconces",
+   "step": "d-bedside-sconces",
+   "sku": "12000051390790003",
+   "layer": "layers/MB1/bedside-sconces/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
+   "shadow": "shadows/MB1/bedside-sconces/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
+   "light": "light/MB1/bedside-sconces/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.79,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 19402,
+   "alpha_255_px": 14991,
+   "shadow_px": 0,
+   "bbox_px": [
+    992,
+    593,
+    2002,
+    726
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 239,
+    "median_residual_px": 0.713,
+    "unchanged_share": 0.6979,
+    "affine": [
+     [
+      0.99949,
+      0.00081,
+      -0.07308
+     ],
+     [
+      -0.00023,
+      0.99137,
+      3.64204
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-bedside-sconces.json",
+   "z": 20,
+   "shadow_z": 19,
+   "default": true
+  },
+  {
+   "slot": "sill-vase",
+   "product": "vase-cj-coarse-sand-white-tall",
+   "card": "data/products/vase/vase-cj-coarse-sand-white-tall.json",
+   "option": null,
+   "run_list_id": "RL-boho-master-MB1-d-sill-vase",
+   "step": "d-sill-vase",
+   "sku": "CJJT280712502BY",
+   "layer": "layers/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
+   "shadow": "shadows/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.434,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 9509,
+   "alpha_255_px": 7670,
+   "shadow_px": 3138,
+   "bbox_px": [
+    463,
+    663,
+    541,
+    798
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 343,
+    "median_residual_px": 0.343,
+    "unchanged_share": 0.6216,
+    "affine": [
+     [
+      1.00011,
+      2e-05,
+      -0.07804
+     ],
+     [
+      1e-05,
+      0.99228,
+      1.90331
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-sill-vase.json",
+   "z": 30,
+   "shadow_z": 29,
+   "default": true
+  },
+  {
+   "slot": "planter",
+   "product": "planter-zendrop-seagrass-belly-38x34",
+   "card": "data/products/planter/planter-zendrop-seagrass-belly-38x34.json",
+   "option": {
+    "size": "d45-h36"
+   },
+   "run_list_id": "RL-boho-master-MB1-d-planter",
+   "step": "d-planter",
+   "sku": "1802719464228282376",
+   "layer": "layers/MB1/planter/planter-zendrop-seagrass-belly-38x34.png",
+   "shadow": "shadows/MB1/planter/planter-zendrop-seagrass-belly-38x34.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 0.894,
+     "rough": 0.438,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.706,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 73,
+     "torn": 0,
+     "note": true,
+     "ok": false
+    },
+    "ok": false
+   },
+   "alpha_px": 53893,
+   "alpha_255_px": 48740,
+   "shadow_px": 18191,
+   "bbox_px": [
+    2367,
+    1108,
+    2620,
+    1389
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 265,
+    "median_residual_px": 0.625,
+    "unchanged_share": 0.8134,
+    "affine": [
+     [
+      0.99972,
+      9e-05,
+      0.07917
+     ],
+     [
+      -0.00019,
+      0.99245,
+      2.85541
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-planter.json",
+   "z": 40,
+   "shadow_z": 39,
+   "default": true
+  },
+  {
+   "slot": "floor-lamp",
+   "product": null,
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-boho-master-MB1-p-floor-lamp",
+   "step": "p-floor-lamp",
+   "placeholder": {
+    "rule": "FB145",
+    "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+   },
+   "layer": "layers/MB1/floor-lamp/fixed-floor-lamp.png",
+   "shadow": "shadows/MB1/floor-lamp/fixed-floor-lamp.png",
+   "light": "light/MB1/floor-lamp/fixed-floor-lamp.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.152,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 70039,
+   "alpha_255_px": 57916,
+   "shadow_px": 0,
+   "bbox_px": [
+    2034,
+    410,
+    2292,
+    1285
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 296,
+    "median_residual_px": 0.834,
+    "unchanged_share": 0.6878,
+    "affine": [
+     [
+      0.99961,
+      0.00038,
+      -0.60863
+     ],
+     [
+      -0.00024,
+      0.99146,
+      5.52921
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-p-floor-lamp.json",
+   "z": 50,
+   "shadow_z": 49,
+   "default": true
+  },
+  {
+   "slot": "magazine-holder",
+   "product": "magazine-holder-aliexpress-macrame-x-frame-rack-547915",
+   "card": "data/products/work/magazine-holder/magazine-holder-aliexpress-macrame-x-frame-rack-547915.json",
+   "option": null,
+   "run_list_id": "RL-boho-master-MB1-d-magazine-holder",
+   "step": "d-magazine-holder",
+   "sku": "12000059243838118",
+   "layer": "layers/MB1/magazine-holder/magazine-holder-aliexpress-macrame-x-frame-rack-547915.png",
+   "shadow": "shadows/MB1/magazine-holder/magazine-holder-aliexpress-macrame-x-frame-rack-547915.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.725,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 29,
+     "torn": 9,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 44337,
+   "alpha_255_px": 34168,
+   "shadow_px": 17161,
+   "bbox_px": [
+    2251,
+    1197,
+    2523,
+    1472
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 182,
+    "median_residual_px": 0.437,
+    "unchanged_share": 0.8669,
+    "affine": [
+     [
+      0.99988,
+      0.00034,
+      -0.18164
+     ],
+     [
+      0.00015,
+      0.99206,
+      2.31872
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-magazine-holder.json",
+   "z": 60,
+   "shadow_z": 59,
+   "default": true
+  },
+  {
+   "slot": "nightstand-tray",
+   "product": "nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644",
+   "card": "data/products/master/nightstand-tray/nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644.json",
+   "option": {
+    "size": "30"
+   },
+   "run_list_id": "RL-boho-master-MB1-d-nightstand-tray",
+   "step": "d-nightstand-tray",
+   "sku": "12000044904454644",
+   "layer": "layers/MB1/nightstand-tray/nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644.png",
+   "shadow": "shadows/MB1/nightstand-tray/nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.404,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 5750,
+   "alpha_255_px": 3960,
+   "shadow_px": 3790,
+   "bbox_px": [
+    883,
+    813,
+    1046,
+    853
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 457,
+    "median_residual_px": 0.32,
+    "unchanged_share": 0.8771,
+    "affine": [
+     [
+      1.00011,
+      7e-05,
+      -0.04021
+     ],
+     [
+      7e-05,
+      0.99247,
+      1.86385
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-nightstand-tray.json",
+   "z": 70,
+   "shadow_z": 69,
+   "default": true
+  },
+  {
+   "slot": "nightstand-vase",
+   "product": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+   "card": "data/products/vase/vase-aliexpress-vintage-distressed-clay-vase-589009.json",
+   "option": null,
+   "run_list_id": "RL-boho-master-MB1-d-nightstand-vase",
+   "step": "d-nightstand-vase",
+   "sku": "12000058464365845",
+   "layer": "layers/MB1/nightstand-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
+   "shadow": "shadows/MB1/nightstand-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.49,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 20,
+     "torn": 13,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 6792,
+   "alpha_255_px": 5228,
+   "shadow_px": 7860,
+   "bbox_px": [
+    938,
+    719,
+    995,
+    836
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 435,
+    "median_residual_px": 0.314,
+    "unchanged_share": 0.8953,
+    "affine": [
+     [
+      1.00003,
+      5e-05,
+      -0.04669
+     ],
+     [
+      9e-05,
+      0.99217,
+      1.86998
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-nightstand-vase.json",
+   "z": 80,
+   "shadow_z": 79,
+   "default": true
+  },
+  {
+   "slot": "trinket-dish",
+   "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+   "card": "data/products/master/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.json",
+   "option": {
+    "style": "Style B"
+   },
+   "run_list_id": "RL-boho-master-MB1-d-trinket-dish",
+   "step": "d-trinket-dish",
+   "sku": "12000043383204411",
+   "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+   "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 0.757,
+     "rough": 1.017,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 1211,
+   "alpha_255_px": 881,
+   "shadow_px": 2150,
+   "bbox_px": [
+    1021,
+    820,
+    1071,
+    844
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 476,
+    "median_residual_px": 0.332,
+    "unchanged_share": 0.8735,
+    "affine": [
+     [
+      1.00013,
+      -7e-05,
+      -0.02092
+     ],
+     [
+      6e-05,
+      0.99261,
+      1.842
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-trinket-dish.json",
+   "z": 90,
+   "shadow_z": 89,
+   "default": true
+  },
+  {
+   "slot": "candle-holders",
+   "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+   "card": "data/products/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.json",
+   "option": null,
+   "run_list_id": "RL-boho-master-MB1-d-candle-holders",
+   "step": "d-candle-holders",
+   "sku": "12000060196401772",
+   "layer": "layers/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+   "shadow": "shadows/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 1.401,
+     "ok": false
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 5,
+     "note": false,
+     "ok": true
+    },
+    "ok": false
+   },
+   "alpha_px": 8227,
+   "alpha_255_px": 4278,
+   "shadow_px": 5148,
+   "bbox_px": [
+    1805,
+    855,
+    1986,
+    922
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 437,
+    "median_residual_px": 0.386,
+    "unchanged_share": 0.9051,
+    "affine": [
+     [
+      0.99998,
+      9e-05,
+      -0.01297
+     ],
+     [
+      -0.00012,
+      0.99228,
+      1.96644
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-candle-holders-t2.json",
+   "z": 100,
+   "shadow_z": 99,
+   "default": true
+  },
+  {
+   "slot": "pillowcases",
+   "product": "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+   "card": "data/products/master/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.json",
+   "option": {
+    "color": "rust"
+   },
+   "run_list_id": "RL-boho-master-MB1-d-pillowcases",
+   "step": "d-pillowcases",
+   "sku": "12000048653852398",
+   "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+   "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.287,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 94586,
+   "alpha_255_px": 85573,
+   "shadow_px": 31712,
+   "bbox_px": [
+    1117,
+    705,
+    1701,
+    920
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 407,
+    "median_residual_px": 0.617,
+    "unchanged_share": 0.7919,
+    "affine": [
+     [
+      1.00017,
+      -5e-05,
+      -0.09729
+     ],
+     [
+      1e-05,
+      0.99096,
+      3.26509
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-pillowcases.json",
+   "z": 110,
+   "shadow_z": 109,
+   "default": true
+  },
+  {
+   "slot": "bedding",
+   "product": "bedding-aliexpress-boho-3d-tufted-cut-500672",
+   "card": "data/products/master/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672.json",
+   "option": {
+    "color": "Khaki",
+    "size": "Queen"
+   },
+   "run_list_id": "RL-boho-master-MB1-d-bedding",
+   "step": "d-bedding",
+   "sku": "12000059568394393",
+   "layer": "layers/MB1/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672.png",
+   "shadow": "shadows/MB1/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.275,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 34,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 574382,
+   "alpha_255_px": 556016,
+   "shadow_px": 43235,
+   "bbox_px": [
+    280,
+    833,
+    1803,
+    1529
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 217,
+    "median_residual_px": 0.711,
+    "unchanged_share": 0.7141,
+    "affine": [
+     [
+      0.99919,
+      4e-05,
+      -0.0888
+     ],
+     [
+      -6e-05,
+      0.99162,
+      5.57465
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-bedding-t2.json",
+   "z": 120,
+   "shadow_z": 119,
+   "default": true
+  },
+  {
+   "slot": "cushions",
+   "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+   "card": "data/products/master/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.json",
+   "option": {
+    "color": "olive green"
+   },
+   "run_list_id": "RL-boho-master-MB1-d-cushions",
+   "step": "d-cushions",
+   "sku": "12000048653852245",
+   "substitution": "default by substitution, first choice failed fidelity",
+   "first_choice": "cushions-cj-handwoven-wool-kilim-45",
+   "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+   "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.433,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 38881,
+   "alpha_255_px": 34465,
+   "shadow_px": 31799,
+   "bbox_px": [
+    1225,
+    747,
+    1482,
+    941
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 1314,
+    "median_residual_px": 0.321,
+    "unchanged_share": 0.7909,
+    "affine": [
+     [
+      0.99994,
+      -0.0001,
+      0.02612
+     ],
+     [
+      4e-05,
+      0.99226,
+      1.947
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-cushions.json",
+   "z": 130,
+   "shadow_z": 129,
+   "default": true
+  },
+  {
+   "slot": "throw",
+   "product": "bedspread-cj-waffle-gauze-fringe-150x200",
+   "card": "data/products/kids/bedspread/bedspread-cj-waffle-gauze-fringe-150x200.json",
+   "option": {
+    "color": "Green"
+   },
+   "run_list_id": "RL-boho-master-MB1-d-throw",
+   "step": "d-throw",
+   "sku": "CJZW264585024XC",
+   "layer": "layers/MB1/throw/bedspread-cj-waffle-gauze-fringe-150x200.png",
+   "shadow": "shadows/MB1/throw/bedspread-cj-waffle-gauze-fringe-150x200.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.268,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 276,
+     "torn": 48,
+     "note": true,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 220930,
+   "alpha_255_px": 206967,
+   "shadow_px": 33468,
+   "bbox_px": [
+    342,
+    892,
+    1506,
+    1403
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 327,
+    "median_residual_px": 0.634,
+    "unchanged_share": 0.6937,
+    "affine": [
+     [
+      1.0,
+      0.00028,
+      -0.15548
+     ],
+     [
+      -0.00025,
+      0.99244,
+      4.4548
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-throw.json",
+   "z": 140,
+   "shadow_z": 139,
+   "default": true
+  },
+  {
+   "slot": "bench-throw",
+   "product": "bench-throw-cj-openwork-knit-fringe-throw",
+   "card": "data/products/entrance/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.json",
+   "option": null,
+   "run_list_id": "RL-boho-master-MB1-d-bench-throw",
+   "step": "d-bench-throw",
+   "sku": "CJYD243663604DW",
+   "layer": "layers/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.png",
+   "shadow": "shadows/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.276,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 9,
+     "torn": 54,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 243088,
+   "alpha_255_px": 226074,
+   "shadow_px": 40415,
+   "bbox_px": [
+    205,
+    945,
+    1420,
+    1483
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 235,
+    "median_residual_px": 0.652,
+    "unchanged_share": 0.5742,
+    "affine": [
+     [
+      0.99936,
+      1e-05,
+      -0.16042
+     ],
+     [
+      0.0001,
+      0.99095,
+      5.81031
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-bench-throw.json",
+   "z": 150,
+   "shadow_z": 149,
+   "default": true
+  },
+  {
+   "slot": "pouf",
+   "product": "pouf-cj-moroccan-oiled-leather-cognac-45",
+   "card": "data/products/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.json",
+   "option": null,
+   "run_list_id": "RL-boho-master-MB1-d-pouf",
+   "step": "d-pouf",
+   "sku": "CJYD265252104DW",
+   "layer": "layers/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.png",
+   "shadow": "shadows/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.27,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 19,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 96249,
+   "alpha_255_px": 90541,
+   "shadow_px": 29534,
+   "bbox_px": [
+    1587,
+    1093,
+    1970,
+    1413
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 542,
+    "median_residual_px": 0.366,
+    "unchanged_share": 0.7394,
+    "affine": [
+     [
+      0.99993,
+      -0.00019,
+      0.04795
+     ],
+     [
+      -9e-05,
+      0.99222,
+      2.06802
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-pouf-t2.json",
+   "z": 160,
+   "shadow_z": 159,
+   "default": true
+  },
+  {
+   "slot": "framed-art",
+   "product": "wall-decor-cj-braided-corn-husk-round-40",
+   "card": "data/products/wall-decor/wall-decor-cj-braided-corn-husk-round-40.json",
+   "option": null,
+   "run_list_id": "RL-boho-master-MB1-d-framed-art",
+   "step": "d-framed-art",
+   "sku": "CJJJYSFZ00086-40cm",
+   "layer": "layers/MB1/framed-art/wall-decor-cj-braided-corn-husk-round-40.png",
+   "shadow": "shadows/MB1/framed-art/wall-decor-cj-braided-corn-husk-round-40.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.313,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 23,
+     "torn": 7,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 34217,
+   "alpha_255_px": 31173,
+   "shadow_px": 5907,
+   "bbox_px": [
+    1304,
+    328,
+    1498,
+    540
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 208,
+    "median_residual_px": 0.311,
+    "unchanged_share": 0.9071,
+    "affine": [
+     [
+      1.00014,
+      -0.0023,
+      0.93931
+     ],
+     [
+      8e-05,
+      0.99144,
+      2.23708
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-framed-art.json",
+   "z": 170,
+   "shadow_z": 169,
+   "default": true
+  }
+ ],
+ "wheels": {
+  "curtains": [
+   {
+    "slot": "curtains",
+    "product": "curtains-aliexpress-natural-reed-roller-blind",
+    "card": "data/products/curtains/curtains-aliexpress-natural-reed-roller-blind.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-d-curtains",
+    "step": "d-curtains",
+    "sku": "12000059845228744",
+    "layer": "layers/MB1/curtains/curtains-aliexpress-natural-reed-roller-blind.png",
+    "shadow": "shadows/MB1/curtains/curtains-aliexpress-natural-reed-roller-blind.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.862,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 140,
+      "torn": 25,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 167584,
+    "alpha_255_px": 156513,
+    "shadow_px": 58802,
+    "bbox_px": [
+     247,
+     0,
+     685,
+     519
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 250,
+     "median_residual_px": 0.783,
+     "unchanged_share": 0.7218,
+     "affine": [
+      [
+       1.00018,
+       -0.00019,
+       -0.07951
+      ],
+      [
+       -0.00012,
+       0.99215,
+       4.66586
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-curtains.json",
+    "z": 10,
+    "shadow_z": 9,
+    "default": true
+   },
+   {
+    "slot": "curtains",
+    "product": "curtains-decorel-bamboo-roll-pecan",
+    "card": "data/products/curtains/curtains-decorel-bamboo-roll-pecan.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o2-curtains",
+    "step": "o2-curtains",
+    "sku": null,
+    "layer": "layers/MB1/curtains/curtains-decorel-bamboo-roll-pecan.png",
+    "shadow": "shadows/MB1/curtains/curtains-decorel-bamboo-roll-pecan.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.215,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 41,
+      "torn": 4,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 159955,
+    "alpha_255_px": 151821,
+    "shadow_px": 12016,
+    "bbox_px": [
+     259,
+     0,
+     667,
+     505
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 337,
+     "median_residual_px": 0.72,
+     "unchanged_share": 0.6755,
+     "affine": [
+      [
+       1.00012,
+       -0.00069,
+       0.28119
+      ],
+      [
+       2e-05,
+       0.99239,
+       4.26884
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o2-curtains.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "curtains",
+    "product": "pool-cj-linen-look-tassel-curtain",
+    "card": "data/products/pool/curtains/pool-cj-linen-look-tassel-curtain.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o3-curtains",
+    "step": "o3-curtains",
+    "sku": "CJYD241248707GT",
+    "layer": "layers/MB1/curtains/pool-cj-linen-look-tassel-curtain.png",
+    "shadow": "shadows/MB1/curtains/pool-cj-linen-look-tassel-curtain.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.755,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 8,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 246353,
+    "alpha_255_px": 224690,
+    "shadow_px": 20530,
+    "bbox_px": [
+     251,
+     0,
+     839,
+     889
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 308,
+     "median_residual_px": 0.742,
+     "unchanged_share": 0.6503,
+     "affine": [
+      [
+       1.00017,
+       0.00053,
+       -0.41674
+      ],
+      [
+       8e-05,
+       0.99201,
+       4.47366
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o3-curtains.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "bedside-sconces": [
+   {
+    "slot": "bedside-sconces",
+    "product": "wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943",
+    "card": "data/products/work/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-d-bedside-sconces",
+    "step": "d-bedside-sconces",
+    "sku": "12000051390790003",
+    "layer": "layers/MB1/bedside-sconces/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
+    "shadow": "shadows/MB1/bedside-sconces/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
+    "light": "light/MB1/bedside-sconces/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.79,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 19402,
+    "alpha_255_px": 14991,
+    "shadow_px": 0,
+    "bbox_px": [
+     992,
+     593,
+     2002,
+     726
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 239,
+     "median_residual_px": 0.713,
+     "unchanged_share": 0.6979,
+     "affine": [
+      [
+       0.99949,
+       0.00081,
+       -0.07308
+      ],
+      [
+       -0.00023,
+       0.99137,
+       3.64204
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-bedside-sconces.json",
+    "z": 20,
+    "shadow_z": 19,
+    "default": true
+   },
+   {
+    "slot": "bedside-sconces",
+    "product": "kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685",
+    "card": "data/products/dining/kitchen-sconce/kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o2-bedside-sconces",
+    "step": "o2-bedside-sconces",
+    "sku": "12000050955819144",
+    "layer": "layers/MB1/bedside-sconces/kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685.png",
+    "shadow": "shadows/MB1/bedside-sconces/kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685.png",
+    "light": "light/MB1/bedside-sconces/kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.755,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 25478,
+    "alpha_255_px": 19151,
+    "shadow_px": 0,
+    "bbox_px": [
+     986,
+     559,
+     2001,
+     741
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 328,
+     "median_residual_px": 0.721,
+     "unchanged_share": 0.6476,
+     "affine": [
+      [
+       1.00017,
+       -5e-05,
+       -0.01906
+      ],
+      [
+       -0.00011,
+       0.99095,
+       3.80026
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o2-bedside-sconces.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "bedside-sconces",
+    "product": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+    "card": "data/products/entrance/wall-sconce/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o3-bedside-sconces",
+    "step": "o3-bedside-sconces",
+    "sku": "12000058820511399",
+    "layer": "layers/MB1/bedside-sconces/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.png",
+    "shadow": "shadows/MB1/bedside-sconces/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.png",
+    "light": "light/MB1/bedside-sconces/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.798,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 26370,
+    "alpha_255_px": 20831,
+    "shadow_px": 0,
+    "bbox_px": [
+     993,
+     524,
+     1990,
+     714
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 331,
+     "median_residual_px": 0.602,
+     "unchanged_share": 0.6727,
+     "affine": [
+      [
+       0.99999,
+       0.00012,
+       -0.02722
+      ],
+      [
+       -0.0,
+       0.99112,
+       3.645
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o3-bedside-sconces.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "sill-vase": [
+   {
+    "slot": "sill-vase",
+    "product": "vase-cj-coarse-sand-white-tall",
+    "card": "data/products/vase/vase-cj-coarse-sand-white-tall.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-d-sill-vase",
+    "step": "d-sill-vase",
+    "sku": "CJJT280712502BY",
+    "layer": "layers/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
+    "shadow": "shadows/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.434,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 9509,
+    "alpha_255_px": 7670,
+    "shadow_px": 3138,
+    "bbox_px": [
+     463,
+     663,
+     541,
+     798
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 343,
+     "median_residual_px": 0.343,
+     "unchanged_share": 0.6216,
+     "affine": [
+      [
+       1.00011,
+       2e-05,
+       -0.07804
+      ],
+      [
+       1e-05,
+       0.99228,
+       1.90331
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-sill-vase.json",
+    "z": 30,
+    "shadow_z": 29,
+    "default": true
+   },
+   {
+    "slot": "sill-vase",
+    "product": "vase-cj-textured-white-stoneware",
+    "card": "data/products/vase/vase-cj-textured-white-stoneware.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o2-sill-vase",
+    "step": "o2-sill-vase",
+    "sku": "CJJT312391803CX",
+    "layer": "layers/MB1/sill-vase/vase-cj-textured-white-stoneware.png",
+    "shadow": "shadows/MB1/sill-vase/vase-cj-textured-white-stoneware.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.527,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 13880,
+    "alpha_255_px": 11253,
+    "shadow_px": 6232,
+    "bbox_px": [
+     457,
+     622,
+     571,
+     786
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 474,
+     "median_residual_px": 0.344,
+     "unchanged_share": 0.862,
+     "affine": [
+      [
+       1.0001,
+       -0.00018,
+       -0.01737
+      ],
+      [
+       6e-05,
+       0.99227,
+       1.92659
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o2-sill-vase.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "planter": [
+   {
+    "slot": "planter",
+    "product": "planter-zendrop-seagrass-belly-38x34",
+    "card": "data/products/planter/planter-zendrop-seagrass-belly-38x34.json",
+    "option": {
+     "size": "d45-h36"
+    },
+    "run_list_id": "RL-boho-master-MB1-d-planter",
+    "step": "d-planter",
+    "sku": "1802719464228282376",
+    "layer": "layers/MB1/planter/planter-zendrop-seagrass-belly-38x34.png",
+    "shadow": "shadows/MB1/planter/planter-zendrop-seagrass-belly-38x34.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.894,
+      "rough": 0.438,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.706,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 73,
+      "torn": 0,
+      "note": true,
+      "ok": false
+     },
+     "ok": false
+    },
+    "alpha_px": 53893,
+    "alpha_255_px": 48740,
+    "shadow_px": 18191,
+    "bbox_px": [
+     2367,
+     1108,
+     2620,
+     1389
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 265,
+     "median_residual_px": 0.625,
+     "unchanged_share": 0.8134,
+     "affine": [
+      [
+       0.99972,
+       9e-05,
+       0.07917
+      ],
+      [
+       -0.00019,
+       0.99245,
+       2.85541
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-planter.json",
+    "z": 40,
+    "shadow_z": 39,
+    "default": true
+   },
+   {
+    "slot": "planter",
+    "product": "planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope",
+    "card": "data/products/entrance/planter/planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o2-planter",
+    "step": "o2-planter",
+    "sku": "12000030378439623",
+    "layer": "layers/MB1/planter/planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope.png",
+    "shadow": "shadows/MB1/planter/planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.857,
+      "rough": 0.345,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.578,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 34,
+      "torn": 40,
+      "note": true,
+      "ok": false
+     },
+     "ok": false
+    },
+    "alpha_px": 60237,
+    "alpha_255_px": 54668,
+    "shadow_px": 18203,
+    "bbox_px": [
+     2401,
+     1061,
+     2620,
+     1426
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 272,
+     "median_residual_px": 0.426,
+     "unchanged_share": 0.8326,
+     "affine": [
+      [
+       1.0001,
+       -5e-05,
+       -0.03521
+      ],
+      [
+       -0.00032,
+       0.99129,
+       2.39723
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o2-planter.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "planter",
+    "product": "planter-aliexpress-nordic-style-natural-seagrass-839727",
+    "card": "data/products/work/planter/planter-aliexpress-nordic-style-natural-seagrass-839727.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o3-planter",
+    "step": "o3-planter",
+    "sku": "12000056847974909",
+    "layer": "layers/MB1/planter/planter-aliexpress-nordic-style-natural-seagrass-839727.png",
+    "shadow": "shadows/MB1/planter/planter-aliexpress-nordic-style-natural-seagrass-839727.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.295,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.662,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 13,
+      "torn": 66,
+      "note": true,
+      "ok": false
+     },
+     "ok": false
+    },
+    "alpha_px": 50338,
+    "alpha_255_px": 46306,
+    "shadow_px": 16521,
+    "bbox_px": [
+     2367,
+     1170,
+     2618,
+     1409
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 286,
+     "median_residual_px": 0.499,
+     "unchanged_share": 0.8334,
+     "affine": [
+      [
+       1.00008,
+       -0.00014,
+       0.04282
+      ],
+      [
+       -0.00028,
+       0.9909,
+       2.45689
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o3-planter.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "floor-lamp": [
+   {
+    "slot": "floor-lamp",
+    "product": null,
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-p-floor-lamp",
+    "step": "p-floor-lamp",
+    "placeholder": {
+     "rule": "FB145",
+     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+    },
+    "layer": "layers/MB1/floor-lamp/fixed-floor-lamp.png",
+    "shadow": "shadows/MB1/floor-lamp/fixed-floor-lamp.png",
+    "light": "light/MB1/floor-lamp/fixed-floor-lamp.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.152,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 70039,
+    "alpha_255_px": 57916,
+    "shadow_px": 0,
+    "bbox_px": [
+     2034,
+     410,
+     2292,
+     1285
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 296,
+     "median_residual_px": 0.834,
+     "unchanged_share": 0.6878,
+     "affine": [
+      [
+       0.99961,
+       0.00038,
+       -0.60863
+      ],
+      [
+       -0.00024,
+       0.99146,
+       5.52921
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-p-floor-lamp.json",
+    "z": 50,
+    "shadow_z": 49,
+    "default": true
+   }
+  ],
+  "magazine-holder": [
+   {
+    "slot": "magazine-holder",
+    "product": "magazine-holder-aliexpress-macrame-x-frame-rack-547915",
+    "card": "data/products/work/magazine-holder/magazine-holder-aliexpress-macrame-x-frame-rack-547915.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-d-magazine-holder",
+    "step": "d-magazine-holder",
+    "sku": "12000059243838118",
+    "layer": "layers/MB1/magazine-holder/magazine-holder-aliexpress-macrame-x-frame-rack-547915.png",
+    "shadow": "shadows/MB1/magazine-holder/magazine-holder-aliexpress-macrame-x-frame-rack-547915.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.725,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 29,
+      "torn": 9,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 44337,
+    "alpha_255_px": 34168,
+    "shadow_px": 17161,
+    "bbox_px": [
+     2251,
+     1197,
+     2523,
+     1472
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 182,
+     "median_residual_px": 0.437,
+     "unchanged_share": 0.8669,
+     "affine": [
+      [
+       0.99988,
+       0.00034,
+       -0.18164
+      ],
+      [
+       0.00015,
+       0.99206,
+       2.31872
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-magazine-holder.json",
+    "z": 60,
+    "shadow_z": 59,
+    "default": true
+   }
+  ],
+  "nightstand-tray": [
+   {
+    "slot": "nightstand-tray",
+    "product": "nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644",
+    "card": "data/products/master/nightstand-tray/nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644.json",
+    "option": {
+     "size": "30"
+    },
+    "run_list_id": "RL-boho-master-MB1-d-nightstand-tray",
+    "step": "d-nightstand-tray",
+    "sku": "12000044904454644",
+    "layer": "layers/MB1/nightstand-tray/nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644.png",
+    "shadow": "shadows/MB1/nightstand-tray/nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.404,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 5750,
+    "alpha_255_px": 3960,
+    "shadow_px": 3790,
+    "bbox_px": [
+     883,
+     813,
+     1046,
+     853
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 457,
+     "median_residual_px": 0.32,
+     "unchanged_share": 0.8771,
+     "affine": [
+      [
+       1.00011,
+       7e-05,
+       -0.04021
+      ],
+      [
+       7e-05,
+       0.99247,
+       1.86385
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-nightstand-tray.json",
+    "z": 70,
+    "shadow_z": 69,
+    "default": true
+   },
+   {
+    "slot": "nightstand-tray",
+    "product": "pool-cj-acacia-notched-corner-tray-30x20",
+    "card": "data/products/pool/tray/pool-cj-acacia-notched-corner-tray-30x20.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o2-nightstand-tray",
+    "step": "o2-nightstand-tray",
+    "sku": "CJJT326250002BY",
+    "layer": "layers/MB1/nightstand-tray/pool-cj-acacia-notched-corner-tray-30x20.png",
+    "shadow": "shadows/MB1/nightstand-tray/pool-cj-acacia-notched-corner-tray-30x20.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.463,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 4063,
+    "alpha_255_px": 2634,
+    "shadow_px": 1439,
+    "bbox_px": [
+     884,
+     813,
+     1022,
+     846
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 1185,
+     "median_residual_px": 0.348,
+     "unchanged_share": 0.7155,
+     "affine": [
+      [
+       1.00018,
+       -3e-05,
+       -0.08164
+      ],
+      [
+       -5e-05,
+       0.99246,
+       1.8916
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o2-nightstand-tray.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "nightstand-tray",
+    "product": "nightstand-tray-aliexpress-acacia-wood-rectangular-tray-with-low-rim",
+    "card": "data/products/master/nightstand-tray/nightstand-tray-aliexpress-acacia-wood-rectangular-tray-with-low-rim.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o3-nightstand-tray",
+    "step": "o3-nightstand-tray",
+    "sku": "12000046310888114",
+    "layer": "layers/MB1/nightstand-tray/nightstand-tray-aliexpress-acacia-wood-rectangular-tray-with-low-rim.png",
+    "shadow": "shadows/MB1/nightstand-tray/nightstand-tray-aliexpress-acacia-wood-rectangular-tray-with-low-rim.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.342,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 10,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 4670,
+    "alpha_255_px": 2932,
+    "shadow_px": 2405,
+    "bbox_px": [
+     883,
+     812,
+     1058,
+     846
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 1231,
+     "median_residual_px": 0.339,
+     "unchanged_share": 0.7177,
+     "affine": [
+      [
+       1.00008,
+       0.00013,
+       -0.03682
+      ],
+      [
+       3e-05,
+       0.99242,
+       1.89333
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o3-nightstand-tray.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "nightstand-vase": [
+   {
+    "slot": "nightstand-vase",
+    "product": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+    "card": "data/products/vase/vase-aliexpress-vintage-distressed-clay-vase-589009.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-d-nightstand-vase",
+    "step": "d-nightstand-vase",
+    "sku": "12000058464365845",
+    "layer": "layers/MB1/nightstand-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
+    "shadow": "shadows/MB1/nightstand-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.49,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 20,
+      "torn": 13,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 6792,
+    "alpha_255_px": 5228,
+    "shadow_px": 7860,
+    "bbox_px": [
+     938,
+     719,
+     995,
+     836
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 435,
+     "median_residual_px": 0.314,
+     "unchanged_share": 0.8953,
+     "affine": [
+      [
+       1.00003,
+       5e-05,
+       -0.04669
+      ],
+      [
+       9e-05,
+       0.99217,
+       1.86998
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-nightstand-vase.json",
+    "z": 80,
+    "shadow_z": 79,
+    "default": true
+   },
+   {
+    "slot": "nightstand-vase",
+    "product": "nightstand-vase-cj-wabi-stoneware-flared-23",
+    "card": "data/products/master/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o2-nightstand-vase",
+    "step": "o2-nightstand-vase",
+    "sku": "CJYD276770801AZ",
+    "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+    "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.794,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 8215,
+    "alpha_255_px": 5989,
+    "shadow_px": 5643,
+    "bbox_px": [
+     926,
+     718,
+     1029,
+     840
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 952,
+     "median_residual_px": 0.348,
+     "unchanged_share": 0.769,
+     "affine": [
+      [
+       1.00006,
+       4e-05,
+       -0.03926
+      ],
+      [
+       -3e-05,
+       0.99251,
+       1.87083
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o2-nightstand-vase.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "trinket-dish": [
+   {
+    "slot": "trinket-dish",
+    "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+    "card": "data/products/master/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.json",
+    "option": {
+     "style": "Style B"
+    },
+    "run_list_id": "RL-boho-master-MB1-d-trinket-dish",
+    "step": "d-trinket-dish",
+    "sku": "12000043383204411",
+    "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+    "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.757,
+      "rough": 1.017,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 1211,
+    "alpha_255_px": 881,
+    "shadow_px": 2150,
+    "bbox_px": [
+     1021,
+     820,
+     1071,
+     844
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 476,
+     "median_residual_px": 0.332,
+     "unchanged_share": 0.8735,
+     "affine": [
+      [
+       1.00013,
+       -7e-05,
+       -0.02092
+      ],
+      [
+       6e-05,
+       0.99261,
+       1.842
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-trinket-dish.json",
+    "z": 90,
+    "shadow_z": 89,
+    "default": true
+   }
+  ],
+  "candle-holders": [
+   {
+    "slot": "candle-holders",
+    "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+    "card": "data/products/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-d-candle-holders",
+    "step": "d-candle-holders",
+    "sku": "12000060196401772",
+    "layer": "layers/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+    "shadow": "shadows/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 1.401,
+      "ok": false
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 5,
+      "note": false,
+      "ok": true
+     },
+     "ok": false
+    },
+    "alpha_px": 8227,
+    "alpha_255_px": 4278,
+    "shadow_px": 5148,
+    "bbox_px": [
+     1805,
+     855,
+     1986,
+     922
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 437,
+     "median_residual_px": 0.386,
+     "unchanged_share": 0.9051,
+     "affine": [
+      [
+       0.99998,
+       9e-05,
+       -0.01297
+      ],
+      [
+       -0.00012,
+       0.99228,
+       1.96644
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-candle-holders-t2.json",
+    "z": 100,
+    "shadow_z": 99,
+    "default": true
+   },
+   {
+    "slot": "candle-holders",
+    "product": "candle-holders-cj-clay-low-pillar-9-5x7",
+    "card": "data/products/dining/candle-holders/candle-holders-cj-clay-low-pillar-9-5x7.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o2-candle-holders",
+    "step": "o2-candle-holders",
+    "sku": "CJYD386306802BY",
+    "layer": "layers/MB1/candle-holders/candle-holders-cj-clay-low-pillar-9-5x7.png",
+    "shadow": "shadows/MB1/candle-holders/candle-holders-cj-clay-low-pillar-9-5x7.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.995,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 6953,
+    "alpha_255_px": 4426,
+    "shadow_px": 2874,
+    "bbox_px": [
+     1837,
+     862,
+     1992,
+     915
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 390,
+     "median_residual_px": 0.329,
+     "unchanged_share": 0.893,
+     "affine": [
+      [
+       1.00047,
+       0.00066,
+       -0.23572
+      ],
+      [
+       -0.00025,
+       0.99241,
+       1.96786
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o2-candle-holders.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "pillowcases": [
+   {
+    "slot": "pillowcases",
+    "product": "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+    "card": "data/products/master/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.json",
+    "option": {
+     "color": "rust"
+    },
+    "run_list_id": "RL-boho-master-MB1-d-pillowcases",
+    "step": "d-pillowcases",
+    "sku": "12000048653852398",
+    "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.287,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 94586,
+    "alpha_255_px": 85573,
+    "shadow_px": 31712,
+    "bbox_px": [
+     1117,
+     705,
+     1701,
+     920
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 407,
+     "median_residual_px": 0.617,
+     "unchanged_share": 0.7919,
+     "affine": [
+      [
+       1.00017,
+       -5e-05,
+       -0.09729
+      ],
+      [
+       1e-05,
+       0.99096,
+       3.26509
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-pillowcases.json",
+    "z": 110,
+    "shadow_z": 109,
+    "default": true
+   },
+   {
+    "slot": "pillowcases",
+    "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+    "card": "data/products/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.json",
+    "option": {
+     "color": "Light Khaki"
+    },
+    "run_list_id": "RL-boho-master-MB1-o2-pillowcases",
+    "step": "o2-pillowcases",
+    "sku": "CJYD223749818RI",
+    "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.813,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 3,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 86104,
+    "alpha_255_px": 69416,
+    "shadow_px": 23509,
+    "bbox_px": [
+     1112,
+     604,
+     1729,
+     929
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 488,
+     "median_residual_px": 0.555,
+     "unchanged_share": 0.6723,
+     "affine": [
+      [
+       1.00033,
+       0.00033,
+       -0.53298
+      ],
+      [
+       -0.00029,
+       0.99236,
+       3.22633
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o2-pillowcases-t2.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "pillowcases",
+    "product": "pillowcases-cj-linen-pair-coconut-button",
+    "card": "data/products/master/pillowcases/pillowcases-cj-linen-pair-coconut-button.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o3-pillowcases",
+    "step": "o3-pillowcases",
+    "sku": "CJYD2803805",
+    "layer": "layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.522,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 17,
+      "torn": 90,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 75672,
+    "alpha_255_px": 66374,
+    "shadow_px": 23859,
+    "bbox_px": [
+     1129,
+     703,
+     1727,
+     926
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 632,
+     "median_residual_px": 0.609,
+     "unchanged_share": 0.6872,
+     "affine": [
+      [
+       1.00002,
+       -0.00015,
+       0.09461
+      ],
+      [
+       -6e-05,
+       0.99234,
+       3.0557
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o3-pillowcases.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "bedding": [
+   {
+    "slot": "bedding",
+    "product": "bedding-aliexpress-boho-3d-tufted-cut-500672",
+    "card": "data/products/master/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672.json",
+    "option": {
+     "color": "Khaki",
+     "size": "Queen"
+    },
+    "run_list_id": "RL-boho-master-MB1-d-bedding",
+    "step": "d-bedding",
+    "sku": "12000059568394393",
+    "layer": "layers/MB1/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672.png",
+    "shadow": "shadows/MB1/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.275,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 34,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 574382,
+    "alpha_255_px": 556016,
+    "shadow_px": 43235,
+    "bbox_px": [
+     280,
+     833,
+     1803,
+     1529
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 217,
+     "median_residual_px": 0.711,
+     "unchanged_share": 0.7141,
+     "affine": [
+      [
+       0.99919,
+       4e-05,
+       -0.0888
+      ],
+      [
+       -6e-05,
+       0.99162,
+       5.57465
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-bedding-t2.json",
+    "z": 120,
+    "shadow_z": 119,
+    "default": true
+   },
+   {
+    "slot": "bedding",
+    "product": "bedding-cj-washed-linen-natural-set",
+    "card": "data/products/master/bedding/bedding-cj-washed-linen-natural-set.json",
+    "option": {
+     "color": "Natural Linen"
+    },
+    "run_list_id": "RL-boho-master-MB1-o2-bedding",
+    "step": "o2-bedding",
+    "sku": "CJCS278387611KP",
+    "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.284,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 31,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 576756,
+    "alpha_255_px": 558361,
+    "shadow_px": 70592,
+    "bbox_px": [
+     279,
+     832,
+     1804,
+     1529
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 194,
+     "median_residual_px": 0.765,
+     "unchanged_share": 0.6784,
+     "affine": [
+      [
+       0.99958,
+       -0.00031,
+       -0.21473
+      ],
+      [
+       -0.00098,
+       0.99275,
+       5.52482
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o2-bedding.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "bedding",
+    "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+    "card": "data/products/master/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o3-bedding",
+    "step": "o3-bedding",
+    "sku": "CJCS297741849WD",
+    "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.277,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 31,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 578503,
+    "alpha_255_px": 560136,
+    "shadow_px": 69016,
+    "bbox_px": [
+     279,
+     832,
+     1804,
+     1529
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 237,
+     "median_residual_px": 0.829,
+     "unchanged_share": 0.6884,
+     "affine": [
+      [
+       0.99954,
+       -0.00031,
+       -0.16459
+      ],
+      [
+       0.00013,
+       0.9914,
+       5.28487
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o3-bedding.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "cushions": [
+   {
+    "slot": "cushions",
+    "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+    "card": "data/products/master/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.json",
+    "option": {
+     "color": "olive green"
+    },
+    "run_list_id": "RL-boho-master-MB1-d-cushions",
+    "step": "d-cushions",
+    "sku": "12000048653852245",
+    "substitution": "default by substitution, first choice failed fidelity",
+    "first_choice": "cushions-cj-handwoven-wool-kilim-45",
+    "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+    "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.433,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 38881,
+    "alpha_255_px": 34465,
+    "shadow_px": 31799,
+    "bbox_px": [
+     1225,
+     747,
+     1482,
+     941
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 1314,
+     "median_residual_px": 0.321,
+     "unchanged_share": 0.7909,
+     "affine": [
+      [
+       0.99994,
+       -0.0001,
+       0.02612
+      ],
+      [
+       4e-05,
+       0.99226,
+       1.947
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-cushions.json",
+    "z": 130,
+    "shadow_z": 129,
+    "default": true
+   },
+   {
+    "slot": "cushions",
+    "product": "cushions-cj-washed-cotton-frayed",
+    "card": "data/products/cushions/cushions-cj-washed-cotton-frayed.json",
+    "option": {
+     "color": "Rust Orange"
+    },
+    "run_list_id": "RL-boho-master-MB1-o3-cushions",
+    "step": "o3-cushions",
+    "sku": "CJZT218451524XC",
+    "layer": "layers/MB1/cushions/cushions-cj-washed-cotton-frayed.png",
+    "shadow": "shadows/MB1/cushions/cushions-cj-washed-cotton-frayed.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.321,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 43974,
+    "alpha_255_px": 39502,
+    "shadow_px": 27686,
+    "bbox_px": [
+     1244,
+     728,
+     1478,
+     953
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 1002,
+     "median_residual_px": 0.356,
+     "unchanged_share": 0.7901,
+     "affine": [
+      [
+       0.99999,
+       0.0002,
+       -0.08735
+      ],
+      [
+       -4e-05,
+       0.99244,
+       1.91873
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o3-cushions.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "throw": [
+   {
+    "slot": "throw",
+    "product": "bedspread-cj-waffle-gauze-fringe-150x200",
+    "card": "data/products/kids/bedspread/bedspread-cj-waffle-gauze-fringe-150x200.json",
+    "option": {
+     "color": "Green"
+    },
+    "run_list_id": "RL-boho-master-MB1-d-throw",
+    "step": "d-throw",
+    "sku": "CJZW264585024XC",
+    "layer": "layers/MB1/throw/bedspread-cj-waffle-gauze-fringe-150x200.png",
+    "shadow": "shadows/MB1/throw/bedspread-cj-waffle-gauze-fringe-150x200.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.268,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 276,
+      "torn": 48,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 220930,
+    "alpha_255_px": 206967,
+    "shadow_px": 33468,
+    "bbox_px": [
+     342,
+     892,
+     1506,
+     1403
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 327,
+     "median_residual_px": 0.634,
+     "unchanged_share": 0.6937,
+     "affine": [
+      [
+       1.0,
+       0.00028,
+       -0.15548
+      ],
+      [
+       -0.00025,
+       0.99244,
+       4.4548
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-throw.json",
+    "z": 140,
+    "shadow_z": 139,
+    "default": true
+   },
+   {
+    "slot": "throw",
+    "product": "sofa-cover-cj-cotton-muslin-fringe",
+    "card": "data/products/sofa-cover/sofa-cover-cj-cotton-muslin-fringe.json",
+    "option": {
+     "color": "Clay"
+    },
+    "run_list_id": "RL-boho-master-MB1-o2-throw",
+    "step": "o2-throw",
+    "sku": "CJYD205807510JQ",
+    "layer": "layers/MB1/throw/sofa-cover-cj-cotton-muslin-fringe.png",
+    "shadow": "shadows/MB1/throw/sofa-cover-cj-cotton-muslin-fringe.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.268,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 276,
+      "torn": 48,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "recolour": {
+     "from_step": "d-throw",
+     "target_lab": [
+      31.0,
+      7.0,
+      9.0
+     ]
+    },
+    "alpha_px": 220930,
+    "alpha_255_px": 206967,
+    "shadow_px": 33468,
+    "bbox_px": [
+     342,
+     892,
+     1506,
+     1403
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 251,
+     "median_residual_px": 0.799,
+     "unchanged_share": 0.6819,
+     "affine": [
+      [
+       0.99901,
+       0.00075,
+       -0.43434
+      ],
+      [
+       0.00011,
+       0.99104,
+       5.65689
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o2-throw-t2.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "throw",
+    "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+    "card": "data/products/master/throw/throw-cj-cotton-gauze-fringe-200x230-linen.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o3-throw",
+    "step": "o3-throw",
+    "sku": "CJYD308038203CX",
+    "layer": "layers/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
+    "shadow": "shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.268,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 245,
+      "torn": 48,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 224328,
+    "alpha_255_px": 210335,
+    "shadow_px": 57312,
+    "bbox_px": [
+     341,
+     891,
+     1507,
+     1404
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 245,
+     "median_residual_px": 0.809,
+     "unchanged_share": 0.6866,
+     "affine": [
+      [
+       0.99935,
+       5e-05,
+       -0.27551
+      ],
+      [
+       6e-05,
+       0.99136,
+       5.42958
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o3-throw.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "bench-throw": [
+   {
+    "slot": "bench-throw",
+    "product": "bench-throw-cj-openwork-knit-fringe-throw",
+    "card": "data/products/entrance/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-d-bench-throw",
+    "step": "d-bench-throw",
+    "sku": "CJYD243663604DW",
+    "layer": "layers/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.png",
+    "shadow": "shadows/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.276,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 9,
+      "torn": 54,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 243088,
+    "alpha_255_px": 226074,
+    "shadow_px": 40415,
+    "bbox_px": [
+     205,
+     945,
+     1420,
+     1483
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 235,
+     "median_residual_px": 0.652,
+     "unchanged_share": 0.5742,
+     "affine": [
+      [
+       0.99936,
+       1e-05,
+       -0.16042
+      ],
+      [
+       0.0001,
+       0.99095,
+       5.81031
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-bench-throw.json",
+    "z": 150,
+    "shadow_z": 149,
+    "default": true
+   },
+   {
+    "slot": "bench-throw",
+    "product": "throw-cj-waffle-blanket-200x230-beige",
+    "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-beige.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o2-bench-throw",
+    "step": "o2-bench-throw",
+    "sku": "CJCS275531425YB",
+    "layer": "layers/MB1/bench-throw/throw-cj-waffle-blanket-200x230-beige.png",
+    "shadow": "shadows/MB1/bench-throw/throw-cj-waffle-blanket-200x230-beige.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.32,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 44,
+      "torn": 25,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 292179,
+    "alpha_255_px": 273748,
+    "shadow_px": 40638,
+    "bbox_px": [
+     204,
+     940,
+     1467,
+     1499
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 251,
+     "median_residual_px": 0.696,
+     "unchanged_share": 0.6797,
+     "affine": [
+      [
+       0.99941,
+       3e-05,
+       -0.26134
+      ],
+      [
+       3e-05,
+       0.99112,
+       5.71826
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o2-bench-throw-t2.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "bench-throw",
+    "product": "bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353",
+    "card": "data/products/master/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o3-bench-throw",
+    "step": "o3-bench-throw",
+    "sku": "12000058941431804",
+    "layer": "layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png",
+    "shadow": "shadows/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.285,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 22,
+      "torn": 28,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 357118,
+    "alpha_255_px": 339191,
+    "shadow_px": 43835,
+    "bbox_px": [
+     196,
+     933,
+     1534,
+     1486
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 258,
+     "median_residual_px": 0.831,
+     "unchanged_share": 0.674,
+     "affine": [
+      [
+       0.99921,
+       -0.00027,
+       0.08598
+      ],
+      [
+       -0.00018,
+       0.99164,
+       5.42665
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o3-bench-throw-t2.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "pouf": [
+   {
+    "slot": "pouf",
+    "product": "pouf-cj-moroccan-oiled-leather-cognac-45",
+    "card": "data/products/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-d-pouf",
+    "step": "d-pouf",
+    "sku": "CJYD265252104DW",
+    "layer": "layers/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.png",
+    "shadow": "shadows/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.27,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 19,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 96249,
+    "alpha_255_px": 90541,
+    "shadow_px": 29534,
+    "bbox_px": [
+     1587,
+     1093,
+     1970,
+     1413
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 542,
+     "median_residual_px": 0.366,
+     "unchanged_share": 0.7394,
+     "affine": [
+      [
+       0.99993,
+       -0.00019,
+       0.04795
+      ],
+      [
+       -9e-05,
+       0.99222,
+       2.06802
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-pouf-t2.json",
+    "z": 160,
+    "shadow_z": 159,
+    "default": true
+   },
+   {
+    "slot": "pouf",
+    "product": "pouf-cj-cotton-knit-ball-cover",
+    "card": "data/products/pouf/pouf-cj-cotton-knit-ball-cover.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o2-pouf",
+    "step": "o2-pouf",
+    "sku": "CJYD270221601AZ",
+    "layer": "layers/MB1/pouf/pouf-cj-cotton-knit-ball-cover.png",
+    "shadow": "shadows/MB1/pouf/pouf-cj-cotton-knit-ball-cover.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.891,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 110252,
+    "alpha_255_px": 101609,
+    "shadow_px": 42067,
+    "bbox_px": [
+     1583,
+     1124,
+     2005,
+     1468
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 595,
+     "median_residual_px": 0.451,
+     "unchanged_share": 0.711,
+     "affine": [
+      [
+       1.0,
+       7e-05,
+       -0.04706
+      ],
+      [
+       -0.00016,
+       0.99085,
+       2.55984
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o2-pouf.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "pouf",
+    "product": "pouf-cj-rattan-vine-low-stool-a",
+    "card": "data/products/pouf/pouf-cj-rattan-vine-low-stool-a.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o3-pouf",
+    "step": "o3-pouf",
+    "sku": "CJJT156916301AZ",
+    "layer": "layers/MB1/pouf/pouf-cj-rattan-vine-low-stool-a.png",
+    "shadow": "shadows/MB1/pouf/pouf-cj-rattan-vine-low-stool-a.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.725,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 54861,
+    "alpha_255_px": 50831,
+    "shadow_px": 13410,
+    "bbox_px": [
+     1645,
+     1207,
+     1954,
+     1423
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 771,
+     "median_residual_px": 0.474,
+     "unchanged_share": 0.7105,
+     "affine": [
+      [
+       0.99993,
+       0.00012,
+       -0.02949
+      ],
+      [
+       -0.0001,
+       0.99112,
+       2.48756
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o3-pouf.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "framed-art": [
+   {
+    "slot": "framed-art",
+    "product": "wall-decor-cj-braided-corn-husk-round-40",
+    "card": "data/products/wall-decor/wall-decor-cj-braided-corn-husk-round-40.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-d-framed-art",
+    "step": "d-framed-art",
+    "sku": "CJJJYSFZ00086-40cm",
+    "layer": "layers/MB1/framed-art/wall-decor-cj-braided-corn-husk-round-40.png",
+    "shadow": "shadows/MB1/framed-art/wall-decor-cj-braided-corn-husk-round-40.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.313,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 23,
+      "torn": 7,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 34217,
+    "alpha_255_px": 31173,
+    "shadow_px": 5907,
+    "bbox_px": [
+     1304,
+     328,
+     1498,
+     540
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 208,
+     "median_residual_px": 0.311,
+     "unchanged_share": 0.9071,
+     "affine": [
+      [
+       1.00014,
+       -0.0023,
+       0.93931
+      ],
+      [
+       8e-05,
+       0.99144,
+       2.23708
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-framed-art.json",
+    "z": 170,
+    "shadow_z": 169,
+    "default": true
+   },
+   {
+    "slot": "framed-art",
+    "product": "wall-decor-cj-water-hyacinth-round-38",
+    "card": "data/products/wall-decor/wall-decor-cj-water-hyacinth-round-38.json",
+    "option": null,
+    "run_list_id": "RL-boho-master-MB1-o2-framed-art",
+    "step": "o2-framed-art",
+    "sku": "CJJT111471505EV",
+    "layer": "layers/MB1/framed-art/wall-decor-cj-water-hyacinth-round-38.png",
+    "shadow": "shadows/MB1/framed-art/wall-decor-cj-water-hyacinth-round-38.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.447,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 38764,
+    "alpha_255_px": 35269,
+    "shadow_px": 3607,
+    "bbox_px": [
+     1303,
+     327,
+     1520,
+     544
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 172,
+     "median_residual_px": 0.344,
+     "unchanged_share": 0.9483,
+     "affine": [
+      [
+       1.00007,
+       5e-05,
+       -0.03219
+      ],
+      [
+       -0.00022,
+       0.99218,
+       2.10389
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o2-framed-art.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ]
+ },
+ "missing": [
+  {
+   "id": "RL-boho-master-MB1-o2-cushions",
+   "slot": "cushions",
+   "kind": "option",
+   "why": "RL-boho-master-MB1-o2-cushions needs --approval FB150"
+  },
+  {
+   "id": "RL-boho-master-MB1-o3-framed-art",
+   "slot": "framed-art",
+   "kind": "option",
+   "why": "RL-boho-master-MB1-o3-framed-art needs --approval FB150"
+  }
+ ]
+}

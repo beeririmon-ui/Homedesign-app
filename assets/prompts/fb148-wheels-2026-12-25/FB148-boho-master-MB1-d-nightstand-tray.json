@@ -1,0 +1,60 @@
+{
+ "id": "FB148-boho-master-MB1-d-nightstand-tray",
+ "run_list_id": "RL-boho-master-MB1-d-nightstand-tray",
+ "take": 1,
+ "style": "boho",
+ "room": "master",
+ "frame": "MB1",
+ "kind": "default",
+ "slot": "nightstand-tray",
+ "product": "nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644",
+ "option": {
+  "size": "30"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it, and add no window, door or opening. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one nightstand tray in wood, the product in image 2: width 30 cm, depth 20 cm, Wood, acacia, strong two-tone grain, oiled, 30cm (#A0673A). It goes standing on the top of the nightstand, in the middle of image 1, centred at about 0.50 of its width from the left and 0.50 of its height from the top.\nTrue size: from end to end it is about 15% of the width of image 1; draw it exactly that size, not larger and not smaller. It is sold empty and shown empty: nothing inside it or on it (no towels, toys, teddy, ball, blanket, books, plants or props). \nLit only by the light already in image 1 (soft daylight from the window on the left); no new light source and no sun patch that is not already there. Its contact shadow and any cast shadow fall to the right and slightly toward the camera, away from the window on the left, the same way as the shadows of the furniture already in image 1; soft edges, no hard black shadow. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands, the bench) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered.\nNo glow, light rim or pale outline around the product, and no rectangular patch, box edge or seam anywhere: the surface around it continues exactly as before. No lettering, logo, label or brand name anywhere. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp, and nothing inside the nightstand tray. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the furniture, the colours and the light. The tray lies FLAT, its whole base on the surface; it never stands upright or leans on the wall.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/boho-master-MB1/d-nightstand-tray/crop.png",
+   "sha256": "226e4bac52f100ebaa4629d7677dc0c166940524b04c1650b72b276914a0806b"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-round-tray.png",
+   "sha256": "a65a603398bdfdf69948f2563d79f9cb60b4fce3a9c4c503a19db92ba51eeaeb"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-nightstand-tray",
+ "crop_px": [
+  515,
+  575,
+  1415,
+  1081
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 457,
+  "median_residual_px": 0.32,
+  "unchanged_share": 0.8771,
+  "affine": [
+   [
+    1.00011,
+    7e-05,
+    -0.04021
+   ],
+   [
+    7e-05,
+    0.99247,
+    1.86385
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/boho-master-MB1/d-nightstand-tray/raw.jpg"
+}

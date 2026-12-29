@@ -1,0 +1,60 @@
+{
+ "id": "FB148-boho-master-MB0-o2-bedding",
+ "run_list_id": "RL-boho-master-MB0-o2-bedding",
+ "take": 1,
+ "style": "boho",
+ "room": "master",
+ "frame": "MB0",
+ "kind": "option",
+ "slot": "bedding",
+ "product": "bedding-cj-washed-linen-natural-set",
+ "option": {
+  "color": "Natural Linen"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the bedding in 100% polyester (us queen size 3 pcs) with one bedding in washed linen (natural linen) from image 2: at the size of the default it replaces (the card has no dimensions), washed linen, natural linen, #D9CDB8. Same spot and same height as the bedding in 100% polyester, true to its card size: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the bed; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands, the bench) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered; where the bedding meets the bed frame, the frame stays in front: the footboard and the rails are never covered, lowered or redrawn. Where the old object was and the new one is not, the bed continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it is a made bed.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/boho-master-MB0/o2-bedding/crop.png",
+   "sha256": "3a2c63b228ffc1b42bcdf0771c08b078f552d352af96c18106cec615d8c33697"
+  },
+  {
+   "path": "assets/renders/fb122-post-fade-2026-12-19/R-boho-master-studio-still-bedding-2.webp",
+   "sha256": "279c2e35f88c69f6a84150929a3d60147d65b369eeb9dccd06c2aa354a0b634c"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-bedding",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 162,
+  "median_residual_px": 1.066,
+  "unchanged_share": 0.7615,
+  "affine": [
+   [
+    0.99932,
+    0.00022,
+    -0.24059
+   ],
+   [
+    -6e-05,
+    0.99068,
+    6.13626
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/boho-master-MB0/o2-bedding/raw.jpg"
+}

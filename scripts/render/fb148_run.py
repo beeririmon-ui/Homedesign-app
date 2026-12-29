@@ -162,6 +162,35 @@ def _place(J):
         return
     import re
     T = json.load(open(PLACE_FILE, encoding='utf-8'))
+    for f_, d_ in T.items():        # a default whose first choice failed fidelity: the option the coordinator named stands in its place
+        for sl, x in d_.items():
+            if x.get('new_card'):       # a default the designer replaced by another product (a ruling with its file): the job takes that card, its still comes from 'use'
+                k = 'RL-' + f_ + '-d-' + sl
+                cd = json.load(open(os.path.join(REPO, x['new_card']), encoding='utf-8'))
+                J[k] = dict(J[k], card_id=cd['id'], card=x['new_card'], option=None, size_cm=cd.get('dimensions_cm'), first_choice=J[k].get('card_id'), substitution=x['new_card_why'],
+                            inputs=[J[k]['inputs'][0], dict(role='our studio still, checked against the SKU', produced_by='RL-still-f150-' + x['new_still'])],
+                            wheel_step=dict(J[k]['wheel_step'], product=cd['id']))
+            if not x.get('sub'):
+                continue
+            pre = 'RL-' + f_ + '-'
+            o = next((q for q in J.values() if q['id'].startswith(pre + 'o') and q['slot'] == sl and q.get('card_id') == x['sub']), None)
+            k = pre + 'd-' + sl
+            if o and k in J:
+                J[k] = dict(J[k], card_id=o['card_id'], card=o.get('card'), option=o.get('option'), inputs=o['inputs'], substitution='default by substitution, first choice failed fidelity',
+                            first_choice=J[k].get('card_id'), wheel_step=dict(J[k]['wheel_step'], product=o['card_id']))
+                J[o['id']] = dict(o, dropped='it is the default of this slot (default by substitution, first choice failed fidelity)')
+                for q in [q for q in J if q.startswith(pre + 'o') and J[q]['slot'] == sl and J[q].get('prompt')]:
+                    t = re.sub(r'replace ONLY the .*? with (a set of|one|\d)', r'replace ONLY the product that is in that spot now with \1', J[q]['prompt'], count=1)
+                    t = re.sub(r'Same spot and same height as the [^,]*,', 'Same spot as the old one,', t)
+                    J[q] = dict(J[q], prompt=re.sub(r', about [0-9.]+ times the (height|width) of the old one', '', t))
+    ST = json.load(open(F150_FILE, encoding='utf-8'))['stills']
+
+    def seen(j):        # QA round 11: the words of the still that was checked against the SKU photo, not the card text (a wrong hue, one piece of a set, ribs)
+        n = [str(q.get('produced_by') or '') for q in j.get('inputs') or []]
+        t = next((ST[q[len('RL-still-f150-'):]] for q in n if q.startswith('RL-still-f150-') and q[len('RL-still-f150-'):] in ST), None)
+        if not t or j['style'] not in ('mediterranean', 'boho'):
+            return None
+        return t.get('room') or (None if re.search(r'fold|lying flat|one on the other', t['text']) else t['text'].rstrip('. ') + f" (main colour {t['hex']})")
     for i, j in list(J.items()):
         F_ = T.get(f"{j['style']}-{j['room']}-{j['frame']}")
         if not F_ or j['kind'] not in ('default', 'placeholder', 'option') or not j.get('prompt') or j.get('fix'):
@@ -171,6 +200,12 @@ def _place(J):
             o = x.get('options', {}).get(j.get('card_id'), {})
             j = dict(j, auto_crop=not x.get('crop'), wheel_step=dict(j['wheel_step'], **({'crop': x['crop']} if x.get('crop') else {})))
             j['prompt'] = re.sub(r'; from its lowest to its highest point it is about [^:;.]*: not larger and not smaller', ': not larger and not smaller', j['prompt'])
+            w_ = o.get('desc') or seen(j)
+            if w_:
+                w_ = w_[0].lower() + w_[1:]
+                j['prompt'] = re.sub(r'replace ONLY .*?\. (?=Same spot|It )', lambda m: f'replace ONLY the product that is in that spot now, all of its pieces, with this product from image 2: {w_}. ', j['prompt'], count=1, flags=re.S)
+                j['prompt'] = re.sub(r'Same spot and same height as the [^,]*,', 'Same spot as the old one,', j['prompt'])
+                j['prompt'] = re.sub(r', about [0-9.]+ times the (height|width) of the old one', '', j['prompt'])
             for a, b in x.get('swap', []) + o.get('swap', []):
                 j['prompt'] = j['prompt'].replace(a, b)
             if o.get('drop'):
@@ -198,12 +233,29 @@ def _place(J):
             at = f"It is centred at about {(b[0] + b[2]) / 2 / w - c[0] / w:.2f} of the width of image 1 from the left and {(b[1] + b[3]) / 2 / h - c[1] / h:.2f} of its height from the top."
             size = f" True size: about {100 * (b[3] - b[1]) / h:.0f}% of the height and about {100 * (b[2] - b[0]) / w:.0f}% of the width of image 1; draw it that size, not larger and not smaller." if x.get('size', True) else ' True to its size in centimetres against the furniture.'
             head = P[:a.start()]
-            if x.get('what'):
-                head = head[:head.index('add ONLY ') + 9] + x['what'] + ', the product in image 2. '
+            w_ = x.get('what') or seen(j)
+            if w_:
+                head = head[:head.index('add ONLY ') + 9] + w_[0].lower() + w_[1:] + ', the product in image 2. '
             j['prompt'] = head.replace('add ONLY exactly', 'add exactly') + x['text'] + ' ' + (at if x.get('at', True) else '') + size + ' ' + keep + '\n' + P[z.start():].lstrip()
         if x.get('stage'):
             j['stage'] = x['stage']
+        if x.get('one_more'):      # one take over the usual two, only where the coordinator ordered it by name; the reason stands in the file
+            j['max_takes'] = MAX_TAKES + 1
         J[i] = j
+
+
+def sku_of(cd, option=None):
+    """the SKU id of the drawn variant: the one whose option values match the option of the job, the room size first (QA round 11: ids of another colour); else the card's own"""
+    base = (cd.get('supplier') or {}).get('sku')
+    ks = (cd.get('options') or {}).get('skus') if isinstance(cd.get('options'), dict) else None
+    n = lambda t: str(t).lower().replace('-', ' ').strip()  # noqa: E731
+    want = [n(v) for v in (option or {}).values()]
+    if not ks or not want:
+        return base
+    room = next((k for k in ks if k.get('in_room')), next((k for k in ks if k.get('id') == base), ks[0])).get('values') or {}
+    ok = [k for k in ks if all(any(w == n(v) or n(v).startswith(w + ' ') or w.startswith(n(v) + ' ') or n(v).endswith(' ' + w) for v in (k.get('values') or {}).values()) for w in want)]
+    ok.sort(key=lambda k: -sum(room.get(a) == v for a, v in (k.get('values') or {}).items()))
+    return ok[0]['id'] if ok else base
 
 
 def runlist(path=RUNLIST):
@@ -445,7 +497,7 @@ KEEP = ('c148', 'edit_of', 'edge_ok', 'cut', 'zone', 'zone_set', 'refit', 'dropp
 
 def make_cfg(style, room, frame):
     J, ids = runlist()
-    inp = set(ids)
+    inp = set(ids) | {i for i in J if J[i]['kind'] == 'recolour' and style in ('mediterranean', 'boho')}      # the $0 recolours are not in the paid run order
     js = [J[i] for i in J if i in inp and (J[i]['style'], J[i]['room'], J[i]['frame']) == (style, room, frame) and J[i]['kind'] != 'still']
     root = fdir(js[0])
     os.makedirs(root, exist_ok=True)

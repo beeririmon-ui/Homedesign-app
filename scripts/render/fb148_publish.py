@@ -93,7 +93,9 @@ def frame(spec):
             cd = json.load(open(cp_))
             o_ = cd.get('options')
             hit = [v for v in (o_ if isinstance(o_, list) else []) if isinstance(v, dict) and v.get('sku') and j.get('option') and all(str(q) in json.dumps(v, ensure_ascii=False) for q in j['option'].values())]
-            row['sku'] = hit[0]['sku'] if hit else (cd.get('supplier') or {}).get('sku')        # the drawn look is this SKU (null: the shop gives none)
+            row['sku'] = hit[0]['sku'] if hit else F.sku_of(cd, j.get('option'))        # the drawn look is this SKU (null: the shop gives none)
+        if j.get('substitution') and s['kind'] == 'default':
+            row.update(substitution=j['substitution'], first_choice=j.get('first_choice'))
         if s.get('placeholder'):
             row['placeholder'] = dict(rule='FB145', site=j['placeholder'].get('site') if j.get('placeholder') else None)
         if s.get('qa'):
@@ -116,7 +118,7 @@ def frame(spec):
                 row[kind] = rel
         cj = json.load(open(os.path.join(d, 'cut.json')))
         cj['edge_gates'] = W_ED.gates(s['slot'], *W.lay(c, sid))
-        if not cj['edge_gates']['ok'] and not s.get('edge_ok') and s['slot'] != 'floor-planter':      # leaves: the rough measure is for a smooth product
+        if not cj['edge_gates']['ok'] and not s.get('edge_ok') and s['slot'] not in ('floor-planter', 'planter'):      # leaves: the rough measure is for a smooth product
             raise SystemExit(f'{spec} {sid}: the edge gate fails {cj["edge_gates"]} (fix the cut, or note edge_ok in the cfg)')
         row['edge_gates'] = cj.get('edge_gates')
         if cj.get('recolour'):
