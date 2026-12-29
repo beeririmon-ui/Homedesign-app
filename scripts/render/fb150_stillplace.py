@@ -64,7 +64,10 @@ for q in json.load(open(sys.argv[1])):
     zy = cv2.GaussianBlur(zy, (0, 0), 3)
     dx, dy, bl, st = q['shadow']
     P_ = []
-    for x_, y_ in q.get('at') or [[q['x'], q['y']]]:          # one still piece stands for every piece of the set
+    r0_ = r
+    for at_ in q.get('at') or [[q['x'], q['y']]]:          # one still piece stands for every piece of the set; a third value: its size against the first
+        x_, y_ = at_[:2]
+        r = r0_ * (at_[2] if len(at_) > 2 else 1)
         M = np.float32([[r, 0, x_ - r * (xs.min() + xs.max()) / 2], [0, r * q.get('ky', 1), y_ - r * q.get('ky', 1) * ys.max()]])
         sg = .42 / r
         a = np.clip(cv2.warpAffine(cv2.GaussianBlur(m, (0, 0), sg), M, (Wd, H), flags=cv2.INTER_LINEAR), 0, 1)
