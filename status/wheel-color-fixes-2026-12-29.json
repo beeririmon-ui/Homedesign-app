@@ -1,0 +1,281 @@
+{
+ "id": "wheel-color-fixes-2026-12-29",
+ "date": "2026-12-29",
+ "by": "render-agent",
+ "usd": 0,
+ "scripts": [
+  "assets/renders/wheel-color-2026-12-29/fixes-2/recolour.py",
+  "assets/renders/wheel-color-2026-12-29/fixes-2/basket.py"
+ ],
+ "colour_method": "target inside the bands of the SKU photo Lab; the warmth of the room added lightly; ab_distance = distance in a,b only (the exposure of the supplier photo is not known)",
+ "FOR-QA-WHEEL-COLOR-2": [
+  {
+   "frame": "bath.mediterranean",
+   "slot": "hand-towel",
+   "card_id": "hand-towel-aliexpress-pure-linen-towel-38x55",
+   "colour": "linen",
+   "sku": "12000059652334993",
+   "layer": "assets/renders/wheel-color-2026-12-29/mediterranean-bath/layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--wc-linen-v2.png",
+   "shadow": "assets/renders/wheel-color-2026-12-29/mediterranean-bath/shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--wc-linen.png",
+   "replaces_failed": "assets/renders/wheel-color-2026-12-29/mediterranean-bath/layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--wc-linen.png",
+   "source_layer": "assets/renders/fb148-2026-12-25/mediterranean-bath/layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png",
+   "on_site_allowed": false,
+   "waits_on": "qa-agent",
+   "sku_photo_lab": {
+    "median": [
+     74.2,
+     2.2,
+     5.2
+    ],
+    "lit": [
+     78.4,
+     1.8,
+     4.3
+    ]
+   },
+   "before": {
+    "median": [
+     60.5,
+     2.9000000953674316,
+     16.200000762939453
+    ],
+    "lit": [
+     76.30000305175781,
+     2.4000000953674316,
+     16.600000381469727
+    ]
+   },
+   "after": {
+    "median": [
+     59.599998474121094,
+     2.0,
+     5.400000095367432
+    ],
+    "lit": [
+     75.5,
+     1.600000023841858,
+     3.9000000953674316
+    ]
+   },
+   "ab_distance_to_sku": {
+    "before_median": 11.0,
+    "after_median": 0.3,
+    "before_lit": 12.3,
+    "after_lit": 0.4
+   },
+   "gates": {
+    "rnd2_outside_px": 0,
+    "alpha_same_as_source": true,
+    "room_px_in_the_layer_changed": 343,
+    "edge": true,
+    "dE76_in_room_to_other_options": {
+     "hand-towel-aliexpress-pure-linen-towel-38x55": 35.0,
+     "hand-towel-aliexpress-pure-linen-towel-38x55--olive": 24.0
+    }
+   },
+   "note": "the 343 px changed at the rim are the orange remnant of the caramel source, now dyed too"
+  },
+  {
+   "frame": "master-mb1.modern-country",
+   "slot": "bench-throw",
+   "card_id": "bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353",
+   "colour": "matcha green",
+   "sku": "12000058941431828",
+   "layer": "assets/renders/wheel-color-2026-12-29/modern-country-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353--wc-matcha-green-v2.png",
+   "shadow": "assets/renders/wheel-color-2026-12-29/modern-country-master/shadows/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353--wc-matcha-green.png",
+   "replaces_failed": "assets/renders/wheel-color-2026-12-29/modern-country-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353--wc-matcha-green.png",
+   "source_layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353.png",
+   "on_site_allowed": false,
+   "waits_on": "qa-agent",
+   "sku_photo_lab": {
+    "median": [
+     68.2,
+     -2.8,
+     11.3
+    ],
+    "lit": [
+     74.7,
+     -2.8,
+     10.3
+    ]
+   },
+   "before": {
+    "median": [
+     61.099998474121094,
+     -5.699999809265137,
+     19.299999237060547
+    ],
+    "lit": [
+     82.4000015258789,
+     -7.0,
+     23.299999237060547
+    ]
+   },
+   "after": {
+    "median": [
+     61.099998474121094,
+     -3.5999999046325684,
+     11.0
+    ],
+    "lit": [
+     82.4000015258789,
+     -4.300000190734863,
+     12.5
+    ]
+   },
+   "ab_distance_to_sku": {
+    "before_median": 8.5,
+    "after_median": 0.9,
+    "before_lit": 13.7,
+    "after_lit": 2.7
+   },
+   "gates": {
+    "rnd2_outside_px": 0,
+    "alpha_same_as_source": true,
+    "room_px_in_the_layer_changed": 0,
+    "edge": true,
+    "dE76_in_room_to_other_options": {
+     "bench-throw-cj-waffle-blanket-200x230-beige-h1": 10.9,
+     "bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353": 8.0
+    }
+   },
+   "note": "with the true SKU colour it is dE 8.0 in the room from the sage option already in this wheel, under the 10 used in the first round: for QA / the designer to decide"
+  },
+  {
+   "frame": "master-mb1.nordic",
+   "slot": "bench-throw",
+   "card_id": "bench-throw-aliexpress-muslin-6-layer-light-gray-130x150-556353",
+   "colour": "beige",
+   "sku": "12000058941431804",
+   "layer": "assets/renders/wheel-color-2026-12-29/nordic-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-light-gray-130x150-556353--wc-beige-v2.png",
+   "shadow": "assets/renders/wheel-color-2026-12-29/nordic-master/shadows/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-light-gray-130x150-556353--wc-beige.png",
+   "replaces_failed": "assets/renders/wheel-color-2026-12-29/nordic-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-light-gray-130x150-556353--wc-beige.png",
+   "source_layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-light-gray-130x150-556353.png",
+   "on_site_allowed": false,
+   "waits_on": "qa-agent",
+   "sku_photo_lab": {
+    "median": [
+     83.1,
+     2.4,
+     7.4
+    ],
+    "lit": [
+     87.1,
+     1.8,
+     6.6
+    ]
+   },
+   "before": {
+    "median": [
+     51.70000076293945,
+     4.599999904632568,
+     17.399999618530273
+    ],
+    "lit": [
+     81.19999694824219,
+     5.900000095367432,
+     23.200000762939453
+    ]
+   },
+   "after": {
+    "median": [
+     54.29999923706055,
+     2.4000000953674316,
+     8.0
+    ],
+    "lit": [
+     83.5,
+     2.9000000953674316,
+     8.899999618530273
+    ]
+   },
+   "ab_distance_to_sku": {
+    "before_median": 10.2,
+    "after_median": 0.6,
+    "before_lit": 17.1,
+    "after_lit": 2.5
+   },
+   "gates": {
+    "rnd2_outside_px": 0,
+    "alpha_same_as_source": true,
+    "room_px_in_the_layer_changed": 0,
+    "edge": true,
+    "dE76_in_room_to_other_options": {
+     "sofa-cover-cj-cotton-muslin-fringe": 10.0,
+     "bench-throw-aliexpress-muslin-6-layer-light-gray-130x150-556353": 16.7
+    }
+   }
+  },
+  {
+   "frame": "boy.modern-country",
+   "slot": "toy-basket",
+   "card_id": "toy-basket-cj-jute-rope-cylinder",
+   "layer": "assets/renders/wheel-color-2026-12-29/modern-country-boy/layers/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder-v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-boy/shadows/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder.png",
+   "shadow_note": "unchanged",
+   "replaces": {
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder.png",
+    "manifests": [
+     "site/tools/tour/fb148/boy.modern-country.manifest.json",
+     "assets/renders/fb148-2026-12-25/modern-country-boy/manifest-wheels-fb148-K-boy.json"
+    ],
+    "where": [
+     "layers[slot=toy-basket] (default, z 120)",
+     "wheels.toy-basket.sets.toy-basket-cj-jute-rope-cylinder-large"
+    ]
+   },
+   "needs": "goes in only together with the bedspread layer below: without it the striped bedding shows through the handles over beige-khaki",
+   "on_site_allowed": false,
+   "waits_on": "qa-agent",
+   "gates": {
+    "rnd2_outside_px": {
+     "sage": 0,
+     "khaki": 0,
+     "white": 0
+    },
+    "green_px_round_the_basket": {
+     "khaki": [
+      1771,
+      0
+     ],
+     "white": [
+      1747,
+      0
+     ]
+    },
+    "edge": true
+   }
+  },
+  {
+   "frame": "boy.modern-country",
+   "slot": "bedspread",
+   "card_id": "bedspread-cj-six-layer-gauze-quilt",
+   "colour": "beige khaki",
+   "layer": "assets/renders/wheel-color-2026-12-29/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt-v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-boy/shadows/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+   "shadow_note": "unchanged",
+   "why": "the approved layer has a basket-shaped hole; it is closed in code",
+   "replaces": {
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+    "manifests": [
+     "site/tools/tour/fb148/boy.modern-country.manifest.json",
+     "assets/renders/fb148-2026-12-25/modern-country-boy/manifest-wheels-fb148-K-boy.json"
+    ],
+    "where": [
+     "wheels.bedspread.sets.bedspread-cj-six-layer-gauze-quilt-04-beige-khaki"
+    ]
+   },
+   "renderer_verdict": "not clean at x2 after one attempt and one correction: no green left, but the filled cloth inside the right handle and in a thin band above the rim is smooth and slightly grey",
+   "on_site_allowed": false,
+   "waits_on": "qa-agent",
+   "gates": {
+    "rnd2_outside_px": 0,
+    "edge": true
+   }
+  }
+ ],
+ "not_fixed": [
+  "toy-basket-cj-rattan-lined-34x34x35 (same frame, in the tour): the same sage pieces are baked round it and through its handle, and show over beige-khaki",
+  "the studio stills of the three colours were not touched; their main Lab is yellower than the SKU photo: linen b 12.5 against 5.2, matcha 15.8 against 11.3, beige 10.7 against 7.4"
+ ]
+}
