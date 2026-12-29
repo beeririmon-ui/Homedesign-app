@@ -94,6 +94,16 @@ const DRAFT = [
   // MOCK59: the picture holds one crate and the slot sells a pair: its words first, then its price
   'shelf-boxes-aliexpress-wood-crate-29x20x13',
   'nightstand-objects-foxhome-hiba-ceramic-candle-500g-cream',
+  // MOCK63 (FB150): new with the bathrooms, the country rooms and the curtains; not in data/economics yet
+  'bath-mat-aliexpress-waffle-bath-mat-rug-487304',
+  'bin-aliexpress-wood-veneer-round-bin-23x30',
+  'bath-mat-aliexpress-white-hotel-cotton-40x60',
+  'towel-ring-aliexpress-walnut-black-ring-14-5',
+  'toothbrush-cup-aliexpress-plain-white-ceramic-7-7x10-5',
+  'bookends-cj-wooden-squirrel-pair',
+  'toy-basket-cj-rattan-lined-34x34x35',
+  'curtains-aliexpress-natural-linen-curtains-84-784378',
+  'curtains-aliexpress-cotton-linen-curtain-look-902882-work',
 ];
 const cfgs = readdirSync(url('../../tools/tour/'))
   .filter((n) => /^[a-z0-9-]+\.[a-z0-9-]+\.json$/.test(n))

@@ -14,8 +14,9 @@ describe('MOCK63: the print wheels’ pictures', () => {
   it('only what a print_wheel names: its card, its design, its size, and never a dropped one', () => {
     const named = new Set<string>();
     for (const n of readdirSync(sitePath('tools/tour')).filter((x) => x.endsWith('.json'))) {
-      const w = (JSON.parse(readFileSync(sitePath('tools/tour', n), 'utf8')) as { print_wheel?: { size: string; options: { card: string; designs: string[] }[] } })
-        .print_wheel;
+      const w = (
+        JSON.parse(readFileSync(sitePath('tools/tour', n), 'utf8')) as { print_wheel?: { size: string; options: { card: string; designs: string[] }[] } }
+      ).print_wheel;
       for (const o of w?.options ?? []) for (const d of o.designs) named.add(`${o.card}:${d}:${w!.size}`);
     }
     const { drop } = JSON.parse(readFileSync(sitePath('tools/tour/print-art.json'), 'utf8')) as { drop: Record<string, string> };

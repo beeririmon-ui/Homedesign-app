@@ -264,7 +264,8 @@ for (const n of files) {
   const before = typeof c.fb148 === 'string' ? read<Src>(repoPath(c.fb148)).previous : undefined;
   if (before === null) continue;
   const own = before ? new Set(read<Prev>(repoPath(before)).layers.map((l) => l.slot)) : null;
-  for (const [id, s] of Object.entries(c.slots)) if (s.depth_m && (!own || own.has(id)) && !known.has(`${c.camera}/${id}`)) known.set(`${c.camera}/${id}`, s.depth_m);
+  for (const [id, s] of Object.entries(c.slots))
+    if (s.depth_m && (!own || own.has(id)) && !known.has(`${c.camera}/${id}`)) known.set(`${c.camera}/${id}`, s.depth_m);
 }
 const KY = 1.1852;
 const depth = (camera: string, slot: string, bbox: Row['bbox_px'], canvas: [number, number]): number => {
