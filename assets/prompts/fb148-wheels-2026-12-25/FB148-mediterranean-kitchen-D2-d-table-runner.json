@@ -1,0 +1,61 @@
+{
+ "id": "FB148-mediterranean-kitchen-D2-d-table-runner",
+ "run_list_id": "RL-mediterranean-kitchen-D2-d-table-runner",
+ "take": 1,
+ "style": "mediterranean",
+ "room": "kitchen",
+ "frame": "D2",
+ "kind": "default",
+ "slot": "table-runner",
+ "product": "table-runner-aliexpress-french-linen-stonewash-40x140",
+ "option": {
+  "color": "caramel",
+  "size": "40x140"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it, and add no window, door or opening. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one table runner in 100% linen, the product in image 2: 40 x 140 cm (a flat textile), 100% linen, washed linen, soft crumple, visible slub, plain double-folded hem, no fringe, caramel (#B07A44). It lies flat lengthwise along the middle of the dining table at the left edge of image 1; only its right end is in the picture, about 15 cm before the end of the table. It is centred at about 0.16 of the width of image 1 from the left and 0.50 of its height from the top. True to its size in centimetres against the furniture. \nLit only by the light already in image 1 (the soft daylight of image 1); no new light source and no sun patch that is not already there. Its contact shadow and any cast shadow fall away from the window light, the same way as the shadows of the furniture already in image 1; soft edges, no hard black shadow. The fixed furniture (the dining table, the dining chairs, the dining bench, the kitchen run) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered.\nNo glow, light rim or pale outline around the product, and no rectangular patch, box edge or seam anywhere: the surface around it continues exactly as before. No lettering, logo, label or brand name anywhere. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the furniture, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-kitchen-D2/d-table-runner/crop.png",
+   "sha256": "f56d317b083de339b6104d0295967a7f930301e82a56faa696ad8b4b4788c2c9"
+  },
+  {
+   "path": "assets/renders/wheel-studio/warm-modern/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+   "sha256": "8e53c6672bb63a9415a9e37fff6eb98c90bd5d94ee54a0648060c2cbe3be5dd0"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-table-runner",
+ "crop_px": [
+  0,
+  736,
+  900,
+  1242
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 206,
+  "median_residual_px": 0.32,
+  "unchanged_share": 0.9617,
+  "affine": [
+   [
+    1.00011,
+    0.00021,
+    -0.13029
+   ],
+   [
+    -0.00021,
+    0.99231,
+    1.97421
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-kitchen-D2/d-table-runner/raw.jpg"
+}

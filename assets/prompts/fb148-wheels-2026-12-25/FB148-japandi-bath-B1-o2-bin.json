@@ -1,0 +1,57 @@
+{
+ "id": "FB148-japandi-bath-B1-o2-bin",
+ "run_list_id": "RL-japandi-bath-B1-o2-bin",
+ "take": 1,
+ "style": "japandi",
+ "room": "bath",
+ "frame": "B1",
+ "kind": "option",
+ "slot": "bin",
+ "product": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the bin in bent wood veneer (warm tone) with one waste basket in washable kraft paper (neutral tone) from image 2: 25 cm wide and 30 cm tall, about 1.2 times as tall as it is wide, washable kraft paper, neutral tone, #9A9A96. Same spot and same height as the bin in bent wood veneer, true to its card size, about 0.94 times the height of the old one: not larger and not smaller. It is sold empty and shown empty: nothing inside it or on it (no towels, toys, teddy, ball, blanket, books, plants or props). Lit by the room's own light, with a soft contact shadow on the floor; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the vanity, the wc ledge, the wc, the mirror, the shower cladding) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the floor continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp, and nothing inside the waste basket. Everything else in image 1 stays exactly the same.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-bath-B1/o2-bin/crop.png",
+   "sha256": "0a88ae5db17c60338bf470ebf297ad70d8dc5a2382178d7da35acca5afc118fa"
+  },
+  {
+   "path": "assets/renders/wheel-studio/warm-modern/work/waste-basket/waste-basket-aliexpress-washable-kraft-paper-bin-25x40.png",
+   "sha256": "6744c858961d6b4b5623b36f7effc9feb07b604abecceec3835b8ab7c1b8fe44"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-bin",
+ "crop_px": [
+  815,
+  1024,
+  1715,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 241,
+  "median_residual_px": 0.363,
+  "unchanged_share": 0.9174,
+  "affine": [
+   [
+    1.00023,
+    -0.00046,
+    0.04162
+   ],
+   [
+    0.00011,
+    0.99162,
+    2.0181
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-bath-B1/o2-bin/raw.jpg"
+}

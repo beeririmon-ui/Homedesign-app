@@ -104,11 +104,19 @@ def frame(spec):
                 rel = f'{fld}/{fr}/{s["slot"]}/{name}.png'
                 q = os.path.join(out, rel)
                 os.makedirs(os.path.dirname(q), exist_ok=True)
-                cv2.imwrite(q, cv2.imread(p, cv2.IMREAD_UNCHANGED), [cv2.IMWRITE_PNG_COMPRESSION, 9])
+                px = cv2.imread(p, cv2.IMREAD_UNCHANGED)
+                v = 1           # FB150 (2026-12-29): a file that is in the repo is never written over; a changed layer gets the next name (--v2, --v3)
+                while os.path.exists(q) and not np.array_equal(cv2.imread(q, cv2.IMREAD_UNCHANGED), px):
+                    v += 1
+                    rel = f'{fld}/{fr}/{s["slot"]}/{name}--v{v}.png'
+                    q = os.path.join(out, rel)
+                if not os.path.exists(q):
+                    cv2.imwrite(q, px, [cv2.IMWRITE_PNG_COMPRESSION, 9])
+                    print('new file', rel)
                 row[kind] = rel
         cj = json.load(open(os.path.join(d, 'cut.json')))
         cj['edge_gates'] = W_ED.gates(s['slot'], *W.lay(c, sid))
-        if not cj['edge_gates']['ok'] and not s.get('edge_ok'):
+        if not cj['edge_gates']['ok'] and not s.get('edge_ok') and s['slot'] != 'floor-planter':      # leaves: the rough measure is for a smooth product
             raise SystemExit(f'{spec} {sid}: the edge gate fails {cj["edge_gates"]} (fix the cut, or note edge_ok in the cfg)')
         row['edge_gates'] = cj.get('edge_gates')
         if cj.get('recolour'):

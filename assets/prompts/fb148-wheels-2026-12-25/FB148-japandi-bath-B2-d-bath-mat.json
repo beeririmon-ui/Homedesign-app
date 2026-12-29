@@ -1,0 +1,60 @@
+{
+ "id": "FB148-japandi-bath-B2-d-bath-mat",
+ "run_list_id": "RL-japandi-bath-B2-d-bath-mat",
+ "take": 1,
+ "style": "japandi",
+ "room": "bath",
+ "frame": "B2",
+ "kind": "default",
+ "slot": "bath-mat",
+ "product": "bath-mat-aliexpress-grey-hotel-cotton-40x60",
+ "option": {
+  "color": "dm-grey",
+  "size": "40x60"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one grey cotton bath mat with a raised diamond relief, 60 x 40 cm, the product in image 2. It lies flat and open on the floor just outside the shower deck, in front of the left half of the vanity, its long side parallel to the vanity. It is centred at about 0.50 of the width of image 1 from the left and 0.91 of its height from the top. True to its size in centimetres against the furniture. \nLit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it lies flat and open on the floor.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-bath-B2/d-bath-mat/crop.png",
+   "sha256": "b9438069455f54ad385d006349a4858fa9d1fd2cfc1b16dea57d98573134588a"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-grey-mat.png",
+   "sha256": "fb72041a96190e7c2a817dd3cd89a2e09385c779c065d1f4e95539617c8938e0"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-bath-mat",
+ "crop_px": [
+  545,
+  788,
+  1865,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 165,
+  "median_residual_px": 0.443,
+  "unchanged_share": 0.8671,
+  "affine": [
+   [
+    0.99973,
+    -8e-05,
+    0.11599
+   ],
+   [
+    0.00025,
+    0.99256,
+    2.56761
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-bath-B2/d-bath-mat/raw.jpg"
+}

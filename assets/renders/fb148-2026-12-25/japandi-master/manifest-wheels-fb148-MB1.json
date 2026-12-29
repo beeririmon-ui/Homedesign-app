@@ -1,0 +1,2611 @@
+{
+ "id": "japandi-master-MB1-wheels-fb148",
+ "frame": "MB1",
+ "room": "master",
+ "style": "japandi",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/master/plate-japandi-master-MB1.jpg",
+ "created": "2026-12-29T14:30:36+00:00",
+ "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
+ "previous": null,
+ "layers": [
+  {
+   "slot": "curtains",
+   "product": "curtains-cj-japanese-linen-half-shade",
+   "card": "data/products/curtains/curtains-cj-japanese-linen-half-shade.json",
+   "option": null,
+   "run_list_id": "RL-japandi-master-MB1-d-curtains",
+   "step": "d-curtains",
+   "sku": "CJYD218713946TG",
+   "layer": "layers/MB1/curtains/curtains-cj-japanese-linen-half-shade.png",
+   "shadow": "shadows/MB1/curtains/curtains-cj-japanese-linen-half-shade.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.12,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 177,
+     "torn": 108,
+     "note": true,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 547296,
+   "alpha_255_px": 528795,
+   "shadow_px": 58470,
+   "bbox_px": [
+    0,
+    0,
+    999,
+    1246
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 79,
+    "median_residual_px": 0.783,
+    "unchanged_share": 0.9005,
+    "affine": [
+     [
+      0.99923,
+      -0.00018,
+      0.30194
+     ],
+     [
+      -0.0002,
+      0.99014,
+      6.80532
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-curtains.json",
+   "z": 10,
+   "shadow_z": 9,
+   "default": true
+  },
+  {
+   "slot": "bedside-sconces",
+   "product": "bedside-sconces-cj-white-fabric-cube-15",
+   "card": "data/products/master/bedside-sconces/bedside-sconces-cj-white-fabric-cube-15.json",
+   "option": null,
+   "run_list_id": "RL-japandi-master-MB1-d-bedside-sconces",
+   "step": "d-bedside-sconces",
+   "sku": "CJYD270937112LO",
+   "layer": "layers/MB1/bedside-sconces/bedside-sconces-cj-white-fabric-cube-15.png",
+   "shadow": "shadows/MB1/bedside-sconces/bedside-sconces-cj-white-fabric-cube-15.png",
+   "light": "light/MB1/bedside-sconces/bedside-sconces-cj-white-fabric-cube-15.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.268,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 21097,
+   "alpha_255_px": 16778,
+   "shadow_px": 0,
+   "bbox_px": [
+    963,
+    573,
+    1938,
+    677
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 55,
+    "median_residual_px": 0.63,
+    "unchanged_share": 0.6593,
+    "affine": [
+     [
+      0.99929,
+      0.00086,
+      -0.2959
+     ],
+     [
+      -0.00066,
+      0.99297,
+      3.40907
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-bedside-sconces.json",
+   "z": 20,
+   "shadow_z": 19,
+   "default": true
+  },
+  {
+   "slot": "sill-vase",
+   "product": "vase-cj-coarse-sand-white-tall",
+   "card": "data/products/vase/vase-cj-coarse-sand-white-tall.json",
+   "option": null,
+   "run_list_id": "RL-japandi-master-MB1-d-sill-vase",
+   "step": "d-sill-vase",
+   "sku": "CJJT280712502BY",
+   "layer": "layers/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
+   "shadow": "shadows/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.471,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 20136,
+   "alpha_255_px": 17448,
+   "shadow_px": 7267,
+   "bbox_px": [
+    627,
+    612,
+    769,
+    768
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 158,
+    "median_residual_px": 0.359,
+    "unchanged_share": 0.9469,
+    "affine": [
+     [
+      1.00005,
+      -0.00023,
+      0.02717
+     ],
+     [
+      -7e-05,
+      0.99193,
+      1.96847
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-sill-vase.json",
+   "z": 30,
+   "shadow_z": 29,
+   "default": true
+  },
+  {
+   "slot": "planter",
+   "product": "planter-cj-cement-ribbed-belly",
+   "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+   "option": null,
+   "run_list_id": "RL-japandi-master-MB1-d-planter",
+   "step": "d-planter",
+   "sku": "CJJT154204209IR",
+   "layer": "layers/MB1/planter/planter-cj-cement-ribbed-belly.png",
+   "shadow": "shadows/MB1/planter/planter-cj-cement-ribbed-belly.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.312,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.502,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 71493,
+   "alpha_255_px": 66659,
+   "shadow_px": 25412,
+   "bbox_px": [
+    2322,
+    1022,
+    2602,
+    1310
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 117,
+    "median_residual_px": 0.601,
+    "unchanged_share": 0.8922,
+    "affine": [
+     [
+      1.00025,
+      0.00011,
+      -0.1071
+     ],
+     [
+      0.00012,
+      0.99058,
+      3.84425
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-planter.json",
+   "z": 40,
+   "shadow_z": 39,
+   "default": true
+  },
+  {
+   "slot": "nightstand-tray",
+   "product": "nightstand-tray-cj-ebony-rounded-rect-25x18",
+   "card": "data/products/master/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.json",
+   "option": null,
+   "run_list_id": "RL-japandi-master-MB1-d-nightstand-tray",
+   "step": "d-nightstand-tray",
+   "sku": "CJYD259233305EV",
+   "layer": "layers/MB1/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png",
+   "shadow": "shadows/MB1/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.45,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 4074,
+   "alpha_255_px": 2317,
+   "shadow_px": 7339,
+   "bbox_px": [
+    905,
+    822,
+    1070,
+    850
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 106,
+    "median_residual_px": 0.385,
+    "unchanged_share": 0.957,
+    "affine": [
+     [
+      1.00012,
+      -0.00055,
+      0.12635
+     ],
+     [
+      -0.0004,
+      0.99249,
+      1.99991
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-nightstand-tray.json",
+   "z": 50,
+   "shadow_z": 49,
+   "default": true
+  },
+  {
+   "slot": "nightstand-vase",
+   "product": "nightstand-vase-cj-wabi-stoneware-flared-23",
+   "card": "data/products/master/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.json",
+   "option": null,
+   "run_list_id": "RL-japandi-master-MB1-d-nightstand-vase",
+   "step": "d-nightstand-vase",
+   "sku": "CJYD276770801AZ",
+   "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+   "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.994,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 1,
+     "torn": 16,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 6821,
+   "alpha_255_px": 4067,
+   "shadow_px": 9870,
+   "bbox_px": [
+    919,
+    713,
+    1000,
+    847
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 70,
+    "median_residual_px": 0.425,
+    "unchanged_share": 0.4694,
+    "affine": [
+     [
+      1.00062,
+      -0.00066,
+      -0.09943
+     ],
+     [
+      0.001,
+      0.99161,
+      1.56877
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-nightstand-vase.json",
+   "z": 60,
+   "shadow_z": 59,
+   "default": true
+  },
+  {
+   "slot": "trinket-dish",
+   "product": "trinket-dish-cj-organic-ceramic-tray-black",
+   "card": "data/products/master/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.json",
+   "option": null,
+   "run_list_id": "RL-japandi-master-MB1-d-trinket-dish",
+   "step": "d-trinket-dish",
+   "sku": "CJYD314160102BY",
+   "layer": "layers/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png",
+   "shadow": "shadows/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.788,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 3215,
+   "alpha_255_px": 2094,
+   "shadow_px": 2776,
+   "bbox_px": [
+    968,
+    809,
+    1062,
+    847
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 122,
+    "median_residual_px": 0.316,
+    "unchanged_share": 0.9659,
+    "affine": [
+     [
+      1.00059,
+      1e-05,
+      -0.20741
+     ],
+     [
+      8e-05,
+      0.9919,
+      1.91642
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-trinket-dish-t2.json",
+   "z": 70,
+   "shadow_z": 69,
+   "default": true
+  },
+  {
+   "slot": "candle-holders",
+   "product": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair",
+   "card": "data/products/dining/candle-holders/candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair.json",
+   "option": null,
+   "run_list_id": "RL-japandi-master-MB1-d-candle-holders",
+   "step": "d-candle-holders",
+   "sku": "12000036735506414",
+   "layer": "layers/MB1/candle-holders/candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair.png",
+   "shadow": "shadows/MB1/candle-holders/candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.64,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 4915,
+   "alpha_255_px": 3015,
+   "shadow_px": 7938,
+   "bbox_px": [
+    1784,
+    889,
+    1951,
+    925
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 129,
+    "median_residual_px": 0.297,
+    "unchanged_share": 0.9456,
+    "affine": [
+     [
+      1.0,
+      -0.00033,
+      0.05958
+     ],
+     [
+      1e-05,
+      0.99209,
+      2.01686
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-candle-holders-t2.json",
+   "z": 80,
+   "shadow_z": 79,
+   "default": true
+  },
+  {
+   "slot": "pillowcases",
+   "product": "pillowcases-cj-linen-pair-coconut-button",
+   "card": "data/products/master/pillowcases/pillowcases-cj-linen-pair-coconut-button.json",
+   "option": null,
+   "run_list_id": "RL-japandi-master-MB1-d-pillowcases",
+   "step": "d-pillowcases",
+   "sku": "CJYD2803805",
+   "layer": "layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+   "shadow": "shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.443,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 114474,
+   "alpha_255_px": 105813,
+   "shadow_px": 20962,
+   "bbox_px": [
+    1076,
+    705,
+    1736,
+    944
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 176,
+    "median_residual_px": 0.537,
+    "unchanged_share": 0.9113,
+    "affine": [
+     [
+      0.99993,
+      0.00012,
+      0.06397
+     ],
+     [
+      -0.0001,
+      0.99096,
+      3.30672
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-pillowcases.json",
+   "z": 90,
+   "shadow_z": 89,
+   "default": true
+  },
+  {
+   "slot": "bedding",
+   "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+   "card": "data/products/master/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.json",
+   "option": null,
+   "run_list_id": "RL-japandi-master-MB1-d-bedding",
+   "step": "d-bedding",
+   "sku": "CJCS297741849WD",
+   "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+   "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.618,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 131,
+     "torn": 40,
+     "note": true,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 412093,
+   "alpha_255_px": 384302,
+   "shadow_px": 93464,
+   "bbox_px": [
+    339,
+    740,
+    1735,
+    1278
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 248,
+    "median_residual_px": 0.844,
+    "unchanged_share": 0.6876,
+    "affine": [
+     [
+      0.99938,
+      0.00023,
+      -0.22044
+     ],
+     [
+      -0.00016,
+      0.9908,
+      6.16923
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-bedding.json",
+   "z": 100,
+   "shadow_z": 99,
+   "default": true
+  },
+  {
+   "slot": "cushions",
+   "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+   "card": "data/products/master/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.json",
+   "option": {
+    "color": "dark grey"
+   },
+   "run_list_id": "RL-japandi-master-MB1-d-cushions",
+   "step": "d-cushions",
+   "sku": "12000048653852325",
+   "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+   "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.296,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 56,
+     "torn": 28,
+     "note": true,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 26887,
+   "alpha_255_px": 23395,
+   "shadow_px": 15432,
+   "bbox_px": [
+    1223,
+    742,
+    1461,
+    882
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 318,
+    "median_residual_px": 0.333,
+    "unchanged_share": 0.9538,
+    "affine": [
+     [
+      1.00001,
+      -0.00012,
+      0.07593
+     ],
+     [
+      0.00015,
+      0.99216,
+      1.91609
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-cushions.json",
+   "z": 110,
+   "shadow_z": 109,
+   "default": true
+  },
+  {
+   "slot": "throw",
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "card": "data/products/kids/bedspread/bedspread-cj-six-layer-gauze-quilt.json",
+   "option": {
+    "color": "Matcha Green"
+   },
+   "run_list_id": "RL-japandi-master-MB1-d-throw",
+   "step": "d-throw",
+   "sku": "CJYD2786250",
+   "layer": "layers/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png",
+   "shadow": "shadows/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.264,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 53,
+     "torn": 17,
+     "note": true,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 181935,
+   "alpha_255_px": 169004,
+   "shadow_px": 49826,
+   "bbox_px": [
+    384,
+    896,
+    1487,
+    1322
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 408,
+    "median_residual_px": 0.703,
+    "unchanged_share": 0.8236,
+    "affine": [
+     [
+      1.0,
+      -3e-05,
+      0.06302
+     ],
+     [
+      0.0001,
+      0.99255,
+      4.10431
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-throw.json",
+   "z": 120,
+   "shadow_z": 119,
+   "default": true
+  },
+  {
+   "slot": "floor-lamp",
+   "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+   "card": "data/products/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.json",
+   "option": null,
+   "run_list_id": "RL-japandi-master-MB1-d-floor-lamp",
+   "step": "d-floor-lamp",
+   "sku": "12000040566517689",
+   "layer": "layers/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+   "shadow": "shadows/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+   "light": "light/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.134,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 113101,
+   "alpha_255_px": 97210,
+   "shadow_px": 2337,
+   "bbox_px": [
+    2112,
+    391,
+    2284,
+    1316
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 335,
+    "median_residual_px": 0.829,
+    "unchanged_share": 0.691,
+    "affine": [
+     [
+      0.99943,
+      0.00013,
+      -0.22557
+     ],
+     [
+      0.00025,
+      0.99181,
+      4.88115
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-floor-lamp.json",
+   "z": 130,
+   "shadow_z": 129,
+   "default": true
+  }
+ ],
+ "wheels": {
+  "curtains": [
+   {
+    "slot": "curtains",
+    "product": "curtains-cj-japanese-linen-half-shade",
+    "card": "data/products/curtains/curtains-cj-japanese-linen-half-shade.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-d-curtains",
+    "step": "d-curtains",
+    "sku": "CJYD218713946TG",
+    "layer": "layers/MB1/curtains/curtains-cj-japanese-linen-half-shade.png",
+    "shadow": "shadows/MB1/curtains/curtains-cj-japanese-linen-half-shade.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.12,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 177,
+      "torn": 108,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 547296,
+    "alpha_255_px": 528795,
+    "shadow_px": 58470,
+    "bbox_px": [
+     0,
+     0,
+     999,
+     1246
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 79,
+     "median_residual_px": 0.783,
+     "unchanged_share": 0.9005,
+     "affine": [
+      [
+       0.99923,
+       -0.00018,
+       0.30194
+      ],
+      [
+       -0.0002,
+       0.99014,
+       6.80532
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-curtains.json",
+    "z": 10,
+    "shadow_z": 9,
+    "default": true
+   },
+   {
+    "slot": "curtains",
+    "product": "curtains-aliexpress-natural-linen-s-fold-613202",
+    "card": "data/products/master/curtains/curtains-aliexpress-natural-linen-s-fold-613202.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o2-curtains",
+    "step": "o2-curtains",
+    "sku": "12000049297652626",
+    "layer": "layers/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
+    "shadow": "shadows/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.529,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 991,
+      "torn": 40,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 604494,
+    "alpha_255_px": 572484,
+    "shadow_px": 104153,
+    "bbox_px": [
+     0,
+     0,
+     1300,
+     1253
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 256,
+     "median_residual_px": 1.019,
+     "unchanged_share": 0.8706,
+     "affine": [
+      [
+       0.99922,
+       -0.00032,
+       0.45501
+      ],
+      [
+       3e-05,
+       0.99125,
+       5.61393
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o2-curtains.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "curtains",
+    "product": "curtains-aliexpress-japanese-tan-linen-sheer-200x260",
+    "card": "data/products/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o3-curtains",
+    "step": "o3-curtains",
+    "sku": "12000060244086144",
+    "layer": "layers/MB1/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260.png",
+    "shadow": "shadows/MB1/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.487,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 276,
+      "torn": 44,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 639797,
+    "alpha_255_px": 609884,
+    "shadow_px": 102743,
+    "bbox_px": [
+     0,
+     0,
+     1299,
+     1260
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 231,
+     "median_residual_px": 0.916,
+     "unchanged_share": 0.8699,
+     "affine": [
+      [
+       0.99928,
+       -5e-05,
+       0.03994
+      ],
+      [
+       7e-05,
+       0.99161,
+       5.26373
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o3-curtains.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "bedside-sconces": [
+   {
+    "slot": "bedside-sconces",
+    "product": "bedside-sconces-cj-white-fabric-cube-15",
+    "card": "data/products/master/bedside-sconces/bedside-sconces-cj-white-fabric-cube-15.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-d-bedside-sconces",
+    "step": "d-bedside-sconces",
+    "sku": "CJYD270937112LO",
+    "layer": "layers/MB1/bedside-sconces/bedside-sconces-cj-white-fabric-cube-15.png",
+    "shadow": "shadows/MB1/bedside-sconces/bedside-sconces-cj-white-fabric-cube-15.png",
+    "light": "light/MB1/bedside-sconces/bedside-sconces-cj-white-fabric-cube-15.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.268,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 21097,
+    "alpha_255_px": 16778,
+    "shadow_px": 0,
+    "bbox_px": [
+     963,
+     573,
+     1938,
+     677
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 55,
+     "median_residual_px": 0.63,
+     "unchanged_share": 0.6593,
+     "affine": [
+      [
+       0.99929,
+       0.00086,
+       -0.2959
+      ],
+      [
+       -0.00066,
+       0.99297,
+       3.40907
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-bedside-sconces.json",
+    "z": 20,
+    "shadow_z": 19,
+    "default": true
+   },
+   {
+    "slot": "bedside-sconces",
+    "product": "wall-sconce-cj-linen-cone-black",
+    "card": "data/products/wall-sconce/wall-sconce-cj-linen-cone-black.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o2-bedside-sconces",
+    "step": "o2-bedside-sconces",
+    "sku": "CJYD275602201AZ",
+    "layer": "layers/MB1/bedside-sconces/wall-sconce-cj-linen-cone-black.png",
+    "shadow": "shadows/MB1/bedside-sconces/wall-sconce-cj-linen-cone-black.png",
+    "light": "light/MB1/bedside-sconces/wall-sconce-cj-linen-cone-black.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.502,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 20945,
+    "alpha_255_px": 16529,
+    "shadow_px": 0,
+    "bbox_px": [
+     986,
+     513,
+     1934,
+     672
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 281,
+     "median_residual_px": 0.727,
+     "unchanged_share": 0.7834,
+     "affine": [
+      [
+       1.00035,
+       0.00091,
+       -0.94489
+      ],
+      [
+       0.00033,
+       0.99249,
+       3.26682
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o2-bedside-sconces.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "sill-vase": [
+   {
+    "slot": "sill-vase",
+    "product": "vase-cj-coarse-sand-white-tall",
+    "card": "data/products/vase/vase-cj-coarse-sand-white-tall.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-d-sill-vase",
+    "step": "d-sill-vase",
+    "sku": "CJJT280712502BY",
+    "layer": "layers/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
+    "shadow": "shadows/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.471,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 20136,
+    "alpha_255_px": 17448,
+    "shadow_px": 7267,
+    "bbox_px": [
+     627,
+     612,
+     769,
+     768
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 158,
+     "median_residual_px": 0.359,
+     "unchanged_share": 0.9469,
+     "affine": [
+      [
+       1.00005,
+       -0.00023,
+       0.02717
+      ],
+      [
+       -7e-05,
+       0.99193,
+       1.96847
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-sill-vase.json",
+    "z": 30,
+    "shadow_z": 29,
+    "default": true
+   },
+   {
+    "slot": "sill-vase",
+    "product": "vase-cj-charcoal-carved",
+    "card": "data/products/vase/vase-cj-charcoal-carved.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o2-sill-vase",
+    "step": "o2-sill-vase",
+    "sku": "CJJT276474102BY",
+    "layer": "layers/MB1/sill-vase/vase-cj-charcoal-carved.png",
+    "shadow": "shadows/MB1/sill-vase/vase-cj-charcoal-carved.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.483,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 21119,
+    "alpha_255_px": 18440,
+    "shadow_px": 9129,
+    "bbox_px": [
+     625,
+     617,
+     778,
+     770
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 182,
+     "median_residual_px": 0.384,
+     "unchanged_share": 0.9251,
+     "affine": [
+      [
+       1.00043,
+       -0.00064,
+       -0.07807
+      ],
+      [
+       -0.00023,
+       0.99251,
+       1.93284
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o2-sill-vase.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "planter": [
+   {
+    "slot": "planter",
+    "product": "planter-cj-cement-ribbed-belly",
+    "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-d-planter",
+    "step": "d-planter",
+    "sku": "CJJT154204209IR",
+    "layer": "layers/MB1/planter/planter-cj-cement-ribbed-belly.png",
+    "shadow": "shadows/MB1/planter/planter-cj-cement-ribbed-belly.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.312,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.502,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 71493,
+    "alpha_255_px": 66659,
+    "shadow_px": 25412,
+    "bbox_px": [
+     2322,
+     1022,
+     2602,
+     1310
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 117,
+     "median_residual_px": 0.601,
+     "unchanged_share": 0.8922,
+     "affine": [
+      [
+       1.00025,
+       0.00011,
+       -0.1071
+      ],
+      [
+       0.00012,
+       0.99058,
+       3.84425
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-planter.json",
+    "z": 40,
+    "shadow_z": 39,
+    "default": true
+   }
+  ],
+  "nightstand-tray": [
+   {
+    "slot": "nightstand-tray",
+    "product": "nightstand-tray-cj-ebony-rounded-rect-25x18",
+    "card": "data/products/master/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-d-nightstand-tray",
+    "step": "d-nightstand-tray",
+    "sku": "CJYD259233305EV",
+    "layer": "layers/MB1/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png",
+    "shadow": "shadows/MB1/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.45,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 4074,
+    "alpha_255_px": 2317,
+    "shadow_px": 7339,
+    "bbox_px": [
+     905,
+     822,
+     1070,
+     850
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 106,
+     "median_residual_px": 0.385,
+     "unchanged_share": 0.957,
+     "affine": [
+      [
+       1.00012,
+       -0.00055,
+       0.12635
+      ],
+      [
+       -0.0004,
+       0.99249,
+       1.99991
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-nightstand-tray.json",
+    "z": 50,
+    "shadow_z": 49,
+    "default": true
+   },
+   {
+    "slot": "nightstand-tray",
+    "product": "nightstand-tray-cj-black-walnut-rect-tray",
+    "card": "data/products/master/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o2-nightstand-tray",
+    "step": "o2-nightstand-tray",
+    "sku": "CJJJJTJT41624-Brown 25.5x16.5x1.5cm",
+    "layer": "layers/MB1/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray.png",
+    "shadow": "shadows/MB1/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.878,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 15,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 3022,
+    "alpha_255_px": 625,
+    "shadow_px": 5367,
+    "bbox_px": [
+     891,
+     809,
+     1077,
+     850
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 537,
+     "median_residual_px": 0.35,
+     "unchanged_share": 0.9086,
+     "affine": [
+      [
+       1.00021,
+       -0.0003,
+       -0.04746
+      ],
+      [
+       -9e-05,
+       0.99242,
+       1.90627
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o2-nightstand-tray.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "nightstand-vase": [
+   {
+    "slot": "nightstand-vase",
+    "product": "nightstand-vase-cj-wabi-stoneware-flared-23",
+    "card": "data/products/master/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-d-nightstand-vase",
+    "step": "d-nightstand-vase",
+    "sku": "CJYD276770801AZ",
+    "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+    "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.994,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 1,
+      "torn": 16,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 6821,
+    "alpha_255_px": 4067,
+    "shadow_px": 9870,
+    "bbox_px": [
+     919,
+     713,
+     1000,
+     847
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 70,
+     "median_residual_px": 0.425,
+     "unchanged_share": 0.4694,
+     "affine": [
+      [
+       1.00062,
+       -0.00066,
+       -0.09943
+      ],
+      [
+       0.001,
+       0.99161,
+       1.56877
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-nightstand-vase.json",
+    "z": 60,
+    "shadow_z": 59,
+    "default": true
+   },
+   {
+    "slot": "nightstand-vase",
+    "product": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862",
+    "card": "data/products/master/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o2-nightstand-vase",
+    "step": "o2-nightstand-vase",
+    "sku": "12000045681158503",
+    "layer": "layers/MB1/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
+    "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.969,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 42,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 8436,
+    "alpha_255_px": 4994,
+    "shadow_px": 7400,
+    "bbox_px": [
+     927,
+     699,
+     1071,
+     848
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 352,
+     "median_residual_px": 0.392,
+     "unchanged_share": 0.9268,
+     "affine": [
+      [
+       1.00019,
+       -0.00011,
+       -0.07888
+      ],
+      [
+       -8e-05,
+       0.99231,
+       1.95187
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o2-nightstand-vase.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "trinket-dish": [
+   {
+    "slot": "trinket-dish",
+    "product": "trinket-dish-cj-organic-ceramic-tray-black",
+    "card": "data/products/master/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-d-trinket-dish",
+    "step": "d-trinket-dish",
+    "sku": "CJYD314160102BY",
+    "layer": "layers/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png",
+    "shadow": "shadows/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.788,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 3215,
+    "alpha_255_px": 2094,
+    "shadow_px": 2776,
+    "bbox_px": [
+     968,
+     809,
+     1062,
+     847
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 122,
+     "median_residual_px": 0.316,
+     "unchanged_share": 0.9659,
+     "affine": [
+      [
+       1.00059,
+       1e-05,
+       -0.20741
+      ],
+      [
+       8e-05,
+       0.9919,
+       1.91642
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-trinket-dish-t2.json",
+    "z": 70,
+    "shadow_z": 69,
+    "default": true
+   },
+   {
+    "slot": "trinket-dish",
+    "product": "trinket-dish-cj-travertine-rough-edge-10x10",
+    "card": "data/products/master/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o2-trinket-dish",
+    "step": "o2-trinket-dish",
+    "sku": "CJYD227511501AZ",
+    "layer": "layers/MB1/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+    "shadow": "shadows/MB1/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.882,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 2595,
+    "alpha_255_px": 1585,
+    "shadow_px": 2488,
+    "bbox_px": [
+     969,
+     816,
+     1055,
+     849
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 499,
+     "median_residual_px": 0.356,
+     "unchanged_share": 0.9093,
+     "affine": [
+      [
+       0.9998,
+       -0.00032,
+       0.20618
+      ],
+      [
+       2e-05,
+       0.99211,
+       1.98967
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o2-trinket-dish.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "trinket-dish",
+    "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+    "card": "data/products/master/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o3-trinket-dish",
+    "step": "o3-trinket-dish",
+    "sku": "12000043383204410",
+    "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+    "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.768,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 10,
+      "torn": 10,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 2460,
+    "alpha_255_px": 1510,
+    "shadow_px": 3406,
+    "bbox_px": [
+     974,
+     812,
+     1055,
+     844
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 481,
+     "median_residual_px": 0.34,
+     "unchanged_share": 0.9105,
+     "affine": [
+      [
+       0.99981,
+       -0.00029,
+       0.19152
+      ],
+      [
+       -1e-05,
+       0.99226,
+       1.93498
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o3-trinket-dish.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "candle-holders": [
+   {
+    "slot": "candle-holders",
+    "product": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair",
+    "card": "data/products/dining/candle-holders/candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-d-candle-holders",
+    "step": "d-candle-holders",
+    "sku": "12000036735506414",
+    "layer": "layers/MB1/candle-holders/candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair.png",
+    "shadow": "shadows/MB1/candle-holders/candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.64,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 4915,
+    "alpha_255_px": 3015,
+    "shadow_px": 7938,
+    "bbox_px": [
+     1784,
+     889,
+     1951,
+     925
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 129,
+     "median_residual_px": 0.297,
+     "unchanged_share": 0.9456,
+     "affine": [
+      [
+       1.0,
+       -0.00033,
+       0.05958
+      ],
+      [
+       1e-05,
+       0.99209,
+       2.01686
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-candle-holders-t2.json",
+    "z": 80,
+    "shadow_z": 79,
+    "default": true
+   },
+   {
+    "slot": "candle-holders",
+    "product": "pool-cj-carbonized-wood-pedestal-candlestick",
+    "card": "data/products/pool/candle-holders/pool-cj-carbonized-wood-pedestal-candlestick.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o2-candle-holders",
+    "step": "o2-candle-holders",
+    "sku": "CJYD223459303CX",
+    "layer": "layers/MB1/candle-holders/pool-cj-carbonized-wood-pedestal-candlestick.png",
+    "shadow": "shadows/MB1/candle-holders/pool-cj-carbonized-wood-pedestal-candlestick.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.804,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 15,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 7885,
+    "alpha_255_px": 5596,
+    "shadow_px": 10916,
+    "bbox_px": [
+     1844,
+     769,
+     1918,
+     921
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 175,
+     "median_residual_px": 0.4,
+     "unchanged_share": 0.9466,
+     "affine": [
+      [
+       0.99972,
+       -0.00011,
+       0.11352
+      ],
+      [
+       0.00011,
+       0.99261,
+       1.78254
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o2-candle-holders.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "candle-holders",
+    "product": "candle-holders-cj-travertine-pedestal",
+    "card": "data/products/candle-holders/candle-holders-cj-travertine-pedestal.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o3-candle-holders",
+    "step": "o3-candle-holders",
+    "sku": "CJYD201648001AZ",
+    "layer": "layers/MB1/candle-holders/candle-holders-cj-travertine-pedestal.png",
+    "shadow": "shadows/MB1/candle-holders/candle-holders-cj-travertine-pedestal.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.759,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 12607,
+    "alpha_255_px": 9029,
+    "shadow_px": 9631,
+    "bbox_px": [
+     1795,
+     801,
+     1937,
+     925
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 208,
+     "median_residual_px": 0.372,
+     "unchanged_share": 0.9331,
+     "affine": [
+      [
+       0.99933,
+       -0.00045,
+       0.27575
+      ],
+      [
+       -0.00055,
+       0.99243,
+       1.96635
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o3-candle-holders.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "pillowcases": [
+   {
+    "slot": "pillowcases",
+    "product": "pillowcases-cj-linen-pair-coconut-button",
+    "card": "data/products/master/pillowcases/pillowcases-cj-linen-pair-coconut-button.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-d-pillowcases",
+    "step": "d-pillowcases",
+    "sku": "CJYD2803805",
+    "layer": "layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.443,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 114474,
+    "alpha_255_px": 105813,
+    "shadow_px": 20962,
+    "bbox_px": [
+     1076,
+     705,
+     1736,
+     944
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 176,
+     "median_residual_px": 0.537,
+     "unchanged_share": 0.9113,
+     "affine": [
+      [
+       0.99993,
+       0.00012,
+       0.06397
+      ],
+      [
+       -0.0001,
+       0.99096,
+       3.30672
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-pillowcases.json",
+    "z": 90,
+    "shadow_z": 89,
+    "default": true
+   },
+   {
+    "slot": "pillowcases",
+    "product": "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+    "card": "data/products/master/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.json",
+    "option": {
+     "color": "dark grey"
+    },
+    "run_list_id": "RL-japandi-master-MB1-o2-pillowcases",
+    "step": "o2-pillowcases",
+    "sku": "12000048653852342",
+    "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.505,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 86036,
+    "alpha_255_px": 73998,
+    "shadow_px": 0,
+    "bbox_px": [
+     1079,
+     704,
+     1737,
+     945
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 413,
+     "median_residual_px": 0.628,
+     "unchanged_share": 0.8838,
+     "affine": [
+      [
+       0.99994,
+       1e-05,
+       0.06823
+      ],
+      [
+       3e-05,
+       0.99218,
+       3.39944
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o2-pillowcases.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "pillowcases",
+    "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+    "card": "data/products/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o3-pillowcases",
+    "step": "o3-pillowcases",
+    "sku": "CJYD223749801AZ",
+    "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.505,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 86036,
+    "alpha_255_px": 73998,
+    "shadow_px": 0,
+    "bbox_px": [
+     1079,
+     704,
+     1737,
+     945
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 369,
+     "median_residual_px": 0.657,
+     "unchanged_share": 0.8891,
+     "affine": [
+      [
+       0.99992,
+       -0.00038,
+       0.39187
+      ],
+      [
+       -0.00012,
+       0.99217,
+       3.55944
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o3-pillowcases.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "bedding": [
+   {
+    "slot": "bedding",
+    "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+    "card": "data/products/master/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-d-bedding",
+    "step": "d-bedding",
+    "sku": "CJCS297741849WD",
+    "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.618,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 131,
+      "torn": 40,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 412093,
+    "alpha_255_px": 384302,
+    "shadow_px": 93464,
+    "bbox_px": [
+     339,
+     740,
+     1735,
+     1278
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 248,
+     "median_residual_px": 0.844,
+     "unchanged_share": 0.6876,
+     "affine": [
+      [
+       0.99938,
+       0.00023,
+       -0.22044
+      ],
+      [
+       -0.00016,
+       0.9908,
+       6.16923
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-bedding.json",
+    "z": 100,
+    "shadow_z": 99,
+    "default": true
+   },
+   {
+    "slot": "bedding",
+    "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+    "card": "data/products/master/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o2-bedding",
+    "step": "o2-bedding",
+    "sku": "CJYD2199788",
+    "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.793,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 170,
+      "torn": 23,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 246630,
+    "alpha_255_px": 218710,
+    "shadow_px": 136556,
+    "bbox_px": [
+     337,
+     611,
+     1782,
+     1271
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 335,
+     "median_residual_px": 0.846,
+     "unchanged_share": 0.8631,
+     "affine": [
+      [
+       0.99939,
+       -4e-05,
+       -0.15511
+      ],
+      [
+       0.00015,
+       0.99079,
+       5.83213
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o2-bedding.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "bedding",
+    "product": "bedding-cj-muslin-cotton-duvet-dune",
+    "card": "data/products/kids/bedding/bedding-cj-muslin-cotton-duvet-dune.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o3-bedding",
+    "step": "o3-bedding",
+    "sku": "CJCS2814375",
+    "layer": "layers/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.531,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 271695,
+    "alpha_255_px": 239737,
+    "shadow_px": 0,
+    "bbox_px": [
+     338,
+     739,
+     1736,
+     1279
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 252,
+     "median_residual_px": 0.843,
+     "unchanged_share": 0.8753,
+     "affine": [
+      [
+       0.9993,
+       2e-05,
+       -0.06859
+      ],
+      [
+       -0.00014,
+       0.99141,
+       5.70797
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o3-bedding.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "cushions": [
+   {
+    "slot": "cushions",
+    "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+    "card": "data/products/master/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.json",
+    "option": {
+     "color": "dark grey"
+    },
+    "run_list_id": "RL-japandi-master-MB1-d-cushions",
+    "step": "d-cushions",
+    "sku": "12000048653852325",
+    "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+    "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.296,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 56,
+      "torn": 28,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 26887,
+    "alpha_255_px": 23395,
+    "shadow_px": 15432,
+    "bbox_px": [
+     1223,
+     742,
+     1461,
+     882
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 318,
+     "median_residual_px": 0.333,
+     "unchanged_share": 0.9538,
+     "affine": [
+      [
+       1.00001,
+       -0.00012,
+       0.07593
+      ],
+      [
+       0.00015,
+       0.99216,
+       1.91609
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-cushions.json",
+    "z": 110,
+    "shadow_z": 109,
+    "default": true
+   },
+   {
+    "slot": "cushions",
+    "product": "cushions-cj-linen-look-charcoal",
+    "card": "data/products/cushions/cushions-cj-linen-look-charcoal.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o2-cushions",
+    "step": "o2-cushions",
+    "sku": "CJZT113551672TG",
+    "layer": "layers/MB1/cushions/cushions-cj-linen-look-charcoal.png",
+    "shadow": "shadows/MB1/cushions/cushions-cj-linen-look-charcoal.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.838,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 6,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 43121,
+    "alpha_255_px": 37783,
+    "shadow_px": 14727,
+    "bbox_px": [
+     1226,
+     702,
+     1530,
+     897
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 444,
+     "median_residual_px": 0.332,
+     "unchanged_share": 0.9307,
+     "affine": [
+      [
+       1.0001,
+       -0.00022,
+       0.02299
+      ],
+      [
+       5e-05,
+       0.99228,
+       1.90447
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o2-cushions.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "cushions",
+    "product": "cushions-cj-washed-cotton-frayed",
+    "card": "data/products/cushions/cushions-cj-washed-cotton-frayed.json",
+    "option": {
+     "color": "a charcoal tone (4.2)"
+    },
+    "run_list_id": "RL-japandi-master-MB1-o3-cushions",
+    "step": "o3-cushions",
+    "sku": "CJZT218451539MN",
+    "layer": "layers/MB1/cushions/cushions-cj-washed-cotton-frayed.png",
+    "shadow": "shadows/MB1/cushions/cushions-cj-washed-cotton-frayed.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.989,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 16,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 38025,
+    "alpha_255_px": 32673,
+    "shadow_px": 18013,
+    "bbox_px": [
+     1249,
+     713,
+     1530,
+     897
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 434,
+     "median_residual_px": 0.329,
+     "unchanged_share": 0.9357,
+     "affine": [
+      [
+       0.99999,
+       -6e-05,
+       0.01311
+      ],
+      [
+       5e-05,
+       0.99217,
+       1.96043
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o3-cushions.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "throw": [
+   {
+    "slot": "throw",
+    "product": "bedspread-cj-six-layer-gauze-quilt",
+    "card": "data/products/kids/bedspread/bedspread-cj-six-layer-gauze-quilt.json",
+    "option": {
+     "color": "Matcha Green"
+    },
+    "run_list_id": "RL-japandi-master-MB1-d-throw",
+    "step": "d-throw",
+    "sku": "CJYD2786250",
+    "layer": "layers/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png",
+    "shadow": "shadows/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.264,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 53,
+      "torn": 17,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 181935,
+    "alpha_255_px": 169004,
+    "shadow_px": 49826,
+    "bbox_px": [
+     384,
+     896,
+     1487,
+     1322
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 408,
+     "median_residual_px": 0.703,
+     "unchanged_share": 0.8236,
+     "affine": [
+      [
+       1.0,
+       -3e-05,
+       0.06302
+      ],
+      [
+       0.0001,
+       0.99255,
+       4.10431
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-throw.json",
+    "z": 120,
+    "shadow_z": 119,
+    "default": true
+   },
+   {
+    "slot": "throw",
+    "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+    "card": "data/products/master/throw/throw-cj-cotton-gauze-fringe-200x230-linen.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o2-throw",
+    "step": "o2-throw",
+    "sku": "CJYD308038203CX",
+    "layer": "layers/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
+    "shadow": "shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.632,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 3,
+      "torn": 15,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 316277,
+    "alpha_255_px": 297197,
+    "shadow_px": 84337,
+    "bbox_px": [
+     265,
+     887,
+     1581,
+     1471
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 212,
+     "median_residual_px": 0.762,
+     "unchanged_share": 0.8458,
+     "affine": [
+      [
+       1.00017,
+       -1e-05,
+       -0.11201
+      ],
+      [
+       -0.00029,
+       0.99276,
+       4.73551
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o2-throw.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "throw",
+    "product": "bedspread-cj-muslin-blanket-beige-150x200",
+    "card": "data/products/kids/bedspread/bedspread-cj-muslin-blanket-beige-150x200.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o3-throw",
+    "step": "o3-throw",
+    "sku": "CJCS2355084",
+    "layer": "layers/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+    "shadow": "shadows/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.998,
+      "rough": 0.724,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 17,
+      "torn": 15,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 189397,
+    "alpha_255_px": 164901,
+    "shadow_px": 104938,
+    "bbox_px": [
+     368,
+     888,
+     1592,
+     1524
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 335,
+     "median_residual_px": 0.83,
+     "unchanged_share": 0.8496,
+     "affine": [
+      [
+       1.00025,
+       -0.00031,
+       -0.12068
+      ],
+      [
+       -4e-05,
+       0.99104,
+       5.65266
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o3-throw.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "floor-lamp": [
+   {
+    "slot": "floor-lamp",
+    "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+    "card": "data/products/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-d-floor-lamp",
+    "step": "d-floor-lamp",
+    "sku": "12000040566517689",
+    "layer": "layers/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+    "shadow": "shadows/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+    "light": "light/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.134,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 113101,
+    "alpha_255_px": 97210,
+    "shadow_px": 2337,
+    "bbox_px": [
+     2112,
+     391,
+     2284,
+     1316
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 335,
+     "median_residual_px": 0.829,
+     "unchanged_share": 0.691,
+     "affine": [
+      [
+       0.99943,
+       0.00013,
+       -0.22557
+      ],
+      [
+       0.00025,
+       0.99181,
+       4.88115
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-floor-lamp.json",
+    "z": 130,
+    "shadow_z": 129,
+    "default": true
+   },
+   {
+    "slot": "floor-lamp",
+    "product": "floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208",
+    "card": "data/products/floor-lamp/floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208.json",
+    "option": null,
+    "run_list_id": "RL-japandi-master-MB1-o2-floor-lamp",
+    "step": "o2-floor-lamp",
+    "sku": "12000060954370531",
+    "layer": "layers/MB1/floor-lamp/floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208.png",
+    "shadow": "shadows/MB1/floor-lamp/floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208.png",
+    "light": "light/MB1/floor-lamp/floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.093,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 118103,
+    "alpha_255_px": 102969,
+    "shadow_px": 2337,
+    "bbox_px": [
+     2121,
+     390,
+     2284,
+     1316
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 327,
+     "median_residual_px": 0.92,
+     "unchanged_share": 0.6517,
+     "affine": [
+      [
+       0.99954,
+       -0.0003,
+       -0.03471
+      ],
+      [
+       -0.0003,
+       0.9913,
+       5.79678
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-o2-floor-lamp.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ]
+ },
+ "missing": []
+}

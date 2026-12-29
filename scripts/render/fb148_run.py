@@ -144,6 +144,68 @@ def _refix(j):
         j['prompt'] = re.sub(r', at the spot of the [^.;]*; replace that [a-z ]+\.', '.', j['prompt'])
 
 
+def crop_round(b, k=2.4):
+    """a 16:9 crop round a box: the room round the product stays readable, a small product is not lost"""
+    w = min(2720, max(900, k * (b[2] - b[0]), (k - .2) * (b[3] - b[1]) * 16 / 9))
+    h = w * 9 / 16
+    x, y = min(max((b[0] + b[2] - w) / 2, 0), 2720 - w), min(max((b[1] + b[3] - h) / 2, 0), 1530 - h)
+    return [int(x), int(y), int(x + w), int(y + h)]
+
+
+PLACE_FILE = os.path.join(HERE, 'fb150_place.json')
+
+
+def _place(J):
+    """FB150: the place of a slot, looked at on the real plate (fb150_place.json: "<style>-<room>-<frame>" -> slot -> box, text, what, stage, size, crop, swap).
+    The list draws its boxes from the plan camera; where the plate has no surface there, the box and the words of the place come from here."""
+    if not os.path.exists(PLACE_FILE):
+        return
+    import re
+    T = json.load(open(PLACE_FILE, encoding='utf-8'))
+    for i, j in list(J.items()):
+        F_ = T.get(f"{j['style']}-{j['room']}-{j['frame']}")
+        if not F_ or j['kind'] not in ('default', 'placeholder', 'option') or not j.get('prompt') or j.get('fix'):
+            continue
+        x = F_.get(j['slot'], {})
+        if j['kind'] == 'option':
+            o = x.get('options', {}).get(j.get('card_id'), {})
+            j = dict(j, auto_crop=not x.get('crop'), wheel_step=dict(j['wheel_step'], **({'crop': x['crop']} if x.get('crop') else {})))
+            j['prompt'] = re.sub(r'; from its lowest to its highest point it is about [^:;.]*: not larger and not smaller', ': not larger and not smaller', j['prompt'])
+            for a, b in x.get('swap', []) + o.get('swap', []):
+                j['prompt'] = j['prompt'].replace(a, b)
+            if o.get('drop'):
+                j['dropped'] = o['drop']
+            j['prompt'] += ' ' + ' '.join(v for v in (x.get('option_add'), o.get('add')) if v) if x.get('option_add') or o.get('add') else ''
+            if x.get('option_stage') or x.get('stage'):
+                j['stage'] = x.get('option_stage') or x['stage']
+            J[i] = j
+            continue
+        if not x.get('text') and not x.get('drop'):
+            continue
+        if x.get('drop'):
+            J[i] = dict(j, dropped=x['drop'])
+            continue
+        b = x.get('box') or j['box_px']
+        c = x.get('crop') or crop_round(b)
+        j = dict(j, box_px=b, wheel_step=dict(j['wheel_step'], crop=c))
+        P = j['prompt']
+        a = re.search(r'(It goes |It lies flat )', P)
+        z = re.search(r'\nLit only by|Lit only by', P)
+        if a and z:
+            w, h = c[2] - c[0], c[3] - c[1]
+            mid = P[a.start():z.start()]
+            keep = ' '.join(re.findall(r'(It is switched on.*?\.(?= [A-Z]|\s*$)|It is sold empty.*?\)\.|The pot holds.*?not a product\.)', mid, re.S))
+            at = f"It is centred at about {(b[0] + b[2]) / 2 / w - c[0] / w:.2f} of the width of image 1 from the left and {(b[1] + b[3]) / 2 / h - c[1] / h:.2f} of its height from the top."
+            size = f" True size: about {100 * (b[3] - b[1]) / h:.0f}% of the height and about {100 * (b[2] - b[0]) / w:.0f}% of the width of image 1; draw it that size, not larger and not smaller." if x.get('size', True) else ' True to its size in centimetres against the furniture.'
+            head = P[:a.start()]
+            if x.get('what'):
+                head = head[:head.index('add ONLY ') + 9] + x['what'] + ', the product in image 2. '
+            j['prompt'] = head.replace('add ONLY exactly', 'add exactly') + x['text'] + ' ' + (at if x.get('at', True) else '') + size + ' ' + keep + '\n' + P[z.start():].lstrip()
+        if x.get('stage'):
+            j['stage'] = x['stage']
+        J[i] = j
+
+
 def runlist(path=RUNLIST):
     d = json.load(open(path, encoding='utf-8'))
     J, ids = {j['id']: j for j in d['jobs']}, d['rooms']['room_first']['at_2']['package_50']['job_ids_in_run_order']
@@ -251,6 +313,7 @@ def runlist(path=RUNLIST):
             else:
                 new['path'] = os.path.join(scr(), 'fb148', 'stills', u + '.png')
             J[i] = dict(J[i], inputs=[j['inputs'][0], new])
+    _place(J)
     ids = ids + [i for i in more if i not in had] + fb150
     return J, ids + list(EXTRA) + fix + fix_s
 
@@ -285,6 +348,8 @@ STAGED = {   # FB20: folded in the studio, in use in the room (the first pillowc
 
 
 def staging(j):
+    if j.get('stage') is not None:
+        return j['stage']
     if j['slot'] == 'soft-toy' and j['kind'] in ('default', 'option'):
         return 'The soft toy SITS on the bed, leaning back against the pillow with its legs stretched out in front of it, soft and relaxed; it never stands.'
     if j['slot'].endswith('tray') and j['kind'] in ('default', 'option'):
@@ -437,6 +502,17 @@ def make_cfg(style, room, frame):
     return cp
 
 
+def sent_crop(W, c, sid):
+    """the crop that was really sent (rec.json), else the one of the cfg"""
+    st = c['steps'][sid]
+    p = os.path.join(W.sdir(c, st.get('edit_of', sid)), 'rec.json')
+    if os.path.exists(p) and os.path.exists(os.path.join(os.path.dirname(p), 'reg.png')):
+        q = json.load(open(p)).get('crop_px')
+        if q and tuple(st['crop']) != tuple(q):
+            return tuple(q)
+    return W.crop_box(c, st)
+
+
 def auto_zone(W, c, sid, pad=True):
     """a search zone round the card box (a default) or the old product (an option)"""
     st = c['steps'][sid]
@@ -447,7 +523,7 @@ def auto_zone(W, c, sid, pad=True):
                 b = json.load(open(os.path.join(W.sdir(c, k), 'cut.json')))['bbox_px']
     if not b:
         b = st['crop']
-    x0, y0, x1, y1 = W.crop_box(c, st)
+    x0, y0, x1, y1 = sent_crop(W, c, sid)
     if not pad:
         return [int(v) for v in b]
     p = max(24, int((0.45 if st['kind'] == 'default' else 0.35) * max(b[2] - b[0], b[3] - b[1])))
@@ -458,16 +534,26 @@ def auto_zone(W, c, sid, pad=True):
 
 
 def cut_step(cp, sid):
+    """one cut at a time on the machine (another session builds beside it), and only with 5 GB free"""
+    import fcntl
+    with open(os.path.join(scr(), 'heavy.lock'), 'w') as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        while next(int(x.split()[1]) for x in open('/proc/meminfo') if x.startswith('MemAvailable')) < 5e6:
+            time.sleep(5)
+        return _cut_step(cp, sid)
+
+
+def _cut_step(cp, sid):
     import fb148_cut
     import wheel_fb128 as W
     r = fb148_cut.cut(W.load_cfg(cp), sid)
-    for grow in (.5, 1.0, 1.8):          # the card box was too tight for what was drawn: a wider zone, as far as the piece goes
+    for grow in (() if 'sconce' in json.load(open(cp))['steps'][sid]['slot'] or 'lamp' in json.load(open(cp))['steps'][sid]['slot'] else (.5, 1.0, 1.8)):          # the card box was too tight for what was drawn: a wider zone, as far as the piece goes
         st = json.load(open(cp))['steps'][sid]
         o = st.get('c148') or {}
         if not (r.get('clipped') or not r.get('bbox_px')) or o.get('poly') or (o.get('box') and not o.get('auto_box')):
             break
         c = W.load_cfg(cp)
-        x0, y0, x1, y1 = W.crop_box(c, st)
+        x0, y0, x1, y1 = sent_crop(W, c, sid)
         b = auto_zone(W, c, sid)
         gx, gy = grow * max(b[2] - b[0], 80), grow * max(b[3] - b[1], 80)
         q = json.load(open(cp))
@@ -515,7 +601,7 @@ def send(j, prompt, paths, take, aspect, size, extra):
     rec = dict(id=lid, run_list_id=j['id'], take=take, style=j['style'], room=j['room'], frame=j['frame'], kind=j['kind'], slot=j['slot'],
                product=j.get('card_id'), option=j.get('option'), model=model, image_size=size, aspect_ratio=aspect, seed=None, prompt=prompt, usd=est,
                refs=[dict(path=p.replace(REPO + '/', '').replace(scr(), '$HD_SCRATCH'), sha256=hashlib.sha256(open(p, 'rb').read()).hexdigest()) for p in paths],
-               ledger='status/render-ledger.json', approval=APPROVAL[0], note='refs are our own plate composite and our own studio stills only (no SKU photo)', **extra)
+               ledger='status/render-ledger.json', approval=APPROVAL[0], flat=True, note='refs are our own plate composite and our own studio stills only (no SKU photo)', **extra)
     _last[0] = time.time()
     try:
         img, resp = g.call(model, payload)
@@ -623,6 +709,10 @@ def one(jid, cap, approval, retake=False, prompt_add=''):
     st = c['steps'][sid]
     if st['kind'] != 'default' and not any(c['steps'][k]['slot'] == st['slot'] and os.path.exists(os.path.join(W.sdir(c, k), 'layer.png')) for k in W.order(c)):
         raise Refused(f'{jid} waits on the default of its slot (the edit replaces it)')
+    if j.get('auto_crop'):
+        bb = [json.load(open(os.path.join(W.sdir(c, k), 'cut.json')))['bbox_px'] for k in W.order(c) if c['steps'][k]['slot'] == st['slot'] and os.path.exists(os.path.join(W.sdir(c, k), 'layer.png'))]
+        if bb and bb[0]:
+            st['crop'] = crop_round(bb[0])
     d = W.sdir(c, sid)
     x0, y0, x1, y1 = W.crop_box(c, st)
     crop = os.path.join(d, 'crop.png')
@@ -634,9 +724,15 @@ def one(jid, cap, approval, retake=False, prompt_add=''):
     if os.path.exists(os.path.join(d, 'raw.jpg')):
         os.replace(os.path.join(d, 'raw.jpg'), os.path.join(d, f'raw-t{take - 1}.jpg'))
     open(raw, 'wb').write(img)
+    rp_ = os.path.join(d, 'rec.json')
+    if os.path.exists(rp_):
+        os.remove(rp_)
     c['steps'][sid]['zone'] = dict(boxes=[auto_zone(W, c, sid)])
     rec['register'] = W.register(c, sid)
     W.cv2.imwrite(os.path.join(d, 'raw.jpg'), W.cv2.imread(raw), [1, 95])     # disk: the full return as jpg, reg.png stays lossless
+    rd = os.path.join(REPO, 'assets/renders/fb148-2026-12-25/raw', f"{j['style']}-{j['room']}-{j['frame']}")     # FB150: the paid return is in the repo before any cut, so a lost machine costs nothing
+    os.makedirs(rd, exist_ok=True)
+    W.cv2.imwrite(os.path.join(rd, f'{sid}-t{take}.webp'), W.cv2.imread(raw), [W.cv2.IMWRITE_WEBP_QUALITY, 86])
     os.remove(raw)
     rec['output'] = raw.replace(scr(), '$HD_SCRATCH').replace('raw.png', 'raw.jpg')
     json.dump(rec, open(os.path.join(d, 'rec.json'), 'w'), indent=1, ensure_ascii=False)
@@ -670,7 +766,7 @@ def chain(frame, which, cap, approval='FB148'):
         jid = s.get('run_list_id')
         if s.get('dropped'):
             continue
-        if not jid or J[jid]['provider'] != 'gemini' or (s['kind'] == 'default') != (which == 'd') or (J[jid].get('option_n') or 1) > 2:
+        if not jid or J[jid]['provider'] != 'gemini' or (s['kind'] == 'default') != (which == 'd') or (J[jid].get('option_n') or 1) > (3 if approval == 'FB150' else 2):       # FB151: every option of the list, room by room
             continue
         if takes(jid, json.load(open(MAIN))['jobs']):
             continue

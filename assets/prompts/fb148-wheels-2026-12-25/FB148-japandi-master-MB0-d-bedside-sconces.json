@@ -1,0 +1,57 @@
+{
+ "id": "FB148-japandi-master-MB0-d-bedside-sconces",
+ "run_list_id": "RL-japandi-master-MB0-d-bedside-sconces",
+ "take": 1,
+ "style": "japandi",
+ "room": "master",
+ "frame": "MB0",
+ "kind": "default",
+ "slot": "bedside-sconces",
+ "product": "bedside-sconces-cj-white-fabric-cube-15",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it, and add no window, door or opening. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add exactly TWO identical wall lights, each a plain fabric-covered cube 15 x 15 x 12 cm, warm white, the product in image 2. They hang flush on the wall, one above each nightstand, at the same height, a little above the top of the headboard. Switched on at 50%: the cubes glow softly, warm 2700 K, with a small soft halo on the wall.  True to its size in centimetres against the furniture. It is switched on at 50%: warm 2700 K light inside the shade and a soft warm pool on the wall or surface just around it, no beam, no hard edge.\nLit only by the light already in image 1 (soft daylight from the window on the left); no new light source and no sun patch that is not already there. Its contact shadow and any cast shadow fall to the right and slightly toward the camera, away from the window on the left, the same way as the shadows of the furniture already in image 1; soft edges, no hard black shadow. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered.\nNo glow, light rim or pale outline around the product, and no rectangular patch, box edge or seam anywhere: the surface around it continues exactly as before. No lettering, logo, label or brand name anywhere. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the furniture, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-master-MB0/d-bedside-sconces/crop.png",
+   "sha256": "41faab2249dfe9742169253d37d62308e1d4b581568b7d82855ec6a1469e265b"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-glow-cube.png",
+   "sha256": "92ff189255259277d037f576c44842c5ceab010ab30008eb70582b540463e71c"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-bedside-sconces",
+ "crop_px": [
+  270,
+  150,
+  2460,
+  1382
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 75,
+  "median_residual_px": 0.808,
+  "unchanged_share": 0.636,
+  "affine": [
+   [
+    0.99947,
+    -0.00049,
+    0.44819
+   ],
+   [
+    -0.00013,
+    0.99131,
+    4.51516
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-master-MB0/d-bedside-sconces/raw.jpg"
+}

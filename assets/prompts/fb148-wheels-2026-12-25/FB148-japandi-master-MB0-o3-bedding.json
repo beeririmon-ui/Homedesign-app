@@ -1,0 +1,58 @@
+{
+ "id": "FB148-japandi-master-MB0-o3-bedding",
+ "run_list_id": "RL-japandi-master-MB0-o3-bedding",
+ "take": 1,
+ "style": "japandi",
+ "room": "master",
+ "frame": "MB0",
+ "kind": "option",
+ "slot": "bedding",
+ "product": "bedding-cj-muslin-cotton-duvet-dune",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the cotton-linen gauze duvet cover (natural oatmeal beige) with one bedding in cotton muslin (warm tone) from image 2: 173 x 229 cm (a flat textile), cotton muslin, warm tone, #F1E7D3. Same spot and same height as the cotton-linen gauze duvet cover, true to its card size: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the bed; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered; where the bedding meets the bed frame, the frame stays in front: the footboard and the rails are never covered, lowered or redrawn. Where the old object was and the new one is not, the bed continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it is a made bed.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-master-MB0/o3-bedding/crop.png",
+   "sha256": "fb286a9d5fbb3660aecc140304351aa3f9ce91cddcda2ce790bf7babf415bb28"
+  },
+  {
+   "path": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "sha256": "149b63622a066a0469cadb4db362eb9a73c753160a6250c6866574dddcb2dd8a"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-bedding",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 587,
+  "median_residual_px": 0.689,
+  "unchanged_share": 0.7983,
+  "affine": [
+   [
+    0.99914,
+    -0.00029,
+    0.40843
+   ],
+   [
+    -1e-05,
+    0.99079,
+    6.18212
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-master-MB0/o3-bedding/raw.jpg"
+}

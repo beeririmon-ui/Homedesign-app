@@ -1,0 +1,2043 @@
+{
+ "id": "japandi-bath-B2-wheels-fb148",
+ "frame": "B2",
+ "room": "bath",
+ "style": "japandi",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/bath-prep/plate-japandi-bath-B2.jpg",
+ "created": "2026-12-29T14:39:41+00:00",
+ "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
+ "previous": null,
+ "layers": [
+  {
+   "slot": "vanity-sconces",
+   "product": "vanity-sconces-aliexpress-ip65-updown-white-175",
+   "card": "data/products/bath/vanity-sconces/vanity-sconces-aliexpress-ip65-updown-white-175.json",
+   "option": {
+    "sku": "black",
+    "size": "175 x 90 x 28",
+    "power": "12 W warm"
+   },
+   "run_list_id": "RL-japandi-bath-B2-d-vanity-sconces",
+   "step": "d-vanity-sconces",
+   "sku": "12000044371255971",
+   "layer": "layers/B2/vanity-sconces/vanity-sconces-aliexpress-ip65-updown-white-175.png",
+   "shadow": "shadows/B2/vanity-sconces/vanity-sconces-aliexpress-ip65-updown-white-175.png",
+   "light": "light/B2/vanity-sconces/vanity-sconces-aliexpress-ip65-updown-white-175.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.339,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 28200,
+   "alpha_255_px": 23674,
+   "shadow_px": 0,
+   "bbox_px": [
+    1304,
+    346,
+    2526,
+    526
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 56,
+    "median_residual_px": 0.951,
+    "unchanged_share": 0.2074,
+    "affine": [
+     [
+      0.99956,
+      0.00108,
+      -0.56218
+     ],
+     [
+      -0.00028,
+      0.99371,
+      4.30879
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-vanity-sconces.json",
+   "z": 10,
+   "shadow_z": 9,
+   "default": true
+  },
+  {
+   "slot": "shower-dispensers",
+   "product": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+   "card": "data/products/bath/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.json",
+   "option": null,
+   "run_list_id": "RL-japandi-bath-B2-d-shower-dispensers",
+   "step": "d-shower-dispensers",
+   "sku": "12000055889954680",
+   "layer": "layers/B2/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+   "shadow": "shadows/B2/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.788,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 11,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 26925,
+   "alpha_255_px": 20404,
+   "shadow_px": 13902,
+   "bbox_px": [
+    233,
+    993,
+    497,
+    1179
+   ],
+   "registration": {
+    "method": "ecc-affine",
+    "inliers": 0,
+    "median_residual_px": null,
+    "unchanged_share": 0.9261,
+    "affine": [
+     [
+      1.0016499757766724,
+      0.001500000013038516,
+      -1.125540018081665
+     ],
+     [
+      0.00750999990850687,
+      1.0665099620819092,
+      -23.201719284057617
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-shower-dispensers.json",
+   "z": 20,
+   "shadow_z": 19,
+   "default": true
+  },
+  {
+   "slot": "shower-stool",
+   "product": null,
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-japandi-bath-B2-p-shower-stool",
+   "step": "p-shower-stool",
+   "placeholder": {
+    "rule": "FB145",
+    "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+   },
+   "layer": "layers/B2/shower-stool/fixed-shower-stool.png",
+   "shadow": "shadows/B2/shower-stool/fixed-shower-stool.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.419,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 274,
+     "note": true,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 132823,
+   "alpha_255_px": 98128,
+   "shadow_px": 77297,
+   "bbox_px": [
+    524,
+    1172,
+    1312,
+    1529
+   ],
+   "registration": {
+    "method": "ecc-affine",
+    "inliers": 38,
+    "median_residual_px": 0.314,
+    "unchanged_share": 0.5967,
+    "affine": [
+     [
+      1.001479983329773,
+      0.0016400000313296914,
+      -1.3332500457763672
+     ],
+     [
+      0.00044999999227002263,
+      1.0079599618911743,
+      -2.192430019378662
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-p-shower-stool.json",
+   "z": 30,
+   "shadow_z": 29,
+   "default": true
+  },
+  {
+   "slot": "shower-curtain",
+   "product": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+   "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.json",
+   "option": null,
+   "run_list_id": "RL-japandi-bath-B2-d-shower-curtain",
+   "step": "d-shower-curtain",
+   "sku": "12000029601125500",
+   "layer": "layers/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png",
+   "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.129,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 820,
+     "torn": 65,
+     "note": true,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 243883,
+   "alpha_255_px": 228492,
+   "shadow_px": 69887,
+   "bbox_px": [
+    1080,
+    61,
+    1278,
+    1451
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 111,
+    "median_residual_px": 0.755,
+    "unchanged_share": 0.7475,
+    "affine": [
+     [
+      0.99964,
+      0.00109,
+      -1.40511
+     ],
+     [
+      -3e-05,
+      0.99114,
+      5.83043
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-shower-curtain.json",
+   "z": 40,
+   "shadow_z": 39,
+   "default": true
+  },
+  {
+   "slot": "floor-planter",
+   "product": null,
+   "card": null,
+   "option": null,
+   "run_list_id": "RL-japandi-bath-B2-p-floor-planter",
+   "step": "p-floor-planter",
+   "placeholder": {
+    "rule": "FB145",
+    "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+   },
+   "layer": "layers/B2/floor-planter/fixed-floor-planter.png",
+   "shadow": "shadows/B2/floor-planter/fixed-floor-planter.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 1.043,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.308,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 20,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 62563,
+   "alpha_255_px": 52267,
+   "shadow_px": 33175,
+   "bbox_px": [
+    52,
+    1060,
+    346,
+    1504
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 151,
+    "median_residual_px": 0.254,
+    "unchanged_share": 0.9406,
+    "affine": [
+     [
+      1.00029,
+      -0.0002,
+      -0.14878
+     ],
+     [
+      -0.00012,
+      0.99243,
+      2.72572
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-p-floor-planter.json",
+   "z": 50,
+   "shadow_z": 49,
+   "default": true
+  },
+  {
+   "slot": "bath-towels",
+   "product": "bath-towels-cj-honeycomb-waffle-cotton-70x140",
+   "card": "data/products/bath/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.json",
+   "option": {
+    "color": "coffee"
+   },
+   "run_list_id": "RL-japandi-bath-B2-d-bath-towels",
+   "step": "d-bath-towels",
+   "sku": "CJJJJFMJ00164-Coffee-70x140cm",
+   "layer": "layers/B2/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+   "shadow": "shadows/B2/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.834,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 6,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 50176,
+   "alpha_255_px": 44549,
+   "shadow_px": 15850,
+   "bbox_px": [
+    477,
+    1053,
+    744,
+    1363
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 235,
+    "median_residual_px": 0.342,
+    "unchanged_share": 0.9349,
+    "affine": [
+     [
+      0.99986,
+      0.00064,
+      -0.16474
+     ],
+     [
+      -5e-05,
+      0.99117,
+      2.29809
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-bath-towels.json",
+   "z": 60,
+   "shadow_z": 59,
+   "default": true
+  },
+  {
+   "slot": "vanity-tray",
+   "product": "vanity-tray-cj-travertine-organic-tray-24",
+   "card": "data/products/bath/vanity-tray/vanity-tray-cj-travertine-organic-tray-24.json",
+   "option": null,
+   "run_list_id": "RL-japandi-bath-B2-d-vanity-tray",
+   "step": "d-vanity-tray",
+   "sku": "CJYD2389790",
+   "layer": "layers/B2/vanity-tray/vanity-tray-cj-travertine-organic-tray-24.png",
+   "shadow": "shadows/B2/vanity-tray/vanity-tray-cj-travertine-organic-tray-24.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.388,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 10108,
+   "alpha_255_px": 7901,
+   "shadow_px": 6661,
+   "bbox_px": [
+    2001,
+    903,
+    2200,
+    960
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 165,
+    "median_residual_px": 0.317,
+    "unchanged_share": 0.9727,
+    "affine": [
+     [
+      1.00001,
+      5e-05,
+      -0.0036
+     ],
+     [
+      -0.0003,
+      0.99275,
+      1.91048
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-vanity-tray.json",
+   "z": 70,
+   "shadow_z": 69,
+   "default": true
+  },
+  {
+   "slot": "soap-dispenser",
+   "product": "soap-dispenser-cj-matte-ceramic-cream-black-pump",
+   "card": "data/products/bath/soap-dispenser/soap-dispenser-cj-matte-ceramic-cream-black-pump.json",
+   "option": null,
+   "run_list_id": "RL-japandi-bath-B2-d-soap-dispenser",
+   "step": "d-soap-dispenser",
+   "sku": "CJYD2239754",
+   "layer": "layers/B2/soap-dispenser/soap-dispenser-cj-matte-ceramic-cream-black-pump.png",
+   "shadow": "shadows/B2/soap-dispenser/soap-dispenser-cj-matte-ceramic-cream-black-pump.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.4,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.214,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 10259,
+   "alpha_255_px": 8592,
+   "shadow_px": 6295,
+   "bbox_px": [
+    2014,
+    812,
+    2113,
+    932
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 173,
+    "median_residual_px": 0.327,
+    "unchanged_share": 0.9511,
+    "affine": [
+     [
+      1.00013,
+      0.00061,
+      -0.30691
+     ],
+     [
+      -0.00014,
+      0.99281,
+      1.79843
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-soap-dispenser.json",
+   "z": 80,
+   "shadow_z": 79,
+   "default": true
+  },
+  {
+   "slot": "toothbrush-cup",
+   "product": "toothbrush-cup-cj-silver-travertine-cup",
+   "card": "data/products/bath/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.json",
+   "option": null,
+   "run_list_id": "RL-japandi-bath-B2-d-toothbrush-cup",
+   "step": "d-toothbrush-cup",
+   "sku": "CJYD2843879",
+   "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+   "shadow": "shadows/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.391,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.221,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 4,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 6755,
+   "alpha_255_px": 5377,
+   "shadow_px": 4694,
+   "bbox_px": [
+    2107,
+    827,
+    2165,
+    934
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 186,
+    "median_residual_px": 0.33,
+    "unchanged_share": 0.9695,
+    "affine": [
+     [
+      0.99977,
+      -0.00012,
+      0.16947
+     ],
+     [
+      -0.00037,
+      0.9926,
+      1.98913
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-toothbrush-cup.json",
+   "z": 90,
+   "shadow_z": 89,
+   "default": true
+  },
+  {
+   "slot": "vanity-vase",
+   "product": "vanity-vase-cj-matte-black-pottery-bud-vase-10",
+   "card": "data/products/bath/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.json",
+   "option": null,
+   "run_list_id": "RL-japandi-bath-B2-d-vanity-vase",
+   "step": "d-vanity-vase",
+   "sku": "CJJJJTJT12606-HQ06",
+   "layer": "layers/B2/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png",
+   "shadow": "shadows/B2/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.606,
+     "ok": true
+    },
+    "contact": {
+     "dark": 0.211,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 5,
+     "torn": 7,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 5156,
+   "alpha_255_px": 3879,
+   "shadow_px": 5378,
+   "bbox_px": [
+    2201,
+    838,
+    2261,
+    937
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 185,
+    "median_residual_px": 0.314,
+    "unchanged_share": 0.9014,
+    "affine": [
+     [
+      1.00064,
+      0.00071,
+      -0.40964
+     ],
+     [
+      0.00028,
+      0.99298,
+      1.69842
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-vanity-vase.json",
+   "z": 100,
+   "shadow_z": 99,
+   "default": true
+  },
+  {
+   "slot": "hand-towel",
+   "product": "hand-towel-aliexpress-pure-linen-towel-38x55",
+   "card": "data/products/bath/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.json",
+   "option": {
+    "color": "khaki"
+   },
+   "run_list_id": "RL-japandi-bath-B2-d-hand-towel",
+   "step": "d-hand-towel",
+   "sku": "12000059652536005",
+   "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png",
+   "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.612,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 54,
+     "torn": 0,
+     "note": true,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 102328,
+   "alpha_255_px": 93190,
+   "shadow_px": 34155,
+   "bbox_px": [
+    2323,
+    927,
+    2719,
+    1426
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 101,
+    "median_residual_px": 0.59,
+    "unchanged_share": 0.86,
+    "affine": [
+     [
+      1.0002,
+      9e-05,
+      -0.12125
+     ],
+     [
+      -0.00037,
+      0.9914,
+      3.78784
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-hand-towel.json",
+   "z": 110,
+   "shadow_z": 109,
+   "default": true
+  },
+  {
+   "slot": "bath-mat",
+   "product": "bath-mat-aliexpress-grey-hotel-cotton-40x60",
+   "card": "data/products/bath/bath-mat/bath-mat-aliexpress-grey-hotel-cotton-40x60.json",
+   "option": {
+    "color": "dm-grey",
+    "size": "40x60"
+   },
+   "run_list_id": "RL-japandi-bath-B2-d-bath-mat",
+   "step": "d-bath-mat",
+   "sku": "12000033611986395",
+   "layer": "layers/B2/bath-mat/bath-mat-aliexpress-grey-hotel-cotton-40x60.png",
+   "shadow": "shadows/B2/bath-mat/bath-mat-aliexpress-grey-hotel-cotton-40x60.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.353,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 30015,
+   "alpha_255_px": 26930,
+   "shadow_px": 15530,
+   "bbox_px": [
+    1025,
+    1423,
+    1501,
+    1529
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 165,
+    "median_residual_px": 0.443,
+    "unchanged_share": 0.8671,
+    "affine": [
+     [
+      0.99973,
+      -8e-05,
+      0.11599
+     ],
+     [
+      0.00025,
+      0.99256,
+      2.56761
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-bath-mat.json",
+   "z": 120,
+   "shadow_z": 119,
+   "default": true
+  }
+ ],
+ "wheels": {
+  "vanity-sconces": [
+   {
+    "slot": "vanity-sconces",
+    "product": "vanity-sconces-aliexpress-ip65-updown-white-175",
+    "card": "data/products/bath/vanity-sconces/vanity-sconces-aliexpress-ip65-updown-white-175.json",
+    "option": {
+     "sku": "black",
+     "size": "175 x 90 x 28",
+     "power": "12 W warm"
+    },
+    "run_list_id": "RL-japandi-bath-B2-d-vanity-sconces",
+    "step": "d-vanity-sconces",
+    "sku": "12000044371255971",
+    "layer": "layers/B2/vanity-sconces/vanity-sconces-aliexpress-ip65-updown-white-175.png",
+    "shadow": "shadows/B2/vanity-sconces/vanity-sconces-aliexpress-ip65-updown-white-175.png",
+    "light": "light/B2/vanity-sconces/vanity-sconces-aliexpress-ip65-updown-white-175.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.339,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 28200,
+    "alpha_255_px": 23674,
+    "shadow_px": 0,
+    "bbox_px": [
+     1304,
+     346,
+     2526,
+     526
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 56,
+     "median_residual_px": 0.951,
+     "unchanged_share": 0.2074,
+     "affine": [
+      [
+       0.99956,
+       0.00108,
+       -0.56218
+      ],
+      [
+       -0.00028,
+       0.99371,
+       4.30879
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-vanity-sconces.json",
+    "z": 10,
+    "shadow_z": 9,
+    "default": true
+   },
+   {
+    "slot": "vanity-sconces",
+    "product": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468",
+    "card": "data/products/bath/wall-sconce/wall-sconce-aliexpress-wabi-sabi-natural-stone-430468.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-o2-vanity-sconces",
+    "step": "o2-vanity-sconces",
+    "sku": "12000049092105182",
+    "layer": "layers/B2/vanity-sconces/wall-sconce-aliexpress-wabi-sabi-natural-stone-430468.png",
+    "shadow": "shadows/B2/vanity-sconces/wall-sconce-aliexpress-wabi-sabi-natural-stone-430468.png",
+    "light": "light/B2/vanity-sconces/wall-sconce-aliexpress-wabi-sabi-natural-stone-430468.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.994,
+      "rough": 0.274,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 20904,
+    "alpha_255_px": 17830,
+    "shadow_px": 0,
+    "bbox_px": [
+     1336,
+     334,
+     2475,
+     546
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 280,
+     "median_residual_px": 0.782,
+     "unchanged_share": 0.774,
+     "affine": [
+      [
+       0.99922,
+       -0.0002,
+       0.24651
+      ],
+      [
+       -0.00027,
+       0.99105,
+       6.26438
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-o2-vanity-sconces.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "shower-dispensers": [
+   {
+    "slot": "shower-dispensers",
+    "product": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+    "card": "data/products/bath/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-d-shower-dispensers",
+    "step": "d-shower-dispensers",
+    "sku": "12000055889954680",
+    "layer": "layers/B2/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+    "shadow": "shadows/B2/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.788,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 11,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 26925,
+    "alpha_255_px": 20404,
+    "shadow_px": 13902,
+    "bbox_px": [
+     233,
+     993,
+     497,
+     1179
+    ],
+    "registration": {
+     "method": "ecc-affine",
+     "inliers": 0,
+     "median_residual_px": null,
+     "unchanged_share": 0.9261,
+     "affine": [
+      [
+       1.0016499757766724,
+       0.001500000013038516,
+       -1.125540018081665
+      ],
+      [
+       0.00750999990850687,
+       1.0665099620819092,
+       -23.201719284057617
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-shower-dispensers.json",
+    "z": 20,
+    "shadow_z": 19,
+    "default": true
+   },
+   {
+    "slot": "shower-dispensers",
+    "product": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+    "card": "data/products/bath/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-o2-shower-dispensers",
+    "step": "o2-shower-dispensers",
+    "sku": "CJYD301460604DW",
+    "layer": "layers/B2/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+    "shadow": "shadows/B2/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.683,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 31427,
+    "alpha_255_px": 25522,
+    "shadow_px": 15199,
+    "bbox_px": [
+     256,
+     991,
+     536,
+     1179
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 237,
+     "median_residual_px": 0.279,
+     "unchanged_share": 0.2169,
+     "affine": [
+      [
+       0.99982,
+       8e-05,
+       0.0578
+      ],
+      [
+       -7e-05,
+       0.99264,
+       1.88136
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-o2-shower-dispensers.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "shower-stool": [
+   {
+    "slot": "shower-stool",
+    "product": null,
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-p-shower-stool",
+    "step": "p-shower-stool",
+    "placeholder": {
+     "rule": "FB145",
+     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+    },
+    "layer": "layers/B2/shower-stool/fixed-shower-stool.png",
+    "shadow": "shadows/B2/shower-stool/fixed-shower-stool.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.419,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 274,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 132823,
+    "alpha_255_px": 98128,
+    "shadow_px": 77297,
+    "bbox_px": [
+     524,
+     1172,
+     1312,
+     1529
+    ],
+    "registration": {
+     "method": "ecc-affine",
+     "inliers": 38,
+     "median_residual_px": 0.314,
+     "unchanged_share": 0.5967,
+     "affine": [
+      [
+       1.001479983329773,
+       0.0016400000313296914,
+       -1.3332500457763672
+      ],
+      [
+       0.00044999999227002263,
+       1.0079599618911743,
+       -2.192430019378662
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-p-shower-stool.json",
+    "z": 30,
+    "shadow_z": 29,
+    "default": true
+   }
+  ],
+  "shower-curtain": [
+   {
+    "slot": "shower-curtain",
+    "product": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+    "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-d-shower-curtain",
+    "step": "d-shower-curtain",
+    "sku": "12000029601125500",
+    "layer": "layers/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png",
+    "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.129,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 820,
+      "torn": 65,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 243883,
+    "alpha_255_px": 228492,
+    "shadow_px": 69887,
+    "bbox_px": [
+     1080,
+     61,
+     1278,
+     1451
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 111,
+     "median_residual_px": 0.755,
+     "unchanged_share": 0.7475,
+     "affine": [
+      [
+       0.99964,
+       0.00109,
+       -1.40511
+      ],
+      [
+       -3e-05,
+       0.99114,
+       5.83043
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-shower-curtain.json",
+    "z": 40,
+    "shadow_z": 39,
+    "default": true
+   }
+  ],
+  "floor-planter": [
+   {
+    "slot": "floor-planter",
+    "product": null,
+    "card": null,
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-p-floor-planter",
+    "step": "p-floor-planter",
+    "placeholder": {
+     "rule": "FB145",
+     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
+    },
+    "layer": "layers/B2/floor-planter/fixed-floor-planter.png",
+    "shadow": "shadows/B2/floor-planter/fixed-floor-planter.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 1.043,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.308,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 20,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 62563,
+    "alpha_255_px": 52267,
+    "shadow_px": 33175,
+    "bbox_px": [
+     52,
+     1060,
+     346,
+     1504
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 151,
+     "median_residual_px": 0.254,
+     "unchanged_share": 0.9406,
+     "affine": [
+      [
+       1.00029,
+       -0.0002,
+       -0.14878
+      ],
+      [
+       -0.00012,
+       0.99243,
+       2.72572
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-p-floor-planter.json",
+    "z": 50,
+    "shadow_z": 49,
+    "default": true
+   }
+  ],
+  "bath-towels": [
+   {
+    "slot": "bath-towels",
+    "product": "bath-towels-cj-honeycomb-waffle-cotton-70x140",
+    "card": "data/products/bath/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.json",
+    "option": {
+     "color": "coffee"
+    },
+    "run_list_id": "RL-japandi-bath-B2-d-bath-towels",
+    "step": "d-bath-towels",
+    "sku": "CJJJJFMJ00164-Coffee-70x140cm",
+    "layer": "layers/B2/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+    "shadow": "shadows/B2/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.834,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 6,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 50176,
+    "alpha_255_px": 44549,
+    "shadow_px": 15850,
+    "bbox_px": [
+     477,
+     1053,
+     744,
+     1363
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 235,
+     "median_residual_px": 0.342,
+     "unchanged_share": 0.9349,
+     "affine": [
+      [
+       0.99986,
+       0.00064,
+       -0.16474
+      ],
+      [
+       -5e-05,
+       0.99117,
+       2.29809
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-bath-towels.json",
+    "z": 60,
+    "shadow_z": 59,
+    "default": true
+   },
+   {
+    "slot": "bath-towels",
+    "product": "bath-towels-cj-waffle-cotton-milky-white-70x140",
+    "card": "data/products/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-o2-bath-towels",
+    "step": "o2-bath-towels",
+    "sku": "CJYD178122202BY",
+    "layer": "layers/B2/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.png",
+    "shadow": "shadows/B2/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.399,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 68433,
+    "alpha_255_px": 62750,
+    "shadow_px": 11732,
+    "bbox_px": [
+     462,
+     1045,
+     791,
+     1366
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 253,
+     "median_residual_px": 0.381,
+     "unchanged_share": 0.9236,
+     "affine": [
+      [
+       0.99995,
+       0.00027,
+       -0.10641
+      ],
+      [
+       3e-05,
+       0.99082,
+       2.66035
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-o2-bath-towels.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "vanity-tray": [
+   {
+    "slot": "vanity-tray",
+    "product": "vanity-tray-cj-travertine-organic-tray-24",
+    "card": "data/products/bath/vanity-tray/vanity-tray-cj-travertine-organic-tray-24.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-d-vanity-tray",
+    "step": "d-vanity-tray",
+    "sku": "CJYD2389790",
+    "layer": "layers/B2/vanity-tray/vanity-tray-cj-travertine-organic-tray-24.png",
+    "shadow": "shadows/B2/vanity-tray/vanity-tray-cj-travertine-organic-tray-24.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.388,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 10108,
+    "alpha_255_px": 7901,
+    "shadow_px": 6661,
+    "bbox_px": [
+     2001,
+     903,
+     2200,
+     960
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 165,
+     "median_residual_px": 0.317,
+     "unchanged_share": 0.9727,
+     "affine": [
+      [
+       1.00001,
+       5e-05,
+       -0.0036
+      ],
+      [
+       -0.0003,
+       0.99275,
+       1.91048
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-vanity-tray.json",
+    "z": 70,
+    "shadow_z": 69,
+    "default": true
+   },
+   {
+    "slot": "vanity-tray",
+    "product": "vanity-tray-aliexpress-black-walnut-25x17",
+    "card": "data/products/bath/vanity-tray/vanity-tray-aliexpress-black-walnut-25x17.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-o2-vanity-tray",
+    "step": "o2-vanity-tray",
+    "sku": "12000061541676212",
+    "layer": "layers/B2/vanity-tray/vanity-tray-aliexpress-black-walnut-25x17.png",
+    "shadow": "shadows/B2/vanity-tray/vanity-tray-aliexpress-black-walnut-25x17.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.595,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 116,
+      "torn": 17,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 17990,
+    "alpha_255_px": 9586,
+    "shadow_px": 12053,
+    "bbox_px": [
+     1964,
+     828,
+     2299,
+     986
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 183,
+     "median_residual_px": 0.294,
+     "unchanged_share": 0.9564,
+     "affine": [
+      [
+       0.99997,
+       0.00025,
+       -0.09381
+      ],
+      [
+       4e-05,
+       0.99238,
+       1.90954
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-o2-vanity-tray.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "vanity-tray",
+    "product": "vanity-tray-cj-walnut-oval-23x18",
+    "card": "data/products/bath/vanity-tray/vanity-tray-cj-walnut-oval-23x18.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-o3-vanity-tray",
+    "step": "o3-vanity-tray",
+    "sku": "CJYD375218901AZ",
+    "layer": "layers/B2/vanity-tray/vanity-tray-cj-walnut-oval-23x18.png",
+    "shadow": "shadows/B2/vanity-tray/vanity-tray-cj-walnut-oval-23x18.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.637,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 152,
+      "torn": 48,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 16027,
+    "alpha_255_px": 8721,
+    "shadow_px": 13914,
+    "bbox_px": [
+     2000,
+     837,
+     2298,
+     990
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 177,
+     "median_residual_px": 0.309,
+     "unchanged_share": 0.9375,
+     "affine": [
+      [
+       1.00002,
+       -0.00214,
+       0.62977
+      ],
+      [
+       -7e-05,
+       0.99366,
+       1.55722
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-o3-vanity-tray.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "soap-dispenser": [
+   {
+    "slot": "soap-dispenser",
+    "product": "soap-dispenser-cj-matte-ceramic-cream-black-pump",
+    "card": "data/products/bath/soap-dispenser/soap-dispenser-cj-matte-ceramic-cream-black-pump.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-d-soap-dispenser",
+    "step": "d-soap-dispenser",
+    "sku": "CJYD2239754",
+    "layer": "layers/B2/soap-dispenser/soap-dispenser-cj-matte-ceramic-cream-black-pump.png",
+    "shadow": "shadows/B2/soap-dispenser/soap-dispenser-cj-matte-ceramic-cream-black-pump.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.4,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.214,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 10259,
+    "alpha_255_px": 8592,
+    "shadow_px": 6295,
+    "bbox_px": [
+     2014,
+     812,
+     2113,
+     932
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 173,
+     "median_residual_px": 0.327,
+     "unchanged_share": 0.9511,
+     "affine": [
+      [
+       1.00013,
+       0.00061,
+       -0.30691
+      ],
+      [
+       -0.00014,
+       0.99281,
+       1.79843
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-soap-dispenser.json",
+    "z": 80,
+    "shadow_z": 79,
+    "default": true
+   },
+   {
+    "slot": "soap-dispenser",
+    "product": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+    "card": "data/products/bath/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-o2-soap-dispenser",
+    "step": "o2-soap-dispenser",
+    "sku": "CJYD301460604DW",
+    "layer": "layers/B2/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png",
+    "shadow": "shadows/B2/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.367,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.094,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 18,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 11466,
+    "alpha_255_px": 9384,
+    "shadow_px": 5656,
+    "bbox_px": [
+     2025,
+     778,
+     2111,
+     936
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 237,
+     "median_residual_px": 0.354,
+     "unchanged_share": 0.9524,
+     "affine": [
+      [
+       1.00004,
+       0.00077,
+       -0.30865
+      ],
+      [
+       -0.0001,
+       0.99115,
+       2.40146
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-o2-soap-dispenser.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "toothbrush-cup": [
+   {
+    "slot": "toothbrush-cup",
+    "product": "toothbrush-cup-cj-silver-travertine-cup",
+    "card": "data/products/bath/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-d-toothbrush-cup",
+    "step": "d-toothbrush-cup",
+    "sku": "CJYD2843879",
+    "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+    "shadow": "shadows/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.391,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.221,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 4,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 6755,
+    "alpha_255_px": 5377,
+    "shadow_px": 4694,
+    "bbox_px": [
+     2107,
+     827,
+     2165,
+     934
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 186,
+     "median_residual_px": 0.33,
+     "unchanged_share": 0.9695,
+     "affine": [
+      [
+       0.99977,
+       -0.00012,
+       0.16947
+      ],
+      [
+       -0.00037,
+       0.9926,
+       1.98913
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-toothbrush-cup.json",
+    "z": 90,
+    "shadow_z": 89,
+    "default": true
+   },
+   {
+    "slot": "toothbrush-cup",
+    "product": "toothbrush-cup-aliexpress-black-ceramic-7-8x10-5",
+    "card": "data/products/bath/toothbrush-cup/toothbrush-cup-aliexpress-black-ceramic-7-8x10-5.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-o2-toothbrush-cup",
+    "step": "o2-toothbrush-cup",
+    "sku": "12000049493256983",
+    "layer": "layers/B2/toothbrush-cup/toothbrush-cup-aliexpress-black-ceramic-7-8x10-5.png",
+    "shadow": "shadows/B2/toothbrush-cup/toothbrush-cup-aliexpress-black-ceramic-7-8x10-5.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.396,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.118,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 8699,
+    "alpha_255_px": 7005,
+    "shadow_px": 7384,
+    "bbox_px": [
+     2105,
+     831,
+     2186,
+     936
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 220,
+     "median_residual_px": 0.309,
+     "unchanged_share": 0.9542,
+     "affine": [
+      [
+       0.99967,
+       0.0003,
+       0.04822
+      ],
+      [
+       -4e-05,
+       0.9926,
+       1.86374
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-o2-toothbrush-cup.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "vanity-vase": [
+   {
+    "slot": "vanity-vase",
+    "product": "vanity-vase-cj-matte-black-pottery-bud-vase-10",
+    "card": "data/products/bath/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-d-vanity-vase",
+    "step": "d-vanity-vase",
+    "sku": "CJJJJTJT12606-HQ06",
+    "layer": "layers/B2/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png",
+    "shadow": "shadows/B2/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.606,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.211,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 5,
+      "torn": 7,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 5156,
+    "alpha_255_px": 3879,
+    "shadow_px": 5378,
+    "bbox_px": [
+     2201,
+     838,
+     2261,
+     937
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 185,
+     "median_residual_px": 0.314,
+     "unchanged_share": 0.9014,
+     "affine": [
+      [
+       1.00064,
+       0.00071,
+       -0.40964
+      ],
+      [
+       0.00028,
+       0.99298,
+       1.69842
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-vanity-vase.json",
+    "z": 100,
+    "shadow_z": 99,
+    "default": true
+   },
+   {
+    "slot": "vanity-vase",
+    "product": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+    "card": "data/products/bath/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-o2-vanity-vase",
+    "step": "o2-vanity-vase",
+    "sku": "CJJJJTJT42385-C",
+    "layer": "layers/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+    "shadow": "shadows/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.821,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.251,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 9732,
+    "alpha_255_px": 7484,
+    "shadow_px": 6926,
+    "bbox_px": [
+     2175,
+     813,
+     2287,
+     955
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 253,
+     "median_residual_px": 0.307,
+     "unchanged_share": 0.9502,
+     "affine": [
+      [
+       0.99986,
+       6e-05,
+       0.03134
+      ],
+      [
+       -0.00023,
+       0.99211,
+       2.09669
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-o2-vanity-vase.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   },
+   {
+    "slot": "vanity-vase",
+    "product": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+    "card": "data/products/bath/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-o3-vanity-vase",
+    "step": "o3-vanity-vase",
+    "sku": "12000045761673321",
+    "layer": "layers/B2/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png",
+    "shadow": "shadows/B2/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.786,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.345,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 8012,
+    "alpha_255_px": 5882,
+    "shadow_px": 5598,
+    "bbox_px": [
+     2199,
+     824,
+     2293,
+     969
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 234,
+     "median_residual_px": 0.315,
+     "unchanged_share": 0.9505,
+     "affine": [
+      [
+       0.99977,
+       0.00092,
+       -0.17278
+      ],
+      [
+       -0.00029,
+       0.99236,
+       1.99047
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-o3-vanity-vase.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ],
+  "hand-towel": [
+   {
+    "slot": "hand-towel",
+    "product": "hand-towel-aliexpress-pure-linen-towel-38x55",
+    "card": "data/products/bath/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.json",
+    "option": {
+     "color": "khaki"
+    },
+    "run_list_id": "RL-japandi-bath-B2-d-hand-towel",
+    "step": "d-hand-towel",
+    "sku": "12000059652536005",
+    "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png",
+    "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.612,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 54,
+      "torn": 0,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 102328,
+    "alpha_255_px": 93190,
+    "shadow_px": 34155,
+    "bbox_px": [
+     2323,
+     927,
+     2719,
+     1426
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 101,
+     "median_residual_px": 0.59,
+     "unchanged_share": 0.86,
+     "affine": [
+      [
+       1.0002,
+       9e-05,
+       -0.12125
+      ],
+      [
+       -0.00037,
+       0.9914,
+       3.78784
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-hand-towel.json",
+    "z": 110,
+    "shadow_z": 109,
+    "default": true
+   }
+  ],
+  "bath-mat": [
+   {
+    "slot": "bath-mat",
+    "product": "bath-mat-aliexpress-grey-hotel-cotton-40x60",
+    "card": "data/products/bath/bath-mat/bath-mat-aliexpress-grey-hotel-cotton-40x60.json",
+    "option": {
+     "color": "dm-grey",
+     "size": "40x60"
+    },
+    "run_list_id": "RL-japandi-bath-B2-d-bath-mat",
+    "step": "d-bath-mat",
+    "sku": "12000033611986395",
+    "layer": "layers/B2/bath-mat/bath-mat-aliexpress-grey-hotel-cotton-40x60.png",
+    "shadow": "shadows/B2/bath-mat/bath-mat-aliexpress-grey-hotel-cotton-40x60.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.353,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 30015,
+    "alpha_255_px": 26930,
+    "shadow_px": 15530,
+    "bbox_px": [
+     1025,
+     1423,
+     1501,
+     1529
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 165,
+     "median_residual_px": 0.443,
+     "unchanged_share": 0.8671,
+     "affine": [
+      [
+       0.99973,
+       -8e-05,
+       0.11599
+      ],
+      [
+       0.00025,
+       0.99256,
+       2.56761
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-d-bath-mat.json",
+    "z": 120,
+    "shadow_z": 119,
+    "default": true
+   },
+   {
+    "slot": "bath-mat",
+    "product": "bath-mat-aliexpress-waffle-bath-mat-248198",
+    "card": "data/products/bath/bath-mat/bath-mat-aliexpress-waffle-bath-mat-248198.json",
+    "option": null,
+    "run_list_id": "RL-japandi-bath-B2-o2-bath-mat",
+    "step": "o2-bath-mat",
+    "sku": "12000056508804708",
+    "layer": "layers/B2/bath-mat/bath-mat-aliexpress-waffle-bath-mat-248198.png",
+    "shadow": "shadows/B2/bath-mat/bath-mat-aliexpress-waffle-bath-mat-248198.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.26,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 34037,
+    "alpha_255_px": 31101,
+    "shadow_px": 10913,
+    "bbox_px": [
+     1029,
+     1421,
+     1515,
+     1529
+    ],
+    "registration": {
+     "method": "sift-affine",
+     "inliers": 200,
+     "median_residual_px": 0.408,
+     "unchanged_share": 0.898,
+     "affine": [
+      [
+       0.99995,
+       -4e-05,
+       -0.03143
+      ],
+      [
+       0.00021,
+       0.99131,
+       2.27937
+      ]
+     ]
+    },
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-o2-bath-mat.json",
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false
+   }
+  ]
+ },
+ "missing": []
+}

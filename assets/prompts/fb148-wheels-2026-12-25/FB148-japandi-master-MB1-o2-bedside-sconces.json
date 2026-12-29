@@ -1,0 +1,58 @@
+{
+ "id": "FB148-japandi-master-MB1-o2-bedside-sconces",
+ "run_list_id": "RL-japandi-master-MB1-o2-bedside-sconces",
+ "take": 1,
+ "style": "japandi",
+ "room": "master",
+ "frame": "MB1",
+ "kind": "option",
+ "slot": "bedside-sconces",
+ "product": "wall-sconce-cj-linen-cone-black",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the bedside sconces in cloth (warm tone) with one wall sconce in fabric/linen-look cloth (warm tone) from image 2: 15 cm wide and 25.8 cm tall, 20.2 cm deep, about 1.7 times as tall as it is wide, fabric/linen-look cloth, iron, baked paint, warm tone, #D8CFBF. Same spot and same height as the bedside sconces in cloth, true to its card size, about 1.72 times the height of the old one: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the wall; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. Switched on, with its glow where the old one had it; the soft warm light on the wall below each lamp exactly as it is. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the wall continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. There are TWO lamps in image 1, one above each nightstand: replace BOTH, in the same two spots.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-master-MB1/o2-bedside-sconces/crop.png",
+   "sha256": "a48a63b0de816bd9947378a3d4a02f2d5bc900e23231c39a1b6aaf59d45a4c67"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-linen-cone.png",
+   "sha256": "6c72257a3f46551c215db154af9c85d7dba4ba044e06571a2d5838fb8b5ee843"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-bedside-sconces",
+ "crop_px": [
+  600,
+  200,
+  2300,
+  1156
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 281,
+  "median_residual_px": 0.727,
+  "unchanged_share": 0.7834,
+  "affine": [
+   [
+    1.00035,
+    0.00091,
+    -0.94489
+   ],
+   [
+    0.00033,
+    0.99249,
+    3.26682
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-master-MB1/o2-bedside-sconces/raw.jpg"
+}

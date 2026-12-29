@@ -1,0 +1,59 @@
+{
+ "id": "FB148-japandi-bath-B2-d-hand-towel",
+ "run_list_id": "RL-japandi-bath-B2-d-hand-towel",
+ "take": 1,
+ "style": "japandi",
+ "room": "bath",
+ "frame": "B2",
+ "kind": "default",
+ "slot": "hand-towel",
+ "product": "hand-towel-aliexpress-pure-linen-towel-38x55",
+ "option": {
+  "color": "khaki"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it, and add no window, door or opening. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one washed linen hand towel, 38 x 55 cm, khaki brown, soft crumple, plain double hem, the product in image 2. It hangs open over one slim matte black wall bar (part of the room), fixed on the wall to the right of the vanity, in the light part of the wall, clear of the vanity. It is centred at about 0.83 of the width of image 1 from the left and 0.50 of its height from the top. True to its size in centimetres against the furniture. \nLit only by the light already in image 1 (soft daylight from the window on the left); no new light source and no sun patch that is not already there. Its contact shadow and any cast shadow fall to the right and slightly toward the camera, away from the window on the left, the same way as the shadows of the furniture already in image 1; soft edges, no hard black shadow. The fixed furniture (the vanity, the wc ledge, the wc, the mirror, the shower cladding) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered.\nNo glow, light rim or pale outline around the product, and no rectangular patch, box edge or seam anywhere: the surface around it continues exactly as before. No lettering, logo, label or brand name anywhere. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the furniture, the colours and the light. Image 2 shows the towel folded, only for its fabric and colour. In the room it hangs open from the bar in soft vertical folds.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-bath-B2/d-hand-towel/crop.png",
+   "sha256": "512bc37e4bfdd1fc2ea0425c7f1793ee0ca94bc8a78756cc32e3dd252668380b"
+  },
+  {
+   "path": "assets/renders/fb122-post-fade-2026-12-19/R-japandi-bath-studio-still-hand-towel-1.webp",
+   "sha256": "e249eb8b04e6e22bab4e38f70f386e0dbbd7ba87f816e30b68111f2d869f6091"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-hand-towel",
+ "crop_px": [
+  1194,
+  626,
+  2720,
+  1484
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 101,
+  "median_residual_px": 0.59,
+  "unchanged_share": 0.86,
+  "affine": [
+   [
+    1.0002,
+    9e-05,
+    -0.12125
+   ],
+   [
+    -0.00037,
+    0.9914,
+    3.78784
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-bath-B2/d-hand-towel/raw.jpg"
+}

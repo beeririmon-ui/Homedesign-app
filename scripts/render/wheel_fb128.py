@@ -72,7 +72,18 @@ def imread(p):
     return im
 
 
+_CANVAS = {}
+
+
 def canvas_of(c, p):
+    k = (p, tuple(c['canvas']), os.path.getmtime(X(p)))
+    if k not in _CANVAS:
+        _CANVAS.clear()
+        _CANVAS[k] = _canvas_of(c, p)
+    return _CANVAS[k].copy()
+
+
+def _canvas_of(c, p):
     im = imread(p)[..., :3]
     W, H = c['canvas']
     if im.shape[1] != W or im.shape[0] != H:
@@ -109,12 +120,19 @@ def lay(c, sid):
 
 
 def compose(base, items):
+    """per layer its shadow (multiply), then its layer (straight alpha), inside the box of the layer only: outside it nothing changes (same px as the whole-canvas form)"""
     o = base.astype(np.float64)
     for L, S in items:
+        m = (L[..., 3] > 0) if S is None else ((L[..., 3] > 0) | ((S if S.ndim == 2 else S.min(2)) < 255))
+        x, y, w, h = cv2.boundingRect(m.astype(np.uint8))
+        if not w:
+            continue
+        q, L = o[y:y + h, x:x + w], L[y:y + h, x:x + w]
         if S is not None:
-            o = o * (S.astype(np.float64)[..., None] / 255.0)
+            S = S[y:y + h, x:x + w].astype(np.float64)
+            q = q * ((S[..., None] if S.ndim == 2 else S) / 255.0)
         a = L[..., 3:4].astype(np.float64) / 255.0
-        o = L[..., :3].astype(np.float64) * a + o * (1 - a)
+        o[y:y + h, x:x + w] = L[..., :3].astype(np.float64) * a + q * (1 - a)
     return np.clip(o + 0.5, 0, 255).astype(np.uint8)
 
 

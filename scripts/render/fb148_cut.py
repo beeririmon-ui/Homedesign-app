@@ -72,6 +72,33 @@ def tone_back(E, U, cr, gain=None):
     return out, [[round(float(v), 3) for v in f] for f in fit]
 
 
+def flatten(E, M0, cr, Zp, T=6.0):
+    """FB150: the return drifts in light by place, not only as a whole (a dark plaster wall, a new lamp): the slow difference to the picture that was sent,
+    measured outside the product (Zp = where it may stand; inside it only px that agree), is taken off the return. The mask then sees the product, not the wall."""
+    x0, y0, x1, y1 = cr
+    k = 4
+    q = lambda i: cv2.resize(cv2.GaussianBlur(i[y0:y1, x0:x1].astype(np.float32), (0, 0), 2), None, fx=1 / k, fy=1 / k, interpolation=cv2.INTER_AREA)  # noqa: E731
+    e, u = q(E), q(M0)
+    z = cv2.resize(Zp[y0:y1, x0:x1].astype(np.uint8), (e.shape[1], e.shape[0]), interpolation=cv2.INTER_NEAREST) > 0
+    d = u - e
+    big = np.abs(d - np.median(d[~z] if (~z).sum() > 200 else d.reshape(-1, 3), 0)).max(2)
+    w = (~z & (big < 60)).astype(np.float32)
+    f = np.zeros_like(d)
+    for it in range(4):
+        num, den = np.zeros_like(d), np.zeros(d.shape[:2], np.float32)
+        for sg, g_ in ((9, 1.0), (28, .06), (90, .003), (260, .0002)):     # near px first, far ones only where nothing is near
+            num += g_ * cv2.GaussianBlur(d * w[..., None], (0, 0), sg, borderType=cv2.BORDER_REPLICATE)
+            den += g_ * cv2.GaussianBlur(w, (0, 0), sg, borderType=cv2.BORDER_REPLICATE)
+        f = num / np.maximum(den, 1e-7)[..., None]
+        r = np.abs(d - f).max(2)
+        bad = cv2.dilate((r > T).astype(np.uint8), K(5)) > 0
+        w = np.where(z, ~bad, r < 25).astype(np.float32)
+    f = cv2.resize(f, (x1 - x0, y1 - y0), interpolation=cv2.INTER_CUBIC)
+    out = E.copy()
+    out[y0:y1, x0:x1] = np.clip(E[y0:y1, x0:x1] + f + .5, 0, 255).astype(np.uint8)
+    return out, [round(float(np.percentile(np.abs(f), v)), 1) for v in (50, 95)]
+
+
 def fill_holes(m):
     """wheel_fb128.fill_holes with a clear border: a mask that touches the frame corner no longer fills the whole frame"""
     f = np.pad((m > 0).astype(np.uint8), 1)
@@ -148,6 +175,12 @@ def cut(c, sid):
             r_ = M0[cr[1]:cr[3], cr[0]:cr[2]]
             if z_.shape == r_.shape:
                 M0[cr[1]:cr[3], cr[0]:cr[2]] = np.where(old_[cr[1]:cr[3], cr[0]:cr[2], None], r_, z_)
+    flat_, Ec_ = None, E
+    rec_ = json.load(open(os.path.join(W.sdir(c, st.get('edit_of', sid)), 'rec.json')))
+    if o.get('flat', bool(rec_.get('flat'))) and not o.get('lamp') and not o.get('glow'):
+        E, flat_ = flatten(E, M0, cr, Z | (~inside), o.get('flat_t', 6.0))
+        k_ = o.get('raw_mix', .75)      # an offset measured on a dark wall is too much for a light cloth: mostly the return's own colour
+        Ec_ = np.clip(edit_full(c, sid)[0] * k_ + Ec_ * (1 - k_) + .5, 0, 255).astype(np.uint8)
     lE, lU = W.lab(cv2.GaussianBlur(E, (0, 0), 0.8)), W.lab(cv2.GaussianBlur(M0, (0, 0), 0.8))
     dE = np.linalg.norm(lE - lU, axis=2)
     dab = np.linalg.norm(lE[..., 1:] - lU[..., 1:], axis=2)
@@ -223,9 +256,16 @@ def cut(c, sid):
         nb = np.isin(l_, [q for q in range(1, n_) if t_[q, 4] >= 120])
         m[cv2.dilate(nb.astype(np.uint8), K(5)) > 0] = 0
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, K(3))
+    if o.get('as_default') and st['kind'] != 'default':      # a cover or a pillow in the same place: the silhouette of the default (a hand-checked one) holds, where the edit has the piece too
+        d0_ = next(k for k in W.order(c) if c['steps'][k]['slot'] == st['slot'])
+        q_ = (W.lay(c, d0_)[0][..., 3] > 127).astype(np.uint8)
+        g_ = int(o['as_default'])
+        m = (q_ | (m & cv2.dilate(q_, K(2 * g_ + 1)))).astype(np.uint8) if g_ > 1 else q_
     # a silhouette without pixel stairs, one px wider than the diff, then a soft edge with the edit's own pixels
     sm = (cv2.GaussianBlur(m.astype(np.float32), (0, 0), o.get('smooth', 2.0)) > 0.5).astype(np.uint8)
-    a = cv2.GaussianBlur(cv2.dilate(sm, K(3)).astype(np.float32), (0, 0), 1.0)
+    if o.get('erode'):         # a piece that moves must not carry a rim of its old wall
+        sm = cv2.erode(sm, K(2 * int(o['erode']) + 1))
+    a = cv2.GaussianBlur((sm if o.get('erode') else cv2.dilate(sm, K(3))).astype(np.float32), (0, 0), 1.0)
     a[~inside] = 0
     if st['kind'] != 'default' and o.get('under_up', True):
         a = a * (1 - cv2.GaussianBlur(cv2.erode((up > 0.98).astype(np.uint8), K(7)).astype(np.float32), (0, 0), 1.2))     # under a layer above: a soft end inside it
@@ -239,6 +279,7 @@ def cut(c, sid):
     inf = o['influence']
     dist = cv2.distanceTransform(1 - sm, cv2.DIST_L2, 5)
     ratio = Y(E) / Y(M0)
+    E = Ec_                    # the product keeps the colour of the return; the flattened picture was for the mask and the shadow
     far = (dist > inf) & (dist < 2 * inf) & inside       # the edit's own small exposure drift is not a shadow
     tone = float(np.clip(np.median(ratio[far]), 0.94, 1.06)) if far.sum() > 500 else 1.0
     ratio = np.clip(ratio / tone, 0.25, 1)
@@ -320,6 +361,14 @@ def cut(c, sid):
         q[..., 0] = np.clip(q[..., 0] + o['lab'].get('dL', 0), 0, 99)
         q[..., 1] = q[..., 1] * o['lab'].get('kab', 1) + o['lab'].get('da', 0)
         q[..., 2] = q[..., 2] * o['lab'].get('kab', 1) + o['lab'].get('db', 0)
+        E = np.clip(cv2.cvtColor(q, cv2.COLOR_LAB2BGR) * 255 + 0.5, 0, 255).astype(np.uint8)
+    for t_ in o.get('dark', []):         # [poly, L0, k, skip L]: a matt black metal the model drew as chrome: its L goes to L0 + k * (L - 50), no hue; px lighter than skip with no metal round them stay
+        q_ = np.zeros((H, Wd), np.uint8)
+        cv2.fillPoly(q_, [np.array(t_[0], np.int32)], 1)
+        w_ = cv2.GaussianBlur(q_.astype(np.float32), (0, 0), .8)
+        q = cv2.cvtColor(E.astype(np.float32) / 255, cv2.COLOR_BGR2LAB)
+        q[..., 0] = q[..., 0] * (1 - w_) + np.clip(t_[1] + t_[2] * (q[..., 0] - 50), 4, 60) * w_
+        q[..., 1:] *= (1 - .85 * w_)[..., None]
         E = np.clip(cv2.cvtColor(q, cv2.COLOR_LAB2BGR) * 255 + 0.5, 0, 255).astype(np.uint8)
     for t_ in o.get('lab_poly', []):     # [poly, dL, k_chroma, da, db]: a part (a metal arm, a foot) nearer to the SKU colour
         q_ = np.zeros((H, Wd), np.uint8)
@@ -504,7 +553,7 @@ def cut(c, sid):
     zb = [int(v) for v in (np.nonzero(Z)[1].min(), np.nonzero(Z)[0].min(), np.nonzero(Z)[1].max(), np.nonzero(Z)[0].max())]
     clip = [n for n, v in zip('ltrb', (bb[0] - zb[0] < 3 and bb[0] > 4, bb[1] - zb[1] < 3 and bb[1] > 4, zb[2] - bb[2] < 3 and bb[2] < Wd - 5, zb[3] - bb[3] < 3 and bb[3] < H - 5)) if v] if bb else ['empty']
     r = dict(alpha_px=int((L[..., 3] > 0).sum()), alpha_255_px=int((L[..., 3] == 255).sum()), shadow_px=int((S < 255).sum()), bbox_px=bb, shadow_min=round(float(s.min()), 3),
-             opts=st.get('c148', {}), scale=o.get('scale'), recon_vs_edit_pct_gt8_in_zone=round(float((diff[zz] > 8).mean() * 100), 2) if zz.any() else None, clipped=clip, by='fb148_cut.py', tone_back=tone_fit, edge_gates=ED.gates(st['slot'], L, S))
+             opts=st.get('c148', {}), scale=o.get('scale'), recon_vs_edit_pct_gt8_in_zone=round(float((diff[zz] > 8).mean() * 100), 2) if zz.any() else None, clipped=clip, by='fb148_cut.py', tone_back=tone_fit, flat=flat_, edge_gates=ED.gates(st['slot'], L, S))
     json.dump(r, open(os.path.join(d, 'cut.json'), 'w'), indent=1)
     print(sid, 'cut', bb, 'recon', r['recon_vs_edit_pct_gt8_in_zone'], 'CLIPPED ' + ''.join(clip) if clip else '', 'EDGE', r['edge_gates'], flush=True)
     return r

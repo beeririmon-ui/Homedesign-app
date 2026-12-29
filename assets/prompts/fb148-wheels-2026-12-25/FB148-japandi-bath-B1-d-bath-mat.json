@@ -1,0 +1,60 @@
+{
+ "id": "FB148-japandi-bath-B1-d-bath-mat",
+ "run_list_id": "RL-japandi-bath-B1-d-bath-mat",
+ "take": 1,
+ "style": "japandi",
+ "room": "bath",
+ "frame": "B1",
+ "kind": "default",
+ "slot": "bath-mat",
+ "product": "bath-mat-aliexpress-grey-hotel-cotton-40x60",
+ "option": {
+  "color": "dm-grey",
+  "size": "40x60"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it, and add no window, door or opening. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one bath mat in cotton, the product in image 2: width 40 cm, depth 60 cm, COTTON, dm grey (#9A9A96). It goes lying on the floor, in the lower centre of image 1, centred at about 0.50 of its width from the left and 0.86 of its height from the top.\nTrue size: exactly its card size in centimetres against the furniture of image 1, not larger and not smaller. \nLit only by the light already in image 1 (soft daylight from the window on the left); no new light source and no sun patch that is not already there. Its contact shadow and any cast shadow fall to the right and slightly toward the camera, away from the window on the left, the same way as the shadows of the furniture already in image 1; soft edges, no hard black shadow. The fixed furniture (the vanity, the wc ledge, the wc, the mirror, the shower cladding) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered.\nNo glow, light rim or pale outline around the product, and no rectangular patch, box edge or seam anywhere: the surface around it continues exactly as before. No lettering, logo, label or brand name anywhere. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the furniture, the colours and the light. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it lies flat and open on the floor.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-bath-B1/d-bath-mat/crop.png",
+   "sha256": "1b40eb3e84df47b303442d8e1dce9b208911265bf132ce498ee84be8e9a0b1a6"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-grey-mat.png",
+   "sha256": "fb72041a96190e7c2a817dd3cd89a2e09385c779c065d1f4e95539617c8938e0"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-bath-mat",
+ "crop_px": [
+  983,
+  940,
+  2032,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 343,
+  "median_residual_px": 0.359,
+  "unchanged_share": 0.9165,
+  "affine": [
+   [
+    0.99991,
+    -7e-05,
+    0.07759
+   ],
+   [
+    -2e-05,
+    0.99221,
+    2.30501
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-bath-B1/d-bath-mat/raw.jpg"
+}

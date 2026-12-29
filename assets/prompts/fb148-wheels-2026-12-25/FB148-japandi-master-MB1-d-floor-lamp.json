@@ -1,0 +1,57 @@
+{
+ "id": "FB148-japandi-master-MB1-d-floor-lamp",
+ "run_list_id": "RL-japandi-master-MB1-d-floor-lamp",
+ "take": 1,
+ "style": "japandi",
+ "room": "master",
+ "frame": "MB1",
+ "kind": "default",
+ "slot": "floor-lamp",
+ "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it, and add no window, door or opening. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one wabi-sabi floor lamp, slim fabric column on a wooden tripod, 128 cm, the product in image 2: 29 cm wide and 128 cm tall, about 4.4 times as tall as it is wide, Wood, Metal, tall white fabric column lantern on a slim solid-wood tripod, white fabric and natural light wood (#EAE0CF). It stands on the floor to the right of the right nightstand, close to the wall, clear of the nightstand. Its fabric column glows softly, warm 2700 K. It is centred at about 0.79 of the width of image 1 from the left and 0.53 of its height from the top. True size: about 67% of the height and about 8% of the width of image 1; draw it that size, not larger and not smaller. It is switched on at 50%: warm 2700 K light inside the shade and a soft warm pool on the wall or surface just around it, no beam, no hard edge.\nLit only by the light already in image 1 (soft daylight from the window on the left); no new light source and no sun patch that is not already there. Its contact shadow and any cast shadow fall to the right and slightly toward the camera, away from the window on the left, the same way as the shadows of the furniture already in image 1; soft edges, no hard black shadow. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered.\nNo glow, light rim or pale outline around the product, and no rectangular patch, box edge or seam anywhere: the surface around it continues exactly as before. No lettering, logo, label or brand name anywhere. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the furniture, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-master-MB1/d-floor-lamp/crop.png",
+   "sha256": "0f9c586cf1c8d2b4941d6e10b7120c54cdd11e8653355a33304716d42d9bbc84"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-oak-tube.png",
+   "sha256": "6031820991aa7e7d040729b271f31fe3af23c447675fd6c8724ed999b1f7d24a"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-floor-lamp",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 335,
+  "median_residual_px": 0.829,
+  "unchanged_share": 0.691,
+  "affine": [
+   [
+    0.99943,
+    0.00013,
+    -0.22557
+   ],
+   [
+    0.00025,
+    0.99181,
+    4.88115
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-master-MB1/d-floor-lamp/raw.jpg"
+}

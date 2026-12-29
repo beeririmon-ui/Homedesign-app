@@ -1,0 +1,59 @@
+{
+ "id": "FB148-japandi-bath-B1-o2-candle",
+ "run_list_id": "RL-japandi-bath-B1-o2-candle",
+ "take": 1,
+ "style": "japandi",
+ "room": "bath",
+ "frame": "B1",
+ "kind": "option",
+ "slot": "candle",
+ "product": "candle-cj-ribbed-matte-ceramic-candle-cup-9",
+ "option": {
+  "color": "grey"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the candle in ceramic (black) with one Ribbed Matte Ceramic Candle Cup, 9 x 9 x 9.8 cm (425 ml, without wax) (grey) from image 2: 9 cm wide and 9.8 cm tall, about as tall as it is wide, ceramic, matte glaze inside and out, fine vertical ribs, grey, #ECE9E3. Same spot and same height as the candle in ceramic, true to its card size, about 1.32 times the height of the old one: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the WC ledge; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the vanity, the wc ledge, the wc, the mirror, the shower cladding) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the WC ledge continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-bath-B1/o2-candle/crop.png",
+   "sha256": "808129e6416f2275d49b68eb0b1a6a4f379bb45cfdd8bfbcc284696dbad86aee"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-ribbed-candle.png",
+   "sha256": "b8c6e05f76e4aca6b23a30b61a8276e7e1d1a628d31483300928ec193b2575f8"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-candle",
+ "crop_px": [
+  402,
+  550,
+  1302,
+  1056
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 51,
+  "median_residual_px": 0.397,
+  "unchanged_share": 0.9424,
+  "affine": [
+   [
+    0.99968,
+    0.00021,
+    0.1251
+   ],
+   [
+    -4e-05,
+    0.99237,
+    1.85738
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-bath-B1/o2-candle/raw.jpg"
+}

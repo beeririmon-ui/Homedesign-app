@@ -1,0 +1,59 @@
+{
+ "id": "FB148-japandi-bath-B1-d-bath-towels",
+ "run_list_id": "RL-japandi-bath-B1-d-bath-towels",
+ "take": 1,
+ "style": "japandi",
+ "room": "bath",
+ "frame": "B1",
+ "kind": "default",
+ "slot": "bath-towels",
+ "product": "bath-towels-cj-honeycomb-waffle-cotton-70x140",
+ "option": {
+  "color": "coffee"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it, and add no window, door or opening. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY one bath towel, 70 x 140 cm, coffee brown cotton with a large open honeycomb waffle weave, the product in image 2. It is folded lengthwise and laid over the middle of the plaster bench in the shower: a flat part on the top and one end hanging down the front of the bench in a soft natural drop, about 35 cm wide. It is centred at about 0.50 of the width of image 1 from the left and 0.50 of its height from the top. True to its size in centimetres against the furniture. \nLit only by the light already in image 1 (soft daylight from the window on the left); no new light source and no sun patch that is not already there. Its contact shadow and any cast shadow fall to the right and slightly toward the camera, away from the window on the left, the same way as the shadows of the furniture already in image 1; soft edges, no hard black shadow. The fixed furniture (the vanity, the wc ledge, the wc, the mirror, the shower cladding) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered.\nNo glow, light rim or pale outline around the product, and no rectangular patch, box edge or seam anywhere: the surface around it continues exactly as before. No lettering, logo, label or brand name anywhere. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the furniture, the colours and the light. Image 2 shows the towel folded, only for its fabric and colour. In the room it lies OPEN over the bench edge, one layer, never a stack, never on a ladder.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-bath-B1/d-bath-towels/crop.png",
+   "sha256": "40e3fcfac04a1529c1ba8593ca0d4118e2f1317583d4fa93a64322c18e541279"
+  },
+  {
+   "path": "assets/renders/wheel-studio/warm-modern/bath/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+   "sha256": "a7dc77bb6e4e9c027ef14534d347f665245a82f38def1af328c0b54a4fe07c7a"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-bath-towels",
+ "crop_px": [
+  1321,
+  884,
+  2338,
+  1456
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 313,
+  "median_residual_px": 0.373,
+  "unchanged_share": 0.9575,
+  "affine": [
+   [
+    0.99989,
+    0.00025,
+    -0.02008
+   ],
+   [
+    -6e-05,
+    0.99225,
+    2.26012
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-bath-B1/d-bath-towels/raw.jpg"
+}

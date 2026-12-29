@@ -1,0 +1,58 @@
+{
+ "id": "FB148-japandi-master-MB1-o3-throw",
+ "run_list_id": "RL-japandi-master-MB1-o3-throw",
+ "take": 1,
+ "style": "japandi",
+ "room": "master",
+ "frame": "MB1",
+ "kind": "option",
+ "slot": "throw",
+ "product": "bedspread-cj-muslin-blanket-beige-150x200",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the bedspread in cotton gauze / muslin (16 matcha green) with one bedspread in 100% cotton gauze (warm tone) from image 2: 150 x 200 cm (a flat textile), 100% cotton gauze, 6 layers, 40-count, warm tone, #E2D3BC. Same spot and same height as the bedspread in cotton gauze / muslin, true to its card size: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the bed foot; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered; where the bedding meets the bed frame, the frame stays in front: the footboard and the rails are never covered, lowered or redrawn. Where the old object was and the new one is not, the bed foot continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. It lies open.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-master-MB1/o3-throw/crop.png",
+   "sha256": "1b870a25d2c9c030ec0613e7517a508ab5dfc9e4915253242fbd9645fb168bfe"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-new-studio-still-bedspread-cj-muslin-blanket-beige-150x200.png",
+   "sha256": "40928ce68b9caa9c0e3c64953edef195df81fb514c9c534e117389063694cef0"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-throw",
+ "crop_px": [
+  0,
+  32,
+  2661,
+  1529
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 335,
+  "median_residual_px": 0.83,
+  "unchanged_share": 0.8496,
+  "affine": [
+   [
+    1.00025,
+    -0.00031,
+    -0.12068
+   ],
+   [
+    -4e-05,
+    0.99104,
+    5.65266
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-master-MB1/o3-throw/raw.jpg"
+}
