@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/master/plate-boho-master-MB1.jpg",
  "created": "2026-12-29T18:46:14+00:00",
- "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "status": "waits on QA (QA round 12 fixes); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
  "layers": [
@@ -134,12 +134,12 @@
    "run_list_id": "RL-boho-master-MB1-d-sill-vase",
    "step": "d-sill-vase",
    "sku": "CJJT280712502BY",
-   "layer": "layers/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
-   "shadow": "shadows/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
+   "layer": "layers/MB1/sill-vase/vase-cj-coarse-sand-white-tall--v2.png",
+   "shadow": "shadows/MB1/sill-vase/vase-cj-coarse-sand-white-tall--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.434,
+     "soft": 0.912,
+     "rough": 0.45,
      "ok": true
     },
     "shadow": {
@@ -150,14 +150,14 @@
     },
     "ok": true
    },
-   "alpha_px": 9509,
-   "alpha_255_px": 7670,
-   "shadow_px": 3138,
+   "alpha_px": 8709,
+   "alpha_255_px": 7542,
+   "shadow_px": 1921,
    "bbox_px": [
-    463,
-    663,
-    541,
-    798
+    464,
+    651,
+    539,
+    783
    ],
    "registration": {
     "method": "sift-affine",
@@ -180,7 +180,17 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-sill-vase.json",
    "z": 30,
    "shadow_z": 29,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 12",
+    "by": "scripts/render/fb150_fix12.py",
+    "what": "no black outline; the foot stands on the lit top of the sill (it hung over the front edge), with a contact shadow",
+    "previous": {
+     "layer": "layers/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
+     "shadow": "shadows/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png"
+    }
+   },
+   "needs_paid_edit": "perspective: the mouth is above the horizon and shows its inside. The outline and the foot were fixed this round, the view was not; the only take is the source of the layer"
   },
   {
    "slot": "planter",
@@ -657,12 +667,12 @@
    "run_list_id": "RL-boho-master-MB1-d-bedding",
    "step": "d-bedding",
    "sku": "12000059568394393",
-   "layer": "layers/MB1/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672.png",
+   "layer": "layers/MB1/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672--v2.png",
    "shadow": "shadows/MB1/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.275,
+     "soft": 0.949,
+     "rough": 0.284,
      "ok": true
     },
     "shadow": {
@@ -673,8 +683,8 @@
     },
     "ok": true
    },
-   "alpha_px": 574382,
-   "alpha_255_px": 556016,
+   "alpha_px": 572082,
+   "alpha_255_px": 555452,
    "shadow_px": 43235,
    "bbox_px": [
     280,
@@ -703,7 +713,15 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-bedding-t2.json",
    "z": 120,
    "shadow_z": 119,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 12",
+    "by": "scripts/render/fb150_fix12.py",
+    "what": "the thin red and dark rim of the default pillowcases along the top fold is out (seen with pillowcases 2 and 3). The stains QA saw on this duvet were in the shadows of the pouf and the cushion, fixed there",
+    "previous": {
+     "layer": "layers/MB1/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672.png"
+    }
+   }
   },
   {
    "slot": "cushions",
@@ -717,12 +735,12 @@
    "sku": "12000048653852245",
    "substitution": "default by substitution, first choice failed fidelity",
    "first_choice": "cushions-cj-handwoven-wool-kilim-45",
-   "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
-   "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+   "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--v2.png",
+   "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.433,
+     "soft": 0.88,
+     "rough": 0.415,
      "ok": true
     },
     "shadow": {
@@ -733,13 +751,13 @@
     },
     "ok": true
    },
-   "alpha_px": 38881,
+   "alpha_px": 37659,
    "alpha_255_px": 34465,
-   "shadow_px": 31799,
+   "shadow_px": 49889,
    "bbox_px": [
-    1225,
-    747,
-    1482,
+    1227,
+    748,
+    1468,
     941
    ],
    "registration": {
@@ -763,7 +781,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-cushions.json",
    "z": 130,
    "shadow_z": 129,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 12",
+    "by": "scripts/render/fb150_fix12.py",
+    "what": "the loose thread right of it is out; one tight shade where it rests",
+    "previous": {
+     "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+     "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png"
+    }
+   }
   },
   {
    "slot": "throw",
@@ -776,7 +803,7 @@
    "step": "d-throw",
    "sku": "CJZW264585024XC",
    "layer": "layers/MB1/throw/bedspread-cj-waffle-gauze-fringe-150x200.png",
-   "shadow": "shadows/MB1/throw/bedspread-cj-waffle-gauze-fringe-150x200.png",
+   "shadow": "shadows/MB1/throw/bedspread-cj-waffle-gauze-fringe-150x200--v2.png",
    "edge_gates": {
     "jag": {
      "soft": 1.0,
@@ -784,16 +811,16 @@
      "ok": true
     },
     "shadow": {
-     "cut": 276,
-     "torn": 48,
-     "note": true,
+     "cut": 0,
+     "torn": 0,
+     "note": false,
      "ok": true
     },
     "ok": true
    },
    "alpha_px": 220930,
    "alpha_255_px": 206967,
-   "shadow_px": 33468,
+   "shadow_px": 257932,
    "bbox_px": [
     342,
     892,
@@ -821,7 +848,15 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-throw.json",
    "z": 140,
    "shadow_z": 139,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 12",
+    "by": "scripts/render/fb150_fix12.py",
+    "what": "one soft shade under the hem instead of the torn grey one, which read as a dark line on the plain duvets (layer px unchanged)",
+    "previous": {
+     "shadow": "shadows/MB1/throw/bedspread-cj-waffle-gauze-fringe-150x200.png"
+    }
+   }
   },
   {
    "slot": "bench-throw",
@@ -831,30 +866,30 @@
    "run_list_id": "RL-boho-master-MB1-d-bench-throw",
    "step": "d-bench-throw",
    "sku": "CJYD243663604DW",
-   "layer": "layers/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.png",
-   "shadow": "shadows/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.png",
+   "layer": "layers/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw--v2.png",
+   "shadow": "shadows/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.276,
+     "soft": 0.717,
+     "rough": 0.346,
      "ok": true
     },
     "shadow": {
-     "cut": 9,
-     "torn": 54,
+     "cut": 0,
+     "torn": 0,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 243088,
-   "alpha_255_px": 226074,
-   "shadow_px": 40415,
+   "alpha_px": 231457,
+   "alpha_255_px": 221061,
+   "shadow_px": 281377,
    "bbox_px": [
     205,
     945,
     1420,
-    1483
+    1480
    ],
    "registration": {
     "method": "sift-affine",
@@ -877,7 +912,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-bench-throw.json",
    "z": 150,
    "shadow_z": 149,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 12",
+    "by": "scripts/render/fb150_fix12.py",
+    "what": "the green strip of the default throw is out of the layer; one soft shade on the bench and the duvet instead of the grey smear",
+    "previous": {
+     "layer": "layers/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.png",
+     "shadow": "shadows/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.png"
+    }
+   }
   },
   {
    "slot": "pouf",
@@ -887,8 +931,8 @@
    "run_list_id": "RL-boho-master-MB1-d-pouf",
    "step": "d-pouf",
    "sku": "CJYD265252104DW",
-   "layer": "layers/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.png",
-   "shadow": "shadows/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.png",
+   "layer": "layers/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45--v2.png",
+   "shadow": "shadows/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45--v2.png",
    "edge_gates": {
     "jag": {
      "soft": 1.0,
@@ -897,20 +941,20 @@
     },
     "shadow": {
      "cut": 0,
-     "torn": 19,
+     "torn": 0,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 96249,
-   "alpha_255_px": 90541,
-   "shadow_px": 29534,
+   "alpha_px": 95898,
+   "alpha_255_px": 88973,
+   "shadow_px": 19998,
    "bbox_px": [
-    1587,
-    1093,
-    1970,
-    1413
+    1588,
+    1094,
+    1969,
+    1412
    ],
    "registration": {
     "method": "sift-affine",
@@ -933,7 +977,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-pouf-t2.json",
    "z": 160,
    "shadow_z": 159,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 12",
+    "by": "scripts/render/fb150_fix12.py",
+    "what": "the shade lies on the floor only: the grey stains on the duvet and on its fold were part of this shadow",
+    "previous": {
+     "layer": "layers/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.png",
+     "shadow": "shadows/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.png"
+    }
+   }
   },
   {
    "slot": "framed-art",
@@ -1115,30 +1168,30 @@
     "run_list_id": "RL-boho-master-MB1-o3-curtains",
     "step": "o3-curtains",
     "sku": "CJYD241248707GT",
-    "layer": "layers/MB1/curtains/pool-cj-linen-look-tassel-curtain.png",
-    "shadow": "shadows/MB1/curtains/pool-cj-linen-look-tassel-curtain.png",
+    "layer": "layers/MB1/curtains/pool-cj-linen-look-tassel-curtain--v2.png",
+    "shadow": "shadows/MB1/curtains/pool-cj-linen-look-tassel-curtain--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.755,
+      "soft": 0.909,
+      "rough": 0.758,
       "ok": true
      },
      "shadow": {
-      "cut": 8,
+      "cut": 0,
       "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 246353,
-    "alpha_255_px": 224690,
-    "shadow_px": 20530,
+    "alpha_px": 133827,
+    "alpha_255_px": 124920,
+    "shadow_px": 168094,
     "bbox_px": [
-     251,
+     473,
      0,
-     839,
-     889
+     848,
+     887
     ],
     "registration": {
      "method": "sift-affine",
@@ -1162,7 +1215,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "cut again from the return to the panel and its tassels: no window, beam or wall in the layer; it hangs on a straight wooden rod with its end knob",
+     "previous": {
+      "layer": "layers/MB1/curtains/pool-cj-linen-look-tassel-curtain.png",
+      "shadow": "shadows/MB1/curtains/pool-cj-linen-look-tassel-curtain.png"
+     }
+    }
    }
   ],
   "bedside-sconces": [
@@ -1349,12 +1411,12 @@
     "run_list_id": "RL-boho-master-MB1-d-sill-vase",
     "step": "d-sill-vase",
     "sku": "CJJT280712502BY",
-    "layer": "layers/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
-    "shadow": "shadows/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
+    "layer": "layers/MB1/sill-vase/vase-cj-coarse-sand-white-tall--v2.png",
+    "shadow": "shadows/MB1/sill-vase/vase-cj-coarse-sand-white-tall--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.434,
+      "soft": 0.912,
+      "rough": 0.45,
       "ok": true
      },
      "shadow": {
@@ -1365,14 +1427,14 @@
      },
      "ok": true
     },
-    "alpha_px": 9509,
-    "alpha_255_px": 7670,
-    "shadow_px": 3138,
+    "alpha_px": 8709,
+    "alpha_255_px": 7542,
+    "shadow_px": 1921,
     "bbox_px": [
-     463,
-     663,
-     541,
-     798
+     464,
+     651,
+     539,
+     783
     ],
     "registration": {
      "method": "sift-affine",
@@ -1395,7 +1457,17 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-sill-vase.json",
     "z": 30,
     "shadow_z": 29,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "no black outline; the foot stands on the lit top of the sill (it hung over the front edge), with a contact shadow",
+     "previous": {
+      "layer": "layers/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png",
+      "shadow": "shadows/MB1/sill-vase/vase-cj-coarse-sand-white-tall.png"
+     }
+    },
+    "needs_paid_edit": "perspective: the mouth is above the horizon and shows its inside. The outline and the foot were fixed this round, the view was not; the only take is the source of the layer"
    },
    {
     "slot": "sill-vase",
@@ -1526,34 +1598,34 @@
     "run_list_id": "RL-boho-master-MB1-o2-planter",
     "step": "o2-planter",
     "sku": "12000030378439623",
-    "layer": "layers/MB1/planter/planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope.png",
-    "shadow": "shadows/MB1/planter/planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope.png",
+    "layer": "layers/MB1/planter/planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope--v2.png",
+    "shadow": "shadows/MB1/planter/planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.857,
-      "rough": 0.345,
+      "soft": 0.949,
+      "rough": 0.388,
       "ok": true
      },
      "contact": {
-      "dark": 0.578,
+      "dark": 0.537,
       "ok": true
      },
      "shadow": {
-      "cut": 34,
-      "torn": 40,
-      "note": true,
-      "ok": false
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
      },
-     "ok": false
+     "ok": true
     },
-    "alpha_px": 60237,
-    "alpha_255_px": 54668,
-    "shadow_px": 18203,
+    "alpha_px": 59593,
+    "alpha_255_px": 55105,
+    "shadow_px": 83977,
     "bbox_px": [
-     2401,
-     1061,
-     2620,
-     1426
+     2402,
+     1062,
+     2619,
+     1424
     ],
     "registration": {
      "method": "sift-affine",
@@ -1577,7 +1649,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "cut again from the return: the wall shows through both rope handles; one soft shade on the floor and the wall instead of the torn one",
+     "previous": {
+      "layer": "layers/MB1/planter/planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope.png",
+      "shadow": "shadows/MB1/planter/planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope.png"
+     }
+    }
    },
    {
     "slot": "planter",
@@ -1875,7 +1956,8 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "needs_paid_edit": "QA round 12: rounded corners; the SKU has notched ones, as in MB0"
    },
    {
     "slot": "nightstand-tray",
@@ -1885,30 +1967,30 @@
     "run_list_id": "RL-boho-master-MB1-o3-nightstand-tray",
     "step": "o3-nightstand-tray",
     "sku": "12000046310888114",
-    "layer": "layers/MB1/nightstand-tray/nightstand-tray-aliexpress-acacia-wood-rectangular-tray-with-low-rim.png",
-    "shadow": "shadows/MB1/nightstand-tray/nightstand-tray-aliexpress-acacia-wood-rectangular-tray-with-low-rim.png",
+    "layer": "layers/MB1/nightstand-tray/nightstand-tray-aliexpress-acacia-wood-rectangular-tray-with-low-rim--v2.png",
+    "shadow": "shadows/MB1/nightstand-tray/nightstand-tray-aliexpress-acacia-wood-rectangular-tray-with-low-rim--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.342,
+      "soft": 0.903,
+      "rough": 0.383,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 10,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 4670,
-    "alpha_255_px": 2932,
-    "shadow_px": 2405,
+    "alpha_px": 3599,
+    "alpha_255_px": 2699,
+    "shadow_px": 5223,
     "bbox_px": [
-     883,
-     812,
-     1058,
-     846
+     894,
+     817,
+     1028,
+     848
     ],
     "registration": {
      "method": "sift-affine",
@@ -1932,7 +2014,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "drawn at 25 cm, its size in the listing: 131 px beside the 157 px of the 30 cm default",
+     "previous": {
+      "layer": "layers/MB1/nightstand-tray/nightstand-tray-aliexpress-acacia-wood-rectangular-tray-with-low-rim.png",
+      "shadow": "shadows/MB1/nightstand-tray/nightstand-tray-aliexpress-acacia-wood-rectangular-tray-with-low-rim.png"
+     }
+    }
    }
   ],
   "nightstand-vase": [
@@ -2175,13 +2266,13 @@
     "run_list_id": "RL-boho-master-MB1-o2-candle-holders",
     "step": "o2-candle-holders",
     "sku": "CJYD386306802BY",
-    "layer": "layers/MB1/candle-holders/candle-holders-cj-clay-low-pillar-9-5x7.png",
-    "shadow": "shadows/MB1/candle-holders/candle-holders-cj-clay-low-pillar-9-5x7.png",
+    "layer": "layers/MB1/candle-holders/candle-holders-cj-clay-low-pillar-9-5x7--v2.png",
+    "shadow": "shadows/MB1/candle-holders/candle-holders-cj-clay-low-pillar-9-5x7--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.995,
-      "ok": true
+      "soft": 0.955,
+      "rough": 1.18,
+      "ok": false
      },
      "shadow": {
       "cut": 0,
@@ -2189,16 +2280,16 @@
       "note": false,
       "ok": true
      },
-     "ok": true
+     "ok": false
     },
-    "alpha_px": 6953,
-    "alpha_255_px": 4426,
-    "shadow_px": 2874,
+    "alpha_px": 4302,
+    "alpha_255_px": 3030,
+    "shadow_px": 7107,
     "bbox_px": [
-     1837,
-     862,
-     1992,
-     915
+     1839,
+     864,
+     1963,
+     911
     ],
     "registration": {
      "method": "sift-affine",
@@ -2222,7 +2313,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "cut again from the return: the broken dark line on the left rim is out; a soft shade to the right",
+     "previous": {
+      "layer": "layers/MB1/candle-holders/candle-holders-cj-clay-low-pillar-9-5x7.png",
+      "shadow": "shadows/MB1/candle-holders/candle-holders-cj-clay-low-pillar-9-5x7.png"
+     }
+    }
    }
   ],
   "pillowcases": [
@@ -2294,30 +2394,30 @@
     "run_list_id": "RL-boho-master-MB1-o2-pillowcases",
     "step": "o2-pillowcases",
     "sku": "CJYD223749818RI",
-    "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
-    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+    "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.813,
+      "soft": 0.947,
+      "rough": 0.307,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 3,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 86104,
-    "alpha_255_px": 69416,
-    "shadow_px": 23509,
+    "alpha_px": 85607,
+    "alpha_255_px": 79452,
+    "shadow_px": 110053,
     "bbox_px": [
-     1112,
-     604,
-     1729,
-     929
+     1128,
+     700,
+     1705,
+     928
     ],
     "registration": {
      "method": "sift-affine",
@@ -2341,7 +2441,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "cut again to the two pillows only: no headboard, wall or cushion in the layer; whole behind the cushion and 26 px down behind the duvet, so no gap opens with another duvet or cushion; one soft shade",
+     "previous": {
+      "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+      "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png"
+     }
+    }
    },
    {
     "slot": "pillowcases",
@@ -2351,30 +2460,30 @@
     "run_list_id": "RL-boho-master-MB1-o3-pillowcases",
     "step": "o3-pillowcases",
     "sku": "CJYD2803805",
-    "layer": "layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
-    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+    "layer": "layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.522,
+      "soft": 0.952,
+      "rough": 0.319,
       "ok": true
      },
      "shadow": {
-      "cut": 17,
-      "torn": 90,
-      "note": true,
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 75672,
-    "alpha_255_px": 66374,
-    "shadow_px": 23859,
+    "alpha_px": 87626,
+    "alpha_255_px": 81488,
+    "shadow_px": 112856,
     "bbox_px": [
-     1129,
-     703,
-     1727,
-     926
+     1130,
+     707,
+     1701,
+     935
     ],
     "registration": {
      "method": "sift-affine",
@@ -2398,7 +2507,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "cut again to the two pillows only: no headboard, wall or cushion in the layer; whole behind the cushion and 26 px down behind the duvet, so no gap opens with another duvet or cushion; one soft shade",
+     "previous": {
+      "layer": "layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+      "shadow": "shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png"
+     }
+    }
    }
   ],
   "bedding": [
@@ -2413,12 +2531,12 @@
     "run_list_id": "RL-boho-master-MB1-d-bedding",
     "step": "d-bedding",
     "sku": "12000059568394393",
-    "layer": "layers/MB1/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672.png",
+    "layer": "layers/MB1/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672--v2.png",
     "shadow": "shadows/MB1/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.275,
+      "soft": 0.949,
+      "rough": 0.284,
       "ok": true
      },
      "shadow": {
@@ -2429,8 +2547,8 @@
      },
      "ok": true
     },
-    "alpha_px": 574382,
-    "alpha_255_px": 556016,
+    "alpha_px": 572082,
+    "alpha_255_px": 555452,
     "shadow_px": 43235,
     "bbox_px": [
      280,
@@ -2459,7 +2577,15 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-bedding-t2.json",
     "z": 120,
     "shadow_z": 119,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "the thin red and dark rim of the default pillowcases along the top fold is out (seen with pillowcases 2 and 3). The stains QA saw on this duvet were in the shadows of the pouf and the cushion, fixed there",
+     "previous": {
+      "layer": "layers/MB1/bedding/bedding-aliexpress-boho-3d-tufted-cut-500672.png"
+     }
+    }
    },
    {
     "slot": "bedding",
@@ -2471,12 +2597,12 @@
     "run_list_id": "RL-boho-master-MB1-o2-bedding",
     "step": "o2-bedding",
     "sku": "CJCS278387611KP",
-    "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+    "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png",
     "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.284,
+      "soft": 0.975,
+      "rough": 0.282,
       "ok": true
      },
      "shadow": {
@@ -2487,13 +2613,13 @@
      },
      "ok": true
     },
-    "alpha_px": 576756,
-    "alpha_255_px": 558361,
-    "shadow_px": 70592,
+    "alpha_px": 564739,
+    "alpha_255_px": 547814,
+    "shadow_px": 43235,
     "bbox_px": [
      279,
-     832,
-     1804,
+     834,
+     1803,
      1529
     ],
     "registration": {
@@ -2518,7 +2644,15 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "cut again from the return: the fold and the side hem are whole beside the pouf and the nightstand (its own weave where the pouf of the return stood); no strip of the old cushion on the top edge",
+     "previous": {
+      "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png"
+     }
+    }
    },
    {
     "slot": "bedding",
@@ -2528,12 +2662,12 @@
     "run_list_id": "RL-boho-master-MB1-o3-bedding",
     "step": "o3-bedding",
     "sku": "CJCS297741849WD",
-    "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+    "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
     "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.277,
+      "soft": 0.988,
+      "rough": 0.28,
       "ok": true
      },
      "shadow": {
@@ -2544,13 +2678,13 @@
      },
      "ok": true
     },
-    "alpha_px": 578503,
-    "alpha_255_px": 560136,
-    "shadow_px": 69016,
+    "alpha_px": 570753,
+    "alpha_255_px": 553540,
+    "shadow_px": 43235,
     "bbox_px": [
      279,
      832,
-     1804,
+     1803,
      1529
     ],
     "registration": {
@@ -2575,7 +2709,15 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "cut again from the return: the fold and the side hem are whole beside the pouf and the nightstand (its own weave where the pouf of the return stood); no strip of the old cushion on the top edge",
+     "previous": {
+      "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png"
+     }
+    }
    }
   ],
   "cushions": [
@@ -2591,12 +2733,12 @@
     "sku": "12000048653852245",
     "substitution": "default by substitution, first choice failed fidelity",
     "first_choice": "cushions-cj-handwoven-wool-kilim-45",
-    "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
-    "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+    "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--v2.png",
+    "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.433,
+      "soft": 0.88,
+      "rough": 0.415,
       "ok": true
      },
      "shadow": {
@@ -2607,13 +2749,13 @@
      },
      "ok": true
     },
-    "alpha_px": 38881,
+    "alpha_px": 37659,
     "alpha_255_px": 34465,
-    "shadow_px": 31799,
+    "shadow_px": 49889,
     "bbox_px": [
-     1225,
-     747,
-     1482,
+     1227,
+     748,
+     1468,
      941
     ],
     "registration": {
@@ -2637,7 +2779,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-cushions.json",
     "z": 130,
     "shadow_z": 129,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "the loose thread right of it is out; one tight shade where it rests",
+     "previous": {
+      "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+      "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png"
+     }
+    }
    },
    {
     "slot": "cushions",
@@ -2711,7 +2862,7 @@
     "step": "d-throw",
     "sku": "CJZW264585024XC",
     "layer": "layers/MB1/throw/bedspread-cj-waffle-gauze-fringe-150x200.png",
-    "shadow": "shadows/MB1/throw/bedspread-cj-waffle-gauze-fringe-150x200.png",
+    "shadow": "shadows/MB1/throw/bedspread-cj-waffle-gauze-fringe-150x200--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -2719,16 +2870,16 @@
       "ok": true
      },
      "shadow": {
-      "cut": 276,
-      "torn": 48,
-      "note": true,
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
     "alpha_px": 220930,
     "alpha_255_px": 206967,
-    "shadow_px": 33468,
+    "shadow_px": 257932,
     "bbox_px": [
      342,
      892,
@@ -2756,7 +2907,15 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-throw.json",
     "z": 140,
     "shadow_z": 139,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "one soft shade under the hem instead of the torn grey one, which read as a dark line on the plain duvets (layer px unchanged)",
+     "previous": {
+      "shadow": "shadows/MB1/throw/bedspread-cj-waffle-gauze-fringe-150x200.png"
+     }
+    }
    },
    {
     "slot": "throw",
@@ -2769,7 +2928,7 @@
     "step": "o2-throw",
     "sku": "CJYD205807510JQ",
     "layer": "layers/MB1/throw/sofa-cover-cj-cotton-muslin-fringe.png",
-    "shadow": "shadows/MB1/throw/sofa-cover-cj-cotton-muslin-fringe.png",
+    "shadow": "shadows/MB1/throw/sofa-cover-cj-cotton-muslin-fringe--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -2777,9 +2936,9 @@
       "ok": true
      },
      "shadow": {
-      "cut": 276,
-      "torn": 48,
-      "note": true,
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
@@ -2794,7 +2953,7 @@
     },
     "alpha_px": 220930,
     "alpha_255_px": 206967,
-    "shadow_px": 33468,
+    "shadow_px": 257932,
     "bbox_px": [
      342,
      892,
@@ -2823,7 +2982,15 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "one soft shade under the hem instead of the torn grey one, which read as a dark line on the plain duvets (layer px unchanged)",
+     "previous": {
+      "shadow": "shadows/MB1/throw/sofa-cover-cj-cotton-muslin-fringe.png"
+     }
+    }
    },
    {
     "slot": "throw",
@@ -2834,7 +3001,7 @@
     "step": "o3-throw",
     "sku": "CJYD308038203CX",
     "layer": "layers/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
-    "shadow": "shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
+    "shadow": "shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -2842,16 +3009,16 @@
       "ok": true
      },
      "shadow": {
-      "cut": 245,
-      "torn": 48,
-      "note": true,
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
     "alpha_px": 224328,
     "alpha_255_px": 210335,
-    "shadow_px": 57312,
+    "shadow_px": 261426,
     "bbox_px": [
      341,
      891,
@@ -2880,7 +3047,15 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "one soft shade under the hem instead of the torn grey one, which read as a dark line on the plain duvets (layer px unchanged)",
+     "previous": {
+      "shadow": "shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png"
+     }
+    }
    }
   ],
   "bench-throw": [
@@ -2892,30 +3067,30 @@
     "run_list_id": "RL-boho-master-MB1-d-bench-throw",
     "step": "d-bench-throw",
     "sku": "CJYD243663604DW",
-    "layer": "layers/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.png",
-    "shadow": "shadows/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.png",
+    "layer": "layers/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw--v2.png",
+    "shadow": "shadows/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.276,
+      "soft": 0.717,
+      "rough": 0.346,
       "ok": true
      },
      "shadow": {
-      "cut": 9,
-      "torn": 54,
+      "cut": 0,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 243088,
-    "alpha_255_px": 226074,
-    "shadow_px": 40415,
+    "alpha_px": 231457,
+    "alpha_255_px": 221061,
+    "shadow_px": 281377,
     "bbox_px": [
      205,
      945,
      1420,
-     1483
+     1480
     ],
     "registration": {
      "method": "sift-affine",
@@ -2938,7 +3113,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-bench-throw.json",
     "z": 150,
     "shadow_z": 149,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "the green strip of the default throw is out of the layer; one soft shade on the bench and the duvet instead of the grey smear",
+     "previous": {
+      "layer": "layers/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.png",
+      "shadow": "shadows/MB1/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.png"
+     }
+    }
    },
    {
     "slot": "bench-throw",
@@ -3001,10 +3185,13 @@
     "slot": "bench-throw",
     "product": "bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353",
     "card": "data/products/master/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.json",
-    "option": null,
+    "option": {
+     "color": "beige",
+     "size": "200x230"
+    },
     "run_list_id": "RL-boho-master-MB1-o3-bench-throw",
     "step": "o3-bench-throw",
-    "sku": "12000058941431804",
+    "sku": "12000058941431806",
     "layer": "layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png",
     "shadow": "shadows/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png",
     "edge_gates": {
@@ -3052,7 +3239,15 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "sku_fix": {
+     "round": "QA round 12",
+     "previous": {
+      "sku": "12000058941431804",
+      "option": null
+     },
+     "why": "drawn at the length of the large size; the 130x150 id was recorded"
+    }
    }
   ],
   "pouf": [
@@ -3064,8 +3259,8 @@
     "run_list_id": "RL-boho-master-MB1-d-pouf",
     "step": "d-pouf",
     "sku": "CJYD265252104DW",
-    "layer": "layers/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.png",
-    "shadow": "shadows/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.png",
+    "layer": "layers/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45--v2.png",
+    "shadow": "shadows/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -3074,20 +3269,20 @@
      },
      "shadow": {
       "cut": 0,
-      "torn": 19,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 96249,
-    "alpha_255_px": 90541,
-    "shadow_px": 29534,
+    "alpha_px": 95898,
+    "alpha_255_px": 88973,
+    "shadow_px": 19998,
     "bbox_px": [
-     1587,
-     1093,
-     1970,
-     1413
+     1588,
+     1094,
+     1969,
+     1412
     ],
     "registration": {
      "method": "sift-affine",
@@ -3110,7 +3305,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-d-pouf-t2.json",
     "z": 160,
     "shadow_z": 159,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "the shade lies on the floor only: the grey stains on the duvet and on its fold were part of this shadow",
+     "previous": {
+      "layer": "layers/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.png",
+      "shadow": "shadows/MB1/pouf/pouf-cj-moroccan-oiled-leather-cognac-45.png"
+     }
+    }
    },
    {
     "slot": "pouf",
@@ -3121,7 +3325,7 @@
     "step": "o2-pouf",
     "sku": "CJYD270221601AZ",
     "layer": "layers/MB1/pouf/pouf-cj-cotton-knit-ball-cover.png",
-    "shadow": "shadows/MB1/pouf/pouf-cj-cotton-knit-ball-cover.png",
+    "shadow": "shadows/MB1/pouf/pouf-cj-cotton-knit-ball-cover--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -3138,7 +3342,7 @@
     },
     "alpha_px": 110252,
     "alpha_255_px": 101609,
-    "shadow_px": 42067,
+    "shadow_px": 31394,
     "bbox_px": [
      1583,
      1124,
@@ -3167,7 +3371,15 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "the shade no longer marks the duvet beside it (layer px unchanged)",
+     "previous": {
+      "shadow": "shadows/MB1/pouf/pouf-cj-cotton-knit-ball-cover.png"
+     }
+    }
    },
    {
     "slot": "pouf",
@@ -3178,7 +3390,7 @@
     "step": "o3-pouf",
     "sku": "CJJT156916301AZ",
     "layer": "layers/MB1/pouf/pouf-cj-rattan-vine-low-stool-a.png",
-    "shadow": "shadows/MB1/pouf/pouf-cj-rattan-vine-low-stool-a.png",
+    "shadow": "shadows/MB1/pouf/pouf-cj-rattan-vine-low-stool-a--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -3195,7 +3407,7 @@
     },
     "alpha_px": 54861,
     "alpha_255_px": 50831,
-    "shadow_px": 13410,
+    "shadow_px": 6319,
     "bbox_px": [
      1645,
      1207,
@@ -3224,7 +3436,15 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "the shade no longer marks the duvet beside it (layer px unchanged)",
+     "previous": {
+      "shadow": "shadows/MB1/pouf/pouf-cj-rattan-vine-low-stool-a.png"
+     }
+    }
    }
   ],
   "framed-art": [
@@ -3356,5 +3576,6 @@
    "kind": "option",
    "why": "RL-boho-master-MB1-o3-framed-art needs --approval FB150"
   }
- ]
+ ],
+ "updated": "2026-12-29T20:08:48+00:00"
 }

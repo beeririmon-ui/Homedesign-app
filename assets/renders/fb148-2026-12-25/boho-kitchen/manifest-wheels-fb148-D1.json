@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/kitchen/plate-boho-kitchen-D1.jpg",
  "created": "2026-12-29T18:37:55+00:00",
- "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "status": "waits on QA (QA round 12 fixes); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
  "layers": [
@@ -21,12 +21,12 @@
    "run_list_id": "RL-boho-kitchen-D1-d-curtains",
    "step": "d-curtains",
    "sku": "CJYD241248707GT",
-   "layer": "layers/D1/curtains/pool-cj-linen-look-tassel-curtain.png",
-   "shadow": "shadows/D1/curtains/pool-cj-linen-look-tassel-curtain.png",
+   "layer": "layers/D1/curtains/pool-cj-linen-look-tassel-curtain--v2.png",
+   "shadow": "shadows/D1/curtains/pool-cj-linen-look-tassel-curtain--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.994,
-     "rough": 0.089,
+     "soft": 0.798,
+     "rough": 0.58,
      "ok": true
     },
     "shadow": {
@@ -37,13 +37,13 @@
     },
     "ok": true
    },
-   "alpha_px": 240453,
-   "alpha_255_px": 230230,
-   "shadow_px": 7202,
+   "alpha_px": 235211,
+   "alpha_255_px": 226676,
+   "shadow_px": 14693,
    "bbox_px": [
     389,
     0,
-    659,
+    661,
     901
    ],
    "registration": {
@@ -67,7 +67,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-curtains-t2.json",
    "z": 10,
    "shadow_z": 9,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 12",
+    "by": "scripts/render/fb150_fix12.py",
+    "what": "the row of grey triangles is out: a straight side hem and small cotton tassels on cords (knot, skirt, threads) in the tone of the cloth, with their own soft shade",
+    "previous": {
+     "layer": "layers/D1/curtains/pool-cj-linen-look-tassel-curtain.png",
+     "shadow": "shadows/D1/curtains/pool-cj-linen-look-tassel-curtain.png"
+    }
+   }
   },
   {
    "slot": "tableware-set",
@@ -123,7 +132,8 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-tableware-set-t2.json",
    "z": 20,
    "shadow_z": 19,
-   "default": true
+   "default": true,
+   "needs_paid_edit": "perspective: stands on a shelf above the horizon and shows plates and bowls from above; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
   },
   {
    "slot": "mug-set",
@@ -133,30 +143,30 @@
    "run_list_id": "RL-boho-kitchen-D1-d-mug-set",
    "step": "d-mug-set",
    "sku": "CJHS114636401AZ",
-   "layer": "layers/D1/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
-   "shadow": "shadows/D1/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
+   "layer": "layers/D1/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
+   "shadow": "shadows/D1/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.825,
-     "rough": 0.891,
+     "soft": 0.838,
+     "rough": 0.908,
      "ok": true
     },
     "shadow": {
      "cut": 0,
-     "torn": 11,
+     "torn": 0,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 6922,
-   "alpha_255_px": 4699,
-   "shadow_px": 3821,
+   "alpha_px": 6608,
+   "alpha_255_px": 4440,
+   "shadow_px": 10343,
    "bbox_px": [
     2542,
-    359,
-    2717,
-    417
+    360,
+    2716,
+    416
    ],
    "registration": {
     "method": "sift-affine",
@@ -179,7 +189,17 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-mug-set.json",
    "z": 30,
    "shadow_z": 29,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 12",
+    "by": "scripts/render/fb150_fix12.py",
+    "what": "cut again from the return: whole rims and handles, the wall shows through the handles; one soft shade on the wall instead of the lines",
+    "previous": {
+     "layer": "layers/D1/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
+     "shadow": "shadows/D1/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png"
+    }
+   },
+   "needs_paid_edit": "perspective: stands on a shelf above the horizon and the openings show; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
   },
   {
    "slot": "open-shelf-ceramics",
@@ -239,19 +259,19 @@
   },
   {
    "slot": "kitchen-sconce",
-   "product": "kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341",
-   "card": "data/products/dining/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341.json",
+   "product": "kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381",
+   "card": "data/products/dining/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381.json",
    "option": null,
-   "run_list_id": "RL-boho-kitchen-D1-d-kitchen-sconce",
-   "step": "d-kitchen-sconce",
-   "sku": "12000040485243532",
-   "layer": "layers/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341.png",
-   "shadow": "shadows/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341.png",
-   "light": "light/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341.png",
+   "run_list_id": "RL-boho-kitchen-D1-o2-kitchen-sconce",
+   "step": "o2-kitchen-sconce",
+   "sku": "12000041775239070",
+   "layer": "layers/D1/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381--v2.png",
+   "shadow": "shadows/D1/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381--v2.png",
+   "light": "light/D1/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.786,
+     "soft": 0.963,
+     "rough": 0.773,
      "ok": true
     },
     "shadow": {
@@ -262,37 +282,47 @@
     },
     "ok": true
    },
-   "alpha_px": 6497,
-   "alpha_255_px": 4023,
-   "shadow_px": 0,
+   "alpha_px": 10388,
+   "alpha_255_px": 9029,
+   "shadow_px": 16948,
    "bbox_px": [
-    1412,
-    161,
-    1502,
-    266
+    1416,
+    165,
+    1504,
+    295
    ],
    "registration": {
     "method": "sift-affine",
-    "inliers": 87,
-    "median_residual_px": 0.454,
-    "unchanged_share": 0.4394,
+    "inliers": 80,
+    "median_residual_px": 0.457,
+    "unchanged_share": 0.9315,
     "affine": [
      [
-      0.99917,
-      0.00176,
-      -0.46075
+      1.00047,
+      -0.00014,
+      -0.22264
      ],
      [
-      0.00046,
-      0.99224,
-      1.79736
+      0.0006,
+      0.99193,
+      1.76653
      ]
     ]
    },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-kitchen-sconce.json",
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-o2-kitchen-sconce.json",
+   "default": true,
+   "fix": {
+    "round": "QA round 12",
+    "by": "scripts/render/fb150_fix12.py",
+    "what": "the default now: cut to the lamp itself (the strip of the return wall on its left read as a hard shade), one soft shade to the right, a step paler toward the rope of the card",
+    "previous": {
+     "layer": "layers/D1/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381.png",
+     "shadow": "shadows/D1/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381.png"
+    }
+   },
    "z": 50,
    "shadow_z": 49,
-   "default": true
+   "role_fix": "QA round 12: the default now (data/leads/fb150-design-rulings-2026-12-29.md)"
   },
   {
    "slot": "cutting-boards",
@@ -358,12 +388,12 @@
    "run_list_id": "RL-boho-kitchen-D1-d-utensil-crock",
    "step": "d-utensil-crock",
    "sku": "12000057861869086",
-   "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png",
-   "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png",
+   "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png",
+   "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.431,
+     "soft": 0.525,
+     "rough": 0.836,
      "ok": true
     },
     "shadow": {
@@ -374,14 +404,14 @@
     },
     "ok": true
    },
-   "alpha_px": 9011,
-   "alpha_255_px": 7297,
-   "shadow_px": 1333,
+   "alpha_px": 1515,
+   "alpha_255_px": 1263,
+   "shadow_px": 3098,
    "bbox_px": [
-    1658,
-    630,
-    1736,
-    742
+    1674,
+    694,
+    1705,
+    740
    ],
    "registration": {
     "method": "sift-affine",
@@ -404,7 +434,17 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-utensil-crock.json",
    "z": 70,
    "shadow_z": 69,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 12",
+    "by": "scripts/render/fb150_fix12.py",
+    "what": "drawn at 10 cm, its size in the listing (it was 25 cm); clean outline, the straw tone of the SKU, a contact shadow",
+    "previous": {
+     "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png",
+     "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png"
+    }
+   },
+   "needs_paid_edit": "perspective: the inside shows; at this height the rim is almost a line. The size and outline were fixed this round, the view was not; the only take is the source of the layer"
   },
   {
    "slot": "paper-towel-holder",
@@ -460,7 +500,8 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-paper-towel-holder.json",
    "z": 80,
    "shadow_z": 79,
-   "default": true
+   "default": true,
+   "needs_paid_edit": "perspective: the round foot shows its whole top; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
   },
   {
    "slot": "condiment-set",
@@ -628,7 +669,8 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-bowl-t2.json",
    "z": 110,
    "shadow_z": 109,
-   "default": true
+   "default": true,
+   "needs_paid_edit": "perspective: the inside shows; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
   },
   {
    "slot": "table-runner",
@@ -688,18 +730,18 @@
   },
   {
    "slot": "centerpiece-vase",
-   "product": "vase-cj-white-textured-jar",
-   "card": "data/products/vase/vase-cj-white-textured-jar.json",
+   "product": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+   "card": "data/products/vase/vase-aliexpress-vintage-distressed-clay-vase-589009.json",
    "option": null,
-   "run_list_id": "RL-boho-kitchen-D1-d-centerpiece-vase",
-   "step": "d-centerpiece-vase",
-   "sku": "CJYD219407502BY",
-   "layer": "layers/D1/centerpiece-vase/vase-cj-white-textured-jar.png",
-   "shadow": "shadows/D1/centerpiece-vase/vase-cj-white-textured-jar.png",
+   "run_list_id": "RL-boho-kitchen-D1-o2-centerpiece-vase",
+   "step": "o2-centerpiece-vase",
+   "sku": "12000058464365845",
+   "layer": "layers/D1/centerpiece-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
+   "shadow": "shadows/D1/centerpiece-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.415,
+     "soft": 0.74,
+     "rough": 0.311,
      "ok": true
     },
     "shadow": {
@@ -710,37 +752,38 @@
     },
     "ok": true
    },
-   "alpha_px": 19533,
-   "alpha_255_px": 17376,
-   "shadow_px": 1988,
+   "alpha_px": 17343,
+   "alpha_255_px": null,
+   "shadow_px": 25435,
    "bbox_px": [
-    832,
-    733,
-    951,
-    924
+    845,
+    714,
+    939,
+    913
    ],
    "registration": {
     "method": "sift-affine",
-    "inliers": 218,
-    "median_residual_px": 0.286,
-    "unchanged_share": 0.9174,
+    "inliers": 292,
+    "median_residual_px": 0.275,
+    "unchanged_share": 0.9104,
     "affine": [
      [
-      1.0,
-      -4e-05,
-      0.06032
+      1.00002,
+      0.00023,
+      -0.05223
      ],
      [
-      -5e-05,
-      0.99268,
-      1.82585
+      1e-05,
+      0.99212,
+      1.9807
      ]
     ]
    },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-centerpiece-vase-t2.json",
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-o2-centerpiece-vase.json",
+   "default": true,
    "z": 130,
    "shadow_z": 129,
-   "default": true
+   "role_fix": "QA round 12: the default now (data/leads/fb150-design-rulings-2026-12-29.md)"
   },
   {
    "slot": "candle-holders",
@@ -800,20 +843,18 @@
   },
   {
    "slot": "dining-pendant",
-   "product": "pendant-aliexpress-rustic-woven-pendant-light-200914",
-   "card": "data/products/work/pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.json",
+   "product": "pendant-aliexpress-dense-woven-rattan-dome-pendant",
+   "card": "data/products/pendant/pendant-aliexpress-dense-woven-rattan-dome-pendant.json",
    "option": null,
-   "run_list_id": "RL-boho-kitchen-D1-d-dining-pendant",
-   "step": "d-dining-pendant",
-   "sku": "12000048965034927",
-   "substitution": "default by substitution, first choice failed fidelity",
-   "first_choice": "dining-pendant-aliexpress-handwoven-bamboo-wave-50x27-317791",
-   "layer": "layers/D1/dining-pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.png",
-   "shadow": "shadows/D1/dining-pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.png",
+   "run_list_id": "RL-boho-kitchen-D1-o3-dining-pendant",
+   "step": "o3-dining-pendant",
+   "sku": "12000048294406148",
+   "layer": "layers/D1/dining-pendant/pendant-aliexpress-dense-woven-rattan-dome-pendant.png",
+   "shadow": "shadows/D1/dining-pendant/pendant-aliexpress-dense-woven-rattan-dome-pendant.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.999,
-     "rough": 0.322,
+     "soft": 0.509,
+     "rough": 0.299,
      "ok": true
     },
     "shadow": {
@@ -824,37 +865,29 @@
     },
     "ok": true
    },
-   "alpha_px": 14490,
-   "alpha_255_px": 11062,
-   "shadow_px": 8798,
+   "alpha_px": 47995,
+   "alpha_255_px": null,
+   "shadow_px": 0,
    "bbox_px": [
-    804,
+    731,
     0,
-    929,
-    351
+    1000,
+    392
    ],
-   "registration": {
-    "method": "sift-affine",
-    "inliers": 208,
-    "median_residual_px": 0.57,
-    "unchanged_share": 0.7206,
-    "affine": [
-     [
-      1.00005,
-      -0.00015,
-      -0.0252
-     ],
-     [
-      8e-05,
-      0.99283,
-      2.75984
-     ]
-    ]
-   },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-dining-pendant.json",
+   "registration": null,
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-still-f150-dome-40.json",
+   "default": true,
    "z": 150,
    "shadow_z": 149,
-   "default": true
+   "role_fix": "QA round 12: the default now (data/leads/fb150-design-rulings-2026-12-29.md)",
+   "source": {
+    "kind": "our studio still, placed in code (fb150_stillplace.py)",
+    "still": "assets/renders/fb148-2026-12-25/stills/still-f150-dome-40-t1.webp",
+    "still_prompt": "assets/prompts/fb148-wheels-2026-12-25/FB148-still-f150-dome-40.json",
+    "note": "checked by eye and by template match; the two in-room returns (t1, t2) draw another shade and are not the source"
+   },
+   "prompt_record_was": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-o3-dining-pendant-t2.json",
+   "needs_paid_edit": "perspective: THE DEFAULT NOW. Hangs above the horizon, but the top opening shows and the rings curve down: our studio still was shot from above. The room edits do not help: t1 is a tall barrel seen from above, t2 a flared shade, not the SKU"
   },
   {
    "slot": "floor-vase",
@@ -923,12 +956,12 @@
     "run_list_id": "RL-boho-kitchen-D1-d-curtains",
     "step": "d-curtains",
     "sku": "CJYD241248707GT",
-    "layer": "layers/D1/curtains/pool-cj-linen-look-tassel-curtain.png",
-    "shadow": "shadows/D1/curtains/pool-cj-linen-look-tassel-curtain.png",
+    "layer": "layers/D1/curtains/pool-cj-linen-look-tassel-curtain--v2.png",
+    "shadow": "shadows/D1/curtains/pool-cj-linen-look-tassel-curtain--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.994,
-      "rough": 0.089,
+      "soft": 0.798,
+      "rough": 0.58,
       "ok": true
      },
      "shadow": {
@@ -939,13 +972,13 @@
      },
      "ok": true
     },
-    "alpha_px": 240453,
-    "alpha_255_px": 230230,
-    "shadow_px": 7202,
+    "alpha_px": 235211,
+    "alpha_255_px": 226676,
+    "shadow_px": 14693,
     "bbox_px": [
      389,
      0,
-     659,
+     661,
      901
     ],
     "registration": {
@@ -969,7 +1002,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-curtains-t2.json",
     "z": 10,
     "shadow_z": 9,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "the row of grey triangles is out: a straight side hem and small cotton tassels on cords (knot, skirt, threads) in the tone of the cloth, with their own soft shade",
+     "previous": {
+      "layer": "layers/D1/curtains/pool-cj-linen-look-tassel-curtain.png",
+      "shadow": "shadows/D1/curtains/pool-cj-linen-look-tassel-curtain.png"
+     }
+    }
    },
    {
     "slot": "curtains",
@@ -1141,7 +1183,8 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-tableware-set-t2.json",
     "z": 20,
     "shadow_z": 19,
-    "default": true
+    "default": true,
+    "needs_paid_edit": "perspective: stands on a shelf above the horizon and shows plates and bowls from above; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
    },
    {
     "slot": "tableware-set",
@@ -1198,7 +1241,8 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "needs_paid_edit": "perspective: stands on a shelf above the horizon and shows plates and bowls from above; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
    },
    {
     "slot": "tableware-set",
@@ -1255,7 +1299,8 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "needs_paid_edit": "perspective: stands on a shelf above the horizon and shows plates and bowls from above; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
    }
   ],
   "mug-set": [
@@ -1267,30 +1312,30 @@
     "run_list_id": "RL-boho-kitchen-D1-d-mug-set",
     "step": "d-mug-set",
     "sku": "CJHS114636401AZ",
-    "layer": "layers/D1/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
-    "shadow": "shadows/D1/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
+    "layer": "layers/D1/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
+    "shadow": "shadows/D1/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.825,
-      "rough": 0.891,
+      "soft": 0.838,
+      "rough": 0.908,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 11,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 6922,
-    "alpha_255_px": 4699,
-    "shadow_px": 3821,
+    "alpha_px": 6608,
+    "alpha_255_px": 4440,
+    "shadow_px": 10343,
     "bbox_px": [
      2542,
-     359,
-     2717,
-     417
+     360,
+     2716,
+     416
     ],
     "registration": {
      "method": "sift-affine",
@@ -1313,7 +1358,17 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-mug-set.json",
     "z": 30,
     "shadow_z": 29,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "cut again from the return: whole rims and handles, the wall shows through the handles; one soft shade on the wall instead of the lines",
+     "previous": {
+      "layer": "layers/D1/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
+      "shadow": "shadows/D1/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png"
+     }
+    },
+    "needs_paid_edit": "perspective: stands on a shelf above the horizon and the openings show; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
    },
    {
     "slot": "mug-set",
@@ -1372,7 +1427,8 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "needs_paid_edit": "perspective: stands on a shelf above the horizon and the openings show; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
    },
    {
     "slot": "mug-set",
@@ -1429,7 +1485,8 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "needs_paid_edit": "perspective: stands on a shelf above the horizon and the openings show; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
    }
   ],
   "open-shelf-ceramics": [
@@ -1493,76 +1550,19 @@
   "kitchen-sconce": [
    {
     "slot": "kitchen-sconce",
-    "product": "kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341",
-    "card": "data/products/dining/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341.json",
-    "option": null,
-    "run_list_id": "RL-boho-kitchen-D1-d-kitchen-sconce",
-    "step": "d-kitchen-sconce",
-    "sku": "12000040485243532",
-    "layer": "layers/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341.png",
-    "shadow": "shadows/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341.png",
-    "light": "light/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341.png",
-    "edge_gates": {
-     "jag": {
-      "soft": 1.0,
-      "rough": 0.786,
-      "ok": true
-     },
-     "shadow": {
-      "cut": 0,
-      "torn": 0,
-      "note": false,
-      "ok": true
-     },
-     "ok": true
-    },
-    "alpha_px": 6497,
-    "alpha_255_px": 4023,
-    "shadow_px": 0,
-    "bbox_px": [
-     1412,
-     161,
-     1502,
-     266
-    ],
-    "registration": {
-     "method": "sift-affine",
-     "inliers": 87,
-     "median_residual_px": 0.454,
-     "unchanged_share": 0.4394,
-     "affine": [
-      [
-       0.99917,
-       0.00176,
-       -0.46075
-      ],
-      [
-       0.00046,
-       0.99224,
-       1.79736
-      ]
-     ]
-    },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-kitchen-sconce.json",
-    "z": 50,
-    "shadow_z": 49,
-    "default": true
-   },
-   {
-    "slot": "kitchen-sconce",
     "product": "kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381",
     "card": "data/products/dining/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381.json",
     "option": null,
     "run_list_id": "RL-boho-kitchen-D1-o2-kitchen-sconce",
     "step": "o2-kitchen-sconce",
     "sku": "12000041775239070",
-    "layer": "layers/D1/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381.png",
-    "shadow": "shadows/D1/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381.png",
+    "layer": "layers/D1/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381--v2.png",
+    "shadow": "shadows/D1/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381--v2.png",
     "light": "light/D1/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.768,
+      "soft": 0.963,
+      "rough": 0.773,
       "ok": true
      },
      "shadow": {
@@ -1573,14 +1573,14 @@
      },
      "ok": true
     },
-    "alpha_px": 11921,
-    "alpha_255_px": 9749,
-    "shadow_px": 0,
+    "alpha_px": 10388,
+    "alpha_255_px": 9029,
+    "shadow_px": 16948,
     "bbox_px": [
-     1408,
+     1416,
      165,
      1504,
-     297
+     295
     ],
     "registration": {
      "method": "sift-affine",
@@ -1601,10 +1601,19 @@
      ]
     },
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-o2-kitchen-sconce.json",
-    "rnd2": {
-     "changed_outside": 0
+    "default": true,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "the default now: cut to the lamp itself (the strip of the return wall on its left read as a hard shade), one soft shade to the right, a step paler toward the rope of the card",
+     "previous": {
+      "layer": "layers/D1/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381.png",
+      "shadow": "shadows/D1/kitchen-sconce/kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381.png"
+     }
     },
-    "default": false
+    "z": 50,
+    "shadow_z": 49,
+    "role_fix": "QA round 12: the default now (data/leads/fb150-design-rulings-2026-12-29.md)"
    },
    {
     "slot": "kitchen-sconce",
@@ -1614,13 +1623,13 @@
     "run_list_id": "RL-boho-kitchen-D1-o3-kitchen-sconce",
     "step": "o3-kitchen-sconce",
     "sku": "12000050204184192",
-    "layer": "layers/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733.png",
-    "shadow": "shadows/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733.png",
+    "layer": "layers/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733--v2.png",
+    "shadow": "shadows/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733--v2.png",
     "light": "light/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.525,
+      "soft": 0.819,
+      "rough": 0.501,
       "ok": true
      },
      "shadow": {
@@ -1631,14 +1640,14 @@
      },
      "ok": true
     },
-    "alpha_px": 9896,
-    "alpha_255_px": 5893,
-    "shadow_px": 0,
+    "alpha_px": 7927,
+    "alpha_255_px": 5283,
+    "shadow_px": 15848,
     "bbox_px": [
-     1397,
+     1404,
      112,
      1499,
-     300
+     299
     ],
     "registration": {
      "method": "sift-affine",
@@ -1662,7 +1671,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "the twisted cord from the fork to the wood cap is back, no wall in the layer; one soft shade on the wall",
+     "previous": {
+      "layer": "layers/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733.png",
+      "shadow": "shadows/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733.png"
+     }
+    }
    }
   ],
   "cutting-boards": [
@@ -1846,12 +1864,12 @@
     "run_list_id": "RL-boho-kitchen-D1-d-utensil-crock",
     "step": "d-utensil-crock",
     "sku": "12000057861869086",
-    "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png",
-    "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png",
+    "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png",
+    "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.431,
+      "soft": 0.525,
+      "rough": 0.836,
       "ok": true
      },
      "shadow": {
@@ -1862,14 +1880,14 @@
      },
      "ok": true
     },
-    "alpha_px": 9011,
-    "alpha_255_px": 7297,
-    "shadow_px": 1333,
+    "alpha_px": 1515,
+    "alpha_255_px": 1263,
+    "shadow_px": 3098,
     "bbox_px": [
-     1658,
-     630,
-     1736,
-     742
+     1674,
+     694,
+     1705,
+     740
     ],
     "registration": {
      "method": "sift-affine",
@@ -1892,7 +1910,17 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-utensil-crock.json",
     "z": 70,
     "shadow_z": 69,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "drawn at 10 cm, its size in the listing (it was 25 cm); clean outline, the straw tone of the SKU, a contact shadow",
+     "previous": {
+      "layer": "layers/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png",
+      "shadow": "shadows/D1/utensil-crock/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png"
+     }
+    },
+    "needs_paid_edit": "perspective: the inside shows; at this height the rim is almost a line. The size and outline were fixed this round, the view was not; the only take is the source of the layer"
    }
   ],
   "paper-towel-holder": [
@@ -1950,7 +1978,8 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-paper-towel-holder.json",
     "z": 80,
     "shadow_z": 79,
-    "default": true
+    "default": true,
+    "needs_paid_edit": "perspective: the round foot shows its whole top; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
    },
    {
     "slot": "paper-towel-holder",
@@ -1962,12 +1991,12 @@
     "run_list_id": "RL-boho-kitchen-D1-o2-paper-towel-holder",
     "step": "o2-paper-towel-holder",
     "sku": "12000060575834324",
-    "layer": "layers/D1/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand.png",
-    "shadow": "shadows/D1/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand.png",
+    "layer": "layers/D1/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand--v2.png",
+    "shadow": "shadows/D1/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.714,
-      "rough": 0.663,
+      "soft": 0.96,
+      "rough": 0.631,
       "ok": true
      },
      "shadow": {
@@ -1978,14 +2007,14 @@
      },
      "ok": true
     },
-    "alpha_px": 3501,
-    "alpha_255_px": null,
-    "shadow_px": 7423,
+    "alpha_px": 3689,
+    "alpha_255_px": 1920,
+    "shadow_px": 8238,
     "bbox_px": [
-     2634,
+     2619,
      623,
-     2696,
-     771
+     2683,
+     770
     ],
     "registration": {
      "method": "sift-affine",
@@ -2009,7 +2038,17 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 12",
+     "by": "scripts/render/fb150_fix12.py",
+     "what": "cut again from the return: a smooth round base and post, a clean slot that shows the tiles, no white strip; the shade falls right and no longer makes a spike above the head",
+     "previous": {
+      "layer": "layers/D1/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand.png",
+      "shadow": "shadows/D1/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand.png"
+     }
+    },
+    "needs_paid_edit": "perspective: the round foot shows its whole top; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
    }
   ],
   "condiment-set": [
@@ -2297,7 +2336,8 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-bowl-t2.json",
     "z": 110,
     "shadow_z": 109,
-    "default": true
+    "default": true,
+    "needs_paid_edit": "perspective: the inside shows; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
    },
    {
     "slot": "bowl",
@@ -2354,7 +2394,8 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "needs_paid_edit": "perspective: the inside shows; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
    },
    {
     "slot": "bowl",
@@ -2411,7 +2452,8 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "needs_paid_edit": "perspective: the inside shows; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
    }
   ],
   "table-runner": [
@@ -2526,7 +2568,8 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "needs_paid_edit": "QA round 12: plain flat cloth; the SKU is thick crochet with a camel stripe and open bands"
    },
    {
     "slot": "table-runner",
@@ -2591,62 +2634,6 @@
   "centerpiece-vase": [
    {
     "slot": "centerpiece-vase",
-    "product": "vase-cj-white-textured-jar",
-    "card": "data/products/vase/vase-cj-white-textured-jar.json",
-    "option": null,
-    "run_list_id": "RL-boho-kitchen-D1-d-centerpiece-vase",
-    "step": "d-centerpiece-vase",
-    "sku": "CJYD219407502BY",
-    "layer": "layers/D1/centerpiece-vase/vase-cj-white-textured-jar.png",
-    "shadow": "shadows/D1/centerpiece-vase/vase-cj-white-textured-jar.png",
-    "edge_gates": {
-     "jag": {
-      "soft": 1.0,
-      "rough": 0.415,
-      "ok": true
-     },
-     "shadow": {
-      "cut": 0,
-      "torn": 0,
-      "note": false,
-      "ok": true
-     },
-     "ok": true
-    },
-    "alpha_px": 19533,
-    "alpha_255_px": 17376,
-    "shadow_px": 1988,
-    "bbox_px": [
-     832,
-     733,
-     951,
-     924
-    ],
-    "registration": {
-     "method": "sift-affine",
-     "inliers": 218,
-     "median_residual_px": 0.286,
-     "unchanged_share": 0.9174,
-     "affine": [
-      [
-       1.0,
-       -4e-05,
-       0.06032
-      ],
-      [
-       -5e-05,
-       0.99268,
-       1.82585
-      ]
-     ]
-    },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-centerpiece-vase-t2.json",
-    "z": 130,
-    "shadow_z": 129,
-    "default": true
-   },
-   {
-    "slot": "centerpiece-vase",
     "product": "vase-aliexpress-vintage-distressed-clay-vase-589009",
     "card": "data/products/vase/vase-aliexpress-vintage-distressed-clay-vase-589009.json",
     "option": null,
@@ -2697,10 +2684,10 @@
      ]
     },
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-o2-centerpiece-vase.json",
-    "rnd2": {
-     "changed_outside": 0
-    },
-    "default": false
+    "default": true,
+    "z": 130,
+    "shadow_z": 129,
+    "role_fix": "QA round 12: the default now (data/leads/fb150-design-rulings-2026-12-29.md)"
    }
   ],
   "candle-holders": [
@@ -2821,64 +2808,6 @@
   "dining-pendant": [
    {
     "slot": "dining-pendant",
-    "product": "pendant-aliexpress-rustic-woven-pendant-light-200914",
-    "card": "data/products/work/pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.json",
-    "option": null,
-    "run_list_id": "RL-boho-kitchen-D1-d-dining-pendant",
-    "step": "d-dining-pendant",
-    "sku": "12000048965034927",
-    "substitution": "default by substitution, first choice failed fidelity",
-    "first_choice": "dining-pendant-aliexpress-handwoven-bamboo-wave-50x27-317791",
-    "layer": "layers/D1/dining-pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.png",
-    "shadow": "shadows/D1/dining-pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.png",
-    "edge_gates": {
-     "jag": {
-      "soft": 0.999,
-      "rough": 0.322,
-      "ok": true
-     },
-     "shadow": {
-      "cut": 0,
-      "torn": 0,
-      "note": false,
-      "ok": true
-     },
-     "ok": true
-    },
-    "alpha_px": 14490,
-    "alpha_255_px": 11062,
-    "shadow_px": 8798,
-    "bbox_px": [
-     804,
-     0,
-     929,
-     351
-    ],
-    "registration": {
-     "method": "sift-affine",
-     "inliers": 208,
-     "median_residual_px": 0.57,
-     "unchanged_share": 0.7206,
-     "affine": [
-      [
-       1.00005,
-       -0.00015,
-       -0.0252
-      ],
-      [
-       8e-05,
-       0.99283,
-       2.75984
-      ]
-     ]
-    },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-dining-pendant.json",
-    "z": 150,
-    "shadow_z": 149,
-    "default": true
-   },
-   {
-    "slot": "dining-pendant",
     "product": "pendant-aliexpress-dense-woven-rattan-dome-pendant",
     "card": "data/products/pendant/pendant-aliexpress-dense-woven-rattan-dome-pendant.json",
     "option": null,
@@ -2910,29 +2839,20 @@
      1000,
      392
     ],
-    "registration": {
-     "method": "sift-affine",
-     "inliers": 205,
-     "median_residual_px": 0.571,
-     "unchanged_share": 0.9031,
-     "affine": [
-      [
-       0.99936,
-       0.00014,
-       -0.07239
-      ],
-      [
-       -0.00023,
-       0.99092,
-       3.14815
-      ]
-     ]
+    "registration": null,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-still-f150-dome-40.json",
+    "default": true,
+    "z": 150,
+    "shadow_z": 149,
+    "role_fix": "QA round 12: the default now (data/leads/fb150-design-rulings-2026-12-29.md)",
+    "source": {
+     "kind": "our studio still, placed in code (fb150_stillplace.py)",
+     "still": "assets/renders/fb148-2026-12-25/stills/still-f150-dome-40-t1.webp",
+     "still_prompt": "assets/prompts/fb148-wheels-2026-12-25/FB148-still-f150-dome-40.json",
+     "note": "checked by eye and by template match; the two in-room returns (t1, t2) draw another shade and are not the source"
     },
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-o3-dining-pendant-t2.json",
-    "rnd2": {
-     "changed_outside": 0
-    },
-    "default": false
+    "prompt_record_was": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-o3-dining-pendant-t2.json",
+    "needs_paid_edit": "perspective: THE DEFAULT NOW. Hangs above the horizon, but the top opening shows and the rings curve down: our studio still was shot from above. The room edits do not help: t1 is a tall barrel seen from above, t2 a flared shade, not the SKU"
    }
   ],
   "floor-vase": [
@@ -3001,5 +2921,185 @@
    "kind": "option",
    "why": "RL-boho-kitchen-D1-o2-dining-pendant needs --approval FB150"
   }
- ]
+ ],
+ "dropped": [
+  {
+   "slot": "kitchen-sconce",
+   "product": "kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341",
+   "card": "data/products/dining/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341.json",
+   "option": null,
+   "run_list_id": "RL-boho-kitchen-D1-d-kitchen-sconce",
+   "step": "d-kitchen-sconce",
+   "sku": "12000040485243532",
+   "layer": "layers/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341.png",
+   "shadow": "shadows/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341.png",
+   "light": "light/D1/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.786,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 6497,
+   "alpha_255_px": 4023,
+   "shadow_px": 0,
+   "bbox_px": [
+    1412,
+    161,
+    1502,
+    266
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 87,
+    "median_residual_px": 0.454,
+    "unchanged_share": 0.4394,
+    "affine": [
+     [
+      0.99917,
+      0.00176,
+      -0.46075
+     ],
+     [
+      0.00046,
+      0.99224,
+      1.79736
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-kitchen-sconce.json",
+   "z": 50,
+   "shadow_z": 49,
+   "default": false,
+   "why": "QA round 12: not the lamp of the SKU: an extra back plate, a round arm with a ring in place of the fork, a seam in the shade, no wood cap, about 14 cm in place of 20",
+   "needs_paid_edit": "not the lamp of the SKU: an extra back plate, a round arm with a ring in place of the fork, a seam in the shade, no wood cap, about 14 cm in place of 20"
+  },
+  {
+   "slot": "centerpiece-vase",
+   "product": "vase-cj-white-textured-jar",
+   "card": "data/products/vase/vase-cj-white-textured-jar.json",
+   "option": null,
+   "run_list_id": "RL-boho-kitchen-D1-d-centerpiece-vase",
+   "step": "d-centerpiece-vase",
+   "sku": "CJYD219407502BY",
+   "layer": "layers/D1/centerpiece-vase/vase-cj-white-textured-jar.png",
+   "shadow": "shadows/D1/centerpiece-vase/vase-cj-white-textured-jar.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.415,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 19533,
+   "alpha_255_px": 17376,
+   "shadow_px": 1988,
+   "bbox_px": [
+    832,
+    733,
+    951,
+    924
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 218,
+    "median_residual_px": 0.286,
+    "unchanged_share": 0.9174,
+    "affine": [
+     [
+      1.0,
+      -4e-05,
+      0.06032
+     ],
+     [
+      -5e-05,
+      0.99268,
+      1.82585
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-centerpiece-vase-t2.json",
+   "z": 130,
+   "shadow_z": 129,
+   "default": false,
+   "why": "QA round 12: not the jar of the SKU: a tall neck and an almost plain body; the Medium Bottle has no neck and a coarse pebble relief",
+   "needs_paid_edit": "not the jar of the SKU: a tall neck and an almost plain body; the Medium Bottle has no neck and a coarse pebble relief"
+  },
+  {
+   "slot": "dining-pendant",
+   "product": "pendant-aliexpress-rustic-woven-pendant-light-200914",
+   "card": "data/products/work/pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.json",
+   "option": null,
+   "run_list_id": "RL-boho-kitchen-D1-d-dining-pendant",
+   "step": "d-dining-pendant",
+   "sku": "12000048965034927",
+   "substitution": "default by substitution, first choice failed fidelity",
+   "first_choice": "dining-pendant-aliexpress-handwoven-bamboo-wave-50x27-317791",
+   "layer": "layers/D1/dining-pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.png",
+   "shadow": "shadows/D1/dining-pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 0.999,
+     "rough": 0.322,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 14490,
+   "alpha_255_px": 11062,
+   "shadow_px": 8798,
+   "bbox_px": [
+    804,
+    0,
+    929,
+    351
+   ],
+   "registration": {
+    "method": "sift-affine",
+    "inliers": 208,
+    "median_residual_px": 0.57,
+    "unchanged_share": 0.7206,
+    "affine": [
+     [
+      1.00005,
+      -0.00015,
+      -0.0252
+     ],
+     [
+      8e-05,
+      0.99283,
+      2.75984
+     ]
+    ]
+   },
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-d-dining-pendant.json",
+   "z": 150,
+   "shadow_z": 149,
+   "default": false,
+   "why": "QA round 12: the 18 cm lamp is too small over the dining table (designer ruling 3)",
+   "needs_paid_edit": "perspective: hangs above the horizon, but the lower rings curve down as if seen from above (dropped anyway, too small)"
+  }
+ ],
+ "updated": "2026-12-29T20:04:14+00:00"
 }
