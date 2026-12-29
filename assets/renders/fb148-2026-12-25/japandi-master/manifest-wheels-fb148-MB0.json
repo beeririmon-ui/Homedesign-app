@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/master/plate-japandi-master-MB0.jpg",
  "created": "2026-12-29T14:29:06+00:00",
- "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "status": "waits on QA (FB150 round 10 fixes); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
  "layers": [
@@ -190,16 +190,16 @@
    "run_list_id": "RL-japandi-master-MB0-d-planter",
    "step": "d-planter",
    "sku": "CJJT154204209IR",
-   "layer": "layers/MB0/planter/planter-cj-cement-ribbed-belly.png",
-   "shadow": "shadows/MB0/planter/planter-cj-cement-ribbed-belly.png",
+   "layer": "layers/MB0/planter/planter-cj-cement-ribbed-belly--v2.png",
+   "shadow": "shadows/MB0/planter/planter-cj-cement-ribbed-belly--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.399,
+     "soft": 0.977,
+     "rough": 0.309,
      "ok": true
     },
     "contact": {
-     "dark": 0.449,
+     "dark": 0.704,
      "ok": true
     },
     "shadow": {
@@ -210,14 +210,14 @@
     },
     "ok": true
    },
-   "alpha_px": 64660,
-   "alpha_255_px": 59612,
-   "shadow_px": 31238,
+   "alpha_px": 47678,
+   "alpha_255_px": 44613,
+   "shadow_px": 48111,
    "bbox_px": [
-    2380,
-    1139,
-    2702,
-    1388
+    2383,
+    1140,
+    2606,
+    1378
    ],
    "registration": {
     "method": "ecc-affine",
@@ -240,7 +240,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB0-d-planter.json",
    "z": 40,
    "shadow_z": 39,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 10",
+    "by": "scripts/render/fb150_fix10.py",
+    "what": "the cement is flecked with dark and light grains, as the product and as in MB1",
+    "previous": {
+     "layer": "layers/MB0/planter/planter-cj-cement-ribbed-belly.png",
+     "shadow": "shadows/MB0/planter/planter-cj-cement-ribbed-belly.png"
+    }
+   }
   },
   {
    "slot": "nightstand-tray",
@@ -250,8 +259,8 @@
    "run_list_id": "RL-japandi-master-MB0-d-nightstand-tray",
    "step": "d-nightstand-tray",
    "sku": "CJYD259233305EV",
-   "layer": "layers/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png",
-   "shadow": "shadows/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png",
+   "layer": "layers/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18--v2.png",
+   "shadow": "shadows/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18--v2.png",
    "edge_gates": {
     "jag": {
      "soft": 1.0,
@@ -270,9 +279,9 @@
    "alpha_255_px": 3399,
    "shadow_px": 7447,
    "bbox_px": [
-    626,
+    590,
     973,
-    787,
+    751,
     1004
    ],
    "registration": {
@@ -296,7 +305,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB0-d-nightstand-tray.json",
    "z": 50,
    "shadow_z": 49,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 10",
+    "by": "scripts/render/fb150_fix10.py",
+    "what": "the same px, 36 px to the left, to make room for the 16 cm dish",
+    "previous": {
+     "layer": "layers/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png",
+     "shadow": "shadows/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png"
+    }
+   }
   },
   {
    "slot": "nightstand-vase",
@@ -306,30 +324,30 @@
    "run_list_id": "RL-japandi-master-MB0-d-nightstand-vase",
    "step": "d-nightstand-vase",
    "sku": "CJYD276770801AZ",
-   "layer": "layers/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
-   "shadow": "shadows/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+   "layer": "layers/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
+   "shadow": "shadows/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
    "edge_gates": {
     "jag": {
      "soft": 1.0,
-     "rough": 0.631,
+     "rough": 0.609,
      "ok": true
     },
     "shadow": {
-     "cut": 0,
+     "cut": 35,
      "torn": 0,
-     "note": false,
+     "note": true,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 10702,
-   "alpha_255_px": 8234,
-   "shadow_px": 12771,
+   "alpha_px": 8654,
+   "alpha_255_px": 6156,
+   "shadow_px": 16206,
    "bbox_px": [
-    663,
-    850,
-    770,
-    993
+    629,
+    852,
+    707,
+    987
    ],
    "registration": {
     "method": "sift-affine",
@@ -352,7 +370,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB0-d-nightstand-vase.json",
    "z": 60,
    "shadow_z": 59,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 10",
+    "by": "scripts/render/fb150_fix10.py",
+    "what": "the same px, 36 px to the left, to make room for the 16 cm dish",
+    "previous": {
+     "layer": "layers/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+     "shadow": "shadows/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png"
+    }
+   }
   },
   {
    "slot": "trinket-dish",
@@ -362,12 +389,12 @@
    "run_list_id": "RL-japandi-master-MB0-d-trinket-dish",
    "step": "d-trinket-dish",
    "sku": "CJYD314160102BY",
-   "layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png",
-   "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png",
+   "layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black--v2.png",
+   "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 1.025,
+     "soft": 0.755,
+     "rough": 0.569,
      "ok": true
     },
     "shadow": {
@@ -378,14 +405,14 @@
     },
     "ok": true
    },
-   "alpha_px": 1227,
-   "alpha_255_px": 601,
-   "shadow_px": 3599,
+   "alpha_px": 3047,
+   "alpha_255_px": 2399,
+   "shadow_px": 3958,
    "bbox_px": [
-    782,
-    974,
-    834,
-    998
+    746,
+    964,
+    844,
+    1000
    ],
    "registration": {
     "method": "sift-affine",
@@ -408,7 +435,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB0-d-trinket-dish-t2.json",
    "z": 70,
    "shadow_z": 69,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 10",
+    "by": "scripts/render/fb150_fix10.py",
+    "what": "the dish of take 1 of the same edit (drawn whole and large), at the card size: 16 cm next to the 25 cm tray",
+    "previous": {
+     "layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png",
+     "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png"
+    }
+   }
   },
   {
    "slot": "candle-holders",
@@ -818,30 +854,30 @@
     "run_list_id": "RL-japandi-master-MB0-o2-curtains",
     "step": "o2-curtains",
     "sku": "12000049297652626",
-    "layer": "layers/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
-    "shadow": "shadows/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
+    "layer": "layers/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202--v2.png",
+    "shadow": "shadows/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.472,
+      "rough": 0.127,
       "ok": true
      },
      "shadow": {
-      "cut": 692,
-      "torn": 48,
-      "note": true,
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 355941,
-    "alpha_255_px": 318558,
-    "shadow_px": 139417,
+    "alpha_px": 380883,
+    "alpha_255_px": 362628,
+    "shadow_px": 82735,
     "bbox_px": [
      0,
      0,
-     516,
-     1529
+     513,
+     1479
     ],
     "registration": {
      "method": "sift-affine",
@@ -865,7 +901,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "cut again from the raw return with a hand silhouette: whole cloth, the wall shadow smooth",
+     "previous": {
+      "layer": "layers/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
+      "shadow": "shadows/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png"
+     }
+    }
    },
    {
     "slot": "curtains",
@@ -875,30 +920,30 @@
     "run_list_id": "RL-japandi-master-MB0-o3-curtains",
     "step": "o3-curtains",
     "sku": "12000060244086144",
-    "layer": "layers/MB0/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260.png",
-    "shadow": "shadows/MB0/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260.png",
+    "layer": "layers/MB0/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260--v2.png",
+    "shadow": "shadows/MB0/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.591,
+      "rough": 0.126,
       "ok": true
      },
      "shadow": {
-      "cut": 1608,
-      "torn": 20,
-      "note": true,
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 418136,
-    "alpha_255_px": 370529,
-    "shadow_px": 133351,
+    "alpha_px": 389131,
+    "alpha_255_px": 370967,
+    "shadow_px": 93943,
     "bbox_px": [
      0,
      0,
-     694,
-     1529
+     522,
+     1467
     ],
     "registration": {
      "method": "sift-affine",
@@ -922,7 +967,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "cut again from the raw return with a hand silhouette: whole cloth, the wall shadow smooth",
+     "previous": {
+      "layer": "layers/MB0/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260.png",
+      "shadow": "shadows/MB0/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260.png"
+     }
+    }
    }
   ],
   "bedside-sconces": [
@@ -1166,16 +1220,16 @@
     "run_list_id": "RL-japandi-master-MB0-d-planter",
     "step": "d-planter",
     "sku": "CJJT154204209IR",
-    "layer": "layers/MB0/planter/planter-cj-cement-ribbed-belly.png",
-    "shadow": "shadows/MB0/planter/planter-cj-cement-ribbed-belly.png",
+    "layer": "layers/MB0/planter/planter-cj-cement-ribbed-belly--v2.png",
+    "shadow": "shadows/MB0/planter/planter-cj-cement-ribbed-belly--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.399,
+      "soft": 0.977,
+      "rough": 0.309,
       "ok": true
      },
      "contact": {
-      "dark": 0.449,
+      "dark": 0.704,
       "ok": true
      },
      "shadow": {
@@ -1186,14 +1240,14 @@
      },
      "ok": true
     },
-    "alpha_px": 64660,
-    "alpha_255_px": 59612,
-    "shadow_px": 31238,
+    "alpha_px": 47678,
+    "alpha_255_px": 44613,
+    "shadow_px": 48111,
     "bbox_px": [
-     2380,
-     1139,
-     2702,
-     1388
+     2383,
+     1140,
+     2606,
+     1378
     ],
     "registration": {
      "method": "ecc-affine",
@@ -1216,7 +1270,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB0-d-planter.json",
     "z": 40,
     "shadow_z": 39,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "the cement is flecked with dark and light grains, as the product and as in MB1",
+     "previous": {
+      "layer": "layers/MB0/planter/planter-cj-cement-ribbed-belly.png",
+      "shadow": "shadows/MB0/planter/planter-cj-cement-ribbed-belly.png"
+     }
+    }
    }
   ],
   "nightstand-tray": [
@@ -1228,8 +1291,8 @@
     "run_list_id": "RL-japandi-master-MB0-d-nightstand-tray",
     "step": "d-nightstand-tray",
     "sku": "CJYD259233305EV",
-    "layer": "layers/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png",
-    "shadow": "shadows/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png",
+    "layer": "layers/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18--v2.png",
+    "shadow": "shadows/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -1248,9 +1311,9 @@
     "alpha_255_px": 3399,
     "shadow_px": 7447,
     "bbox_px": [
-     626,
+     590,
      973,
-     787,
+     751,
      1004
     ],
     "registration": {
@@ -1274,7 +1337,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB0-d-nightstand-tray.json",
     "z": 50,
     "shadow_z": 49,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "the same px, 36 px to the left, to make room for the 16 cm dish",
+     "previous": {
+      "layer": "layers/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png",
+      "shadow": "shadows/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png"
+     }
+    }
    },
    {
     "slot": "nightstand-tray",
@@ -1284,12 +1356,12 @@
     "run_list_id": "RL-japandi-master-MB0-o2-nightstand-tray",
     "step": "o2-nightstand-tray",
     "sku": "CJJJJTJT41624-Brown 25.5x16.5x1.5cm",
-    "layer": "layers/MB0/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray.png",
-    "shadow": "shadows/MB0/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray.png",
+    "layer": "layers/MB0/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray--v2.png",
+    "shadow": "shadows/MB0/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.612,
+      "soft": 0.942,
+      "rough": 0.294,
       "ok": true
      },
      "shadow": {
@@ -1300,14 +1372,14 @@
      },
      "ok": true
     },
-    "alpha_px": 14525,
-    "alpha_255_px": 8907,
-    "shadow_px": 8489,
+    "alpha_px": 4341,
+    "alpha_255_px": 3189,
+    "shadow_px": 6665,
     "bbox_px": [
-     621,
-     850,
-     811,
-     1005
+     586,
+     974,
+     750,
+     1001
     ],
     "registration": {
      "method": "sift-affine",
@@ -1331,7 +1403,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "cut again: only the tray and its contact shadow, no px of the wall; 36 px to the left",
+     "previous": {
+      "layer": "layers/MB0/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray.png",
+      "shadow": "shadows/MB0/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray.png"
+     }
+    }
    }
   ],
   "nightstand-vase": [
@@ -1343,30 +1424,30 @@
     "run_list_id": "RL-japandi-master-MB0-d-nightstand-vase",
     "step": "d-nightstand-vase",
     "sku": "CJYD276770801AZ",
-    "layer": "layers/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
-    "shadow": "shadows/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+    "layer": "layers/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
+    "shadow": "shadows/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.631,
+      "rough": 0.609,
       "ok": true
      },
      "shadow": {
-      "cut": 0,
+      "cut": 35,
       "torn": 0,
-      "note": false,
+      "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 10702,
-    "alpha_255_px": 8234,
-    "shadow_px": 12771,
+    "alpha_px": 8654,
+    "alpha_255_px": 6156,
+    "shadow_px": 16206,
     "bbox_px": [
-     663,
-     850,
-     770,
-     993
+     629,
+     852,
+     707,
+     987
     ],
     "registration": {
      "method": "sift-affine",
@@ -1389,7 +1470,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB0-d-nightstand-vase.json",
     "z": 60,
     "shadow_z": 59,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "the same px, 36 px to the left, to make room for the 16 cm dish",
+     "previous": {
+      "layer": "layers/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+      "shadow": "shadows/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png"
+     }
+    }
    },
    {
     "slot": "nightstand-vase",
@@ -1399,30 +1489,30 @@
     "run_list_id": "RL-japandi-master-MB0-o2-nightstand-vase",
     "step": "o2-nightstand-vase",
     "sku": "12000045681158503",
-    "layer": "layers/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
-    "shadow": "shadows/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
+    "layer": "layers/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862--v2.png",
+    "shadow": "shadows/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.718,
+      "rough": 0.403,
       "ok": true
      },
      "shadow": {
-      "cut": 0,
-      "torn": 5,
+      "cut": 18,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 8780,
-    "alpha_255_px": 6365,
-    "shadow_px": 13819,
+    "alpha_px": 7088,
+    "alpha_255_px": 4705,
+    "shadow_px": 15201,
     "bbox_px": [
-     674,
-     832,
-     784,
-     994
+     642,
+     834,
+     708,
+     990
     ],
     "registration": {
      "method": "sift-affine",
@@ -1446,7 +1536,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "the same px, 36 px to the left, to make room for the 16 cm dish",
+     "previous": {
+      "layer": "layers/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
+      "shadow": "shadows/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png"
+     }
+    }
    }
   ],
   "trinket-dish": [
@@ -1458,12 +1557,12 @@
     "run_list_id": "RL-japandi-master-MB0-d-trinket-dish",
     "step": "d-trinket-dish",
     "sku": "CJYD314160102BY",
-    "layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png",
-    "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png",
+    "layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black--v2.png",
+    "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 1.025,
+      "soft": 0.755,
+      "rough": 0.569,
       "ok": true
      },
      "shadow": {
@@ -1474,14 +1573,14 @@
      },
      "ok": true
     },
-    "alpha_px": 1227,
-    "alpha_255_px": 601,
-    "shadow_px": 3599,
+    "alpha_px": 3047,
+    "alpha_255_px": 2399,
+    "shadow_px": 3958,
     "bbox_px": [
-     782,
-     974,
-     834,
-     998
+     746,
+     964,
+     844,
+     1000
     ],
     "registration": {
      "method": "sift-affine",
@@ -1504,7 +1603,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB0-d-trinket-dish-t2.json",
     "z": 70,
     "shadow_z": 69,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "the dish of take 1 of the same edit (drawn whole and large), at the card size: 16 cm next to the 25 cm tray",
+     "previous": {
+      "layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png",
+      "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png"
+     }
+    }
    },
    {
     "slot": "trinket-dish",
@@ -1514,12 +1622,12 @@
     "run_list_id": "RL-japandi-master-MB0-o2-trinket-dish",
     "step": "o2-trinket-dish",
     "sku": "CJYD227511501AZ",
-    "layer": "layers/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
-    "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+    "layer": "layers/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10--v2.png",
+    "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.694,
+      "soft": 0.953,
+      "rough": 0.779,
       "ok": true
      },
      "shadow": {
@@ -1530,14 +1638,14 @@
      },
      "ok": true
     },
-    "alpha_px": 3534,
-    "alpha_255_px": 2332,
-    "shadow_px": 5458,
+    "alpha_px": 1251,
+    "alpha_255_px": 725,
+    "shadow_px": 643,
     "bbox_px": [
-     757,
-     966,
-     853,
-     1004
+     756,
+     976,
+     820,
+     996
     ],
     "registration": {
      "method": "sift-affine",
@@ -1561,7 +1669,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "cut again from the raw return: only the dish and its contact shadow, at the card size (10 cm)",
+     "previous": {
+      "layer": "layers/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+      "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png"
+     }
+    }
    },
    {
     "slot": "trinket-dish",
@@ -1571,12 +1688,12 @@
     "run_list_id": "RL-japandi-master-MB0-o3-trinket-dish",
     "step": "o3-trinket-dish",
     "sku": "12000043383204410",
-    "layer": "layers/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
-    "shadow": "shadows/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+    "layer": "layers/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--v2.png",
+    "shadow": "shadows/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.854,
+      "rough": 1.01,
       "ok": true
      },
      "shadow": {
@@ -1587,14 +1704,14 @@
      },
      "ok": true
     },
-    "alpha_px": 3181,
-    "alpha_255_px": 1961,
-    "shadow_px": 5457,
+    "alpha_px": 1429,
+    "alpha_255_px": 849,
+    "shadow_px": 523,
     "bbox_px": [
-     733,
-     966,
-     836,
-     1004
+     774,
+     969,
+     826,
+     995
     ],
     "registration": {
      "method": "sift-affine",
@@ -1618,7 +1735,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "cut again from the raw return: only the dish and its contact shadow",
+     "previous": {
+      "layer": "layers/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+      "shadow": "shadows/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png"
+     }
+    }
    }
   ],
   "candle-holders": [
@@ -2607,5 +2733,6 @@
    }
   ]
  },
- "missing": []
+ "missing": [],
+ "updated": "2026-12-29T16:12:16+00:00"
 }

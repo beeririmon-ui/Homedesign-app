@@ -1,0 +1,1016 @@
+{
+ "FOR-QA-FB150-R10-FIX": {
+  "date": "2026-12-29",
+  "by": "render-agent",
+  "cost_usd": 0,
+  "status": "waits on QA; not merged into the main verdict files",
+  "method": "scripts/render/fb150_fix10.py, fb150_fix10_basket.py, fb150_fix10_publish.py; cuts from the raw returns with hand silhouettes; the round-10 files stay",
+  "notes": [
+   "japandi-bath B1: the z order changed: bath-towels now lie under the shower curtain (z 50 / 60)",
+   "rows with was_fail=false were touched because the fault of another row was baked in them, or to make room: QA should look at them once",
+   "modern-country-boy: site/tools/tour/fb148/boy.modern-country.manifest.json still names the old basket file; site/ was not touched. To be used with the bedspread -v2 of wheel-color-2026-12-29"
+  ],
+  "rows": [
+   {
+    "room": "japandi-bath",
+    "frame": "B1",
+    "slot": "bath-towels",
+    "role": "default",
+    "step": "d-bath-towels",
+    "product": "bath-towels-cj-honeycomb-waffle-cotton-70x140",
+    "option": {
+     "color": "coffee"
+    },
+    "sku": "CJJJJFMJ00164-Coffee-70x140cm",
+    "was_fail": true,
+    "qa_reason": "טלאים שקופים בקפל העליון ובתחתית מימין, ב-×2; הזנב הימני מרוח ונחשף כשבוחרים וילון קצר",
+    "what": "cut again from the raw return with a hand silhouette; the part behind the curtain goes on in its own weave; the towel now lies under the curtain",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B1/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140--v2.png",
+    "previous": {
+     "layer": "layers/B1/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+     "shadow": "shadows/B1/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 50
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B1",
+    "slot": "shower-curtain",
+    "role": "default",
+    "step": "d-shower-curtain",
+    "product": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+    "sku": "12000029601125500",
+    "was_fail": false,
+    "what": "the same cut; 22% sheer where a towel hangs behind it, its look over the bare tub unchanged",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B1/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270--v2.png",
+    "previous": {
+     "layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png",
+     "shadow": "shadows/B1/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 60
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B1",
+    "slot": "toilet-paper-stand",
+    "role": "default",
+    "step": "d-toilet-paper-stand",
+    "product": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with",
+    "sku": "12000053061878471",
+    "was_fail": true,
+    "qa_reason": "זרוע עליונה ריקה ועוד זרוע נמוכה לגליל; במוצר זרוע אחת בראש העמוד, והגליל עליה",
+    "what": "one arm on top of the post with the roll on it, as in the product; the second arm is gone",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B1/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with--v2.png",
+    "previous": {
+     "layer": "layers/B1/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with.png",
+     "shadow": "shadows/B1/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 90
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B1",
+    "slot": "ledge-planter",
+    "role": "default",
+    "step": "d-ledge-planter",
+    "product": "ledge-planter-aliexpress-pebble-flowerpot-geometry-flower-167228",
+    "sku": "12000047372478068",
+    "was_fail": false,
+    "qa_reason": "העציץ מרחף לפני המדף וצלו נופל על חזית הקיר, נראה ב-×1; וגם עגול וחלק, והמוצר בצורת דיסק עם קצה חד ורגל",
+    "what": "the black stick and the grey bar beside the candle are taken out of this layer (the planter itself waits on its paid edit)",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/ledge-planter/ledge-planter-aliexpress-pebble-flowerpot-geometry-flower-167228--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B1/ledge-planter/ledge-planter-aliexpress-pebble-flowerpot-geometry-flower-167228--v2.png",
+    "previous": {
+     "layer": "layers/B1/ledge-planter/ledge-planter-aliexpress-pebble-flowerpot-geometry-flower-167228.png",
+     "shadow": "shadows/B1/ledge-planter/ledge-planter-aliexpress-pebble-flowerpot-geometry-flower-167228.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 100,
+    "still_fails": "the planter itself: a paid edit by another agent; only the stick beside the candle was taken out"
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B1",
+    "slot": "toilet-brush",
+    "role": "default",
+    "step": "d-toilet-brush",
+    "product": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996",
+    "sku": "12000051218554542",
+    "was_fail": true,
+    "qa_reason": "המיכל כ-60% מהגובה והידית קצרה; במוצר המיכל 14.5 מתוך 38 ס\"מ",
+    "what": "to the card: container 14.5 of 38 cm, a longer handle; clean silhouette from the raw return",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/toilet-brush/toilet-brush-aliexpress-matte-black-steel-cylinder-245996--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B1/toilet-brush/toilet-brush-aliexpress-matte-black-steel-cylinder-245996--v2.png",
+    "previous": {
+     "layer": "layers/B1/toilet-brush/toilet-brush-aliexpress-matte-black-steel-cylinder-245996.png",
+     "shadow": "shadows/B1/toilet-brush/toilet-brush-aliexpress-matte-black-steel-cylinder-245996.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 120
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B1",
+    "slot": "shower-curtain",
+    "role": "option",
+    "step": "o2-shower-curtain",
+    "product": "shower-curtain-aliexpress-linen-look-beige-180x200-363262",
+    "sku": "12000059086363262",
+    "was_fail": true,
+    "qa_reason": "השוליים השמאליים משוננים ונגוסים ליד המגבת, נראה ב-×1; מתחת לווילון הקצר נחשף זנב מרוח של המגבת",
+    "what": "cut again from the raw return with a hand silhouette, in front of the towels (z order changed)",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/shower-curtain/shower-curtain-aliexpress-linen-look-beige-180x200-363262--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B1/shower-curtain/shower-curtain-aliexpress-linen-look-beige-180x200-363262--v2.png",
+    "previous": {
+     "layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-linen-look-beige-180x200-363262.png",
+     "shadow": "shadows/B1/shower-curtain/shower-curtain-aliexpress-linen-look-beige-180x200-363262.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B1",
+    "slot": "shower-curtain",
+    "role": "option",
+    "step": "o3-shower-curtain",
+    "product": "shower-curtain-aliexpress-linen-look-white-180x200-363254",
+    "sku": "12000059086363254",
+    "was_fail": true,
+    "qa_reason": "מתחת לווילון הקצר נחשף זנב מרוח של המגבת, והשוליים ליד המגבת מעט משוננים",
+    "what": "cut again from the raw return with a hand silhouette, in front of the towels (z order changed)",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/shower-curtain/shower-curtain-aliexpress-linen-look-white-180x200-363254--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B1/shower-curtain/shower-curtain-aliexpress-linen-look-white-180x200-363254--v2.png",
+    "previous": {
+     "layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-linen-look-white-180x200-363254.png",
+     "shadow": "shadows/B1/shower-curtain/shower-curtain-aliexpress-linen-look-white-180x200-363254.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B1",
+    "slot": "bath-towels",
+    "role": "option",
+    "step": "o2-bath-towels",
+    "product": "bath-towels-cj-waffle-cotton-milky-white-70x140",
+    "sku": "CJYD178122202BY",
+    "was_fail": false,
+    "what": "cut again from the raw return with a hand silhouette; the part behind the curtain goes on in its own weave; the towel now lies under the curtain",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B1/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140--v2.png",
+    "previous": {
+     "layer": "layers/B1/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.png",
+     "shadow": "shadows/B1/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B1",
+    "slot": "bin",
+    "role": "option",
+    "step": "o2-bin",
+    "product": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40",
+    "sku": "66416294688",
+    "was_fail": true,
+    "qa_reason": "כתם חום על הקיר בין השקית לידית המברשת, ב-×2",
+    "what": "the brown patch beside the bag is gone; its right edge goes on behind the brush",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/bin/waste-basket-aliexpress-washable-kraft-paper-bin-25x40--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B1/bin/waste-basket-aliexpress-washable-kraft-paper-bin-25x40.png",
+    "previous": {
+     "layer": "layers/B1/bin/waste-basket-aliexpress-washable-kraft-paper-bin-25x40.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B1",
+    "slot": "toilet-brush",
+    "role": "option",
+    "step": "o2-toilet-brush",
+    "product": "toilet-brush-cj-fluted-ceramic-holder-black-handle",
+    "option": {
+     "color": "charcoal"
+    },
+    "sku": "CJYD254508501AZ",
+    "was_fail": true,
+    "qa_reason": "המיכל כ-58% מהגובה והידית קצרה; במוצר כ-15 מתוך 40 ס\"מ, וגם אצלנו בסטיל הידית ארוכה",
+    "what": "to the card: container 15 of 40 cm, a longer handle; clean silhouette from the raw return",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/toilet-brush/toilet-brush-cj-fluted-ceramic-holder-black-handle--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B1/toilet-brush/toilet-brush-cj-fluted-ceramic-holder-black-handle--v2.png",
+    "previous": {
+     "layer": "layers/B1/toilet-brush/toilet-brush-cj-fluted-ceramic-holder-black-handle.png",
+     "shadow": "shadows/B1/toilet-brush/toilet-brush-cj-fluted-ceramic-holder-black-handle.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B2",
+    "slot": "bath-towels",
+    "role": "default",
+    "step": "d-bath-towels",
+    "product": "bath-towels-cj-honeycomb-waffle-cotton-70x140",
+    "option": {
+     "color": "coffee"
+    },
+    "sku": "CJJJJFMJ00164-Coffee-70x140cm",
+    "was_fail": true,
+    "qa_reason": "הקצה הימני מרוח ומשונן לאורך כשליש מהמגבת, ב-×2",
+    "what": "cut again from the raw return with a hand silhouette: whole edges, the shadow apart",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B2/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140--v2.png",
+    "previous": {
+     "layer": "layers/B2/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+     "shadow": "shadows/B2/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 60
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B2",
+    "slot": "soap-dispenser",
+    "role": "default",
+    "step": "d-soap-dispenser",
+    "product": "soap-dispenser-cj-matte-ceramic-cream-black-pump",
+    "sku": "CJYD2239754",
+    "was_fail": false,
+    "what": "cut again with a hand silhouette: no px of the default tray round the foot",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/soap-dispenser/soap-dispenser-cj-matte-ceramic-cream-black-pump--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B2/soap-dispenser/soap-dispenser-cj-matte-ceramic-cream-black-pump--v2.png",
+    "previous": {
+     "layer": "layers/B2/soap-dispenser/soap-dispenser-cj-matte-ceramic-cream-black-pump.png",
+     "shadow": "shadows/B2/soap-dispenser/soap-dispenser-cj-matte-ceramic-cream-black-pump.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 80
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B2",
+    "slot": "toothbrush-cup",
+    "role": "default",
+    "step": "d-toothbrush-cup",
+    "product": "toothbrush-cup-cj-silver-travertine-cup",
+    "sku": "CJYD2843879",
+    "was_fail": true,
+    "qa_reason": "הצד הימני של הכוס חתוך בקו אנכי ישר, והשפה קטועה; נראה ב-×2. גם פסים, והספק מנומר",
+    "what": "cut again whole from the raw return, no tray px round the foot; the stone as on the SKU photo (cloudy taupe grey, dark grains) instead of bands",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup--v2.png",
+    "previous": {
+     "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+     "shadow": "shadows/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 90
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B2",
+    "slot": "vanity-vase",
+    "role": "default",
+    "step": "d-vanity-vase",
+    "product": "vanity-vase-cj-matte-black-pottery-bud-vase-10",
+    "sku": "CJJJJTJT12606-HQ06",
+    "was_fail": false,
+    "what": "cut again: no haze beside the foot",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B2/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10--v2.png",
+    "previous": {
+     "layer": "layers/B2/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png",
+     "shadow": "shadows/B2/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 100
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B2",
+    "slot": "hand-towel",
+    "role": "default",
+    "step": "d-hand-towel",
+    "product": "hand-towel-aliexpress-pure-linen-towel-38x55",
+    "option": {
+     "color": "moss-green",
+     "set": "1pc"
+    },
+    "sku": "12000059652536003",
+    "was_fail": true,
+    "qa_reason": "הגוון \"khaki\" לא נמכר: אצל הספק יש 10 גוונים, והקרובים הם moss-green ו-linen, ושניהם נראים אחרת. וגם ארוכה מדי: כ-58 ס\"מ תלויה, והמוצר 55 לפני קיפול",
+    "what": "cut again; colour moss-green (a colour the card sells); 38x55 over the rod: about 35 cm in front, 20 behind",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v2.png",
+    "previous": {
+     "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png",
+     "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 110
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B2",
+    "slot": "vanity-sconces",
+    "role": "option",
+    "step": "o2-vanity-sconces",
+    "product": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468",
+    "sku": "12000049092105182",
+    "was_fail": true,
+    "qa_reason": "הטרוורטין יצא חום-כתום ונראה כמו עץ, נראה ב-×1; בתמונת הספק וב-B1 הוא בז' בהיר. האור חלש",
+    "what": "the travertine to the light beige of the SKU photo and of B1; the glow up and down as in B1",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/vanity-sconces/wall-sconce-aliexpress-wabi-sabi-natural-stone-430468--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B2/vanity-sconces/wall-sconce-aliexpress-wabi-sabi-natural-stone-430468.png",
+    "light": "assets/renders/fb148-2026-12-25/japandi-bath/light/B2/vanity-sconces/wall-sconce-aliexpress-wabi-sabi-natural-stone-430468--v2.png",
+    "previous": {
+     "layer": "layers/B2/vanity-sconces/wall-sconce-aliexpress-wabi-sabi-natural-stone-430468.png",
+     "light": "light/B2/vanity-sconces/wall-sconce-aliexpress-wabi-sabi-natural-stone-430468.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B2",
+    "slot": "vanity-tray",
+    "role": "option",
+    "step": "o2-vanity-tray",
+    "product": "vanity-tray-aliexpress-black-walnut-25x17",
+    "sku": "12000061541676212",
+    "was_fail": true,
+    "qa_reason": "כתמים אפורים על העץ סביב הבקבוק והכוס: שאריות של מגש ברירת המחדל שנשארו בשכבות שמעליו",
+    "what": "cut again whole, also under the pieces that stand on it",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/vanity-tray/vanity-tray-aliexpress-black-walnut-25x17--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B2/vanity-tray/vanity-tray-aliexpress-black-walnut-25x17--v2.png",
+    "previous": {
+     "layer": "layers/B2/vanity-tray/vanity-tray-aliexpress-black-walnut-25x17.png",
+     "shadow": "shadows/B2/vanity-tray/vanity-tray-aliexpress-black-walnut-25x17.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B2",
+    "slot": "vanity-tray",
+    "role": "option",
+    "step": "o3-vanity-tray",
+    "product": "vanity-tray-cj-walnut-oval-23x18",
+    "sku": "CJYD375218901AZ",
+    "was_fail": true,
+    "qa_reason": "אותם כתמים אפורים על העץ; וגם צויר אליפסה, והמוצר בצורת ביצה",
+    "what": "cut again whole; the oval is warped to the egg shape of the product",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/vanity-tray/vanity-tray-cj-walnut-oval-23x18--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B2/vanity-tray/vanity-tray-cj-walnut-oval-23x18--v2.png",
+    "previous": {
+     "layer": "layers/B2/vanity-tray/vanity-tray-cj-walnut-oval-23x18.png",
+     "shadow": "shadows/B2/vanity-tray/vanity-tray-cj-walnut-oval-23x18.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B2",
+    "slot": "soap-dispenser",
+    "role": "option",
+    "step": "o2-soap-dispenser",
+    "product": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+    "sku": "CJYD301460604DW",
+    "was_fail": false,
+    "what": "cut again: no px of the default tray round the foot (seen on the other trays)",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B2/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle--v2.png",
+    "previous": {
+     "layer": "layers/B2/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png",
+     "shadow": "shadows/B2/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B2",
+    "slot": "toothbrush-cup",
+    "role": "option",
+    "step": "o2-toothbrush-cup",
+    "product": "toothbrush-cup-aliexpress-black-ceramic-7-8x10-5",
+    "sku": "12000049493256983",
+    "was_fail": false,
+    "what": "cut again: no px of the default tray round the foot (seen on the other trays)",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/toothbrush-cup/toothbrush-cup-aliexpress-black-ceramic-7-8x10-5--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B2/toothbrush-cup/toothbrush-cup-aliexpress-black-ceramic-7-8x10-5--v2.png",
+    "previous": {
+     "layer": "layers/B2/toothbrush-cup/toothbrush-cup-aliexpress-black-ceramic-7-8x10-5.png",
+     "shadow": "shadows/B2/toothbrush-cup/toothbrush-cup-aliexpress-black-ceramic-7-8x10-5.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB0",
+    "slot": "planter",
+    "role": "default",
+    "step": "d-planter",
+    "product": "planter-cj-cement-ribbed-belly",
+    "sku": "CJJT154204209IR",
+    "was_fail": true,
+    "qa_reason": "חלק לגמרי; המוצר מלט מנומר בגרגרים, וכך הוא גם ב-MB1. אותו מוצר נראה שונה בשני הפריימים",
+    "what": "the cement is flecked with dark and light grains, as the product and as in MB1",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/planter/planter-cj-cement-ribbed-belly--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/planter/planter-cj-cement-ribbed-belly--v2.png",
+    "previous": {
+     "layer": "layers/MB0/planter/planter-cj-cement-ribbed-belly.png",
+     "shadow": "shadows/MB0/planter/planter-cj-cement-ribbed-belly.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 40
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB0",
+    "slot": "nightstand-tray",
+    "role": "default",
+    "step": "d-nightstand-tray",
+    "product": "nightstand-tray-cj-ebony-rounded-rect-25x18",
+    "sku": "CJYD259233305EV",
+    "was_fail": false,
+    "what": "the same px, 36 px to the left, to make room for the 16 cm dish",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18--v2.png",
+    "previous": {
+     "layer": "layers/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png",
+     "shadow": "shadows/MB0/nightstand-tray/nightstand-tray-cj-ebony-rounded-rect-25x18.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 50
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB0",
+    "slot": "nightstand-vase",
+    "role": "default",
+    "step": "d-nightstand-vase",
+    "product": "nightstand-vase-cj-wabi-stoneware-flared-23",
+    "sku": "CJYD276770801AZ",
+    "was_fail": false,
+    "what": "the same px, 36 px to the left, to make room for the 16 cm dish",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
+    "previous": {
+     "layer": "layers/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+     "shadow": "shadows/MB0/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 60
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB0",
+    "slot": "trinket-dish",
+    "role": "default",
+    "step": "d-trinket-dish",
+    "product": "trinket-dish-cj-organic-ceramic-tray-black",
+    "sku": "CJYD314160102BY",
+    "was_fail": true,
+    "qa_reason": "קטנה: כ-9 ס\"מ, והמוצר 16; ב-MB1 היא בגודל הנכון",
+    "what": "the dish of take 1 of the same edit (drawn whole and large), at the card size: 16 cm next to the 25 cm tray",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black--v2.png",
+    "previous": {
+     "layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png",
+     "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 70
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB0",
+    "slot": "curtains",
+    "role": "option",
+    "step": "o2-curtains",
+    "product": "curtains-aliexpress-natural-linen-s-fold-613202",
+    "sku": "12000049297652626",
+    "was_fail": true,
+    "qa_reason": "טלאים אפרפרים בצורת קיר בתוך הבד של הכנף הימנית, נראה ב-×1",
+    "what": "cut again from the raw return with a hand silhouette: whole cloth, the wall shadow smooth",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202--v2.png",
+    "previous": {
+     "layer": "layers/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
+     "shadow": "shadows/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB0",
+    "slot": "curtains",
+    "role": "option",
+    "step": "o3-curtains",
+    "product": "curtains-aliexpress-japanese-tan-linen-sheer-200x260",
+    "sku": "12000060244086144",
+    "was_fail": true,
+    "qa_reason": "כתמי צל עם קצה קרוע על הקיר ליד הווילון ועד מנורת הקיר, נראה ב-×1",
+    "what": "cut again from the raw return with a hand silhouette: whole cloth, the wall shadow smooth",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260--v2.png",
+    "previous": {
+     "layer": "layers/MB0/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260.png",
+     "shadow": "shadows/MB0/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB0",
+    "slot": "nightstand-tray",
+    "role": "option",
+    "step": "o2-nightstand-tray",
+    "product": "nightstand-tray-cj-black-walnut-rect-tray",
+    "sku": "CJJJJTJT41624-Brown 25.5x16.5x1.5cm",
+    "was_fail": true,
+    "qa_reason": "המגש תקין; צל האגרטל על הקיר נמחק חלקית ונשארה צללית עם הילה בהירה, נראה ב-×1",
+    "what": "cut again: only the tray and its contact shadow, no px of the wall; 36 px to the left",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray--v2.png",
+    "previous": {
+     "layer": "layers/MB0/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray.png",
+     "shadow": "shadows/MB0/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB0",
+    "slot": "nightstand-vase",
+    "role": "option",
+    "step": "o2-nightstand-vase",
+    "product": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862",
+    "sku": "12000045681158503",
+    "was_fail": false,
+    "what": "the same px, 36 px to the left, to make room for the 16 cm dish",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862--v2.png",
+    "previous": {
+     "layer": "layers/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
+     "shadow": "shadows/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB0",
+    "slot": "trinket-dish",
+    "role": "option",
+    "step": "o2-trinket-dish",
+    "product": "trinket-dish-cj-travertine-rough-edge-10x10",
+    "sku": "CJYD227511501AZ",
+    "was_fail": false,
+    "what": "cut again from the raw return: only the dish and its contact shadow, at the card size (10 cm)",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10--v2.png",
+    "previous": {
+     "layer": "layers/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+     "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB0",
+    "slot": "trinket-dish",
+    "role": "option",
+    "step": "o3-trinket-dish",
+    "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+    "sku": "12000043383204410",
+    "was_fail": false,
+    "what": "cut again from the raw return: only the dish and its contact shadow",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--v2.png",
+    "previous": {
+     "layer": "layers/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+     "shadow": "shadows/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "planter",
+    "role": "default",
+    "step": "d-planter",
+    "product": "planter-cj-cement-ribbed-belly",
+    "sku": "CJJT154204209IR",
+    "was_fail": true,
+    "qa_reason": "המוצר נאמן; אין צל מגע, ובמקומו כתם בהיר על הרצפה מתחת לבסיס, והעציץ נראה מרחף",
+    "what": "cut again on a whole round silhouette; a contact shadow under the base",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/planter/planter-cj-cement-ribbed-belly--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/planter/planter-cj-cement-ribbed-belly--v2.png",
+    "previous": {
+     "layer": "layers/MB1/planter/planter-cj-cement-ribbed-belly.png",
+     "shadow": "shadows/MB1/planter/planter-cj-cement-ribbed-belly.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 40
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "nightstand-vase",
+    "role": "default",
+    "step": "d-nightstand-vase",
+    "product": "nightstand-vase-cj-wabi-stoneware-flared-23",
+    "sku": "CJYD276770801AZ",
+    "was_fail": true,
+    "qa_reason": "האגרטל שקוף: קפלי הווילון נראים דרך הצוואר והגוף, נראה ב-×1",
+    "what": "cut again from the raw return: solid, the cloth no longer shows through",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
+    "previous": {
+     "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+     "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 60
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "bedding",
+    "role": "default",
+    "step": "d-bedding",
+    "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+    "sku": "CJCS297741849WD",
+    "was_fail": false,
+    "what": "the pillow bottoms, a button and the headboard shade that were baked above the top edge are taken off",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
+    "previous": {
+     "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 100
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "cushions",
+    "role": "default",
+    "step": "d-cushions",
+    "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+    "option": {
+     "color": "dark grey"
+    },
+    "sku": "12000048653852325",
+    "was_fail": false,
+    "what": "the same cushion; a dark mark of its shadow file above it is gone",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--v2.png",
+    "previous": {
+     "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 110
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "throw",
+    "role": "default",
+    "step": "d-throw",
+    "product": "bedspread-cj-six-layer-gauze-quilt",
+    "option": {
+     "color": "Matcha Green"
+    },
+    "sku": "CJYD2786250",
+    "was_fail": false,
+    "what": "the same layer; the torn shadow marks beside it are gone",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/throw/bedspread-cj-six-layer-gauze-quilt--v2.png",
+    "previous": {
+     "shadow": "shadows/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 120
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "floor-lamp",
+    "role": "default",
+    "step": "d-floor-lamp",
+    "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+    "sku": "12000040566517689",
+    "was_fail": false,
+    "what": "the same lamp; its glow below the shade drawn again, without the shape of the old planter",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+    "light": "assets/renders/fb148-2026-12-25/japandi-master/light/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361--v2.png",
+    "previous": {
+     "light": "light/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 130
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "pillowcases",
+    "role": "option",
+    "step": "o2-pillowcases",
+    "product": "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+    "option": {
+     "color": "dark grey"
+    },
+    "sku": "12000048653852342",
+    "was_fail": true,
+    "qa_reason": "שוליים תחתונים קרועים ושאריות של הציפית הבהירה, כולל כפתור, מתחת לכרית הימנית; נראה ב-×1",
+    "what": "cut again from the raw return: two whole pillowcases, nothing of the default under them",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
+    "previous": {
+     "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+     "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "pillowcases",
+    "role": "option",
+    "step": "o3-pillowcases",
+    "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+    "sku": "CJYD223749801AZ",
+    "was_fail": true,
+    "qa_reason": "אותו קצה תחתון קרוע, עם כפתור וכתמים אפורים של ברירת המחדל",
+    "what": "cut again from the raw return: two whole pillowcases, nothing of the default under them",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
+    "previous": {
+     "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+     "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "bedding",
+    "role": "option",
+    "step": "o2-bedding",
+    "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+    "sku": "CJYD2199788",
+    "was_fail": false,
+    "what": "the pillow bottoms, a button and the headboard shade that were baked above the top edge are taken off",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
+    "previous": {
+     "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "bedding",
+    "role": "option",
+    "step": "o3-bedding",
+    "product": "bedding-cj-muslin-cotton-duvet-dune",
+    "sku": "CJCS2814375",
+    "was_fail": true,
+    "qa_reason": "שני חריצים שחורים בצד המיטה ושוליים קרועים בפינה, נראה ב-×1; וגם צהוב מהספק",
+    "what": "cut again from the raw return: a whole hem, no slits; the tone nearer to the SKU photo (less yellow)",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune--v2.png",
+    "previous": {
+     "layer": "layers/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "cushions",
+    "role": "option",
+    "step": "o2-cushions",
+    "product": "cushions-cj-linen-look-charcoal",
+    "sku": "CJZT113551672TG",
+    "was_fail": true,
+    "qa_reason": "הכרית תקינה; כתם צהבהב עם הילה אפורה על הציפית מימין, נראה ב-×1",
+    "what": "cut again from the raw return: only the cushion; its shade on the pillow in code, one soft tone",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/cushions/cushions-cj-linen-look-charcoal--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/cushions/cushions-cj-linen-look-charcoal--v2.png",
+    "previous": {
+     "layer": "layers/MB1/cushions/cushions-cj-linen-look-charcoal.png",
+     "shadow": "shadows/MB1/cushions/cushions-cj-linen-look-charcoal.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "cushions",
+    "role": "option",
+    "step": "o3-cushions",
+    "product": "cushions-cj-washed-cotton-frayed",
+    "option": {
+     "color": "a charcoal tone (4.2)"
+    },
+    "sku": "CJZT218451539MN",
+    "was_fail": true,
+    "qa_reason": "כתמים כחלחלים של ברירת המחדל על הכרית, ואותו כתם על הציפית מימין",
+    "what": "cut again from the raw return: only the cushion; its shade on the pillow in code, one soft tone",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/cushions/cushions-cj-washed-cotton-frayed--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/cushions/cushions-cj-washed-cotton-frayed--v2.png",
+    "previous": {
+     "layer": "layers/MB1/cushions/cushions-cj-washed-cotton-frayed.png",
+     "shadow": "shadows/MB1/cushions/cushions-cj-washed-cotton-frayed.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "throw",
+    "role": "option",
+    "step": "o2-throw",
+    "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+    "sku": "CJYD308038203CX",
+    "was_fail": false,
+    "what": "the same layer; the torn shadow marks beside it are gone",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2.png",
+    "previous": {
+     "shadow": "shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "japandi-master",
+    "frame": "MB1",
+    "slot": "throw",
+    "role": "option",
+    "step": "o3-throw",
+    "product": "bedspread-cj-muslin-blanket-beige-150x200",
+    "sku": "CJCS2355084",
+    "was_fail": true,
+    "qa_reason": "החלק התלוי נמוג בטלאים והציפה נראית דרכו, נראה ב-×1",
+    "what": "cut again from the raw return: one solid blanket",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200--v2.png",
+    "previous": {
+     "layer": "layers/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+     "shadow": "shadows/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   },
+   {
+    "room": "modern-country-bath",
+    "frame": "B2",
+    "slot": "shower-curtain",
+    "role": "default",
+    "step": "d-shower-curtain",
+    "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+    "sku": "12000059196236303",
+    "was_fail": false,
+    "what": "the old mat, the floor and the torn wall strips are taken out; the lower cloth drawn again from its own weave, slightly sheer",
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-bath/layers/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-bath/shadows/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270--v2.png",
+    "previous": {
+     "layer": "layers/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+     "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true,
+    "z": 30
+   },
+   {
+    "room": "modern-country-bath",
+    "frame": "B2",
+    "slot": "shower-curtain",
+    "role": "option",
+    "step": "o2-shower-curtain",
+    "product": "shower-curtain-cj-linen-look-jacquard-180x200-small-plaid-brown",
+    "sku": "CJYD241332515OL",
+    "was_fail": true,
+    "qa_reason": "המוצר נכון, עם הגדילים; כתמי צל ירוקים עם קצה קרוע על הקיר מימין, נראה ב-×1",
+    "what": "cut again from the raw return: the cloth, its rings and tassels; the green wall patches and the torn shade are gone, a soft shade on the wall",
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-bath/layers/B2/shower-curtain/shower-curtain-cj-linen-look-jacquard-180x200-small-plaid-brown--v3.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-bath/shadows/B2/shower-curtain/shower-curtain-cj-linen-look-jacquard-180x200-small-plaid-brown--v3.png",
+    "previous": {
+     "layer": "layers/B2/shower-curtain/shower-curtain-cj-linen-look-jacquard-180x200-small-plaid-brown--v2.png",
+     "shadow": "shadows/B2/shower-curtain/shower-curtain-cj-linen-look-jacquard-180x200-small-plaid-brown--v2.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": false,
+    "edge_ok": "the row of tassels is part of the product: the rough measure is for a smooth edge"
+   },
+   {
+    "room": "modern-country-boy",
+    "frame": "K-boy",
+    "slot": "toy-basket",
+    "role": "option",
+    "step": "o2-toy-basket",
+    "product": "toy-basket-cj-rattan-lined-34x34x35",
+    "sku": "CJYD384827202BY",
+    "was_fail": true,
+    "what": "the sage blanket baked round the basket and in its handle is taken out",
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/toy-basket/toy-basket-cj-rattan-lined-34x34x35--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-boy/shadows/K-boy/toy-basket/toy-basket-cj-rattan-lined-34x34x35--v2.png",
+    "previous": {
+     "layer": "layers/K-boy/toy-basket/toy-basket-cj-rattan-lined-34x34x35.png",
+     "shadow": "shadows/K-boy/toy-basket/toy-basket-cj-rattan-lined-34x34x35.png"
+    },
+    "rnd2_outside_px": 0,
+    "edge_gate_ok": true
+   }
+  ],
+  "round10_fails_without_own_file": [
+   {
+    "room": "modern-country-bath",
+    "frame": "B1",
+    "step": "o2-shower-curtain",
+    "fix": "re-edit",
+    "reason": "אטום וכמעט זהה לברירת המחדל; המוצר שקוף. כשל ידוע מהרינדור",
+    "status": "not in this round: paid edit"
+   },
+   {
+    "room": "modern-country-bath",
+    "frame": "B2",
+    "step": "d-bath-mat",
+    "fix": "code",
+    "reason": "השטיחון עצמו נכון; דרך הווילון נראה שטיחון שני מוסט, שנשאר מצויר בשכבת הווילון הישנה, נראה ב-×1",
+    "status": "the second mat was in the default curtain (d-shower-curtain --v2)"
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B1",
+    "step": "d-candle",
+    "fix": "code",
+    "reason": "הכוס תואמת; שארית של מקל שחור מרחפת מימין לה, נראה ב-×1",
+    "status": "the stick was in the layer of the ledge planter (d-ledge-planter --v2)"
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B1",
+    "step": "o2-ledge-planter",
+    "fix": "re-edit",
+    "reason": "צויר גליל מצולע; המוצר גביע שנפתח למעלה עם רגל צרה ופסי לבן-שחור",
+    "status": "not in this round: paid edit"
+   }
+  ]
+ }
+}

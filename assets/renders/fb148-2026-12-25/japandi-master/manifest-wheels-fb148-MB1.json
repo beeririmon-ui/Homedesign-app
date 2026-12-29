@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/master/plate-japandi-master-MB1.jpg",
  "created": "2026-12-29T14:30:36+00:00",
- "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "status": "waits on QA (FB150 round 10 fixes); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
  "layers": [
@@ -190,16 +190,16 @@
    "run_list_id": "RL-japandi-master-MB1-d-planter",
    "step": "d-planter",
    "sku": "CJJT154204209IR",
-   "layer": "layers/MB1/planter/planter-cj-cement-ribbed-belly.png",
-   "shadow": "shadows/MB1/planter/planter-cj-cement-ribbed-belly.png",
+   "layer": "layers/MB1/planter/planter-cj-cement-ribbed-belly--v2.png",
+   "shadow": "shadows/MB1/planter/planter-cj-cement-ribbed-belly--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.312,
+     "soft": 0.989,
+     "rough": 0.284,
      "ok": true
     },
     "contact": {
-     "dark": 0.502,
+     "dark": 0.72,
      "ok": true
     },
     "shadow": {
@@ -210,14 +210,14 @@
     },
     "ok": true
    },
-   "alpha_px": 71493,
-   "alpha_255_px": 66659,
-   "shadow_px": 25412,
+   "alpha_px": 74262,
+   "alpha_255_px": 70305,
+   "shadow_px": 40755,
    "bbox_px": [
-    2322,
-    1022,
-    2602,
-    1310
+    2320,
+    1020,
+    2604,
+    1313
    ],
    "registration": {
     "method": "sift-affine",
@@ -240,7 +240,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-planter.json",
    "z": 40,
    "shadow_z": 39,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 10",
+    "by": "scripts/render/fb150_fix10.py",
+    "what": "cut again on a whole round silhouette; a contact shadow under the base",
+    "previous": {
+     "layer": "layers/MB1/planter/planter-cj-cement-ribbed-belly.png",
+     "shadow": "shadows/MB1/planter/planter-cj-cement-ribbed-belly.png"
+    }
+   }
   },
   {
    "slot": "nightstand-tray",
@@ -306,30 +315,30 @@
    "run_list_id": "RL-japandi-master-MB1-d-nightstand-vase",
    "step": "d-nightstand-vase",
    "sku": "CJYD276770801AZ",
-   "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
-   "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+   "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
+   "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.994,
+     "soft": 0.886,
+     "rough": 0.618,
      "ok": true
     },
     "shadow": {
-     "cut": 1,
-     "torn": 16,
-     "note": false,
+     "cut": 36,
+     "torn": 53,
+     "note": true,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 6821,
-   "alpha_255_px": 4067,
-   "shadow_px": 9870,
+   "alpha_px": 7644,
+   "alpha_255_px": 6298,
+   "shadow_px": 11314,
    "bbox_px": [
-    919,
-    713,
-    1000,
-    847
+    920,
+    714,
+    999,
+    843
    ],
    "registration": {
     "method": "sift-affine",
@@ -352,7 +361,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-nightstand-vase.json",
    "z": 60,
    "shadow_z": 59,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 10",
+    "by": "scripts/render/fb150_fix10.py",
+    "what": "cut again from the raw return: solid, the cloth no longer shows through",
+    "previous": {
+     "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+     "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png"
+    }
+   }
   },
   {
    "slot": "trinket-dish",
@@ -530,28 +548,28 @@
    "run_list_id": "RL-japandi-master-MB1-d-bedding",
    "step": "d-bedding",
    "sku": "CJCS297741849WD",
-   "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
-   "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+   "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
+   "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.618,
+     "soft": 0.921,
+     "rough": 0.503,
      "ok": true
     },
     "shadow": {
-     "cut": 131,
-     "torn": 40,
-     "note": true,
+     "cut": 28,
+     "torn": 43,
+     "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 412093,
-   "alpha_255_px": 384302,
-   "shadow_px": 93464,
+   "alpha_px": 403207,
+   "alpha_255_px": 380506,
+   "shadow_px": 57287,
    "bbox_px": [
     339,
-    740,
+    760,
     1735,
     1278
    ],
@@ -576,7 +594,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-bedding.json",
    "z": 100,
    "shadow_z": 99,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 10",
+    "by": "scripts/render/fb150_fix10.py",
+    "what": "the pillow bottoms, a button and the headboard shade that were baked above the top edge are taken off",
+    "previous": {
+     "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png"
+    }
+   }
   },
   {
    "slot": "cushions",
@@ -589,7 +616,7 @@
    "step": "d-cushions",
    "sku": "12000048653852325",
    "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
-   "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+   "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--v2.png",
    "edge_gates": {
     "jag": {
      "soft": 1.0,
@@ -606,7 +633,7 @@
    },
    "alpha_px": 26887,
    "alpha_255_px": 23395,
-   "shadow_px": 15432,
+   "shadow_px": 11701,
    "bbox_px": [
     1223,
     742,
@@ -634,7 +661,15 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-cushions.json",
    "z": 110,
    "shadow_z": 109,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 10",
+    "by": "scripts/render/fb150_fix10.py",
+    "what": "the same cushion; a dark mark of its shadow file above it is gone",
+    "previous": {
+     "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png"
+    }
+   }
   },
   {
    "slot": "throw",
@@ -647,7 +682,7 @@
    "step": "d-throw",
    "sku": "CJYD2786250",
    "layer": "layers/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png",
-   "shadow": "shadows/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png",
+   "shadow": "shadows/MB1/throw/bedspread-cj-six-layer-gauze-quilt--v2.png",
    "edge_gates": {
     "jag": {
      "soft": 1.0,
@@ -655,16 +690,16 @@
      "ok": true
     },
     "shadow": {
-     "cut": 53,
+     "cut": 9,
      "torn": 17,
-     "note": true,
+     "note": false,
      "ok": true
     },
     "ok": true
    },
    "alpha_px": 181935,
    "alpha_255_px": 169004,
-   "shadow_px": 49826,
+   "shadow_px": 125648,
    "bbox_px": [
     384,
     896,
@@ -692,7 +727,15 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-throw.json",
    "z": 120,
    "shadow_z": 119,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 10",
+    "by": "scripts/render/fb150_fix10.py",
+    "what": "the same layer; the torn shadow marks beside it are gone",
+    "previous": {
+     "shadow": "shadows/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png"
+    }
+   }
   },
   {
    "slot": "floor-lamp",
@@ -704,7 +747,7 @@
    "sku": "12000040566517689",
    "layer": "layers/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
    "shadow": "shadows/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
-   "light": "light/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+   "light": "light/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361--v2.png",
    "edge_gates": {
     "jag": {
      "soft": 1.0,
@@ -749,7 +792,15 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-floor-lamp.json",
    "z": 130,
    "shadow_z": 129,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 10",
+    "by": "scripts/render/fb150_fix10.py",
+    "what": "the same lamp; its glow below the shade drawn again, without the shape of the old planter",
+    "previous": {
+     "light": "light/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png"
+    }
+   }
   }
  ],
  "wheels": {
@@ -1166,16 +1217,16 @@
     "run_list_id": "RL-japandi-master-MB1-d-planter",
     "step": "d-planter",
     "sku": "CJJT154204209IR",
-    "layer": "layers/MB1/planter/planter-cj-cement-ribbed-belly.png",
-    "shadow": "shadows/MB1/planter/planter-cj-cement-ribbed-belly.png",
+    "layer": "layers/MB1/planter/planter-cj-cement-ribbed-belly--v2.png",
+    "shadow": "shadows/MB1/planter/planter-cj-cement-ribbed-belly--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.312,
+      "soft": 0.989,
+      "rough": 0.284,
       "ok": true
      },
      "contact": {
-      "dark": 0.502,
+      "dark": 0.72,
       "ok": true
      },
      "shadow": {
@@ -1186,14 +1237,14 @@
      },
      "ok": true
     },
-    "alpha_px": 71493,
-    "alpha_255_px": 66659,
-    "shadow_px": 25412,
+    "alpha_px": 74262,
+    "alpha_255_px": 70305,
+    "shadow_px": 40755,
     "bbox_px": [
-     2322,
-     1022,
-     2602,
-     1310
+     2320,
+     1020,
+     2604,
+     1313
     ],
     "registration": {
      "method": "sift-affine",
@@ -1216,7 +1267,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-planter.json",
     "z": 40,
     "shadow_z": 39,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "cut again on a whole round silhouette; a contact shadow under the base",
+     "previous": {
+      "layer": "layers/MB1/planter/planter-cj-cement-ribbed-belly.png",
+      "shadow": "shadows/MB1/planter/planter-cj-cement-ribbed-belly.png"
+     }
+    }
    }
   ],
   "nightstand-tray": [
@@ -1343,30 +1403,30 @@
     "run_list_id": "RL-japandi-master-MB1-d-nightstand-vase",
     "step": "d-nightstand-vase",
     "sku": "CJYD276770801AZ",
-    "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
-    "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+    "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
+    "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.994,
+      "soft": 0.886,
+      "rough": 0.618,
       "ok": true
      },
      "shadow": {
-      "cut": 1,
-      "torn": 16,
-      "note": false,
+      "cut": 36,
+      "torn": 53,
+      "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 6821,
-    "alpha_255_px": 4067,
-    "shadow_px": 9870,
+    "alpha_px": 7644,
+    "alpha_255_px": 6298,
+    "shadow_px": 11314,
     "bbox_px": [
-     919,
-     713,
-     1000,
-     847
+     920,
+     714,
+     999,
+     843
     ],
     "registration": {
      "method": "sift-affine",
@@ -1389,7 +1449,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-nightstand-vase.json",
     "z": 60,
     "shadow_z": 59,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "cut again from the raw return: solid, the cloth no longer shows through",
+     "previous": {
+      "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png",
+      "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23.png"
+     }
+    }
    },
    {
     "slot": "nightstand-vase",
@@ -1860,30 +1929,30 @@
     "run_list_id": "RL-japandi-master-MB1-o2-pillowcases",
     "step": "o2-pillowcases",
     "sku": "12000048653852342",
-    "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
-    "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+    "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.505,
+      "soft": 0.867,
+      "rough": 0.35,
       "ok": true
      },
      "shadow": {
-      "cut": 0,
-      "torn": 0,
-      "note": false,
+      "cut": 59,
+      "torn": 11,
+      "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 86036,
-    "alpha_255_px": 73998,
-    "shadow_px": 0,
+    "alpha_px": 92398,
+    "alpha_255_px": 88501,
+    "shadow_px": 118742,
     "bbox_px": [
-     1079,
-     704,
-     1737,
-     945
+     1084,
+     709,
+     1693,
+     924
     ],
     "registration": {
      "method": "sift-affine",
@@ -1907,7 +1976,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "cut again from the raw return: two whole pillowcases, nothing of the default under them",
+     "previous": {
+      "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+      "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png"
+     }
+    }
    },
    {
     "slot": "pillowcases",
@@ -1917,30 +1995,30 @@
     "run_list_id": "RL-japandi-master-MB1-o3-pillowcases",
     "step": "o3-pillowcases",
     "sku": "CJYD223749801AZ",
-    "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
-    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+    "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.505,
+      "soft": 0.874,
+      "rough": 0.283,
       "ok": true
      },
      "shadow": {
-      "cut": 0,
-      "torn": 0,
-      "note": false,
+      "cut": 56,
+      "torn": 12,
+      "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 86036,
-    "alpha_255_px": 73998,
-    "shadow_px": 0,
+    "alpha_px": 94881,
+    "alpha_255_px": 91014,
+    "shadow_px": 121310,
     "bbox_px": [
-     1079,
+     1086,
      704,
-     1737,
-     945
+     1696,
+     924
     ],
     "registration": {
      "method": "sift-affine",
@@ -1964,7 +2042,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "cut again from the raw return: two whole pillowcases, nothing of the default under them",
+     "previous": {
+      "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+      "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png"
+     }
+    }
    }
   ],
   "bedding": [
@@ -1976,28 +2063,28 @@
     "run_list_id": "RL-japandi-master-MB1-d-bedding",
     "step": "d-bedding",
     "sku": "CJCS297741849WD",
-    "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
-    "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+    "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.618,
+      "soft": 0.921,
+      "rough": 0.503,
       "ok": true
      },
      "shadow": {
-      "cut": 131,
-      "torn": 40,
-      "note": true,
+      "cut": 28,
+      "torn": 43,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 412093,
-    "alpha_255_px": 384302,
-    "shadow_px": 93464,
+    "alpha_px": 403207,
+    "alpha_255_px": 380506,
+    "shadow_px": 57287,
     "bbox_px": [
      339,
-     740,
+     760,
      1735,
      1278
     ],
@@ -2022,7 +2109,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-bedding.json",
     "z": 100,
     "shadow_z": 99,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "the pillow bottoms, a button and the headboard shade that were baked above the top edge are taken off",
+     "previous": {
+      "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+      "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png"
+     }
+    }
    },
    {
     "slot": "bedding",
@@ -2032,25 +2128,25 @@
     "run_list_id": "RL-japandi-master-MB1-o2-bedding",
     "step": "o2-bedding",
     "sku": "CJYD2199788",
-    "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
-    "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
+    "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.793,
+      "soft": 0.91,
+      "rough": 0.668,
       "ok": true
      },
      "shadow": {
-      "cut": 170,
-      "torn": 23,
-      "note": true,
+      "cut": 24,
+      "torn": 16,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 246630,
-    "alpha_255_px": 218710,
-    "shadow_px": 136556,
+    "alpha_px": 233809,
+    "alpha_255_px": 212053,
+    "shadow_px": 98390,
     "bbox_px": [
      337,
      611,
@@ -2079,7 +2175,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "the pillow bottoms, a button and the headboard shade that were baked above the top edge are taken off",
+     "previous": {
+      "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
+      "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png"
+     }
+    }
    },
    {
     "slot": "bedding",
@@ -2089,30 +2194,30 @@
     "run_list_id": "RL-japandi-master-MB1-o3-bedding",
     "step": "o3-bedding",
     "sku": "CJCS2814375",
-    "layer": "layers/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
-    "shadow": "shadows/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+    "layer": "layers/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune--v2.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.531,
+      "soft": 0.896,
+      "rough": 0.299,
       "ok": true
      },
      "shadow": {
-      "cut": 0,
+      "cut": 134,
       "torn": 0,
-      "note": false,
+      "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 271695,
-    "alpha_255_px": 239737,
-    "shadow_px": 0,
+    "alpha_px": 393254,
+    "alpha_255_px": 382645,
+    "shadow_px": 436715,
     "bbox_px": [
-     338,
-     739,
-     1736,
-     1279
+     360,
+     854,
+     1692,
+     1323
     ],
     "registration": {
      "method": "sift-affine",
@@ -2136,7 +2241,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "cut again from the raw return: a whole hem, no slits; the tone nearer to the SKU photo (less yellow)",
+     "previous": {
+      "layer": "layers/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+      "shadow": "shadows/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune.png"
+     }
+    }
    }
   ],
   "cushions": [
@@ -2151,7 +2265,7 @@
     "step": "d-cushions",
     "sku": "12000048653852325",
     "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
-    "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+    "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -2168,7 +2282,7 @@
     },
     "alpha_px": 26887,
     "alpha_255_px": 23395,
-    "shadow_px": 15432,
+    "shadow_px": 11701,
     "bbox_px": [
      1223,
      742,
@@ -2196,7 +2310,15 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-cushions.json",
     "z": 110,
     "shadow_z": 109,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "the same cushion; a dark mark of its shadow file above it is gone",
+     "previous": {
+      "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png"
+     }
+    }
    },
    {
     "slot": "cushions",
@@ -2206,30 +2328,30 @@
     "run_list_id": "RL-japandi-master-MB1-o2-cushions",
     "step": "o2-cushions",
     "sku": "CJZT113551672TG",
-    "layer": "layers/MB1/cushions/cushions-cj-linen-look-charcoal.png",
-    "shadow": "shadows/MB1/cushions/cushions-cj-linen-look-charcoal.png",
+    "layer": "layers/MB1/cushions/cushions-cj-linen-look-charcoal--v2.png",
+    "shadow": "shadows/MB1/cushions/cushions-cj-linen-look-charcoal--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.838,
+      "soft": 0.857,
+      "rough": 0.382,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 6,
+      "torn": 23,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 43121,
-    "alpha_255_px": 37783,
-    "shadow_px": 14727,
+    "alpha_px": 32310,
+    "alpha_255_px": 29953,
+    "shadow_px": 42124,
     "bbox_px": [
      1226,
-     702,
-     1530,
-     897
+     703,
+     1469,
+     883
     ],
     "registration": {
      "method": "sift-affine",
@@ -2253,7 +2375,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "cut again from the raw return: only the cushion; its shade on the pillow in code, one soft tone",
+     "previous": {
+      "layer": "layers/MB1/cushions/cushions-cj-linen-look-charcoal.png",
+      "shadow": "shadows/MB1/cushions/cushions-cj-linen-look-charcoal.png"
+     }
+    }
    },
    {
     "slot": "cushions",
@@ -2265,30 +2396,30 @@
     "run_list_id": "RL-japandi-master-MB1-o3-cushions",
     "step": "o3-cushions",
     "sku": "CJZT218451539MN",
-    "layer": "layers/MB1/cushions/cushions-cj-washed-cotton-frayed.png",
-    "shadow": "shadows/MB1/cushions/cushions-cj-washed-cotton-frayed.png",
+    "layer": "layers/MB1/cushions/cushions-cj-washed-cotton-frayed--v2.png",
+    "shadow": "shadows/MB1/cushions/cushions-cj-washed-cotton-frayed--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.989,
+      "soft": 0.841,
+      "rough": 0.501,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 16,
+      "torn": 22,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 38025,
-    "alpha_255_px": 32673,
-    "shadow_px": 18013,
+    "alpha_px": 28656,
+    "alpha_255_px": 26421,
+    "shadow_px": 37643,
     "bbox_px": [
-     1249,
-     713,
-     1530,
-     897
+     1245,
+     716,
+     1466,
+     884
     ],
     "registration": {
      "method": "sift-affine",
@@ -2312,7 +2443,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "cut again from the raw return: only the cushion; its shade on the pillow in code, one soft tone",
+     "previous": {
+      "layer": "layers/MB1/cushions/cushions-cj-washed-cotton-frayed.png",
+      "shadow": "shadows/MB1/cushions/cushions-cj-washed-cotton-frayed.png"
+     }
+    }
    }
   ],
   "throw": [
@@ -2327,7 +2467,7 @@
     "step": "d-throw",
     "sku": "CJYD2786250",
     "layer": "layers/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png",
-    "shadow": "shadows/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png",
+    "shadow": "shadows/MB1/throw/bedspread-cj-six-layer-gauze-quilt--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -2335,16 +2475,16 @@
       "ok": true
      },
      "shadow": {
-      "cut": 53,
+      "cut": 9,
       "torn": 17,
-      "note": true,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
     "alpha_px": 181935,
     "alpha_255_px": 169004,
-    "shadow_px": 49826,
+    "shadow_px": 125648,
     "bbox_px": [
      384,
      896,
@@ -2372,7 +2512,15 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-throw.json",
     "z": 120,
     "shadow_z": 119,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "the same layer; the torn shadow marks beside it are gone",
+     "previous": {
+      "shadow": "shadows/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png"
+     }
+    }
    },
    {
     "slot": "throw",
@@ -2383,7 +2531,7 @@
     "step": "o2-throw",
     "sku": "CJYD308038203CX",
     "layer": "layers/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
-    "shadow": "shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
+    "shadow": "shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -2400,7 +2548,7 @@
     },
     "alpha_px": 316277,
     "alpha_255_px": 297197,
-    "shadow_px": 84337,
+    "shadow_px": 163623,
     "bbox_px": [
      265,
      887,
@@ -2429,7 +2577,15 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "the same layer; the torn shadow marks beside it are gone",
+     "previous": {
+      "shadow": "shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png"
+     }
+    }
    },
    {
     "slot": "throw",
@@ -2439,30 +2595,30 @@
     "run_list_id": "RL-japandi-master-MB1-o3-throw",
     "step": "o3-throw",
     "sku": "CJCS2355084",
-    "layer": "layers/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200.png",
-    "shadow": "shadows/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+    "layer": "layers/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200--v2.png",
+    "shadow": "shadows/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.998,
-      "rough": 0.724,
+      "soft": 0.992,
+      "rough": 0.314,
       "ok": true
      },
      "shadow": {
-      "cut": 17,
-      "torn": 15,
+      "cut": 0,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 189397,
-    "alpha_255_px": 164901,
-    "shadow_px": 104938,
+    "alpha_px": 187537,
+    "alpha_255_px": 177255,
+    "shadow_px": 239680,
     "bbox_px": [
-     368,
-     888,
-     1592,
-     1524
+     381,
+     890,
+     1509,
+     1311
     ],
     "registration": {
      "method": "sift-affine",
@@ -2486,7 +2642,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "cut again from the raw return: one solid blanket",
+     "previous": {
+      "layer": "layers/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+      "shadow": "shadows/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200.png"
+     }
+    }
    }
   ],
   "floor-lamp": [
@@ -2500,7 +2665,7 @@
     "sku": "12000040566517689",
     "layer": "layers/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
     "shadow": "shadows/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
-    "light": "light/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+    "light": "light/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -2545,7 +2710,15 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-master-MB1-d-floor-lamp.json",
     "z": 130,
     "shadow_z": 129,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 10",
+     "by": "scripts/render/fb150_fix10.py",
+     "what": "the same lamp; its glow below the shade drawn again, without the shape of the old planter",
+     "previous": {
+      "light": "light/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png"
+     }
+    }
    },
    {
     "slot": "floor-lamp",
@@ -2607,5 +2780,6 @@
    }
   ]
  },
- "missing": []
+ "missing": [],
+ "updated": "2026-12-29T16:13:35+00:00"
 }
