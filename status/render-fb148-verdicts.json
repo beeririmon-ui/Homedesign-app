@@ -17612,5 +17612,147 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-bath-B2-o4-shower-curtain.json"
    }
   ]
+ },
+ "FOR-QA-FB150-27": {
+  "note": "The code fixes of QA round 16, no new edits. Nordic girl: the right panel goes on to 0.69 m and lies BEHIND the pillows: the roman-blind slot of this frame moved from z 60 to z 5 (the default picture is unchanged, 0 px), burnt highlights gone. Its pillowcase layers (default and option 2) lost the scraps of the old window round them. Boho kitchen: the cloth under the table is drawn opening by opening, nothing on the chair. Modern-country bath B2 and boho bath B2: a whole rod in code with wall plates, a hook from each hole to a ring on it, the dark square on the floor gone. Boho bath B1 olive: calm right edge and corner. Boho bath B2 floor-planter: cut to leaves, stems and pot, nothing of the old curtain between the leaves; its floor shadow is in the shadow layer now. Charcoal is out of both japandi baths.\nLooked at with the other pillowcases, cushions and with the default curtain. Weak points: tassels under the boho kitchen table are small and faint; nordic right panel is still taken from the boho boy edit.\nNeighbour rows changed too (not in the list below): nordic-girl pillowcase default and o2-pillowcase, boho-bath B2 p-floor-planter.",
+  "date": "2026-12-29",
+  "by": "render-agent, wheels21",
+  "status": "waits on QA",
+  "rows": [
+   {
+    "room": "boho-kitchen",
+    "frame": "D1",
+    "step": "o4-curtains",
+    "slot": "curtains",
+    "product": "curtains-cj-diamond-lace-insert-150x300",
+    "sku": "CJYD241248732FU",
+    "option": {
+     "color": "diamond-plaid-stitching",
+     "size": "150x300"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D1/curtains/curtains-cj-diamond-lace-insert-150x300--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-kitchen/shadows/D1/curtains/curtains-cj-diamond-lace-insert-150x300--v2.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_curt.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-kitchen-D1-o4-curtains.json"
+   },
+   {
+    "room": "nordic-girl",
+    "frame": "K-girl",
+    "step": "o4-roman-blind",
+    "slot": "roman-blind",
+    "product": "curtains-cj-short-linen-sheer-pair-132x213-milk-tea",
+    "sku": "CJYD375151547UF",
+    "option": {
+     "color": "milk-tea",
+     "size": "132x213",
+     "set": "pair"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/shadows/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea--v2.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_curt.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-girl-K-girl-o4-roman-blind-t2.json"
+   },
+   {
+    "room": "modern-country-bath",
+    "frame": "B2",
+    "step": "o4-shower-curtain",
+    "slot": "shower-curtain",
+    "product": "shower-curtain-cj-waffle-120-bean-green-180x200",
+    "sku": "CJYD182728804DW",
+    "option": {
+     "color": "bean-green",
+     "size": "180x200"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-bath/shadows/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_curt.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-bath-B2-o4-shower-curtain.json"
+   },
+   {
+    "room": "boho-bath",
+    "frame": "B1",
+    "step": "o5-shower-curtain",
+    "slot": "shower-curtain",
+    "product": "shower-curtain-cj-waffle-120-bean-green-180x200",
+    "sku": "CJYD182728804DW",
+    "option": {
+     "color": "bean-green",
+     "size": "180x200"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B1/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-bath/shadows/B1/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_curt.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B1-o5-shower-curtain.json"
+   },
+   {
+    "room": "boho-bath",
+    "frame": "B2",
+    "step": "o4-shower-curtain",
+    "slot": "shower-curtain",
+    "product": "shower-curtain-cj-waffle-weave-180x200-butter",
+    "sku": "CJYD324660532FU",
+    "option": {
+     "color": "warm-yellow",
+     "size": "180x200",
+     "finish": "small-hole"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-weave-180x200-butter--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-bath/shadows/B2/shower-curtain/shower-curtain-cj-waffle-weave-180x200-butter--v2.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_curt.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B2-o4-shower-curtain.json"
+   },
+   {
+    "room": "boho-bath",
+    "frame": "B2",
+    "step": "o5-shower-curtain",
+    "slot": "shower-curtain",
+    "product": "shower-curtain-cj-waffle-120-bean-green-180x200",
+    "sku": "CJYD182728804DW",
+    "option": {
+     "color": "bean-green",
+     "size": "180x200"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-bath/shadows/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_curt.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-bath-B2-o5-shower-curtain.json"
+   }
+  ]
  }
 }

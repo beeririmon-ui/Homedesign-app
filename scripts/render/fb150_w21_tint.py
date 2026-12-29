@@ -33,10 +33,16 @@ def tint(q):
         w0 = cv2.GaussianBlur(w0, (0, 0), q.get('soft', .9))
         if q.get('src_below'):
             w0[q['src_below']:] *= L[q['src_below']:, :, 3].astype(np.float32) / 255
-        rm = room(n, [q['src']] if q.get('opt', True) else [], light=False)
+        rm = room(n, [q['src']] if q.get('opt', True) else [], skip=q.get('skip', []), light=False)
+        if q.get('heal'):      # a hole of the layer below that has no weave: the weave from beside it
+            for pl, dx, dy in q['heal']:
+                e = cv2.GaussianBlur(cv2.fillPoly(np.zeros((H, WD), np.float32), [np.int32(pl)], 1), (0, 0), 6)[..., None]
+                src = np.roll(rm, (-dy, -dx), (0, 1)).astype(np.float32)
+                rm = np.clip(rm * (1 - e) + src * e, 0, 255).astype(np.uint8)
         L = np.dstack([rm, (w0 * 255 + .5).astype(np.uint8)])
         S = np.where(cv2.dilate((w0 > .5).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0, 255, S).astype(np.uint8)
-        S[:] = 255
+        if not q.get('keepsh'):
+            S[:] = 255
         for dx, dy, bl, st, *cl in q.get('wall', []):      # a soft shadow of its own, clipped to a box
             e = cv2.GaussianBlur(cv2.warpAffine(w0, np.float32([[1, 0, dx], [0, 1, dy]]), (WD, H)), (0, 0), bl) * st
             if cl:
@@ -64,7 +70,10 @@ def tint(q):
         w = np.clip((cv2.GaussianBlur(lab[..., c], (0, 0), 1.2) - lo) / (hi_ - lo), 0, 1)
         a &= w > .8
     elif q.get('mask'):
-        w = cv2.GaussianBlur(cv2.fillPoly(np.zeros((H, WD), np.float32), [np.int32(p) for p in q['mask']], 1), (0, 0), 1.2)
+        w = cv2.GaussianBlur(cv2.dilate(cv2.fillPoly(np.zeros((H, WD), np.uint8), [np.int32(p) for p in q['mask']], 1), np.ones((q.get('grow', 5),) * 2, np.uint8)).astype(np.float32), (0, 0), 1.2)
+        if q.get('hue'):       # near the outline only px of the old cloth's hue: [channel, from, to]
+            c, lo, hi_ = q['hue']
+            w = w * np.clip((cv2.GaussianBlur(lab[..., c], (0, 0), 1) - lo) / (hi_ - lo), 0, 1)
         a &= w > .8
     else:
         w = None

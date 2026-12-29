@@ -25,19 +25,21 @@ for step in steps:
     r0, e = dict(R[0]), {}
     for a, fld in (('layer', 'layers'), ('shadow', 'shadows')):
         v = 2
-        while os.path.exists(os.path.join(out, f"{fld}/{fr}/{r0['slot']}/{r0['product']}--v{v}.png")):
+        while os.path.exists(os.path.join(out, f"{fld}/{fr}/{r0['slot']}/{r0['product'] or r0['slot']}--v{v}.png")):
             v += 1
-        e[a] = f"{fld}/{fr}/{r0['slot']}/{r0['product']}--v{v}.png"
+        e[a] = f"{fld}/{fr}/{r0['slot']}/{r0['product'] or r0['slot']}--v{v}.png"
         if not dry:
             os.makedirs(os.path.dirname(os.path.join(out, e[a])), exist_ok=True)
             shutil.copy(f'{d}/{a}.png', os.path.join(out, e[a]))
     L, S = cv2.imread(d + '/layer.png', -1), cv2.imread(d + '/shadow.png', -1)
     e.update(edge_gates=ED.gates(r0['slot'], L, S), alpha_px=int((L[..., 3] > 0).sum()), alpha_255_px=int((L[..., 3] == 255).sum()), shadow_px=int((S < 255).sum()), bbox_px=c['bbox_px'],
-             fix=dict(round='FB157 perspective, 2026-12-29', by='scripts/render/' + c['by'], how=c.get('solid') or c.get('place') or c.get('recolour'), what=what, previous=dict(layer=r0['layer'], shadow=r0['shadow'])))
+             fix=dict(round='FB157 and QA rounds, 2026-12-29', by='scripts/render/' + c['by'], how=c.get('solid') or c.get('place') or c.get('recolour'), what=what, previous=dict(layer=r0['layer'], shadow=r0['shadow'])))
+    if r0['slot'] == 'paper-towel-holder':
+        e['not_included'] = dict(item='paper roll', he='גליל הנייר לא כלול', note='drawn as filling, as in the supplier photos; the product page has to say it (coordinator, 2026-12-29)')
     for r in R:
         r.update(e)
         r.pop('manifest', None)
-    print(n, step, r0['product'][:50], e['layer'].split('--')[-1], 'edge', e['edge_gates'].get('ok'), len(R))
+    print(n, step, str(r0['product'])[:50], e['layer'].split('--')[-1], 'edge', e['edge_gates'].get('ok'), len(R))
 assert z0 == [(r['slot'], r['z']) for r in m['layers']]
 if not dry:
     json.dump(m, open(p + '.tmp', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)

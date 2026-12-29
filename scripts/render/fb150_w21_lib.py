@@ -18,10 +18,14 @@ SC = os.environ['HD_SCRATCH']
 ROOT = os.path.join(REPO, 'assets/renders/fb148-2026-12-25')
 H, WD = 1530, 2720
 _m, _i = {}, {}
+# the frames of the first houses: their options live in other manifests; the site's room file (read only) says which
+OLD = {'warm-modern-kitchen-D1': 'dining.warm-modern', 'warm-modern-boy-K-boy': 'boy.warm-modern', 'warm-modern-girl-K-girl': 'girl.warm-modern', 'warm-modern-bath-B1': 'bath-b1.warm-modern',
+       'warm-modern-bath-B2': 'bath.warm-modern', 'warm-modern-work-W0': 'work.warm-modern', 'warm-modern-master-MB0': 'master.warm-modern', 'warm-modern-master-MB1': 'master-mb1.warm-modern',
+       'warm-modern-living-M0-W': 'living-room-m0w.warm-modern', 'nordic-living-M0-N': 'living-room.nordic', 'japandi-living-M0-J': 'living-room.japandi', 'mediterranean-living-M0-MED': 'living-room.mediterranean'}
 
 
 def split(n):
-    for r in ('kitchen', 'master', 'bath', 'boy', 'girl', 'hall', 'work'):
+    for r in ('kitchen', 'master', 'bath', 'boy', 'girl', 'hall', 'work', 'living'):
         if f'-{r}-' in n:
             a, b = n.split(f'-{r}-')
             return a, r, b
@@ -33,7 +37,32 @@ def mpath(n):
     return f'{ROOT}/{s}-{r}/manifest-wheels-fb148-{f}.json'
 
 
+def old(n):
+    t = json.load(open(f'{REPO}/site/tools/tour/{OLD[n]}.json', encoding='utf-8'))
+    d, fr = os.path.join(REPO, t['layers']), t.get('frame_id') or t['camera']
+    M = json.load(open(os.path.join(d, t['manifest']), encoding='utf-8'))
+    ok = lambda p: next((q for q in (os.path.join(d, p), os.path.join(d, os.path.dirname(t['manifest']), p), os.path.join(REPO, p), os.path.join(d, 'layers', p)) if p and os.path.exists(q)), None)  # noqa: E731
+    m = dict(plate=os.path.relpath(ok(t['plate']), REPO), layers=[], wheels={}, dir=os.path.join(d, os.path.dirname(t['manifest'])), old=True, tour=t, steps={}, root=d, truth=ok(t['truth']))
+    for r in M['layers']:
+        if r.get('frame', fr) != fr or r.get('default') is False:
+            continue
+        q = dict(slot=r['slot'], product=r.get('product'), z=r['z'] + .001 * len(m['layers']), z0=r['z'], shadow_z=r.get('shadow_z'), _k='pub-' + r['slot'])
+        q['_k'] += '' if q['_k'] not in m['steps'] else f"~{len(m['layers'])}"
+        for a in ('layer', 'shadow'):
+            q[a] = ok(r.get(a) or '')
+        q['rel'] = {a: r.get(a) for a in ('layer', 'shadow')}
+        m['layers'].append(q)
+        m['steps'][q['_k']] = q
+    li = M.get('light') or []
+    m['lights'] = [ok(x['file']) for x in (li if isinstance(li, list) else [li]) if x.get('frame', fr) == fr and ok(x.get('file') or '')]
+    return m
+
+
 def man(n):
+    if n in OLD:
+        if n not in _m:
+            _m[n] = old(n)
+        return _m[n]
     if n not in _m:
         m = json.load(open(mpath(n), encoding='utf-8'))
         m['dir'] = os.path.dirname(mpath(n))
@@ -47,6 +76,10 @@ def man(n):
                 r.setdefault('slot', sl)
                 st.setdefault(r['_k'], r)
         m['steps'] = st
+        if n == 'nordic-girl-K-girl':          # QA round 16: the window dressing lies under the bed and its pillows
+            for r in m['layers']:
+                if r['slot'] == 'roman-blind':
+                    r['z'], r['shadow_z'] = 5, 4
         _m[n] = m
     return _m[n]
 
@@ -67,6 +100,9 @@ def img(n, s, k='layer'):
     p = f'{SC}/fb148/{n}/{s}/{k}.png'
     m = man(n)
     r = m['steps'].get(s)
+    mine = f'{SC}/fb148/{n}/{s}/cut.json'
+    if os.path.exists(mine) and '"by": "fb150_w21' in open(mine).read():
+        r = None          # my own step: the newest cut in scratch, not the published one
     q = rfile(m, r, k) if r else (p if os.path.exists(p) else None)
     if q is None:
         return None
@@ -120,6 +156,8 @@ def room(n, swap=(), skip=(), upto=None, light=True):
         g = img(n, s, 'light') if light else None
         if g is not None:
             G.append(g)
+    if light and man(n).get('old'):
+        G += [cv2.imread(p) for p in man(n)['lights']]
     for g in G:
         g = np.float32(g if g.ndim == 3 else g[..., None]) / 255 * (1 - A)[..., None]
         im = np.clip(255 - (255 - im.astype(np.float32)) * (1 - g) + .5, 0, 255).astype(np.uint8)

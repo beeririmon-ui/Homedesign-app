@@ -6,6 +6,7 @@ import numpy as np
 
 F_ = 1813.0
 SS = 5
+DENS = 1.0        # more points for pieces larger than about 100 px
 
 
 class Shelf:
@@ -38,23 +39,30 @@ def lab2lin(L):
 
 
 def smooth(P, n=60):
+    """a rounded line through the profile points: centripetal Catmull-Rom, sharp only where points are close together"""
     P = np.float64(P)
-    t = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
-    q = np.linspace(0, t[-1], n * 4)
-    o = np.stack([np.interp(q, t, P[:, i]) for i in (0, 1)], 1)
-    k = np.array([1, 2, 3, 2, 1]) / 9
-    for _ in range(2):
-        o[2:-2] = np.stack([np.convolve(o[:, i], k, 'valid') for i in (0, 1)], 1)
+    P = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]])
+    o = []
+    for i in range(1, len(P) - 2):
+        p = P[i - 1:i + 3]
+        t = np.r_[0, np.cumsum(np.maximum(np.hypot(*np.diff(p, axis=0).T), 1e-6) ** .5)]
+        q = np.linspace(t[1], t[2], max(4, n * 4 // (len(P) - 3)), endpoint=False)[:, None]
+        L = lambda a_, b_, ta, tb: (tb - q) / (tb - ta) * a_ + (q - ta) / (tb - ta) * b_  # noqa: E731
+        A1, A2, A3 = L(p[0], p[1], t[0], t[1]), L(p[1], p[2], t[1], t[2]), L(p[2], p[3], t[2], t[3])
+        o.append(L(L(A1, A2, t[0], t[2]), L(A2, A3, t[1], t[3]), t[1], t[2]))
+    o = np.vstack(o + [P[-2:-1]])
+    o[:, 0] = np.maximum(o[:, 0], 0)
     return o
 
 
 def revolve(P, paint, wave=0, phase=0, seed=0, na=2600, nt=520):
     """points, normals, colours. paint(r, z, a, s, rng) -> linear BGR"""
+    na, nt = int(na * DENS), int(nt * DENS)
     Q = smooth(P)
-    t = np.linspace(0, len(Q) - 1.001, nt)
-    i = t.astype(int)
-    f = (t - i)[:, None]
-    C = Q[i] * (1 - f) + Q[i + 1] * f
+    k = np.arange(len(Q), dtype=float)
+    ds = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T) + 1e-7)]
+    t = np.interp(np.linspace(0, ds[-1], nt), ds, k)            # even steps along the wall, else long walls get holes
+    C = np.stack([np.interp(t, k, Q[:, 0]), np.interp(t, k, Q[:, 1])], 1)
     T = np.gradient(C, axis=0)
     T /= np.linalg.norm(T, axis=1, keepdims=True) + 1e-9
     a = np.linspace(0, 2 * np.pi, na, endpoint=False)
@@ -72,10 +80,10 @@ def revolve(P, paint, wave=0, phase=0, seed=0, na=2600, nt=520):
 
 def tube(C, rad, paint, nb=(1.0, 1.0)):
     """a handle: centre line C [[x, z], ..] in the plane of the axis and the direction +x, radii rad * nb (in the plane, across)"""
-    Q = smooth(C, 50)
+    Q = smooth(C, int(50 * DENS ** 2))
     T = np.gradient(Q, axis=0)
     T /= np.linalg.norm(T, axis=1, keepdims=True) + 1e-9
-    b = np.linspace(0, 2 * np.pi, 160, endpoint=False)
+    b = np.linspace(0, 2 * np.pi, int(160 * DENS), endpoint=False)
     B, I = np.meshgrid(b, np.arange(len(Q)))
     n = np.stack([T[:, 1], -T[:, 0]], 1)
     q = Q[I]
@@ -85,7 +93,7 @@ def tube(C, rad, paint, nb=(1.0, 1.0)):
     return P, N, paint(P)
 
 
-def draw(pieces, shelf, W=2720, H=1530, light=(-.62, .5, -.6), amb=.42, key=.62, gloss=.22, gain=1.0, soft=1.0, floor_dark=.45, shade=.5):
+def draw(pieces, shelf, W=2720, H=1530, light=(-.62, .5, -.6), amb=.42, key=.62, gloss=.22, gain=1.0, soft=1.0, floor_dark=.45, shade=.5, fill=.30, warm=(1, 1, 1), spec=(1, 1, 1)):
     """pieces: [(points, normals, colours, position in 3D (foot), turn angle)] -> BGRA of the frame, without the part the shelf hides"""
     lt = np.array(light) / np.linalg.norm(light)
     ax, inn, up = shelf.along, shelf.inward, np.array([0, 1.0, 0])
@@ -109,7 +117,9 @@ def draw(pieces, shelf, W=2720, H=1530, light=(-.62, .5, -.6), amb=.42, key=.62,
     sp = np.clip((N * hv).sum(1), 0, 1) ** 38 * gloss
     # darker close to the board and under a rim that looks down
     ao = np.clip(floor_dark + hz / .035, floor_dark, 1)
-    E = (amb * (.55 + .45 * sky) + key * d)[:, None] * ao[:, None] * C + sp[:, None]
+    fr = np.clip(1 - (N * view).sum(1), 0, 1) ** 3                       # the room mirrored in the glaze: a wide soft window on the left, a thin sheen at the rim of the body
+    win = np.exp(-((N @ np.cross(up, lt) - .10) / .13) ** 2) * np.clip(N[:, 1] + .75, 0, 1) * gloss * .9
+    E = (amb * ((fill * np.clip(1.35 - sky, 0, 1))[:, None] * np.float64(warm) + (.85 * sky + fill * (1 - np.clip(1.35 - sky, 0, 1)))[:, None]) + (key * d)[:, None]) * ao[:, None] * C + (sp + win + fr * gloss * .25)[:, None] * np.float64(spec) * ao[:, None]
     o = np.argsort(-G[:, 2])
     idx = iv[o] * w + iu[o]
     img, al = np.zeros((h * w, 3), np.float32), np.zeros(h * w, np.float32)

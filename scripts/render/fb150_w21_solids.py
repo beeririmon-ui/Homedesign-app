@@ -61,7 +61,7 @@ def brushed(R, Z, A, s, g):
     t = np.clip((np.sin(R * 470 + A + .9 * n) - .05 + .35 * n) * 1.1, 0, .8)[..., None]
     lip = np.clip(1.5 - np.abs(Z - .0515) / .0012, 0, 1)[..., None]
     C = lab2lin([86, 2, 8]) * (1 - t) + lab2lin([62, 11, 25]) * t
-    return C * (1 - lip) + lab2lin([44, 15, 24]) * lip
+    return C * (1 - lip) + lab2lin([82, 4, 11]) * lip
 
 
 def ivory21(i):
@@ -73,7 +73,7 @@ def handle19(i):
     P = [[0, .004], [.080, .004], [.083, 0], [.0865, 0], [.089, .004], [.0945, .020], [.0970, .0485], [.0972, .0495], [.0955, .05], [.0935, .049], [.091, .02], [.08, .007], [0, .006]]
     q = [(*revolve(P, glaze([78, -1, 7], [48, 8, 16], .0010, var=.35, speck=.030, bands=[(0, .0065, [55, 5, 12])]), wave=.0004, seed=i), 0.)]
     for s in (0, np.pi):
-        C = spline([[.0955, .024], [.105, .032], [.114, .048], [.1155, .064], [.108, .075], [.098, .071], [.0945, .056], [.0955, .044]], False, 12)
+        C = spline([[.088, .021], [.0965, .025], [.105, .032], [.114, .048], [.1155, .064], [.108, .075], [.098, .071], [.0935, .058], [.088, .046]], False, 12)
         a = tube(C, .0042, lambda p: lab2lin([22, 7, 10]) * (1 + .45 * np.sin(p[:, 0] * 1500 + p[:, 2] * 1500))[:, None], (1, 1))
         q.append((*a, s + .12))
     return q
@@ -186,6 +186,29 @@ def arc(cx, cz, r, a0, a1, n=24):
     return [[cx + r * np.cos(q), cz + r * np.sin(q)] for q in t]
 
 
+def roll(z0, d, h=.225):
+    """a plain white paper roll, filling as in the supplier photos (not sold)"""
+    r = d / 2
+    P = [[.021, 0], [r - .0015, 0], [r - .0004, .0004], [r, .002], [r, .02], [r, h / 2], [r, h - .02], [r, h - .002], [r - .0004, h - .0004], [r - .0015, h], [.021, h]]
+
+    def g(R, Z, A, s, q):
+        e = noise(q, R.shape, 60, 90, 1.) + .8 * np.sin(A * 5 + 1)
+        c = lab2lin([85, .6, 5]) * ((1 - .022 * e) * (1 - .42 * (1 - np.abs(np.sin(A))) ** 1.4))[..., None]
+        ln = np.clip(1.4 - np.abs(((A - 4.95 + np.pi) % (2 * np.pi)) - np.pi) * r / .0009, 0, 1)      # the loose end of the paper
+        return c * (1 - .16 * ln)[..., None]
+    p, n, c = revolve(P, g, seed=3, nt=1500)
+    return p + [0, 0, z0], n, c, 0.
+
+
+def rod(i):
+    """bamboo rod 28.5 cm on a round base 11.5 cm"""
+    a, b = [58, 11, 29], [76, 6, 27]
+    g, q = wood(a, b, 90, 4, False), wood([62, 10, 28], [75, 7, 28], 150, 6)
+    D = revolve([[0, 0], [.054, 0], [.0565, .001], [.0575, .003], [.0575, .012], [.0565, .0142], [.054, .015], [0, .015]], lambda R, Z, A, s, r: g((R * np.cos(A)).ravel(), (R * np.sin(A)).ravel()).reshape(*R.shape, 3))
+    T = revolve([[.0095, .013], [.0100, .0145], [.0100, .03], [.0100, .15], [.0100, .27], [.0100, .283], [.0095, .2848], [0, .285]], lambda R, Z, A, s, r: q((R * np.sin(A)).ravel(), Z.ravel()).reshape(*R.shape, 3), nt=1300)
+    return [(*D, 0.), (*T, 0.), roll(.0155, .105, .215)]
+
+
 def towel(base, post):
     def f(i):
         P = [[0, 0], [.060, 0], [.0635, .001], [.065, .004], [.065, .015], [.0635, .0185], [.060, .020], [0, .020]]
@@ -194,7 +217,7 @@ def towel(base, post):
         w = .0175
         out = [[-w, .018], [w, .018]] + arc(0, .31 - w, w, 0, 180)
         hole = arc(0, .283, .0078, 0, 180) + arc(0, .085, .0078, 180, 360)
-        return [(*D, 0.), (*slab(out, [hole], .020, wood(*post, 160, 2)), .10)]
+        return [(*D, 0.), (*slab(out, [hole], .020, wood(*post, 160, 2)), .10), roll(.0205, .11)]
     return f
 
 
@@ -230,10 +253,54 @@ def swan(i):
     return [(*revolve(P, g, seed=i, na=4200), 0.), (*tube(h, .0026, flat([33, 7, 18]), (1.1, 1.3)), .15)]
 
 
-KIND = {'belly': belly, 'kiln23': kiln23, 'ivory21': ivory21, 'handle19': handle19, 'rattan25': rattan25, 'lowpillar': lowpillar,
+def paulownia(i):
+    P = [[0, .004], [.048, .003], [.051, 0], [.053, .001], [.0535, .012], [.051, .017], [.050, .024], [.052, .027], [.051, .030], [.062, .036], [.090, .054], [.108, .073], [.1148, .086], [.115, .089], [.1135, .09], [.111, .089], [.09, .06], [0, .034]]
+    return [(*revolve(P, glaze([14, 1, 3], None, var=2.), seed=i), 0.)]
+
+
+def hiba(i):
+    P = [[0, .003], [.045, .002], [.050, 0], [.062, .005], [.080, .020], [.0885, .036], [.0895, .048], [.085, .060], [.078, .068], [.0755, .070], [.073, .069], [.072, .062], [.0715, .058], [0, .058]]
+
+    def g(R, Z, A, s, r):
+        c = glaze([76, 4, 17], None, var=.8)(R, Z, A, s, r)
+        return np.where(((s > .6) & (np.abs(Z - .058) < .0015) & (R < .071))[..., None], lab2lin([92, 0, 6]), c)
+    return [(*revolve(P, g, seed=i), 0.)]
+
+
+TAPER = [[415, 0], [419, 38], [417, 39.6], [412, 39.8], [408, 37], [405, 31], [402, 28], [400, 21], [397, 18.5], [393, 15], [386, 9.5], [381, 8], [376, 6], [369, 10], [363, 13], [355, 12], [349, 6], [344, 10], [341, 10], [336, 6], [330, 6.5], [322, 11], [314, 11], [305, 9],
+         [297, 6], [292, 10.4], [288, 10], [284, 5], [280, 9.5], [276, 9], [272, 5], [268, 10.4], [264, 10], [261, 5], [258, 9.4], [254, 9], [251, 5], [248.6, 13], [247.4, 28], [246, 28.6], [245, 28], [243.6, 12], [241, 9.6], [231, 9.6], [226, 10], [223.6, 10.6], [223, 10], [223, 8], [226, 7], [240, 7], [241, 0]]
+
+
+def taper(i):
+    P = [[r / 735, max(0, (419 - y) / 735)] for y, r in TAPER]
+    return [(*revolve(P, glaze([15, 0, 0], None, var=1.4), seed=i, nt=1100), 0.)]
+
+
+def chamber(i):
+    P = [[0, .004], [.036, .003], [.040, 0], [.043, 0], [.049, .006], [.0525, .016], [.053, .0175], [.0515, .018], [.049, .016], [.044, .007], [.030, .005], [.0125, .006], [.0115, .010], [.0112, .034], [.0108, .0355], [.0092, .0355], [.009, .030], [0, .028]]
+    c = spline([[.0535, .018], [.0535, .027], [.060, .034], [.068, .032], [.072, .025], [.068, .018], [.060, .0155], [.053, .0145]], False, 14)
+    return [(*revolve(P, glaze([66, 9, 29], None, var=.7, speck=.012), seed=i), 0.), (*tube(c, .0033, flat([64, 9, 29]), (1, 1.1)), np.pi if i == 0 else 0.)]
+
+
+def dish(d, h, out, ins, lip, speck=0, lipw=.0016):
+    """small round dish: colour outside, inside, raw rim"""
+    def f(i):
+        k, m = d / .085, h / .025
+        P = [[x * k, y * m] for x, y in [[0, .003], [.022, .002], [.024, 0], [.026, 0], [.033, .006], [.0405, .018], [.0425, .0245], [.042, .025], [.0405, .0245], [.036, .014], [.026, .006], [0, .005]]]
+
+        def g(R, Z, A, s, r):
+            c = np.where((s < .52)[..., None], glaze(out, None, var=.8, speck=speck)(R, Z, A, s, r), glaze(ins, None, var=.8, speck=speck)(R, Z, A, s, r))
+            w = np.clip(1.5 - np.abs(Z - h) / lipw, 0, 1)[..., None]
+            return c * (1 - w) + lab2lin(lip) * w
+        return [(*revolve(P, g, seed=i), 0.)]
+    return f
+
+
+KIND = {'dish-amber': dish(.085, .025, [46, 17, 42], [48, 18, 48], [72, 10, 26]), 'dish-cream': dish(.085, .025, [70, 5, 24], [74, 4, 22], [58, 10, 28]), 'dish-speck': dish(.09, .028, [55, -1, 5], [62, -1, 5], [66, 16, 34], .02, .0026),
+        'chamber': chamber, 'taper': taper, 'paulownia': paulownia, 'hiba': hiba, 'belly': belly, 'kiln23': kiln23, 'ivory21': ivory21, 'handle19': handle19, 'rattan25': rattan25, 'lowpillar': lowpillar,
         'footcup-beige': footcup([80, 6, 17]), 'footcup-black': footcup([27, 0, -1]), 'ribcup-white': ribcup([84, -1, 5]),
-        'towel-red': towel(([12, 16, 14], [31, 23, 22]), ([18, 19, 18], [37, 24, 25])), 'towel-oak': towel(([22, 13, 19], [54, 14, 30]), ([36, 13, 26], [58, 13, 31])), 'boards3': boards, 'swan': swan}
-GLOSS = {'rattan25': .0, 'belly': .05, 'kiln23': .14, 'ivory21': .10, 'lowpillar': .0, 'footcup-beige': .02, 'footcup-black': .03, 'ribcup-white': .03, 'towel-red': .05, 'towel-oak': .03, 'boards3': .02, 'swan': .42}
+        'towel-red': towel(([12, 16, 14], [31, 23, 22]), ([18, 19, 18], [37, 24, 25])), 'towel-oak': towel(([22, 13, 19], [54, 14, 30]), ([36, 13, 26], [58, 13, 31])), 'rod': rod, 'boards3': boards, 'swan': swan}
+GLOSS = {'taper': .07, 'paulownia': .0, 'rattan25': .0, 'belly': .05, 'kiln23': .14, 'ivory21': .10, 'lowpillar': .0, 'footcup-beige': .02, 'footcup-black': .03, 'ribcup-white': .03, 'towel-red': .05, 'towel-oak': .03, 'boards3': .02, 'swan': .42}
 SPEC = {'swan': (.36, .66, .95)}
 M1, M2, B1, B2 = 'mediterranean-kitchen-D1', 'mediterranean-kitchen-D2', 'boho-kitchen-D1', 'boho-kitchen-D2'
 HOR = {M1: 666, M2: 756, B1: 661, B2: 663}
@@ -251,6 +318,12 @@ ROWS = [
     (M2, 'd-paper-towel-holder', 'towel-oak', [(1511, 842, 443, 0)], dict(wall=[-16, 6, 6, .22])), (M2, 'o2-paper-towel-holder', 'towel-red', [(1511, 842, 443, 0)], dict(wall=[-16, 6, 6, .22])),
     (BM0, 'd-candle-holders', 'swan', [(1986, 983, 775, 0), (2110, 984, 775, 0)], dict(cast=.25)), (BM1, 'd-candle-holders', 'swan', [(1844, 910, 690, 0), (1941, 914, 690, 0)], {}),
     (CM0, 'o2-candle-holders', 'swan', [(1946, 999, 765, 0), (2044, 1001, 765, 0)], {}), (CM1, 'o2-candle-holders', 'swan', [(1763, 919, 600, 0), (1836, 928, 600, 0)], {}),
+    ('mediterranean-master-MB0', 'o3-candle-holders', 'chamber', [(2003, 1000, 600), (2126, 1001, 600)], dict(hor=688)), ('mediterranean-master-MB1', 'o3-candle-holders', 'chamber', [(1823, 921, 690), (1911, 927, 690)], dict(hor=654)),
+    ('mediterranean-master-MB0', 'o2-trinket-dish', 'dish-amber', [(738, 985, 733)], dict(hor=688)), ('mediterranean-master-MB0', 'o3-trinket-dish', 'dish-speck', [(735, 985, 733)], dict(hor=688)),
+    ('mediterranean-master-MB1', 'o2-trinket-dish', 'dish-amber', [(1021, 836, 650)], dict(hor=654)), ('mediterranean-master-MB1', 'o3-trinket-dish', 'dish-speck', [(1021, 836, 650)], dict(hor=654)),
+    ('japandi-master-MB1', 'o3-trinket-dish', 'dish-cream', [(1012, 838, 612)], dict(hor=646, lt=dict(amb=.36, key=.5))),
+    (B1, 'd-paper-towel-holder', 'rod', [(2665, 769, 440, 0)], dict(wall=[12, 5, 6, .3])), (B1, 'o2-paper-towel-holder', 'towel-oak', [(2665, 769, 440, 0)], dict(wall=[12, 5, 6, .3])),
+    (B2, 'd-paper-towel-holder', 'rod', [(1672, 756, 470, 0)], dict(wall=[-12, 5, 6, .3])), (B2, 'o2-paper-towel-holder', 'towel-oak', [(1672, 756, 470, 0)], dict(wall=[-12, 5, 6, .3])),
     (B1, 'd-candle-holders', 'swan', [(557, 920, 740, 0), (703, 905, 700, 0)], dict(edge=None)), (B2, 'o2-cutting-boards', 'boards3', [(572, 756, 455, 0)], dict(wall=[5, 4, 4, .4])), (B1, 'o2-cutting-boards', 'boards3', [(1486, 742, 455, 0)], dict(wall=[7, 4, 4, .4])),
 ]
 

@@ -11,7 +11,7 @@ TURN = {
  'belly-basket': dict(cx=.505, prof=[[.36, .21], [.56, .272], [.775, .195]], rs=[.20, .18]),
  'jute-basket': dict(cx=.46, prof=[[.30, .242], [.785, .228]], rs=[.23, .22]),
  'rope-white': dict(cx=.50, prof=[[.295, .236], [.77, .20]], rs=[.38, .36]),
- 'fern-pots': dict(cx=.703, prof=[[.353, .171], [.56, .16], [.665, .105]], rs=[.24, .22]),
+ 'fern-pots': dict(cx=.703, prof=[[.353, .171], [.56, .16], [.665, .105]], rs=[.24, .22], **{'from': -.3}),
  'shell-cup': dict(cx=.50, prof=[[.273, .195], [.60, .18], [.69, .11], [.75, .165]], rs=[.20, .35]),
  'sand-pump': dict(cx=.482, prof=[[.445, .125], [.775, .125]], rs=[.13, .30], shut=1),
  'travertine-pump': dict(cx=.387, prof=[[.355, .13], [.82, .125]], rs=[.20, .30], shut=1),
@@ -30,7 +30,7 @@ TURN = {
 
 def turn(im, name, yf, hor):
     """im: BGRA of the whole still, 1024 px wide; yf(y px in the still) -> y in the frame"""
-    t = TURN[name]
+    t = TURN[name] if isinstance(name, str) else name
     im = im.astype(np.float32)
     h, w = im.shape[:2]
     P = np.float32(t['prof']) * 1024
@@ -38,11 +38,11 @@ def turn(im, name, yf, hor):
     hs = np.linspace(P[0, 0], P[-1, 0], 160).astype(np.float32)
     ws = np.interp(hs, P[:, 0], P[:, 1])
     k = (hs - hs[0]) / (hs[-1] - hs[0])
-    rs = t['rs'][0] * (1 - k) + t['rs'][1] * k
+    rs = t['rs'][0] * (1 - k) + t['rs'][1] * k if len(t['rs']) == 2 else np.interp(hs, P[:, 0], t['rs'])
     if not t.get('lamp'):      # what sticks out of the turned body low down is the backdrop, not the product
         yy_ = np.arange(h, dtype=np.float32)
         lim = np.interp(yy_, hs, ws) * .985
-        low = (yy_ > hs[0] + .25 * (hs[-1] - hs[0]))[:, None]
+        low = (yy_ > hs[0] + t.get('from', .25) * (hs[-1] - hs[0]))[:, None]
         el = yy_[:, None] > hs[-1] + ws[-1] * rs[-1] * np.sqrt(np.clip(1 - ((np.arange(w)[None] - cx) / ws[-1]) ** 2, 0, 1)) - 1
         out = low & ((np.abs(np.arange(w)[None] - cx) > lim[:, None]) | el)
         if not t.get('mouth'):
@@ -88,8 +88,58 @@ def turn(im, name, yf, hor):
         e = cv2.GaussianBlur(cv2.resize(e, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32), (0, 0), 1)[..., None] / 255
         gx = np.exp(-((np.arange(w) - cx) / (ws[-1] * .6)) ** 2)[None, :, None]
         glow = np.array([120, 175, 214], np.float32) * (1 - gx) + np.array([196, 232, 250], np.float32) * gx
-        a = o[..., 3:] / 255
+        if t.get('inner'):       # the far wall of the shade: the weave again, mirrored at the rim, a little darker, with the rim line
+            yi = np.repeat(yy[:, None], w, 1)
+            c = np.sqrt(np.clip(1 - ((np.arange(w) - cx) / ws[-1]) ** 2, 0, 1))
+            f, g = hs[-1] - b * c, hs[-1] + b * c
+            u = np.clip((yi - f) / np.maximum(g - f, 1), 0, 1)
+            m2 = (hs[-1] + ws[-1] * rs[-1] * c) - 6 - (1 - u) * ws[-1] * .42
+            glow = cv2.remap(pm, mx, m2.astype(np.float32), cv2.INTER_CUBIC)
+            low_, md = glow[..., 3:] < 200, np.median(pm[pm[..., 3] > 250][:, :3], 0)
+            glow = np.where(low_, np.append(md, 255), glow)
+            glow = cv2.GaussianBlur(np.clip(glow[..., :3] / np.maximum(glow[..., 3:], 1) * 255, 0, 255), (0, 0), 1.2) * (.80 + .16 * gx) * np.where(u > .90, .72, 1)[..., None]
+            e = np.clip(np.minimum(yi - f + 30, g - yi), 0, 1)[..., None] * (c > .02)[None, :, None]
+        a = o[..., 3:].clip(0, 255) / 255
         e = e * (1 - a)
         o = np.dstack([o[..., :3] + glow * e, (a + e)[..., 0] * 255])
     a = np.clip(o[..., 3:], 0, 255)
     return np.dstack([np.clip(o[..., :3] / np.maximum(a, 1) * 255, 0, 255), a]).astype(np.uint8)
+
+
+def turn_layer(L, pieces, hor, Z=4):
+    """the same for a finished layer of the frame (BGRA). pieces: [{box: [x0, y0, x1, y1], prof: [[y of the ends of the ring, half width], ..] in px of the frame, cx, rs, ..options}, ..]"""
+    o = np.zeros(L.shape, np.float32)
+    for q in pieces:
+        x0, y0, x1, y1 = q['box']
+        p = L[y0:y1, x0:x1].astype(np.float32)
+        p[..., :3] *= p[..., 3:] / 255
+        b = cv2.resize(p, None, fx=Z, fy=Z, interpolation=cv2.INTER_CUBIC).clip(0, 255)
+        b[..., :3] = np.clip(b[..., :3] / np.maximum(b[..., 3:], 1) * 255, 0, 255)
+        f = Z / 1024
+        t = dict(q, cx=(q['cx'] - x0) * f, prof=[[(y - y0) * f, w * f] for y, w in q['prof']], **{'from': q.get('from', 9)})
+        if q.get('mouth'):
+            t['mouth'] = [[(x - x0) * f, (y - y0) * f] for x, y in q['mouth']]
+        global F_PX
+        k, F_PX = F_PX, F_PX * Z          # px of the big picture per unit of slope
+        r = turn(b, t, lambda v: (v / Z + y0) * Z, hor * Z).astype(np.float32)
+        F_PX = k
+        if q.get('trim'):          # only the body itself: every ring of it as it is seen now
+            m = np.zeros(r.shape[:2], np.uint8)
+            P = np.float64(t['prof']) * 1024
+            for y in np.linspace(P[0, 0], P[-1, 0], 240):
+                w = np.interp(y, P[:, 0], P[:, 1])
+                e = (y / Z + y0 - hor) / 1813.0
+                cv2.ellipse(m, (int(t['cx'] * 1024 * 8), int(y * 8)), (int(w * 8), max(8, int(abs(w * e) * 8))), 0, 0, 360, 255, -1, cv2.LINE_8, 3)
+            r[..., 3] *= cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 1.4)
+        r[..., :3] *= r[..., 3:] / 255
+        r = cv2.resize(r, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+        if q.get('dy'):
+            r = cv2.warpAffine(r, np.float32([[1, 0, 0], [0, 1, q['dy']]]), (x1 - x0, y1 - y0))
+        if q.get('edge'):
+            ex0, ey0, ex1, ey1 = q['edge']
+            yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+            r *= np.clip(ey0 + (xx - ex0) * (ey1 - ey0) / (ex1 - ex0) - yy + .5, 0, 1)[..., None]
+        s = o[y0:y1, x0:x1]
+        o[y0:y1, x0:x1] = r + s * (1 - r[..., 3:] / 255)
+    a = o[..., 3:].clip(0, 255)
+    return np.dstack([np.clip(o[..., :3] / np.maximum(a, 1) * 255, 0, 255), a])

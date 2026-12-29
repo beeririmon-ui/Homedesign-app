@@ -11,10 +11,20 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fb150_w21_lib import ED, H, SC, WD  # noqa: E402
+from fb150_w21_turn import TURN, turn  # noqa: E402
 
 
-def mat(name):
+def mat(name, q=None):
     i = cv2.imread(f'{SC}/mat/{name}.png', -1)
+    if q and name in TURN and q.get('turn', True) and not q.get('quad') and q['mode'] in ('stand', 'hang', 'wall'):
+        hor = q.get('hor', 680 if 'K-' in q['n'] else 700)
+        for _ in range(2 if q['mode'] == 'stand' else 1):
+            ys, xs = np.nonzero(i[..., 3] > 127)
+            r = q['w'] / np.ptp(xs) / q.get('kx', 1) if q.get('w') else q['h'] / np.ptp(ys) / q.get('ky', 1)
+            y0 = q['at'][0][1]
+            ref = ys.max() if q['mode'] == 'stand' else ys.min() if q['mode'] == 'hang' else (ys.min() + ys.max()) / 2
+            j = turn(cv2.imread(f'{SC}/mat/{name}.png', -1), name, lambda v: y0 + (v - ref) * r, hor)
+            i = j
     ys, xs = np.nonzero(i[..., 3] > 127)
     p = 6
     i = i[max(ys.min() - p, 0):ys.max() + p, max(xs.min() - p, 0):xs.max() + p]
@@ -23,6 +33,12 @@ def mat(name):
 
 def tone(i, q):
     lab = cv2.cvtColor(i[..., :3].astype(np.float32) / 255, cv2.COLOR_BGR2LAB)
+    if q.get('split'):       # px darker than this (a black pump, a print) keep their own colour
+        w = np.clip((cv2.GaussianBlur(lab[..., 0], (0, 0), 1) - q['split']) / 12, 0, 1)[..., None]
+        z = dict(q, split=0)
+        md = i.copy()
+        md[..., 3] = np.where(w[..., 0] > .9, i[..., 3], 0)
+        return tone(md, z) * w + i[..., :3].astype(np.float32) * (1 - w)
     if q.get('L'):         # [middle of the product now -> wanted, contrast]
         a = i[..., 3] > 200
         md = np.median(lab[a], 0)
@@ -46,7 +62,7 @@ def tone(i, q):
 
 
 def place(q):
-    i = mat(q['mat'])
+    i = mat(q['mat'], q)
     if q.get('flip'):
         i = i[:, ::-1].copy()
     if q.get('rot'):
@@ -83,6 +99,9 @@ def place(q):
         a = np.clip(wp(cv2.GaussianBlur(a0, (0, 0), sg)), 0, 1)
         pm = wp(cv2.GaussianBlur(col * a0[..., None], (0, 0), sg))
         p = np.clip(pm / np.maximum(a, 1e-3)[..., None], 0, 255)
+        if q.get('edge'):      # the front top edge of a shelf over the horizon: the foot goes behind it
+            ex0, ey0, ex1, ey1 = q['edge']
+            a = a * np.clip(ey0 + (xx - ex0) * (ey1 - ey0) / (ex1 - ex0) - yy + .5, 0, 1)
         sd = np.zeros((H, WD), np.float32)
         if q.get('wall'):
             dx, dy, b, st = q['wall']

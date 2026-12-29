@@ -17,12 +17,12 @@ for a in sys.argv[3:]:
     m = json.load(open(mpath(n), encoding='utf-8'))
     files.append(os.path.relpath(mpath(n), REPO))
     for s in st.split(','):
-        x = next(q for w in m['wheels'].values() for q in w if q.get('step') == s)
+        x = next(q for w in [m['layers'], *m['wheels'].values()] for q in w if q.get('step') == s)
         row = dict(room=f'{s_}-{r_}', frame=f_, step=s, slot=x['slot'], product=x['product'], sku=x['sku'], option=x.get('option'), layer=f"{d}/{x['layer']}", shadow=f"{d}/{x['shadow']}",
-                   edge_ok=x['edge_gates'].get('ok'), rnd2=x['rnd2']['changed_outside'], made=x['made'], prompt_record=x.get('prompt_record'), sku_note=x.get('sku_note'))
+                   edge_ok=x['edge_gates'].get('ok'), rnd2=(x.get('rnd2') or {}).get('changed_outside'), made=x.get('made'), fix=x.get('fix'), default=x.get('default'), prompt_record=x.get('prompt_record'), sku_note=x.get('sku_note'))
         if x.get('light'):
             row['light'] = f"{d}/{x['light']}"
-        t = x['made'].get('still')
+        t = (x.get('made') or {}).get('still') or ((x.get('fix') or {}).get('how') or {}).get('mat')
         if t:
             row['still'] = MAT.get(t, {}).get('file') or f'assets/renders/fb148-2026-12-25/stills/still-f150-{t}.webp'
         if x.get('no_default'):
