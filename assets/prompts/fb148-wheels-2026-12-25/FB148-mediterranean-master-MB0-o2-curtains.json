@@ -1,0 +1,58 @@
+{
+ "id": "FB148-mediterranean-master-MB0-o2-curtains",
+ "run_list_id": "RL-mediterranean-master-MB0-o2-curtains",
+ "take": 1,
+ "style": "mediterranean",
+ "room": "master",
+ "frame": "MB0",
+ "kind": "option",
+ "slot": "curtains",
+ "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the curtains in 100% polyester (its card tone) with one curtains in 100% polyester per listing (warm tone) from image 2: 132 x 270 cm (a flat textile), 100% polyester per listing, warm tone, #EDE7DB. Same spot and same height as the curtains in 100% polyester, true to its card size: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the window reveal; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the window reveal continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. The curtain hangs open at full length in soft vertical folds, with its own weave, sheerness and edge finish, never folded.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-master-MB0/o2-curtains/crop.png",
+   "sha256": "d9bd4c15fa2c2ba69d070fd7c240380bec7d23340899b476a6d3a986a65f59f4"
+  },
+  {
+   "path": "assets/renders/wheel-studio/warm-modern/living-room/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "sha256": "efc9aeff0c19ae9be30802d7ec43280ddd009d7890802986a92471125adc9ceb"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-curtains",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 465,
+  "median_residual_px": 0.702,
+  "unchanged_share": 0.7556,
+  "affine": [
+   [
+    0.99944,
+    -0.00042,
+    0.09943
+   ],
+   [
+    -0.00058,
+    0.99073,
+    7.04126
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-master-MB0/o2-curtains/raw.jpg"
+}

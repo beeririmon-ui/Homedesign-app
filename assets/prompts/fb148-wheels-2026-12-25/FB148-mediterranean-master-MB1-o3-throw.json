@@ -1,0 +1,58 @@
+{
+ "id": "FB148-mediterranean-master-MB1-o3-throw",
+ "run_list_id": "RL-mediterranean-master-MB1-o3-throw",
+ "take": 1,
+ "style": "mediterranean",
+ "room": "master",
+ "frame": "MB1",
+ "kind": "option",
+ "slot": "throw",
+ "product": "throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the bath towels in cotton (warm tone) with one throw in 100% cotton (cool tone) from image 2: 200 x 230 cm (a flat textile), 100% Cotton, cool tone, #284A86. Same spot and same height as the bath towels in cotton, true to its card size, about 0.01 times the height of the old one: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the bed foot; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered; where the bedding meets the bed frame, the frame stays in front: the footboard and the rails are never covered, lowered or redrawn. Where the old object was and the new one is not, the bed foot continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Image 2 shows the textile folded, only for its fabric, colour and stripe: never draw a folded stack in the room. The stripes run across the cloth, parallel to its short ends, everywhere on it; there is no plain cream area.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-master-MB1/o3-throw/crop.png",
+   "sha256": "74eb0263385b1ffb1a9695e7a9f300de335f90ddfbd131e1cb07f855ae2ff867"
+  },
+  {
+   "path": "assets/renders/fb122-post-fade-2026-12-19/R-mediterranean-master-studio-still-throw-3.webp",
+   "sha256": "c47e0b10091566c7028a37c25f2fbbd969971655cd61cd82a989f2532639dfa0"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-throw",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 381,
+  "median_residual_px": 0.962,
+  "unchanged_share": 0.7553,
+  "affine": [
+   [
+    0.99941,
+    -0.00047,
+    0.14036
+   ],
+   [
+    2e-05,
+    0.99084,
+    5.86736
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-master-MB1/o3-throw/raw.jpg"
+}

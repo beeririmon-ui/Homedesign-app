@@ -1,0 +1,61 @@
+{
+ "id": "FB148-mediterranean-master-MB1-o3-trinket-dish",
+ "run_list_id": "RL-mediterranean-master-MB1-o3-trinket-dish",
+ "take": 1,
+ "style": "mediterranean",
+ "room": "master",
+ "frame": "MB1",
+ "kind": "option",
+ "slot": "trinket-dish",
+ "product": "trinket-dish-aliexpress-speckled-clay-rim-dish-9",
+ "option": {
+  "sku": "b",
+  "color": "orange"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the trinket dish in travertine (warm tone) with one trinket dish in pottery / stoneware (b) from image 2: 9 cm wide and 2.8 cm tall, about 3.2 times as wide as it is tall, pottery / stoneware, underglaze, unglazed clay rim, b, #DAD6CD. Same spot and same height as the trinket dish in travertine, true to its card size: not larger and not smaller. It is sold empty and shown empty: nothing inside it or on it (no towels, toys, teddy, ball, blanket, books, plants or props). Lit by the room's own light, with a soft contact shadow on the nightstand tray; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the nightstand tray continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp, and nothing inside the trinket dish. Everything else in image 1 stays exactly the same.  ",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-master-MB1/o3-trinket-dish/crop.png",
+   "sha256": "d1adedf2d368a81fe31d4f0147c008d9fc2e4f3e9cc8d226277130980eef964c"
+  },
+  {
+   "path": "assets/renders/fb122-post-fade-2026-12-19/R-mediterranean-master-studio-still-trinket-dish-3.webp",
+   "sha256": "2cfeca2fdfab9c8e0a6c987fecafd865139311eb5886b9191d6ca0a41d61a5ab"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-trinket-dish",
+ "crop_px": [
+  575,
+  581,
+  1475,
+  1087
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 738,
+  "median_residual_px": 0.339,
+  "unchanged_share": 0.8244,
+  "affine": [
+   [
+    1.00008,
+    -0.00021,
+    0.04477
+   ],
+   [
+    -6e-05,
+    0.99231,
+    1.96005
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-master-MB1/o3-trinket-dish/raw.jpg"
+}

@@ -1,0 +1,58 @@
+{
+ "id": "FB148-mediterranean-master-MB0-o3-bedding",
+ "run_list_id": "RL-mediterranean-master-MB0-o3-bedding",
+ "take": 1,
+ "style": "mediterranean",
+ "room": "master",
+ "frame": "MB0",
+ "kind": "option",
+ "slot": "bedding",
+ "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the bedding in washed linen (warm tone) with one bedding in cloth (warm tone) from image 2: width 260 cm, depth 280 cm, Cloth, Material: linen, Weaving process: plain weave, warm tone, #D9D0C1. Same spot and same height as the bedding in washed linen, true to its card size: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the bed; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered; where the bedding meets the bed frame, the frame stays in front: the footboard and the rails are never covered, lowered or redrawn. Where the old object was and the new one is not, the bed continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it is a made bed.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-master-MB0/o3-bedding/crop.png",
+   "sha256": "d9bd4c15fa2c2ba69d070fd7c240380bec7d23340899b476a6d3a986a65f59f4"
+  },
+  {
+   "path": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-bedding-4.webp",
+   "sha256": "0a909129dfa98b432c3fc72b83a5c8abf3c2d16a96fd6f518bb63fa5fdd375f0"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-bedding",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 561,
+  "median_residual_px": 0.732,
+  "unchanged_share": 0.7986,
+  "affine": [
+   [
+    0.99946,
+    -6e-05,
+    -0.19451
+   ],
+   [
+    0.0,
+    0.99109,
+    5.83266
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-master-MB0/o3-bedding/raw.jpg"
+}

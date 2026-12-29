@@ -1,0 +1,58 @@
+{
+ "id": "FB148-mediterranean-master-MB0-o2-throw",
+ "run_list_id": "RL-mediterranean-master-MB0-o2-throw",
+ "take": 1,
+ "style": "mediterranean",
+ "room": "master",
+ "frame": "MB0",
+ "kind": "option",
+ "slot": "throw",
+ "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the bath towels in cotton (warm tone) with one throw in cotton gauze (warm tone) from image 2: width 230 cm, depth 200 cm, cotton gauze, warm tone, #DCCDB1. Same spot and same height as the bath towels in cotton, true to its card size: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the bed foot; the shadow falls to the right and slightly toward the camera, away from the window on the left, the same way as the shadows already in image 1. The fixed furniture (the bed with its headboard, footboard and frame, the nightstands) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered; where the bedding meets the bed frame, the frame stays in front: the footboard and the rails are never covered, lowered or redrawn. Where the old object was and the new one is not, the bed foot continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Image 2 shows the textile folded, only for its fabric, colour and stripe: never draw a folded stack in the room. The stripes run across the cloth, parallel to its short ends, everywhere on it; there is no plain cream area.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-master-MB0/o2-throw/crop.png",
+   "sha256": "d9bd4c15fa2c2ba69d070fd7c240380bec7d23340899b476a6d3a986a65f59f4"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-modern-country-master-studio-still-throw-2.png",
+   "sha256": "1fcdca38ef2f1fea39fceb6c9392236408edb72ad289ac63163ed4119d38c69c"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o2-throw",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 249,
+  "median_residual_px": 0.853,
+  "unchanged_share": 0.6182,
+  "affine": [
+   [
+    0.99925,
+    0.0001,
+    -0.16156
+   ],
+   [
+    -6e-05,
+    0.99081,
+    5.96316
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-master-MB0/o2-throw/raw.jpg"
+}

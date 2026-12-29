@@ -1,0 +1,58 @@
+{
+ "id": "FB148-mediterranean-kitchen-D2-o3-tea-towel",
+ "run_list_id": "RL-mediterranean-kitchen-D2-o3-tea-towel",
+ "take": 1,
+ "style": "mediterranean",
+ "room": "kitchen",
+ "frame": "D2",
+ "kind": "option",
+ "slot": "tea-towel",
+ "product": "tea-towel-zendrop-cotton-linen-washed-60x45",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the new product, a shape and colour reference only. In image 1, replace ONLY the Pure washed linen tea towel 38 x 55 (caramel) with one tea towel in cotton-linen blend (warm tone) from image 2: 45 x 60 cm (a flat textile), cotton-linen blend, warm tone, #E9E4DA. Same spot and same height as the Pure washed linen tea towel 38 x 55, true to its card size, about 1.09 times the height of the old one: not larger and not smaller. Lit by the room's own light, with a soft contact shadow on the oven bar handle; the shadow falls away from the window light, the same way as the shadows already in image 1. The fixed furniture (the dining table, the dining chairs, the dining bench, the kitchen run) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered. Where the old object was and the new one is not, the oven bar handle continues exactly as around it, with no patch, box edge or seam. No glow, light rim or pale outline around the product. No lettering, logo, label or brand name. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same. Image 2 shows the cloth folded, only for its fabric and colour. In the room it hangs open over the counter edge.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-kitchen-D2/o3-tea-towel/crop.png",
+   "sha256": "3af2a8c0b92cefaee01c59cf54138f591f8b7391ec473f0eeb69cf810c405aa9"
+  },
+  {
+   "path": "assets/renders/fb122-post-fade-2026-12-19/R-mediterranean-kitchen-studio-still-tea-towel-3.webp",
+   "sha256": "de848be10ed9830d7b603e89a66bd405e5389306bc3e274998cba1e342a95f49"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-tea-towel",
+ "crop_px": [
+  1448,
+  694,
+  2351,
+  1202
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 92,
+  "median_residual_px": 0.378,
+  "unchanged_share": 0.9565,
+  "affine": [
+   [
+    0.99981,
+    -0.00043,
+    0.10485
+   ],
+   [
+    0.00013,
+    0.99243,
+    1.70905
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-kitchen-D2/o3-tea-towel/raw.jpg"
+}

@@ -1,0 +1,60 @@
+{
+ "id": "FB148-boho-kitchen-D2-d-tea-towel",
+ "run_list_id": "RL-boho-kitchen-D2-d-tea-towel",
+ "take": 1,
+ "style": "boho",
+ "room": "kitchen",
+ "frame": "D2",
+ "kind": "default",
+ "slot": "tea-towel",
+ "product": "tea-towel-cj-herringbone-fringe-cotton-38x60",
+ "option": {
+  "color": "Brown"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it, and add no window, door or opening. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY a set of exactly four cotton tea towels (count them: 4), folded and stacked in one neat pile, the product in image 2. The pile lies on the wooden counter on the right side, below the window, near the wall. It is centred at about 0.50 of the width of image 1 from the left and 0.50 of its height from the top. True to its size in centimetres against the furniture. \nLit only by the light already in image 1 (the soft daylight of image 1); no new light source and no sun patch that is not already there. Its contact shadow and any cast shadow fall away from the window light, the same way as the shadows of the furniture already in image 1; soft edges, no hard black shadow. The fixed furniture (the dining table, the dining chairs, the dining bench, the kitchen run) is part of the room: it stays exactly as in image 1, never redrawn, moved, lowered or covered.\nNo glow, light rim or pale outline around the product, and no rectangular patch, box edge or seam anywhere: the surface around it continues exactly as before. No lettering, logo, label or brand name anywhere. Add nothing else: no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the furniture, the colours and the light. Four folded towels in one low pile, one on the other.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/boho-kitchen-D2/d-tea-towel/crop.png",
+   "sha256": "8eb37efaa5cea38ed63f44aea176367db6fdf14cea575b5bd8aff56eb6330ee6"
+  },
+  {
+   "path": "assets/renders/fb122-post-fade-2026-12-19/R-boho-kitchen-studio-still-tea-towel-1.webp",
+   "sha256": "ec67574587d4d36de62bb4420f485fec9b588e1789eb2bf35599b20f61ed5e1b"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "d-tea-towel",
+ "crop_px": [
+  1530,
+  482,
+  2430,
+  988
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 351,
+  "median_residual_px": 0.311,
+  "unchanged_share": 0.9125,
+  "affine": [
+   [
+    1.00006,
+    -0.00024,
+    -0.00254
+   ],
+   [
+    -6e-05,
+    0.99228,
+    1.95592
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/boho-kitchen-D2/d-tea-towel/raw.jpg"
+}
