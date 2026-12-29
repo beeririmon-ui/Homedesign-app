@@ -842,6 +842,10 @@ export class TourEngine {
     // MOCK20: the empty base covers the whole frame: a change of how empty the room is composes all of it
     const u = tour.empty ? this.unlitNow() : 0;
     if (Math.abs(u - this.unlitDrawn) > 1e-4 && (this.dirty.size || this.all)) this.all = true;
+    // MOCK64: a wheel's choice is composed in the close-up, where the mip levels are skipped; back at the whole room on a
+    // screen smaller than the composition the levels are read, and showed the option before it through the new one
+    const mips = this.gl.needMips(this.frameDevicePx());
+    if (mips && this.gl.mipsBehind(this.front)) this.all = true;
     if (!this.all && !this.dirty.size) return 0;
     this.unlitDrawn = u;
     this.gl.compose(
@@ -849,7 +853,7 @@ export class TourEngine {
       this.list(),
       this.all ? null : [...this.dirty].flatMap((id) => this.rects(id)),
       // a close-up that blurs reads the composition's mip levels (FB131: the comparison's looks only, not the default)
-      this.gl.needMips(this.frameDevicePx()) || (this.d.focus[0] > 0 && focusBlurs(LOOK.focus)),
+      mips || (this.d.focus[0] > 0 && focusBlurs(LOOK.focus)),
       this.gradeNow(),
     );
     this.all = false;

@@ -1,6 +1,12 @@
 {
   "note": "MOCK22 (2026-12-09, FB59): the products the tour shows and does not sell now, by card, in every frame and style that shows them. Read by tools/make-tour-room.ts: `unsold` reads \"עוד לא במכירה\" (no price, no product page, FB56's one state); `soon` is FB43's placeholder (\"בקרוב, ממבחר החנויות השותפות\", no price, no cart, its /soon/ page), on that option only. The shop's record of a held card is not read, so a price row added later does not put it on sale by itself: a line comes back by deleting it (the coordinator, when the owner's condition is met). A line no frame shows stops the build (tools/make-tour-rooms.ts). MOCK23 (QA SB3): tools/build-catalog.ts reads it too: a held card is sold nowhere, no product page in any build. Prices are data/economics/products.json's and are not changed here. MOCK24 (2026-12-10): the M0-MED pot (FB57) and the M0-MC wall sconce pair (FB65). MOCK25 (2026-12-11): the Nordic kitchen (D1-N, D2-N) and the boho living room (M0-B) show the FB72 lamps: their `pending_room` is removed (the pleated pendant's country kitchen waits too; the pendant is shown in D1-N). MOCK26 (2026-12-12, FB77: the owner puts the lamps without a declared CE on sale now, which ends FB72): the four FB72 holds are removed (dining-pendant-aliexpress-pleated-cone-shade-41, bedside-sconces-cj-linen-wave-flush, wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640, pendant-aliexpress-dense-woven-rattan-dome-pendant); each has its data/economics/products.json row, so none stays held. The modern-country kitchen's flower sconce has its row too (the `-on` card) and is not held.",
   "cards": {
+    "ledge-planter-aliexpress-ribbed-stoneware-pot-13x11-302453": {
+      "state": "soon",
+      "decision": "MOCK64 (the coordinator, 2026-12-29)",
+      "why": "the Japandi bathroom's ledge pot, B1's second option: the card says the supplier gives no shipping to Israel; \"כמו בחדר, בקרוב\" until a freight line is confirmed",
+      "pending_room": "FB157: the perspective audit took its layer out of the bathroom until it is drawn again; the hold keeps the card off the shop"
+    },
     "pendant-cj-scalloped-pleated-bell": {
       "state": "unsold",
       "decision": "FB59",

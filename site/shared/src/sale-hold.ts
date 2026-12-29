@@ -13,7 +13,18 @@ export type SafetyHold = { reason: SafetyReason; state: 'blocked' | 'notify'; la
 
 const TOYS = new Set(['toy-cars', 'soft-toy', 'doll', 'doll-pram', 'toys']);
 const BLINDS = new Set(['roman-blind']);
-const LAMPS = new Set(['wall-sconce', 'vanity-sconces', 'picture-lights', 'pendant', 'table-lamp', 'desk-lamp', 'ceiling-lights', 'ceiling-light']);
+// MOCK64: `bedside-sconces` too: the fabric cube the halls hold for its CE is the Japandi bedroom's pair by the bed
+const LAMPS = new Set([
+  'wall-sconce',
+  'bedside-sconces',
+  'vanity-sconces',
+  'picture-lights',
+  'pendant',
+  'table-lamp',
+  'desk-lamp',
+  'ceiling-lights',
+  'ceiling-light',
+]);
 
 const HOLD: Record<SafetyReason, SafetyHold> = {
   'safety-toy': {

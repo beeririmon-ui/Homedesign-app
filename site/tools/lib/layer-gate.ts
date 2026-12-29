@@ -11,16 +11,57 @@ const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
 type Row = { layer: string; shadow?: string; verdict: string; on_site_allowed?: boolean; replaces?: string };
 export const GATE = 'docs/qa/fb148-2026-12-25.json';
 
+/** MOCK64: the code fixes QA passed after the list above (`rows`, and `site_changes`: which file takes a site file's
+ *  place), and the perspective audit (FB157): a layer it fails is out, whatever an earlier round said */
+export const CODEFIX = 'docs/qa/fb150-codefix-2026-12-29.json';
+export const AUDIT = 'docs/qa/perspective-audit-2026-12-29.json';
+/** taken off the site until they are cut again (the coordinator, 2026-12-29): each layer carries a piece of its neighbour */
+export const WITHDRAWN: Record<string, string> = {
+  'assets/renders/fb148-2026-12-25/boho-girl/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-caramel.png':
+    'half a side table by the wall (docs/qa/fb150-round14-2026-12-29.json)',
+  'assets/renders/fb148-2026-12-25/boho-girl/layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png': 'dark marks on the wall (round 14)',
+  'assets/renders/fb148-2026-12-25/mediterranean-girl/layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png':
+    'grey marks with the second bedspread (round 14)',
+  'assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png':
+    'green rims of the default pillowcases (rounds 13 and codefix)',
+};
+type Change = { action: string; old_layer: string | null; new_layer: string; new_shadow: string | null; new_light: string | null };
+/** a recoloured wheel option waits for the owner, whatever QA said */
+const recoloured = (f: string): boolean => /--wc-/.test(f);
+
 let cached: Row[] | null = null;
 const rows = (): Row[] => (cached ??= read<{ rows: Row[] }>(repoPath(GATE)).rows);
+let later: Row[] | null = null;
+const codefix = (): Row[] => (later ??= read<{ rows: Row[] }>(repoPath(CODEFIX)).rows);
+let failed: Set<string> | null = null;
+/** the audit's failed layers and the withdrawn ones */
+export const shut = (layer: string): boolean => {
+  failed ??= new Set([
+    ...read<{ objects: { layer: string; verdict: string }[] }>(repoPath(AUDIT)).objects.flatMap((o) => (o.verdict === 'fail' ? [normalize(o.layer)] : [])),
+    ...Object.keys(WITHDRAWN).map((f) => normalize(f)),
+  ]);
+  return failed.has(normalize(layer));
+};
 const lets = (r: Row): boolean => r.on_site_allowed !== false && /^pass(-with-note)?$/.test(r.verdict);
 export const passed = (layer: string): boolean => {
-  const mine = rows().filter((r) => normalize(r.layer) === normalize(layer));
+  if (shut(layer)) return false;
+  const mine = [...rows(), ...codefix()].filter((r) => normalize(r.layer) === normalize(layer));
   return mine.length > 0 && mine.every(lets);
 };
 /** the repaired layers QA lets in (`replaces`: the published file), by the published layer's repo path */
 export const fixes = (): Map<string, { layer: string; shadow: string }> =>
   new Map(rows().flatMap((r) => (r.replaces && r.shadow && lets(r) ? [[normalize(r.replaces), { layer: r.layer, shadow: r.shadow }] as const] : [])));
+
+let changes: Map<string, Change> | null = null;
+/** MOCK64: the file QA's code fixes put in a site file's place, by the site's file; a `null` shadow or light keeps its own */
+export const changeOf = (layer: string): Change | null => {
+  changes ??= new Map(
+    read<{ site_changes: Change[] }>(repoPath(CODEFIX)).site_changes.flatMap((c) =>
+      c.old_layer && c.old_layer !== c.new_layer && !recoloured(c.new_layer) && passed(c.new_layer) ? [[normalize(c.old_layer), c] as const] : [],
+    ),
+  );
+  return changes.get(normalize(layer)) ?? null;
+};
 
 let fixed: ReturnType<typeof fixes> | null = null;
 /** the repaired layer and shadow in place of a published layer (its file, absolute), or null */

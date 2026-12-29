@@ -581,6 +581,10 @@ export class TourGL {
   needMips(frameDevicePx: number): boolean {
     return this.width > frameDevicePx * 1.02;
   }
+  /** MOCK64: target `n` was last composed without its mip levels: a display that reads them now would show the old ones */
+  mipsBehind(n: 0 | 1): boolean {
+    return this.mipsStale[n];
+  }
 
   static create(canvas: HTMLCanvasElement, width: number, cam: TourCamera): TourGL | null {
     const gl = canvas.getContext('webgl2', {

@@ -21,6 +21,10 @@
  *    EN 13120, and a lamp whose card states no CE is not sold;
  *  - MOCK63 (2026-12-29): a frame over an earlier manifest keeps that manifest's lights with their lamps (an old lamp's
  *    light goes down with its layer), and a slot kept out of the frame (`hide`) comes back when its new take passed;
+ *  - MOCK64 (2026-12-29): a frame QA let in whole (`WHOLE`) stops the run if a current file of its manifest is not allowed;
+ *    repaired layers rendered in another folder replace the frame's own together or not at all (`REPAIRED`);
+ *  - MOCK64, FB157: a layer the perspective audit fails, or the coordinator withdrew, is out, an earlier manifest's too
+ *    (tools/lib/layer-gate.ts `shut`), after QA's code fixes took their files' places (`changeOf`);
  *  - the layers fixed in place of FB128 / FB130 ones (fixes/index.json) are swapped by tools/make-tour-room.ts, under the
  *    same gate (tools/lib/layer-gate.ts).
  */
@@ -29,7 +33,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { safetyHold } from '@hd/shared/sale-hold';
 import { REPO, repoPath, sitePath } from './lib/paths';
-import { judged, passed } from './lib/layer-gate';
+import { changeOf, fixes, judged, passed, shut } from './lib/layer-gate';
 
 const SRC = 'assets/renders/fb148-2026-12-25';
 const CHECK = process.argv.includes('--check');
@@ -164,8 +168,28 @@ const KIND: Record<string, [kind: 'floor' | 'wall' | 'surface' | 'hang', height:
   'floor-lamp': ['floor', 0, 'מנורת רצפה'],
   'candle-holders': ['surface', 0.5],
   'nightstand-vase': ['surface', 0.5],
+  // MOCK64: the Japandi bathroom and bedroom
+  'bath-bucket': ['floor', 0],
+  'sill-vase': ['surface', 1],
+  'nightstand-tray': ['surface', 0.5],
+  'trinket-dish': ['surface', 0.5],
+  throw: ['surface', 0.55],
+  pillowcases: ['surface', 0.55],
 };
 const KIDS = new Set(['boy', 'girl']);
+/** MOCK64: a slot's name where KIND's is another room's (a child's single bedding; one lumbar cushion on the bed) */
+const NAME: Record<string, string> = { 'master/bedding': 'מצעים', 'master--japandi/cushions': 'כרית נוי', 'master-mb1--japandi/cushions': 'כרית נוי' };
+/** MOCK64: the frames QA let in whole (docs/qa/fb150-round10-fix2-2026-12-29.json `final_wheels`): every current file is in */
+const WHOLE = new Set(['bath-b1--japandi', 'bath--japandi', 'master--japandi', 'master-mb1--japandi']);
+/** MOCK64: layers repaired outside the FB148 folder, by the frame's own layer; the shadows stay the frame's. QA: only
+ *  together (the baskets had green patches of the bedspread behind them; the khaki bedspread had holes cut round them) */
+const WC = 'assets/renders/wheel-color-2026-12-29';
+const REPAIRED: Record<string, Record<string, string>> = {
+  'modern-country-boy': {
+    'layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt.png': `${WC}/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt-v2.png`,
+    'layers/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder.png': `${WC}/modern-country-boy/layers/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder-v2.png`,
+  },
+};
 
 // ---------- the cards ----------
 type Card = {
@@ -206,6 +230,10 @@ const WORDS: Record<string, string> = {
   // MOCK63: the sage lumbar is the listing's pea green (the card's own SKU); the cup white with an olive band, its Flowing Clouds
   'cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master/sage': 'pea-green-1pcs',
   'toothbrush-cup-cj-reactive-glaze-tumbler-7/white with an olive band': 'flowing-clouds',
+  // MOCK64: the listing's words for the size, the charcoal brush (Dark) and the charcoal cushion (Ultimate dark gray)
+  'vanity-sconces-aliexpress-ip65-updown-white-175/175 x 90 x 28': '175x90x28mm-12w',
+  'toilet-brush-cj-fluted-ceramic-holder-black-handle/charcoal': 'dark',
+  'cushions-cj-washed-cotton-frayed/a charcoal tone (4.2)': 'ultimate-dark-gray',
 };
 /** MOCK58: layers named by their card alone that draw another colour than the card's own SKU: the cart took walnut for the
  *  beech cup, khaki for the white throw (data/selections says beech and white; the layers are). By the card */
@@ -220,6 +248,8 @@ const DRAWN: Record<string, string> = {
   'chair-throw-cj-cotton-linen-light-gray-200x230': 'light-gray',
   'pillowcases-cj-pure-linen-envelope-pair-48x74': 'a-pair-of-rain-and-dew-hemp',
   'bookends-aliexpress-solid-beech-arch-bookends-with-black-steel': '7',
+  // MOCK64: the speckled cream dish (QA rounds 10-11: Style B is drawn), the card's own SKU is the caramel Style A
+  'trinket-dish-aliexpress-retro-raw-rim-dish-8-5': '1pcs-style-b',
 };
 /** the options tools/studio-exclude.json keeps off the site, in any style (scripts/release.py guards it): they wait here too,
  *  whatever this gate says, until the list changes (MOCK58: the ribbed terracotta pump bottles, QA passed in rounds 3-4) */
@@ -228,6 +258,12 @@ const EXCLUDED = new Set(
     x.option && !x.option.includes(':') ? [x.option.split('/').pop()!] : [],
   ),
 );
+/** MOCK64: QA's code fix in a layer's place; its shadow and light, where it has none of its own, stay (repaired before) */
+const current = (layer: string, shadow: string, light: string | null): { layer: string; shadow: string; light: string | null } => {
+  const c = changeOf(layer);
+  if (!c) return { layer, shadow, light };
+  return { layer: c.new_layer, shadow: c.new_shadow ?? fixes().get(layer)?.shadow ?? shadow, light: c.new_light ?? light };
+};
 const drawn = (name: string) => (DRAWN[name] ? `${name}-${DRAWN[name]}` : name);
 /** a passed option whose card is still in the shared pool (no room, no slot, no price: the shop can make it no page), in
  *  a slot with another passed option: it waits for its card (FB43: what is shown is for sale). Delete the line then */
@@ -312,13 +348,15 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
       said.push(`${folder} ${m.frame}: not in the QA list yet, left out`);
       continue;
     }
+    const repaired = REPAIRED[folder] ?? {};
+    for (const [old, now] of Object.entries(repaired))
+      if (!passed(now) || !Object.values(m.wheels).some((w) => w.some((r) => r.layer === old)))
+        throw new Error(`${folder}: ${now} is not allowed, or ${old} is no longer the manifest's: the repaired layers go in together or not at all`);
     const item = (r: Row): Item => ({
       slot: r.slot,
       product: productName(r),
       card: r.product,
-      layer: `${base}/${r.layer}`,
-      shadow: `${base}/${r.shadow}`,
-      light: r.light ? `${base}/${r.light}` : null,
+      ...current(repaired[r.layer] ?? `${base}/${r.layer}`, `${base}/${r.shadow}`, r.light ? `${base}/${r.light}` : null),
       bbox: r.bbox_px,
     });
     const out: string[] = [];
@@ -339,9 +377,11 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
         product: drawn(r.product),
         // a layer of no product (the bedroom's rug): the room shows it, nothing is sold
         card: r.product && cards.has(r.product) ? r.product : null,
-        layer: `${pd}/${r.layer}`,
-        shadow: `${pd}/${r.shadow}`,
-        light: ((f) => (f ? `${pd}/${f}` : null))((p.light ?? []).find((l) => l.slot === r.slot && (l.product ?? r.product) === r.product)?.file),
+        ...current(
+          `${pd}/${r.layer}`,
+          `${pd}/${r.shadow}`,
+          ((f) => (f ? `${pd}/${f}` : null))((p.light ?? []).find((l) => l.slot === r.slot && (l.product ?? r.product) === r.product)?.file),
+        ),
         bbox: r.bbox_px,
       });
       const sets = Object.values(p).flatMap((v) => {
@@ -374,6 +414,14 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
       if (uniq.length) slots.set(slot, { slot, items: uniq });
       news.set(slot, items);
     }
+    // FB157: what the audit fails goes, from an earlier manifest too: the next passed option leads; a slot with none is not there
+    for (const [slot, s] of slots) {
+      const stay = s.items.filter((x) => !shut(x.layer));
+      if (stay.length === s.items.length) continue;
+      out.push(`${slot} (earlier manifest)`);
+      if (stay.length) slots.set(slot, { slot, items: stay });
+      else slots.delete(slot);
+    }
     // the order: this manifest's own cut order; an earlier slot it does not list goes after its earlier neighbour
     const seq = [...m.layers].sort((a, b) => a.z! - b.z!).map((r) => r.slot);
     for (const [i, s] of prevSeq.entries()) if (!seq.includes(s)) seq.splice(i ? seq.indexOf(prevSeq[i - 1]!) + 1 : 0, 0, s);
@@ -384,6 +432,11 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
     if (!eroom) throw new Error(`${mf}: no frame ${m.room} ${m.frame} in tools/tour/empty-rooms.json`);
     const { key, frame_he } = eroom[1].frames[m.frame]!;
     const id = `${key}--${m.style}`;
+    const wrong = Object.values(m.wheels)
+      .flat()
+      .map(item)
+      .filter((x) => !passed(x.layer) && !shut(x.layer));
+    if (WHOLE.has(id) && wrong.length) throw new Error(`${id}: a current file of the manifest is not allowed: ${wrong.map((x) => x.layer).join(', ')}`);
     const cam = empty.cameras[m.frame]!;
     const plate = empty.repairs?.[id]?.plate ?? m.plate;
     const mrel = `tools/tour/fb148/${key}.${m.style}.manifest.json`;
@@ -424,11 +477,12 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
       const old = was?.slots[s.slot];
       const card = s.items[0]!.card;
       if (old && old.card === card && m.previous && prevSeq.includes(s.slot)) return old;
-      const [kind, , name] =
+      const [kind, , kindName] =
         KIND[s.slot] ??
         (() => {
           throw new Error(`${mf}: no kind for ${s.slot}`);
         })();
+      const name = NAME[`${id}/${s.slot}`] ?? NAME[`${m.room}/${s.slot}`] ?? kindName;
       // the safety rule is the shop's too (shared/src/sale-hold.ts)
       const held = safetyHold(s.slot, !s.items.some((x) => x.card && cardOf(x.card).safety?.ce !== true), KIDS.has(m.room));
       return {

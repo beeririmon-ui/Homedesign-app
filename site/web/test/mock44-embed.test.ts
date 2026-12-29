@@ -104,6 +104,13 @@ const DRAFT = [
   'toy-basket-cj-rattan-lined-34x34x35',
   'curtains-aliexpress-natural-linen-curtains-84-784378',
   'curtains-aliexpress-cotton-linen-curtain-look-902882-work',
+  // MOCK64: new with the Japandi bathroom and bedroom; not in data/economics yet (the candlestick's card is the pool's)
+  'bath-mat-aliexpress-grey-hotel-cotton-40x60',
+  'bath-bucket-aliexpress-sauna-bucket-ladle-4l',
+  'vanity-tray-aliexpress-black-walnut-25x17',
+  'vanity-tray-cj-walnut-oval-23x18',
+  'toothbrush-cup-aliexpress-black-ceramic-7-8x10-5',
+  'pool-cj-carbonized-wood-pedestal-candlestick',
 ];
 const cfgs = readdirSync(url('../../tools/tour/'))
   .filter((n) => /^[a-z0-9-]+\.[a-z0-9-]+\.json$/.test(n))
@@ -135,7 +142,8 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
     // one pool for the eleven (the Artifact's file limit: the pages of two styles share their space)
     // MOCK57 (FB148): the twelve new frames share a pool of their own; MOCK58: and the halls' and the work rooms' twelve
     // MOCK63: and the country and boho bathrooms' four
-    expect(cfgs.filter((x) => x.c.pool === 'm57')).toHaveLength(28);
+    // MOCK64: and the Japandi bathroom's and bedroom's four
+    expect(cfgs.filter((x) => x.c.pool === 'm57')).toHaveLength(32);
     for (const { c } of cfgs) expect(['m44', 'm57']).toContain(c.pool);
   });
   for (const { n, c } of cfgs)
@@ -166,7 +174,8 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
         }
         // priced, or held by name (the safety rule, "בקרוב"), or one of the two draft cards the shop cannot price yet
         // (DS API colours unfilled: the sourcing agent's), which the tour shows under its slot's name, without a price
-        for (const o of s.options) if (!s.sale && !o.price_agorot) expect(DRAFT, `${id} ${s.id} ${o.position}: ${o.card_id} has no price`).toContain(o.card_id);
+        for (const o of s.options)
+          if (!s.sale && !o.sale && !o.price_agorot) expect(DRAFT, `${id} ${s.id} ${o.position}: ${o.card_id} has no price`).toContain(o.card_id);
       }
       // every option is sold as its own card (the wheel's sets name theirs: `variant_cards`), never the slot's default
       // MOCK57: or as another colour of the same card, its own SKU (its variant names the colour)
@@ -205,16 +214,17 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
     );
     expect(counts).toEqual({
       'bath--nordic': 13,
-      'bath-b1--nordic': 14,
+      // MOCK64 (FB157): less the ledge candles and the desk tray the perspective audit took out, and the bedroom's lamps
+      'bath-b1--nordic': 13,
       'boy--nordic': 9,
       'entry-c0--nordic': 1,
       'entry-h0--nordic': 8,
       'girl--nordic': 9,
-      'master--modern-country': 12,
+      'master--modern-country': 13,
       'master--nordic': 12,
       'master-mb1--modern-country': 11,
       'master-mb1--nordic': 14,
-      'work--nordic': 10,
+      'work--nordic': 9,
     });
   });
 });

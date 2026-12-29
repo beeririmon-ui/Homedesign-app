@@ -146,7 +146,7 @@ function pack(sizes: { w: number; h: number }[], max: number): { page: number; x
 /** MOCK57 (FB148): the pieces of the frames (`f`, in order) on pages where a frame never straddles two unless it alone
  *  fills one: a room reads one page of a kind, and a phone's room stays under 3 MB. Small frames share a page (the file
  *  limit) while it stays about half full */
-const SHARE_FILL = 0.5;
+const SHARE_FILL = 0.55;
 /** MOCK58: the shadows' pages weigh a fifth of the products': fuller ones save files at a few KB a room */
 const SHADOW_FILL = 0.85;
 function packFrames(sizes: { w: number; h: number; f: number }[], max: number, fill: number): { page: number; x: number; y: number }[] {

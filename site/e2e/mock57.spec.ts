@@ -60,7 +60,8 @@ test.describe('MOCK57: the FB148 rooms', () => {
   test.describe.configure({ timeout: 300_000 });
   // MOCK58 (2026-12-26): and the halls' and the work rooms' twelve; MOCK63 (2026-12-29): the Nordic house whole, the
   // modern-country bedroom and the country and boho bathrooms
-  test('all thirty-eight frames are in the tour', () => expect(FRAMES).toHaveLength(38));
+  // MOCK64 (2026-12-29): the Japandi bathroom and bedroom, two frames each
+  test('all forty-two frames are in the tour', () => expect(FRAMES).toHaveLength(42));
 
   for (const f of FRAMES)
     test(`${f.room}: its products, a wheel, the cart`, async ({ browser }) => {
@@ -112,6 +113,35 @@ test.describe('MOCK57: the FB148 rooms', () => {
       await expect(page.locator('.cart-count')).toHaveText('1', { timeout: 30_000 });
       await page.context().close();
     });
+
+  // MOCK64: on a screen smaller than the composition the room kept a trace of the option before the chosen one (the mip
+  // levels skipped in the close-up): at rest the picture is what composing the whole room again gives
+  test('the chosen option alone is in the room after the wheel closes', async ({ browser }) => {
+    for (const [f, s] of [
+      ['boy--modern-country', 'toy-basket'],
+      ['master--japandi', 'cushions'],
+    ] as const) {
+      const page = await room(browser, f);
+      await openSlot(page, s);
+      await page.keyboard.press('ArrowLeft');
+      await page.waitForFunction((id) => window.__hdTour!.selection[id] === 2 && !window.__hdTour!.busy, s, { timeout: 30_000 });
+      await page.locator('.picker button', { hasText: 'בחירה' }).first().click();
+      await atRest(page);
+      const off = await page.evaluate(() => {
+        const e = window.__hdTour as unknown as { all: boolean; render(): number; gl: { readScreen(): { data: Uint8Array } } };
+        e.render();
+        const now = e.gl.readScreen().data.slice();
+        e.all = true;
+        e.render();
+        const whole = e.gl.readScreen().data;
+        let max = 0;
+        for (let i = 0; i < now.length; i++) max = Math.max(max, Math.abs(now[i]! - whole[i]!));
+        return max;
+      });
+      expect(off, `${f} ${s}`).toBeLessThanOrEqual(1);
+      await page.context().close();
+    }
+  });
 
   test('a placeholder says "כמו בחדר, בקרוב", with no price and no cart (FB145)', async ({ browser }) => {
     const f = FRAMES.find((x) => x.slots.some((s) => s.sale?.state === 'soon'))!;

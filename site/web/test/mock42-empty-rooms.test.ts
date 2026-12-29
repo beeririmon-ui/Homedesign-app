@@ -25,7 +25,9 @@ const repaired = new Map(approval3b.map((f) => [key(f), f]));
 const approved = approval3.map((f) => repaired.get(key(f)) ?? f);
 type Plate = { style: string; room: string; frame: string; file: string; sha256: string; source: string; source_commit: string };
 const index = read<{ frames: Plate[] }>('../../../assets/renders/fb128-rooms-2026-12-19/index.json');
-const cfg = read<{ keep: string[]; products?: string[]; rooms: Record<string, { group: string; frames: Record<string, { key: string }> }> }>('../../tools/tour/empty-rooms.json');
+const cfg = read<{ keep: string[]; products?: string[]; rooms: Record<string, { group: string; frames: Record<string, { key: string }> }> }>(
+  '../../tools/tour/empty-rooms.json',
+);
 type Empty = {
   styles: Record<string, { rooms: Record<string, string[]> }>;
   frames: Record<string, { style: string; slots: unknown[]; base: { sheet?: { src: string; width: number } } }>;
@@ -130,7 +132,16 @@ describe('MOCK42 (FB128): the styles’ empty rooms', () => {
     } catch {
       changed = null;
     }
-    if (changed) expect(changed.filter((f) => /warm-modern|frames\.json$|route\.json$/.test(f))).toEqual([]);
+    // MOCK64 (MOCK63-L2; the coordinator, 2026-12-29: intended): four frames name the SKU their picture already shows, so the
+    // cart takes that colour. Only their `variants` line: no layer, plate, camera or slot
+    const skuOnly = ['bath-b1', 'master', 'master-mb1', 'work'].map((r) => `site/tools/tour/${r}.warm-modern.json`);
+    const wm = (changed ?? []).filter((f) => /warm-modern|frames\.json$|route\.json$/.test(f));
+    expect(wm.filter((f) => !skuOnly.includes(f))).toEqual([]);
+    const cwd = url('../../../').pathname;
+    for (const f of wm) {
+      const bare = (text: string) => ({ ...(JSON.parse(text) as Record<string, unknown>), variants: null });
+      expect(bare(readFileSync(`${cwd}${f}`, 'utf8')), f).toEqual(bare(execFileSync('git', ['show', `HEAD:${f}`], { cwd, encoding: 'utf8' })));
+    }
   });
 
   it('an empty room emits no hotspot: no slot, no wheel, no zoom area, no count', async () => {

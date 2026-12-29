@@ -250,7 +250,7 @@ export type StudioRow = {
 const GROUP_OF: Record<string, string> = { kitchen: 'dining', hall: 'entrance' };
 
 export const FB148_QA = process.env.HD_STILLS_FB148_QA ?? repoPath('docs/qa/fb148-2026-12-25.json');
-type Fb148Row = { scope?: string; still: string; card_id: string; verdict: string; on_site_allowed?: boolean; layer: string };
+type Fb148Row = { scope?: string; still?: string; card_id: string; verdict: string; on_site_allowed?: boolean; layer: string };
 /** MOCK58: the stills of another SKU than their card's own (the prompt's option, checked by eye against the room's layer) */
 const FB148_SKU: Record<string, Record<string, string>> = {
   'still-boho-hall-studio-still-bench-throw-2': { color: 'beige' },
@@ -265,8 +265,21 @@ const FB148_SKU: Record<string, Record<string, string>> = {
   'still-f150-lid-bin': { style: 'willow-swing-lid' },
   'still-f150-green-mat': { color: 'olive-green' },
   'still-f150-olive-cup': { other: 'flowing-clouds' },
+  // MOCK64: round 10
+  'still-f150-cream-frame-mat': { color: 'return-frame-beige' },
+  'still-f150-black-bowl': { color: 'black' },
+  'still-f150-ribbed-candle': { other: 'grey' },
   'still-new-studio-still-cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-color-dark-grey-1pcs-size-30x50': { color: 'dark-grey-1pcs' },
   'still-new-studio-still-cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-color-linen-1pcs-size-30x50': { color: 'linen-1pcs' },
+};
+/** MOCK64: earlier stills whose QA words are not the card's own: the SKU each one shows, so an option named by its SKU
+ *  finds it (tools/make-tour-room.ts `sameItem`). The picture, its QA and its name stay */
+const STILL_SKU: Record<string, Record<string, string>> = {
+  'R-japandi-bath-studio-still-wall-sconce-1': { color: 'black' },
+  'R-japandi-bath-studio-still-toilet-brush-2': { other: 'dark' },
+  'R-japandi-master-studio-still-cushions-3': { other: 'ultimate-dark-gray' },
+  'R-japandi-master-studio-still-pillowcases-2': { color: 'dark-grey-1pcs' },
+  'R-nordic-master-studio-still-trinket-dish-3': { color: '1pcs-style-b' },
 };
 /** MOCK59: the FB148 stills that take the place of an earlier one of the same product (the coordinator, 2026-12-26: the
  *  ribbed terracotta set, whose room layers were drawn to this still) */
@@ -622,7 +635,10 @@ async function rowsPhase(): Promise<void> {
   }
   // MOCK58: the FB148 stills QA passed (docs/qa/fb148-2026-12-25.json `scope: "still"`), pictures only: they add no
   // product to the shop. Each is one SKU of its card: the card's own (`in_room`), or the one FB148_SKU names
-  const fb148 = read<{ rows: Fb148Row[] }>(FB148_QA).rows.filter((r) => r.scope === 'still');
+  const fb148 = read<{ rows: Fb148Row[] }>(FB148_QA)
+    .rows.filter((r) => r.scope === 'still')
+    // MOCK64: a row of round 10 names its still by the file only
+    .map((r) => ({ ...r, still: r.still ?? r.layer.replace(/^.*\/|\.webp$/g, '') }));
   const shot = rows.length;
   for (const r of fb148) {
     const job = `FB148-${r.still}`;
@@ -668,6 +684,14 @@ async function rowsPhase(): Promise<void> {
       });
       report.used.push({ job, card_id: r.card_id, variant: rows[rows.length - 1]!.variant });
     }
+  }
+  for (const r of rows) {
+    const option = STILL_SKU[r.job ?? ''];
+    if (!option) continue;
+    const known = cardFile(r.products[0]!.card_id)?.options?.skus ?? [];
+    if (!known.some((k) => Object.entries(option).every(([x, v]) => k.values?.[x] === v)))
+      throw new Error(`stills: ${r.job} has no SKU ${JSON.stringify(option)}`);
+    r.products = [{ ...r.products[0]!, option }];
   }
   // the cards these stills show, the ones the no-loss audit sells (every scenario at the site's price), for the shop
   const audit = join(GENERATED, 'no-loss.mock37.json');
@@ -794,8 +818,11 @@ async function shopPhase(): Promise<void> {
   }
   if (mix.length) byStyle.set('mix', mix);
   for (const [style, list] of [...byStyle.entries()].sort()) {
-    for (let k = 0; k * PER_ROW * PER_ROW < list.length; k++) {
-      const part = list.slice(k * PER_ROW * PER_ROW, (k + 1) * PER_ROW * PER_ROW);
+    const parts: StudioRow[][] = [];
+    for (let k = 0; k * N < list.length; k++) parts.push(list.slice(k * N, (k + 1) * N));
+    // MOCK64: a last sheet of one row or less is the fifth row of the one before it (a file less, the Artifact's limit)
+    if (parts.length > 1 && parts[parts.length - 1]!.length <= PER_ROW) parts.push([...parts.splice(-2).flat()]);
+    for (const [k, part] of parts.entries()) {
       const cols = Math.min(PER_ROW, part.length);
       const rowsN = Math.ceil(part.length / PER_ROW);
       const W = cols * CELL + (cols - 1) * GAP;
