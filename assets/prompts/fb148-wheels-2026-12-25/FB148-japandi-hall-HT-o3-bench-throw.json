@@ -1,0 +1,58 @@
+{
+ "id": "FB148-japandi-hall-HT-o3-bench-throw",
+ "run_list_id": "RL-japandi-hall-HT-o3-bench-throw",
+ "take": 1,
+ "style": "japandi",
+ "room": "hall",
+ "frame": "HT",
+ "kind": "option",
+ "slot": "bench-throw",
+ "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with one large cotton gauze throw, crinkled with fine crepe lines, pale CREAM linen (#D8CBAD), not tan, with a short loose cream FRINGE on its edges, no label, the product in image 2. The old tan muslin blanket is gone completely. The new throw lies OPEN over the bench and its white cushion in relaxed soft folds, one fringed corner hanging down in front of the bench. The bench, the cushion and the wooden slats behind stay exactly as they are. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it is laid loosely over one end of the bench, with natural folds and one corner hanging.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-hall-HT/o3-bench-throw/crop.png",
+   "sha256": "ed7469964e086dbb3d7e5f20d91bb176f439cf30af4d0d9b204abc71b83f1e70"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-cream-gauze.png",
+   "sha256": "1aeef0af33b525bc0573897514dea0afbcd3405e7eb0699ddd1c354a0e9ec423"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-bench-throw",
+ "crop_px": [
+  1060,
+  870,
+  2233,
+  1530
+ ],
+ "register": {
+  "method": "ecc-affine",
+  "inliers": 28,
+  "median_residual_px": 0.938,
+  "unchanged_share": 0.859,
+  "affine": [
+   [
+    0.9992700219154358,
+    0.0010300000431016088,
+    0.4642600119113922
+   ],
+   [
+    0.00019999999494757503,
+    1.0170999765396118,
+    -6.16772985458374
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-hall-HT/o3-bench-throw/raw.jpg"
+}

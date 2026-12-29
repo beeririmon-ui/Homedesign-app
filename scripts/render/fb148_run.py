@@ -330,18 +330,18 @@ def runlist(path=RUNLIST):
     for Q, qf in ((json.load(open(f, encoding='utf-8')), f) for f in (QA_FILE, L2_FILE, SKU_FILE, QA3_FILE, F150_FILE)):
         tag = Q.get('tag', 'qa')
         for n, x in Q['stills'].items():
-            place = 'It stands on the floor of the backdrop. ' if x['stand'] else 'It is fixed on the plain backdrop wall, seen at a slight angle. '
+            place = x['place'] if 'place' in x else 'It stands on the floor of the backdrop. ' if x['stand'] else 'It is fixed on the plain backdrop wall, seen at a slight angle. '
             J[f'RL-still-{tag}-{n}'] = dict(t0, id=f'RL-still-{tag}-{n}', slot=n, card_id=x['card'], card=None, max_takes=Q.get('still_takes', 1), extra=True, qa=qf,
                                             prompt='Studio product photograph of one product exactly as described (same shape, proportions, colours and materials): '
                                             f"{x['text']} Main colour about {x['hex']}. {place}" + tail)
             fix_s.append(f'RL-still-{tag}-{n}')
         for k, x in Q['edits'].items():
             j = J[k]
-            verb = 'replace ONLY the product in that spot with' if j['kind'] == 'option' else 'add ONLY'
+            verb = 'replace ONLY the product in that spot with' if j['kind'] == 'option' and not x.get('nodef') else 'add ONLY'
             ws = dict(j['wheel_step'], **({'crop': x['crop']} if x.get('crop') else {}))
             inp = j['inputs'] if not (x.get('still') or x.get('path')) else [j['inputs'][0], dict(role='our studio still, checked against the SKU', **(
                 dict(produced_by=f"RL-still-{tag}-{x['still']}") if x.get('still') else dict(path=os.path.expandvars(x['path']))))]
-            J[k] = dict(j, qa=qf, max_takes=x.get('max', Q.get('take', 2)), wheel_step=ws, inputs=inp,
+            J[k] = dict(j, nodef=x.get('nodef'), skip=x.get('skip'), auto_crop=False, qa=qf, max_takes=x.get('max', Q.get('take', 2)), wheel_step=ws, inputs=inp,
                         prompt=_HEAD + f"In image 1, {verb} {x['what']}, the product in image 2. {x['where']} True to its size in centimetres against the furniture. "
                         'Real materials, crisp natural edges, a soft contact shadow where it touches. ' + _TAIL)
             if x.get('card_id'):
@@ -759,7 +759,7 @@ def one(jid, cap, approval, retake=False, prompt_add=''):
     c = W.load_cfg(cp)
     sid = sid_of(j)
     st = c['steps'][sid]
-    if st['kind'] != 'default' and not any(c['steps'][k]['slot'] == st['slot'] and os.path.exists(os.path.join(W.sdir(c, k), 'layer.png')) for k in W.order(c)):
+    if st['kind'] != 'default' and not j.get('nodef') and not any(c['steps'][k]['slot'] == st['slot'] and os.path.exists(os.path.join(W.sdir(c, k), 'layer.png')) for k in W.order(c)):
         raise Refused(f'{jid} waits on the default of its slot (the edit replaces it)')
     if j.get('auto_crop'):
         bb = [json.load(open(os.path.join(W.sdir(c, k), 'cut.json')))['bbox_px'] for k in W.order(c) if c['steps'][k]['slot'] == st['slot'] and os.path.exists(os.path.join(W.sdir(c, k), 'layer.png'))]
@@ -768,7 +768,11 @@ def one(jid, cap, approval, retake=False, prompt_add=''):
     d = W.sdir(c, sid)
     x0, y0, x1, y1 = W.crop_box(c, st)
     crop = os.path.join(d, 'crop.png')
-    W.cv2.imwrite(crop, W.base_of(c, sid)[y0:y1, x0:x1])
+    if j.get('skip'):          # FB150 wheels: the picture without a neighbour that lies on the product (its layer comes back on top)
+        import fb150_w21_lib as B21
+        W.cv2.imwrite(crop, B21.room(os.path.basename(fdir(j)), skip=j['skip'])[y0:y1, x0:x1])
+    else:
+        W.cv2.imwrite(crop, W.base_of(c, sid)[y0:y1, x0:x1])
     rc, img, rec = send(j, prompt, [crop] + [W.X(r) for r in st['refs']], take, st.get('aspect', '16:9'), '2K', dict(step=sid, crop_px=[x0, y0, x1, y1]))
     if rc:
         return rc

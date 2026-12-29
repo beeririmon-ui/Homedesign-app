@@ -1,0 +1,58 @@
+{
+ "id": "FB148-modern-country-master-MB0-o3-throw",
+ "run_list_id": "RL-modern-country-master-MB0-o3-throw",
+ "take": 1,
+ "style": "modern-country",
+ "room": "master",
+ "frame": "MB0",
+ "kind": "option",
+ "slot": "throw",
+ "product": "bedspread-cj-muslin-blanket-beige-150x200",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with one plain cotton muslin blanket, 150 x 200 cm: six soft layers of gauze with fine crinkled lines, one plain light oat BEIGE colour, a plain straight stitched hem on every side, NO fringe, NO ruffle, no label, the product in image 2. The old ruffled blanket is gone completely. The new blanket lies OPEN across the lower half of the bed over the linen duvet, in relaxed soft folds, from one side of the bed to the other, one corner hanging a little lower at the front, behind the white footboard rail, which stays fully visible. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it is OPEN: laid across the lower half of the bed in natural soft folds, one side hanging over the front of the bed.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/modern-country-master-MB0/o3-throw/crop.png",
+   "sha256": "d8fcdae1b012706ac7bd0c3954a87269d2447fd904c88b5602711ff52143e8db"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-new-studio-still-bedspread-cj-muslin-blanket-beige-150x200.png",
+   "sha256": "40928ce68b9caa9c0e3c64953edef195df81fb514c9c534e117389063694cef0"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-throw",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 363,
+  "median_residual_px": 0.705,
+  "unchanged_share": 0.6705,
+  "affine": [
+   [
+    0.99921,
+    -0.00022,
+    0.33652
+   ],
+   [
+    4e-05,
+    0.99084,
+    6.02217
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/modern-country-master-MB0/o3-throw/raw.jpg"
+}

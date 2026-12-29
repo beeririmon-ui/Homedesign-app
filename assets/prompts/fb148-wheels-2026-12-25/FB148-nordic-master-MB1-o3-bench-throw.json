@@ -1,0 +1,58 @@
+{
+ "id": "FB148-nordic-master-MB1-o3-bench-throw",
+ "run_list_id": "RL-nordic-master-MB1-o3-bench-throw",
+ "take": 1,
+ "style": "nordic",
+ "room": "master",
+ "frame": "MB1",
+ "kind": "option",
+ "slot": "bench-throw",
+ "product": "bench-throw-cj-waffle-blanket-200x230-light-grey",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with one waffle blanket in neutral MID GREY with darker hollows in its small square cells, like a fine dark dotted grid, plain narrow hem, NO fringe, the product in image 2. The old cream throw on the bench is gone completely. The grey blanket lies OPEN over the left half of the bench at the foot of the bed, in natural loose folds, one end hanging down over the front of the bench. The bench, the bed and the rug stay as they are. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it is laid loosely over one end of the bench, with natural folds and one corner hanging.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/nordic-master-MB1/o3-bench-throw/crop.png",
+   "sha256": "3bfe15a2488b28908999c9973d063c8f8d813e2950f1c04e3424c672fcf493a2"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-waffle-grey.png",
+   "sha256": "2b1c5f937bda702f635d8d1dfc249869c53bb60e9bc8d4878678644fe031ba06"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-bench-throw",
+ "crop_px": [
+  0,
+  900,
+  1120,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 123,
+  "median_residual_px": 0.238,
+  "unchanged_share": 0.9386,
+  "affine": [
+   [
+    0.99994,
+    -3e-05,
+    0.03028
+   ],
+   [
+    -5e-05,
+    0.99221,
+    2.45434
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/nordic-master-MB1/o3-bench-throw/raw.jpg"
+}
