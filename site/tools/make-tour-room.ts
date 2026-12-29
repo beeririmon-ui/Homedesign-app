@@ -1957,7 +1957,9 @@ else {
     cardSheets.push([meta.width!, meta.height!]);
     await cs.webp(c.pool ? { lossless: true, effort: 2 } : { quality: 88, alphaQuality: 100, effort: 5 }).toFile(join(OUT, `${pageName('cards', pg + 1)}.${CARD}.webp`));
   }
-  // MOCK8 (FB20), MOCK12: the studio pictures, every product's that has one, on sheets of 2048 (the Artifact's file limit)
+  // MOCK8 (FB20), MOCK12: the studio pictures, every product's that has one, on sheets (the Artifact's file limit). MOCK63:
+  // a sheet of up to 8 × 8 cells, so a frame's pictures are one file, not two or three: the strip under the room reads
+  // them all anyway. Shown by the page as a picture, never a GPU texture, as the pools' (make-style-pools.ts STUDIO * 8)
   const have = shownList.filter((s) => studioOf.get(s.key));
   const studioAt: Record<string, SheetRef> = {};
   const studioSheets: Record<'studio' | 'studio-prints', [number, number][]> = { studio: [], 'studio-prints': [] };
@@ -1973,7 +1975,7 @@ else {
         return { data, w: info.width, h: info.height, ch: 3 as const };
       }),
     );
-    const sat = pack(spcs, 2048);
+    const sat = pack(spcs, STUDIO * 8 + 14);
     for (let pg = 0; pg <= Math.max(-1, ...sat.map((a) => a.page)); pg++) {
       const ss = await sheet(spcs, sat, pg, 3);
       const meta = await ss.metadata();

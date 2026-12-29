@@ -45,7 +45,7 @@ type Frame = {
   zoom_plate?: unknown;
 };
 
-const VERSION = 'mock58-1';
+const VERSION = 'mock63-1';
 const W = 1920;
 const STUDIO = 512;
 /** a pool's page: the GPU's safe texture size on every card that runs the tour */
@@ -149,33 +149,29 @@ const SHADOW_FILL = 0.85;
 function packFrames(sizes: { w: number; h: number; f: number }[], max: number, fill: number): { page: number; x: number; y: number }[] {
   const at: { page: number; x: number; y: number }[] = [];
   const area = (ix: number[]) => ix.reduce((s, i) => s + sizes[i]!.w * sizes[i]!.h, 0);
-  let base = 0;
-  let cur: number[] = [];
-  const flush = () => {
-    if (!cur.length) return;
-    const got = pack(
-      cur.map((i) => sizes[i]!),
+  const packed = (ix: number[]) =>
+    pack(
+      ix.map((i) => sizes[i]!),
       max,
     );
-    cur.forEach((i, j) => (at[i] = { ...got[j]!, page: got[j]!.page + base }));
-    base += Math.max(...got.map((g) => g.page)) + 1;
-    cur = [];
-  };
-  for (const f of [...new Set(sizes.map((s) => s.f))]) {
-    const mine = sizes.flatMap((s, i) => (s.f === f ? [i] : []));
-    const both = [...cur, ...mine];
-    if (
-      cur.length &&
-      (area(both) > fill * max * max ||
-        pack(
-          both.map((i) => sizes[i]!),
-          max,
-        ).some((g) => g.page > 0))
-    )
-      flush();
-    cur.push(...mine);
+  // MOCK63: a frame goes on the fullest page it still fits under the same fill, not only on the last one (the frames'
+  // order left pages almost empty); a room still reads one page of a kind
+  const groups: number[][] = [];
+  const frames = [...new Set(sizes.map((s) => s.f))].map((f) => sizes.flatMap((s, i) => (s.f === f ? [i] : [])));
+  for (const mine of frames.sort((a, b) => area(b) - area(a))) {
+    const fits = groups
+      .map((g, n) => ({ n, area: area(g) }))
+      .sort((a, b) => b.area - a.area)
+      .find(({ n, area: a }) => a + area(mine) <= fill * max * max && packed([...groups[n]!, ...mine]).every((g) => g.page === 0));
+    if (fits) groups[fits.n]!.push(...mine);
+    else groups.push([...mine]);
   }
-  flush();
+  let base = 0;
+  for (const g of groups) {
+    const got = packed(g);
+    g.forEach((i, j) => (at[i] = { ...got[j]!, page: got[j]!.page + base }));
+    base += Math.max(...got.map((x) => x.page)) + 1;
+  }
   return at;
 }
 /** MOCK44: what a piece draws (a product: its alpha; a shadow: below white; a light: above black), and one pixel

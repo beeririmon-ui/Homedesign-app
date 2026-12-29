@@ -9,6 +9,7 @@
  *   tsx tools/supplier-images.ts             part of `npm run prepare:data`, after the catalog
  *   tsx tools/supplier-images.ts --offline   never download: a product without a cached original gets no photo
  *   tsx tools/supplier-images.ts --force     re-encode even when the output is up to date
+ *   tsx tools/supplier-images.ts --prints    only the print wheels' pictures (below), into the cache
  *
  * Input:  .generated/catalog.full.json (supplier_image.url per shown product; the public catalog never has the url)
  * Cache:  .cache/supplier-images/<sha256(url)>.bin, gitignored (a second build does not hit the network)
@@ -24,6 +25,9 @@
  * compact options). The product page swaps the supplier photo for the chosen option's. The Artifact ships only the
  * first ARTIFACT_OPTION_FILES of them (`artifact: true`), so it stays inside its file limit; the others fall back to
  * the product's photo there.
+ *
+ * MOCK63: the print wheels' artwork (tools/lib/print-art.ts): exactly the SKU pictures the tour files' `print_wheel` names,
+ * into the cache only (tools/make-tour-room.ts reads them there), one request every 1.5 seconds.
  */
 import sharp from 'sharp';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -34,6 +38,7 @@ import { tmpdir } from 'node:os';
 import { expandOptions, type FullCatalog, type SupplierImageManifest } from '@hd/shared';
 import { GENERATED, MEDIA_OUT, SITE, sitePath } from './lib/paths';
 import { publicManifest, withheld, type Rights } from './lib/image-rights';
+import { cachePrintPictures, printPictures } from './lib/print-art';
 import { LEDGER_SHOP, sha256, writeLedger, type LedgerEntry } from './lib/rights-content';
 
 const WIDTH = 800;
@@ -244,4 +249,12 @@ function shopLedger(manifest: SupplierImageManifest, used: Map<string, string>):
   return entries;
 }
 
-await main();
+async function prints(): Promise<void> {
+  const pictures = printPictures();
+  const r = await cachePrintPictures({ pictures, cacheDir: CACHE, get: original, offline: OFFLINE });
+  console.log(`print wheels: ${pictures.length} SKU pictures (${r.cached} cached, ${r.fetched} downloaded, ${r.missing.length} missing)`);
+  for (const p of r.missing) console.warn(`  missing print picture: ${p.card} ${p.design} ${p.size}`);
+}
+
+if (!process.argv.includes('--prints')) await main();
+await prints();
