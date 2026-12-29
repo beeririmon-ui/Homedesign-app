@@ -216,6 +216,9 @@ const DRAWN: Record<string, string> = {
   'bedspread-cj-six-layer-gauze-quilt': '04-beige-khaki',
   // MOCK63: the ivory fringe throw (the card's own SKU is pecan) and the natural beech arches (its own is walnut)
   'sofa-cover-cj-cotton-muslin-fringe': 'white',
+  // and two whose studio picture was another colour's: the light grey throw (brown), the natural pillowcases (caramel)
+  'chair-throw-cj-cotton-linen-light-gray-200x230': 'light-gray',
+  'pillowcases-cj-pure-linen-envelope-pair-48x74': 'a-pair-of-rain-and-dew-hemp',
   'bookends-aliexpress-solid-beech-arch-bookends-with-black-steel': '7',
 };
 /** the options tools/studio-exclude.json keeps off the site, in any style (scripts/release.py guards it): they wait here too,
@@ -467,6 +470,9 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
       sample: wheels[0]?.slot ?? null,
       wheels: wheels.map((s) => s.slot),
       variant_cards: Object.fromEntries(wheels.flatMap((s) => s.items.slice(1).map((x) => [x.product, x.card]))),
+      // MOCK63: a product named by its SKU takes a studio picture of that SKU only (make-tour-room.ts `skuNamed`), never the
+      // one still its room has of the card in another colour (the beech arches were shown in walnut outside the room)
+      variants: Object.fromEntries(list.flatMap((s) => s.items.filter((x) => x.card && x.product !== x.card).map((x) => [x.product, x.product]))),
       pool: m.previous ? 'm44' : 'm57',
       slots: Object.fromEntries(list.map((s) => [s.slot, slotCfg(s)])),
     });

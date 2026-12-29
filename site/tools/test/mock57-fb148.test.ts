@@ -104,6 +104,14 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
       expect(slot(f, s)!.options[0]!.contents_he, `${f} ${s}`).toBe('נמכר כזוג');
     expect(slot('entry-h0--modern-country', 'wall-sconce')!.options.find((o) => o.card_id?.startsWith('accent-sconces'))?.contents_he).toBe('נמכר כזוג');
   });
+  it('MOCK63: the picture outside the room is the colour in the room, never the card’s other one', () => {
+    const still = (f: string, key: string) =>
+      read<{ used: Record<string, { still: string | null }> }>(sitePath(`.generated/studio-used.${f}.json`)).used[key]!.still;
+    expect(still('work.nordic', 'bookends:1')).toMatch(/-7$/);
+    expect(still('work.mediterranean', 'bookends:1')).toMatch(/-7$/);
+    expect(still('work.nordic', 'chair-throw:1')).toMatch(/-light-gray$/);
+    for (const f of ['master.nordic', 'master-mb1.nordic']) expect(still(f, 'pillowcases:1')).toMatch(/rain-and-dew-hemp$/);
+  });
   // the layer's colour (the FB148 manifest's option) is the SKU that goes to the cart
   it('the colour in the room is the colour in the cart', () => {
     const skus = read<Record<string, Record<string, Record<string, string>>>>(sitePath('.generated/tour-skus.json'));
