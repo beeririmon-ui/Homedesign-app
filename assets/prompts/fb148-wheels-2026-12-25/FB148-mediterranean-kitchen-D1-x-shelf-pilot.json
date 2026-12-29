@@ -1,0 +1,58 @@
+{
+ "id": "FB148-mediterranean-kitchen-D1-x-shelf-pilot",
+ "run_list_id": "RL-mediterranean-kitchen-D1-x-shelf-pilot",
+ "take": 1,
+ "style": "mediterranean",
+ "room": "kitchen",
+ "frame": "D1",
+ "kind": "default",
+ "slot": "tableware-set",
+ "product": "tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY nothing new: only make the dishes that already stand on the shelf photorealistic: the stack of cream satin-glazed plates and two bowls with thin golden brown lips, and the three sandy unglazed stoneware mugs with a glossy cream band at the rim, as a real photograph of real glazed ceramic with soft window light from the left. Image 2 shows only the glaze and colour of the plates, NOT their view, the product in image 2. KEEP the exact outline, size, place and camera view of every plate, bowl and mug in image 1: the shelf is ABOVE the eye of the camera and they are seen slightly from BELOW, so no inside and no top face of any plate, bowl or mug is visible, the rims stay thin closed lines, and the front edge of the shelf hides their feet. Do not tilt or turn them. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-kitchen-D1/x-shelf-pilot/crop.png",
+   "sha256": "a1030b02ca9f247576756f6b27d13570d35b4f862792eefefcce501909bcd81c"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-satin-stack.png",
+   "sha256": "fe22b8fea0f0789360aac1e3b9aa8e20f1f5b3a2b53e465c220dba81782e9b8b"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "x-shelf-pilot",
+ "crop_px": [
+  1820,
+  144,
+  2720,
+  650
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 50,
+  "median_residual_px": 0.206,
+  "unchanged_share": 0.9574,
+  "affine": [
+   [
+    1.00017,
+    -0.00059,
+    0.08314
+   ],
+   [
+    -0.00029,
+    0.99193,
+    2.17746
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-kitchen-D1/x-shelf-pilot/raw.jpg"
+}

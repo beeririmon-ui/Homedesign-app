@@ -341,7 +341,7 @@ def runlist(path=RUNLIST):
             ws = dict(j['wheel_step'], **({'crop': x['crop']} if x.get('crop') else {}))
             inp = j['inputs'] if not (x.get('still') or x.get('path')) else [j['inputs'][0], dict(role='our studio still, checked against the SKU', **(
                 dict(produced_by=f"RL-still-{tag}-{x['still']}") if x.get('still') else dict(path=os.path.expandvars(x['path']))))]
-            J[k] = dict(j, nodef=x.get('nodef'), skip=x.get('skip'), auto_crop=False, qa=qf, max_takes=x.get('max', Q.get('take', 2)), wheel_step=ws, inputs=inp,
+            J[k] = dict(j, nodef=x.get('nodef'), skip=x.get('skip'), image1=x.get('image1'), auto_crop=False, qa=qf, max_takes=x.get('max', Q.get('take', 2)), wheel_step=ws, inputs=inp,
                         prompt=_HEAD + f"In image 1, {verb} {x['what']}, the product in image 2. {x['where']} True to its size in centimetres against the furniture. "
                         'Real materials, crisp natural edges, a soft contact shadow where it touches. ' + _TAIL)
             if x.get('card_id'):
@@ -768,7 +768,9 @@ def one(jid, cap, approval, retake=False, prompt_add=''):
     d = W.sdir(c, sid)
     x0, y0, x1, y1 = W.crop_box(c, st)
     crop = os.path.join(d, 'crop.png')
-    if j.get('skip'):          # FB150 wheels: the picture without a neighbour that lies on the product (its layer comes back on top)
+    if j.get('image1'):        # FB157 pilot: the composition drawn in code, on our own plate
+        W.cv2.imwrite(crop, W.cv2.imread(os.path.join(scr(), j['image1']))[y0:y1, x0:x1])
+    elif j.get('skip'):        # FB150 wheels: the picture without a neighbour that lies on the product (its layer comes back on top)
         import fb150_w21_lib as B21
         W.cv2.imwrite(crop, B21.room(os.path.basename(fdir(j)), skip=j['skip'])[y0:y1, x0:x1])
     else:
