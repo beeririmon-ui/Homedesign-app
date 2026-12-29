@@ -1,0 +1,61 @@
+{
+ "id": "FB148-modern-country-master-MB0-o4-curtains",
+ "run_list_id": "RL-modern-country-master-MB0-o4-curtains",
+ "take": 1,
+ "style": "modern-country",
+ "room": "master",
+ "frame": "MB0",
+ "kind": "option",
+ "slot": "curtains",
+ "product": "curtains-cj-ruffled-edge-cream-150x300",
+ "option": {
+  "color": "ruffled-rod",
+  "size": "150x300"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with one curtain panel, 150 x 300 cm, in half sheer warm CREAM cotton linen, drawn open to a bundle of soft folds, with a gathered RUFFLE of the same cloth, 6 cm wide, down its whole side edge; no tassels, the product in image 2. It hangs in exactly the same place as the curtain that hangs there now: the same line on top, the same narrow bundle, from the top of the picture down to the floor; the plain hem just touches the floor, without a puddle. The ruffle on its free edge, the one that faces the room, is clearly seen from top to bottom. The old curtain is gone completely, with its tassels. The window, the walls, the bed and the nightstand stay exactly as they are. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light. The curtain hangs open at full length in soft vertical folds, with its own weave, sheerness and edge finish, never folded.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/modern-country-master-MB0/o4-curtains/crop.png",
+   "sha256": "56bce58435b21f2df2bc46bed0fbd89faf18ee104661d91d62e6f245a9a0cad7"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-c-ruffle.png",
+   "sha256": "550920349d4679dc770906181630ccd94f4b0d4bf2fb144bbcc4ebe336d9c5b0"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o4-curtains",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 422,
+  "median_residual_px": 0.806,
+  "unchanged_share": 0.6356,
+  "affine": [
+   [
+    0.99916,
+    0.00025,
+    -0.05474
+   ],
+   [
+    -0.0,
+    0.99079,
+    5.99585
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/modern-country-master-MB0/o4-curtains/raw.jpg"
+}

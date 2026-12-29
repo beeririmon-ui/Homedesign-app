@@ -320,8 +320,8 @@ def runlist(path=RUNLIST):
         fb150.append(i)
     for i, x in json.load(open(F150_FILE, encoding='utf-8')).get('new', {}).items():      # a published layer that QA sent back and the list has no job for
         j = J[x['like']]
-        J[i] = dict(j, id=i, slot=x['slot'], card_id=x['card_id'], card=None, option=None, option_n=1, box_px=x['box'], extra=True, refix=True, why=x['why'],
-                    wheel_step=dict(j['wheel_step'], slot=x['slot'], product=x['card_id'], crop=x['crop']))
+        J[i] = dict(j, id=i, slot=x['slot'], card_id=x['card_id'], card=None, option=None, option_n=1, box_px=x['box'], extra=True, refix=True, why=x['why'], kind=x.get('kind', j['kind']),
+                    wheel_step=dict(j['wheel_step'], slot=x['slot'], product=x['card_id'], crop=x['crop'], kind=x.get('kind', j['wheel_step']['kind'])))
         fb150.append(i)
     # QA rounds: a new still where it does not match the SKU, then one more edit with a corrected text
     t0 = J['RL-still-new-studio-still-desk-organizer-cj-cave-stone-pen-cup-8x11']
@@ -344,6 +344,8 @@ def runlist(path=RUNLIST):
             J[k] = dict(j, nodef=x.get('nodef'), skip=x.get('skip'), image1=x.get('image1'), auto_crop=False, qa=qf, max_takes=x.get('max', Q.get('take', 2)), wheel_step=ws, inputs=inp,
                         prompt=_HEAD + f"In image 1, {verb} {x['what']}, the product in image 2. {x['where']} True to its size in centimetres against the furniture. "
                         'Real materials, crisp natural edges, a soft contact shadow where it touches. ' + _TAIL)
+            if 'stage' in x:
+                J[k]['stage'] = x['stage']
             if x.get('card_id'):
                 J[k].update(card_id=x['card_id'], card=x['card'], option=x.get('option'), extra=True, fix_card=True)
                 J[k]['wheel_step']['product'] = x['card_id']
@@ -759,7 +761,7 @@ def one(jid, cap, approval, retake=False, prompt_add=''):
     c = W.load_cfg(cp)
     sid = sid_of(j)
     st = c['steps'][sid]
-    if st['kind'] != 'default' and not j.get('nodef') and not any(c['steps'][k]['slot'] == st['slot'] and os.path.exists(os.path.join(W.sdir(c, k), 'layer.png')) for k in W.order(c)):
+    if st['kind'] != 'default' and not j.get('nodef') and not j.get('skip') and not any(c['steps'][k]['slot'] == st['slot'] and os.path.exists(os.path.join(W.sdir(c, k), 'layer.png')) for k in W.order(c)):
         raise Refused(f'{jid} waits on the default of its slot (the edit replaces it)')
     if j.get('auto_crop'):
         bb = [json.load(open(os.path.join(W.sdir(c, k), 'cut.json')))['bbox_px'] for k in W.order(c) if c['steps'][k]['slot'] == st['slot'] and os.path.exists(os.path.join(W.sdir(c, k), 'layer.png'))]

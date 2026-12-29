@@ -1,0 +1,61 @@
+{
+ "id": "FB148-japandi-bath-B2-o4-shower-curtain",
+ "run_list_id": "RL-japandi-bath-B2-o4-shower-curtain",
+ "take": 1,
+ "style": "japandi",
+ "room": "bath",
+ "frame": "B2",
+ "kind": "option",
+ "slot": "shower-curtain",
+ "product": "shower-curtain-cj-linen-look-charcoal-200x240",
+ "option": {
+  "color": "linen-gray-large-hole",
+  "size": "200x240"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with one OPAQUE shower curtain, 200 x 240 cm, in neutral CHARCOAL grey linen-look cloth with short lighter slubs, matt, never blue, the product in image 2. It hangs from the same rod in exactly the same place as the curtain that hangs there now, the same width of the bundle, in about 8 loose vertical folds. Its straight hem ends 5 cm above the floor, no puddle. The old curtain is gone completely. The room side of the cloth is lit, a soft shadow falls into the shower. No light glows through the cloth. The cloth goes up out of the picture or to the rod, no metal rings are drawn. The walls, the tiles, the floor, the plant and the stool stay exactly as they are. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light. Image 2 shows the textile folded, only for its fabric, colour and pattern: never draw a folded stack in the room. In the room it hangs open from its rod in vertical folds.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-bath-B2/o4-shower-curtain/crop.png",
+   "sha256": "1d4c8b56a0e6e3dfbdd4aeaa8f11f68e938baca17eb265ae88484ba8c85299f5"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-c-charcoal.png",
+   "sha256": "56c2028b327e18084afe9efcee3c8da7f9dc18fc18563e9984ec85f148ab7ef6"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o4-shower-curtain",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 205,
+  "median_residual_px": 1.133,
+  "unchanged_share": 0.4647,
+  "affine": [
+   [
+    0.99884,
+    -0.00355,
+    4.08035
+   ],
+   [
+    0.00013,
+    0.99314,
+    3.44127
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-bath-B2/o4-shower-curtain/raw.jpg"
+}

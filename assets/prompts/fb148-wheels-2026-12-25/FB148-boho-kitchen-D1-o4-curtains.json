@@ -1,0 +1,61 @@
+{
+ "id": "FB148-boho-kitchen-D1-o4-curtains",
+ "run_list_id": "RL-boho-kitchen-D1-o4-curtains",
+ "take": 1,
+ "style": "boho",
+ "room": "kitchen",
+ "frame": "D1",
+ "kind": "option",
+ "slot": "curtains",
+ "product": "curtains-cj-diamond-lace-insert-150x300",
+ "option": {
+  "color": "diamond-plaid-stitching",
+  "size": "150x300"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with one curtain panel, 150 x 300 cm, in warm greyish beige linen-look cloth with vertical bands of cream openwork lace, each 8 cm wide, a ladder of squares with a small diamond in each, and small beige tassels down the free edge, the product in image 2. It hangs in exactly the same place as the curtain that hangs there now, the same bundle beside the window, from the top of the picture down behind the table and the chairs. At least two of the lace bands are clearly seen on the folds from top to bottom. The old curtain is gone completely. The window, the walls, the table, the chairs and the lamp stay exactly as they are. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light. The curtain hangs open at full length in soft vertical folds, with its own weave, sheerness and edge finish, never folded.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/boho-kitchen-D1/o4-curtains/crop.png",
+   "sha256": "ffa64b57b48fd352a288b01ae81db4fccd6b154c41daf363086089aac3d05bd5"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-c-diamond.png",
+   "sha256": "849e9cbe187970d51827a3077b31cb14dbb239dbcb33b168193f4b4809a6454b"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o4-curtains",
+ "crop_px": [
+  0,
+  0,
+  2100,
+  1181
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 339,
+  "median_residual_px": 0.659,
+  "unchanged_share": 0.7547,
+  "affine": [
+   [
+    1.00012,
+    0.00035,
+    -0.33861
+   ],
+   [
+    0.00027,
+    0.99228,
+    4.24168
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/boho-kitchen-D1/o4-curtains/raw.jpg"
+}
