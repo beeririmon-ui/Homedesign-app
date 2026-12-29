@@ -113,12 +113,12 @@
    "option": null,
    "run_list_id": "RL-boho-boy-K-boy-d-bookshelf",
    "step": "d-bookshelf",
-   "layer": "layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
-   "shadow": "shadows/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+   "layer": "layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2--f14b.png",
+   "shadow": "shadows/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2--f14b.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.636,
+     "soft": 0.96,
+     "rough": 0.348,
      "ok": true
     },
     "shadow": {
@@ -129,14 +129,14 @@
     },
     "ok": true
    },
-   "alpha_px": 37621,
-   "alpha_255_px": 30995,
-   "shadow_px": 40164,
+   "alpha_px": 26301,
+   "alpha_255_px": 18483,
+   "shadow_px": 76559,
    "bbox_px": [
-    1121,
-    334,
-    1584,
-    453
+    1122,
+    315,
+    1566,
+    460
    ],
    "registration": {
     "method": "ecc-affine",
@@ -159,7 +159,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-boy-K-boy-d-bookshelf-t2.json",
    "z": 30,
    "shadow_z": 29,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 14, second pass",
+    "by": "scripts/render/fb150_fix14b.py",
+    "what": "warped onto the lines of the wall (the vanishing point of the frames beside it, horizon 680): the pair rises to the right by about 5-7 degrees; above the horizon no top face shows any more, the underside does; the wall is open behind the rail, one soft shade",
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+     "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png"
+    }
+   }
   },
   {
    "slot": "bookends",
@@ -400,12 +409,12 @@
    "option": null,
    "run_list_id": "RL-boho-boy-K-boy-d-pillowcase",
    "step": "d-pillowcase",
-   "layer": "layers/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74--f14.png",
+   "layer": "layers/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74--f14b.png",
    "shadow": "shadows/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74--f14.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.896,
-     "rough": 0.385,
+     "soft": 0.879,
+     "rough": 0.368,
      "ok": true
     },
     "shadow": {
@@ -416,11 +425,11 @@
     },
     "ok": true
    },
-   "alpha_px": 49730,
-   "alpha_255_px": 44857,
+   "alpha_px": 49068,
+   "alpha_255_px": 44300,
    "shadow_px": 64536,
    "bbox_px": [
-    454,
+    455,
     806,
     904,
     999
@@ -448,12 +457,11 @@
    "shadow_z": 79,
    "default": true,
    "fix": {
-    "round": "QA round 14",
-    "by": "scripts/render/fb150_fix14.py",
-    "what": "cut again to the two pillows: the strip of the default bedding under them, the headboard and the wall scraps are out; one soft shade",
+    "round": "QA round 14, second pass",
+    "by": "scripts/render/fb150_fix14b.py",
+    "what": "the dashed black line left of the pillow is out: the edge is cut on the cloth",
     "previous": {
-     "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74.png",
-     "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74.png"
+     "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74--f14.png"
     }
    }
   },
@@ -466,8 +474,8 @@
    },
    "run_list_id": "RL-boho-boy-K-boy-d-bedspread",
    "step": "d-bedspread",
-   "layer": "layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--f14.png",
-   "shadow": "shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--f14.png",
+   "layer": "layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--f14b.png",
+   "shadow": "shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--f14b.png",
    "edge_gates": {
     "jag": {
      "soft": 1.0,
@@ -484,7 +492,7 @@
    },
    "alpha_px": 204026,
    "alpha_255_px": 194049,
-   "shadow_px": 230285,
+   "shadow_px": 222327,
    "bbox_px": [
     682,
     910,
@@ -514,12 +522,12 @@
    "shadow_z": 89,
    "default": true,
    "fix": {
-    "round": "QA round 14",
-    "by": "scripts/render/fb150_fix14.py",
-    "what": "found with the other options: the scraps of rail, post and sheet round the throw are out, so it goes with every bedding; one soft shade",
+    "round": "QA round 14, second pass",
+    "by": "scripts/render/fb150_fix14b.py",
+    "what": "the shade does not fall on the footboard any more: it stands in front of the throw",
     "previous": {
-     "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200.png",
-     "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200.png"
+     "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--f14.png",
+     "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--f14.png"
     }
    }
   },
@@ -890,12 +898,12 @@
     "option": null,
     "run_list_id": "RL-boho-boy-K-boy-d-bookshelf",
     "step": "d-bookshelf",
-    "layer": "layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
-    "shadow": "shadows/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+    "layer": "layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2--f14b.png",
+    "shadow": "shadows/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2--f14b.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.636,
+      "soft": 0.96,
+      "rough": 0.348,
       "ok": true
      },
      "shadow": {
@@ -906,14 +914,14 @@
      },
      "ok": true
     },
-    "alpha_px": 37621,
-    "alpha_255_px": 30995,
-    "shadow_px": 40164,
+    "alpha_px": 26301,
+    "alpha_255_px": 18483,
+    "shadow_px": 76559,
     "bbox_px": [
-     1121,
-     334,
-     1584,
-     453
+     1122,
+     315,
+     1566,
+     460
     ],
     "registration": {
      "method": "ecc-affine",
@@ -936,7 +944,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-boy-K-boy-d-bookshelf-t2.json",
     "z": 30,
     "shadow_z": 29,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 14, second pass",
+     "by": "scripts/render/fb150_fix14b.py",
+     "what": "warped onto the lines of the wall (the vanishing point of the frames beside it, horizon 680): the pair rises to the right by about 5-7 degrees; above the horizon no top face shows any more, the underside does; the wall is open behind the rail, one soft shade",
+     "previous": {
+      "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+      "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png"
+     }
+    }
    }
   ],
   "bookends": [
@@ -1326,25 +1343,25 @@
     "option": null,
     "run_list_id": "RL-boho-boy-K-boy-o2-bedding",
     "step": "o2-bedding",
-    "layer": "layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune--f14.png",
-    "shadow": "shadows/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune--f14.png",
+    "layer": "layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune--f14b.png",
+    "shadow": "shadows/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune--f14b.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.941,
-      "rough": 0.27,
+      "soft": 0.942,
+      "rough": 0.275,
       "ok": true
      },
      "shadow": {
-      "cut": 0,
+      "cut": 99,
       "torn": 0,
-      "note": false,
+      "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 250616,
-    "alpha_255_px": 242277,
-    "shadow_px": 283485,
+    "alpha_px": 248032,
+    "alpha_255_px": 239645,
+    "shadow_px": 273935,
     "bbox_px": [
      449,
      886,
@@ -1375,12 +1392,12 @@
     },
     "default": false,
     "fix": {
-     "round": "QA round 14",
-     "by": "scripts/render/fb150_fix14.py",
-     "what": "found with the other options: a whole bed in the dune muslin, no scraps of wall, rail and floor in the layer",
+     "round": "QA round 14, second pass",
+     "by": "scripts/render/fb150_fix14b.py",
+     "what": "no shade on the footboard, as on the throws; the cloth did not change",
      "previous": {
-      "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
-      "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune.png"
+      "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune--f14.png",
+      "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune--f14.png"
      }
     }
    },
@@ -1392,12 +1409,12 @@
     "run_list_id": "RL-boho-boy-K-boy-o3-bedding",
     "step": "o3-bedding",
     "sku": "CJCS2783876",
-    "layer": "layers/K-boy/bedding/bedding-cj-washed-linen-natural-set--f14.png",
-    "shadow": "shadows/K-boy/bedding/bedding-cj-washed-linen-natural-set--f14.png",
+    "layer": "layers/K-boy/bedding/bedding-cj-washed-linen-natural-set--f14b.png",
+    "shadow": "shadows/K-boy/bedding/bedding-cj-washed-linen-natural-set--f14b.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.941,
-      "rough": 0.27,
+      "soft": 0.938,
+      "rough": 0.275,
       "ok": true
      },
      "shadow": {
@@ -1408,9 +1425,9 @@
      },
      "ok": true
     },
-    "alpha_px": 250616,
-    "alpha_255_px": 242277,
-    "shadow_px": 283485,
+    "alpha_px": 247587,
+    "alpha_255_px": 239276,
+    "shadow_px": 270832,
     "bbox_px": [
      449,
      886,
@@ -1427,12 +1444,12 @@
     "default": false,
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-boy-K-boy-o3-bedding.json",
     "fix": {
-     "round": "QA round 14",
-     "by": "scripts/render/fb150_fix14.py",
-     "what": "cut again from the return: the sheet, the turned linen and the bed between the pillows and the throw are whole; no strip of wood, no dark tears",
+     "round": "QA round 14, second pass",
+     "by": "scripts/render/fb150_fix14b.py",
+     "what": "the brown strips between the linen and the throw, under cushion 3, are out",
      "previous": {
-      "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedding/bedding-cj-washed-linen-natural-set.png",
-      "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bedding/bedding-cj-washed-linen-natural-set.png"
+      "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedding/bedding-cj-washed-linen-natural-set--f14.png",
+      "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bedding/bedding-cj-washed-linen-natural-set--f14.png"
      }
     }
    }
@@ -1445,12 +1462,12 @@
     "option": null,
     "run_list_id": "RL-boho-boy-K-boy-d-pillowcase",
     "step": "d-pillowcase",
-    "layer": "layers/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74--f14.png",
+    "layer": "layers/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74--f14b.png",
     "shadow": "shadows/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74--f14.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.896,
-      "rough": 0.385,
+      "soft": 0.879,
+      "rough": 0.368,
       "ok": true
      },
      "shadow": {
@@ -1461,11 +1478,11 @@
      },
      "ok": true
     },
-    "alpha_px": 49730,
-    "alpha_255_px": 44857,
+    "alpha_px": 49068,
+    "alpha_255_px": 44300,
     "shadow_px": 64536,
     "bbox_px": [
-     454,
+     455,
      806,
      904,
      999
@@ -1493,12 +1510,11 @@
     "shadow_z": 79,
     "default": true,
     "fix": {
-     "round": "QA round 14",
-     "by": "scripts/render/fb150_fix14.py",
-     "what": "cut again to the two pillows: the strip of the default bedding under them, the headboard and the wall scraps are out; one soft shade",
+     "round": "QA round 14, second pass",
+     "by": "scripts/render/fb150_fix14b.py",
+     "what": "the dashed black line left of the pillow is out: the edge is cut on the cloth",
      "previous": {
-      "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74.png",
-      "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74.png"
+      "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74--f14.png"
      }
     }
    },
@@ -1630,8 +1646,8 @@
     },
     "run_list_id": "RL-boho-boy-K-boy-d-bedspread",
     "step": "d-bedspread",
-    "layer": "layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--f14.png",
-    "shadow": "shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--f14.png",
+    "layer": "layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--f14b.png",
+    "shadow": "shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--f14b.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -1648,7 +1664,7 @@
     },
     "alpha_px": 204026,
     "alpha_255_px": 194049,
-    "shadow_px": 230285,
+    "shadow_px": 222327,
     "bbox_px": [
      682,
      910,
@@ -1678,12 +1694,12 @@
     "shadow_z": 89,
     "default": true,
     "fix": {
-     "round": "QA round 14",
-     "by": "scripts/render/fb150_fix14.py",
-     "what": "found with the other options: the scraps of rail, post and sheet round the throw are out, so it goes with every bedding; one soft shade",
+     "round": "QA round 14, second pass",
+     "by": "scripts/render/fb150_fix14b.py",
+     "what": "the shade does not fall on the footboard any more: it stands in front of the throw",
      "previous": {
-      "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200.png",
-      "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200.png"
+      "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--f14.png",
+      "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--f14.png"
      }
     }
    },
@@ -1696,8 +1712,8 @@
     },
     "run_list_id": "RL-boho-boy-K-boy-o2-bedspread",
     "step": "o2-bedspread",
-    "layer": "layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--green--f14.png",
-    "shadow": "shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--green--f14.png",
+    "layer": "layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--green--f14b.png",
+    "shadow": "shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--green--f14b.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -1726,7 +1742,7 @@
     },
     "alpha_px": 204026,
     "alpha_255_px": 194049,
-    "shadow_px": 230285,
+    "shadow_px": 222327,
     "bbox_px": [
      682,
      910,
@@ -1738,12 +1754,12 @@
     },
     "default": false,
     "fix": {
-     "round": "QA round 14",
-     "by": "scripts/render/fb150_fix14.py",
-     "what": "found with the other options: the scraps of rail, post and sheet round the throw are out, so it goes with every bedding; one soft shade",
+     "round": "QA round 14, second pass",
+     "by": "scripts/render/fb150_fix14b.py",
+     "what": "the shade does not fall on the footboard any more: it stands in front of the throw",
      "previous": {
-      "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--green.png",
-      "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--green.png"
+      "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--green--f14.png",
+      "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--green--f14.png"
      }
     }
    },
@@ -1755,8 +1771,8 @@
     "run_list_id": "RL-boho-boy-K-boy-o3-bedspread",
     "step": "o3-bedspread",
     "sku": "CJYD2786250",
-    "layer": "layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--f14.png",
-    "shadow": "shadows/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--f14.png",
+    "layer": "layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--f14b.png",
+    "shadow": "shadows/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--f14b.png",
     "edge_gates": {
      "jag": {
       "soft": 0.98,
@@ -1764,7 +1780,7 @@
       "ok": true
      },
      "shadow": {
-      "cut": 0,
+      "cut": 5,
       "torn": 0,
       "note": false,
       "ok": true
@@ -1773,7 +1789,7 @@
     },
     "alpha_px": 200904,
     "alpha_255_px": 193083,
-    "shadow_px": 228466,
+    "shadow_px": 218934,
     "bbox_px": [
      689,
      918,
@@ -1790,12 +1806,12 @@
     "default": false,
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-boy-K-boy-o3-bedspread.json",
     "fix": {
-     "round": "QA round 14",
-     "by": "scripts/render/fb150_fix14.py",
-     "what": "cut again from the return: the outline, the tassel and the dark line of the default cushion are out, the quilt goes on under any cushion",
+     "round": "QA round 14, second pass",
+     "by": "scripts/render/fb150_fix14b.py",
+     "what": "the shade does not fall on the footboard any more: it stands in front of the throw",
      "previous": {
-      "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
-      "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt.png"
+      "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--f14.png",
+      "shadow": "assets/renders/fb148-2026-12-25/boho-boy/shadows/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--f14.png"
      }
     }
    }
@@ -2203,5 +2219,5 @@
    "why": "RL-boho-boy-K-boy-o2-wall-sconce waits on the Seedream still RL-still-boho-master-studio-still-bedside-sconces-2"
   }
  ],
- "updated": "2026-12-29T21:38:19+00:00"
+ "updated": "2026-12-29T22:15:15+00:00"
 }
