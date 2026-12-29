@@ -1,0 +1,329 @@
+{
+ "FOR-QA-WHEEL-COLOR-FIX2": {
+  "date": "2026-12-29",
+  "by": "render-agent",
+  "cost_usd": 0,
+  "status": "waits on QA; no manifest changed",
+  "method": "scripts/render/fb150_wheelcolor_fix2.py",
+  "attempts": "TWO code runs per row, not one as asked: the first had a mask fault and was replaced. No third run; what was not clean after the second is dropped",
+  "notes": [
+   "the card of the green gauze now says forest green (name and label_he); its file name and id are unchanged",
+   "fb150_sku.json holds no SKU id for the 8 cards (it maps stills to cards), so it was NOT changed. The wrong ids sit in the fb148 manifests of japandi-bath B1 (d-candle, o2-candle, o2-toilet-brush) and japandi-master MB0/MB1 (o3-pillowcases, o3-cushions); not touched. Other rows with the same ids are in other colours: check the drawing before changing them"
+  ],
+  "rows": [
+   {
+    "n": 0,
+    "frame": "bath.mediterranean",
+    "slot": "bath-mat",
+    "card_id": "bath-mat-cj-tufted-cotton-frame-beige-40x60",
+    "colour": "frame beige",
+    "colour_label_was": null,
+    "sku": "CJYD289719801AZ",
+    "layer": "assets/renders/wheel-color-2026-12-29/mediterranean-bath/layers/B2/bath-mat/bath-mat-cj-tufted-cotton-frame-beige-40x60--wc-frame-beige-v2.png",
+    "shadow": null,
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/mediterranean-bath/layers/B2/bath-mat/bath-mat-cj-tufted-cotton-frame-beige-40x60--wc-frame-beige.png",
+    "source_layer": "assets/renders/fb148-2026-12-25/mediterranean-bath/layers/B2/bath-mat/bath-mat-cj-tufted-cotton-frame-beige-40x60.png",
+    "what_was_wrong": "השוליים העליונים של השטיחון משוננים ונגוסים מול הקיר, נראה ב-×2; הצבע הכהה של המקור הסתיר את זה",
+    "what_changed": "the far edge of the mat is straight and whole; the colour is the one that passed in B1",
+    "median_lab": [
+     76.0999984741211,
+     2.0,
+     15.199999809265137
+    ],
+    "sku_photo_lab": [
+     87.6,
+     0.0,
+     6.6
+    ],
+    "sku_photo_lit_lab": [
+     90.0,
+     -0.0,
+     6.5
+    ],
+    "edge_gate_ok": true,
+    "rnd2_outside_px": 0,
+    "on_site_allowed": false,
+    "waits_on": "qa-agent",
+    "was_fail": true
+   },
+   {
+    "n": 1,
+    "frame": "boy.modern-country",
+    "slot": "bedspread",
+    "card_id": "bedspread-cj-muslin-grid-gauze-sage-160x220",
+    "colour": "white",
+    "colour_label_was": null,
+    "sku": "CJCS299536702BY",
+    "layer": "assets/renders/wheel-color-2026-12-29/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220--wc-white-v2.png",
+    "shadow": null,
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220--wc-white.png",
+    "source_layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220.png",
+    "what_was_wrong": "כתם ירוק מהשמיכה המקורית נראה דרך ידית הסל, בולט על הלבן; הוא אפוי בשכבת הסל",
+    "what_changed": "dyed again to the SKU photo, only where there is cloth: every fringe is in the colour, nothing beside it is",
+    "median_lab": [
+     79.30000305175781,
+     0.20000000298023224,
+     7.300000190734863
+    ],
+    "sku_photo_lab": [
+     82.2,
+     -0.7,
+     8.7
+    ],
+    "sku_photo_lit_lab": [
+     90.9,
+     -1.2,
+     4.8
+    ],
+    "edge_gate_ok": true,
+    "rnd2_outside_px": 0,
+    "on_site_allowed": false,
+    "waits_on": "qa-agent",
+    "was_fail": true
+   },
+   {
+    "n": 2,
+    "frame": "boy.modern-country",
+    "slot": "bedspread",
+    "card_id": "bedspread-cj-six-layer-gauze-quilt",
+    "colour": "light yellow",
+    "colour_label_was": null,
+    "sku": "CJYD278625026ZA",
+    "layer": "assets/renders/wheel-color-2026-12-29/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--wc-light-yellow-v2.png",
+    "shadow": null,
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--wc-light-yellow.png",
+    "source_layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+    "what_was_wrong": "כתם ירוק דרך ידית הסל, צהוב על עמודי המיטה, והצהוב רווי בהרבה מהמק\"ט",
+    "what_changed": "dyed again to the SKU photo, only where there is cloth: every fringe is in the colour, nothing beside it is",
+    "median_lab": [
+     74.19999694824219,
+     -0.6000000238418579,
+     14.600000381469727
+    ],
+    "sku_photo_lab": [
+     85.5,
+     -1.6,
+     16.3
+    ],
+    "sku_photo_lit_lab": [
+     90.3,
+     -1.9,
+     14.5
+    ],
+    "edge_gate_ok": true,
+    "rnd2_outside_px": 0,
+    "on_site_allowed": false,
+    "waits_on": "qa-agent",
+    "was_fail": true,
+    "note": "pale scraps of the bed frame under the hem were already in the source layer"
+   },
+   {
+    "n": 6,
+    "frame": "entry-hdx.boho",
+    "slot": "bench-throw",
+    "card_id": "bench-throw-cj-openwork-knit-fringe-throw",
+    "colour": "turmeric",
+    "colour_label_was": null,
+    "sku": "CJYD243663604DW",
+    "layer": "assets/renders/wheel-color-2026-12-29/boho-hall/layers/HDx/bench-throw/bench-throw-cj-openwork-knit-fringe-throw--wc-turmeric-v2.png",
+    "shadow": null,
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/boho-hall/layers/HDx/bench-throw/bench-throw-cj-openwork-knit-fringe-throw--wc-turmeric.png",
+    "source_layer": "assets/renders/fb148-2026-12-25/boho-hall/layers/HDx/bench-throw/bench-throw-cj-openwork-knit-fringe-throw.png",
+    "what_was_wrong": "גדילים בצבע המקור (בז׳) נשארו לא צבועים, וכתמי צהוב על הקיר מעל הקפל",
+    "what_changed": "dyed again to the SKU photo, only where there is cloth: every fringe is in the colour, nothing beside it is",
+    "median_lab": [
+     53.29999923706055,
+     7.800000190734863,
+     44.0
+    ],
+    "sku_photo_lab": [
+     60.5,
+     4.4,
+     46.7
+    ],
+    "sku_photo_lit_lab": [
+     73.3,
+     -1.4,
+     46.3
+    ],
+    "edge_gate_ok": true,
+    "rnd2_outside_px": 0,
+    "on_site_allowed": false,
+    "waits_on": "qa-agent",
+    "was_fail": true
+   },
+   {
+    "n": 10,
+    "frame": "girl.boho",
+    "slot": "bedspread",
+    "card_id": "bedspread-cj-waffle-gauze-fringe-150x200",
+    "colour": "forest green",
+    "colour_label_was": "green",
+    "sku": "CJZW264585024XC",
+    "layer": "assets/renders/wheel-color-2026-12-29/boho-girl/layers/K-girl/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--wc-green-v2.png",
+    "shadow": null,
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/boho-girl/layers/K-girl/bedspread/bedspread-cj-waffle-gauze-fringe-150x200--wc-green.png",
+    "source_layer": "assets/renders/fb148-2026-12-25/boho-girl/layers/K-girl/bedspread/bedspread-cj-waffle-gauze-fringe-150x200.png",
+    "what_was_wrong": "הצבע לא תואם למק\"ט: ירוק זיתי בהיר ורווי, והמק\"ט ירוק יער כהה",
+    "what_changed": "dyed again to the SKU photo, only where there is cloth: every fringe is in the colour, nothing beside it is",
+    "median_lab": [
+     27.0,
+     -5.800000190734863,
+     13.699999809265137
+    ],
+    "sku_photo_lab": [
+     21.7,
+     -4.4,
+     13.5
+    ],
+    "sku_photo_lit_lab": [
+     34.3,
+     -6.3,
+     17.1
+    ],
+    "edge_gate_ok": true,
+    "rnd2_outside_px": 0,
+    "on_site_allowed": false,
+    "waits_on": "qa-agent",
+    "was_fail": true
+   },
+   {
+    "n": 13,
+    "frame": "work.modern-country",
+    "slot": "chair-throw",
+    "card_id": "bedspread-cj-six-layer-gauze-quilt",
+    "colour": "light yellow",
+    "colour_label_was": null,
+    "sku": "CJYD278625026ZA",
+    "layer": "assets/renders/wheel-color-2026-12-29/modern-country-work/layers/W0/chair-throw/bedspread-cj-six-layer-gauze-quilt--wc-light-yellow-v2.png",
+    "shadow": null,
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/modern-country-work/layers/W0/chair-throw/bedspread-cj-six-layer-gauze-quilt--wc-light-yellow.png",
+    "source_layer": "assets/renders/fb148-2026-12-25/modern-country-work/layers/W0/chair-throw/bedspread-cj-six-layer-gauze-quilt.png",
+    "what_was_wrong": "הצבע לא תואם למק\"ט: צהוב רווי שנוטה לזית, והמק\"ט צהוב חמאה בהיר",
+    "what_changed": "dyed again to the SKU photo, only where there is cloth: every fringe is in the colour, nothing beside it is",
+    "median_lab": [
+     71.69999694824219,
+     -0.6000000238418579,
+     15.399999618530273
+    ],
+    "sku_photo_lab": [
+     85.5,
+     -1.6,
+     16.3
+    ],
+    "sku_photo_lit_lab": [
+     90.3,
+     -1.9,
+     14.5
+    ],
+    "edge_gate_ok": false,
+    "rnd2_outside_px": 0,
+    "on_site_allowed": false,
+    "waits_on": "qa-agent",
+    "was_fail": true,
+    "note": "edge gate fails; the outline is that of the source layer, unchanged. Pale: reads as cream yellow"
+   }
+  ],
+  "dropped": [
+   {
+    "n": 3,
+    "frame": "entry-h0.modern-country",
+    "slot": "bench-throw",
+    "card_id": "bench-throw-cj-cotton-waffle-blanket-150x200",
+    "colour": "khaki",
+    "sku": "CJZW275832213MN",
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/modern-country-hall/layers/H0/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200--wc-khaki.png",
+    "status": "dropped",
+    "needs_paid_edit": "the dye leaves white areas on the throw (white cloth on a white cushion: the mask cannot tell them apart)"
+   },
+   {
+    "n": 4,
+    "frame": "entry-hdx.boho",
+    "slot": "bench-throw",
+    "card_id": "bedspread-cj-waffle-gauze-fringe-150x200",
+    "colour": "linen brown",
+    "sku": "CJZW264585004DW",
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/boho-hall/layers/HDx/bench-throw/bedspread-cj-waffle-gauze-fringe-150x200--wc-linen-brown.png",
+    "status": "dropped",
+    "needs_paid_edit": "patches of the dark brown source stay in the cloth"
+   },
+   {
+    "n": 5,
+    "frame": "entry-hdx.boho",
+    "slot": "bench-throw",
+    "card_id": "bedspread-cj-waffle-gauze-fringe-150x200",
+    "colour": "forest green",
+    "sku": "CJZW264585024XC",
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/boho-hall/layers/HDx/bench-throw/bedspread-cj-waffle-gauze-fringe-150x200--wc-green.png",
+    "status": "dropped",
+    "needs_paid_edit": "patches of the dark brown source stay in the cloth"
+   },
+   {
+    "n": 7,
+    "frame": "entry-ht.boho",
+    "slot": "bench-throw",
+    "card_id": "bedspread-cj-waffle-gauze-fringe-150x200",
+    "colour": "linen brown",
+    "sku": "CJZW264585004DW",
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/boho-hall/layers/HT/bench-throw/bedspread-cj-waffle-gauze-fringe-150x200--wc-linen-brown.png",
+    "status": "dropped",
+    "needs_paid_edit": "patches of the dark brown source stay in the cloth"
+   },
+   {
+    "n": 8,
+    "frame": "entry-ht.boho",
+    "slot": "bench-throw",
+    "card_id": "bedspread-cj-waffle-gauze-fringe-150x200",
+    "colour": "forest green",
+    "sku": "CJZW264585024XC",
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/boho-hall/layers/HT/bench-throw/bedspread-cj-waffle-gauze-fringe-150x200--wc-green.png",
+    "status": "dropped",
+    "needs_paid_edit": "patches of the dark brown source stay in the cloth"
+   },
+   {
+    "n": 9,
+    "frame": "entry-ht.boho",
+    "slot": "bench-throw",
+    "card_id": "bench-throw-cj-openwork-knit-fringe-throw",
+    "colour": "turmeric",
+    "sku": "CJYD243663604DW",
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/boho-hall/layers/HT/bench-throw/bench-throw-cj-openwork-knit-fringe-throw--wc-turmeric.png",
+    "status": "dropped",
+    "needs_paid_edit": "the floor between the fringes is still dyed"
+   },
+   {
+    "n": 11,
+    "frame": "girl.modern-country",
+    "slot": "bedspread",
+    "card_id": "bedspread-cj-six-layer-gauze-quilt",
+    "colour": "light yellow",
+    "sku": "CJYD278625026ZA",
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/modern-country-girl/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--wc-light-yellow.png",
+    "status": "dropped",
+    "needs_paid_edit": "uneven: greenish and mottled on the duvet, a light rim at the post"
+   },
+   {
+    "n": 12,
+    "frame": "work.boho",
+    "slot": "chair-throw",
+    "card_id": "bedspread-cj-waffle-gauze-fringe-150x200",
+    "colour": "forest green",
+    "sku": "CJZW264585024XC",
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/boho-work/layers/W0/chair-throw/bedspread-cj-waffle-gauze-fringe-150x200--wc-green.png",
+    "status": "dropped",
+    "needs_paid_edit": "a brown fringe of the source stays at the lower right"
+   },
+   {
+    "n": 14,
+    "frame": "work.modern-country",
+    "slot": "chair-throw",
+    "card_id": "bench-throw-cj-waffle-blanket-200x230-beige",
+    "colour": "dark green",
+    "sku": "CJCS275531426ZA",
+    "replaces_failed": "assets/renders/wheel-color-2026-12-29/modern-country-work/layers/W0/chair-throw/bench-throw-cj-waffle-blanket-200x230-beige--wc-dark-green.png",
+    "status": "dropped",
+    "needs_paid_edit": "the lower hem stays beige, and the green leans to teal"
+   }
+  ]
+ }
+}

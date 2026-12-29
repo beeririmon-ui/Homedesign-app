@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB1MC.png",
  "created": "2026-12-29T14:44:38+00:00",
- "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "status": "waits on QA (QA round 13 fixes); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r4-MB1.json",
  "layers": [
@@ -91,6 +91,50 @@
    "manifest": "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r4-MB1.json",
    "layer": "layers/MB1/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
    "shadow": "shadows/MB1/sill-vase/sill-vase-cj-cream-fluted-column-25.png"
+  },
+  {
+   "slot": "candle-holders",
+   "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+   "card": "data/products/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.json",
+   "option": null,
+   "run_list_id": "RL-fix-modern-country-master-MB1-o2-candle-holders",
+   "step": "o2-candle-holders",
+   "sku": "12000060196401772",
+   "layer": "layers/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+   "shadow": "shadows/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 0.616,
+     "rough": 1.268,
+     "ok": false
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": false
+   },
+   "alpha_px": 4946,
+   "alpha_255_px": 3688,
+   "shadow_px": 3180,
+   "bbox_px": [
+    1717,
+    871,
+    1867,
+    929
+   ],
+   "made": {
+    "by": "scripts/render/fb150_w21_place.py",
+    "round": "FB150 wheels, 2026-12-29",
+    "still": "swan-stick"
+   },
+   "default": true,
+   "no_default": true,
+   "z": 88,
+   "shadow_z": 87,
+   "role_fix": "QA round 13: the default now (coordinator; QA round 13 allows it in MB0 and MB1, FB147)"
   },
   {
    "slot": "curtains",
@@ -493,30 +537,30 @@
     "run_list_id": "RL-modern-country-master-MB1-o2-cushions",
     "step": "o2-cushions",
     "sku": "12000048653852325",
-    "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
-    "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+    "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--v2.png",
+    "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.982,
-      "rough": 0.677,
+      "soft": 0.979,
+      "rough": 0.349,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 3,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 16996,
-    "alpha_255_px": 14926,
-    "shadow_px": 4032,
+    "alpha_px": 15784,
+    "alpha_255_px": 13948,
+    "shadow_px": 22160,
     "bbox_px": [
-     1218,
+     1219,
      798,
-     1408,
-     910
+     1397,
+     907
     ],
     "registration": {
      "method": "sift-affine",
@@ -540,7 +584,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 13",
+     "by": "scripts/render/fb150_fix13.py",
+     "what": "not in the QA list, found in the combinations: a sliver of the default floral cushion stood right of it; out",
+     "previous": {
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png"
+     }
+    }
    },
    {
     "slot": "cushions",
@@ -552,7 +605,7 @@
     "run_list_id": "RL-modern-country-master-MB1-o3-cushions",
     "step": "o3-cushions",
     "sku": "CJZT242978820TG",
-    "layer": "layers/MB1/cushions/cushions-cj-linen-look-ivory.png",
+    "layer": "layers/MB1/cushions/cushions-cj-linen-look-ivory--v2.png",
     "shadow": "shadows/MB1/cushions/cushions-cj-linen-look-ivory.png",
     "edge_gates": {
      "jag": {
@@ -585,7 +638,15 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 13",
+     "by": "scripts/render/fb150_fix13.py",
+     "what": "the greens and yellows of the SKU photo (green L about 50 in this light, was 33 / 26), and a coarse heathered weave in place of the smooth print",
+     "previous": {
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/cushions/cushions-cj-linen-look-ivory.png"
+     }
+    }
    }
   ],
   "basket": [
@@ -779,12 +840,12 @@
     "run_list_id": "RL-modern-country-master-MB1-o3-bench-throw",
     "step": "o3-bench-throw",
     "sku": "12000058941431804",
-    "layer": "layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png",
-    "shadow": "shadows/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png",
+    "layer": "layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353--v2.png",
+    "shadow": "shadows/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.708,
+      "soft": 0.743,
+      "rough": 0.416,
       "ok": true
      },
      "shadow": {
@@ -795,14 +856,14 @@
      },
      "ok": true
     },
-    "alpha_px": 117907,
-    "alpha_255_px": 108181,
-    "shadow_px": 40691,
+    "alpha_px": 100006,
+    "alpha_255_px": 96429,
+    "shadow_px": 124674,
     "bbox_px": [
-     145,
-     1037,
-     760,
-     1488
+     151,
+     1056,
+     722,
+     1470
     ],
     "made": {
      "by": "scripts/render/fb150_w21_tint.py",
@@ -812,7 +873,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 13",
+     "by": "scripts/render/fb150_fix13.py",
+     "what": "the green rim of option 2 and the scraps of floor are out; one soft shade",
+     "previous": {
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png"
+     }
+    }
    }
   ],
   "throw": [
@@ -1015,13 +1085,11 @@
      "round": "FB150 wheels, 2026-12-29",
      "still": "swan-stick"
     },
-    "rnd2": {
-     "changed_outside": 0
-    },
-    "default": false,
+    "default": true,
     "no_default": true,
     "z": 88,
-    "shadow_z": 87
+    "shadow_z": 87,
+    "role_fix": "QA round 13: the default now (coordinator; QA round 13 allows it in MB0 and MB1, FB147)"
    }
   ],
   "nightstand-vase": [
@@ -1132,12 +1200,12 @@
     "step": "o3-pillowcases",
     "sku": "12000048653852326",
     "sku_note": "the card sells no sage: the nearest sold colour, drawn after its own photo",
-    "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
-    "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+    "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.594,
-      "rough": 0.38,
+      "soft": 0.984,
+      "rough": 0.373,
       "ok": true
      },
      "shadow": {
@@ -1148,14 +1216,14 @@
      },
      "ok": true
     },
-    "alpha_px": 90119,
-    "alpha_255_px": 87861,
-    "shadow_px": 1108,
+    "alpha_px": 83858,
+    "alpha_255_px": 77278,
+    "shadow_px": 107641,
     "bbox_px": [
-     1071,
-     723,
+     1072,
+     727,
      1645,
-     921
+     920
     ],
     "made": {
      "by": "scripts/render/fb150_w21_tint.py",
@@ -1165,7 +1233,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 13",
+     "by": "scripts/render/fb150_fix13.py",
+     "what": "cut again to the two pillows: no green strip on the headboard, no green wedge and no white hole on the left; one soft shade",
+     "previous": {
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png"
+     }
+    }
    }
   ]
  },
@@ -1188,5 +1265,6 @@
    "kind": "option",
    "why": "RL-modern-country-master-MB1-o3-bedding needs --approval FB150"
   }
- ]
+ ],
+ "updated": "2026-12-29T20:23:40+00:00"
 }

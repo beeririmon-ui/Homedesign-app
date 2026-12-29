@@ -1,0 +1,405 @@
+{
+ "FOR-QA-FB150-R13-FIX": {
+  "date": "2026-12-29",
+  "by": "render-agent",
+  "cost_usd": 0,
+  "status": "waits on QA; not merged",
+  "method": "scripts/render/fb150_fix13.py, fb150_fix13_publish.py; every old file stays",
+  "notes": [
+   "the horizon of MB1 is not in the plan file; about y 685, read off the plates",
+   "the milk jug rows (4) need a new still and were not touched; nightstand-vase and shelf-vase-left stay without a default",
+   "modern-country MB1 cushions 2 was not in the QA list: a sliver of the default floral cushion showed right of it in the combinations",
+   "seen, not touched: the modern-country MB1 default pillowcases carry a small pin above the left pillow and a white hole on its left, at x2",
+   "plaid cushions 3: the colours and the weave follow the SKU; the wide purple and white stripes of the SKU are still thin lines in the drawing"
+  ],
+  "rows": [
+   {
+    "room": "modern-country-master",
+    "frame": "MB0",
+    "slot": "curtains",
+    "step": "o3-curtains",
+    "product": "curtains-cj-japanese-linen-half-shade",
+    "option": null,
+    "role": "option",
+    "was_fail": true,
+    "was_withdraw_recommended": false,
+    "what_was_wrong": "כמעט לבן; המק\"ט הוא פשתן חום-בז' חם (L ‏73 מול 58, b ‏10 מול 16). כמעט אי אפשר להבדיל מאפשרות 2, והגוון שונה גם מ-MB1",
+    "what_changed": "the warm natural linen of the SKU (Lab about 60 / 3 / 15, was 72 / 1 / 10), one tone from top to floor, brown slub threads",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/curtains/curtains-cj-japanese-linen-half-shade.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/curtains/curtains-cj-japanese-linen-half-shade--v2.png",
+    "in_manifest": true,
+    "wiring": null,
+    "rnd2_outside_px": 0
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB0",
+    "slot": "cushions",
+    "step": "o3-cushions",
+    "product": "cushions-cj-linen-look-ivory",
+    "option": {
+     "color": "Plaid Green"
+    },
+    "role": "option",
+    "was_fail": true,
+    "was_withdraw_recommended": false,
+    "what_was_wrong": "הירוקים כהים כמעט פי שניים מהספק (L ‏32 מול 61), והבד חלק ומודפס במקום אריג גס; נראה ב-×1",
+    "what_changed": "the greens and yellows of the SKU photo (green L about 50 in this light, was 33 / 26), and a coarse heathered weave in place of the smooth print",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/cushions/cushions-cj-linen-look-ivory.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/cushions/cushions-cj-linen-look-ivory--v2.png",
+    "in_manifest": true,
+    "wiring": null,
+    "rnd2_outside_px": 0
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB0",
+    "slot": "bedding",
+    "step": "v-bedding-2",
+    "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+    "option": null,
+    "role": "option",
+    "was_fail": false,
+    "was_withdraw_recommended": true,
+    "what_was_wrong": "בשכבה חסר בד מימין: עם כיסוי 2 או 3 נחשף משולש לבן, נראה ב-×1. נקי רק עם כיסוי ברירת המחדל",
+    "what_changed": "one whole duvet: the cloth goes on where the default throw lay in the edit, up to the right edge (it was a white gap with throws 2 and 3); no wall or tray scraps in the layer",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r2.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r13--v2.png",
+    "in_manifest": false,
+    "wiring": "an older manifest holds this row: after QA add it to fixes/index.json",
+    "rnd2_outside_px": 0
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB0",
+    "slot": "candle-holders",
+    "step": "o2-candle-holders",
+    "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+    "option": null,
+    "role": "default",
+    "was_fail": false,
+    "what_changed": "the default now (coordinator; QA round 13 allows it in MB0 and MB1, FB147), no px changed",
+    "edge_gate_ok": true,
+    "previous": {
+     "default": null
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+    "light": null,
+    "in_manifest": true
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB0",
+    "slot": "bedside-sconces",
+    "step": "o3-bedside-sconces",
+    "product": "bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249",
+    "option": null,
+    "role": "default",
+    "was_fail": false,
+    "what_changed": "the default now (coordinator): QA round 13 allows it, and the selection file rules out the drum as the default, no px changed",
+    "edge_gate_ok": true,
+    "previous": {
+     "default": null
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/bedside-sconces/bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/bedside-sconces/bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249.png",
+    "light": "assets/renders/fb148-2026-12-25/modern-country-master/light/MB0/bedside-sconces/bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249.png",
+    "in_manifest": true
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB1",
+    "slot": "cushions",
+    "step": "o2-cushions",
+    "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+    "option": {
+     "color": "sage"
+    },
+    "role": "option",
+    "was_fail": false,
+    "was_withdraw_recommended": false,
+    "what_was_wrong": null,
+    "what_changed": "not in the QA list, found in the combinations: a sliver of the default floral cushion stood right of it; out",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+     "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--v2.png",
+    "in_manifest": true,
+    "wiring": null,
+    "rnd2_outside_px": 0
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB1",
+    "slot": "bench-throw",
+    "step": "o3-bench-throw",
+    "product": "bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353",
+    "option": null,
+    "role": "option",
+    "was_fail": false,
+    "was_withdraw_recommended": false,
+    "what_was_wrong": "הגוון והמידה מתאימים; קו ירוק דק מאפשרות 2 בשוליים התחתונים, ב-×2",
+    "what_changed": "the green rim of option 2 and the scraps of floor are out; one soft shade",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png",
+     "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353--v2.png",
+    "in_manifest": true,
+    "wiring": null,
+    "rnd2_outside_px": 0
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB1",
+    "slot": "cushions",
+    "step": "o3-cushions",
+    "product": "cushions-cj-linen-look-ivory",
+    "option": {
+     "color": "Plaid Green"
+    },
+    "role": "option",
+    "was_fail": true,
+    "was_withdraw_recommended": false,
+    "what_was_wrong": "הירוקים כהים כמעט פי שניים מהספק (L ‏32 מול 61), והבד חלק ומודפס במקום אריג גס; נראה ב-×1, כמו ב-MB0",
+    "what_changed": "the greens and yellows of the SKU photo (green L about 50 in this light, was 33 / 26), and a coarse heathered weave in place of the smooth print",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/cushions/cushions-cj-linen-look-ivory.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/cushions/cushions-cj-linen-look-ivory--v2.png",
+    "in_manifest": true,
+    "wiring": null,
+    "rnd2_outside_px": 0
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB1",
+    "slot": "pillowcases",
+    "step": "o3-pillowcases",
+    "product": "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+    "option": {
+     "color": "pea green"
+    },
+    "role": "option",
+    "was_fail": true,
+    "was_withdraw_recommended": false,
+    "what_was_wrong": "הצביעה גלשה: קו ירוק קצר עומד על ראש המיטה מעל הציפית השמאלית, ומשולש ירוק וחור לבן משמאל לה, נראה ב-×2",
+    "what_changed": "cut again to the two pillows: no green strip on the headboard, no green wedge and no white hole on the left; one soft shade",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+     "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
+    "in_manifest": true,
+    "wiring": null,
+    "rnd2_outside_px": 0
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB1",
+    "slot": "candle-holders",
+    "step": "o2-candle-holders",
+    "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+    "option": null,
+    "role": "default",
+    "was_fail": false,
+    "what_changed": "the default now (coordinator; QA round 13 allows it in MB0 and MB1, FB147), no px changed",
+    "edge_gate_ok": false,
+    "previous": {
+     "default": null
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+    "light": null,
+    "in_manifest": true
+   },
+   {
+    "room": "nordic-master",
+    "frame": "MB1",
+    "slot": "trinket-dish",
+    "step": "d-trinket-dish",
+    "product": "trinket-dish-cj-organic-ceramic-tray-black",
+    "option": null,
+    "role": "default",
+    "was_fail": false,
+    "was_withdraw_recommended": false,
+    "what_was_wrong": null,
+    "what_changed": "one whole dish: the inside is closed where the default vase showed through, no dashed line, no grey sliver on the right; a contact shadow",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+     "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r13--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r13-shadow--v2.png",
+    "in_manifest": false,
+    "wiring": "an older manifest holds this row: after QA add it to fixes/index.json"
+   },
+   {
+    "room": "nordic-master",
+    "frame": "MB1",
+    "slot": "nightstand-vase",
+    "step": "o2-nightstand-vase",
+    "product": "vase-cj-black-matte-stoneware-jar-30",
+    "option": null,
+    "role": "option",
+    "was_fail": false,
+    "was_withdraw_recommended": true,
+    "what_was_wrong": "בשכבה חור בצורת צלוחית ברירת המחדל: נראית כמו קערת זכוכית על האגרטל עם כל צלוחית, ב-×2",
+    "what_changed": "the whole jar: no hole in the shape of the default dish and no piece of wall in the layer; its own shade on the wall and the table",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/nightstand-vase/vase-cj-black-matte-stoneware-jar-30.png",
+     "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/nightstand-vase/vase-cj-black-matte-stoneware-jar-30.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/nightstand-vase/vase-cj-black-matte-stoneware-jar-30--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/nightstand-vase/vase-cj-black-matte-stoneware-jar-30--v2.png",
+    "in_manifest": true,
+    "wiring": null,
+    "rnd2_outside_px": 0
+   },
+   {
+    "room": "nordic-master",
+    "frame": "MB1",
+    "slot": "pillowcases",
+    "step": "v-pillowcases-2r",
+    "product": "pillowcases-cj-linen-pair-coconut-button",
+    "option": null,
+    "role": "option",
+    "was_fail": false,
+    "was_withdraw_recommended": true,
+    "what_was_wrong": "בשכבה צרובים שוליים ירוקים של כרית ברירת המחדל: עם כרית 3 מסגרת ירוקה ב-×1, ועם כרית 2 רסיסים מימין ב-×2",
+    "what_changed": "two whole pillows: the green rim and the baked shade of the default cushion are out, the cloth goes on behind any cushion; one soft shade",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+     "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button-r13--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button-r13-shadow--v2.png",
+    "in_manifest": false,
+    "wiring": "an older manifest holds this row: after QA add it to fixes/index.json",
+    "rnd2_outside_px": 0
+   }
+  ],
+  "perspective_rows": [
+   {
+    "room": "modern-country-master",
+    "frame": "MB0",
+    "step": "o2-candle-holders",
+    "rim_y": 985,
+    "horizon_y": 704,
+    "ellipse_expected": 0.155,
+    "ellipse_drawn_about": 0.4,
+    "verdict": "mismatch",
+    "note": "THE DEFAULT NOW. The saucers are more than twice too open; the kept room edits show the same still view"
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB1",
+    "step": "o2-candle-holders",
+    "rim_y": 910,
+    "horizon_y": 685,
+    "ellipse_expected": 0.124,
+    "ellipse_drawn_about": 0.42,
+    "verdict": "mismatch",
+    "note": "THE DEFAULT NOW. The saucers are about 3 times too open"
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB0",
+    "step": "o3-bedside-sconces",
+    "rim_y": 440,
+    "horizon_y": 704,
+    "ellipse_expected": -0.146,
+    "ellipse_drawn_about": 0,
+    "verdict": "ok",
+    "note": "a globe on a bracket, side view"
+   },
+   {
+    "room": "nordic-master",
+    "frame": "MB1",
+    "step": "o2-nightstand-vase",
+    "rim_y": 700,
+    "horizon_y": 685,
+    "ellipse_expected": 0.008,
+    "ellipse_drawn_about": 0.13,
+    "verdict": "mismatch",
+    "note": "the mouth should be a line"
+   },
+   {
+    "room": "nordic-master",
+    "frame": "MB1",
+    "step": "d-trinket-dish",
+    "rim_y": 835,
+    "horizon_y": 685,
+    "ellipse_expected": 0.083,
+    "ellipse_drawn_about": 0.4,
+    "verdict": "mismatch",
+    "note": "about 5 times too open"
+   },
+   {
+    "room": "nordic-master",
+    "frame": "MB1",
+    "step": "o3-trinket-dish",
+    "rim_y": 847,
+    "horizon_y": 685,
+    "ellipse_expected": 0.089,
+    "ellipse_drawn_about": 0.3,
+    "verdict": "mismatch",
+    "note": "the slab shows too much of its top"
+   },
+   {
+    "room": "nordic-master",
+    "frame": "MB0",
+    "step": "o3-trinket-dish",
+    "rim_y": 990,
+    "horizon_y": 704,
+    "ellipse_expected": 0.158,
+    "ellipse_drawn_about": 0.25,
+    "verdict": "mismatch",
+    "note": "a little too open"
+   },
+   {
+    "room": "nordic-master",
+    "frame": "MB1",
+    "step": "o3-nightstand-vase",
+    "rim_y": 729,
+    "horizon_y": 685,
+    "ellipse_expected": 0.024,
+    "ellipse_drawn_about": 0.05,
+    "verdict": "ok",
+    "note": "side view"
+   },
+   {
+    "room": "nordic-master",
+    "frame": "MB0",
+    "step": "o3-nightstand-vase",
+    "rim_y": 841,
+    "horizon_y": 704,
+    "ellipse_expected": 0.076,
+    "ellipse_drawn_about": 0.05,
+    "verdict": "ok",
+    "note": "side view"
+   }
+  ]
+ }
+}

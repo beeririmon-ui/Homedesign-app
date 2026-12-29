@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB0MC.png",
  "created": "2026-12-26T14:14:49+00:00",
- "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "status": "waits on QA (QA round 13 fixes); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r3-MB0.json",
  "layers": [
@@ -82,6 +82,95 @@
    "manifest": "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r3-MB0.json",
    "layer": "layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25-h1.png",
    "shadow": "shadows/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png"
+  },
+  {
+   "slot": "bedside-sconces",
+   "product": "bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249",
+   "card": "data/products/master/bedside-sconces/bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249.json",
+   "option": null,
+   "run_list_id": "RL-modern-country-master-MB0-o3-bedside-sconces",
+   "step": "o3-bedside-sconces",
+   "sku": "12000037061852292",
+   "layer": "layers/MB0/bedside-sconces/bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249.png",
+   "shadow": "shadows/MB0/bedside-sconces/bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249.png",
+   "light": "light/MB0/bedside-sconces/bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 0.717,
+     "rough": 0.887,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 18278,
+   "alpha_255_px": 15174,
+   "shadow_px": 33490,
+   "bbox_px": [
+    628,
+    380,
+    2092,
+    530
+   ],
+   "made": {
+    "by": "scripts/render/fb150_w21_place.py",
+    "round": "FB150 wheels, 2026-12-29",
+    "still": "goose-opal"
+   },
+   "default": true,
+   "no_default": true,
+   "z": 76,
+   "shadow_z": 75,
+   "role_fix": "QA round 13: the default now (coordinator): QA round 13 allows it, and the selection file rules out the drum as the default"
+  },
+  {
+   "slot": "candle-holders",
+   "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+   "card": "data/products/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.json",
+   "option": null,
+   "run_list_id": "RL-fix-modern-country-master-MB0-o2-candle-holders",
+   "step": "o2-candle-holders",
+   "sku": "12000060196401772",
+   "layer": "layers/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+   "shadow": "shadows/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+   "edge_gates": {
+    "jag": {
+     "soft": 0.637,
+     "rough": 1.1,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 6,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "alpha_px": 7882,
+   "alpha_255_px": 6248,
+   "shadow_px": 4773,
+   "bbox_px": [
+    1903,
+    944,
+    2091,
+    1007
+   ],
+   "made": {
+    "by": "scripts/render/fb150_w21_place.py",
+    "round": "FB150 wheels, 2026-12-29",
+    "still": "swan-stick"
+   },
+   "default": true,
+   "no_default": true,
+   "z": 78,
+   "shadow_z": 77,
+   "role_fix": "QA round 13: the default now (coordinator; QA round 13 allows it in MB0 and MB1, FB147)"
   },
   {
    "slot": "curtains",
@@ -504,7 +593,7 @@
     "run_list_id": "RL-modern-country-master-MB0-o3-curtains",
     "step": "o3-curtains",
     "sku": "CJYD218713946TG",
-    "layer": "layers/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
+    "layer": "layers/MB0/curtains/curtains-cj-japanese-linen-half-shade--v2.png",
     "shadow": "shadows/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
     "edge_gates": {
      "jag": {
@@ -537,7 +626,15 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 13",
+     "by": "scripts/render/fb150_fix13.py",
+     "what": "the warm natural linen of the SKU (Lab about 60 / 3 / 15, was 72 / 1 / 10), one tone from top to floor, brown slub threads",
+     "previous": {
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/curtains/curtains-cj-japanese-linen-half-shade.png"
+     }
+    }
    }
   ],
   "cushions": [
@@ -666,7 +763,7 @@
     "run_list_id": "RL-modern-country-master-MB0-o3-cushions",
     "step": "o3-cushions",
     "sku": "CJZT242978820TG",
-    "layer": "layers/MB0/cushions/cushions-cj-linen-look-ivory.png",
+    "layer": "layers/MB0/cushions/cushions-cj-linen-look-ivory--v2.png",
     "shadow": "shadows/MB0/cushions/cushions-cj-linen-look-ivory.png",
     "edge_gates": {
      "jag": {
@@ -699,7 +796,15 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 13",
+     "by": "scripts/render/fb150_fix13.py",
+     "what": "the greens and yellows of the SKU photo (green L about 50 in this light, was 33 / 26), and a coarse heathered weave in place of the smooth print",
+     "previous": {
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/cushions/cushions-cj-linen-look-ivory.png"
+     }
+    }
    }
   ],
   "basket": [
@@ -1093,13 +1198,11 @@
      "round": "FB150 wheels, 2026-12-29",
      "still": "swan-stick"
     },
-    "rnd2": {
-     "changed_outside": 0
-    },
-    "default": false,
+    "default": true,
     "no_default": true,
     "z": 78,
-    "shadow_z": 77
+    "shadow_z": 77,
+    "role_fix": "QA round 13: the default now (coordinator; QA round 13 allows it in MB0 and MB1, FB147)"
    }
   ],
   "bedside-sconces": [
@@ -1189,13 +1292,11 @@
      "round": "FB150 wheels, 2026-12-29",
      "still": "goose-opal"
     },
-    "rnd2": {
-     "changed_outside": 0
-    },
-    "default": false,
+    "default": true,
     "no_default": true,
     "z": 76,
-    "shadow_z": 75
+    "shadow_z": 75,
+    "role_fix": "QA round 13: the default now (coordinator): QA round 13 allows it, and the selection file rules out the drum as the default"
    }
   ],
   "nightstand-vase": [
@@ -1413,5 +1514,6 @@
    "kind": "option",
    "why": "RL-modern-country-master-MB0-o3-bedding needs --approval FB150"
   }
- ]
+ ],
+ "updated": "2026-12-29T20:23:19+00:00"
 }

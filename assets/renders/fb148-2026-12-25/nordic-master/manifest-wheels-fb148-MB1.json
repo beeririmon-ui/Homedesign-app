@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/master/plate-nordic-master-MB1.jpg",
  "created": "2026-12-26T13:09:30+00:00",
- "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "status": "waits on QA (QA round 13 fixes); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json",
  "layers": [
@@ -802,30 +802,30 @@
     "run_list_id": "RL-nordic-master-MB1-o2-nightstand-vase",
     "step": "o2-nightstand-vase",
     "sku": "CJJT198137605EV",
-    "layer": "layers/MB1/nightstand-vase/vase-cj-black-matte-stoneware-jar-30.png",
-    "shadow": "shadows/MB1/nightstand-vase/vase-cj-black-matte-stoneware-jar-30.png",
+    "layer": "layers/MB1/nightstand-vase/vase-cj-black-matte-stoneware-jar-30--v2.png",
+    "shadow": "shadows/MB1/nightstand-vase/vase-cj-black-matte-stoneware-jar-30--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.688,
+      "soft": 0.95,
+      "rough": 0.402,
       "ok": true
      },
      "shadow": {
-      "cut": 0,
+      "cut": 43,
       "torn": 0,
-      "note": false,
+      "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 15089,
-    "alpha_255_px": 11462,
-    "shadow_px": 9827,
+    "alpha_px": 11165,
+    "alpha_255_px": 9819,
+    "shadow_px": 13399,
     "bbox_px": [
-     930,
-     696,
-     1071,
-     854
+     931,
+     697,
+     1011,
+     847
     ],
     "registration": {
      "method": "sift-affine",
@@ -849,7 +849,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 13",
+     "by": "scripts/render/fb150_fix13.py",
+     "what": "the whole jar: no hole in the shape of the default dish and no piece of wall in the layer; its own shade on the wall and the table",
+     "previous": {
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/nightstand-vase/vase-cj-black-matte-stoneware-jar-30.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/nightstand-vase/vase-cj-black-matte-stoneware-jar-30.png"
+     }
+    }
    },
    {
     "slot": "nightstand-vase",
@@ -999,5 +1008,6 @@
    "kind": "option",
    "why": "RL-nordic-master-MB1-o3-bedding needs --approval FB150"
   }
- ]
+ ],
+ "updated": "2026-12-29T20:24:06+00:00"
 }
