@@ -2,7 +2,8 @@
  "date": "2026-12-29",
  "round": "16",
  "keys": [
-  "FOR-QA-FB150-26"
+  "FOR-QA-FB150-26",
+  "FOR-QA-FB150-27"
  ],
  "counts": {
   "pass-with-note": 2,
@@ -23,7 +24,7 @@
    "total": 4
   },
   "boho-kitchen D1": {
-   "curtain_options_allowed": 3,
+   "curtain_options_allowed": 4,
    "total": 4
   },
   "boho-boy K-boy": {
@@ -31,32 +32,32 @@
    "total": 4
   },
   "nordic-girl K-girl": {
-   "curtain_options_allowed": 0,
-   "total": 1
+   "curtain_options_allowed": 3,
+   "total": 3
   },
   "modern-country-bath B1": {
    "curtain_options_allowed": 2,
    "total": 3
   },
   "modern-country-bath B2": {
-   "curtain_options_allowed": 2,
+   "curtain_options_allowed": 3,
    "total": 3
   },
   "boho-bath B1": {
-   "curtain_options_allowed": 3,
+   "curtain_options_allowed": 4,
    "total": 4
   },
   "boho-bath B2": {
-   "curtain_options_allowed": 1,
+   "curtain_options_allowed": 3,
    "total": 3
   },
   "japandi-bath B1": {
    "curtain_options_allowed": 3,
-   "total": 4
+   "total": 3
   },
   "japandi-bath B2": {
    "curtain_options_allowed": 1,
-   "total": 2
+   "total": 1
   }
  },
  "final_wheels": {
@@ -158,7 +159,7 @@
   },
   "boho-kitchen D1": {
    "curtains": {
-    "allowed": 3,
+    "allowed": 4,
     "total": 4,
     "options": [
      {
@@ -195,11 +196,13 @@
       "step": "o4-curtains",
       "product": "curtains-cj-diamond-lace-insert-150x300",
       "default": false,
-      "allowed": false,
-      "decided_by": "round 16",
-      "hold": null,
-      "why_not": "מעל השולחן התחרה והגוון תואמים. מתחת לשולחן הבד קרוע לחתיכות: רצועת קיר לבנה בין הבד לכיסא, וכתם אפור על קורת הכיסא. נראה ב-×2, ובמעומעם ב-×1",
-      "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D1/curtains/curtains-cj-diamond-lace-insert-150x300.png"
+      "allowed": true,
+      "decided_by": "round 16, second pass",
+      "hold": [
+       "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+      ],
+      "why_not": null,
+      "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D1/curtains/curtains-cj-diamond-lace-insert-150x300--v2.png"
      }
     ]
    }
@@ -254,20 +257,70 @@
   },
   "nordic-girl K-girl": {
    "roman-blind": {
-    "allowed": 0,
-    "total": 1,
+    "allowed": 3,
+    "total": 3,
     "options": [
+     {
+      "step": "site:roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+      "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+      "default": true,
+      "allowed": true,
+      "decided_by": "on the site today, not rechecked",
+      "hold": null,
+      "why_not": null,
+      "layer": "assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png"
+     },
+     {
+      "step": "site:roman-blind-aliexpress-modern-beige-color-flat-868827",
+      "product": "roman-blind-aliexpress-modern-beige-color-flat-868827",
+      "default": false,
+      "allowed": true,
+      "decided_by": "on the site today, not rechecked",
+      "hold": null,
+      "why_not": null,
+      "layer": "assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827-r2.png"
+     },
      {
       "step": "o4-roman-blind",
       "product": "curtains-cj-short-linen-sheer-pair-132x213-milk-tea",
       "default": false,
-      "allowed": false,
-      "decided_by": "round 16",
-      "hold": null,
-      "why_not": "הפאנל הימני נגמר בקו ישר מעל הכריות ולא יורד מאחוריהן. עם ציפיות 2 נפתח חור בצורת הכרית המסולסלת, נראה ב-×1; גם עם ברירת המחדל הקו הישר נראה. השוליים הימניים גם שרופים לבן. הפאנל השמאלי, הגובה והגוון תקינים. להשלים את הבד עד 0.69 ולשים את השכבה מאחורי הכריות",
-      "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea.png"
+      "allowed": true,
+      "decided_by": "round 16, second pass",
+      "hold": [
+       "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר",
+       "הציפיות של אפשרות 2 נכשלו: הווילון עולה רק יחד עם ציפיות 2 מתוקנות. חובה גם להעביר את roman-blind ל-z 5"
+      ],
+      "why_not": null,
+      "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea--v2.png"
      }
     ]
+   },
+   "pillowcase": {
+    "options": [
+     {
+      "step": "d-pillowcase",
+      "product": "pillowcase-cj-washed-linen-double-ruffle-48x74",
+      "default": true,
+      "allowed": true,
+      "decided_by": "round 16, second pass",
+      "hold": null,
+      "why_not": null,
+      "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74--v2.png"
+     },
+     {
+      "step": "o2-pillowcase",
+      "product": "pillowcase-cj-washed-linen-envelope-pair-48x74-half-white",
+      "default": false,
+      "allowed": false,
+      "decided_by": "round 16, second pass",
+      "hold": null,
+      "why_not": "השאריות על המשקוף נעלמו, אבל הצל על ראש המיטה נקרע: פס ורוד-בהיר אנכי וקו חד בין שני חצאי צל, נראה ב-×2 ובמעומעם ב-×1. זה חדש; בקובץ שבאתר הצל שם חלק. חצי מהצל נשאר בשכבת הבד וחצי בשכבת הצל: לאחד אותם",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--v2.png"
+     }
+    ],
+    "note": "ציפיות 2: הקובץ שבאתר היום נשאר עד לתיקון",
+    "allowed": 1,
+    "total": 2
    }
   },
   "modern-country-bath B1": {
@@ -310,7 +363,7 @@
   },
   "modern-country-bath B2": {
    "shower-curtain": {
-    "allowed": 2,
+    "allowed": 3,
     "total": 3,
     "options": [
      {
@@ -337,18 +390,20 @@
       "step": "o4-shower-curtain",
       "product": "shower-curtain-cj-waffle-120-bean-green-180x200",
       "default": false,
-      "allowed": false,
-      "decided_by": "round 16",
-      "hold": null,
-      "why_not": "המוט החדש מנוקב: שברים לבנים לאורכו וקו כפול ליד הקיר, נראה ב-×1–×2; על הרצפה, מימין לקפל האחרון, נשאר ריבוע כהה שקוף. הבד עצמו תואם",
-      "layer": "assets/renders/fb148-2026-12-25/modern-country-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200.png"
+      "allowed": true,
+      "decided_by": "round 16, second pass",
+      "hold": [
+       "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+      ],
+      "why_not": null,
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png"
      }
     ]
    }
   },
   "boho-bath B1": {
    "shower-curtain": {
-    "allowed": 3,
+    "allowed": 4,
     "total": 4,
     "options": [
      {
@@ -385,18 +440,20 @@
       "step": "o5-shower-curtain",
       "product": "shower-curtain-cj-waffle-120-bean-green-180x200",
       "default": false,
-      "allowed": false,
-      "decided_by": "round 16",
-      "hold": null,
-      "why_not": "הבד והגוון תואמים. השוליים הימניים משוננים, ולמטה מדרגה ובליטה בפינה, נראה ב-×1–×2",
-      "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B1/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200.png"
+      "allowed": true,
+      "decided_by": "round 16, second pass",
+      "hold": [
+       "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+      ],
+      "why_not": null,
+      "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B1/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png"
      }
     ]
    }
   },
   "boho-bath B2": {
    "shower-curtain": {
-    "allowed": 1,
+    "allowed": 3,
     "total": 3,
     "options": [
      {
@@ -413,21 +470,25 @@
       "step": "o4-shower-curtain",
       "product": "shower-curtain-cj-waffle-weave-180x200-butter",
       "default": false,
-      "allowed": false,
-      "decided_by": "round 16",
-      "hold": null,
-      "why_not": "המוט הפך לקו מתאר שקוף והקרסים לא מחוברים אליו, נראה ב-×1. בין עלי העציץ נשאר בד של וילון ברירת המחדל (בשכבת העציץ). הבד עצמו תואם",
-      "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-weave-180x200-butter.png"
+      "allowed": true,
+      "decided_by": "round 16, second pass",
+      "hold": [
+       "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+      ],
+      "why_not": null,
+      "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-weave-180x200-butter--v2.png"
      },
      {
       "step": "o5-shower-curtain",
       "product": "shower-curtain-cj-waffle-120-bean-green-180x200",
       "default": false,
-      "allowed": false,
-      "decided_by": "round 16",
-      "hold": null,
-      "why_not": "רוב הקרסים תלויים באוויר, המוט נגמר בחוד וקצר מהבד, נראה ב-×1. סביב עלי העציץ הילה חומה ושאריות של וילון ברירת המחדל (בשכבת העציץ). הבד עצמו תואם",
-      "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200.png"
+      "allowed": true,
+      "decided_by": "round 16, second pass",
+      "hold": [
+       "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+      ],
+      "why_not": null,
+      "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png"
      }
     ]
    }
@@ -435,7 +496,7 @@
   "japandi-bath B1": {
    "shower-curtain": {
     "allowed": 3,
-    "total": 4,
+    "total": 3,
     "options": [
      {
       "step": "d-shower-curtain",
@@ -466,24 +527,17 @@
       "hold": null,
       "why_not": null,
       "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/shower-curtain/shower-curtain-aliexpress-linen-look-white-180x200-363254--v2.png"
-     },
-     {
-      "step": "o4-shower-curtain",
-      "product": "shower-curtain-cj-linen-look-charcoal-200x240",
-      "default": false,
-      "allowed": false,
-      "decided_by": "round 16",
-      "hold": null,
-      "why_not": "הגוון ניטרלי, לא כחלחל. בשכבת הווילון נשאר ריבוע מפינת השרפרף ומידית הדלי, שעולה עליהם כמו כתם שקוף, נראה ב-×1 (קוד). הראש בפריים ומצויר כקפלים על מסילה, ובמק\"ט חורים גדולים על מוט (עריכה)",
-      "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/shower-curtain/shower-curtain-cj-linen-look-charcoal-200x240.png"
      }
+    ],
+    "dropped": [
+     "o4-shower-curtain"
     ]
    }
   },
   "japandi-bath B2": {
    "shower-curtain": {
     "allowed": 1,
-    "total": 2,
+    "total": 1,
     "options": [
      {
       "step": "d-shower-curtain",
@@ -494,17 +548,10 @@
       "hold": null,
       "why_not": null,
       "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png"
-     },
-     {
-      "step": "o4-shower-curtain",
-      "product": "shower-curtain-cj-linen-look-charcoal-200x240",
-      "default": false,
-      "allowed": false,
-      "decided_by": "round 16",
-      "hold": null,
-      "why_not": "לא כחלחל בחדר; רק הקפל המואר קולט את אור החלון. השוליים התחתונים קרועים, מדרגה מימין ומסילה מרוחה, נראה ב-×1–×2 (קוד). הראש כמו ב-B1: קפלים על מסילה במקום חורים גדולים (עריכה)",
-      "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/shower-curtain/shower-curtain-cj-linen-look-charcoal-200x240.png"
      }
+    ],
+    "dropped": [
+     "o4-shower-curtain"
     ]
    }
   }
@@ -554,10 +601,16 @@
    "role": "option",
    "manifest": null,
    "frame_on_site": false,
-   "verdict": "fail",
-   "action": "do_not_add",
-   "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D1/curtains/curtains-cj-diamond-lace-insert-150x300.png",
-   "apply_now": false
+   "verdict": "pass-with-note",
+   "action": "add",
+   "apply_now": false,
+   "new_layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D1/curtains/curtains-cj-diamond-lace-insert-150x300--v2.png",
+   "new_shadow": "assets/renders/fb148-2026-12-25/boho-kitchen/shadows/D1/curtains/curtains-cj-diamond-lace-insert-150x300--v2.png",
+   "make_default": false,
+   "hold": [
+    "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+   ],
+   "pass": 2
   },
   {
    "frame": "boho-boy K-boy",
@@ -585,12 +638,19 @@
    "role": "option",
    "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
    "frame_on_site": true,
-   "verdict": "fail",
+   "verdict": "pass-with-note",
    "slot_on_site": true,
    "wheel_on_site": true,
-   "action": "do_not_add",
-   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea.png",
-   "apply_now": false
+   "action": "add",
+   "apply_now": false,
+   "new_layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea--v2.png",
+   "new_shadow": "assets/renders/fb148-2026-12-25/nordic-girl/shadows/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea--v2.png",
+   "make_default": false,
+   "hold": [
+    "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר",
+    "הציפיות של אפשרות 2 נכשלו: הווילון עולה רק יחד עם ציפיות 2 מתוקנות. חובה גם להעביר את roman-blind ל-z 5"
+   ],
+   "pass": 2
   },
   {
    "frame": "modern-country-bath B1",
@@ -618,12 +678,18 @@
    "role": "option",
    "manifest": "site/tools/tour/fb148/bath.modern-country.manifest.json",
    "frame_on_site": true,
-   "verdict": "fail",
+   "verdict": "pass-with-note",
    "slot_on_site": true,
    "wheel_on_site": true,
-   "action": "do_not_add",
-   "layer": "assets/renders/fb148-2026-12-25/modern-country-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200.png",
-   "apply_now": false
+   "action": "add",
+   "apply_now": false,
+   "new_layer": "assets/renders/fb148-2026-12-25/modern-country-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+   "new_shadow": "assets/renders/fb148-2026-12-25/modern-country-bath/shadows/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+   "make_default": false,
+   "hold": [
+    "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+   ],
+   "pass": 2
   },
   {
    "frame": "boho-bath B1",
@@ -651,12 +717,18 @@
    "role": "option",
    "manifest": "site/tools/tour/fb148/bath-b1.boho.manifest.json",
    "frame_on_site": true,
-   "verdict": "fail",
+   "verdict": "pass-with-note",
    "slot_on_site": true,
    "wheel_on_site": true,
-   "action": "do_not_add",
-   "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B1/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200.png",
-   "apply_now": false
+   "action": "add",
+   "apply_now": false,
+   "new_layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B1/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+   "new_shadow": "assets/renders/fb148-2026-12-25/boho-bath/shadows/B1/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+   "make_default": false,
+   "hold": [
+    "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+   ],
+   "pass": 2
   },
   {
    "frame": "boho-bath B2",
@@ -666,12 +738,18 @@
    "role": "option",
    "manifest": "site/tools/tour/fb148/bath.boho.manifest.json",
    "frame_on_site": true,
-   "verdict": "fail",
+   "verdict": "pass-with-note",
    "slot_on_site": true,
    "wheel_on_site": false,
-   "action": "do_not_add",
-   "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-weave-180x200-butter.png",
-   "apply_now": false
+   "action": "add",
+   "apply_now": false,
+   "new_layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-weave-180x200-butter--v2.png",
+   "new_shadow": "assets/renders/fb148-2026-12-25/boho-bath/shadows/B2/shower-curtain/shower-curtain-cj-waffle-weave-180x200-butter--v2.png",
+   "make_default": false,
+   "hold": [
+    "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+   ],
+   "pass": 2
   },
   {
    "frame": "boho-bath B2",
@@ -681,12 +759,18 @@
    "role": "option",
    "manifest": "site/tools/tour/fb148/bath.boho.manifest.json",
    "frame_on_site": true,
-   "verdict": "fail",
+   "verdict": "pass",
    "slot_on_site": true,
    "wheel_on_site": false,
-   "action": "do_not_add",
-   "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200.png",
-   "apply_now": false
+   "action": "add",
+   "apply_now": false,
+   "new_layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+   "new_shadow": "assets/renders/fb148-2026-12-25/boho-bath/shadows/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+   "make_default": false,
+   "hold": [
+    "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+   ],
+   "pass": 2
   },
   {
    "frame": "japandi-bath B1",
@@ -699,9 +783,11 @@
    "verdict": "fail",
    "slot_on_site": true,
    "wheel_on_site": true,
-   "action": "do_not_add",
+   "action": "dropped",
    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/shower-curtain/shower-curtain-cj-linen-look-charcoal-200x240.png",
-   "apply_now": false
+   "apply_now": false,
+   "reason": "הפחם יצא משני חדרי הרחצה היפניים",
+   "pass": 2
   },
   {
    "frame": "japandi-bath B2",
@@ -714,16 +800,91 @@
    "verdict": "fail",
    "slot_on_site": true,
    "wheel_on_site": false,
-   "action": "do_not_add",
+   "action": "dropped",
    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/shower-curtain/shower-curtain-cj-linen-look-charcoal-200x240.png",
-   "apply_now": false
+   "apply_now": false,
+   "reason": "הפחם יצא משני חדרי הרחצה היפניים",
+   "pass": 2
+  },
+  {
+   "frame": "nordic-girl K-girl",
+   "slot": "roman-blind",
+   "action": "set_z",
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "frame_on_site": true,
+   "json_pointers": [
+    "/layers/5"
+   ],
+   "old_z": 60,
+   "new_z": 5,
+   "apply_now": true,
+   "hold": null,
+   "reason": "שתי האפשרויות הרומאיות שבאתר לא משתנות (0 פיקסלים). בלי זה הווילון החדש עולה על הכריות",
+   "pass": 2
+  },
+  {
+   "frame": "nordic-girl K-girl",
+   "slot": "pillowcase",
+   "step": "d-pillowcase",
+   "product": "pillowcase-cj-washed-linen-double-ruffle-48x74",
+   "role": "default",
+   "action": "replace",
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "frame_on_site": true,
+   "json_pointers": [
+    "/layers/1",
+    "/wheels/pillowcase/sets/pillowcase-cj-washed-linen-double-ruffle-48x74"
+   ],
+   "old_layer": "assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74-r4.png",
+   "new_layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74--v2.png",
+   "new_shadow": "assets/renders/fb148-2026-12-25/nordic-girl/shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74--v2.png",
+   "apply_now": true,
+   "hold": null,
+   "pass": 2
+  },
+  {
+   "frame": "nordic-girl K-girl",
+   "slot": "pillowcase",
+   "step": "o2-pillowcase",
+   "product": "pillowcase-cj-washed-linen-envelope-pair-48x74-half-white",
+   "role": "option",
+   "action": "do_not_replace",
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "frame_on_site": true,
+   "json_pointers": [
+    "/wheels/pillowcase/sets/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white"
+   ],
+   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--v2.png",
+   "apply_now": false,
+   "reason": "השאריות על המשקוף נעלמו, אבל הצל על ראש המיטה נקרע: פס ורוד-בהיר אנכי וקו חד בין שני חצאי צל, נראה ב-×2 ובמעומעם ב-×1. זה חדש; בקובץ שבאתר הצל שם חלק. חצי מהצל נשאר בשכבת הבד וחצי בשכבת הצל: לאחד אותם",
+   "pass": 2
+  },
+  {
+   "frame": "boho-bath B2",
+   "slot": "floor-planter",
+   "step": "p-floor-planter",
+   "product": "fixed-floor-planter",
+   "role": "default",
+   "action": "replace",
+   "manifest": "site/tools/tour/fb148/bath.boho.manifest.json",
+   "frame_on_site": true,
+   "json_pointers": [
+    "/layers/5"
+   ],
+   "old_layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/floor-planter/fixed-floor-planter.png",
+   "new_layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/floor-planter/floor-planter--v2.png",
+   "new_shadow": "assets/renders/fb148-2026-12-25/boho-bath/shadows/B2/floor-planter/floor-planter--v2.png",
+   "apply_now": true,
+   "hold": null,
+   "pass": 2
   }
  ],
  "neighbour_layers_to_clean": [
   {
-   "frame": "boho-bath B2",
-   "slot": "floor-planter",
-   "why": "בד של וילון ברירת המחדל בין העלים; נבדק בלי השכבה והכתם נעלם"
+   "frame": "nordic-girl K-girl",
+   "slot": "pillowcase",
+   "step": "o2-pillowcase",
+   "why": "השאריות על המשקוף נעלמו, אבל הצל על ראש המיטה נקרע: פס ורוד-בהיר אנכי וקו חד בין שני חצאי צל, נראה ב-×2 ובמעומעם ב-×1. זה חדש; בקובץ שבאתר הצל שם חלק. חצי מהצל נשאר בשכבת הבד וחצי בשכבת הצל: לאחד אותם"
   }
  ],
  "info": [
@@ -736,7 +897,7 @@
   "האקרו CJYD182728820TG לא צויר, כמו שדווח.",
   "rnd2_far_px=0 בכל השורות."
  ],
- "note": "not merged; no layer, manifest or site file was changed. final_wheels lists only the curtain wheel of each frame; allowed null = no earlier decision found",
+ "note": "not merged; no layer, manifest or site file was changed. final_wheels lists only the curtain wheel of each frame; allowed null = no earlier decision found. The rows list is the first pass; second_pass has the recheck, and final_wheels, frames and site_changes hold the state after it",
  "method": "x1 and x2 in the room beside the SKU photo and the default curtain, all options 2 and all options 3 of the neighbours, every pillowcase and cushion in the two kids rooms; hem height from the sill ratio; colour as Lab median; far RND2 measured here",
  "rows": [
   {
@@ -1237,5 +1398,282 @@
    "hold": null,
    "site_manifest": "site/tools/tour/fb148/bath.japandi.manifest.json"
   }
- ]
+ ],
+ "second_pass": {
+  "date": "2026-12-29",
+  "key": "FOR-QA-FB150-27",
+  "curtain_counts": {
+   "pass-with-note": 5,
+   "pass": 1
+  },
+  "neighbour_counts": {
+   "pass-with-note": 1,
+   "fail": 1,
+   "pass": 1
+  },
+  "layer_order": {
+   "frame": "nordic-girl K-girl",
+   "slot": "roman-blind",
+   "old_z": 60,
+   "new_z": 5,
+   "verdict": "pass",
+   "changed_px_default": 0,
+   "changed_px_blind_2": 0
+  },
+  "method": "the same crops as the first pass, all options 2 and 3 of the neighbours; nordic girl composed from the site manifest with both pillowcases, both cushions and both beddings; new against old layers at x2",
+  "rows": [
+   {
+    "room": "boho-kitchen",
+    "frame": "D1",
+    "slot": "curtains",
+    "role": "option",
+    "option": {
+     "color": "diamond-plaid-stitching",
+     "size": "150x300"
+    },
+    "sku": "CJYD241248732FU",
+    "card_id": "curtains-cj-diamond-lace-insert-150x300",
+    "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D1/curtains/curtains-cj-diamond-lace-insert-150x300--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-kitchen/shadows/D1/curtains/curtains-cj-diamond-lace-insert-150x300--v2.png",
+    "scope": "recheck",
+    "step": "o4-curtains",
+    "key": "FOR-QA-FB150-27",
+    "row": 0,
+    "verdict": "pass-with-note",
+    "reason": "הבד שלם גם מתחת לשולחן, בלי כתמים על הכיסאות, נקי עם אפשרויות 2 ו-3 של השכנים; הגדילים בשוליים קטנים וחיוורים, ב-×2",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/fb148-2026-12-25/boho-kitchen/layers/D1/curtains/curtains-cj-diamond-lace-insert-150x300.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "round": "16-pass2",
+    "on_site_allowed": true,
+    "hold": [
+     "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+    ],
+    "site_manifest": null
+   },
+   {
+    "room": "nordic-girl",
+    "frame": "K-girl",
+    "slot": "roman-blind",
+    "role": "option",
+    "option": {
+     "color": "milk-tea",
+     "size": "132x213",
+     "set": "pair"
+    },
+    "sku": "CJYD375151547UF",
+    "card_id": "curtains-cj-short-linen-sheer-pair-132x213-milk-tea",
+    "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/shadows/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea--v2.png",
+    "scope": "recheck",
+    "step": "o4-roman-blind",
+    "key": "FOR-QA-FB150-27",
+    "row": 1,
+    "verdict": "pass-with-note",
+    "reason": "הפאנל הימני יורד עד 0.69 מאחורי הכריות, השרוף נעלם; נקי עם ציפיות ברירת המחדל, שתי הכריות ושני המצעים. עם ציפיות 2 נראה הפגם של הציפיות עצמן",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "round": "16-pass2",
+    "on_site_allowed": true,
+    "hold": [
+     "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר",
+     "הציפיות של אפשרות 2 נכשלו: הווילון עולה רק יחד עם ציפיות 2 מתוקנות. חובה גם להעביר את roman-blind ל-z 5"
+    ],
+    "site_manifest": "site/tools/tour/fb148/girl.nordic.manifest.json"
+   },
+   {
+    "room": "modern-country-bath",
+    "frame": "B2",
+    "slot": "shower-curtain",
+    "role": "option",
+    "option": {
+     "color": "bean-green",
+     "size": "180x200"
+    },
+    "sku": "CJYD182728804DW",
+    "card_id": "shower-curtain-cj-waffle-120-bean-green-180x200",
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-bath/shadows/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+    "scope": "recheck",
+    "step": "o4-shower-curtain",
+    "key": "FOR-QA-FB150-27",
+    "row": 2,
+    "verdict": "pass-with-note",
+    "reason": "המוט שלם, כל קרס מחובר, והריבוע על הרצפה נעלם; המוט מצויר בקוד וחלק מעט, ב-×2",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/fb148-2026-12-25/modern-country-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "round": "16-pass2",
+    "on_site_allowed": true,
+    "hold": [
+     "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+    ],
+    "site_manifest": "site/tools/tour/fb148/bath.modern-country.manifest.json"
+   },
+   {
+    "room": "boho-bath",
+    "frame": "B1",
+    "slot": "shower-curtain",
+    "role": "option",
+    "option": {
+     "color": "bean-green",
+     "size": "180x200"
+    },
+    "sku": "CJYD182728804DW",
+    "card_id": "shower-curtain-cj-waffle-120-bean-green-180x200",
+    "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B1/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-bath/shadows/B1/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+    "scope": "recheck",
+    "step": "o5-shower-curtain",
+    "key": "FOR-QA-FB150-27",
+    "row": 3,
+    "verdict": "pass-with-note",
+    "reason": "המדרגה והבליטה למטה נעלמו; השפה הימנית למעלה עוד מעט גלית, ובפינה השמאלית העליונה לשונית בד קטנה, ב-×2",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B1/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "round": "16-pass2",
+    "on_site_allowed": true,
+    "hold": [
+     "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+    ],
+    "site_manifest": "site/tools/tour/fb148/bath-b1.boho.manifest.json"
+   },
+   {
+    "room": "boho-bath",
+    "frame": "B2",
+    "slot": "shower-curtain",
+    "role": "option",
+    "option": {
+     "color": "warm-yellow",
+     "size": "180x200",
+     "finish": "small-hole"
+    },
+    "sku": "CJYD324660532FU",
+    "card_id": "shower-curtain-cj-waffle-weave-180x200-butter",
+    "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-weave-180x200-butter--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-bath/shadows/B2/shower-curtain/shower-curtain-cj-waffle-weave-180x200-butter--v2.png",
+    "scope": "recheck",
+    "step": "o4-shower-curtain",
+    "key": "FOR-QA-FB150-27",
+    "row": 4,
+    "verdict": "pass-with-note",
+    "reason": "המוט שלם והקרסים מחוברים, אין שאריות בין העלים; חריץ דק בבד ממש בשוליים העליונים של הפריים, ב-×2",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-weave-180x200-butter.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "round": "16-pass2",
+    "on_site_allowed": true,
+    "hold": [
+     "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+    ],
+    "site_manifest": "site/tools/tour/fb148/bath.boho.manifest.json"
+   },
+   {
+    "room": "boho-bath",
+    "frame": "B2",
+    "slot": "shower-curtain",
+    "role": "option",
+    "option": {
+     "color": "bean-green",
+     "size": "180x200"
+    },
+    "sku": "CJYD182728804DW",
+    "card_id": "shower-curtain-cj-waffle-120-bean-green-180x200",
+    "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-bath/shadows/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200--v2.png",
+    "scope": "recheck",
+    "step": "o5-shower-curtain",
+    "key": "FOR-QA-FB150-27",
+    "row": 5,
+    "verdict": "pass",
+    "reason": "המוט שלם והקרסים מחוברים, אין הילה ושאריות סביב העלים; נקי עם כל האפשרויות",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/shower-curtain/shower-curtain-cj-waffle-120-bean-green-180x200.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "round": "16-pass2",
+    "on_site_allowed": true,
+    "hold": [
+     "הכרטיס עוד ב-leads עם סטטוס candidate: לפני שעולה צריך להעביר אותו ל-data/products עם מחיר מאושר"
+    ],
+    "site_manifest": "site/tools/tour/fb148/bath.boho.manifest.json"
+   },
+   {
+    "room": "nordic-girl",
+    "frame": "K-girl",
+    "slot": "pillowcase",
+    "role": "default",
+    "card_id": "pillowcase-cj-washed-linen-double-ruffle-48x74",
+    "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74--v2.png",
+    "scope": "neighbour-cleaned",
+    "step": "d-pillowcase",
+    "key": "FOR-QA-FB150-27",
+    "verdict": "pass-with-note",
+    "reason": "פיסות הקיר והמשקוף סביב הכרית נעלמו, טוב ממה שבאתר; נקודות כהות ליד ראש המיטה וקו צל מקווקו מתחת לכרית, כמו בקובץ הקיים, ב-×2",
+    "fix": null,
+    "round": "16-pass2",
+    "on_site_allowed": true,
+    "hold": null,
+    "site_manifest": "site/tools/tour/fb148/girl.nordic.manifest.json"
+   },
+   {
+    "room": "nordic-girl",
+    "frame": "K-girl",
+    "slot": "pillowcase",
+    "role": "option",
+    "card_id": "pillowcase-cj-washed-linen-envelope-pair-48x74-half-white",
+    "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--v2.png",
+    "scope": "neighbour-cleaned",
+    "step": "o2-pillowcase",
+    "key": "FOR-QA-FB150-27",
+    "verdict": "fail",
+    "reason": "השאריות על המשקוף נעלמו, אבל הצל על ראש המיטה נקרע: פס ורוד-בהיר אנכי וקו חד בין שני חצאי צל, נראה ב-×2 ובמעומעם ב-×1. זה חדש; בקובץ שבאתר הצל שם חלק. חצי מהצל נשאר בשכבת הבד וחצי בשכבת הצל: לאחד אותם",
+    "fix": "code",
+    "round": "16-pass2",
+    "on_site_allowed": false,
+    "hold": null,
+    "site_manifest": "site/tools/tour/fb148/girl.nordic.manifest.json"
+   },
+   {
+    "room": "boho-bath",
+    "frame": "B2",
+    "slot": "floor-planter",
+    "role": "default",
+    "card_id": "fixed-floor-planter",
+    "layer": "assets/renders/fb148-2026-12-25/boho-bath/layers/B2/floor-planter/floor-planter--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-bath/shadows/B2/floor-planter/floor-planter--v2.png",
+    "scope": "neighbour-cleaned",
+    "step": "p-floor-planter",
+    "key": "FOR-QA-FB150-27",
+    "verdict": "pass",
+    "reason": "חתוך לעלים ולעציץ, בלי הווילון הישן; נקי עם שלושת הווילונות, וברירת המחדל נראית אותו דבר",
+    "fix": null,
+    "round": "16-pass2",
+    "on_site_allowed": true,
+    "hold": null,
+    "site_manifest": "site/tools/tour/fb148/bath.boho.manifest.json"
+   }
+  ]
+ },
+ "counts_after_second_pass": {
+  "curtains_allowed": 11,
+  "of": 11,
+  "dropped": 2,
+  "on_hold": 11
+ }
 }
