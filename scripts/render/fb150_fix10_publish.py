@@ -18,7 +18,9 @@ import wheel_fb128 as W  # noqa: E402
 GO = 'write' in sys.argv
 EDGE_OK = {('modern-country-bath-B2', 'o2-shower-curtain'): 'the row of tassels is part of the product: the rough measure is for a smooth edge'}
 out = []
-for n in ('japandi-bath-B1', 'japandi-bath-B2', 'japandi-master-MB0', 'japandi-master-MB1', 'modern-country-bath-B2'):
+ALL = ('japandi-bath-B1', 'japandi-bath-B2', 'japandi-master-MB0', 'japandi-master-MB1', 'modern-country-bath-B2')
+ROUND = 'QA round 10 fixes, second code round' if 'b' in sys.argv else 'QA round 10'
+for n in [a for a in sys.argv[1:] if a in ALL] or ALL:         # name the frames: another agent may own a manifest
     room, fr = n.rsplit('-', 1)
     root = os.path.join(F.REPO, P.ROOT, room)
     mp = os.path.join(root, f'manifest-wheels-fb148-{fr}.json')
@@ -58,11 +60,11 @@ for n in ('japandi-bath-B1', 'japandi-bath-B2', 'japandi-master-MB0', 'japandi-m
             r.update({k: cj[k] for k in ('alpha_px', 'alpha_255_px', 'shadow_px', 'bbox_px') if k in cj}, edge_gates=g)
             if (n, sid) in EDGE_OK:
                 r['edge_ok'] = EDGE_OK[(n, sid)]
-            r['fix'] = dict(round='QA round 10', by='scripts/render/fb150_fix10.py', what=cj.get('fix'), previous=(r.get('fix') or {}).get('previous') or {k: a for k, (a, _) in new.items()})
+            r['fix'] = dict(round=ROUND, by='scripts/render/fb150_fix10b.py' if 'b' in sys.argv else 'scripts/render/fb150_fix10.py', what=cj.get('fix'), previous={k: a for k, (a, _) in new.items()})
             if (n, sid) == ('japandi-bath-B2', 'd-hand-towel'):
                 cd = json.load(open(os.path.join(F.REPO, r['card'])))
-                k = next(s for s in cd['options']['skus'] if s['values'] == {'color': 'moss-green', 'set': '1pc'})
-                r.update(option={'color': 'moss-green', 'set': '1pc'}, sku=k['id'])
+                k = next(s for s in cd['options']['skus'] if s['values'] == {'color': 'linen', 'set': '1pc'})
+                r.update(option={'color': 'linen', 'set': '1pc'}, sku=k['id'])
         ch.append(dict(step=sid, slot=c['steps'][sid]['slot'], product=c['steps'][sid].get('product'), gates_ok=g['ok'], what=cj.get('fix'), **{k: P.ROOT + f'/{room}/' + q for k, (_, q) in new.items()}))
     if n == 'japandi-bath-B1':                  # the towels hang behind the shower curtain
         od = [c['steps'][s]['slot'] for s in W.order(c)]
@@ -79,9 +81,11 @@ for n in ('japandi-bath-B1', 'japandi-bath-B2', 'japandi-master-MB0', 'japandi-m
                 rn[r['step']], _ = P.rnd2(c, r['step'], full, fl)
                 r['rnd2'] = dict(changed_outside=rn[r['step']])
     m['updated'] = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
-    m['status'] = 'waits on QA (FB150 round 10 fixes); HD_PUBLIC=0 only'
+    m['status'] = f'waits on QA ({ROUND}); HD_PUBLIC=0 only'
     if GO:
-        q = os.path.join(root, f'defaults-{fr}--v2.webp')
+        v = 2
+        while os.path.exists(q := os.path.join(root, f'defaults-{fr}--v{v}.webp')):
+            v += 1
         cv2.imwrite(q, fl, [cv2.IMWRITE_WEBP_QUALITY, 90])
         json.dump(m, open(mp, 'w'), indent=1, ensure_ascii=False)
         # the files of the manifest give the same room as the work state

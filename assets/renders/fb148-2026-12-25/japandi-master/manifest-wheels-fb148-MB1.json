@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/master/plate-japandi-master-MB1.jpg",
  "created": "2026-12-29T14:30:36+00:00",
- "status": "waits on QA (FB150 round 10 fixes); HD_PUBLIC=0 only",
+ "status": "waits on QA (QA round 10 fixes, second code round); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
  "layers": [
@@ -548,7 +548,7 @@
    "run_list_id": "RL-japandi-master-MB1-d-bedding",
    "step": "d-bedding",
    "sku": "CJCS297741849WD",
-   "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
+   "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v3.png",
    "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
    "edge_gates": {
     "jag": {
@@ -564,8 +564,8 @@
     },
     "ok": true
    },
-   "alpha_px": 403207,
-   "alpha_255_px": 380506,
+   "alpha_px": 403225,
+   "alpha_255_px": 380527,
    "shadow_px": 57287,
    "bbox_px": [
     339,
@@ -596,12 +596,11 @@
    "shadow_z": 99,
    "default": true,
    "fix": {
-    "round": "QA round 10",
-    "by": "scripts/render/fb150_fix10.py",
-    "what": "the pillow bottoms, a button and the headboard shade that were baked above the top edge are taken off",
+    "round": "QA round 10 fixes, second code round",
+    "by": "scripts/render/fb150_fix10b.py",
+    "what": "the same duvet; the dark line at the mattress corner is gone",
     "previous": {
-     "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
-     "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png"
+     "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png"
     }
    }
   },
@@ -869,29 +868,29 @@
     "run_list_id": "RL-japandi-master-MB1-o2-curtains",
     "step": "o2-curtains",
     "sku": "12000049297652626",
-    "layer": "layers/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
-    "shadow": "shadows/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
+    "layer": "layers/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202--v2.png",
+    "shadow": "shadows/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.529,
+      "rough": 0.348,
       "ok": true
      },
      "shadow": {
-      "cut": 991,
+      "cut": 988,
       "torn": 40,
       "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 604494,
-    "alpha_255_px": 572484,
-    "shadow_px": 104153,
+    "alpha_px": 585129,
+    "alpha_255_px": 560631,
+    "shadow_px": 105316,
     "bbox_px": [
      0,
      0,
-     1300,
+     999,
      1253
     ],
     "registration": {
@@ -916,7 +915,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10 fixes, second code round",
+     "by": "scripts/render/fb150_fix10b.py",
+     "what": "the right panel cut again: whole cloth behind the lamp and the vase, one smooth shade on the wall",
+     "previous": {
+      "layer": "layers/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
+      "shadow": "shadows/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png"
+     }
+    }
    },
    {
     "slot": "curtains",
@@ -926,29 +934,29 @@
     "run_list_id": "RL-japandi-master-MB1-o3-curtains",
     "step": "o3-curtains",
     "sku": "12000060244086144",
-    "layer": "layers/MB1/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260.png",
-    "shadow": "shadows/MB1/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260.png",
+    "layer": "layers/MB1/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260--v2.png",
+    "shadow": "shadows/MB1/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.487,
+      "rough": 0.249,
       "ok": true
      },
      "shadow": {
-      "cut": 276,
-      "torn": 44,
+      "cut": 270,
+      "torn": 33,
       "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 639797,
-    "alpha_255_px": 609884,
-    "shadow_px": 102743,
+    "alpha_px": 620535,
+    "alpha_255_px": 598243,
+    "shadow_px": 107104,
     "bbox_px": [
      0,
      0,
-     1299,
+     1014,
      1260
     ],
     "registration": {
@@ -973,7 +981,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10 fixes, second code round",
+     "by": "scripts/render/fb150_fix10b.py",
+     "what": "the right panel cut again: whole cloth behind the lamp and the vase, one smooth shade on the wall",
+     "previous": {
+      "layer": "layers/MB1/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260.png",
+      "shadow": "shadows/MB1/curtains/curtains-aliexpress-japanese-tan-linen-sheer-200x260.png"
+     }
+    }
    }
   ],
   "bedside-sconces": [
@@ -1468,30 +1485,30 @@
     "run_list_id": "RL-japandi-master-MB1-o2-nightstand-vase",
     "step": "o2-nightstand-vase",
     "sku": "12000045681158503",
-    "layer": "layers/MB1/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
-    "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
+    "layer": "layers/MB1/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862--v2.png",
+    "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.969,
+      "soft": 0.924,
+      "rough": 0.423,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 42,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 8436,
-    "alpha_255_px": 4994,
-    "shadow_px": 7400,
+    "alpha_px": 4989,
+    "alpha_255_px": 3844,
+    "shadow_px": 15059,
     "bbox_px": [
-     927,
-     699,
-     1071,
-     848
+     937,
+     700,
+     992,
+     835
     ],
     "registration": {
      "method": "sift-affine",
@@ -1515,7 +1532,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10 fixes, second code round",
+     "by": "scripts/render/fb150_fix10b.py",
+     "what": "cut again whole: with the other curtains its foot was see-through",
+     "previous": {
+      "layer": "layers/MB1/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
+      "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png"
+     }
+    }
    }
   ],
   "trinket-dish": [
@@ -1929,30 +1955,30 @@
     "run_list_id": "RL-japandi-master-MB1-o2-pillowcases",
     "step": "o2-pillowcases",
     "sku": "12000048653852342",
-    "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
-    "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
+    "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v3.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v3.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.867,
-      "rough": 0.35,
+      "soft": 0.811,
+      "rough": 0.425,
       "ok": true
      },
      "shadow": {
       "cut": 59,
-      "torn": 11,
+      "torn": 9,
       "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 92398,
-    "alpha_255_px": 88501,
-    "shadow_px": 118742,
+    "alpha_px": 104557,
+    "alpha_255_px": 100229,
+    "shadow_px": 125416,
     "bbox_px": [
      1084,
      709,
-     1693,
-     924
+     1735,
+     944
     ],
     "registration": {
      "method": "sift-affine",
@@ -1978,12 +2004,12 @@
     },
     "default": false,
     "fix": {
-     "round": "QA round 10",
-     "by": "scripts/render/fb150_fix10.py",
-     "what": "cut again from the raw return: two whole pillowcases, nothing of the default under them",
+     "round": "QA round 10 fixes, second code round",
+     "by": "scripts/render/fb150_fix10b.py",
+     "what": "the shade of the default cushion is out of the cloth, every cushion lays its own; the deep shade right of the pair as with the default; no line at the mattress corner",
      "previous": {
-      "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
-      "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png"
+      "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
+      "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png"
      }
     }
    },
@@ -1995,30 +2021,30 @@
     "run_list_id": "RL-japandi-master-MB1-o3-pillowcases",
     "step": "o3-pillowcases",
     "sku": "CJYD223749801AZ",
-    "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
-    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
+    "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v3.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v3.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.874,
-      "rough": 0.283,
+      "soft": 0.818,
+      "rough": 0.369,
       "ok": true
      },
      "shadow": {
       "cut": 56,
-      "torn": 12,
+      "torn": 8,
       "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 94881,
-    "alpha_255_px": 91014,
-    "shadow_px": 121310,
+    "alpha_px": 106915,
+    "alpha_255_px": 102589,
+    "shadow_px": 127886,
     "bbox_px": [
      1086,
-     704,
-     1696,
-     924
+     705,
+     1735,
+     944
     ],
     "registration": {
      "method": "sift-affine",
@@ -2044,12 +2070,12 @@
     },
     "default": false,
     "fix": {
-     "round": "QA round 10",
-     "by": "scripts/render/fb150_fix10.py",
-     "what": "cut again from the raw return: two whole pillowcases, nothing of the default under them",
+     "round": "QA round 10 fixes, second code round",
+     "by": "scripts/render/fb150_fix10b.py",
+     "what": "the shade of the default cushion is out of the cloth, every cushion lays its own; the deep shade right of the pair as with the default; no line at the mattress corner",
      "previous": {
-      "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
-      "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png"
+      "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
+      "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png"
      }
     }
    }
@@ -2063,7 +2089,7 @@
     "run_list_id": "RL-japandi-master-MB1-d-bedding",
     "step": "d-bedding",
     "sku": "CJCS297741849WD",
-    "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
+    "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v3.png",
     "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
     "edge_gates": {
      "jag": {
@@ -2079,8 +2105,8 @@
      },
      "ok": true
     },
-    "alpha_px": 403207,
-    "alpha_255_px": 380506,
+    "alpha_px": 403225,
+    "alpha_255_px": 380527,
     "shadow_px": 57287,
     "bbox_px": [
      339,
@@ -2111,12 +2137,11 @@
     "shadow_z": 99,
     "default": true,
     "fix": {
-     "round": "QA round 10",
-     "by": "scripts/render/fb150_fix10.py",
-     "what": "the pillow bottoms, a button and the headboard shade that were baked above the top edge are taken off",
+     "round": "QA round 10 fixes, second code round",
+     "by": "scripts/render/fb150_fix10b.py",
+     "what": "the same duvet; the dark line at the mattress corner is gone",
      "previous": {
-      "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
-      "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png"
+      "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png"
      }
     }
    },
@@ -2128,30 +2153,30 @@
     "run_list_id": "RL-japandi-master-MB1-o2-bedding",
     "step": "o2-bedding",
     "sku": "CJYD2199788",
-    "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
+    "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v3.png",
     "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.91,
-      "rough": 0.668,
+      "soft": 0.907,
+      "rough": 0.605,
       "ok": true
      },
      "shadow": {
-      "cut": 24,
+      "cut": 10,
       "torn": 16,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 233809,
-    "alpha_255_px": 212053,
+    "alpha_px": 385635,
+    "alpha_255_px": 364923,
     "shadow_px": 98390,
     "bbox_px": [
      337,
      611,
      1782,
-     1271
+     1273
     ],
     "registration": {
      "method": "sift-affine",
@@ -2177,12 +2202,11 @@
     },
     "default": false,
     "fix": {
-     "round": "QA round 10",
-     "by": "scripts/render/fb150_fix10.py",
-     "what": "the pillow bottoms, a button and the headboard shade that were baked above the top edge are taken off",
+     "round": "QA round 10 fixes, second code round",
+     "by": "scripts/render/fb150_fix10b.py",
+     "what": "the default throw is out of the sheet, its own cloth goes on under every blanket",
      "previous": {
-      "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
-      "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png"
+      "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png"
      }
     }
    },
@@ -2781,5 +2805,5 @@
   ]
  },
  "missing": [],
- "updated": "2026-12-29T16:13:35+00:00"
+ "updated": "2026-12-29T17:04:41+00:00"
 }

@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/bath-prep/plate-japandi-bath-B2.jpg",
  "created": "2026-12-29T14:39:41+00:00",
- "status": "waits on QA (FB150 round 10 fixes); HD_PUBLIC=0 only",
+ "status": "waits on QA (QA round 10 fixes, second code round); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
  "layers": [
@@ -508,16 +508,16 @@
    "run_list_id": "RL-japandi-bath-B2-d-toothbrush-cup",
    "step": "d-toothbrush-cup",
    "sku": "CJYD2843879",
-   "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup--v2.png",
+   "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup--v3.png",
    "shadow": "shadows/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.423,
+     "soft": 0.904,
+     "rough": 0.444,
      "ok": true
     },
     "contact": {
-     "dark": 0.541,
+     "dark": 0.56,
      "ok": true
     },
     "shadow": {
@@ -528,11 +528,11 @@
     },
     "ok": true
    },
-   "alpha_px": 7359,
-   "alpha_255_px": 5736,
+   "alpha_px": 6945,
+   "alpha_255_px": 6009,
    "shadow_px": 2437,
    "bbox_px": [
-    2110,
+    2109,
     827,
     2176,
     928
@@ -560,12 +560,11 @@
    "shadow_z": 89,
    "default": true,
    "fix": {
-    "round": "QA round 10",
-    "by": "scripts/render/fb150_fix10.py",
-    "what": "cut again whole from the raw return, no tray px round the foot; the stone as on the SKU photo (cloudy taupe grey, dark grains) instead of bands",
+    "round": "QA round 10 fixes, second code round",
+    "by": "scripts/render/fb150_fix10b.py",
+    "what": "the stone at the lightness of the SKU photo (L 76), its mottle dense and sharp",
     "previous": {
-     "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
-     "shadow": "shadows/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png"
+     "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup--v2.png"
     }
    }
   },
@@ -643,14 +642,14 @@
    "product": "hand-towel-aliexpress-pure-linen-towel-38x55",
    "card": "data/products/bath/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.json",
    "option": {
-    "color": "moss-green",
+    "color": "linen",
     "set": "1pc"
    },
    "run_list_id": "RL-japandi-bath-B2-d-hand-towel",
    "step": "d-hand-towel",
-   "sku": "12000059652536003",
-   "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v2.png",
-   "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v2.png",
+   "sku": "12000059652334993",
+   "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v3.png",
+   "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v3.png",
    "edge_gates": {
     "jag": {
      "soft": 0.944,
@@ -658,16 +657,16 @@
      "ok": true
     },
     "shadow": {
-     "cut": 42,
+     "cut": 0,
      "torn": 0,
-     "note": true,
+     "note": false,
      "ok": true
     },
     "ok": true
    },
    "alpha_px": 56500,
    "alpha_255_px": 52050,
-   "shadow_px": 27968,
+   "shadow_px": 77823,
    "bbox_px": [
     2323,
     927,
@@ -697,12 +696,12 @@
    "shadow_z": 109,
    "default": true,
    "fix": {
-    "round": "QA round 10",
-    "by": "scripts/render/fb150_fix10.py",
-    "what": "cut again; colour moss-green (a colour the card sells); 38x55 over the rod: about 35 cm in front, 20 behind",
+    "round": "QA round 10 fixes, second code round",
+    "by": "scripts/render/fb150_fix10b.py",
+    "what": "colour linen, sold under the card (coordinator, 2026-12-29); clean edge; the shadow of the rod in one straight piece; 38x55 over the rod as before",
     "previous": {
-     "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png",
-     "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png"
+     "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v2.png",
+     "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v2.png"
     }
    }
   },
@@ -1662,16 +1661,16 @@
     "run_list_id": "RL-japandi-bath-B2-d-toothbrush-cup",
     "step": "d-toothbrush-cup",
     "sku": "CJYD2843879",
-    "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup--v2.png",
+    "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup--v3.png",
     "shadow": "shadows/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.423,
+      "soft": 0.904,
+      "rough": 0.444,
       "ok": true
      },
      "contact": {
-      "dark": 0.541,
+      "dark": 0.56,
       "ok": true
      },
      "shadow": {
@@ -1682,11 +1681,11 @@
      },
      "ok": true
     },
-    "alpha_px": 7359,
-    "alpha_255_px": 5736,
+    "alpha_px": 6945,
+    "alpha_255_px": 6009,
     "shadow_px": 2437,
     "bbox_px": [
-     2110,
+     2109,
      827,
      2176,
      928
@@ -1714,12 +1713,11 @@
     "shadow_z": 89,
     "default": true,
     "fix": {
-     "round": "QA round 10",
-     "by": "scripts/render/fb150_fix10.py",
-     "what": "cut again whole from the raw return, no tray px round the foot; the stone as on the SKU photo (cloudy taupe grey, dark grains) instead of bands",
+     "round": "QA round 10 fixes, second code round",
+     "by": "scripts/render/fb150_fix10b.py",
+     "what": "the stone at the lightness of the SKU photo (L 76), its mottle dense and sharp",
      "previous": {
-      "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
-      "shadow": "shadows/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png"
+      "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup--v2.png"
      }
     }
    },
@@ -1872,16 +1870,16 @@
     "run_list_id": "RL-japandi-bath-B2-o2-vanity-vase",
     "step": "o2-vanity-vase",
     "sku": "CJJJJTJT42385-C",
-    "layer": "layers/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
-    "shadow": "shadows/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+    "layer": "layers/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12--v2.png",
+    "shadow": "shadows/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.821,
+      "soft": 0.979,
+      "rough": 0.545,
       "ok": true
      },
      "contact": {
-      "dark": 0.251,
+      "dark": 0.428,
       "ok": true
      },
      "shadow": {
@@ -1892,14 +1890,14 @@
      },
      "ok": true
     },
-    "alpha_px": 9732,
-    "alpha_255_px": 7484,
-    "shadow_px": 6926,
+    "alpha_px": 7181,
+    "alpha_255_px": 6015,
+    "shadow_px": 8132,
     "bbox_px": [
-     2175,
-     813,
-     2287,
-     955
+     2187,
+     822,
+     2264,
+     931
     ],
     "registration": {
      "method": "sift-affine",
@@ -1923,7 +1921,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 10 fixes, second code round",
+     "by": "scripts/render/fb150_fix10b.py",
+     "what": "whole foot, no cut of the default tray; at the card size",
+     "previous": {
+      "layer": "layers/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+      "shadow": "shadows/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png"
+     }
+    }
    },
    {
     "slot": "vanity-vase",
@@ -1993,14 +2000,14 @@
     "product": "hand-towel-aliexpress-pure-linen-towel-38x55",
     "card": "data/products/bath/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.json",
     "option": {
-     "color": "moss-green",
+     "color": "linen",
      "set": "1pc"
     },
     "run_list_id": "RL-japandi-bath-B2-d-hand-towel",
     "step": "d-hand-towel",
-    "sku": "12000059652536003",
-    "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v2.png",
-    "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v2.png",
+    "sku": "12000059652334993",
+    "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v3.png",
+    "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v3.png",
     "edge_gates": {
      "jag": {
       "soft": 0.944,
@@ -2008,16 +2015,16 @@
       "ok": true
      },
      "shadow": {
-      "cut": 42,
+      "cut": 0,
       "torn": 0,
-      "note": true,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
     "alpha_px": 56500,
     "alpha_255_px": 52050,
-    "shadow_px": 27968,
+    "shadow_px": 77823,
     "bbox_px": [
      2323,
      927,
@@ -2047,12 +2054,12 @@
     "shadow_z": 109,
     "default": true,
     "fix": {
-     "round": "QA round 10",
-     "by": "scripts/render/fb150_fix10.py",
-     "what": "cut again; colour moss-green (a colour the card sells); 38x55 over the rod: about 35 cm in front, 20 behind",
+     "round": "QA round 10 fixes, second code round",
+     "by": "scripts/render/fb150_fix10b.py",
+     "what": "colour linen, sold under the card (coordinator, 2026-12-29); clean edge; the shadow of the rod in one straight piece; 38x55 over the rod as before",
      "previous": {
-      "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png",
-      "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55.png"
+      "layer": "layers/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v2.png",
+      "shadow": "shadows/B2/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55--v2.png"
      }
     }
    }
@@ -2177,5 +2184,5 @@
   ]
  },
  "missing": [],
- "updated": "2026-12-29T16:11:01+00:00"
+ "updated": "2026-12-29T17:02:06+00:00"
 }
