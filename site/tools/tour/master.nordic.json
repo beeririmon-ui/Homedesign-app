@@ -4,18 +4,19 @@
   "frame_he": "קיר המיטה",
   "style": "nordic",
   "name_he": "חדר שינה",
-  "layers": "assets/renders/master/nordic/fb128-2026-12-19",
-  "manifest": "manifest-wheels-fb128-MB0.json",
+  "layers": ".",
+  "manifest": "site/tools/tour/fb148/master.nordic.manifest.json",
   "canvas": [
     2720,
     1530
   ],
-  "source_commit": "4f1738c37dcf011ec9721849b93b72ad711c7e42",
-  "note": "MOCK44 (2026-12-20, FB-R1: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים\"): nordic MB0, the approved empty frame of approval 3 (FB127, FB128) with the QA-passed layers of manifest-wheels-fb128-MB0.json (QA-passed (status/qa/fb128-nordic-wheels-qa.json); HD_PUBLIC=0 only (rule 7)). Every default row and every wheel set of that manifest has a PASS as its latest verdict in its QA file (checked when this file was written); a wheel is the manifest's, half wheels included. The plate is the approved 1920 frame, read at the canvas's size as the render tools cut on it (`plate_upscale`); the folder keeps no composed default frame, so the frame is the manifest's own stack (`gate` self). The camera is the house plan's (tools/tour/empty-rooms.json `cameras`: FB119, the cameras did not move); a slot's depth is an estimate from its silhouette's foot on that camera, for the reveal's order and the close-up. HD_PUBLIC=0 (rule 7). Its media pool with the style's other MOCK44 frames (tools/make-style-pools.ts: the Artifact's file limit). MOCK47 (2026-12-23, FB132): the magazine holder's layer draws another basket (a low oval tub; status/design-rulings-fb132-2026-12-23.json 1), so the slot is out of this frame (`hide`) until its retake; the floor lamp's leg moved to the lamp's own layer (-m46). Delete `hide` with the new layer.",
-  "truth": "../../../fb119-rooms-2026-12-18/master-prep/plate-nordic-master-MB0.jpg",
-  "plate": "../../../fb119-rooms-2026-12-18/master-prep/plate-nordic-master-MB0.jpg",
+  "source_commit": "4da89552dee9c65cec26c42ebd0b109189eb9934",
+  "note": "MOCK63 (2026-12-29, FB148, FB150): nordic MB0 with the layers QA passed (docs/qa/fb148-2026-12-25.json). Written by tools/make-fb148-rooms.ts: run it again after the gate changes, never edit by hand. HD_PUBLIC=0 (rule 7).",
+  "fb148": "assets/renders/fb148-2026-12-25/nordic-master/manifest-wheels-fb148-MB0.json",
+  "truth": "assets/renders/fb119-rooms-2026-12-18/master-prep/plate-nordic-master-MB0.jpg",
+  "plate": "assets/renders/fb119-rooms-2026-12-18/master-prep/plate-nordic-master-MB0.jpg",
   "plate_upscale": true,
-  "empty_plate": "../../../fb119-rooms-2026-12-18/master-prep/plate-nordic-master-MB0.jpg",
+  "empty_plate": "assets/renders/fb119-rooms-2026-12-18/master-prep/plate-nordic-master-MB0.jpg",
   "gate": {
     "kind": "self"
   },
@@ -36,31 +37,36 @@
   "plan_depth": false,
   "room_plan": "master",
   "styles": false,
-  "slots_file": "data/slots/master.json",
   "light_pages": "lossy",
+  "slots_file": "data/slots/master.json",
   "names": "slot-when-provisional",
   "sample": "curtains",
   "wheels": [
     "curtains",
-    "throw",
     "bedding",
     "pillowcases",
+    "cushions",
+    "throw",
+    "bedside-sconces",
     "nightstand-vase",
-    "trinket-dish"
+    "trinket-dish",
+    "candle-holders"
   ],
   "variant_cards": {
     "curtains-cj-japanese-linen-half-shade": "curtains-cj-japanese-linen-half-shade",
     "curtains-aliexpress-cotton-linen-curtain-look-902882": "curtains-aliexpress-cotton-linen-curtain-look-902882",
-    "throw-cj-cotton-linen-light-gray-200x230": "throw-cj-cotton-linen-light-gray-200x230",
-    "throw-cj-waffle-blanket-200x230-light-grey": "throw-cj-waffle-blanket-200x230-light-grey",
     "bedding-cj-cotton-linen-gauze-cover-natural-220x240": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
     "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
     "pillowcases-cj-linen-pair-coconut-button": "pillowcases-cj-linen-pair-coconut-button",
+    "cushions-cj-linen-look-charcoal": "cushions-cj-linen-look-charcoal",
+    "throw-cj-cotton-linen-light-gray-200x230": "throw-cj-cotton-linen-light-gray-200x230",
+    "throw-cj-waffle-blanket-200x230-light-grey": "throw-cj-waffle-blanket-200x230-light-grey",
+    "bedside-sconces-cj-linen-wave-flush": "bedside-sconces-cj-linen-wave-flush",
     "vase-cj-black-matte-stoneware-jar-30": "vase-cj-black-matte-stoneware-jar-30",
-    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+    "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair"
   },
   "pool": "m44",
-  "hide": ["magazine-holder"],
   "slots": {
     "curtains": {
       "card": "curtains-aliexpress-linen-blend-s-fold-180502",
@@ -105,7 +111,7 @@
     "candle-holders": {
       "card": "candle-holders-cj-travertine-pedestal",
       "kind": "surface",
-      "depth_m": 3.0
+      "depth_m": 3
     },
     "floor-lamp": {
       "card": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
@@ -116,6 +122,12 @@
       "card": "magazine-holder-cj-felt-log-basket",
       "kind": "floor",
       "depth_m": 2.88
+    },
+    "planter": {
+      "card": "planter-cj-seagrass-belly",
+      "kind": "floor",
+      "name_he": "עציץ רצפה",
+      "depth_m": 2.36
     }
   }
 }

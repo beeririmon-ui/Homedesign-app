@@ -18,10 +18,10 @@
     },
     {
       "slot": "wall-sconce",
-      "product": "kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712",
+      "product": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
       "z": 20,
-      "layer": "assets/renders/fb148-2026-12-25/boho-hall/layers/HT/wall-sconce/kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712.png",
-      "shadow": "assets/renders/fb148-2026-12-25/boho-hall/shadows/HT/wall-sconce/kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712.png",
+      "layer": "assets/renders/fb148-2026-12-25/boho-hall/layers/HT/wall-sconce/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.png",
+      "shadow": "assets/renders/fb148-2026-12-25/boho-hall/shadows/HT/wall-sconce/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.png",
       "default": true
     },
     {
@@ -41,14 +41,38 @@
       "default": true
     }
   ],
-  "light": [
-    {
-      "file": "assets/renders/fb148-2026-12-25/boho-hall/light/HT/wall-sconce/kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712.png",
-      "blend": "screen",
-      "slot": "wall-sconce"
-    }
-  ],
+  "light": [],
   "wheels": {
+    "wall-sconce": {
+      "slot": "wall-sconce",
+      "default": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+      "order": [
+        "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+        "kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712"
+      ],
+      "sets": {
+        "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640": {
+          "product": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+          "products": [
+            {
+              "card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640"
+            }
+          ],
+          "layer": "assets/renders/fb148-2026-12-25/boho-hall/layers/HT/wall-sconce/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.png",
+          "shadow": "assets/renders/fb148-2026-12-25/boho-hall/shadows/HT/wall-sconce/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.png"
+        },
+        "kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712": {
+          "product": "kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712",
+          "products": [
+            {
+              "card_id": "kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712"
+            }
+          ],
+          "layer": "assets/renders/fb148-2026-12-25/boho-hall/layers/HT/wall-sconce/kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712.png",
+          "shadow": "assets/renders/fb148-2026-12-25/boho-hall/shadows/HT/wall-sconce/kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712.png"
+        }
+      }
+    },
     "bench-throw": {
       "slot": "bench-throw",
       "default": "bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown",

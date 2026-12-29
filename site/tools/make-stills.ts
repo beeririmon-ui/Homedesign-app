@@ -258,6 +258,15 @@ const FB148_SKU: Record<string, Record<string, string>> = {
   'still-nordic-master-studio-still-bench-throw-2': { color: 'white' },
   'still-qa-brushA': { color: 'stripes-cream-sand' },
   'still-sku-taper': { color: 'tyzt-m-hei' },
+  // MOCK63: rounds 5-9, by eye against the prompt's SKU and the room's layer
+  'still-f150-gray-throw': { color: 'light-gray' },
+  'still-f150-fringe-throw': { other: 'white' },
+  'still-f150-beech-pair': { color: '7' },
+  'still-f150-lid-bin': { style: 'willow-swing-lid' },
+  'still-f150-green-mat': { color: 'olive-green' },
+  'still-f150-olive-cup': { other: 'flowing-clouds' },
+  'still-new-studio-still-cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-color-dark-grey-1pcs-size-30x50': { color: 'dark-grey-1pcs' },
+  'still-new-studio-still-cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-color-linen-1pcs-size-30x50': { color: 'linen-1pcs' },
 };
 /** MOCK59: the FB148 stills that take the place of an earlier one of the same product (the coordinator, 2026-12-26: the
  *  ribbed terracotta set, whose room layers were drawn to this still) */

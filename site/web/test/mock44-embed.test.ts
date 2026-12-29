@@ -124,7 +124,8 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
     );
     // one pool for the eleven (the Artifact's file limit: the pages of two styles share their space)
     // MOCK57 (FB148): the twelve new frames share a pool of their own; MOCK58: and the halls' and the work rooms' twelve
-    expect(cfgs.filter((x) => x.c.pool === 'm57')).toHaveLength(24);
+    // MOCK63: and the country and boho bathrooms' four
+    expect(cfgs.filter((x) => x.c.pool === 'm57')).toHaveLength(28);
     for (const { c } of cfgs) expect(['m44', 'm57']).toContain(c.pool);
   });
   for (const { n, c } of cfgs)
@@ -187,22 +188,23 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
     expect(D.isEmptyRoom('entry-h0--nordic' as RoomId)).toBe(false);
     expect(D.isEmptyRoom('entry-c0--nordic' as RoomId)).toBe(false);
   });
+  // MOCK63 (FB150): the Nordic house whole and the country bedroom: what QA's rounds 5-9 let in
   it('products per frame (the owner’s count)', () => {
     const counts = Object.fromEntries(
       cfgs.filter((x) => x.c.pool === 'm44').map(({ c }) => [`${c.room}--${c.style}`, D.ROOMS[`${c.room}--${c.style}` as RoomId].slots.length]),
     );
     expect(counts).toEqual({
-      'bath--nordic': 5,
-      'bath-b1--nordic': 5,
+      'bath--nordic': 13,
+      'bath-b1--nordic': 14,
       'boy--nordic': 9,
       'entry-c0--nordic': 1,
       'entry-h0--nordic': 8,
       'girl--nordic': 9,
-      'master--modern-country': 7,
-      'master--nordic': 10,
-      'master-mb1--modern-country': 8,
-      'master-mb1--nordic': 11,
-      'work--nordic': 6,
+      'master--modern-country': 12,
+      'master--nordic': 12,
+      'master-mb1--modern-country': 11,
+      'master-mb1--nordic': 14,
+      'work--nordic': 10,
     });
   });
 });
@@ -220,15 +222,12 @@ describe('MOCK46 (FB132): the key tray, and the felt log carrier’s right pictu
       expect(o.studio?.source).toBe('studio');
     }
   });
-  it('MOCK47: the nordic bedroom’s magazine holder is out of the room (its layer is another basket), the lamp stays; it is still sold', () => {
+  it('MOCK63: the nordic bedroom’s magazine holder is back with the take QA passed (MOCK47 had its old layer out); it is sold', () => {
     const r = D.ROOMS['master--nordic' as RoomId];
-    expect(r.slots.map((s) => s.id)).toContain('floor-lamp');
-    expect(JSON.stringify(r)).not.toMatch(/magazine-holder/);
-    const o = D.ROOMS['living-room--nordic' as RoomId].slots.find((x) => x.id === 'magazine-holder')!.options[0]!;
-    expect(o.price_agorot).toBeGreaterThan(0);
-    // and its room picture (the product page, the shop) is not the bedroom's
-    const crops = read<Record<string, unknown>>('../../.generated/shop-in-room.json');
-    expect(JSON.stringify(crops)).not.toMatch(/"master--nordic"[^}]*magazine-holder/);
+    expect(r.slots.map((s) => s.id)).toEqual(expect.arrayContaining(['floor-lamp', 'magazine-holder']));
+    const m = read<{ layers: { slot: string; layer: string }[] }>('../../tools/tour/fb148/master.nordic.manifest.json');
+    expect(m.layers.find((l) => l.slot === 'magazine-holder')!.layer).toMatch(/fb148-2026-12-25/);
+    expect(r.slots.find((s) => s.id === 'magazine-holder')!.options[0]!.price_agorot).toBeGreaterThan(0);
   });
   it('a `file` line of tools/studio-exclude.json: that picture is shown in no frame, the FB123 still is', () => {
     const { exclude } = read<{ exclude: { file?: string }[] }>('../../tools/studio-exclude.json');

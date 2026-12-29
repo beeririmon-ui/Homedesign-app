@@ -58,8 +58,9 @@ const sold = (s: Slot) => !s.sale && s.options.some((o) => o.price_agorot && o.a
 
 test.describe('MOCK57: the FB148 rooms', () => {
   test.describe.configure({ timeout: 300_000 });
-  // MOCK58 (2026-12-26): and the halls' and the work rooms' twelve
-  test('all twenty-seven frames are in the tour', () => expect(FRAMES).toHaveLength(27));
+  // MOCK58 (2026-12-26): and the halls' and the work rooms' twelve; MOCK63 (2026-12-29): the Nordic house whole, the
+  // modern-country bedroom and the country and boho bathrooms
+  test('all thirty-eight frames are in the tour', () => expect(FRAMES).toHaveLength(38));
 
   for (const f of FRAMES)
     test(`${f.room}: its products, a wheel, the cart`, async ({ browser }) => {

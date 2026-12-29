@@ -1,6 +1,8 @@
 /**
  * MOCK57 (2026-12-25, FB148): the new rooms are what the QA gate lets in, and nothing else. MOCK58 (2026-12-26): the halls'
  * and the work rooms' twelve frames, the layers QA's third and fourth rounds let in, and the stills (`scope: "still"`).
+ * MOCK63 (2026-12-29, FB150): eleven more: the Nordic house whole, the modern-country bedroom and the two country and
+ * boho bathrooms, with what QA's rounds 5-9 let in.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -25,8 +27,8 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
   it('the tour files are the gate’s of today (make-fb148-rooms --check)', () => {
     execFileSync(sitePath('node_modules/.bin/tsx'), [sitePath('tools/make-fb148-rooms.ts'), '--check'], { cwd: sitePath(), stdio: 'pipe' });
   }, 60_000);
-  it('twenty-seven frames, every FB148 layer passed, every passed layer is in', () => {
-    expect(all).toHaveLength(27);
+  it('thirty-eight frames, every FB148 layer passed, every passed layer is in', () => {
+    expect(all).toHaveLength(38);
     const used = new Set(all.flatMap((x) => files(x.m)));
     for (const f of used) if (f.includes('/fb148-2026-12-25/')) expect(passed(f), f).toBe(true);
     // a layer whose card is still in the pool waits for a page (make-fb148-rooms NO_PAGE);
@@ -46,17 +48,34 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
         'shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3',
         'shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3',
       ]);
-    expect(slot('entry-ht--boho', 'wall-sconce')!.options.map((o) => o.card_id)).toEqual(['kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712']);
-    expect(slot('work--japandi', 'curtains')!.options.map((o) => o.card_id)).toEqual(['curtains-aliexpress-1pc-japanese-folk-wabi-212463']);
+    // MOCK63: the country bedroom's curtain at the foot of the bed, the country bathroom's pots
+    expect(slot('master-mb1--modern-country', 'curtains')!.options.map((o) => o.card_id)).toEqual(['curtains-aliexpress-natural-linen-s-fold-613202']);
+    expect(slot('bath-b1--modern-country', 'ledge-planter')!.options.map((o) => o.card_id)).toEqual(['herb-pots-cj-fern-print-terracotta-pot-11-pair']);
     for (const [f, s] of [
-      ['entry-hc--mediterranean', 'ceiling-lights'],
-      ['entry-hdx--mediterranean', 'wall-sconce'],
-      ['work--mediterranean', 'curtains'],
-      ['work--mediterranean', 'bookends'],
-      ['work--modern-country', 'curtains'],
-      ['work--boho', 'desk-dish'],
+      ['bath-b1--modern-country', 'bath-mat'],
+      ['bath-b1--modern-country', 'toilet-brush'],
+      ['bath--modern-country', 'bath-mat'],
+      ['bath-b1--boho', 'towel-ladder'],
+      ['bath-b1--boho', 'bath-towels'],
     ] as const)
       expect(slot(f, s), `${f} ${s}`).toBeUndefined();
+  });
+  it('MOCK63: what rounds 5-9 repaired is in its room, and the layer it replaces is not', () => {
+    const file = (f: string, s: string) => all.find((x) => x.n === `${f.replace('--', '.')}.manifest.json`)!.m.layers.find((l) => l.slot === s)!.layer;
+    for (const [f, s] of [
+      ['master--nordic', 'floor-lamp'],
+      ['master--nordic', 'magazine-holder'],
+      ['work--mediterranean', 'curtains'],
+      ['work--nordic', 'chair-throw'],
+      ['master-mb1--nordic', 'planter'],
+    ] as const)
+      expect(file(f, s), `${f} ${s}`).toMatch(/\/fb148-2026-12-25\//);
+    // the old lamp's light goes with it; a lamp that stays keeps its own
+    const lights = read<{ light: { slot: string; file: string }[] }>(join(dir, 'master.nordic.manifest.json')).light;
+    expect(lights.map((l) => l.slot)).toContain('bedside-sconces');
+    for (const l of lights) if (l.slot === 'floor-lamp') expect(l.file).toMatch(/\/fb148-2026-12-25\//);
+    // the rug of no product is shown, never sold
+    expect(slot('master-mb1--nordic', 'rug')).toMatchObject({ sale: { state: 'soon' }, options: [{ card_id: null }] });
   });
   it('MOCK58: a still QA failed is nowhere; one it passed is the picture of a product that had none', () => {
     const stills = gate.filter((r) => r.scope === 'still');
@@ -117,6 +136,18 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
       ['entry-ht--mediterranean', 'bench-throw', 1, /red/],
       ['entry-hc--boho', 'gallery-stool', 1, /walnut/],
       ['work--boho', 'chair-throw', 1, /pecan/],
+      // MOCK63: the card's own SKU is another colour than the one drawn
+      ['work--nordic', 'bookends', 1, /:7$/],
+      ['work--nordic', 'chair-throw', 1, /light-gray/],
+      ['master--nordic', 'throw', 2, /light-gray/],
+      ['master-mb1--nordic', 'bench-throw', 1, /white/],
+      ['bath-b1--nordic', 'bin', 1, /willow/],
+      ['bath-b1--modern-country', 'bin', 1, /willow/],
+      ['bath-b1--boho', 'bath-mat', 2, /olive-green/],
+      ['bath--modern-country', 'toothbrush-cup', 1, /flowing-clouds/],
+      ['bath--boho', 'toothbrush-cup', 1, /luminous/],
+      ['bath--boho', 'hand-towel', 1, /terracota/],
+      ['bath--modern-country', 'hand-towel', 1, /linen/],
     ] as const)
       expect(skus[f]?.[s]?.[String(n)], `${f} ${s} ${n}`).toMatch(colour);
   });

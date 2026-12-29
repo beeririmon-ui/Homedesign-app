@@ -4,18 +4,19 @@
   "frame_he": "המקלחת",
   "style": "nordic",
   "name_he": "חדר רחצה",
-  "layers": "assets/renders/bath/nordic/fb130-2026-12-20",
-  "manifest": "manifest-wheels-fb130-B1.json",
+  "layers": ".",
+  "manifest": "site/tools/tour/fb148/bath-b1.nordic.manifest.json",
   "canvas": [
     2720,
     1530
   ],
-  "source_commit": "4f1738c37dcf011ec9721849b93b72ad711c7e42",
-  "note": "MOCK44 (2026-12-20, FB-R1: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים\"): nordic B1, the approved empty frame of approval 3 (FB127, FB128) with the QA-passed layers of manifest-wheels-fb130-B1.json (QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)). Every default row and every wheel set of that manifest has a PASS as its latest verdict in its QA file (checked when this file was written); a wheel is the manifest's, half wheels included. The plate is the approved 1920 frame, read at the canvas's size as the render tools cut on it (`plate_upscale`); the folder keeps no composed default frame, so the frame is the manifest's own stack (`gate` self). The camera is the house plan's (tools/tour/empty-rooms.json `cameras`: FB119, the cameras did not move); a slot's depth is an estimate from its silhouette's foot on that camera, for the reveal's order and the close-up. HD_PUBLIC=0 (rule 7). Its media pool with the style's other MOCK44 frames (tools/make-style-pools.ts: the Artifact's file limit).",
-  "truth": "../../../fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
-  "plate": "../../../fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
+  "source_commit": "4da89552dee9c65cec26c42ebd0b109189eb9934",
+  "note": "MOCK63 (2026-12-29, FB148, FB150): nordic B1 with the layers QA passed (docs/qa/fb148-2026-12-25.json). Written by tools/make-fb148-rooms.ts: run it again after the gate changes, never edit by hand. HD_PUBLIC=0 (rule 7).",
+  "fb148": "assets/renders/fb148-2026-12-25/nordic-bath/manifest-wheels-fb148-B1.json",
+  "truth": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
+  "plate": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
   "plate_upscale": true,
-  "empty_plate": "../../../fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
+  "empty_plate": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
   "gate": {
     "kind": "self"
   },
@@ -40,11 +41,15 @@
   "names": "slot-when-provisional",
   "sample": "shower-curtain",
   "wheels": [
-    "shower-curtain"
+    "shower-curtain",
+    "bath-mat",
+    "candle"
   ],
   "variant_cards": {
     "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
-    "shower-curtain-aliexpress-cotton-linen-look-panel-200x250": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250"
+    "shower-curtain-aliexpress-cotton-linen-look-panel-200x250": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250",
+    "bath-mat-aliexpress-white-hotel-cotton-40x60": "bath-mat-aliexpress-white-hotel-cotton-40x60",
+    "candle-cj-ribbed-matte-ceramic-candle-cup-9": "candle-cj-ribbed-matte-ceramic-candle-cup-9"
   },
   "pool": "m44",
   "slots": {
@@ -72,6 +77,65 @@
       "card": "bath-mat-aliexpress-waffle-bath-mat-248198",
       "kind": "floor",
       "depth_m": 2.53
+    },
+    "candle": {
+      "card": "candle-cj-matte-footed-ceramic-cup-12",
+      "kind": "surface",
+      "depth_m": 3.52
+    },
+    "vanity-sconces": {
+      "card": null,
+      "kind": "wall",
+      "name_he": "מנורות קיר ליד המראה",
+      "depth_m": 2.74,
+      "sale": "soon",
+      "sale_he": "כמו בחדר, בקרוב"
+    },
+    "wall-sconce": {
+      "card": null,
+      "kind": "wall",
+      "name_he": "מנורת קיר",
+      "depth_m": 3.66,
+      "sale": "soon",
+      "sale_he": "כמו בחדר, בקרוב"
+    },
+    "shower-dispensers": {
+      "card": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+      "kind": "surface",
+      "name_he": "סט מתקני סבון",
+      "depth_m": 0.8
+    },
+    "shower-stool": {
+      "card": null,
+      "kind": "floor",
+      "depth_m": 2.6,
+      "sale": "soon",
+      "sale_he": "כמו בחדר, בקרוב"
+    },
+    "floor-planter": {
+      "card": null,
+      "kind": "floor",
+      "depth_m": 3.13,
+      "sale": "soon",
+      "sale_he": "כמו בחדר, בקרוב"
+    },
+    "towel-ladder": {
+      "card": null,
+      "kind": "floor",
+      "depth_m": 2.66,
+      "sale": "soon",
+      "sale_he": "כמו בחדר, בקרוב"
+    },
+    "bath-towels": {
+      "card": "bath-towels-cj-waffle-cotton-milky-white-70x140",
+      "kind": "hang",
+      "name_he": "מגבות",
+      "depth_m": 2.83
+    },
+    "bin": {
+      "card": "bin-cj-bent-walnut-round-swing-lid",
+      "kind": "floor",
+      "depth_m": 3.03
     }
   }
 }

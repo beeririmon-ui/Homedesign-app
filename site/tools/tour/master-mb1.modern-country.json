@@ -4,17 +4,19 @@
   "frame_he": "מרגלי המיטה",
   "style": "modern-country",
   "name_he": "חדר שינה",
-  "layers": "assets/renders/master/modern-country/fb130-2026-12-20",
-  "manifest": "manifest-wheels-fb130-r4-MB1.json",
+  "layers": ".",
+  "manifest": "site/tools/tour/fb148/master-mb1.modern-country.manifest.json",
   "canvas": [
     2720,
     1530
   ],
-  "source_commit": "4f1738c37dcf011ec9721849b93b72ad711c7e42",
-  "note": "MOCK44 (2026-12-20, FB-R1: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים\"): modern-country MB1, the approved empty frame of approval 3 (FB127, FB128) with the QA-passed layers of manifest-wheels-fb130-r4-MB1.json (QA-passed (status/qa/halo-sweep-2026-12-20-qa.json round2, FB-R1 part-B $0 fix of the previous file); HD_PUBLIC=0 only (rule 7)). Every default row and every wheel set of that manifest has a PASS as its latest verdict in its QA file (checked when this file was written); a wheel is the manifest's, half wheels included. The plate is the approved 1920 frame, read at the canvas's size as the render tools cut on it (`plate_upscale`); the folder keeps no composed default frame, so the frame is the manifest's own stack (`gate` self). The camera is the house plan's (tools/tour/empty-rooms.json `cameras`: FB119, the cameras did not move); a slot's depth is an estimate from its silhouette's foot on that camera, for the reveal's order and the close-up. HD_PUBLIC=0 (rule 7). Its media pool with the style's other MOCK44 frames (tools/make-style-pools.ts: the Artifact's file limit).",
-  "truth": "../mbmc-2026-12-09/plate-MB1MC.png",
-  "plate": "../mbmc-2026-12-09/plate-MB1MC.png",
-  "empty_plate": "../mbmc-2026-12-09/plate-MB1MC.png",
+  "source_commit": "4da89552dee9c65cec26c42ebd0b109189eb9934",
+  "note": "MOCK63 (2026-12-29, FB148, FB150): modern-country MB1 with the layers QA passed (docs/qa/fb148-2026-12-25.json). Written by tools/make-fb148-rooms.ts: run it again after the gate changes, never edit by hand. HD_PUBLIC=0 (rule 7).",
+  "fb148": "assets/renders/fb148-2026-12-25/modern-country-master/manifest-wheels-fb148-MB1.json",
+  "truth": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB1MC.png",
+  "plate": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB1MC.png",
+  "plate_upscale": true,
+  "empty_plate": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB1MC.png",
   "gate": {
     "kind": "self"
   },
@@ -37,18 +39,24 @@
   "styles": false,
   "slots_file": "data/slots/master.json",
   "names": "slot-when-provisional",
-  "sample": "sill-vase",
+  "sample": "bedding",
   "wheels": [
-    "sill-vase",
-    "trinket-dish",
+    "bedding",
     "pillowcases",
-    "bedding"
+    "bench-throw",
+    "trinket-dish",
+    "sill-vase",
+    "cushions",
+    "basket"
   ],
   "variant_cards": {
-    "vase-cj-whitewashed-terracotta-amphora-28": "vase-cj-whitewashed-terracotta-amphora-28",
-    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+    "bedding-cj-cotton-linen-gauze-cover-natural-220x240": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
     "pillowcases-cj-washed-linen-double-ruffle-48x74": "pillowcases-cj-washed-linen-double-ruffle-48x74",
-    "bedding-cj-cotton-linen-gauze-cover-natural-220x240": "bedding-cj-cotton-linen-gauze-cover-natural-220x240"
+    "bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353": "bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353",
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+    "vase-cj-whitewashed-terracotta-amphora-28": "vase-cj-whitewashed-terracotta-amphora-28",
+    "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-pea-green-1pcs": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+    "basket-cj-jute-rope-cylinder": "basket-cj-jute-rope-cylinder"
   },
   "pool": "m44",
   "slots": {
@@ -91,6 +99,24 @@
       "card": "sill-vase-cj-cream-fluted-column-25",
       "kind": "surface",
       "depth_m": 2.26
+    },
+    "curtains": {
+      "card": "curtains-aliexpress-natural-linen-s-fold-613202",
+      "kind": "wall",
+      "name_he": "וילון",
+      "depth_m": 5.01
+    },
+    "cushions": {
+      "card": "cushions-aliexpress-farmhouse-floral-pillow-covers-166217",
+      "kind": "surface",
+      "name_he": "כריות נוי",
+      "depth_m": 3.02
+    },
+    "basket": {
+      "card": "basket-aliexpress-seagrass-belly-handles-l-32x27-827735",
+      "kind": "floor",
+      "name_he": "סל אחסון",
+      "depth_m": 2.62
     }
   }
 }

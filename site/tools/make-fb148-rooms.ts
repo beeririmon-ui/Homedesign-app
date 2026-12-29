@@ -19,6 +19,8 @@
  *  - an option that is the default again (the same card and the same colour) does not enter;
  *  - FB145: a slot without a card is "כמו בחדר, בקרוב" (`soon`); the safety rule: a toy waits for EN 71, a blind for
  *    EN 13120, and a lamp whose card states no CE is not sold;
+ *  - MOCK63 (2026-12-29): a frame over an earlier manifest keeps that manifest's lights with their lamps (an old lamp's
+ *    light goes down with its layer), and a slot kept out of the frame (`hide`) comes back when its new take passed;
  *  - the layers fixed in place of FB128 / FB130 ones (fixes/index.json) are swapped by tools/make-tour-room.ts, under the
  *    same gate (tools/lib/layer-gate.ts).
  */
@@ -67,7 +69,7 @@ type Src = {
 };
 type Item = { slot: string; product: string; card: string | null; layer: string; shadow: string; light: string | null; bbox: Row['bbox_px'] };
 type Out = { slot: string; items: Item[] };
-type Prev = { layers: Row[]; light?: { file: string; slot?: string }[] } & Record<string, unknown>;
+type Prev = { layers: Row[]; light?: { file: string; slot?: string; product?: string }[] | null } & Record<string, unknown>;
 type Cam = { loc: [number, number, number]; yaw_deg_left: number; u0: number; v0: number; room: { x: [number, number]; y: [number, number] } };
 type SlotCfg = Record<string, unknown> & { card: string | null; kind: string; depth_m?: number };
 type TourCfg = Record<string, unknown> & { camera: string; slots: Record<string, SlotCfg> };
@@ -87,6 +89,7 @@ const NAMES: Record<string, { name_he: string; slots_file: string; room_plan: st
   HDx: { name_he: 'כניסה', slots_file: 'data/slots/hall.json', room_plan: 'hall' },
   HT: { name_he: 'כניסה', slots_file: 'data/slots/hall.json', room_plan: 'hall' },
   HC: { name_he: 'כניסה', slots_file: 'data/slots/corridor.json', room_plan: 'hall' },
+  master: { name_he: 'חדר שינה', slots_file: 'data/slots/master.json', room_plan: 'master' },
   work: { name_he: 'חדר עבודה', slots_file: 'data/slots/work.json', room_plan: 'work' },
 };
 /** each slot: what it stands on, the height of that (m, for its depth's estimate) and, where the slots' file has none or a
@@ -153,6 +156,14 @@ const KIND: Record<string, [kind: 'floor' | 'wall' | 'surface' | 'hang', height:
   'desk-dish': ['surface', 0.75],
   'desk-candle': ['surface', 0.75, 'נר על השולחן'],
   'chair-throw': ['surface', 0.8],
+  // MOCK63: the bathrooms and the bedrooms
+  'shower-stool': ['floor', 0],
+  'window-sill-vase': ['surface', 1.2],
+  'vanity-tray': ['surface', 0.85],
+  'bedside-sconces': ['wall', 0],
+  'floor-lamp': ['floor', 0, 'מנורת רצפה'],
+  'candle-holders': ['surface', 0.5],
+  'nightstand-vase': ['surface', 0.5],
 };
 const KIDS = new Set(['boy', 'girl']);
 
@@ -192,6 +203,9 @@ const WORDS: Record<string, string> = {
   'gallery-stool-cj-cane-seat-round-stool-32x45/Walnut Color': 'walnut',
   // the room draws natural beech, the large arch: SKU 7 (the card's notes); its default, SKU 9, is walnut
   'bookends-aliexpress-solid-beech-arch-bookends-with-black-steel/natural': '7',
+  // MOCK63: the sage lumbar is the listing's pea green (the card's own SKU); the cup white with an olive band, its Flowing Clouds
+  'cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master/sage': 'pea-green-1pcs',
+  'toothbrush-cup-cj-reactive-glaze-tumbler-7/white with an olive band': 'flowing-clouds',
 };
 /** MOCK58: layers named by their card alone that draw another colour than the card's own SKU: the cart took walnut for the
  *  beech cup, khaki for the white throw (data/selections says beech and white; the layers are). By the card */
@@ -200,6 +214,9 @@ const DRAWN: Record<string, string> = {
   'bench-throw-cj-cotton-waffle-blanket-150x200': 'white',
   // the country rooms and the mediterranean girl's: a warm beige, never the card's matcha green
   'bedspread-cj-six-layer-gauze-quilt': '04-beige-khaki',
+  // MOCK63: the ivory fringe throw (the card's own SKU is pecan) and the natural beech arches (its own is walnut)
+  'sofa-cover-cj-cotton-muslin-fringe': 'white',
+  'bookends-aliexpress-solid-beech-arch-bookends-with-black-steel': '7',
 };
 /** the options tools/studio-exclude.json keeps off the site, in any style (scripts/release.py guards it): they wait here too,
  *  whatever this gate says, until the list changes (MOCK58: the ribbed terracotta pump bottles, QA passed in rounds 3-4) */
@@ -242,8 +259,12 @@ const files = readdirSync(sitePath('tools/tour'))
 const known = new Map<string, number>();
 for (const n of files) {
   const c = read<Partial<TourCfg> & { fb148?: unknown }>(sitePath('tools/tour', n));
-  if (!c.slots || !c.camera || c.fb148) continue;
-  for (const [id, s] of Object.entries(c.slots)) if (s.depth_m && !known.has(`${c.camera}/${id}`)) known.set(`${c.camera}/${id}`, s.depth_m);
+  if (!c.slots || !c.camera) continue;
+  // MOCK63: a frame written here gives the depths it kept of its earlier manifest, never its own estimates
+  const before = typeof c.fb148 === 'string' ? read<Src>(repoPath(c.fb148)).previous : undefined;
+  if (before === null) continue;
+  const own = before ? new Set(read<Prev>(repoPath(before)).layers.map((l) => l.slot)) : null;
+  for (const [id, s] of Object.entries(c.slots)) if (s.depth_m && (!own || own.has(id)) && !known.has(`${c.camera}/${id}`)) known.set(`${c.camera}/${id}`, s.depth_m);
 }
 const KY = 1.1852;
 const depth = (camera: string, slot: string, bbox: Row['bbox_px'], canvas: [number, number]): number => {
@@ -308,10 +329,11 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
       const pItem = (r: { slot: string; product: string; layer: string; shadow: string; bbox_px?: Row['bbox_px'] }): Item => ({
         slot: r.slot,
         product: drawn(r.product),
-        card: r.product,
+        // a layer of no product (the bedroom's rug): the room shows it, nothing is sold
+        card: r.product && cards.has(r.product) ? r.product : null,
         layer: `${pd}/${r.layer}`,
         shadow: `${pd}/${r.shadow}`,
-        light: null,
+        light: ((f) => (f ? `${pd}/${f}` : null))((p.light ?? []).find((l) => l.slot === r.slot && (l.product ?? r.product) === r.product)?.file),
         bbox: r.bbox_px,
       });
       const sets = Object.values(p).flatMap((v) => {
@@ -405,12 +427,13 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
         card,
         kind,
         ...(name ? { name_he: name } : {}),
-        depth_m: depth(m.frame, s.slot, s.items[0]!.bbox, m.canvas),
+        // MOCK63: a product already in the frame stays at its depth (another frame's change never moves it)
+        depth_m: old && old.card === card && old.depth_m ? old.depth_m : depth(m.frame, s.slot, s.items[0]!.bbox, m.canvas),
         ...(!card ? { sale: 'soon', sale_he: 'כמו בחדר, בקרוב' } : held ? { sale: held.state, sale_he: held.label_he, sale_why_he: held.why_he } : {}),
       };
     };
     const up = `${plate}`;
-    write(cfgRel, {
+    const cfg = (source_commit: unknown) => ({
       room: key,
       group: eroom[1].group,
       frame_he,
@@ -419,8 +442,11 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
       layers: '.',
       manifest: `site/${mrel}`,
       canvas: m.canvas,
-      source_commit: CHECK && was ? was.source_commit : commit,
-      note: `${/^(H(Dx|T|C)|W0)$/.test(m.frame) ? 'MOCK58' : 'MOCK57'} (2026-12-25, FB148): ${m.style} ${m.frame} with the layers QA passed (docs/qa/fb148-2026-12-25.json). Written by tools/make-fb148-rooms.ts: run it again after the gate changes, never edit by hand. HD_PUBLIC=0 (rule 7).`,
+      source_commit,
+      note:
+        typeof was?.fb148 === 'string'
+          ? was.note
+          : `MOCK63 (2026-12-29, FB148, FB150): ${m.style} ${m.frame} with the layers QA passed (docs/qa/fb148-2026-12-25.json). Written by tools/make-fb148-rooms.ts: run it again after the gate changes, never edit by hand. HD_PUBLIC=0 (rule 7).`,
       fb148: `${base}/${mf}`,
       truth: up,
       plate: up,
@@ -434,6 +460,7 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
       plan_depth: false,
       room_plan: nm.room_plan,
       styles: false,
+      ...(was?.light_pages ? { light_pages: was.light_pages } : {}),
       slots_file: nm.slots_file,
       names: 'slot-when-provisional',
       sample: wheels[0]?.slot ?? null,
@@ -442,6 +469,9 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
       pool: m.previous ? 'm44' : 'm57',
       slots: Object.fromEntries(list.map((s) => [s.slot, slotCfg(s)])),
     });
+    // a frame nothing changed in keeps the commit it was written from
+    const same = !!was && (CHECK || JSON.stringify(cfg(was.source_commit)) === JSON.stringify(was));
+    write(cfgRel, cfg(same ? was.source_commit : commit));
     for (const s of list) for (const x of s.items) if (x.card) used.add(x.card);
     done.push(id);
     said.push(
