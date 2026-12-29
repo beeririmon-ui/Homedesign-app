@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/kitchen/plate-mediterranean-kitchen-D2.jpg",
  "created": "2026-12-29T15:52:43+00:00",
- "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "status": "waits on QA (QA round 11 fixes); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
  "layers": [
@@ -77,7 +77,7 @@
    "run_list_id": "RL-mediterranean-kitchen-D2-d-tableware-set",
    "step": "d-tableware-set",
    "sku": "12000057617920292",
-   "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png",
+   "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525--v2.png",
    "shadow": "shadows/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png",
    "edge_gates": {
     "jag": {
@@ -123,7 +123,15 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-tableware-set.json",
    "z": 20,
    "shadow_z": 19,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 11",
+    "by": "scripts/render/fb150_fix11.py",
+    "what": "recoloured to the warm cream glaze of the SKU photo (Lab 83, 2.5, 10) with the thin gold rim; the form is the same",
+    "previous": {
+     "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png"
+    }
+   }
   },
   {
    "slot": "herb-pots",
@@ -534,29 +542,29 @@
    "run_list_id": "RL-mediterranean-kitchen-D2-d-tea-towel",
    "step": "d-tea-towel",
    "sku": "12000059652536006",
-   "layer": "layers/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55.png",
+   "layer": "layers/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55--v2.png",
    "shadow": "shadows/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.207,
+     "soft": 0.954,
+     "rough": 0.22,
      "ok": true
     },
     "shadow": {
-     "cut": 443,
-     "torn": 6,
+     "cut": 502,
+     "torn": 8,
      "note": true,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 56175,
-   "alpha_255_px": 49336,
+   "alpha_px": 54605,
+   "alpha_255_px": 49298,
    "shadow_px": 28497,
    "bbox_px": [
     1769,
     833,
-    2031,
+    2030,
     1064
    ],
    "registration": {
@@ -580,7 +588,15 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-tea-towel.json",
    "z": 100,
    "shadow_z": 99,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 11",
+    "by": "scripts/render/fb150_fix11.py",
+    "what": "recoloured to the brown rust of the SKU photo; the light rim beside the cloth is gone",
+    "previous": {
+     "layer": "layers/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55.png"
+    }
+   }
   },
   {
    "slot": "table-runner",
@@ -588,17 +604,17 @@
    "card": "data/products/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.json",
    "option": {
     "color": "caramel",
-    "size": "40x140"
+    "size": "40x240"
    },
    "run_list_id": "RL-mediterranean-kitchen-D2-d-table-runner",
    "step": "d-table-runner",
-   "sku": "12000044133070215",
-   "layer": "layers/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
-   "shadow": "shadows/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+   "sku": "12000044133070218",
+   "layer": "layers/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--v2.png",
+   "shadow": "shadows/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.37,
+     "soft": 0.763,
+     "rough": 0.359,
      "ok": true
     },
     "shadow": {
@@ -609,14 +625,14 @@
     },
     "ok": true
    },
-   "alpha_px": 46353,
-   "alpha_255_px": 40869,
-   "shadow_px": 11202,
+   "alpha_px": 41401,
+   "alpha_255_px": 39287,
+   "shadow_px": 12740,
    "bbox_px": [
     0,
-    950,
-    350,
-    1185
+    952,
+    349,
+    1184
    ],
    "registration": {
     "method": "sift-affine",
@@ -639,7 +655,27 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-table-runner.json",
    "z": 110,
    "shadow_z": 109,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 11",
+    "by": "scripts/render/fb150_fix11.py",
+    "what": "recoloured to the rust orange of the SKU photo, the same as in D1; cut to the cloth only (a piece of the dark rail was in the layer)",
+    "previous": {
+     "layer": "layers/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+     "shadow": "shadows/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png"
+    }
+   },
+   "sku_fix": {
+    "round": "QA round 11",
+    "previous": {
+     "sku": "12000044133070215",
+     "option": {
+      "color": "caramel",
+      "size": "40x140"
+     }
+    },
+    "why": "the runner hangs over both ends of a 160 cm table (about 220 cm): the sold variant is now the long one"
+   }
   },
   {
    "slot": "bench-pad",
@@ -824,7 +860,7 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-d-tableware-set",
     "step": "d-tableware-set",
     "sku": "12000057617920292",
-    "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png",
+    "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525--v2.png",
     "shadow": "shadows/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png",
     "edge_gates": {
      "jag": {
@@ -870,7 +906,15 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-tableware-set.json",
     "z": 20,
     "shadow_z": 19,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "recoloured to the warm cream glaze of the SKU photo (Lab 83, 2.5, 10) with the thin gold rim; the form is the same",
+     "previous": {
+      "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png"
+     }
+    }
    },
    {
     "slot": "tableware-set",
@@ -1581,13 +1625,13 @@
     },
     "run_list_id": "RL-mediterranean-kitchen-D2-o2-condiment-set",
     "step": "o2-condiment-set",
-    "sku": "CJYD289918002BY",
-    "layer": "layers/D2/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green.png",
-    "shadow": "shadows/D2/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green.png",
+    "sku": "CJYD289918001AZ",
+    "layer": "layers/D2/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green--v2.png",
+    "shadow": "shadows/D2/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.993,
-      "rough": 0.924,
+      "soft": 0.886,
+      "rough": 1.046,
       "ok": true
      },
      "shadow": {
@@ -1614,19 +1658,38 @@
      ],
      "source": "colour read off the supplier photo of the variant"
     },
-    "alpha_px": 8300,
-    "alpha_255_px": 6858,
-    "shadow_px": 2497,
+    "alpha_px": 5608,
+    "alpha_255_px": 4068,
+    "shadow_px": 9989,
     "bbox_px": [
-     1171,
-     766,
-     1284,
-     846
+     1192,
+     768,
+     1283,
+     845
     ],
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "one even speckled grey green over the whole bottle as on the SKU photo; no grey stain at the corks; cut to the bottles only, the shadow is a neutral shadow",
+     "previous": {
+      "layer": "layers/D2/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green.png",
+      "shadow": "shadows/D2/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green.png"
+     }
+    },
+    "sku_fix": {
+     "round": "QA round 11",
+     "previous": {
+      "sku": "CJYD289918002BY",
+      "option": {
+       "color": "Kiln Baked Green"
+      }
+     },
+     "why": "the recorded id was of another colour"
+    }
    }
   ],
   "sink-set": [
@@ -1986,29 +2049,29 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-d-tea-towel",
     "step": "d-tea-towel",
     "sku": "12000059652536006",
-    "layer": "layers/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55.png",
+    "layer": "layers/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55--v2.png",
     "shadow": "shadows/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.207,
+      "soft": 0.954,
+      "rough": 0.22,
       "ok": true
      },
      "shadow": {
-      "cut": 443,
-      "torn": 6,
+      "cut": 502,
+      "torn": 8,
       "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 56175,
-    "alpha_255_px": 49336,
+    "alpha_px": 54605,
+    "alpha_255_px": 49298,
     "shadow_px": 28497,
     "bbox_px": [
      1769,
      833,
-     2031,
+     2030,
      1064
     ],
     "registration": {
@@ -2032,18 +2095,27 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-tea-towel.json",
     "z": 100,
     "shadow_z": 99,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "recoloured to the brown rust of the SKU photo; the light rim beside the cloth is gone",
+     "previous": {
+      "layer": "layers/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55.png"
+     }
+    }
    },
    {
     "slot": "tea-towel",
     "product": "tea-towel-aliexpress-pure-linen-towel-38x55",
     "card": "data/products/dining/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55.json",
     "option": {
-     "color": "olive"
+     "color": "moss-green",
+     "set": "2pc"
     },
     "run_list_id": "RL-mediterranean-kitchen-D2-o2-tea-towel",
     "step": "o2-tea-towel",
-    "sku": "12000059652536006",
+    "sku": "12000059652536004",
     "layer": "layers/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55--olive.png",
     "shadow": "shadows/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55--olive.png",
     "edge_gates": {
@@ -2081,7 +2153,17 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "sku_fix": {
+     "round": "QA round 11",
+     "previous": {
+      "sku": "12000059652536006",
+      "option": {
+       "color": "olive"
+      }
+     },
+     "why": "the recorded id was of another colour; named moss-green as the seller does"
+    }
    },
    {
     "slot": "tea-towel",
@@ -2148,17 +2230,17 @@
     "card": "data/products/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.json",
     "option": {
      "color": "caramel",
-     "size": "40x140"
+     "size": "40x240"
     },
     "run_list_id": "RL-mediterranean-kitchen-D2-d-table-runner",
     "step": "d-table-runner",
-    "sku": "12000044133070215",
-    "layer": "layers/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
-    "shadow": "shadows/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+    "sku": "12000044133070218",
+    "layer": "layers/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--v2.png",
+    "shadow": "shadows/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.37,
+      "soft": 0.763,
+      "rough": 0.359,
       "ok": true
      },
      "shadow": {
@@ -2169,14 +2251,14 @@
      },
      "ok": true
     },
-    "alpha_px": 46353,
-    "alpha_255_px": 40869,
-    "shadow_px": 11202,
+    "alpha_px": 41401,
+    "alpha_255_px": 39287,
+    "shadow_px": 12740,
     "bbox_px": [
      0,
-     950,
-     350,
-     1185
+     952,
+     349,
+     1184
     ],
     "registration": {
      "method": "sift-affine",
@@ -2199,7 +2281,27 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-table-runner.json",
     "z": 110,
     "shadow_z": 109,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "recoloured to the rust orange of the SKU photo, the same as in D1; cut to the cloth only (a piece of the dark rail was in the layer)",
+     "previous": {
+      "layer": "layers/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+      "shadow": "shadows/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png"
+     }
+    },
+    "sku_fix": {
+     "round": "QA round 11",
+     "previous": {
+      "sku": "12000044133070215",
+      "option": {
+       "color": "caramel",
+       "size": "40x140"
+      }
+     },
+     "why": "the runner hangs over both ends of a 160 cm table (about 220 cm): the sold variant is now the long one"
+    }
    }
   ],
   "bench-pad": [
@@ -2266,11 +2368,12 @@
     "product": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3",
     "card": "data/products/dining/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.json",
     "option": {
-     "color": "sand"
+     "color": "2-beige",
+     "size": "130x35x3"
     },
     "run_list_id": "RL-mediterranean-kitchen-D2-o2-bench-pad",
     "step": "o2-bench-pad",
-    "sku": "12000051878164389",
+    "sku": "12000051878164470",
     "layer": "layers/D2/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.png",
     "shadow": "shadows/D2/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.png",
     "edge_gates": {
@@ -2318,7 +2421,17 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "sku_fix": {
+     "round": "QA round 11",
+     "previous": {
+      "sku": "12000051878164389",
+      "option": {
+       "color": "sand"
+      }
+     },
+     "why": "drawn in the beige, recorded as off-white; \"sand\" is not sold"
+    }
    }
   ],
   "cutting-boards": [
@@ -2494,5 +2607,6 @@
    }
   ]
  },
- "missing": []
+ "missing": [],
+ "updated": "2026-12-29T18:12:24+00:00"
 }

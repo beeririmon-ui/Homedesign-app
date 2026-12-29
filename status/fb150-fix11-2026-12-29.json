@@ -1,0 +1,1715 @@
+{
+ "FOR-QA-FB150-R11-FIX": {
+  "date": "2026-12-29",
+  "by": "render-agent",
+  "cost_usd": 0,
+  "status": "waits on QA; not merged",
+  "method": "scripts/render/fb150_fix11.py (with fb150_fix11_lib.py), fb150_fix11_publish.py; cuts from the archived returns with hand silhouettes; every old file stays",
+  "notes": [
+   "mediterranean-kitchen D1: the allowed dining-pendant option 2 (wild grass) is the default; the old default moved to \"dropped\" in the manifest",
+   "the runners now carry the long variants (40x240, 33x228); their ids and prices are in the stored cards, but the cards hold no Israel shipping price for these variants, and in_room in the cards was not changed",
+   "MB0/MB1 curtains: the broken V end of the rod is replaced by a plain straight rod drawn in code that leaves the frame at the top; the default is recoloured to cream and 16% see-through",
+   "MB0 bedding layers also carry a strip of clean floor on the right: the mattress cover of the empty room is wider than the drawn duvet there",
+   "rows with was_fail=false were touched because of a condition between options, or to clean a shared fault"
+  ],
+  "needs_paid_edit": [
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "tableware-set",
+    "step": "d-tableware-set",
+    "role": "default",
+    "fix": "re-edit",
+    "reason": "חום-חרדל כהה עם חריצים; הסט הנמכר שמנת חלק עם שפת זהב. גם שונה מ-D2, שם הוא חלק וצהוב"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "tableware-set",
+    "step": "o2-tableware-set",
+    "role": "option",
+    "fix": "re-edit",
+    "reason": "צויר צלחת אחת עומדת בלי משען; יחידת המכירה היא 6 כלים. שפה רחבה ורודה-חולית שאין במוצר"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "tableware-set",
+    "step": "o3-tableware-set",
+    "role": "option",
+    "fix": "re-edit",
+    "reason": "קערה עמוקה עם שפה מגולגלת, גובה כ-0.6 מהקוטר; המוצר חרוט רדוד, 6 על 13.6"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "mug-set",
+    "step": "o2-mug-set",
+    "role": "option",
+    "fix": "re-edit",
+    "reason": "ספל ישר עם ידית עגולה; המוצר מתרחב למטה, עם ידית מרובעת ושפה חומה. ב-D1 חלק וב-D2 מנומר: שני מוצרים שונים"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "mug-set",
+    "step": "o3-mug-set",
+    "role": "option",
+    "fix": "re-edit",
+    "reason": "ידית טבעת קטנה; במוצר לולאה גדולה מהשפה עד הבסיס. וצויר ספל אחד, ויחידת המכירה היא 3"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "candle-holders",
+    "step": "o3-candle-holders",
+    "role": "option",
+    "fix": "re-edit",
+    "reason": "עמוד מחורט דק עם טבעות; המוצר גוף חרוטי חלק עם קערית עץ למעלה"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D2",
+    "slot": "tableware-set",
+    "step": "o2-tableware-set",
+    "role": "option",
+    "fix": "re-edit",
+    "reason": "כמו ב-D1: צלחת אחת בלי משען במקום 6 כלים, ושפה רחבה חולית שאין במוצר"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D2",
+    "slot": "tableware-set",
+    "step": "o3-tableware-set",
+    "role": "option",
+    "fix": "re-edit",
+    "reason": "כמו ב-D1: קערה עמוקה עם שפה מגולגלת, והמוצר חרוט רדוד"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D2",
+    "slot": "mug-set",
+    "step": "o2-mug-set",
+    "role": "option",
+    "fix": "re-edit",
+    "reason": "צורה וידית לא של המוצר, כמו ב-D1; כאן מנומר ומבריק, וב-D1 חלק"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D2",
+    "slot": "mug-set",
+    "step": "o3-mug-set",
+    "role": "option",
+    "fix": "re-edit",
+    "reason": "ידית טבעת קטנה וספל אחד, כמו ב-D1; המוצר עם לולאה גדולה, ונמכר ב-3"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D2",
+    "slot": "paper-towel-holder",
+    "step": "o2-paper-towel-holder",
+    "role": "option",
+    "fix": "re-edit",
+    "reason": "לוח רחב פי שלושה בערך מהעמוד הדק של המוצר, נראה ב-×1"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "throw",
+    "step": "d-throw",
+    "role": "default",
+    "fix": "re-edit",
+    "reason": "רצועות שמנת חלקות של כ-25 ס\"מ בשני הקצוות; במוצר הפסים מגיעים עד הגדילים, נראה ב-×1"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "bedside-sconces",
+    "step": "o3-bedside-sconces",
+    "role": "option",
+    "fix": "re-edit",
+    "reason": "צויר חצי כדור שמאיר למטה, צהוב כמו עץ; המוצר דיסקת טרוורטין עם הילה סביבה, וכך הוא במטבח"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "throw",
+    "step": "d-throw",
+    "role": "default",
+    "fix": "re-edit",
+    "reason": "רצועת שמנת חלקה לפני הגדילים; במוצר הפסים מגיעים עד הגדילים, נראה ב-×1. ב-MB0 יש רצועה בשני הקצוות"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "bedside-sconces",
+    "step": "o3-bedside-sconces",
+    "role": "option",
+    "fix": "re-edit",
+    "reason": "כדור עם פתח שמאיר למטה, צהוב כמו עץ; המוצר דיסקה עם הילה"
+   }
+  ],
+  "held_data": [
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D2",
+    "step": "o3-tea-towel",
+    "product": "tea-towel-zendrop-cotton-linen-washed-60x45",
+    "missing": "no product card in data/products (id, price, stock, size and a SKU photo): the colour and the shape cannot be checked. Nothing was changed"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0, MB1",
+    "step": "d-bedside-carafe",
+    "product": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+    "missing": "the row says \"the pitcher C03D140\" and the picture shows a pitcher and a jar; the card holds single models (from-type names), no id or price for the pair. Left as it is"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1, D2",
+    "step": "o2-mug-set",
+    "missing": "the army green id CJJT143244903CX is in the card, but the row waits on its paid edit: left for that round"
+   }
+  ],
+  "rows": [
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "bowl",
+    "step": "d-bowl",
+    "option": null,
+    "product": "bowl-cj-glutinous-white-belly-bowl-21",
+    "what_changed": "the shadow of the bottles and a grey patch are out of the shadow file; the bowl has its own soft shade and contact shadow",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D1/bowl/bowl-cj-glutinous-white-belly-bowl-21.png",
+     "shadow": "shadows/D1/bowl/bowl-cj-glutinous-white-belly-bowl-21.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/bowl/bowl-cj-glutinous-white-belly-bowl-21--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/bowl/bowl-cj-glutinous-white-belly-bowl-21--v2.png",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "הקערה תואמת, רק לבנה מהספק; בשכבת הצל צרובים צללי הבקבוקים, וכתם כהה מופיע על האריחים מעל הקערה, נראה ב-×1",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "centerpiece-vase",
+    "step": "d-centerpiece-vase",
+    "option": {
+     "style": "type-c"
+    },
+    "product": "nightstand-vase-cj-unglazed-white-amphora-26",
+    "what_changed": "cut to the vase only: no strip of the caramel runner round the foot; its cast shadow is now a shadow, so it takes the colour of every runner",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D1/centerpiece-vase/nightstand-vase-cj-unglazed-white-amphora-26.png",
+     "shadow": "shadows/D1/centerpiece-vase/nightstand-vase-cj-unglazed-white-amphora-26.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/centerpiece-vase/nightstand-vase-cj-unglazed-white-amphora-26--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/centerpiece-vase/nightstand-vase-cj-unglazed-white-amphora-26--v2.png",
+    "role": "default",
+    "was_fail": false,
+    "what_was_wrong": "תואם ונקי על ראנר ברירת המחדל; על ראנר 2 ו-3 נשארת סביב הבסיס רצועה בצבע קרמל. לפני שפותחים את ראנר 2 או 3 צריך לנקות",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "open-shelf-ceramics",
+    "step": "d-open-shelf-ceramics",
+    "option": null,
+    "product": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+    "what_changed": "cut again to the two pots only: the back edge of the shelf is whole; one soft shade on the wall, a contact shadow on the wood",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D1/open-shelf-ceramics/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar.png",
+     "shadow": "shadows/D1/open-shelf-ceramics/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/open-shelf-ceramics/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/open-shelf-ceramics/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar--v2.png",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "הכדים תואמים; השכבה מוחקת את קצה המדף מאחוריהם, ומימין נשארת מדרגה בעץ, נראה ב-×1",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "table-runner",
+    "step": "d-table-runner",
+    "option": {
+     "color": "caramel",
+     "size": "40x240"
+    },
+    "product": "table-runner-aliexpress-french-linen-stonewash-40x140",
+    "what_changed": "recoloured to the rust orange of the SKU photo; cut to the cloth only (pieces of the chair seat and of the dark rail were in the layer)",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+     "shadow": "shadows/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--v2.png",
+    "sku": "12000044133070218",
+    "sku_price": {
+     "amount": 20.43,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "caramel",
+     "size": "40x240"
+    },
+    "sku_previous": {
+     "sku": "12000044133070215",
+     "option": {
+      "color": "caramel",
+      "size": "40x140"
+     }
+    },
+    "sku_why": "the runner hangs over both ends of a 160 cm table (about 220 cm): the sold variant is now the long one",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "הראנר תלוי משני קצות שולחן של 160 ס\"מ, כלומר אורך של כ-220, והמק\"ט הנמכר הוא 40x140. \"קרמל\" אצל הספק הוא חלודה-כתום, ואצלנו דבש-חום (a ‏12 מול 30)",
+    "qa_fix": "data+code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "bench-pad",
+    "step": "o2-bench-pad",
+    "option": {
+     "color": "2-beige",
+     "size": "130x35x3"
+    },
+    "product": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3",
+    "sku": "12000051878164470",
+    "sku_price": {
+     "amount": 32.39,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "2-beige",
+     "size": "130x35x3"
+    },
+    "sku_previous": {
+     "sku": "12000051878164389",
+     "option": {
+      "color": "sand"
+     }
+    },
+    "sku_why": "drawn in the beige, recorded as off-white; \"sand\" is not sold",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "תואם; הגוון \"sand\" לא נמכר. צויר קרוב ל-2-beige, והמק\"ט ברשומה הוא 1-off-white: לתקן בנתונים",
+    "qa_fix": "data"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "bowl",
+    "step": "o2-bowl",
+    "option": null,
+    "product": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23",
+    "what_changed": "the shadow of the bottles and a grey patch are out of the shadow file; the bowl has its own soft shade and contact shadow",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D1/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23.png",
+     "shadow": "shadows/D1/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "אותו צל זר על האריחים, ועוד מדרגה בצל משמאל לקערה. גם חריצים שאין במוצר",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "candle-holders",
+    "step": "o2-candle-holders",
+    "option": null,
+    "product": "candle-holders-cj-black-iron-ball-foot-plate-11",
+    "what_changed": "cut to the two holders only: no caramel ring; the shadow is a shadow",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D1/candle-holders/candle-holders-cj-black-iron-ball-foot-plate-11.png",
+     "shadow": "shadows/D1/candle-holders/candle-holders-cj-black-iron-ball-foot-plate-11.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/candle-holders/candle-holders-cj-black-iron-ball-foot-plate-11--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/candle-holders/candle-holders-cj-black-iron-ball-foot-plate-11--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "זוג; צויר מגש עם שפה זקופה, והמוצר צלחת קעורה. על ראנר 2 ו-3 טבעת קרמל סביב כל פמוט. לפני שפותחים את ראנר 2 או 3 צריך לנקות",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "centerpiece-vase",
+    "step": "o2-centerpiece-vase",
+    "option": null,
+    "product": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+    "what_changed": "cut to the vase only: no strip of the caramel runner round the foot; its cast shadow is now a shadow, so it takes the colour of every runner",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D1/centerpiece-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
+     "shadow": "shadows/D1/centerpiece-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/centerpiece-vase/vase-aliexpress-vintage-distressed-clay-vase-589009--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/centerpiece-vase/vase-aliexpress-vintage-distressed-clay-vase-589009--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "הצורה והגודל תואמים; חלק וכהה מהספק. על ראנר 2 ו-3 רצועת קרמל בבסיס. לפני שפותחים את ראנר 2 או 3 צריך לנקות",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "condiment-set",
+    "step": "o2-condiment-set",
+    "option": {
+     "color": "Kiln Baked Green"
+    },
+    "product": "condiment-set-cj-kiln-stoneware-oil-cruet-trio",
+    "what_changed": "one even speckled grey green over the whole bottle as on the SKU photo; no grey stain at the corks; cut to the bottles only, the shadow is a neutral shadow",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D1/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green.png",
+     "shadow": "shadows/D1/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green--v2.png",
+    "sku": "CJYD289918001AZ",
+    "sku_price": {
+     "amount": 3.61,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "kiln-baked-green"
+    },
+    "sku_previous": {
+     "sku": "CJYD289918002BY",
+     "option": {
+      "color": "Kiln Baked Green"
+     }
+    },
+    "sku_why": "the recorded id was of another colour",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "חצוי לטורקיז למעלה ואפור-בז' למטה; המוצר ירוק אחיד. וכתם אפור סביב הפקקים",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "table-runner",
+    "step": "o2-table-runner",
+    "option": {
+     "color": "olive-green",
+     "size": "40x240"
+    },
+    "product": "table-runner-aliexpress-french-linen-stonewash-40x140",
+    "what_changed": "the same olive; cut to the cloth only (green pieces of the chair seat and of the rail were in the layer)",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--olive-green.png",
+     "shadow": "shadows/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--olive-green.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--olive-green--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--olive-green--v2.png",
+    "sku": "12000044133070202",
+    "sku_price": {
+     "amount": 20.43,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "olive-green",
+     "size": "40x240"
+    },
+    "sku_previous": {
+     "sku": "12000044133070215",
+     "option": {
+      "color": "Olive green"
+     }
+    },
+    "sku_why": "the runner hangs over both ends of a 160 cm table (about 220 cm): the sold variant is now the long one; the recorded id was of another colour",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "הזית תואם, מעט בהיר; הראנר תלוי משני קצות שולחן של 160 ס\"מ, כלומר אורך של כ-220, והמק\"ט הנמכר הוא 40x140",
+    "qa_fix": "data"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "bowl",
+    "step": "o3-bowl",
+    "option": null,
+    "product": "bowl-cj-speckled-ivory-wide-bowl-21",
+    "what_changed": "the shadow of the bottles and a grey patch are out of the shadow file; the bowl has its own soft shade and contact shadow",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D1/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png",
+     "shadow": "shadows/D1/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/bowl/bowl-cj-speckled-ivory-wide-bowl-21--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/bowl/bowl-cj-speckled-ivory-wide-bowl-21--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "הקערה תואמת; אותו צל זר על האריחים, נראה ב-×1",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "centerpiece-vase",
+    "step": "o3-centerpiece-vase",
+    "option": null,
+    "product": "vase-cj-whitewashed-terracotta-amphora-28",
+    "what_changed": "cut to the vase only: no strip of the caramel runner round the foot; its cast shadow is now a shadow, so it takes the colour of every runner",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D1/centerpiece-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+     "shadow": "shadows/D1/centerpiece-vase/vase-cj-whitewashed-terracotta-amphora-28.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/centerpiece-vase/vase-cj-whitewashed-terracotta-amphora-28--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/centerpiece-vase/vase-cj-whitewashed-terracotta-amphora-28--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "תואם; צהבהב מהספק. על ראנר 2 ו-3 רצועת קרמל בבסיס. לפני שפותחים את ראנר 2 או 3 צריך לנקות",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "table-runner",
+    "step": "o3-table-runner",
+    "option": {
+     "color": "1-beige",
+     "size": "33x228"
+    },
+    "product": "table-runner-cj-linen-look-sage-fringe",
+    "what_changed": "the default candle holders and the edge of the default vase are out of the cloth; cut to the runner and its tassels only",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D1/table-runner/table-runner-cj-linen-look-sage-fringe.png",
+     "shadow": "shadows/D1/table-runner/table-runner-cj-linen-look-sage-fringe.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/table-runner/table-runner-cj-linen-look-sage-fringe--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/table-runner/table-runner-cj-linen-look-sage-fringe--v2.png",
+    "sku": "CJYD242507906FU",
+    "sku_price": {
+     "amount": 4.53,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "1-beige",
+     "size": "33x228"
+    },
+    "sku_previous": {
+     "sku": "CJYD2425079",
+     "option": {
+      "color": "beige"
+     }
+    },
+    "sku_why": "the runner hangs over both ends of a 160 cm table (about 220 cm): the sold variant is now the long one",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "בראנר צרובים פמוטי ברירת המחדל: עם פמוט 2 או 3 רואים אותם כפול. והראנר תלוי משני קצות שולחן של 160 ס\"מ, כלומר אורך של כ-220, והמק\"ט הנמכר הוא 33x122",
+    "qa_fix": "data+code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D1",
+    "slot": "dining-pendant",
+    "step": "o2-dining-pendant",
+    "option": null,
+    "product": "dining-pendant-cj-wild-grass-shade-40",
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D1/dining-pendant/dining-pendant-cj-wild-grass-shade-40.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D1/dining-pendant/dining-pendant-cj-wild-grass-shade-40.png",
+    "light": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/light/D1/dining-pendant/dining-pendant-cj-wild-grass-shade-40.png",
+    "previous": {
+     "default": "d-dining-pendant (dropped)"
+    },
+    "what_changed": "the allowed option 2 is the default now, no px changed; the old default is dropped",
+    "edge_gate_ok": true,
+    "role": "default",
+    "was_fail": false,
+    "what_was_wrong": "הקש תואם; פעמון עם ראש שטוח, ואצל הספק שטוח ורחב יותר; רחב בכ-15%",
+    "qa_fix": "none"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D2",
+    "slot": "table-runner",
+    "step": "d-table-runner",
+    "option": {
+     "color": "caramel",
+     "size": "40x240"
+    },
+    "product": "table-runner-aliexpress-french-linen-stonewash-40x140",
+    "what_changed": "recoloured to the rust orange of the SKU photo, the same as in D1; cut to the cloth only (a piece of the dark rail was in the layer)",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+     "shadow": "shadows/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D2/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--v2.png",
+    "sku": "12000044133070218",
+    "sku_price": {
+     "amount": 20.43,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "caramel",
+     "size": "40x240"
+    },
+    "sku_previous": {
+     "sku": "12000044133070215",
+     "option": {
+      "color": "caramel",
+      "size": "40x140"
+     }
+    },
+    "sku_why": "the runner hangs over both ends of a 160 cm table (about 220 cm): the sold variant is now the long one",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "הראנר תלוי משני קצות שולחן של 160 ס\"מ, כלומר אורך של כ-220, והמק\"ט הנמכר הוא 40x140. \"קרמל\" אצל הספק הוא חלודה-כתום, ואצלנו דבש-חום (a ‏14 מול 30)",
+    "qa_fix": "data+code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D2",
+    "slot": "tableware-set",
+    "step": "d-tableware-set",
+    "option": null,
+    "product": "tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525",
+    "what_changed": "recoloured to the warm cream glaze of the SKU photo (Lab 83, 2.5, 10) with the thin gold rim; the form is the same",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525--v2.png",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "חרדל-זית; הסט הנמכר שמנת בהיר עם שפת זהב. שונה גם מ-D1",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D2",
+    "slot": "tea-towel",
+    "step": "d-tea-towel",
+    "option": {
+     "color": "Caramel"
+    },
+    "product": "tea-towel-aliexpress-pure-linen-towel-38x55",
+    "what_changed": "recoloured to the brown rust of the SKU photo; the light rim beside the cloth is gone",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55--v2.png",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "\"קרמל\" אצל הספק חום-חלודה כהה, ואצלנו דבש בהיר (a ‏12 מול 23), נראה ב-×1",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D2",
+    "slot": "bench-pad",
+    "step": "o2-bench-pad",
+    "option": {
+     "color": "2-beige",
+     "size": "130x35x3"
+    },
+    "product": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3",
+    "sku": "12000051878164470",
+    "sku_price": {
+     "amount": 32.39,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "2-beige",
+     "size": "130x35x3"
+    },
+    "sku_previous": {
+     "sku": "12000051878164389",
+     "option": {
+      "color": "sand"
+     }
+    },
+    "sku_why": "drawn in the beige, recorded as off-white; \"sand\" is not sold",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "תואם ל-D1; המק\"ט ברשומה off-white, וצויר קרוב ל-2-beige: לתקן בנתונים",
+    "qa_fix": "data"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D2",
+    "slot": "condiment-set",
+    "step": "o2-condiment-set",
+    "option": {
+     "color": "Kiln Baked Green"
+    },
+    "product": "condiment-set-cj-kiln-stoneware-oil-cruet-trio",
+    "what_changed": "one even speckled grey green over the whole bottle as on the SKU photo; no grey stain at the corks; cut to the bottles only, the shadow is a neutral shadow",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/D2/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green.png",
+     "shadow": "shadows/D2/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/layers/D2/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/shadows/D2/condiment-set/condiment-set-cj-kiln-stoneware-oil-cruet-trio--kiln-baked-green--v2.png",
+    "sku": "CJYD289918001AZ",
+    "sku_price": {
+     "amount": 3.61,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "kiln-baked-green"
+    },
+    "sku_previous": {
+     "sku": "CJYD289918002BY",
+     "option": {
+      "color": "Kiln Baked Green"
+     }
+    },
+    "sku_why": "the recorded id was of another colour",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "חצוי לשני צבעים, והמוצר ירוק אחיד; הצל ירקרק, כפול ומדורג, נראה ב-×1",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-kitchen",
+    "frame": "D2",
+    "slot": "tea-towel",
+    "step": "o2-tea-towel",
+    "option": {
+     "color": "moss-green",
+     "set": "2pc"
+    },
+    "product": "tea-towel-aliexpress-pure-linen-towel-38x55",
+    "sku": "12000059652536004",
+    "sku_price": {
+     "amount": 17.11,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "moss-green",
+     "set": "2pc"
+    },
+    "sku_previous": {
+     "sku": "12000059652536006",
+     "option": {
+      "color": "olive"
+     }
+    },
+    "sku_why": "the recorded id was of another colour; named moss-green as the seller does",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "תואם ל-moss-green שנמכר; לשנות את השם \"olive\". קו ירוק דק בקצוות, ב-×2",
+    "qa_fix": "data"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "bedding",
+    "step": "d-bedding",
+    "option": null,
+    "product": "bedding-cj-washed-linen-natural-set",
+    "what_changed": "cut to the duvet: the smeared floor and the orange square beside the magazine holder are out; the floor right beside the duvet is the clean floor of the room",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set.png",
+     "shadow": "shadows/MB0/bedding/bedding-cj-washed-linen-natural-set.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/bedding/bedding-cj-washed-linen-natural-set--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/bedding/bedding-cj-washed-linen-natural-set--v2.png",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "הציפה תקינה; על הרצפה ליד מחזיק העיתונים צרוב כתם מטושטש עם ריבוע כתום, נראה ב-×1",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "curtains",
+    "step": "d-curtains",
+    "option": null,
+    "product": "curtains-aliexpress-beige-linen-sheer-curtains-554205",
+    "what_changed": "cut again to the panel only, whole behind its neighbours; one straight rod that leaves the frame in place of the broken V end; no wall, shutter or beam in the layer; recoloured to the cream of the SKU photo and slightly sheer",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205.png",
+     "shadow": "shadows/MB0/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205--v2.png",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "שבר של מסילה לבנה עם קצה בצורת V באוויר, למעלה משמאל, נראה ב-×1. וגם חום-בז' אטום, והספק שמנת שקוף",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "cushions",
+    "step": "d-cushions",
+    "option": {
+     "color": "olive green"
+    },
+    "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+    "sku": "12000048653852245",
+    "sku_price": {
+     "amount": 9.75,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "olive-green-1pcs",
+     "size": "30x50"
+    },
+    "sku_previous": {
+     "sku": "12000048653852325",
+     "option": {
+      "color": "olive green"
+     }
+    },
+    "sku_why": "the recorded id was of another colour (pea-green)",
+    "role": "default",
+    "was_fail": false,
+    "what_was_wrong": "הזית תואם; המק\"ט ברשומה הוא pea-green: לתקן בנתונים. גבוה מעט מ-30 על 50",
+    "qa_fix": "data"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "pillowcases",
+    "step": "d-pillowcases",
+    "option": {
+     "color": "Caramel"
+    },
+    "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+    "what_changed": "recoloured to the rust caramel of the SKU photo; cut to the two pillows only, the headboard behind them is no longer in the layer",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
+    "sku": "CJYD223749802BY",
+    "sku_price": {
+     "amount": 14.59,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "other": "caramel-pairs"
+    },
+    "sku_previous": {
+     "sku": "CJYD223749801AZ",
+     "option": {
+      "color": "Caramel"
+     }
+    },
+    "sku_why": "the recorded id was of another colour",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "\"קרמל\" אצל הספק הוא חלודה-כתום, ואצלנו דבש-חום (a ‏15 מול 26), נראה ב-×1",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "sill-vase",
+    "step": "d-sill-vase",
+    "option": null,
+    "product": "vase-cj-whitewashed-terracotta-amphora-28",
+    "what_changed": "cut again to the jar only: the pale patch of wall over the shutter and the curtain is gone; a soft shade on the shutter and the sill",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+     "shadow": "shadows/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28--v2.png",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "הכד תואם; השכבה נושאת כתם בהיר של קיר, שמכסה את שולי הווילון ומלבין את התריס, נראה ב-×1",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "bedding",
+    "step": "o2-bedding",
+    "option": null,
+    "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+    "what_changed": "one whole cover: the holes of the default throw and cushion are filled with its own cloth and folds; plant, magazine holder, tray and smeared floor are out of the layer",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+     "shadow": "shadows/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "אותו כתם על הרצפה; ומימין לכרית טלאי כחלחל, גם עם כרית ברירת המחדל, נראה ב-×1",
+    "qa_fix": "code",
+    "needs_paid_edit": "the gauze filled in under the old throw is patchy near the right hem at x2, and there is a pale line above a throw: needs a paid edit if QA wants it open"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "curtains",
+    "step": "o2-curtains",
+    "option": null,
+    "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+    "what_changed": "cut again to the panel only, whole behind its neighbours; one straight rod that leaves the frame in place of the broken V end; no wall, shutter or beam in the layer",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "shadow": "shadows/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "שבר של מסילה לבנה עם קצה בצורת V באוויר, למעלה משמאל, נראה ב-×1; ובשולי הווילון ליד האדן חור אכול של קיר צרוב בשכבה, נראה ב-×1",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "cushions",
+    "step": "o2-cushions",
+    "option": {
+     "color": "rust red"
+    },
+    "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+    "sku": "12000048653852397",
+    "sku_price": {
+     "amount": 9.75,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "rust-red-1pcs",
+     "size": "30x50"
+    },
+    "sku_previous": {
+     "sku": "12000048653852325",
+     "option": {
+      "color": "rust red"
+     }
+    },
+    "sku_why": "the recorded id was of another colour (pea-green)",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "תואם לאדום של הספק; קו ירקרק דק עם ציפיות אחרות, ב-×2. המק\"ט ברשומה הוא pea-green",
+    "qa_fix": "data"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "nightstand-tray",
+    "step": "o2-nightstand-tray",
+    "option": null,
+    "product": "nightstand-tray-aliexpress-acacia-rect-tray-30x20",
+    "what_changed": "the shade of the default vase on the wall is out; cut to the tray only",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/nightstand-tray/nightstand-tray-aliexpress-acacia-rect-tray-30x20.png",
+     "shadow": "shadows/MB0/nightstand-tray/nightstand-tray-aliexpress-acacia-rect-tray-30x20.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/nightstand-tray/nightstand-tray-aliexpress-acacia-rect-tray-30x20--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/nightstand-tray/nightstand-tray-aliexpress-acacia-rect-tray-30x20--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "המגש תואם; צל אגרטל ברירת המחדל צרוב על הקיר ונראה ככתם חתוך עם אגרטל 2, ב-×2",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "nightstand-vase",
+    "step": "o2-nightstand-vase",
+    "option": null,
+    "product": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+    "what_changed": "cut to the vase only: no piece of the default tray round the foot, seen on the other trays",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/nightstand-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+     "shadow": "shadows/MB0/nightstand-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/nightstand-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/nightstand-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "תואם; נושא קטע חום של מגש ברירת המחדל, נראה רק על מגש 3. לנקות לפני שפותחים אותו",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "pillowcases",
+    "step": "o2-pillowcases",
+    "option": {
+     "color": "rust red"
+    },
+    "product": "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+    "what_changed": "whole pillows: the default cushion and the duvet that were baked in are out, so every cushion can lie in front",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
+    "sku": "12000048653852398",
+    "sku_price": {
+     "amount": 18.19,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "rust-red-1pcs",
+     "size": "50x70"
+    },
+    "sku_previous": {
+     "sku": "12000048653852342",
+     "option": {
+      "color": "rust red"
+     }
+    },
+    "sku_why": "the recorded id was of another colour (linen)",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "אדום-חלודה, כהה ופחות אדום מהספק ומהכרית הקטנה באותו גוון",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "throw",
+    "step": "o2-throw",
+    "option": null,
+    "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+    "what_changed": "cut to the blanket and its fringe only: no cushion corner, tray, candle holder or duvet in the layer",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
+     "shadow": "shadows/MB0/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "בשכבה צרובים פינה ירוקה של כרית ברירת המחדל, המגש והפמוט: נראים עם כרית 2 או 3 ומגש 2",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "trinket-dish",
+    "step": "o2-trinket-dish",
+    "option": {
+     "sku": "A",
+     "color": "caramel"
+    },
+    "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+    "what_changed": "cut to the dish only: no piece of the tray beside it",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+     "shadow": "shadows/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "תואם לדגם A קרמל; קצה מגש קטן בולט מימין, ב-×2",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "bedding",
+    "step": "o3-bedding",
+    "option": null,
+    "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+    "what_changed": "one whole cover: the holes of the default throw and cushion are filled with its own cloth and folds; plant, magazine holder, tray and smeared floor are out of the layer",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
+     "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "אותו כתם על הרצפה; וגם כמעט זהה לברירת המחדל",
+    "qa_fix": "code",
+    "note": "clean now, but still nearly the same picture as the default: a choice for the designer"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "curtains",
+    "step": "o3-curtains",
+    "option": null,
+    "product": "curtains-aliexpress-natural-linen-s-fold-613202",
+    "what_changed": "cut again to the panel only, whole behind its neighbours; one straight rod that leaves the frame in place of the broken V end; no wall, shutter or beam in the layer",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
+     "shadow": "shadows/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "שבר של מסילה לבנה עם קצה בצורת V באוויר, למעלה משמאל, נראה ב-×1; ואותו חור אכול ליד האדן",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "cushions",
+    "step": "o3-cushions",
+    "option": null,
+    "product": "armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182",
+    "what_changed": "cut to the cushion only: no honey patch of the default pillow and no duvet beside it; the orange and the coarse weave of the SKU photo",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182.png",
+     "shadow": "shadows/MB0/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "עם ציפית 2 או 3 נשאר מימין טלאי בצבע הציפית הכתומה, נראה ב-×1. וגם חלק וחום מהכתום הגס של הספק",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "nightstand-tray",
+    "step": "o3-nightstand-tray",
+    "option": null,
+    "product": "pool-cj-travertine-organic-tray-24",
+    "what_changed": "the foot of the default vase is out of the tray, its stone goes on; cut to the tray only",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/nightstand-tray/pool-cj-travertine-organic-tray-24.png",
+     "shadow": "shadows/MB0/nightstand-tray/pool-cj-travertine-organic-tray-24.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/nightstand-tray/pool-cj-travertine-organic-tray-24--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/nightstand-tray/pool-cj-travertine-organic-tray-24--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "רגל אגרטל ברירת המחדל צרובה במגש, ונראית ליד אגרטל 2, ב-×2",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "nightstand-vase",
+    "step": "o3-nightstand-vase",
+    "option": null,
+    "product": "vase-cj-white-plum-hand-thrown",
+    "what_changed": "cut to the vase only: no piece of the default tray round the foot, seen on the other trays",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown.png",
+     "shadow": "shadows/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "הכד תואם; סביב הבסיס צרוב קטע מגש לא נכון, עם פינה בולטת מאחור, נראה ב-×2 גם על מגש ברירת המחדל",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "pillowcases",
+    "step": "o3-pillowcases",
+    "option": null,
+    "product": "pillowcases-cj-linen-pair-coconut-button",
+    "what_changed": "whole pillows: the default cushion and the duvet that were baked in are out, so every cushion can lie in front",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "תואם, זוג עם כפתורים",
+    "qa_fix": "none"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "throw",
+    "step": "o3-throw",
+    "option": null,
+    "product": "throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353",
+    "what_changed": "cut to the blanket only by its blue: no candle holder, tray, headboard or green edge of the default cushion in the layer",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353.png",
+     "shadow": "shadows/MB0/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "בשכבה צרובים שוליים ירוקים של הכרית והפמוט, ועם ציפה 2 נפתח חור לבן במיטה, נראה ב-×1",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB0",
+    "slot": "trinket-dish",
+    "step": "o3-trinket-dish",
+    "option": {
+     "style": "e"
+    },
+    "product": "trinket-dish-aliexpress-speckled-clay-rim-dish-9",
+    "what_changed": "cut to the dish only: no piece of the tray beside it",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9.png",
+     "shadow": "shadows/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB0/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v2.png",
+    "sku": "12000041568292076",
+    "sku_price": {
+     "amount": 7.55,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "style": "e"
+    },
+    "sku_previous": {
+     "sku": "12000041568292076",
+     "option": {
+      "sku": "b",
+      "color": "orange"
+     }
+    },
+    "sku_why": "recorded as \"b, orange\"; the id and the drawing are style e, speckled grey white",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "רשום \"b, כתום\", וצויר אפור; המק\"ט ברשומה הוא e אפור-לבן מנומר. לצבוע לכתום או לתקן את הרשומה ל-e",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "bedding",
+    "step": "d-bedding",
+    "option": null,
+    "product": "bedding-cj-washed-linen-natural-set",
+    "what_changed": "cut to the duvet only: pieces of the curtain, of the sill jar, of the pillows and of the floor are out of the layer; one clean edge beside the nightstand",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "קצה מדורג בפיקסלים ליד השידה, ובשכבה צרובים קטעי וילון, בסיס של כד האדן ושאריות ציפית, נראה ב-×1–×2",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "curtains",
+    "step": "d-curtains",
+    "option": null,
+    "product": "curtains-aliexpress-beige-linen-sheer-curtains-554205",
+    "what_changed": "cut again to the panel only, whole behind its neighbours; one straight rod that leaves the frame in place of the broken V end; no wall, shutter or beam in the layer; recoloured to the cream of the SKU photo and slightly sheer",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205.png",
+     "shadow": "shadows/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205--v2.png",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "טלאי בהיר על הקיר משמאל לווילון ושבר מסילה עם קצה V למעלה, נראה ב-×1; אטום וחום מהספק",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "cushions",
+    "step": "d-cushions",
+    "option": {
+     "color": "olive green"
+    },
+    "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+    "sku": "12000048653852245",
+    "sku_price": {
+     "amount": 9.75,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "olive-green-1pcs",
+     "size": "30x50"
+    },
+    "sku_previous": {
+     "sku": "12000048653852325",
+     "option": {
+      "color": "olive green"
+     }
+    },
+    "sku_why": "the recorded id was of another colour (pea-green)",
+    "role": "default",
+    "was_fail": false,
+    "what_was_wrong": "תואם ל-MB0; המק\"ט ברשומה הוא pea-green: לתקן בנתונים",
+    "qa_fix": "data"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "nightstand-vase",
+    "step": "d-nightstand-vase",
+    "option": null,
+    "product": "nightstand-vase-cj-unglazed-white-amphora-26",
+    "what_changed": "the shade no longer blackens the tray: a soft shade to the right and a contact line; cut again to the vase only",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26.png",
+     "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26--v2.png",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "האגרטל תואם; הצל שלו משחיר את המגש, והמגש נראה כמו טבעת ריקה, ב-×2",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "pillowcases",
+    "step": "d-pillowcases",
+    "option": {
+     "color": "Caramel"
+    },
+    "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+    "what_changed": "recoloured to the rust caramel of the SKU photo; cut to the two pillows only",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+     "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
+    "sku": "CJYD223749802BY",
+    "sku_price": {
+     "amount": 14.59,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "other": "caramel-pairs"
+    },
+    "sku_previous": {
+     "sku": "CJYD223749801AZ",
+     "option": {
+      "color": "Caramel"
+     }
+    },
+    "sku_why": "the recorded id was of another colour",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "\"קרמל\" אצל הספק הוא חלודה-כתום, ואצלנו דבש-חום (a ‏12 מול 26), נראה ב-×1",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "bedding",
+    "step": "o2-bedding",
+    "option": null,
+    "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+    "what_changed": "one whole cover: the holes of the default throw and cushion are filled with its own cloth and folds; pieces of the curtain, of the sill jar, of the pillows and of the floor are out of the layer; one clean edge beside the nightstand",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "בשכבה צרובות ידיות של שני האגרטלים וקטעי וילון; עם אגרטל 3 מופיעה ידית על הגוף שלו, נראה ב-×1",
+    "qa_fix": "code",
+    "needs_paid_edit": "small dark marks at the front hem and at the hanging corner, patchy gauze beside the throw at x1-x2: needs a paid edit"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "curtains",
+    "step": "o2-curtains",
+    "option": null,
+    "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+    "what_changed": "cut again to the panel only, whole behind its neighbours; one straight rod that leaves the frame in place of the broken V end; no wall, shutter or beam in the layer",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "shadow": "shadows/MB1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/curtains/curtains-aliexpress-linen-blend-s-fold-180502--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/curtains/curtains-aliexpress-linen-blend-s-fold-180502--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "אותו טלאי ואותה מסילה; ובשוליים צרוב קו המתאר של אגרטל ברירת המחדל, נראה עם אגרטל 2 ו-3",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "cushions",
+    "step": "o2-cushions",
+    "option": {
+     "color": "rust red"
+    },
+    "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+    "sku": "12000048653852397",
+    "sku_price": {
+     "amount": 9.75,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "rust-red-1pcs",
+     "size": "30x50"
+    },
+    "sku_previous": {
+     "sku": "12000048653852325",
+     "option": {
+      "color": "rust red"
+     }
+    },
+    "sku_why": "the recorded id was of another colour (pea-green)",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "תואם ל-MB0; קו ירקרק דק עם ציפיות אחרות, ב-×2. המק\"ט ברשומה הוא pea-green",
+    "qa_fix": "data"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "nightstand-vase",
+    "step": "o2-nightstand-vase",
+    "option": null,
+    "product": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+    "what_changed": "the shade no longer blackens the tray: a soft shade to the right and a contact line",
+    "edge_gate_ok": true,
+    "previous": {
+     "shadow": "shadows/MB1/nightstand-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png"
+    },
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/nightstand-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "תואם; צל כהה מדי על חצי מהמגש",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "pillowcases",
+    "step": "o2-pillowcases",
+    "option": {
+     "color": "rust red"
+    },
+    "product": "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+    "what_changed": "whole pillows: the default cushion and the duvet that were baked in are out, so every cushion can lie in front",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+     "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
+    "sku": "12000048653852398",
+    "sku_price": {
+     "amount": 18.19,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "color": "rust-red-1pcs",
+     "size": "50x70"
+    },
+    "sku_previous": {
+     "sku": "12000048653852342",
+     "option": {
+      "color": "rust red"
+     }
+    },
+    "sku_why": "the recorded id was of another colour (linen)",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "כתום יותר מהאדום של הספק ומ-MB0. כרית ברירת המחדל צרובה מתחת: לנקות לפני שפותחים את כרית 3",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "trinket-dish",
+    "step": "o2-trinket-dish",
+    "option": {
+     "sku": "A",
+     "color": "caramel"
+    },
+    "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+    "what_changed": "cut to the dish only: no piece of the tray beside it",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+     "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "תואם לדגם A; קצה מגש קטן בולט מימין, ב-×2",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "bedding",
+    "step": "o3-bedding",
+    "option": null,
+    "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+    "what_changed": "one whole cover: the holes of the default throw and cushion are filled with its own cloth and folds; pieces of the curtain, of the sill jar, of the pillows and of the floor are out of the layer; one clean edge beside the nightstand",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "בשכבה צרובים בסיסים של שני האגרטלים וקטעי וילון, נראה עם כד 3 ואגרטל 3; וכמעט זהה לברירת המחדל",
+    "qa_fix": "code",
+    "note": "clean now, but still nearly the same picture as the default: a choice for the designer"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "curtains",
+    "step": "o3-curtains",
+    "option": null,
+    "product": "curtains-aliexpress-natural-linen-s-fold-613202",
+    "what_changed": "cut again to the panel only, whole behind its neighbours; one straight rod that leaves the frame in place of the broken V end; no wall, shutter or beam in the layer",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
+     "shadow": "shadows/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "אותו טלאי ואותה מסילה; וידית של אגרטל ברירת המחדל נשארת צרובה בשוליים",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "cushions",
+    "step": "o3-cushions",
+    "option": null,
+    "product": "armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182",
+    "what_changed": "cut to the cushion only: no honey patch of the default pillow and no duvet beside it; the orange and the coarse weave of the SKU photo",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182.png",
+     "shadow": "shadows/MB1/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "עם ציפית 2 או 3 נשאר טלאי כתום-דבש מימין ובשוליים, ומעליו מציצה כרית ירוקה, נראה ב-×1",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "nightstand-vase",
+    "step": "o3-nightstand-vase",
+    "option": null,
+    "product": "vase-cj-white-plum-hand-thrown",
+    "what_changed": "the shade no longer blackens the tray: a soft shade to the right and a contact line",
+    "edge_gate_ok": true,
+    "previous": {
+     "shadow": "shadows/MB1/nightstand-vase/vase-cj-white-plum-hand-thrown.png"
+    },
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/nightstand-vase/vase-cj-white-plum-hand-thrown--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "תואם, הגודל נכון; צל כהה מדי על המגש",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "pillowcases",
+    "step": "o3-pillowcases",
+    "option": null,
+    "product": "pillowcases-cj-linen-pair-coconut-button",
+    "what_changed": "whole pillows: the default cushion and the duvet that were baked in are out, so every cushion can lie in front",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+     "shadow": "shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": false,
+    "what_was_wrong": "תואם, עם כפתורים. כרית ברירת המחדל צרובה מתחת: לנקות לפני שפותחים את כרית 3",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "throw",
+    "step": "o3-throw",
+    "option": null,
+    "product": "throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353",
+    "what_changed": "the torn white spots in the sun are blue cloth again; cut to the blanket only, no pieces of the duvet, the nightstand or the frame",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353.png",
+     "shadow": "shadows/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353--v2.png",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "כתמים לבנים קרועים בחלק המואר ליד הפינה, נראה ב-×1; ועם ציפה 2 קרעים בשולי הציפה",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "trinket-dish",
+    "step": "o3-trinket-dish",
+    "option": {
+     "style": "e"
+    },
+    "product": "trinket-dish-aliexpress-speckled-clay-rim-dish-9",
+    "what_changed": "cut to the dish only: no piece of the tray beside it",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9.png",
+     "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v2.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-master/shadows/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v2.png",
+    "sku": "12000041568292076",
+    "sku_price": {
+     "amount": 7.55,
+     "currency": "USD"
+    },
+    "sku_card_values": {
+     "style": "e"
+    },
+    "sku_previous": {
+     "sku": "12000041568292076",
+     "option": {
+      "sku": "b",
+      "color": "orange"
+     }
+    },
+    "sku_why": "recorded as \"b, orange\"; the id and the drawing are style e, speckled grey white",
+    "rnd2_outside_px": 0,
+    "role": "option",
+    "was_fail": true,
+    "what_was_wrong": "רשום \"b, כתום\", וצויר אפור, כמו ב-MB0",
+    "qa_fix": "code"
+   },
+   {
+    "room": "mediterranean-master",
+    "frame": "MB1",
+    "slot": "floor-lamp",
+    "step": "p-floor-lamp",
+    "option": null,
+    "product": null,
+    "what_changed": "one shade: cut again from the return with its true outline (the right part had been cut off too); the glow is smooth round it",
+    "edge_gate_ok": true,
+    "previous": {
+     "layer": "layers/MB1/floor-lamp/fixed-floor-lamp.png",
+     "light": "light/MB1/floor-lamp/fixed-floor-lamp.png"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/layers/MB1/floor-lamp/fixed-floor-lamp--v2.png",
+    "light": "assets/renders/fb148-2026-12-25/mediterranean-master/light/MB1/floor-lamp/fixed-floor-lamp--v2.png",
+    "role": "default",
+    "was_fail": true,
+    "what_was_wrong": "האהיל כפול: אהיל שני שקוף מוסט משמאל ולמעלה, נראה ב-×1",
+    "qa_fix": "code"
+   }
+  ]
+ }
+}

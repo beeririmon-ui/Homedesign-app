@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/master/plate-mediterranean-master-MB1.jpg",
  "created": "2026-12-29T16:25:07+00:00",
- "status": "waits on QA (FB148); HD_PUBLIC=0 only",
+ "status": "waits on QA (QA round 11 fixes); HD_PUBLIC=0 only",
  "compose": "the plate, then per row in z order its shadow (multiply) and its layer (straight alpha); last the light rows (screen x (1 - every alpha))",
  "previous": null,
  "layers": [
@@ -21,30 +21,30 @@
    "run_list_id": "RL-mediterranean-master-MB1-d-curtains",
    "step": "d-curtains",
    "sku": "12000029601125492",
-   "layer": "layers/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205.png",
-   "shadow": "shadows/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205.png",
+   "layer": "layers/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205--v2.png",
+   "shadow": "shadows/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.854,
+     "soft": 0.864,
+     "rough": 0.219,
      "ok": true
     },
     "shadow": {
      "cut": 0,
-     "torn": 12,
+     "torn": 0,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 153509,
-   "alpha_255_px": 131716,
-   "shadow_px": 102303,
+   "alpha_px": 125734,
+   "alpha_255_px": 7069,
+   "shadow_px": 135320,
    "bbox_px": [
-    418,
+    407,
     0,
-    1061,
-    907
+    945,
+    929
    ],
    "registration": {
     "method": "sift-affine",
@@ -67,7 +67,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-d-curtains.json",
    "z": 10,
    "shadow_z": 9,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 11",
+    "by": "scripts/render/fb150_fix11.py",
+    "what": "cut again to the panel only, whole behind its neighbours; one straight rod that leaves the frame in place of the broken V end; no wall, shutter or beam in the layer; recoloured to the cream of the SKU photo and slightly sheer",
+    "previous": {
+     "layer": "layers/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205.png",
+     "shadow": "shadows/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205.png"
+    }
+   }
   },
   {
    "slot": "bedside-sconces",
@@ -312,13 +321,13 @@
     "rule": "FB145",
     "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
    },
-   "layer": "layers/MB1/floor-lamp/fixed-floor-lamp.png",
+   "layer": "layers/MB1/floor-lamp/fixed-floor-lamp--v2.png",
    "shadow": "shadows/MB1/floor-lamp/fixed-floor-lamp.png",
-   "light": "light/MB1/floor-lamp/fixed-floor-lamp.png",
+   "light": "light/MB1/floor-lamp/fixed-floor-lamp--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.17,
+     "soft": 0.999,
+     "rough": 0.184,
      "ok": true
     },
     "shadow": {
@@ -329,12 +338,12 @@
     },
     "ok": true
    },
-   "alpha_px": 63098,
-   "alpha_255_px": 50418,
+   "alpha_px": 64069,
+   "alpha_255_px": 51985,
    "shadow_px": 35234,
    "bbox_px": [
-    2128,
-    358,
+    2127,
+    361,
     2383,
     1313
    ],
@@ -359,7 +368,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-p-floor-lamp.json",
    "z": 60,
    "shadow_z": 59,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 11",
+    "by": "scripts/render/fb150_fix11.py",
+    "what": "one shade: cut again from the return with its true outline (the right part had been cut off too); the glow is smooth round it",
+    "previous": {
+     "layer": "layers/MB1/floor-lamp/fixed-floor-lamp.png",
+     "light": "light/MB1/floor-lamp/fixed-floor-lamp.png"
+    }
+   }
   },
   {
    "slot": "magazine-holder",
@@ -481,28 +499,28 @@
    "run_list_id": "RL-mediterranean-master-MB1-d-nightstand-vase",
    "step": "d-nightstand-vase",
    "sku": "CJYD234431803CX",
-   "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26.png",
-   "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26.png",
+   "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26--v2.png",
+   "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.973,
+     "soft": 0.865,
+     "rough": 1.069,
      "ok": true
     },
     "shadow": {
-     "cut": 0,
-     "torn": 36,
+     "cut": 4,
+     "torn": 0,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 11410,
-   "alpha_255_px": 8835,
-   "shadow_px": 8899,
+   "alpha_px": 10064,
+   "alpha_255_px": 7960,
+   "shadow_px": 7579,
    "bbox_px": [
     915,
-    682,
+    685,
     1002,
     848
    ],
@@ -527,7 +545,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-d-nightstand-vase.json",
    "z": 90,
    "shadow_z": 89,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 11",
+    "by": "scripts/render/fb150_fix11.py",
+    "what": "the shade no longer blackens the tray: a soft shade to the right and a contact line; cut again to the vase only",
+    "previous": {
+     "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26.png",
+     "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26.png"
+    }
+   }
   },
   {
    "slot": "bedside-carafe",
@@ -708,31 +735,31 @@
    },
    "run_list_id": "RL-mediterranean-master-MB1-d-pillowcases",
    "step": "d-pillowcases",
-   "sku": "CJYD223749801AZ",
-   "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
-   "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+   "sku": "CJYD223749802BY",
+   "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
+   "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.399,
+     "soft": 0.996,
+     "rough": 0.383,
      "ok": true
     },
     "shadow": {
      "cut": 0,
-     "torn": 7,
+     "torn": 0,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 109771,
-   "alpha_255_px": 101272,
-   "shadow_px": 29811,
+   "alpha_px": 89494,
+   "alpha_255_px": 82280,
+   "shadow_px": 127456,
    "bbox_px": [
-    1089,
-    710,
-    1743,
-    947
+    1096,
+    712,
+    1703,
+    923
    ],
    "registration": {
     "method": "sift-affine",
@@ -755,7 +782,26 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-d-pillowcases.json",
    "z": 130,
    "shadow_z": 129,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 11",
+    "by": "scripts/render/fb150_fix11.py",
+    "what": "recoloured to the rust caramel of the SKU photo; cut to the two pillows only",
+    "previous": {
+     "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+     "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png"
+    }
+   },
+   "sku_fix": {
+    "round": "QA round 11",
+    "previous": {
+     "sku": "CJYD223749801AZ",
+     "option": {
+      "color": "Caramel"
+     }
+    },
+    "why": "the recorded id was of another colour"
+   }
   },
   {
    "slot": "bedding",
@@ -765,30 +811,30 @@
    "run_list_id": "RL-mediterranean-master-MB1-d-bedding",
    "step": "d-bedding",
    "sku": "CJCS2783876",
-   "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
-   "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+   "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png",
+   "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.977,
-     "rough": 0.856,
+     "soft": 0.989,
+     "rough": 0.491,
      "ok": true
     },
     "shadow": {
      "cut": 0,
-     "torn": 15,
+     "torn": 0,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 476701,
-   "alpha_255_px": 451117,
-   "shadow_px": 103638,
+   "alpha_px": 448016,
+   "alpha_255_px": 429678,
+   "shadow_px": 94513,
    "bbox_px": [
-    238,
-    758,
-    1708,
-    1452
+    273,
+    839,
+    1701,
+    1423
    ],
    "registration": {
     "method": "sift-affine",
@@ -811,7 +857,16 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-d-bedding.json",
    "z": 140,
    "shadow_z": 139,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "QA round 11",
+    "by": "scripts/render/fb150_fix11.py",
+    "what": "cut to the duvet only: pieces of the curtain, of the sill jar, of the pillows and of the floor are out of the layer; one clean edge beside the nightstand",
+    "previous": {
+     "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png"
+    }
+   }
   },
   {
    "slot": "cushions",
@@ -822,7 +877,7 @@
    },
    "run_list_id": "RL-mediterranean-master-MB1-d-cushions",
    "step": "d-cushions",
-   "sku": "12000048653852325",
+   "sku": "12000048653852245",
    "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
    "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
    "edge_gates": {
@@ -869,7 +924,17 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-d-cushions.json",
    "z": 150,
    "shadow_z": 149,
-   "default": true
+   "default": true,
+   "sku_fix": {
+    "round": "QA round 11",
+    "previous": {
+     "sku": "12000048653852325",
+     "option": {
+      "color": "olive green"
+     }
+    },
+    "why": "the recorded id was of another colour (pea-green)"
+   }
   },
   {
    "slot": "throw",
@@ -994,30 +1059,30 @@
     "run_list_id": "RL-mediterranean-master-MB1-d-curtains",
     "step": "d-curtains",
     "sku": "12000029601125492",
-    "layer": "layers/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205.png",
-    "shadow": "shadows/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205.png",
+    "layer": "layers/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205--v2.png",
+    "shadow": "shadows/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.854,
+      "soft": 0.864,
+      "rough": 0.219,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 12,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 153509,
-    "alpha_255_px": 131716,
-    "shadow_px": 102303,
+    "alpha_px": 125734,
+    "alpha_255_px": 7069,
+    "shadow_px": 135320,
     "bbox_px": [
-     418,
+     407,
      0,
-     1061,
-     907
+     945,
+     929
     ],
     "registration": {
      "method": "sift-affine",
@@ -1040,7 +1105,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-d-curtains.json",
     "z": 10,
     "shadow_z": 9,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "cut again to the panel only, whole behind its neighbours; one straight rod that leaves the frame in place of the broken V end; no wall, shutter or beam in the layer; recoloured to the cream of the SKU photo and slightly sheer",
+     "previous": {
+      "layer": "layers/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205.png",
+      "shadow": "shadows/MB1/curtains/curtains-aliexpress-beige-linen-sheer-curtains-554205.png"
+     }
+    }
    },
    {
     "slot": "curtains",
@@ -1050,30 +1124,30 @@
     "run_list_id": "RL-mediterranean-master-MB1-o2-curtains",
     "step": "o2-curtains",
     "sku": "12000059196236244",
-    "layer": "layers/MB1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
-    "shadow": "shadows/MB1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+    "layer": "layers/MB1/curtains/curtains-aliexpress-linen-blend-s-fold-180502--v2.png",
+    "shadow": "shadows/MB1/curtains/curtains-aliexpress-linen-blend-s-fold-180502--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.809,
+      "soft": 0.863,
+      "rough": 0.215,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 21,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 154016,
-    "alpha_255_px": 133383,
-    "shadow_px": 93824,
+    "alpha_px": 125677,
+    "alpha_255_px": 115378,
+    "shadow_px": 135773,
     "bbox_px": [
-     417,
+     407,
      0,
-     1068,
-     877
+     945,
+     929
     ],
     "registration": {
      "method": "sift-affine",
@@ -1097,7 +1171,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "cut again to the panel only, whole behind its neighbours; one straight rod that leaves the frame in place of the broken V end; no wall, shutter or beam in the layer",
+     "previous": {
+      "layer": "layers/MB1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+      "shadow": "shadows/MB1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+     }
+    }
    },
    {
     "slot": "curtains",
@@ -1107,30 +1190,30 @@
     "run_list_id": "RL-mediterranean-master-MB1-o3-curtains",
     "step": "o3-curtains",
     "sku": "12000049297652626",
-    "layer": "layers/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
-    "shadow": "shadows/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
+    "layer": "layers/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202--v2.png",
+    "shadow": "shadows/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.81,
+      "soft": 0.865,
+      "rough": 0.213,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 18,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 154066,
-    "alpha_255_px": 133349,
-    "shadow_px": 95783,
+    "alpha_px": 126946,
+    "alpha_255_px": 116775,
+    "shadow_px": 133614,
     "bbox_px": [
-     417,
+     413,
      0,
-     1067,
-     877
+     939,
+     929
     ],
     "registration": {
      "method": "sift-affine",
@@ -1154,7 +1237,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "cut again to the panel only, whole behind its neighbours; one straight rod that leaves the frame in place of the broken V end; no wall, shutter or beam in the layer",
+     "previous": {
+      "layer": "layers/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
+      "shadow": "shadows/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png"
+     }
+    }
    }
   ],
   "bedside-sconces": [
@@ -1639,13 +1731,13 @@
      "rule": "FB145",
      "site": "\"כמו בחדר, בקרוב\": drawn as in the room, not sold: no price, no buy button"
     },
-    "layer": "layers/MB1/floor-lamp/fixed-floor-lamp.png",
+    "layer": "layers/MB1/floor-lamp/fixed-floor-lamp--v2.png",
     "shadow": "shadows/MB1/floor-lamp/fixed-floor-lamp.png",
-    "light": "light/MB1/floor-lamp/fixed-floor-lamp.png",
+    "light": "light/MB1/floor-lamp/fixed-floor-lamp--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.17,
+      "soft": 0.999,
+      "rough": 0.184,
       "ok": true
      },
      "shadow": {
@@ -1656,12 +1748,12 @@
      },
      "ok": true
     },
-    "alpha_px": 63098,
-    "alpha_255_px": 50418,
+    "alpha_px": 64069,
+    "alpha_255_px": 51985,
     "shadow_px": 35234,
     "bbox_px": [
-     2128,
-     358,
+     2127,
+     361,
      2383,
      1313
     ],
@@ -1686,7 +1778,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-p-floor-lamp.json",
     "z": 60,
     "shadow_z": 59,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "one shade: cut again from the return with its true outline (the right part had been cut off too); the glow is smooth round it",
+     "previous": {
+      "layer": "layers/MB1/floor-lamp/fixed-floor-lamp.png",
+      "light": "light/MB1/floor-lamp/fixed-floor-lamp.png"
+     }
+    }
    }
   ],
   "magazine-holder": [
@@ -1814,28 +1915,28 @@
     "run_list_id": "RL-mediterranean-master-MB1-d-nightstand-vase",
     "step": "d-nightstand-vase",
     "sku": "CJYD234431803CX",
-    "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26.png",
-    "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26.png",
+    "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26--v2.png",
+    "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.973,
+      "soft": 0.865,
+      "rough": 1.069,
       "ok": true
      },
      "shadow": {
-      "cut": 0,
-      "torn": 36,
+      "cut": 4,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 11410,
-    "alpha_255_px": 8835,
-    "shadow_px": 8899,
+    "alpha_px": 10064,
+    "alpha_255_px": 7960,
+    "shadow_px": 7579,
     "bbox_px": [
      915,
-     682,
+     685,
      1002,
      848
     ],
@@ -1860,7 +1961,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-d-nightstand-vase.json",
     "z": 90,
     "shadow_z": 89,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "the shade no longer blackens the tray: a soft shade to the right and a contact line; cut again to the vase only",
+     "previous": {
+      "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26.png",
+      "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26.png"
+     }
+    }
    },
    {
     "slot": "nightstand-vase",
@@ -1871,7 +1981,7 @@
     "step": "o2-nightstand-vase",
     "sku": "CJJJJTJT42385-C",
     "layer": "layers/MB1/nightstand-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
-    "shadow": "shadows/MB1/nightstand-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+    "shadow": "shadows/MB1/nightstand-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -1879,8 +1989,8 @@
       "ok": true
      },
      "shadow": {
-      "cut": 0,
-      "torn": 18,
+      "cut": 3,
+      "torn": 0,
       "note": false,
       "ok": true
      },
@@ -1888,7 +1998,7 @@
     },
     "alpha_px": 3902,
     "alpha_255_px": 2848,
-    "shadow_px": 3941,
+    "shadow_px": 3243,
     "bbox_px": [
      932,
      766,
@@ -1917,7 +2027,15 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "the shade no longer blackens the tray: a soft shade to the right and a contact line",
+     "previous": {
+      "shadow": "shadows/MB1/nightstand-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png"
+     }
+    }
    },
    {
     "slot": "nightstand-vase",
@@ -1928,7 +2046,7 @@
     "step": "o3-nightstand-vase",
     "sku": "CJJT281811802BY",
     "layer": "layers/MB1/nightstand-vase/vase-cj-white-plum-hand-thrown.png",
-    "shadow": "shadows/MB1/nightstand-vase/vase-cj-white-plum-hand-thrown.png",
+    "shadow": "shadows/MB1/nightstand-vase/vase-cj-white-plum-hand-thrown--v2.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -1936,16 +2054,16 @@
       "ok": true
      },
      "shadow": {
-      "cut": 38,
-      "torn": 14,
-      "note": true,
+      "cut": 2,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
     "alpha_px": 20442,
     "alpha_255_px": 16926,
-    "shadow_px": 13671,
+    "shadow_px": 11409,
     "bbox_px": [
      894,
      645,
@@ -1974,7 +2092,15 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "the shade no longer blackens the tray: a soft shade to the right and a contact line",
+     "previous": {
+      "shadow": "shadows/MB1/nightstand-vase/vase-cj-white-plum-hand-thrown.png"
+     }
+    }
    }
   ],
   "bedside-carafe": [
@@ -2105,12 +2231,12 @@
     "run_list_id": "RL-mediterranean-master-MB1-o2-trinket-dish",
     "step": "o2-trinket-dish",
     "sku": "12000043383204410",
-    "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
-    "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+    "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--v2.png",
+    "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.906,
+      "soft": 0.91,
+      "rough": 0.915,
       "ok": true
      },
      "shadow": {
@@ -2121,13 +2247,13 @@
      },
      "ok": true
     },
-    "alpha_px": 1882,
-    "alpha_255_px": 1043,
-    "shadow_px": 1248,
+    "alpha_px": 1570,
+    "alpha_255_px": 984,
+    "shadow_px": 559,
     "bbox_px": [
-     986,
-     813,
-     1056,
+     991,
+     814,
+     1051,
      840
     ],
     "registration": {
@@ -2152,25 +2278,33 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "cut to the dish only: no piece of the tray beside it",
+     "previous": {
+      "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+      "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png"
+     }
+    }
    },
    {
     "slot": "trinket-dish",
     "product": "trinket-dish-aliexpress-speckled-clay-rim-dish-9",
     "card": "data/products/master/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9.json",
     "option": {
-     "sku": "b",
-     "color": "orange"
+     "style": "e"
     },
     "run_list_id": "RL-mediterranean-master-MB1-o3-trinket-dish",
     "step": "o3-trinket-dish",
     "sku": "12000041568292076",
-    "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9.png",
-    "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9.png",
+    "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v2.png",
+    "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.895,
+      "soft": 0.906,
+      "rough": 0.914,
       "ok": true
      },
      "shadow": {
@@ -2181,13 +2315,13 @@
      },
      "ok": true
     },
-    "alpha_px": 2125,
-    "alpha_255_px": 1149,
-    "shadow_px": 1187,
+    "alpha_px": 1602,
+    "alpha_255_px": 1054,
+    "shadow_px": 559,
     "bbox_px": [
-     987,
-     811,
-     1069,
+     991,
+     812,
+     1050,
      840
     ],
     "registration": {
@@ -2212,7 +2346,27 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "cut to the dish only: no piece of the tray beside it",
+     "previous": {
+      "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9.png",
+      "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-speckled-clay-rim-dish-9.png"
+     }
+    },
+    "sku_fix": {
+     "round": "QA round 11",
+     "previous": {
+      "sku": "12000041568292076",
+      "option": {
+       "sku": "b",
+       "color": "orange"
+      }
+     },
+     "why": "recorded as \"b, orange\"; the id and the drawing are style e, speckled grey white"
+    }
    }
   ],
   "candle-holders": [
@@ -2397,31 +2551,31 @@
     },
     "run_list_id": "RL-mediterranean-master-MB1-d-pillowcases",
     "step": "d-pillowcases",
-    "sku": "CJYD223749801AZ",
-    "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
-    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+    "sku": "CJYD223749802BY",
+    "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.399,
+      "soft": 0.996,
+      "rough": 0.383,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 7,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 109771,
-    "alpha_255_px": 101272,
-    "shadow_px": 29811,
+    "alpha_px": 89494,
+    "alpha_255_px": 82280,
+    "shadow_px": 127456,
     "bbox_px": [
-     1089,
-     710,
-     1743,
-     947
+     1096,
+     712,
+     1703,
+     923
     ],
     "registration": {
      "method": "sift-affine",
@@ -2444,7 +2598,26 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-d-pillowcases.json",
     "z": 130,
     "shadow_z": 129,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "recoloured to the rust caramel of the SKU photo; cut to the two pillows only",
+     "previous": {
+      "layer": "layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+      "shadow": "shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png"
+     }
+    },
+    "sku_fix": {
+     "round": "QA round 11",
+     "previous": {
+      "sku": "CJYD223749801AZ",
+      "option": {
+       "color": "Caramel"
+      }
+     },
+     "why": "the recorded id was of another colour"
+    }
    },
    {
     "slot": "pillowcases",
@@ -2455,13 +2628,13 @@
     },
     "run_list_id": "RL-mediterranean-master-MB1-o2-pillowcases",
     "step": "o2-pillowcases",
-    "sku": "12000048653852342",
-    "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
-    "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+    "sku": "12000048653852398",
+    "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.386,
+      "soft": 0.999,
+      "rough": 0.311,
       "ok": true
      },
      "shadow": {
@@ -2472,14 +2645,14 @@
      },
      "ok": true
     },
-    "alpha_px": 112055,
-    "alpha_255_px": 103603,
-    "shadow_px": 26495,
+    "alpha_px": 89416,
+    "alpha_255_px": 81557,
+    "shadow_px": 127747,
     "bbox_px": [
-     1088,
-     709,
-     1744,
-     948
+     1093,
+     712,
+     1704,
+     926
     ],
     "registration": {
      "method": "sift-affine",
@@ -2503,7 +2676,26 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "whole pillows: the default cushion and the duvet that were baked in are out, so every cushion can lie in front",
+     "previous": {
+      "layer": "layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+      "shadow": "shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png"
+     }
+    },
+    "sku_fix": {
+     "round": "QA round 11",
+     "previous": {
+      "sku": "12000048653852342",
+      "option": {
+       "color": "rust red"
+      }
+     },
+     "why": "the recorded id was of another colour (linen)"
+    }
    },
    {
     "slot": "pillowcases",
@@ -2513,12 +2705,12 @@
     "run_list_id": "RL-mediterranean-master-MB1-o3-pillowcases",
     "step": "o3-pillowcases",
     "sku": "CJYD2803805",
-    "layer": "layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
-    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+    "layer": "layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.445,
+      "soft": 0.999,
+      "rough": 0.324,
       "ok": true
      },
      "shadow": {
@@ -2529,14 +2721,14 @@
      },
      "ok": true
     },
-    "alpha_px": 115510,
-    "alpha_255_px": 106911,
-    "shadow_px": 25871,
+    "alpha_px": 95362,
+    "alpha_255_px": 87130,
+    "shadow_px": 133224,
     "bbox_px": [
-     1088,
-     706,
-     1744,
-     953
+     1093,
+     705,
+     1707,
+     927
     ],
     "registration": {
      "method": "sift-affine",
@@ -2560,7 +2752,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "whole pillows: the default cushion and the duvet that were baked in are out, so every cushion can lie in front",
+     "previous": {
+      "layer": "layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+      "shadow": "shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png"
+     }
+    }
    }
   ],
   "bedding": [
@@ -2572,30 +2773,30 @@
     "run_list_id": "RL-mediterranean-master-MB1-d-bedding",
     "step": "d-bedding",
     "sku": "CJCS2783876",
-    "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
-    "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+    "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.977,
-      "rough": 0.856,
+      "soft": 0.989,
+      "rough": 0.491,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 15,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 476701,
-    "alpha_255_px": 451117,
-    "shadow_px": 103638,
+    "alpha_px": 448016,
+    "alpha_255_px": 429678,
+    "shadow_px": 94513,
     "bbox_px": [
-     238,
-     758,
-     1708,
-     1452
+     273,
+     839,
+     1701,
+     1423
     ],
     "registration": {
      "method": "sift-affine",
@@ -2618,7 +2819,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-d-bedding.json",
     "z": 140,
     "shadow_z": 139,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "cut to the duvet only: pieces of the curtain, of the sill jar, of the pillows and of the floor are out of the layer; one clean edge beside the nightstand",
+     "previous": {
+      "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+      "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png"
+     }
+    }
    },
    {
     "slot": "bedding",
@@ -2628,30 +2838,30 @@
     "run_list_id": "RL-mediterranean-master-MB1-o2-bedding",
     "step": "o2-bedding",
     "sku": "CJCS297741849WD",
-    "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
-    "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+    "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 1.022,
+      "soft": 0.993,
+      "rough": 0.382,
       "ok": true
      },
      "shadow": {
-      "cut": 59,
-      "torn": 36,
-      "note": true,
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 386820,
-    "alpha_255_px": 322768,
-    "shadow_px": 237086,
+    "alpha_px": 463932,
+    "alpha_255_px": 446799,
+    "shadow_px": 103046,
     "bbox_px": [
-     225,
-     481,
-     1958,
-     1529
+     270,
+     844,
+     1707,
+     1443
     ],
     "registration": {
      "method": "sift-affine",
@@ -2675,7 +2885,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "one whole cover: the holes of the default throw and cushion are filled with its own cloth and folds; pieces of the curtain, of the sill jar, of the pillows and of the floor are out of the layer; one clean edge beside the nightstand",
+     "previous": {
+      "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+      "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png"
+     }
+    }
    },
    {
     "slot": "bedding",
@@ -2685,30 +2904,30 @@
     "run_list_id": "RL-mediterranean-master-MB1-o3-bedding",
     "step": "o3-bedding",
     "sku": "CJYD2199788",
-    "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
-    "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
+    "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.682,
+      "soft": 0.993,
+      "rough": 0.542,
       "ok": true
      },
      "shadow": {
-      "cut": 41,
-      "torn": 48,
-      "note": true,
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 330074,
-    "alpha_255_px": 290102,
-    "shadow_px": 127709,
+    "alpha_px": 447219,
+    "alpha_255_px": 426774,
+    "shadow_px": 96566,
     "bbox_px": [
-     238,
-     750,
-     1709,
-     1461
+     270,
+     835,
+     1702,
+     1424
     ],
     "registration": {
      "method": "sift-affine",
@@ -2732,7 +2951,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "one whole cover: the holes of the default throw and cushion are filled with its own cloth and folds; pieces of the curtain, of the sill jar, of the pillows and of the floor are out of the layer; one clean edge beside the nightstand",
+     "previous": {
+      "layer": "layers/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
+      "shadow": "shadows/MB1/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png"
+     }
+    }
    }
   ],
   "cushions": [
@@ -2745,7 +2973,7 @@
     },
     "run_list_id": "RL-mediterranean-master-MB1-d-cushions",
     "step": "d-cushions",
-    "sku": "12000048653852325",
+    "sku": "12000048653852245",
     "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
     "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
     "edge_gates": {
@@ -2792,7 +3020,17 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-master-MB1-d-cushions.json",
     "z": 150,
     "shadow_z": 149,
-    "default": true
+    "default": true,
+    "sku_fix": {
+     "round": "QA round 11",
+     "previous": {
+      "sku": "12000048653852325",
+      "option": {
+       "color": "olive green"
+      }
+     },
+     "why": "the recorded id was of another colour (pea-green)"
+    }
    },
    {
     "slot": "cushions",
@@ -2803,7 +3041,7 @@
     },
     "run_list_id": "RL-mediterranean-master-MB1-o2-cushions",
     "step": "o2-cushions",
-    "sku": "12000048653852325",
+    "sku": "12000048653852397",
     "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--rust-red.png",
     "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--rust-red.png",
     "edge_gates": {
@@ -2841,7 +3079,17 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "sku_fix": {
+     "round": "QA round 11",
+     "previous": {
+      "sku": "12000048653852325",
+      "option": {
+       "color": "rust red"
+      }
+     },
+     "why": "the recorded id was of another colour (pea-green)"
+    }
    },
    {
     "slot": "cushions",
@@ -2851,12 +3099,12 @@
     "run_list_id": "RL-mediterranean-master-MB1-o3-cushions",
     "step": "o3-cushions",
     "sku": "12000035593254184",
-    "layer": "layers/MB1/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182.png",
-    "shadow": "shadows/MB1/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182.png",
+    "layer": "layers/MB1/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182--v2.png",
+    "shadow": "shadows/MB1/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.552,
+      "soft": 0.998,
+      "rough": 0.375,
       "ok": true
      },
      "shadow": {
@@ -2867,14 +3115,14 @@
      },
      "ok": true
     },
-    "alpha_px": 38027,
-    "alpha_255_px": 33854,
-    "shadow_px": 9641,
+    "alpha_px": 28277,
+    "alpha_255_px": 25457,
+    "shadow_px": 42090,
     "bbox_px": [
-     1243,
-     737,
-     1539,
-     906
+     1245,
+     739,
+     1478,
+     904
     ],
     "registration": {
      "method": "sift-affine",
@@ -2898,7 +3146,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "cut to the cushion only: no honey patch of the default pillow and no duvet beside it; the orange and the coarse weave of the SKU photo",
+     "previous": {
+      "layer": "layers/MB1/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182.png",
+      "shadow": "shadows/MB1/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182.png"
+     }
+    }
    }
   ],
   "throw": [
@@ -3023,30 +3280,30 @@
     "run_list_id": "RL-mediterranean-master-MB1-o3-throw",
     "step": "o3-throw",
     "sku": "12000058941431810",
-    "layer": "layers/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353.png",
-    "shadow": "shadows/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353.png",
+    "layer": "layers/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353--v2.png",
+    "shadow": "shadows/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.755,
+      "soft": 0.771,
+      "rough": 0.309,
       "ok": true
      },
      "shadow": {
-      "cut": 403,
-      "torn": 88,
-      "note": true,
+      "cut": 5,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 234277,
-    "alpha_255_px": 215815,
-    "shadow_px": 85639,
+    "alpha_px": 212264,
+    "alpha_255_px": 207215,
+    "shadow_px": 252647,
     "bbox_px": [
-     332,
-     822,
-     1507,
-     1421
+     337,
+     883,
+     1503,
+     1302
     ],
     "registration": {
      "method": "sift-affine",
@@ -3070,7 +3327,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 11",
+     "by": "scripts/render/fb150_fix11.py",
+     "what": "the torn white spots in the sun are blue cloth again; cut to the blanket only, no pieces of the duvet, the nightstand or the frame",
+     "previous": {
+      "layer": "layers/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353.png",
+      "shadow": "shadows/MB1/throw/throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353.png"
+     }
+    }
    }
   ],
   "shelf-vase-left": [
@@ -3151,5 +3417,6 @@
    "kind": "option",
    "why": "RL-mediterranean-master-MB1-o3-nightstand-tray needs --approval FB150"
   }
- ]
+ ],
+ "updated": "2026-12-29T18:16:24+00:00"
 }
