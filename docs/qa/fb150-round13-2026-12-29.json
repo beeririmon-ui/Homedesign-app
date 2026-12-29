@@ -1,0 +1,2537 @@
+{
+ "date": "2026-12-29",
+ "round": 13,
+ "keys": [
+  "FOR-QA-FB150-21"
+ ],
+ "counts": {
+  "pass-with-note": 10,
+  "pass": 8,
+  "fail": 9
+ },
+ "fail_fix_types": {
+  "re-edit": 4,
+  "code": 5
+ },
+ "frames": {
+  "modern-country-master MB0": {
+   "slots_without_default": [
+    "candle-holders",
+    "bedside-sconces",
+    "nightstand-vase",
+    "shelf-vase-left"
+   ],
+   "defaults_failing": [],
+   "allowed": 25,
+   "total": 30,
+   "counts": {
+    "pass-with-note": 4,
+    "pass": 2,
+    "fail": 4
+   }
+  },
+  "modern-country-master MB1": {
+   "slots_without_default": [
+    "candle-holders",
+    "nightstand-vase",
+    "shelf-vase-left"
+   ],
+   "defaults_failing": [],
+   "allowed": 26,
+   "total": 30,
+   "counts": {
+    "pass": 2,
+    "fail": 4,
+    "pass-with-note": 2
+   }
+  },
+  "nordic-master MB0": {
+   "slots_without_default": [],
+   "defaults_failing": [],
+   "allowed": 28,
+   "total": 28,
+   "counts": {
+    "pass-with-note": 2,
+    "pass": 2
+   }
+  },
+  "nordic-master MB1": {
+   "slots_without_default": [],
+   "defaults_failing": [],
+   "allowed": 29,
+   "total": 32,
+   "counts": {
+    "fail": 1,
+    "pass-with-note": 2,
+    "pass": 2
+   }
+  }
+ },
+ "recommended_defaults": [
+  {
+   "slot": "bedside-sconces",
+   "option": "o2-bedside-sconces",
+   "product": "bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696",
+   "allowed_now": true,
+   "frames": [
+    "MB0"
+   ],
+   "why": "הציון הגבוה מבין השתיים (7.5 מול 7.0), והחומר הכי קרוב לכפרי. הפריים נראה נכון איתה. ב-MB1 העמדה לא צוירה כלל, ולכן אי אפשר לשים בה אותו מוצר; הקיר שמעל השידה ריק שם",
+   "flag": "קובץ הבחירה כותב במפורש שהתוף לא יהיה ברירת מחדל, כי הוא ברירת המחדל של הסלון; ברירת המחדל המתוכננת (טוליפ) לא צוירה. להכרעת master-designer. החלופה: o3 עם כדור האופל"
+  },
+  {
+   "slot": "candle-holders",
+   "option": "o2-candle-holders",
+   "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+   "allowed_now": true,
+   "frames": [
+    "MB0",
+    "MB1"
+   ],
+   "why": "מותר בשני הפריימים, וזו גם ברירת המחדל לפי פסיקת FB147. שני הפריימים נראים נכון איתו"
+  },
+  {
+   "slot": "nightstand-vase",
+   "option": null,
+   "product": null,
+   "allowed_now": false,
+   "frames": [
+    "MB0",
+    "MB1"
+   ],
+   "why": "אין אפשרות מותרת. המועמד הוא nightstand-vase-cj-relief-milk-jug-large, אחרי ציור חדש: ה-Bible מבקש שם קנקן חלב, והמיקום והגודל נראים נכון ליד הפמוטים בשני הפריימים"
+  },
+  {
+   "slot": "shelf-vase-left",
+   "option": null,
+   "product": null,
+   "allowed_now": false,
+   "frames": [
+    "MB0",
+    "MB1"
+   ],
+   "why": "אין אפשרות מותרת. לא להפוך את הקנקן לברירת מחדל גם כשיצויר מחדש: הוא כבר מועמד לשידה, ופסיקת FB147 אוסרת אותו כברירת מחדל בשני צידי המדף. ברירת המחדל המתוכננת, vase-cj-french-matte-white-35, לא צוירה. עד אז להשאיר ריק; המדף נראה תקין עם הזוג מימין"
+  }
+ ],
+ "withdraw_recommended": [
+  {
+   "room": "modern-country-master",
+   "frame": "MB0",
+   "slot": "bedding",
+   "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+   "reason": "בשכבה חסר בד מימין: עם כיסוי 2 או 3 נחשף משולש לבן, נראה ב-×1. נקי רק עם כיסוי ברירת המחדל",
+   "fix": "code"
+  },
+  {
+   "room": "nordic-master",
+   "frame": "MB1",
+   "slot": "pillowcases",
+   "product": "pillowcases-cj-linen-pair-coconut-button",
+   "reason": "בשכבה צרובים שוליים ירוקים של כרית ברירת המחדל: עם כרית 3 מסגרת ירוקה ב-×1, ועם כרית 2 רסיסים מימין ב-×2",
+   "fix": "code"
+  },
+  {
+   "room": "nordic-master",
+   "frame": "MB1",
+   "slot": "nightstand-vase",
+   "product": "vase-cj-black-matte-stoneware-jar-30",
+   "reason": "בשכבה חור בצורת צלוחית ברירת המחדל: נראית כמו קערת זכוכית על האגרטל עם כל צלוחית, ב-×2",
+   "fix": "code"
+  }
+ ],
+ "conditions": [
+  "כפרי MB0: כיסויים 2 ו-3 נקיים עם ציפת ברירת המחדל בלבד. לכן מומלץ להוריד את ציפה 2 עד לתיקון.",
+  "נורדי MB1: כרית 3 נקייה עם ציפיות ברירת המחדל ו-3. מומלץ להוריד את ציפיות 2 עד לתיקון.",
+  "נורדי MB1: אגרטל 3 סגור עד שמתקנים את צלוחית ברירת המחדל. צלוחית 3 נקייה עם אגרטל ברירת המחדל, אבל לא עם אגרטל 2, ולכן מומלץ להוריד את אגרטל 2.",
+  "כפרי MB0 ו-MB1: כשהקנקן יצויר מחדש, לא להציג אותו יחד בשלוש העמדות."
+ ],
+ "final_wheels": {
+  "modern-country-master MB0": {
+   "bedding": {
+    "allowed": 1,
+    "total": 2,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "bedding-cj-washed-linen-natural-set",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB0/bedding/bedding-cj-washed-linen-natural-set-h1-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB0/bedding/bedding-cj-washed-linen-natural-set-h1-fix1-shadow.png",
+      "recommended_default": true
+     },
+     {
+      "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+      "step": "v-bedding-2",
+      "default": false,
+      "allowed": false,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r2.png",
+      "shadow": "assets/renders/master/modern-country/fb130-2026-12-20/shadows/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r2.png",
+      "withdraw_recommended": true,
+      "main_file_allowed": true,
+      "why": "בשכבה חסר בד מימין: עם כיסוי 2 או 3 נחשף משולש לבן, נראה ב-×1. נקי רק עם כיסוי ברירת המחדל"
+     }
+    ]
+   },
+   "pillowcases": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "pillowcases-cj-linen-pair-coconut-button",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+      "shadow": "assets/renders/master/modern-country/fb130-2026-12-20/shadows/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+      "recommended_default": true
+     },
+     {
+      "product": "pillowcases-cj-washed-linen-double-ruffle-48x74",
+      "step": "v-pillowcases-2",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/pillowcases/pillowcases-cj-washed-linen-double-ruffle-48x74.png",
+      "shadow": "assets/renders/master/modern-country/fb130-2026-12-20/shadows/MB0/pillowcases/pillowcases-cj-washed-linen-double-ruffle-48x74.png"
+     },
+     {
+      "product": "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+      "step": "o3-pillowcases",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png"
+     }
+    ]
+   },
+   "throw": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "throw-cj-cotton-waffle-ruffle-khaki-150x200",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/throw/throw-cj-cotton-waffle-ruffle-khaki-150x200-r3.png",
+      "shadow": "assets/renders/master/modern-country/fb130-2026-12-20/shadows/MB0/throw/throw-cj-cotton-waffle-ruffle-khaki-150x200-r3.png",
+      "recommended_default": true
+     },
+     {
+      "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+      "step": "o2-throw",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 8,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png"
+     },
+     {
+      "product": "bedspread-cj-muslin-blanket-beige-150x200",
+      "step": "o3-throw",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/throw/bedspread-cj-muslin-blanket-beige-150x200.png"
+     }
+    ]
+   },
+   "nightstand-tray": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB0/nightstand-tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB0/nightstand-tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge-fix1-shadow.png",
+      "recommended_default": true
+     }
+    ]
+   },
+   "trinket-dish": {
+    "allowed": 2,
+    "total": 2,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "trinket-dish-cj-cream-petal-dish-9",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB0/trinket-dish/trinket-dish-cj-cream-petal-dish-9-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB0/trinket-dish/trinket-dish-cj-cream-petal-dish-9-fix1-shadow.png",
+      "recommended_default": true
+     },
+     {
+      "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+      "step": "v-smalls",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+      "shadow": "assets/renders/master/modern-country/fb130-2026-12-20/shadows/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png"
+     }
+    ]
+   },
+   "shelf-vase-right": {
+    "allowed": 2,
+    "total": 2,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB0/shelf-vase-right/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB0/shelf-vase-right/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar-fix1-shadow.png",
+      "recommended_default": true
+     },
+     {
+      "product": "vase-cj-relief-milk-jug-large",
+      "step": "o2-shelf-vase-right",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 8,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/shelf-vase-right/vase-cj-relief-milk-jug-large.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/shelf-vase-right/vase-cj-relief-milk-jug-large.png"
+     }
+    ]
+   },
+   "sill-vase": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "sill-vase-cj-cream-fluted-column-25",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB0/sill-vase/sill-vase-cj-cream-fluted-column-25-h1-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB0/sill-vase/sill-vase-cj-cream-fluted-column-25-h1-fix1-shadow.png",
+      "recommended_default": true
+     },
+     {
+      "product": "vase-cj-whitewashed-terracotta-amphora-28",
+      "step": "v-sill-2",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28-h1-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28-h1-fix1-shadow.png"
+     },
+     {
+      "product": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+      "step": "o3-sill-vase",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png"
+     }
+    ]
+   },
+   "curtains": {
+    "allowed": 2,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "curtains-aliexpress-natural-linen-curtains-84-784378",
+      "step": "d-curtains",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 9,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/curtains/curtains-aliexpress-natural-linen-curtains-84-784378.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/curtains/curtains-aliexpress-natural-linen-curtains-84-784378.png"
+     },
+     {
+      "product": "curtains-aliexpress-natural-linen-s-fold-613202",
+      "step": "o2-curtains",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 8,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png"
+     },
+     {
+      "product": "curtains-cj-japanese-linen-half-shade",
+      "step": "o3-curtains",
+      "default": false,
+      "allowed": false,
+      "verdict": "fail",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/curtains/curtains-cj-japanese-linen-half-shade.png"
+     }
+    ]
+   },
+   "cushions": {
+    "allowed": 2,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "cushions-aliexpress-farmhouse-floral-pillow-covers-166217",
+      "step": "d-cushions",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 8,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/cushions/cushions-aliexpress-farmhouse-floral-pillow-covers-166217.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/cushions/cushions-aliexpress-farmhouse-floral-pillow-covers-166217.png"
+     },
+     {
+      "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+      "step": "o2-cushions",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 9,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png"
+     },
+     {
+      "product": "cushions-cj-linen-look-ivory",
+      "step": "o3-cushions",
+      "default": false,
+      "allowed": false,
+      "verdict": "fail",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/cushions/cushions-cj-linen-look-ivory.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/cushions/cushions-cj-linen-look-ivory.png"
+     }
+    ]
+   },
+   "basket": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "basket-aliexpress-seagrass-belly-handles-l-32x27-827735",
+      "step": "d-basket",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 8,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/basket/basket-aliexpress-seagrass-belly-handles-l-32x27-827735.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/basket/basket-aliexpress-seagrass-belly-handles-l-32x27-827735.png"
+     }
+    ]
+   },
+   "planter": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": null,
+      "step": "p-planter",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 8,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/planter/fixed-planter.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/planter/fixed-planter.png"
+     }
+    ]
+   },
+   "floor-lamp": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": null,
+      "step": "p-floor-lamp",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 8,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/floor-lamp/fixed-floor-lamp.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/floor-lamp/fixed-floor-lamp.png"
+     }
+    ]
+   },
+   "candle-holders": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": false,
+    "options": [
+     {
+      "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+      "step": "o2-candle-holders",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+      "recommended_default": true
+     }
+    ]
+   },
+   "bedside-sconces": {
+    "allowed": 2,
+    "total": 2,
+    "default_allowed": false,
+    "options": [
+     {
+      "product": "bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696",
+      "step": "o2-bedside-sconces",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/bedside-sconces/bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/bedside-sconces/bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696.png",
+      "recommended_default": true
+     },
+     {
+      "product": "bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249",
+      "step": "o3-bedside-sconces",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/bedside-sconces/bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/bedside-sconces/bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249.png"
+     }
+    ]
+   },
+   "nightstand-vase": {
+    "allowed": 0,
+    "total": 1,
+    "default_allowed": false,
+    "options": [
+     {
+      "product": "nightstand-vase-cj-relief-milk-jug-large",
+      "step": "o2-nightstand-vase",
+      "default": false,
+      "allowed": false,
+      "verdict": "fail",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/nightstand-vase/nightstand-vase-cj-relief-milk-jug-large.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/nightstand-vase/nightstand-vase-cj-relief-milk-jug-large.png"
+     }
+    ]
+   },
+   "shelf-vase-left": {
+    "allowed": 0,
+    "total": 1,
+    "default_allowed": false,
+    "options": [
+     {
+      "product": "vase-cj-relief-milk-jug-large",
+      "step": "o2-shelf-vase-left",
+      "default": false,
+      "allowed": false,
+      "verdict": "fail",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/shelf-vase-left/vase-cj-relief-milk-jug-large.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/shelf-vase-left/vase-cj-relief-milk-jug-large.png"
+     }
+    ]
+   }
+  },
+  "modern-country-master MB1": {
+   "bedding": {
+    "allowed": 2,
+    "total": 2,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "bedding-cj-washed-linen-natural-set",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
+      "shadow": "assets/renders/master/modern-country/fb130-2026-12-20/shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+      "recommended_default": true
+     },
+     {
+      "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+      "step": "v-bedding-2",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png",
+      "shadow": "assets/renders/master/modern-country/fb130-2026-12-20/shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png"
+     }
+    ]
+   },
+   "pillowcases": {
+    "allowed": 2,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "pillowcases-cj-linen-pair-coconut-button",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+      "shadow": "assets/renders/master/modern-country/fb130-2026-12-20/shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+      "recommended_default": true
+     },
+     {
+      "product": "pillowcases-cj-washed-linen-double-ruffle-48x74",
+      "step": "v-pillowcases-2",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/pillowcases/pillowcases-cj-washed-linen-double-ruffle-48x74.png",
+      "shadow": "assets/renders/master/modern-country/fb130-2026-12-20/shadows/MB1/pillowcases/pillowcases-cj-washed-linen-double-ruffle-48x74.png"
+     },
+     {
+      "product": "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+      "step": "o3-pillowcases",
+      "default": false,
+      "allowed": false,
+      "verdict": "fail",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png"
+     }
+    ]
+   },
+   "throw": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "throw-cj-cotton-waffle-ruffle-khaki-150x200",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB1/throw/throw-cj-cotton-waffle-ruffle-khaki-150x200-r3-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB1/throw/throw-cj-cotton-waffle-ruffle-khaki-150x200-r3-fix1-shadow.png",
+      "recommended_default": true
+     },
+     {
+      "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+      "step": "o2-throw",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 10,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2.png"
+     },
+     {
+      "product": "bedspread-cj-muslin-blanket-beige-150x200",
+      "step": "o3-throw",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200.png"
+     }
+    ]
+   },
+   "bench-throw": {
+    "allowed": 4,
+    "total": 4,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "bench-throw-cj-waffle-blanket-200x230-beige",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-beige-h1.png",
+      "shadow": "assets/renders/master/modern-country/fb130-2026-12-20/shadows/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-beige.png",
+      "recommended_default": true
+     },
+     {
+      "product": "bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353",
+      "step": "o2-bench-throw",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 8,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353.png"
+     },
+     {
+      "product": "bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353",
+      "step": "o3-bench-throw",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png"
+     },
+     {
+      "product": "bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353",
+      "step": null,
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 10,
+      "source": "docs/qa/fb148-2026-12-25.json (wheel color)",
+      "layer": "assets/renders/wheel-color-2026-12-29/modern-country-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353--wc-matcha-green-v2.png",
+      "shadow": null
+     }
+    ]
+   },
+   "nightstand-tray": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB1/nightstand-tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB1/nightstand-tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge-fix1-shadow.png",
+      "recommended_default": true
+     }
+    ]
+   },
+   "trinket-dish": {
+    "allowed": 2,
+    "total": 2,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "trinket-dish-cj-cream-petal-dish-9",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9-h1.png",
+      "shadow": "assets/renders/master/modern-country/fb130-2026-12-20/shadows/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png",
+      "recommended_default": true
+     },
+     {
+      "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+      "step": "v-smalls",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-fix1-shadow.png"
+     }
+    ]
+   },
+   "shelf-vase-right": {
+    "allowed": 2,
+    "total": 2,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB1/shelf-vase-right/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar-fix2.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB1/shelf-vase-right/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar-fix2-shadow.png",
+      "recommended_default": true
+     },
+     {
+      "product": "vase-cj-relief-milk-jug-large",
+      "step": "o2-shelf-vase-right",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 10,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/shelf-vase-right/vase-cj-relief-milk-jug-large.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/shelf-vase-right/vase-cj-relief-milk-jug-large.png"
+     }
+    ]
+   },
+   "sill-vase": {
+    "allowed": 2,
+    "total": 2,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "sill-vase-cj-cream-fluted-column-25",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB1/sill-vase/sill-vase-cj-cream-fluted-column-25-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB1/sill-vase/sill-vase-cj-cream-fluted-column-25-fix1-shadow.png",
+      "recommended_default": true
+     },
+     {
+      "product": "vase-cj-whitewashed-terracotta-amphora-28",
+      "step": "v-sill-2",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB1/sill-vase/vase-cj-whitewashed-terracotta-amphora-28-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/modern-country-master-MB1/sill-vase/vase-cj-whitewashed-terracotta-amphora-28-fix1-shadow.png"
+     }
+    ]
+   },
+   "curtains": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "curtains-aliexpress-natural-linen-curtains-84-784378",
+      "step": "d-curtains",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 10,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/curtains/curtains-aliexpress-natural-linen-curtains-84-784378--v2.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/curtains/curtains-aliexpress-natural-linen-curtains-84-784378--v2.png"
+     },
+     {
+      "product": "curtains-aliexpress-natural-linen-s-fold-613202",
+      "step": "o2-curtains",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 8,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/curtains/curtains-aliexpress-natural-linen-s-fold-613202.png"
+     },
+     {
+      "product": "curtains-cj-japanese-linen-half-shade",
+      "step": "o3-curtains",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/curtains/curtains-cj-japanese-linen-half-shade.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/curtains/curtains-cj-japanese-linen-half-shade.png"
+     }
+    ]
+   },
+   "cushions": {
+    "allowed": 2,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "cushions-aliexpress-farmhouse-floral-pillow-covers-166217",
+      "step": "d-cushions",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 8,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/cushions/cushions-aliexpress-farmhouse-floral-pillow-covers-166217.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/cushions/cushions-aliexpress-farmhouse-floral-pillow-covers-166217.png"
+     },
+     {
+      "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+      "step": "o2-cushions",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 9,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png"
+     },
+     {
+      "product": "cushions-cj-linen-look-ivory",
+      "step": "o3-cushions",
+      "default": false,
+      "allowed": false,
+      "verdict": "fail",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/cushions/cushions-cj-linen-look-ivory.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/cushions/cushions-cj-linen-look-ivory.png"
+     }
+    ]
+   },
+   "basket": {
+    "allowed": 2,
+    "total": 2,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "basket-aliexpress-seagrass-belly-handles-l-32x27-827735",
+      "step": "d-basket",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 8,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/basket/basket-aliexpress-seagrass-belly-handles-l-32x27-827735.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/basket/basket-aliexpress-seagrass-belly-handles-l-32x27-827735.png"
+     },
+     {
+      "product": "basket-cj-jute-rope-cylinder",
+      "step": "o2-basket",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 8,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/basket/basket-cj-jute-rope-cylinder.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/basket/basket-cj-jute-rope-cylinder.png"
+     }
+    ]
+   },
+   "candle-holders": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": false,
+    "options": [
+     {
+      "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+      "step": "o2-candle-holders",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+      "recommended_default": true
+     }
+    ]
+   },
+   "nightstand-vase": {
+    "allowed": 0,
+    "total": 1,
+    "default_allowed": false,
+    "options": [
+     {
+      "product": "nightstand-vase-cj-relief-milk-jug-large",
+      "step": "o2-nightstand-vase",
+      "default": false,
+      "allowed": false,
+      "verdict": "fail",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/nightstand-vase/nightstand-vase-cj-relief-milk-jug-large.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/nightstand-vase/nightstand-vase-cj-relief-milk-jug-large.png"
+     }
+    ]
+   },
+   "shelf-vase-left": {
+    "allowed": 0,
+    "total": 1,
+    "default_allowed": false,
+    "options": [
+     {
+      "product": "vase-cj-relief-milk-jug-large",
+      "step": "o2-shelf-vase-left",
+      "default": false,
+      "allowed": false,
+      "verdict": "fail",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/shelf-vase-left/vase-cj-relief-milk-jug-large.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/shelf-vase-left/vase-cj-relief-milk-jug-large.png"
+     }
+    ]
+   }
+  },
+  "nordic-master MB0": {
+   "curtains": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502-m45b.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+     },
+     {
+      "product": "curtains-cj-japanese-linen-half-shade",
+      "step": "v-curtains-2",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/curtains/curtains-cj-japanese-linen-half-shade.png"
+     },
+     {
+      "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
+      "step": "v-curtains-3",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-h1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png"
+     }
+    ]
+   },
+   "bedding": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "bedding-cj-washed-linen-natural-set",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1-m45.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png"
+     },
+     {
+      "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+      "step": "v-bedding-3",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6-h1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6.png"
+     },
+     {
+      "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+      "step": "v-bedding-4",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8-h1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png"
+     }
+    ]
+   },
+   "pillowcases": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9-h1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png"
+     },
+     {
+      "product": "pillowcases-cj-linen-pair-coconut-button",
+      "step": "v-pillowcases-2r",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8-h1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png"
+     },
+     {
+      "product": "pillowcases-cj-washed-linen-envelope-pair-48x74-half-white",
+      "step": "o3-pillowcases",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png"
+     }
+    ]
+   },
+   "cushions": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB0/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-r7-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB0/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-r7-fix1-shadow.png"
+     },
+     {
+      "product": "cushions-cj-linen-look-charcoal",
+      "step": "o2-cushions",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 5,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/cushions/cushions-cj-linen-look-charcoal.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/cushions/cushions-cj-linen-look-charcoal.png"
+     },
+     {
+      "product": "cushions-cj-boucle-teddy",
+      "step": "o3-cushions",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/cushions/cushions-cj-boucle-teddy.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/cushions/cushions-cj-boucle-teddy.png"
+     }
+    ]
+   },
+   "throw": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "throw-cj-waffle-blanket-200x230-beige",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1-m45.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png"
+     },
+     {
+      "product": "throw-cj-cotton-linen-light-gray-200x230",
+      "step": "v-throw-2",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5-h1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png"
+     },
+     {
+      "product": "throw-cj-waffle-blanket-200x230-light-grey",
+      "step": "v-throw-5",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5-b1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png"
+     }
+    ]
+   },
+   "bedside-sconces": {
+    "allowed": 2,
+    "total": 2,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim-r4.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim-r4.png"
+     },
+     {
+      "product": "bedside-sconces-cj-linen-wave-flush",
+      "step": "o2-bedside-sconces",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 5,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/bedside-sconces/bedside-sconces-cj-linen-wave-flush.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/bedside-sconces/bedside-sconces-cj-linen-wave-flush.png"
+     }
+    ]
+   },
+   "nightstand-vase": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "vase-cj-white-plum-hand-thrown",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9-h1-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9-h1-fix1-shadow.png"
+     },
+     {
+      "product": "vase-cj-black-matte-stoneware-jar-30",
+      "step": "v-jar-r",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB0/nightstand-vase/vase-cj-black-matte-stoneware-jar-30-r9-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB0/nightstand-vase/vase-cj-black-matte-stoneware-jar-30-r9-fix1-shadow.png"
+     },
+     {
+      "product": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862",
+      "step": "o3-nightstand-vase",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png"
+     }
+    ]
+   },
+   "trinket-dish": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "trinket-dish-cj-organic-ceramic-tray-black",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10-h1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png"
+     },
+     {
+      "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+      "step": "v-trinket-3r",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png"
+     },
+     {
+      "product": "trinket-dish-cj-travertine-rough-edge-10x10",
+      "step": "o3-trinket-dish",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png"
+     }
+    ]
+   },
+   "candle-holders": {
+    "allowed": 2,
+    "total": 2,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "candle-holders-cj-travertine-pedestal",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB0/candle-holders/candle-holders-cj-travertine-pedestal-r9-fix2.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB0/candle-holders/candle-holders-cj-travertine-pedestal-r9-fix2-shadow.png"
+     },
+     {
+      "product": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair",
+      "step": "o2-candle-holders",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 6,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/candle-holders/candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/candle-holders/candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair.png"
+     }
+    ]
+   },
+   "floor-lamp": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+      "step": "d-floor-lamp",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 6,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png"
+     }
+    ]
+   },
+   "magazine-holder": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "magazine-holder-cj-felt-log-basket",
+      "step": "d-magazine-holder",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 5,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket.png"
+     }
+    ]
+   },
+   "planter": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "planter-cj-seagrass-belly",
+      "step": "d-planter",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 6,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/planter/planter-cj-seagrass-belly.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/planter/planter-cj-seagrass-belly.png"
+     }
+    ]
+   }
+  },
+  "nordic-master MB1": {
+   "rug": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "rug-placeholder-nordic-mb1-oat-flat-weave",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4-h1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4.png"
+     }
+    ]
+   },
+   "curtains": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+     },
+     {
+      "product": "curtains-cj-japanese-linen-half-shade",
+      "step": "v-curtains-2",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/curtains/curtains-cj-japanese-linen-half-shade.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/curtains/curtains-cj-japanese-linen-half-shade.png"
+     },
+     {
+      "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
+      "step": "v-curtains-3",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-h1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png"
+     }
+    ]
+   },
+   "bedding": {
+    "allowed": 2,
+    "total": 2,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "bedding-cj-washed-linen-natural-set",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1-b1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/bedding/bedding-cj-washed-linen-natural-set-b1.png"
+     },
+     {
+      "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+      "step": "v-bedding-3",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png"
+     }
+    ]
+   },
+   "pillowcases": {
+    "allowed": 2,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png"
+     },
+     {
+      "product": "pillowcases-cj-linen-pair-coconut-button",
+      "step": "v-pillowcases-2r",
+      "default": false,
+      "allowed": false,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+      "withdraw_recommended": true,
+      "main_file_allowed": true,
+      "why": "בשכבה צרובים שוליים ירוקים של כרית ברירת המחדל: עם כרית 3 מסגרת ירוקה ב-×1, ועם כרית 2 רסיסים מימין ב-×2"
+     },
+     {
+      "product": "pillowcases-cj-washed-linen-envelope-pair-48x74-half-white",
+      "step": "o3-pillowcases",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png"
+     }
+    ]
+   },
+   "cushions": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png"
+     },
+     {
+      "product": "cushions-cj-linen-look-charcoal",
+      "step": "o2-cushions",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 5,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/cushions/cushions-cj-linen-look-charcoal.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/cushions/cushions-cj-linen-look-charcoal.png"
+     },
+     {
+      "product": "cushions-cj-boucle-teddy",
+      "step": "o3-cushions",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/cushions/cushions-cj-boucle-teddy.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/cushions/cushions-cj-boucle-teddy.png"
+     }
+    ]
+   },
+   "throw": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "throw-cj-waffle-blanket-200x230-beige",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3-h1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png"
+     },
+     {
+      "product": "throw-cj-cotton-linen-light-gray-200x230",
+      "step": "v-throw-2",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3-h1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3.png"
+     },
+     {
+      "product": "throw-cj-waffle-blanket-200x230-light-grey",
+      "step": "v-throw-5",
+      "default": false,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3-h1.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3.png"
+     }
+    ]
+   },
+   "bedside-sconces": {
+    "allowed": 2,
+    "total": 2,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim.png"
+     },
+     {
+      "product": "bedside-sconces-cj-linen-wave-flush",
+      "step": "o2-bedside-sconces",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 5,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/bedside-sconces/bedside-sconces-cj-linen-wave-flush.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/bedside-sconces/bedside-sconces-cj-linen-wave-flush.png"
+     }
+    ]
+   },
+   "nightstand-vase": {
+    "allowed": 1,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "vase-cj-white-plum-hand-thrown",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/nightstand-vase/vase-cj-white-plum-hand-thrown-r3-fix2.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/nightstand-vase/vase-cj-white-plum-hand-thrown-r3-fix2-shadow.png"
+     },
+     {
+      "product": "vase-cj-black-matte-stoneware-jar-30",
+      "step": "o2-nightstand-vase",
+      "default": false,
+      "allowed": false,
+      "verdict": "pass-with-note",
+      "round": 5,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/nightstand-vase/vase-cj-black-matte-stoneware-jar-30.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/nightstand-vase/vase-cj-black-matte-stoneware-jar-30.png",
+      "withdraw_recommended": true,
+      "main_file_allowed": true,
+      "why": "בשכבה חור בצורת צלוחית ברירת המחדל: נראית כמו קערת זכוכית על האגרטל עם כל צלוחית, ב-×2"
+     },
+     {
+      "product": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862",
+      "step": "o3-nightstand-vase",
+      "default": false,
+      "allowed": false,
+      "verdict": "fail",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png"
+     }
+    ]
+   },
+   "trinket-dish": {
+    "allowed": 3,
+    "total": 3,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "trinket-dish-cj-organic-ceramic-tray-black",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "earlier QA (publishable)",
+      "round": null,
+      "source": "previous manifest",
+      "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+      "shadow": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png"
+     },
+     {
+      "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+      "step": "v-smalls-r",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10-fix1.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10-fix1-shadow.png"
+     },
+     {
+      "product": "trinket-dish-cj-travertine-rough-edge-10x10",
+      "step": "o3-trinket-dish",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png"
+     }
+    ]
+   },
+   "candle-holders": {
+    "allowed": 2,
+    "total": 2,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "candle-holders-cj-travertine-pedestal",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/candle-holders/candle-holders-cj-travertine-pedestal-r4-fix2.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/candle-holders/candle-holders-cj-travertine-pedestal-r4-fix2-shadow.png"
+     },
+     {
+      "product": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair",
+      "step": "o2-candle-holders",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 6,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/candle-holders/candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/candle-holders/candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair.png"
+     }
+    ]
+   },
+   "floor-lamp": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+      "step": null,
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 2,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r9-fix2.png",
+      "shadow": "assets/renders/fb148-2026-12-25/fixes/nordic-master-MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r9-fix2-shadow.png"
+     }
+    ]
+   },
+   "planter": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "planter-cj-seagrass-belly",
+      "step": "d-planter",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 7,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/planter/planter-cj-seagrass-belly.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/planter/planter-cj-seagrass-belly.png"
+     }
+    ]
+   },
+   "magazine-holder": {
+    "allowed": 1,
+    "total": 1,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "magazine-holder-cj-felt-log-basket",
+      "step": "d-magazine-holder",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 5,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/magazine-holder/magazine-holder-cj-felt-log-basket.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/magazine-holder/magazine-holder-cj-felt-log-basket.png"
+     }
+    ]
+   },
+   "bench-throw": {
+    "allowed": 4,
+    "total": 4,
+    "default_allowed": true,
+    "options": [
+     {
+      "product": "sofa-cover-cj-cotton-muslin-fringe",
+      "step": "d-bench-throw",
+      "default": true,
+      "allowed": true,
+      "verdict": "pass",
+      "round": 6,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/bench-throw/sofa-cover-cj-cotton-muslin-fringe.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/bench-throw/sofa-cover-cj-cotton-muslin-fringe.png"
+     },
+     {
+      "product": "bench-throw-aliexpress-muslin-6-layer-light-gray-130x150-556353",
+      "step": "o2-bench-throw",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 6,
+      "source": "docs/qa/fb148-2026-12-25.json",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-light-gray-130x150-556353.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-light-gray-130x150-556353.png"
+     },
+     {
+      "product": "bench-throw-cj-waffle-blanket-200x230-light-grey",
+      "step": "o3-bench-throw",
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 13,
+      "source": "round 13",
+      "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-light-grey.png",
+      "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-light-grey.png"
+     },
+     {
+      "product": "bench-throw-aliexpress-muslin-6-layer-light-gray-130x150-556353",
+      "step": null,
+      "default": false,
+      "allowed": true,
+      "verdict": "pass-with-note",
+      "round": 10,
+      "source": "docs/qa/fb148-2026-12-25.json (wheel color)",
+      "layer": "assets/renders/wheel-color-2026-12-29/nordic-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-light-gray-130x150-556353--wc-beige-v2.png",
+      "shadow": null
+     }
+    ]
+   }
+  }
+ },
+ "info": [
+  "RND2 נמדד כאן על כל 27 השורות ויצא 0.",
+  "ב-MB1 הכפרי אין שורה של מנורות קיר, גם לא ברשימת החסרים של המניפסט.",
+  "ציפה 3 לא צוירה בכפרי ובנורדי MB1, כמו שדווח.",
+  "כבר היה קיים: רסיס בהיר בין אגרטל ברירת המחדל לצלוחית בנורדי MB1, ב-×2.",
+  "final_wheels משלב גם שכבות מהמניפסטים הקודמים שאושרו ב-QA ישן ואין להן שורה בקובץ הראשי; הן מסומנות \"previous manifest\" ולא נבדקו שוב כאן."
+ ],
+ "note": "not merged into docs/qa/fb148-2026-12-25.json. final_wheels = allowed rows of the main file + earlier publishable layers + round 13; three live options are set allowed=false there with main_file_allowed=true (see withdraw_recommended)",
+ "method": "composited from the manifests with the fixed layers of the main file; each row at x1 and x2 beside the SKU photo and with options 2 and 3 of overlapping neighbours; RND2 measured here",
+ "rows": [
+  {
+   "room": "modern-country-master",
+   "frame": "MB0",
+   "slot": "candle-holders",
+   "role": "option",
+   "option": null,
+   "sku": "12000060196401772",
+   "card_id": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o2-candle-holders",
+   "no_default": true,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass-with-note",
+   "reason": "זוג, תואם; שוליים בהירים דקים מתחת לצלוחיות, ב-×2. נקי מול השידה והקנקן",
+   "fix": "code",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB0",
+   "slot": "bedside-sconces",
+   "role": "option",
+   "option": null,
+   "sku": "12000039359854045",
+   "card_id": "bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/bedside-sconces/bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/bedside-sconces/bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696.png",
+   "light": "assets/renders/fb148-2026-12-25/modern-country-master/light/MB0/bedside-sconces/bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696.png",
+   "scope": "new-layer",
+   "step": "o2-bedside-sconces",
+   "no_default": true,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass",
+   "reason": "זוג, תואם: תוף קרמיקה מצולע ופליז, הפתח מואר. שתיהן פונות לאותו כיוון",
+   "fix": "none",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB0",
+   "slot": "bedside-sconces",
+   "role": "option",
+   "option": null,
+   "sku": "12000037061852292",
+   "card_id": "bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/bedside-sconces/bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/bedside-sconces/bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249.png",
+   "light": "assets/renders/fb148-2026-12-25/modern-country-master/light/MB0/bedside-sconces/bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249.png",
+   "scope": "new-layer",
+   "step": "o3-bedside-sconces",
+   "no_default": true,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass-with-note",
+   "reason": "תואם; כדור עגול, ובספק פחוס מעט; שרשרת המשיכה לא מצוירת, ואין זוהר על הקיר",
+   "fix": "none",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB0",
+   "slot": "nightstand-vase",
+   "role": "option",
+   "option": null,
+   "sku": "CJJT276753701AZ",
+   "card_id": "nightstand-vase-cj-relief-milk-jug-large",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/nightstand-vase/nightstand-vase-cj-relief-milk-jug-large.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/nightstand-vase/nightstand-vase-cj-relief-milk-jug-large.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o2-nightstand-vase",
+   "no_default": true,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "fail",
+   "reason": "צורה אחרת מהקנקן הנמכר ומהקנקן שכבר מאושר למדף הימני, באותו מק\"ט: גוף עגול ורחב, ידית לולאה פשוטה ובלי העלה בצוואר; בספק גבוה וצר יותר, עם ידית מעוטרת. כששני הקנקנים על המדף רואים שני מוצרים שונים, ב-×1. צריך צילום אחד לכל העמדות. אין מידה בכרטיס",
+   "fix": "re-edit",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": false
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB0",
+   "slot": "shelf-vase-left",
+   "role": "option",
+   "option": null,
+   "sku": "CJJT276753701AZ",
+   "card_id": "vase-cj-relief-milk-jug-large",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/shelf-vase-left/vase-cj-relief-milk-jug-large.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/shelf-vase-left/vase-cj-relief-milk-jug-large.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o2-shelf-vase-left",
+   "no_default": true,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "fail",
+   "reason": "צורה אחרת מהקנקן הנמכר ומהקנקן שכבר מאושר למדף הימני, באותו מק\"ט: גוף עגול ורחב, ידית לולאה פשוטה ובלי העלה בצוואר; בספק גבוה וצר יותר, עם ידית מעוטרת. כששני הקנקנים על המדף רואים שני מוצרים שונים, ב-×1. צריך צילום אחד לכל העמדות. אין מידה בכרטיס",
+   "fix": "re-edit",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": false
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB0",
+   "slot": "sill-vase",
+   "role": "option",
+   "option": null,
+   "sku": "12000058464365845",
+   "card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-sill-vase",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass",
+   "reason": "תואם, נקי מול שלושת הווילונות",
+   "fix": "none",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB0",
+   "slot": "cushions",
+   "role": "option",
+   "option": {
+    "color": "Plaid Green"
+   },
+   "sku": "CJZT242978820TG",
+   "card_id": "cushions-cj-linen-look-ivory",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/cushions/cushions-cj-linen-look-ivory.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/cushions/cushions-cj-linen-look-ivory.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-cushions",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "fail",
+   "reason": "הירוקים כהים כמעט פי שניים מהספק (L ‏32 מול 61), והבד חלק ומודפס במקום אריג גס; נראה ב-×1",
+   "fix": "code",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": false
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB0",
+   "slot": "pillowcases",
+   "role": "option",
+   "option": {
+    "color": "pea green"
+   },
+   "sku": "12000048653852326",
+   "card_id": "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-pillowcases",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass-with-note",
+   "reason": "הגוון תואם ל-pea green; שוליים גליים במקום שבו היו הכפתורים, ב-×2",
+   "fix": "code",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB0",
+   "slot": "curtains",
+   "role": "option",
+   "option": null,
+   "sku": "CJYD218713946TG",
+   "card_id": "curtains-cj-japanese-linen-half-shade",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-curtains",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "fail",
+   "reason": "כמעט לבן; המק\"ט הוא פשתן חום-בז' חם (L ‏73 מול 58, b ‏10 מול 16). כמעט אי אפשר להבדיל מאפשרות 2, והגוון שונה גם מ-MB1",
+   "fix": "code",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": false
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB0",
+   "slot": "throw",
+   "role": "option",
+   "option": null,
+   "sku": "CJCS2355084",
+   "card_id": "bedspread-cj-muslin-blanket-beige-150x200",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-throw",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass-with-note",
+   "reason": "תואם, המוסלין והגוון נכונים; קו כחלחל דק בצד התחתון של הקפל, ב-×2",
+   "fix": "code",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB1",
+   "slot": "candle-holders",
+   "role": "option",
+   "option": null,
+   "sku": "12000060196401772",
+   "card_id": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o2-candle-holders",
+   "no_default": true,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass",
+   "reason": "זוג, תואם. בדיקת הקצה נכשלה בגלל צל המגע, ובעין הוא קיים ונקי ב-×2",
+   "fix": "none",
+   "edge_gate_ok": false,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB1",
+   "slot": "nightstand-vase",
+   "role": "option",
+   "option": null,
+   "sku": "CJJT276753701AZ",
+   "card_id": "nightstand-vase-cj-relief-milk-jug-large",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/nightstand-vase/nightstand-vase-cj-relief-milk-jug-large.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/nightstand-vase/nightstand-vase-cj-relief-milk-jug-large.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o2-nightstand-vase",
+   "no_default": true,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "fail",
+   "reason": "צורה אחרת מהקנקן הנמכר ומהקנקן שכבר מאושר למדף הימני, באותו מק\"ט: גוף עגול ורחב, ידית לולאה פשוטה ובלי העלה בצוואר; בספק גבוה וצר יותר, עם ידית מעוטרת. כששני הקנקנים על המדף רואים שני מוצרים שונים, ב-×1. צריך צילום אחד לכל העמדות. אין מידה בכרטיס",
+   "fix": "re-edit",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": false
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB1",
+   "slot": "shelf-vase-left",
+   "role": "option",
+   "option": null,
+   "sku": "CJJT276753701AZ",
+   "card_id": "vase-cj-relief-milk-jug-large",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/shelf-vase-left/vase-cj-relief-milk-jug-large.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/shelf-vase-left/vase-cj-relief-milk-jug-large.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o2-shelf-vase-left",
+   "no_default": true,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "fail",
+   "reason": "צורה אחרת מהקנקן הנמכר ומהקנקן שכבר מאושר למדף הימני, באותו מק\"ט: גוף עגול ורחב, ידית לולאה פשוטה ובלי העלה בצוואר; בספק גבוה וצר יותר, עם ידית מעוטרת. כששני הקנקנים על המדף רואים שני מוצרים שונים, ב-×1. צריך צילום אחד לכל העמדות. אין מידה בכרטיס",
+   "fix": "re-edit",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": false
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB1",
+   "slot": "cushions",
+   "role": "option",
+   "option": {
+    "color": "Plaid Green"
+   },
+   "sku": "CJZT242978820TG",
+   "card_id": "cushions-cj-linen-look-ivory",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/cushions/cushions-cj-linen-look-ivory.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/cushions/cushions-cj-linen-look-ivory.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-cushions",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "fail",
+   "reason": "הירוקים כהים כמעט פי שניים מהספק (L ‏32 מול 61), והבד חלק ומודפס במקום אריג גס; נראה ב-×1, כמו ב-MB0",
+   "fix": "code",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": false
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB1",
+   "slot": "pillowcases",
+   "role": "option",
+   "option": {
+    "color": "pea green"
+   },
+   "sku": "12000048653852326",
+   "card_id": "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-pillowcases",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "fail",
+   "reason": "הצביעה גלשה: קו ירוק קצר עומד על ראש המיטה מעל הציפית השמאלית, ומשולש ירוק וחור לבן משמאל לה, נראה ב-×2",
+   "fix": "code",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": false
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB1",
+   "slot": "curtains",
+   "role": "option",
+   "option": null,
+   "sku": "CJYD218713946TG",
+   "card_id": "curtains-cj-japanese-linen-half-shade",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/curtains/curtains-cj-japanese-linen-half-shade.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/curtains/curtains-cj-japanese-linen-half-shade.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-curtains",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass-with-note",
+   "reason": "נקי, ושונה מאפשרות 2; אפור מהפשתן החם של הספק, וחוטי הסלאב לבנים במקום חומים",
+   "fix": "code",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB1",
+   "slot": "throw",
+   "role": "option",
+   "option": null,
+   "sku": "CJCS2355084",
+   "card_id": "bedspread-cj-muslin-blanket-beige-150x200",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-throw",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass",
+   "reason": "תואם, נקי. הקפלים שונים מ-MB0",
+   "fix": "none",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "modern-country-master",
+   "frame": "MB1",
+   "slot": "bench-throw",
+   "role": "option",
+   "option": null,
+   "sku": "12000058941431804",
+   "card_id": "bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/bench-throw/bench-throw-aliexpress-muslin-6-layer-beige-130x150-556353.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-bench-throw",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass-with-note",
+   "reason": "הגוון והמידה מתאימים; קו ירוק דק מאפשרות 2 בשוליים התחתונים, ב-×2",
+   "fix": "code",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "nordic-master",
+   "frame": "MB0",
+   "slot": "nightstand-vase",
+   "role": "option",
+   "option": null,
+   "sku": "12000045681158503",
+   "card_id": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-nightstand-vase",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass-with-note",
+   "reason": "הצורה תואמת; בהיר וצהוב מהברונזה של הספק (L ‏67 מול 53). נקי עם שלוש הצלוחיות",
+   "fix": "code",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "nordic-master",
+   "frame": "MB0",
+   "slot": "trinket-dish",
+   "role": "option",
+   "option": null,
+   "sku": "CJYD227511501AZ",
+   "card_id": "trinket-dish-cj-travertine-rough-edge-10x10",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-trinket-dish",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass-with-note",
+   "reason": "המידה נכונה; צהוב מהספק, והשוליים כמו שיניים סדירות במקום שבר טבעי, ב-×2",
+   "fix": "code",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "nordic-master",
+   "frame": "MB0",
+   "slot": "cushions",
+   "role": "option",
+   "option": null,
+   "sku": "CJZT228600103CX",
+   "card_id": "cushions-cj-boucle-teddy",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/cushions/cushions-cj-boucle-teddy.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/cushions/cushions-cj-boucle-teddy.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-cushions",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass",
+   "reason": "בוקלה לבנה, תואם. עומדת זקוף, מתאים ל-50x50. נקי עם שלושת סוגי הציפיות",
+   "fix": "none",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "nordic-master",
+   "frame": "MB0",
+   "slot": "pillowcases",
+   "role": "option",
+   "option": null,
+   "sku": "CJYD223749804DW",
+   "card_id": "pillowcases-cj-washed-linen-envelope-pair-48x74-half-white",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-pillowcases",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass",
+   "reason": "חצי לבן, תואם; נקי עם שלוש הכריות",
+   "fix": "none",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "nordic-master",
+   "frame": "MB1",
+   "slot": "nightstand-vase",
+   "role": "option",
+   "option": null,
+   "sku": "12000045681158503",
+   "card_id": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-nightstand-vase",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "fail",
+   "reason": "האגרטל תואם, אבל עם צלוחית ברירת המחדל נראים קו מקווקו כהה והאגרטל דרך הצלוחית, ב-×2. הפגם בשכבת הצלוחית, שנחתכה לפי אגרטל ברירת המחדל; עם צלוחיות 2 ו-3 נקי",
+   "fix": "code",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": false
+  },
+  {
+   "room": "nordic-master",
+   "frame": "MB1",
+   "slot": "trinket-dish",
+   "role": "option",
+   "option": null,
+   "sku": "CJYD227511501AZ",
+   "card_id": "trinket-dish-cj-travertine-rough-edge-10x10",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-trinket-dish",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass-with-note",
+   "reason": "כמו ב-MB0: צהוב, ושוליים כמו שיניים. נקי עם אגרטל ברירת המחדל ועם אגרטל 3",
+   "fix": "code",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "nordic-master",
+   "frame": "MB1",
+   "slot": "cushions",
+   "role": "option",
+   "option": null,
+   "sku": "CJZT228600103CX",
+   "card_id": "cushions-cj-boucle-teddy",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/cushions/cushions-cj-boucle-teddy.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/cushions/cushions-cj-boucle-teddy.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-cushions",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass",
+   "reason": "תואם; נקי עם ציפיות ברירת המחדל ו-3",
+   "fix": "none",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "nordic-master",
+   "frame": "MB1",
+   "slot": "pillowcases",
+   "role": "option",
+   "option": null,
+   "sku": "CJYD223749804DW",
+   "card_id": "pillowcases-cj-washed-linen-envelope-pair-48x74-half-white",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-pillowcases",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass",
+   "reason": "חצי לבן, תואם",
+   "fix": "none",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  },
+  {
+   "room": "nordic-master",
+   "frame": "MB1",
+   "slot": "bench-throw",
+   "role": "option",
+   "option": null,
+   "sku": "CJCS275531428BY",
+   "card_id": "bench-throw-cj-waffle-blanket-200x230-light-grey",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-light-grey.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-light-grey.png",
+   "light": null,
+   "scope": "new-layer",
+   "step": "o3-bench-throw",
+   "no_default": false,
+   "key": "FOR-QA-FB150-21",
+   "verdict": "pass-with-note",
+   "reason": "הוופל והאפור תואמים; כהה מעט מתמונת Light Gray (L ‏39 מול 45)",
+   "fix": "none",
+   "edge_gate_ok": true,
+   "rnd2_outside_px": 0,
+   "round": 13,
+   "on_site_allowed": true
+  }
+ ]
+}
