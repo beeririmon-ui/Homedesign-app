@@ -77,29 +77,29 @@
    "run_list_id": "RL-boho-kitchen-D2-d-tableware-set",
    "step": "d-tableware-set",
    "sku": "CJYD212618711KP",
-   "layer": "layers/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23.png",
-   "shadow": "shadows/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23.png",
+   "layer": "layers/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23--v2.png",
+   "shadow": "shadows/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.944,
-     "rough": 0.843,
+     "soft": 0.73,
+     "rough": 0.852,
      "ok": true
     },
     "shadow": {
      "cut": 0,
-     "torn": 0,
+     "torn": 4,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 7163,
-   "alpha_255_px": 6042,
-   "shadow_px": 2492,
+   "alpha_px": 3921,
+   "alpha_255_px": 3328,
+   "shadow_px": 5838,
    "bbox_px": [
-    1164,
-    396,
-    1277,
+    1175,
+    426,
+    1279,
     477
    ],
    "registration": {
@@ -124,7 +124,20 @@
    "z": 20,
    "shadow_z": 19,
    "default": true,
-   "needs_paid_edit": "perspective: stands on a shelf above the horizon and shows plates and bowls from above; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
+   "needs_paid_edit": "perspective: stands on a shelf above the horizon and shows plates and bowls from above; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too",
+   "fix": {
+    "round": "FB157 perspective, 2026-12-29",
+    "by": "scripts/render/fb150_w21_shelf.py",
+    "how": {
+     "kind": "T2",
+     "method": "3D body at card size through the camera of the frame (FB157)"
+    },
+    "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+    "previous": {
+     "layer": "layers/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23.png",
+     "shadow": "shadows/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23.png"
+    }
+   }
   },
   {
    "slot": "herb-pots",
@@ -134,30 +147,30 @@
    "run_list_id": "RL-boho-kitchen-D2-d-herb-pots",
    "step": "d-herb-pots",
    "sku": "CJYL220079603CX",
-   "layer": "layers/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png",
-   "shadow": "shadows/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png",
+   "layer": "layers/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair--v2.png",
+   "shadow": "shadows/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.946,
-     "rough": 0.659,
+     "soft": 0.571,
+     "rough": 0.704,
      "ok": true
     },
     "shadow": {
-     "cut": 2,
-     "torn": 8,
+     "cut": 0,
+     "torn": 0,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 5344,
-   "alpha_255_px": 4169,
-   "shadow_px": 2418,
+   "alpha_px": 4580,
+   "alpha_255_px": 3912,
+   "shadow_px": 6928,
    "bbox_px": [
-    1499,
-    424,
-    1606,
-    477
+    1500,
+    430,
+    1608,
+    476
    ],
    "registration": {
     "method": "sift-affine",
@@ -181,7 +194,54 @@
    "z": 30,
    "shadow_z": 29,
    "default": true,
-   "needs_paid_edit": "perspective: on the shelf above the horizon, the openings show; the only take is the source of the layer"
+   "needs_paid_edit": "perspective: on the shelf above the horizon, the openings show; the only take is the source of the layer",
+   "fix": {
+    "round": "FB157 perspective, 2026-12-29",
+    "by": "scripts/render/fb150_w21_place.py",
+    "how": {
+     "n": "boho-kitchen-D2",
+     "step": "d-herb-pots",
+     "mat": "fern-pots",
+     "mode": "stand",
+     "at": [
+      [
+       1525,
+       480
+      ],
+      [
+       1583,
+       480
+      ]
+     ],
+     "w": 51,
+     "dL": -3,
+     "side": 3,
+     "hor": 663,
+     "edge": [
+      1107,
+      476.5,
+      1612,
+      476.5
+     ],
+     "wall": [
+      8,
+      4,
+      7,
+      0.32
+     ],
+     "clip": [
+      1107,
+      0,
+      1620,
+      476
+     ]
+    },
+    "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+    "previous": {
+     "layer": "layers/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png",
+     "shadow": "shadows/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png"
+    }
+   }
   },
   {
    "slot": "mug-set",
@@ -191,29 +251,29 @@
    "run_list_id": "RL-boho-kitchen-D2-d-mug-set",
    "step": "d-mug-set",
    "sku": "CJHS114636401AZ",
-   "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
-   "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
+   "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v3.png",
+   "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v3.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.85,
-     "rough": 0.955,
+     "soft": 0.769,
+     "rough": 0.926,
      "ok": true
     },
     "shadow": {
      "cut": 0,
-     "torn": 0,
+     "torn": 8,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 6051,
-   "alpha_255_px": 3992,
-   "shadow_px": 9794,
+   "alpha_px": 5750,
+   "alpha_255_px": 4269,
+   "shadow_px": 9164,
    "bbox_px": [
-    1306,
-    431,
-    1464,
+    1301,
+    437,
+    1475,
     477
    ],
    "registration": {
@@ -239,12 +299,16 @@
    "shadow_z": 39,
    "default": true,
    "fix": {
-    "round": "QA round 12",
-    "by": "scripts/render/fb150_fix12.py",
-    "what": "cut again from the return: whole rims and handles, the wall shows through the handles; one soft shade on the wall instead of the lines",
+    "round": "FB157 perspective, 2026-12-29",
+    "by": "scripts/render/fb150_w21_shelf.py",
+    "how": {
+     "kind": "M1",
+     "method": "3D body at card size through the camera of the frame (FB157)"
+    },
+    "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
     "previous": {
-     "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
-     "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png"
+     "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
+     "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png"
     }
    },
    "needs_paid_edit": "perspective: stands on a shelf above the horizon and the openings show; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
@@ -633,12 +697,12 @@
    "run_list_id": "RL-boho-kitchen-D2-d-bowl",
    "step": "d-bowl",
    "sku": "CJCJ112665701AZ",
-   "layer": "layers/D2/bowl/bowl-cj-speckled-stoneware-rattan-handle-bowl-19.png",
-   "shadow": "shadows/D2/bowl/bowl-cj-speckled-stoneware-rattan-handle-bowl-19.png",
+   "layer": "layers/D2/bowl/bowl-cj-speckled-stoneware-rattan-handle-bowl-19--v2.png",
+   "shadow": "shadows/D2/bowl/bowl-cj-speckled-stoneware-rattan-handle-bowl-19--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.987,
-     "rough": 0.662,
+     "soft": 0.858,
+     "rough": 0.837,
      "ok": true
     },
     "shadow": {
@@ -649,13 +713,13 @@
     },
     "ok": true
    },
-   "alpha_px": 4242,
-   "alpha_255_px": 3084,
-   "shadow_px": 1355,
+   "alpha_px": 2925,
+   "alpha_255_px": 1937,
+   "shadow_px": 2562,
    "bbox_px": [
-    1400,
-    716,
-    1508,
+    1398,
+    723,
+    1506,
     761
    ],
    "registration": {
@@ -680,7 +744,27 @@
    "z": 110,
    "shadow_z": 109,
    "default": true,
-   "needs_paid_edit": "perspective: the inside shows; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
+   "needs_paid_edit": "perspective: the inside shows; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too",
+   "fix": {
+    "round": "FB157 perspective, 2026-12-29",
+    "by": "scripts/render/fb150_w21_solids.py",
+    "how": {
+     "kind": "handle19",
+     "at": [
+      [
+       1452,
+       759,
+       455
+      ]
+     ],
+     "method": "3D body at card size through the camera of the frame (FB157)"
+    },
+    "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+    "previous": {
+     "layer": "layers/D2/bowl/bowl-cj-speckled-stoneware-rattan-handle-bowl-19.png",
+     "shadow": "shadows/D2/bowl/bowl-cj-speckled-stoneware-rattan-handle-bowl-19.png"
+    }
+   }
   },
   {
    "slot": "tea-towel",
@@ -818,29 +902,29 @@
     "run_list_id": "RL-boho-kitchen-D2-d-tableware-set",
     "step": "d-tableware-set",
     "sku": "CJYD212618711KP",
-    "layer": "layers/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23.png",
-    "shadow": "shadows/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23.png",
+    "layer": "layers/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23--v2.png",
+    "shadow": "shadows/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.944,
-      "rough": 0.843,
+      "soft": 0.73,
+      "rough": 0.852,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 0,
+      "torn": 4,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 7163,
-    "alpha_255_px": 6042,
-    "shadow_px": 2492,
+    "alpha_px": 3921,
+    "alpha_255_px": 3328,
+    "shadow_px": 5838,
     "bbox_px": [
-     1164,
-     396,
-     1277,
+     1175,
+     426,
+     1279,
      477
     ],
     "registration": {
@@ -865,7 +949,20 @@
     "z": 20,
     "shadow_z": 19,
     "default": true,
-    "needs_paid_edit": "perspective: stands on a shelf above the horizon and shows plates and bowls from above; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
+    "needs_paid_edit": "perspective: stands on a shelf above the horizon and shows plates and bowls from above; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too",
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_shelf.py",
+     "how": {
+      "kind": "T2",
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23.png",
+      "shadow": "shadows/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23.png"
+     }
+    }
    },
    {
     "slot": "tableware-set",
@@ -875,29 +972,29 @@
     "run_list_id": "RL-boho-kitchen-D2-o2-tableware-set",
     "step": "o2-tableware-set",
     "sku": "12000057617920292",
-    "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png",
-    "shadow": "shadows/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png",
+    "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525--v2.png",
+    "shadow": "shadows/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.634,
-      "rough": 0.707,
+      "soft": 0.727,
+      "rough": 0.882,
       "ok": true
      },
      "shadow": {
-      "cut": 164,
+      "cut": 0,
       "torn": 0,
-      "note": true,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 8441,
-    "alpha_255_px": null,
-    "shadow_px": 12320,
+    "alpha_px": 4157,
+    "alpha_255_px": 3497,
+    "shadow_px": 6045,
     "bbox_px": [
-     1157,
-     386,
-     1286,
+     1167,
+     426,
+     1287,
      477
     ],
     "registration": {
@@ -923,7 +1020,20 @@
      "changed_outside": 0
     },
     "default": false,
-    "needs_paid_edit": "perspective: stands on a shelf above the horizon and shows plates and bowls from above; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
+    "needs_paid_edit": "perspective: stands on a shelf above the horizon and shows plates and bowls from above; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too",
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_shelf.py",
+     "how": {
+      "kind": "T1",
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png",
+      "shadow": "shadows/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png"
+     }
+    }
    },
    {
     "slot": "tableware-set",
@@ -933,28 +1043,28 @@
     "run_list_id": "RL-boho-kitchen-D2-o3-tableware-set",
     "step": "o3-tableware-set",
     "sku": "CJYD264652003CX",
-    "layer": "layers/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13.png",
-    "shadow": "shadows/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13.png",
+    "layer": "layers/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13--v2.png",
+    "shadow": "shadows/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.645,
-      "rough": 0.872,
+      "soft": 0.765,
+      "rough": 0.825,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 0,
+      "torn": 10,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 3906,
-    "alpha_255_px": null,
-    "shadow_px": 7306,
+    "alpha_px": 2973,
+    "alpha_255_px": 2274,
+    "shadow_px": 5480,
     "bbox_px": [
-     1153,
-     438,
+     1158,
+     449,
      1293,
      477
     ],
@@ -981,7 +1091,20 @@
      "changed_outside": 0
     },
     "default": false,
-    "needs_paid_edit": "perspective: stands on a shelf above the horizon and shows plates and bowls from above; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
+    "needs_paid_edit": "perspective: stands on a shelf above the horizon and shows plates and bowls from above; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too",
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_shelf.py",
+     "how": {
+      "kind": "T3",
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13.png",
+      "shadow": "shadows/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13.png"
+     }
+    }
    }
   ],
   "herb-pots": [
@@ -993,30 +1116,30 @@
     "run_list_id": "RL-boho-kitchen-D2-d-herb-pots",
     "step": "d-herb-pots",
     "sku": "CJYL220079603CX",
-    "layer": "layers/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png",
-    "shadow": "shadows/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png",
+    "layer": "layers/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair--v2.png",
+    "shadow": "shadows/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.946,
-      "rough": 0.659,
+      "soft": 0.571,
+      "rough": 0.704,
       "ok": true
      },
      "shadow": {
-      "cut": 2,
-      "torn": 8,
+      "cut": 0,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 5344,
-    "alpha_255_px": 4169,
-    "shadow_px": 2418,
+    "alpha_px": 4580,
+    "alpha_255_px": 3912,
+    "shadow_px": 6928,
     "bbox_px": [
-     1499,
-     424,
-     1606,
-     477
+     1500,
+     430,
+     1608,
+     476
     ],
     "registration": {
      "method": "sift-affine",
@@ -1040,7 +1163,54 @@
     "z": 30,
     "shadow_z": 29,
     "default": true,
-    "needs_paid_edit": "perspective: on the shelf above the horizon, the openings show; the only take is the source of the layer"
+    "needs_paid_edit": "perspective: on the shelf above the horizon, the openings show; the only take is the source of the layer",
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_place.py",
+     "how": {
+      "n": "boho-kitchen-D2",
+      "step": "d-herb-pots",
+      "mat": "fern-pots",
+      "mode": "stand",
+      "at": [
+       [
+        1525,
+        480
+       ],
+       [
+        1583,
+        480
+       ]
+      ],
+      "w": 51,
+      "dL": -3,
+      "side": 3,
+      "hor": 663,
+      "edge": [
+       1107,
+       476.5,
+       1612,
+       476.5
+      ],
+      "wall": [
+       8,
+       4,
+       7,
+       0.32
+      ],
+      "clip": [
+       1107,
+       0,
+       1620,
+       476
+      ]
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png",
+      "shadow": "shadows/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png"
+     }
+    }
    }
   ],
   "mug-set": [
@@ -1052,29 +1222,29 @@
     "run_list_id": "RL-boho-kitchen-D2-d-mug-set",
     "step": "d-mug-set",
     "sku": "CJHS114636401AZ",
-    "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
-    "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
+    "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v3.png",
+    "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v3.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.85,
-      "rough": 0.955,
+      "soft": 0.769,
+      "rough": 0.926,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 0,
+      "torn": 8,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 6051,
-    "alpha_255_px": 3992,
-    "shadow_px": 9794,
+    "alpha_px": 5750,
+    "alpha_255_px": 4269,
+    "shadow_px": 9164,
     "bbox_px": [
-     1306,
-     431,
-     1464,
+     1301,
+     437,
+     1475,
      477
     ],
     "registration": {
@@ -1100,12 +1270,16 @@
     "shadow_z": 39,
     "default": true,
     "fix": {
-     "round": "QA round 12",
-     "by": "scripts/render/fb150_fix12.py",
-     "what": "cut again from the return: whole rims and handles, the wall shows through the handles; one soft shade on the wall instead of the lines",
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_shelf.py",
+     "how": {
+      "kind": "M1",
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
      "previous": {
-      "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
-      "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png"
+      "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
+      "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png"
      }
     },
     "needs_paid_edit": "perspective: stands on a shelf above the horizon and the openings show; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
@@ -1120,29 +1294,29 @@
     "run_list_id": "RL-boho-kitchen-D2-o2-mug-set",
     "step": "o2-mug-set",
     "sku": "CJJT143244902BY",
-    "layer": "layers/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3.png",
-    "shadow": "shadows/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3.png",
+    "layer": "layers/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v2.png",
+    "shadow": "shadows/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.74,
-      "rough": 0.98,
+      "soft": 0.788,
+      "rough": 0.89,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 0,
+      "torn": 6,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 5187,
-    "alpha_255_px": null,
-    "shadow_px": 10313,
+    "alpha_px": 5639,
+    "alpha_255_px": 4212,
+    "shadow_px": 8762,
     "bbox_px": [
-     1309,
-     435,
-     1477,
+     1301,
+     437,
+     1472,
      477
     ],
     "registration": {
@@ -1168,7 +1342,20 @@
      "changed_outside": 0
     },
     "default": false,
-    "needs_paid_edit": "perspective: stands on a shelf above the horizon and the openings show; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
+    "needs_paid_edit": "perspective: stands on a shelf above the horizon and the openings show; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too",
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_shelf.py",
+     "how": {
+      "kind": "M2w",
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3.png",
+      "shadow": "shadows/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3.png"
+     }
+    }
    },
    {
     "slot": "mug-set",
@@ -1178,30 +1365,30 @@
     "run_list_id": "RL-boho-kitchen-D2-o3-mug-set",
     "step": "o3-mug-set",
     "sku": "CJYD244130201AZ",
-    "layer": "layers/D2/mug-set/mug-set-cj-reactive-caramel-stoneware-mug-250-set3.png",
-    "shadow": "shadows/D2/mug-set/mug-set-cj-reactive-caramel-stoneware-mug-250-set3.png",
+    "layer": "layers/D2/mug-set/mug-set-cj-reactive-caramel-stoneware-mug-250-set3--v2.png",
+    "shadow": "shadows/D2/mug-set/mug-set-cj-reactive-caramel-stoneware-mug-250-set3--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.673,
-      "rough": 1.318,
+      "soft": 0.755,
+      "rough": 1.17,
       "ok": false
      },
      "shadow": {
       "cut": 0,
-      "torn": 0,
+      "torn": 4,
       "note": false,
       "ok": true
      },
      "ok": false
     },
-    "alpha_px": 5064,
-    "alpha_255_px": null,
-    "shadow_px": 10118,
+    "alpha_px": 5226,
+    "alpha_255_px": 3741,
+    "shadow_px": 8635,
     "bbox_px": [
-     1307,
-     435,
-     1479,
-     478
+     1302,
+     437,
+     1475,
+     477
     ],
     "registration": {
      "method": "sift-affine",
@@ -1226,7 +1413,20 @@
      "changed_outside": 0
     },
     "default": false,
-    "needs_paid_edit": "perspective: stands on a shelf above the horizon and the openings show; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
+    "needs_paid_edit": "perspective: stands on a shelf above the horizon and the openings show; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too",
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_shelf.py",
+     "how": {
+      "kind": "M4",
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/mug-set/mug-set-cj-reactive-caramel-stoneware-mug-250-set3.png",
+      "shadow": "shadows/D2/mug-set/mug-set-cj-reactive-caramel-stoneware-mug-250-set3.png"
+     }
+    }
    }
   ],
   "kitchen-sconce": [
@@ -1430,30 +1630,30 @@
     "run_list_id": "RL-boho-kitchen-D2-o2-cutting-boards",
     "step": "o2-cutting-boards",
     "sku": "12000057658628466",
-    "layer": "layers/D2/cutting-boards/cutting-boards-aliexpress-acacia-wood-mini-cutting-130696.png",
-    "shadow": "shadows/D2/cutting-boards/cutting-boards-aliexpress-acacia-wood-mini-cutting-130696.png",
+    "layer": "layers/D2/cutting-boards/cutting-boards-aliexpress-acacia-wood-mini-cutting-130696--v2.png",
+    "shadow": "shadows/D2/cutting-boards/cutting-boards-aliexpress-acacia-wood-mini-cutting-130696--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.659,
-      "rough": 1.077,
+      "soft": 0.843,
+      "rough": 0.944,
       "ok": true
      },
      "shadow": {
-      "cut": 30,
-      "torn": 0,
-      "note": true,
+      "cut": 0,
+      "torn": 3,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 7105,
-    "alpha_255_px": null,
-    "shadow_px": 11737,
+    "alpha_px": 8678,
+    "alpha_255_px": 7458,
+    "shadow_px": 12369,
     "bbox_px": [
-     531,
-     653,
-     619,
-     758
+     528,
+     652,
+     626,
+     756
     ],
     "registration": {
      "method": "sift-affine",
@@ -1477,7 +1677,28 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_solids.py",
+     "how": {
+      "kind": "boards3",
+      "at": [
+       [
+        572,
+        756,
+        455,
+        0
+       ]
+      ],
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/cutting-boards/cutting-boards-aliexpress-acacia-wood-mini-cutting-130696.png",
+      "shadow": "shadows/D2/cutting-boards/cutting-boards-aliexpress-acacia-wood-mini-cutting-130696.png"
+     }
+    }
    },
    {
     "slot": "cutting-boards",
@@ -1972,12 +2193,12 @@
     "run_list_id": "RL-boho-kitchen-D2-d-bowl",
     "step": "d-bowl",
     "sku": "CJCJ112665701AZ",
-    "layer": "layers/D2/bowl/bowl-cj-speckled-stoneware-rattan-handle-bowl-19.png",
-    "shadow": "shadows/D2/bowl/bowl-cj-speckled-stoneware-rattan-handle-bowl-19.png",
+    "layer": "layers/D2/bowl/bowl-cj-speckled-stoneware-rattan-handle-bowl-19--v2.png",
+    "shadow": "shadows/D2/bowl/bowl-cj-speckled-stoneware-rattan-handle-bowl-19--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.987,
-      "rough": 0.662,
+      "soft": 0.858,
+      "rough": 0.837,
       "ok": true
      },
      "shadow": {
@@ -1988,13 +2209,13 @@
      },
      "ok": true
     },
-    "alpha_px": 4242,
-    "alpha_255_px": 3084,
-    "shadow_px": 1355,
+    "alpha_px": 2925,
+    "alpha_255_px": 1937,
+    "shadow_px": 2562,
     "bbox_px": [
-     1400,
-     716,
-     1508,
+     1398,
+     723,
+     1506,
      761
     ],
     "registration": {
@@ -2019,7 +2240,27 @@
     "z": 110,
     "shadow_z": 109,
     "default": true,
-    "needs_paid_edit": "perspective: the inside shows; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
+    "needs_paid_edit": "perspective: the inside shows; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too",
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_solids.py",
+     "how": {
+      "kind": "handle19",
+      "at": [
+       [
+        1452,
+        759,
+        455
+       ]
+      ],
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/bowl/bowl-cj-speckled-stoneware-rattan-handle-bowl-19.png",
+      "shadow": "shadows/D2/bowl/bowl-cj-speckled-stoneware-rattan-handle-bowl-19.png"
+     }
+    }
    },
    {
     "slot": "bowl",
@@ -2029,30 +2270,30 @@
     "run_list_id": "RL-boho-kitchen-D2-o2-bowl",
     "step": "o2-bowl",
     "sku": "CJCF111583103CX",
-    "layer": "layers/D2/bowl/bowl-cj-vietnam-rattan-fruit-plate-25.png",
-    "shadow": "shadows/D2/bowl/bowl-cj-vietnam-rattan-fruit-plate-25.png",
+    "layer": "layers/D2/bowl/bowl-cj-vietnam-rattan-fruit-plate-25--v2.png",
+    "shadow": "shadows/D2/bowl/bowl-cj-vietnam-rattan-fruit-plate-25--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.639,
-      "rough": 0.533,
+      "soft": 0.895,
+      "rough": 0.46,
       "ok": true
      },
      "shadow": {
-      "cut": 10,
+      "cut": 0,
       "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 6328,
-    "alpha_255_px": null,
-    "shadow_px": 9295,
+    "alpha_px": 3437,
+    "alpha_255_px": 2555,
+    "shadow_px": 3121,
     "bbox_px": [
      1395,
-     695,
+     730,
      1509,
-     762
+     761
     ],
     "registration": {
      "method": "sift-affine",
@@ -2077,7 +2318,27 @@
      "changed_outside": 0
     },
     "default": false,
-    "needs_paid_edit": "perspective: the inside shows; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
+    "needs_paid_edit": "perspective: the inside shows; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too",
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_solids.py",
+     "how": {
+      "kind": "rattan25",
+      "at": [
+       [
+        1452,
+        759,
+        455
+       ]
+      ],
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/bowl/bowl-cj-vietnam-rattan-fruit-plate-25.png",
+      "shadow": "shadows/D2/bowl/bowl-cj-vietnam-rattan-fruit-plate-25.png"
+     }
+    }
    },
    {
     "slot": "bowl",
@@ -2087,12 +2348,12 @@
     "run_list_id": "RL-boho-kitchen-D2-o3-bowl",
     "step": "o3-bowl",
     "sku": "12000057617920298",
-    "layer": "layers/D2/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23.png",
-    "shadow": "shadows/D2/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23.png",
+    "layer": "layers/D2/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--v2.png",
+    "shadow": "shadows/D2/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.64,
-      "rough": 0.566,
+      "soft": 0.845,
+      "rough": 0.523,
       "ok": true
      },
      "shadow": {
@@ -2103,14 +2364,14 @@
      },
      "ok": true
     },
-    "alpha_px": 4515,
-    "alpha_255_px": null,
-    "shadow_px": 7138,
+    "alpha_px": 3084,
+    "alpha_255_px": 2439,
+    "shadow_px": 2755,
     "bbox_px": [
      1400,
-     707,
+     723,
      1504,
-     762
+     760
     ],
     "registration": {
      "method": "sift-affine",
@@ -2135,7 +2396,27 @@
      "changed_outside": 0
     },
     "default": false,
-    "needs_paid_edit": "perspective: the inside shows; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too"
+    "needs_paid_edit": "perspective: the inside shows; no take in raw/ helps: every room edit of this slot (all options, both takes) is drawn from above too",
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_solids.py",
+     "how": {
+      "kind": "kiln23",
+      "at": [
+       [
+        1452,
+        759,
+        455
+       ]
+      ],
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23.png",
+      "shadow": "shadows/D2/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23.png"
+     }
+    }
    }
   ],
   "tea-towel": [

@@ -77,12 +77,12 @@
    "run_list_id": "RL-mediterranean-kitchen-D2-d-tableware-set",
    "step": "d-tableware-set",
    "sku": "12000057617920292",
-   "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525--v2.png",
-   "shadow": "shadows/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png",
+   "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525--v3.png",
+   "shadow": "shadows/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.734,
+     "soft": 0.717,
+     "rough": 0.888,
      "ok": true
     },
     "shadow": {
@@ -93,14 +93,14 @@
     },
     "ok": true
    },
-   "alpha_px": 6269,
-   "alpha_255_px": 4846,
-   "shadow_px": 3483,
+   "alpha_px": 3820,
+   "alpha_255_px": 3226,
+   "shadow_px": 5687,
    "bbox_px": [
-    1175,
-    483,
+    1178,
+    499,
     1295,
-    548
+    547
    ],
    "registration": {
     "method": "sift-affine",
@@ -125,11 +125,16 @@
    "shadow_z": 19,
    "default": true,
    "fix": {
-    "round": "QA round 11",
-    "by": "scripts/render/fb150_fix11.py",
-    "what": "recoloured to the warm cream glaze of the SKU photo (Lab 83, 2.5, 10) with the thin gold rim; the form is the same",
+    "round": "FB157 perspective, 2026-12-29",
+    "by": "scripts/render/fb150_w21_shelf.py",
+    "how": {
+     "kind": "T1",
+     "method": "3D body at card size through the camera of the frame (FB157)"
+    },
+    "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
     "previous": {
-     "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png"
+     "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525--v2.png",
+     "shadow": "shadows/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png"
     }
    }
   },
@@ -143,12 +148,12 @@
    "run_list_id": "RL-mediterranean-kitchen-D2-d-herb-pots",
    "step": "d-herb-pots",
    "sku": "CJYL220079603CX",
-   "layer": "layers/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png",
-   "shadow": "shadows/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png",
+   "layer": "layers/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair--v2.png",
+   "shadow": "shadows/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.999,
-     "rough": 0.791,
+     "soft": 0.681,
+     "rough": 0.648,
      "ok": true
     },
     "shadow": {
@@ -159,14 +164,14 @@
     },
     "ok": true
    },
-   "alpha_px": 7089,
-   "alpha_255_px": 5628,
-   "shadow_px": 4045,
+   "alpha_px": 5286,
+   "alpha_255_px": 4499,
+   "shadow_px": 8492,
    "bbox_px": [
-    1498,
-    493,
-    1628,
-    550
+    1502,
+    498,
+    1623,
+    549
    ],
    "registration": {
     "method": "sift-affine",
@@ -189,7 +194,54 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-herb-pots.json",
    "z": 30,
    "shadow_z": 29,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "FB157 perspective, 2026-12-29",
+    "by": "scripts/render/fb150_w21_place.py",
+    "how": {
+     "n": "mediterranean-kitchen-D2",
+     "step": "d-herb-pots",
+     "mat": "fern-pots",
+     "mode": "stand",
+     "at": [
+      [
+       1528,
+       551
+      ],
+      [
+       1597,
+       551
+      ]
+     ],
+     "w": 54,
+     "dL": 2,
+     "side": 4,
+     "hor": 756,
+     "edge": [
+      1152,
+      547,
+      1640,
+      550
+     ],
+     "wall": [
+      -10,
+      4,
+      7,
+      0.32
+     ],
+     "clip": [
+      1152,
+      0,
+      1645,
+      548
+     ]
+    },
+    "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+    "previous": {
+     "layer": "layers/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png",
+     "shadow": "shadows/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png"
+    }
+   }
   },
   {
    "slot": "mug-set",
@@ -199,30 +251,30 @@
    "run_list_id": "RL-mediterranean-kitchen-D2-d-mug-set",
    "step": "d-mug-set",
    "sku": "CJHS114636401AZ",
-   "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
-   "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
+   "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
+   "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.949,
+     "soft": 0.778,
+     "rough": 0.953,
      "ok": true
     },
     "shadow": {
      "cut": 0,
-     "torn": 12,
+     "torn": 5,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 6789,
-   "alpha_255_px": 4708,
-   "shadow_px": 4322,
+   "alpha_px": 5285,
+   "alpha_255_px": 3876,
+   "shadow_px": 8428,
    "bbox_px": [
-    1336,
-    502,
-    1490,
-    549
+    1313,
+    510,
+    1478,
+    548
    ],
    "registration": {
     "method": "sift-affine",
@@ -245,7 +297,20 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-mug-set-t2.json",
    "z": 40,
    "shadow_z": 39,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "FB157 perspective, 2026-12-29",
+    "by": "scripts/render/fb150_w21_shelf.py",
+    "how": {
+     "kind": "M1",
+     "method": "3D body at card size through the camera of the frame (FB157)"
+    },
+    "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+    "previous": {
+     "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
+     "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png"
+    }
+   }
   },
   {
    "slot": "kitchen-sconce",
@@ -314,12 +379,12 @@
    "run_list_id": "RL-mediterranean-kitchen-D2-d-paper-towel-holder",
    "step": "d-paper-towel-holder",
    "sku": "12000060575834324",
-   "layer": "layers/D2/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand.png",
-   "shadow": "shadows/D2/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand.png",
+   "layer": "layers/D2/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand--v2.png",
+   "shadow": "shadows/D2/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.695,
+     "soft": 0.955,
+     "rough": 0.606,
      "ok": true
     },
     "shadow": {
@@ -330,14 +395,14 @@
     },
     "ok": true
    },
-   "alpha_px": 3905,
-   "alpha_255_px": 2378,
-   "shadow_px": 5149,
+   "alpha_px": 2901,
+   "alpha_255_px": 1469,
+   "shadow_px": 8823,
    "bbox_px": [
-    1483,
-    709,
+    1482,
+    704,
     1540,
-    849
+    843
    ],
    "registration": {
     "method": "sift-affine",
@@ -360,7 +425,28 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-paper-towel-holder.json",
    "z": 60,
    "shadow_z": 59,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "FB157 perspective, 2026-12-29",
+    "by": "scripts/render/fb150_w21_solids.py",
+    "how": {
+     "kind": "towel-oak",
+     "at": [
+      [
+       1511,
+       842,
+       443,
+       0
+      ]
+     ],
+     "method": "3D body at card size through the camera of the frame (FB157)"
+    },
+    "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+    "previous": {
+     "layer": "layers/D2/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand.png",
+     "shadow": "shadows/D2/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand.png"
+    }
+   }
   },
   {
    "slot": "condiment-set",
@@ -484,12 +570,12 @@
    "run_list_id": "RL-mediterranean-kitchen-D2-d-bowl",
    "step": "d-bowl",
    "sku": "CJYD2389779",
-   "layer": "layers/D2/bowl/bowl-cj-glutinous-white-belly-bowl-21.png",
-   "shadow": "shadows/D2/bowl/bowl-cj-glutinous-white-belly-bowl-21.png",
+   "layer": "layers/D2/bowl/bowl-cj-glutinous-white-belly-bowl-21--v2.png",
+   "shadow": "shadows/D2/bowl/bowl-cj-glutinous-white-belly-bowl-21--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 0.953,
-     "rough": 0.671,
+     "soft": 0.823,
+     "rough": 0.653,
      "ok": true
     },
     "shadow": {
@@ -500,14 +586,14 @@
     },
     "ok": true
    },
-   "alpha_px": 3504,
-   "alpha_255_px": 2700,
-   "shadow_px": 2082,
+   "alpha_px": 2310,
+   "alpha_255_px": 1807,
+   "shadow_px": 2301,
    "bbox_px": [
     1339,
-    803,
+    813,
     1433,
-    846
+    844
    ],
    "registration": {
     "method": "sift-affine",
@@ -530,7 +616,27 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-bowl.json",
    "z": 90,
    "shadow_z": 89,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "FB157 perspective, 2026-12-29",
+    "by": "scripts/render/fb150_w21_solids.py",
+    "how": {
+     "kind": "belly",
+     "at": [
+      [
+       1386,
+       843,
+       443
+      ]
+     ],
+     "method": "3D body at card size through the camera of the frame (FB157)"
+    },
+    "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+    "previous": {
+     "layer": "layers/D2/bowl/bowl-cj-glutinous-white-belly-bowl-21.png",
+     "shadow": "shadows/D2/bowl/bowl-cj-glutinous-white-belly-bowl-21.png"
+    }
+   }
   },
   {
    "slot": "tea-towel",
@@ -860,12 +966,12 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-d-tableware-set",
     "step": "d-tableware-set",
     "sku": "12000057617920292",
-    "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525--v2.png",
-    "shadow": "shadows/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png",
+    "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525--v3.png",
+    "shadow": "shadows/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.734,
+      "soft": 0.717,
+      "rough": 0.888,
       "ok": true
      },
      "shadow": {
@@ -876,14 +982,14 @@
      },
      "ok": true
     },
-    "alpha_px": 6269,
-    "alpha_255_px": 4846,
-    "shadow_px": 3483,
+    "alpha_px": 3820,
+    "alpha_255_px": 3226,
+    "shadow_px": 5687,
     "bbox_px": [
-     1175,
-     483,
+     1178,
+     499,
      1295,
-     548
+     547
     ],
     "registration": {
      "method": "sift-affine",
@@ -908,11 +1014,16 @@
     "shadow_z": 19,
     "default": true,
     "fix": {
-     "round": "QA round 11",
-     "by": "scripts/render/fb150_fix11.py",
-     "what": "recoloured to the warm cream glaze of the SKU photo (Lab 83, 2.5, 10) with the thin gold rim; the form is the same",
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_shelf.py",
+     "how": {
+      "kind": "T1",
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
      "previous": {
-      "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png"
+      "layer": "layers/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525--v2.png",
+      "shadow": "shadows/D2/tableware-set/tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525.png"
      }
     }
    },
@@ -924,30 +1035,30 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-o2-tableware-set",
     "step": "o2-tableware-set",
     "sku": "CJYD212618711KP",
-    "layer": "layers/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23-v3.png",
-    "shadow": "shadows/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23-v3.png",
+    "layer": "layers/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23--v2.png",
+    "shadow": "shadows/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.642,
-      "rough": 0.786,
+      "soft": 0.719,
+      "rough": 0.885,
       "ok": true
      },
      "shadow": {
-      "cut": 37,
+      "cut": 0,
       "torn": 0,
-      "note": true,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 6364,
-    "alpha_255_px": 5720,
-    "shadow_px": 9406,
+    "alpha_px": 3634,
+    "alpha_255_px": 3060,
+    "shadow_px": 5489,
     "bbox_px": [
-     1182,
-     471,
-     1289,
-     549
+     1187,
+     498,
+     1287,
+     547
     ],
     "registration": {
      "method": "sift-affine",
@@ -973,12 +1084,16 @@
     },
     "default": false,
     "fix": {
-     "round": "QA round 11",
-     "by": "fb150_stillplace.py",
-     "what": "the six sold pieces, cream over golden brown swirl; our own studio still, checked against the SKU photo, set in code at the card size (no paid room edit)",
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_shelf.py",
+     "how": {
+      "kind": "T2",
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
      "previous": {
-      "layer": "layers/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23.png",
-      "shadow": "shadows/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23.png"
+      "layer": "layers/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23-v3.png",
+      "shadow": "shadows/D2/tableware-set/tableware-set-cj-swirl-coarse-pottery-set-23-v3.png"
      }
     }
    },
@@ -990,30 +1105,30 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-o3-tableware-set",
     "step": "o3-tableware-set",
     "sku": "CJYD264652003CX",
-    "layer": "layers/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13-v3.png",
-    "shadow": "shadows/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13-v3.png",
+    "layer": "layers/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13--v2.png",
+    "shadow": "shadows/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.643,
-      "rough": 0.927,
+      "soft": 0.76,
+      "rough": 0.829,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 0,
+      "torn": 7,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 3480,
-    "alpha_255_px": 2786,
-    "shadow_px": 6694,
+    "alpha_px": 2783,
+    "alpha_255_px": 2141,
+    "shadow_px": 5278,
     "bbox_px": [
-     1171,
-     512,
-     1303,
-     549
+     1170,
+     520,
+     1304,
+     547
     ],
     "registration": {
      "method": "sift-affine",
@@ -1039,12 +1154,16 @@
     },
     "default": false,
     "fix": {
-     "round": "QA round 11",
-     "by": "fb150_stillplace.py",
-     "what": "two shallow cone bowls, as sold; our own studio still, checked against the SKU photo, set in code at the card size (no paid room edit)",
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_shelf.py",
+     "how": {
+      "kind": "T3",
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
      "previous": {
-      "layer": "layers/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13.png",
-      "shadow": "shadows/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13.png"
+      "layer": "layers/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13-v3.png",
+      "shadow": "shadows/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13-v3.png"
      }
     }
    }
@@ -1060,12 +1179,12 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-d-herb-pots",
     "step": "d-herb-pots",
     "sku": "CJYL220079603CX",
-    "layer": "layers/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png",
-    "shadow": "shadows/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png",
+    "layer": "layers/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair--v2.png",
+    "shadow": "shadows/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.999,
-      "rough": 0.791,
+      "soft": 0.681,
+      "rough": 0.648,
       "ok": true
      },
      "shadow": {
@@ -1076,14 +1195,14 @@
      },
      "ok": true
     },
-    "alpha_px": 7089,
-    "alpha_255_px": 5628,
-    "shadow_px": 4045,
+    "alpha_px": 5286,
+    "alpha_255_px": 4499,
+    "shadow_px": 8492,
     "bbox_px": [
-     1498,
-     493,
-     1628,
-     550
+     1502,
+     498,
+     1623,
+     549
     ],
     "registration": {
      "method": "sift-affine",
@@ -1106,7 +1225,54 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-herb-pots.json",
     "z": 30,
     "shadow_z": 29,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_place.py",
+     "how": {
+      "n": "mediterranean-kitchen-D2",
+      "step": "d-herb-pots",
+      "mat": "fern-pots",
+      "mode": "stand",
+      "at": [
+       [
+        1528,
+        551
+       ],
+       [
+        1597,
+        551
+       ]
+      ],
+      "w": 54,
+      "dL": 2,
+      "side": 4,
+      "hor": 756,
+      "edge": [
+       1152,
+       547,
+       1640,
+       550
+      ],
+      "wall": [
+       -10,
+       4,
+       7,
+       0.32
+      ],
+      "clip": [
+       1152,
+       0,
+       1645,
+       548
+      ]
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png",
+      "shadow": "shadows/D2/herb-pots/herb-pots-cj-fern-print-terracotta-pot-11-pair.png"
+     }
+    }
    }
   ],
   "mug-set": [
@@ -1118,30 +1284,30 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-d-mug-set",
     "step": "d-mug-set",
     "sku": "CJHS114636401AZ",
-    "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
-    "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
+    "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
+    "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.949,
+      "soft": 0.778,
+      "rough": 0.953,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 12,
+      "torn": 5,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 6789,
-    "alpha_255_px": 4708,
-    "shadow_px": 4322,
+    "alpha_px": 5285,
+    "alpha_255_px": 3876,
+    "shadow_px": 8428,
     "bbox_px": [
-     1336,
-     502,
-     1490,
-     549
+     1313,
+     510,
+     1478,
+     548
     ],
     "registration": {
      "method": "sift-affine",
@@ -1164,7 +1330,20 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-mug-set-t2.json",
     "z": 40,
     "shadow_z": 39,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_shelf.py",
+     "how": {
+      "kind": "M1",
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
+      "shadow": "shadows/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png"
+     }
+    }
    },
    {
     "slot": "mug-set",
@@ -1176,30 +1355,30 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-o2-mug-set",
     "step": "o2-mug-set",
     "sku": "CJJT143244903CX",
-    "layer": "layers/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3-v3.png",
-    "shadow": "shadows/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3-v3.png",
+    "layer": "layers/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v2.png",
+    "shadow": "shadows/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.671,
-      "rough": 0.922,
+      "soft": 0.784,
+      "rough": 0.921,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 0,
+      "torn": 3,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 5721,
-    "alpha_255_px": 4299,
-    "shadow_px": 10648,
+    "alpha_px": 5167,
+    "alpha_255_px": 3818,
+    "shadow_px": 8058,
     "bbox_px": [
-     1320,
-     504,
-     1488,
-     550
+     1313,
+     510,
+     1474,
+     548
     ],
     "registration": {
      "method": "sift-affine",
@@ -1225,12 +1404,16 @@
     },
     "default": false,
     "fix": {
-     "round": "QA round 11",
-     "by": "fb150_stillplace.py",
-     "what": "three flared mugs with a square handle, army green; our own studio still, checked against the SKU photo, set in code at the card size (no paid room edit)",
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_shelf.py",
+     "how": {
+      "kind": "M2g",
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
      "previous": {
-      "layer": "layers/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3.png",
-      "shadow": "shadows/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3.png"
+      "layer": "layers/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3-v3.png",
+      "shadow": "shadows/D2/mug-set/mug-set-cj-speckled-stoneware-mug-raw-rim-set3-v3.png"
      }
     }
    },
@@ -1242,12 +1425,12 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-o3-mug-set",
     "step": "o3-mug-set",
     "sku": "12000050905930710",
-    "layer": "layers/D2/mug-set/mug-set-aliexpress-oat-matte-cup-acacia-saucer-573382-v3.png",
-    "shadow": "shadows/D2/mug-set/mug-set-aliexpress-oat-matte-cup-acacia-saucer-573382-v3.png",
+    "layer": "layers/D2/mug-set/mug-set-aliexpress-oat-matte-cup-acacia-saucer-573382--v2.png",
+    "shadow": "shadows/D2/mug-set/mug-set-aliexpress-oat-matte-cup-acacia-saucer-573382--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.654,
-      "rough": 0.978,
+      "soft": 0.73,
+      "rough": 0.959,
       "ok": true
      },
      "shadow": {
@@ -1258,14 +1441,14 @@
      },
      "ok": true
     },
-    "alpha_px": 5556,
-    "alpha_255_px": 4224,
-    "shadow_px": 10417,
+    "alpha_px": 5111,
+    "alpha_255_px": 3597,
+    "shadow_px": 8297,
     "bbox_px": [
-     1302,
-     509,
-     1480,
-     550
+     1301,
+     513,
+     1484,
+     548
     ],
     "registration": {
      "method": "sift-affine",
@@ -1291,12 +1474,16 @@
     },
     "default": false,
     "fix": {
-     "round": "QA round 11",
-     "by": "fb150_stillplace.py",
-     "what": "three cups with the big loop handle on acacia saucers; our own studio still, checked against the SKU photo, set in code at the card size (no paid room edit)",
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_shelf.py",
+     "how": {
+      "kind": "M3",
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
      "previous": {
-      "layer": "layers/D2/mug-set/mug-set-aliexpress-oat-matte-cup-acacia-saucer-573382.png",
-      "shadow": "shadows/D2/mug-set/mug-set-aliexpress-oat-matte-cup-acacia-saucer-573382.png"
+      "layer": "layers/D2/mug-set/mug-set-aliexpress-oat-matte-cup-acacia-saucer-573382-v3.png",
+      "shadow": "shadows/D2/mug-set/mug-set-aliexpress-oat-matte-cup-acacia-saucer-573382-v3.png"
      }
     }
    }
@@ -1487,12 +1674,12 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-d-paper-towel-holder",
     "step": "d-paper-towel-holder",
     "sku": "12000060575834324",
-    "layer": "layers/D2/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand.png",
-    "shadow": "shadows/D2/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand.png",
+    "layer": "layers/D2/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand--v2.png",
+    "shadow": "shadows/D2/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.695,
+      "soft": 0.955,
+      "rough": 0.606,
       "ok": true
      },
      "shadow": {
@@ -1503,14 +1690,14 @@
      },
      "ok": true
     },
-    "alpha_px": 3905,
-    "alpha_255_px": 2378,
-    "shadow_px": 5149,
+    "alpha_px": 2901,
+    "alpha_255_px": 1469,
+    "shadow_px": 8823,
     "bbox_px": [
-     1483,
-     709,
+     1482,
+     704,
      1540,
-     849
+     843
     ],
     "registration": {
      "method": "sift-affine",
@@ -1533,7 +1720,28 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-paper-towel-holder.json",
     "z": 60,
     "shadow_z": 59,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_solids.py",
+     "how": {
+      "kind": "towel-oak",
+      "at": [
+       [
+        1511,
+        842,
+        443,
+        0
+       ]
+      ],
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand.png",
+      "shadow": "shadows/D2/paper-towel-holder/paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand.png"
+     }
+    }
    },
    {
     "slot": "paper-towel-holder",
@@ -1543,12 +1751,12 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-o2-paper-towel-holder",
     "step": "o2-paper-towel-holder",
     "sku": "12000059408071988",
-    "layer": "layers/D2/paper-towel-holder/paper-towel-holder-aliexpress-slotted-wood-round-base-31-v3.png",
-    "shadow": "shadows/D2/paper-towel-holder/paper-towel-holder-aliexpress-slotted-wood-round-base-31-v3.png",
+    "layer": "layers/D2/paper-towel-holder/paper-towel-holder-aliexpress-slotted-wood-round-base-31--v2.png",
+    "shadow": "shadows/D2/paper-towel-holder/paper-towel-holder-aliexpress-slotted-wood-round-base-31--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.716,
-      "rough": 0.669,
+      "soft": 0.955,
+      "rough": 0.606,
       "ok": true
      },
      "shadow": {
@@ -1559,14 +1767,14 @@
      },
      "ok": true
     },
-    "alpha_px": 3906,
-    "alpha_255_px": 2736,
-    "shadow_px": 7647,
+    "alpha_px": 2901,
+    "alpha_255_px": 1469,
+    "shadow_px": 8823,
     "bbox_px": [
-     1483,
-     706,
-     1545,
-     850
+     1482,
+     704,
+     1540,
+     843
     ],
     "registration": {
      "method": "sift-affine",
@@ -1592,12 +1800,24 @@
     },
     "default": false,
     "fix": {
-     "round": "QA round 11",
-     "by": "fb150_stillplace.py",
-     "what": "a slim slotted post, red brown (style-2); our own studio still, checked against the SKU photo, set in code at the card size (no paid room edit)",
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_solids.py",
+     "how": {
+      "kind": "towel-red",
+      "at": [
+       [
+        1511,
+        842,
+        443,
+        0
+       ]
+      ],
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
      "previous": {
-      "layer": "layers/D2/paper-towel-holder/paper-towel-holder-aliexpress-slotted-wood-round-base-31.png",
-      "shadow": "shadows/D2/paper-towel-holder/paper-towel-holder-aliexpress-slotted-wood-round-base-31.png"
+      "layer": "layers/D2/paper-towel-holder/paper-towel-holder-aliexpress-slotted-wood-round-base-31-v3.png",
+      "shadow": "shadows/D2/paper-towel-holder/paper-towel-holder-aliexpress-slotted-wood-round-base-31-v3.png"
      }
     }
    }
@@ -1920,12 +2140,12 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-d-bowl",
     "step": "d-bowl",
     "sku": "CJYD2389779",
-    "layer": "layers/D2/bowl/bowl-cj-glutinous-white-belly-bowl-21.png",
-    "shadow": "shadows/D2/bowl/bowl-cj-glutinous-white-belly-bowl-21.png",
+    "layer": "layers/D2/bowl/bowl-cj-glutinous-white-belly-bowl-21--v2.png",
+    "shadow": "shadows/D2/bowl/bowl-cj-glutinous-white-belly-bowl-21--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.953,
-      "rough": 0.671,
+      "soft": 0.823,
+      "rough": 0.653,
       "ok": true
      },
      "shadow": {
@@ -1936,14 +2156,14 @@
      },
      "ok": true
     },
-    "alpha_px": 3504,
-    "alpha_255_px": 2700,
-    "shadow_px": 2082,
+    "alpha_px": 2310,
+    "alpha_255_px": 1807,
+    "shadow_px": 2301,
     "bbox_px": [
      1339,
-     803,
+     813,
      1433,
-     846
+     844
     ],
     "registration": {
      "method": "sift-affine",
@@ -1966,7 +2186,27 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-kitchen-D2-d-bowl.json",
     "z": 90,
     "shadow_z": 89,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_solids.py",
+     "how": {
+      "kind": "belly",
+      "at": [
+       [
+        1386,
+        843,
+        443
+       ]
+      ],
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/bowl/bowl-cj-glutinous-white-belly-bowl-21.png",
+      "shadow": "shadows/D2/bowl/bowl-cj-glutinous-white-belly-bowl-21.png"
+     }
+    }
    },
    {
     "slot": "bowl",
@@ -1976,12 +2216,12 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-o2-bowl",
     "step": "o2-bowl",
     "sku": "12000057617920298",
-    "layer": "layers/D2/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23.png",
-    "shadow": "shadows/D2/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23.png",
+    "layer": "layers/D2/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--v2.png",
+    "shadow": "shadows/D2/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.515,
+      "soft": 0.832,
+      "rough": 0.529,
       "ok": true
      },
      "shadow": {
@@ -1992,14 +2232,14 @@
      },
      "ok": true
     },
-    "alpha_px": 5372,
-    "alpha_255_px": 4132,
-    "shadow_px": 2971,
+    "alpha_px": 2906,
+    "alpha_255_px": 2325,
+    "shadow_px": 2578,
     "bbox_px": [
-     1336,
-     792,
-     1442,
-     847
+     1335,
+     808,
+     1437,
+     844
     ],
     "registration": {
      "method": "sift-affine",
@@ -2023,7 +2263,27 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_solids.py",
+     "how": {
+      "kind": "kiln23",
+      "at": [
+       [
+        1386,
+        843,
+        443
+       ]
+      ],
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23.png",
+      "shadow": "shadows/D2/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23.png"
+     }
+    }
    },
    {
     "slot": "bowl",
@@ -2033,12 +2293,12 @@
     "run_list_id": "RL-mediterranean-kitchen-D2-o3-bowl",
     "step": "o3-bowl",
     "sku": "CJCJ2413348",
-    "layer": "layers/D2/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png",
-    "shadow": "shadows/D2/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png",
+    "layer": "layers/D2/bowl/bowl-cj-speckled-ivory-wide-bowl-21--v2.png",
+    "shadow": "shadows/D2/bowl/bowl-cj-speckled-ivory-wide-bowl-21--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.99,
-      "rough": 0.796,
+      "soft": 0.837,
+      "rough": 0.568,
       "ok": true
      },
      "shadow": {
@@ -2049,14 +2309,14 @@
      },
      "ok": true
     },
-    "alpha_px": 3439,
-    "alpha_255_px": 2539,
-    "shadow_px": 2024,
+    "alpha_px": 1770,
+    "alpha_255_px": 1237,
+    "shadow_px": 2075,
     "bbox_px": [
-     1341,
-     807,
-     1439,
-     852
+     1339,
+     818,
+     1433,
+     844
     ],
     "registration": {
      "method": "sift-affine",
@@ -2080,7 +2340,27 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "FB157 perspective, 2026-12-29",
+     "by": "scripts/render/fb150_w21_solids.py",
+     "how": {
+      "kind": "ivory21",
+      "at": [
+       [
+        1386,
+        843,
+        443
+       ]
+      ],
+      "method": "3D body at card size through the camera of the frame (FB157)"
+     },
+     "what": "FB157: the piece is drawn again as a 3D body at card size through the camera of the frame: no opening over the horizon, the right opening under it, the foot on the surface",
+     "previous": {
+      "layer": "layers/D2/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png",
+      "shadow": "shadows/D2/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png"
+     }
+    }
    }
   ],
   "tea-towel": [

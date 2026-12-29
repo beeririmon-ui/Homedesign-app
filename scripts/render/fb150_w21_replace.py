@@ -1,0 +1,44 @@
+"""fb150_w21_replace.py <n> <step,step..> "<what>" [--dry] ($0): published rows get a new picture (layer, shadow) from $HD_SCRATCH as NEW files; the old paths stay in the fix note.
+The manifest is read again right before the write; only the rows of these steps change (default row and wheel row alike), no z, no order."""
+import json
+import os
+import shutil
+import sys
+
+import cv2
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fb150_w21_lib import ED, SC, mpath  # noqa: E402
+
+n, steps, what = sys.argv[1], sys.argv[2].split(','), sys.argv[3]
+p, dry = mpath(n), '--dry' in sys.argv
+out = os.path.dirname(p)
+fr = n.split('-')[-1] if not n.endswith(('K-boy', 'K-girl')) else 'K-' + n.rsplit('-', 1)[1]
+m = json.load(open(p, encoding='utf-8'))
+z0 = [(r['slot'], r['z']) for r in m['layers']]
+for step in steps:
+    d = f'{SC}/fb148/{n}/{step}'
+    c = json.load(open(d + '/cut.json'))
+    assert c['by'].startswith('fb150_w21'), step
+    R = [r for r in m['layers'] + [q for v in m['wheels'].values() for q in v] if (r.get('step') or 'pub-' + r['slot']) == step]
+    assert R, (n, step)
+    r0, e = dict(R[0]), {}
+    for a, fld in (('layer', 'layers'), ('shadow', 'shadows')):
+        v = 2
+        while os.path.exists(os.path.join(out, f"{fld}/{fr}/{r0['slot']}/{r0['product']}--v{v}.png")):
+            v += 1
+        e[a] = f"{fld}/{fr}/{r0['slot']}/{r0['product']}--v{v}.png"
+        if not dry:
+            os.makedirs(os.path.dirname(os.path.join(out, e[a])), exist_ok=True)
+            shutil.copy(f'{d}/{a}.png', os.path.join(out, e[a]))
+    L, S = cv2.imread(d + '/layer.png', -1), cv2.imread(d + '/shadow.png', -1)
+    e.update(edge_gates=ED.gates(r0['slot'], L, S), alpha_px=int((L[..., 3] > 0).sum()), alpha_255_px=int((L[..., 3] == 255).sum()), shadow_px=int((S < 255).sum()), bbox_px=c['bbox_px'],
+             fix=dict(round='FB157 perspective, 2026-12-29', by='scripts/render/' + c['by'], how=c.get('solid') or c.get('place') or c.get('recolour'), what=what, previous=dict(layer=r0['layer'], shadow=r0['shadow'])))
+    for r in R:
+        r.update(e)
+        r.pop('manifest', None)
+    print(n, step, r0['product'][:50], e['layer'].split('--')[-1], 'edge', e['edge_gates'].get('ok'), len(R))
+assert z0 == [(r['slot'], r['z']) for r in m['layers']]
+if not dry:
+    json.dump(m, open(p + '.tmp', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    os.replace(p + '.tmp', p)
