@@ -851,30 +851,30 @@
     "run_list_id": "RL-mediterranean-bath-B2-o3-shower-dispensers",
     "step": "o3-shower-dispensers",
     "sku": "CJYD301460604DW",
-    "layer": "layers/B2/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
-    "shadow": "shadows/B2/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+    "layer": "layers/B2/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle--f14.png",
+    "shadow": "shadows/B2/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle--f14.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.807,
-      "rough": 0.7,
+      "soft": 0.673,
+      "rough": 0.781,
       "ok": true
      },
      "shadow": {
-      "cut": 17,
+      "cut": 0,
       "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 20985,
-    "alpha_255_px": 17448,
-    "shadow_px": 6894,
+    "alpha_px": 20637,
+    "alpha_255_px": 16887,
+    "shadow_px": 21145,
     "bbox_px": [
      440,
      713,
-     642,
-     844
+     643,
+     843
     ],
     "made": {
      "by": "scripts/render/fb150_w21_place.py",
@@ -884,7 +884,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 14",
+     "by": "scripts/render/fb150_fix14.py",
+     "what": "the pink-white rim round the pumps and at the feet of the bottles is out; round feet with a contact shade",
+     "previous": {
+      "layer": "assets/renders/fb148-2026-12-25/mediterranean-bath/layers/B2/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+      "shadow": "assets/renders/fb148-2026-12-25/mediterranean-bath/shadows/B2/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png"
+     }
+    }
    }
   ],
   "bath-mat": [
@@ -1856,29 +1865,29 @@
     "run_list_id": "RL-mediterranean-bath-B2-o3-vanity-vase",
     "step": "o3-vanity-vase",
     "sku": "CJYD195676504DW",
-    "layer": "layers/B2/vanity-vase/vanity-vase-cj-textured-white-glaze-bud-vase-10.png",
-    "shadow": "shadows/B2/vanity-vase/vanity-vase-cj-textured-white-glaze-bud-vase-10.png",
+    "layer": "layers/B2/vanity-vase/vanity-vase-cj-textured-white-glaze-bud-vase-10--f14.png",
+    "shadow": "shadows/B2/vanity-vase/vanity-vase-cj-textured-white-glaze-bud-vase-10--f14.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.695,
-      "rough": 0.64,
+      "soft": 0.865,
+      "rough": 0.652,
       "ok": true
      },
      "contact": {
-      "dark": 0.357,
+      "dark": 0.407,
       "ok": true
      },
      "shadow": {
-      "cut": 37,
+      "cut": 17,
       "torn": 0,
-      "note": true,
+      "note": false,
       "ok": false
      },
      "ok": false
     },
-    "alpha_px": 3841,
-    "alpha_255_px": 3248,
-    "shadow_px": 2034,
+    "alpha_px": 4156,
+    "alpha_255_px": 3369,
+    "shadow_px": 2090,
     "bbox_px": [
      2132,
      864,
@@ -1893,7 +1902,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 14",
+     "by": "scripts/render/fb150_fix14.py",
+     "what": "the shoulder of the SKU photo: a round bell that flows into the neck, no lip with two points; same height and width",
+     "previous": {
+      "layer": "assets/renders/fb148-2026-12-25/mediterranean-bath/layers/B2/vanity-vase/vanity-vase-cj-textured-white-glaze-bud-vase-10.png",
+      "shadow": "assets/renders/fb148-2026-12-25/mediterranean-bath/shadows/B2/vanity-vase/vanity-vase-cj-textured-white-glaze-bud-vase-10.png"
+     }
+    }
    }
   ],
   "hand-towel": [
@@ -2022,5 +2040,6 @@
    "kind": "option",
    "why": "waits on the default of its slot or on its still"
   }
- ]
+ ],
+ "updated": "2026-12-29T21:38:19+00:00"
 }

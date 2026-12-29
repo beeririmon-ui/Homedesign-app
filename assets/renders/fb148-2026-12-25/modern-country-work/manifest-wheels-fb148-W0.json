@@ -71,59 +71,63 @@
   },
   {
    "slot": "shelf-boxes",
-   "product": "shelf-boxes-cj-lined-straw-basket-28x21x17-pair",
-   "card": "data/products/work/shelf-boxes/shelf-boxes-cj-lined-straw-basket-28x21x17-pair.json",
+   "product": "shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair",
+   "card": "data/products/work/shelf-boxes/shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair.json",
    "option": null,
-   "run_list_id": "RL-modern-country-work-W0-d-shelf-boxes",
-   "step": "d-shelf-boxes",
-   "sku": "CJYD198970501AZ",
-   "layer": "layers/W0/shelf-boxes/shelf-boxes-cj-lined-straw-basket-28x21x17-pair.png",
-   "shadow": "shadows/W0/shelf-boxes/shelf-boxes-cj-lined-straw-basket-28x21x17-pair.png",
+   "run_list_id": "RL-modern-country-work-W0-o2-shelf-boxes",
+   "step": "o2-shelf-boxes",
+   "sku": "12000039962837083",
+   "layer": "layers/W0/shelf-boxes/shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair.png",
+   "shadow": "shadows/W0/shelf-boxes/shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair.png",
    "edge_gates": {
     "jag": {
      "soft": 1.0,
-     "rough": 0.437,
+     "rough": 0.536,
      "ok": true
     },
     "shadow": {
      "cut": 0,
-     "torn": 6,
+     "torn": 7,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 104967,
-   "alpha_255_px": 94287,
-   "shadow_px": 39606,
+   "alpha_px": 66979,
+   "alpha_255_px": 58027,
+   "shadow_px": 32328,
    "bbox_px": [
-    1087,
-    231,
-    1839,
-    443
+    1086,
+    244,
+    1674,
+    433
    ],
    "registration": {
     "method": "sift-affine",
-    "inliers": 203,
-    "median_residual_px": 0.591,
-    "unchanged_share": 0.87,
+    "inliers": 273,
+    "median_residual_px": 0.664,
+    "unchanged_share": 0.881,
     "affine": [
      [
-      1.00009,
-      -0.00023,
-      0.09622
+      0.99987,
+      0.00036,
+      -0.15812
      ],
      [
-      -0.0002,
-      0.99259,
-      4.1184
+      -0.00011,
+      0.99262,
+      4.01223
      ]
     ]
    },
-   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-work-W0-d-shelf-boxes-t2.json",
+   "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-work-W0-o2-shelf-boxes.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "default": true,
+   "role_fix": "the default now (coordinator, 2026-12-29), until the baskets pass QA",
    "z": 20,
-   "shadow_z": 19,
-   "default": true
+   "shadow_z": 19
   },
   {
    "slot": "shelf-object",
@@ -767,30 +771,30 @@
     "run_list_id": "RL-modern-country-work-W0-d-shelf-boxes",
     "step": "d-shelf-boxes",
     "sku": "CJYD198970501AZ",
-    "layer": "layers/W0/shelf-boxes/shelf-boxes-cj-lined-straw-basket-28x21x17-pair.png",
-    "shadow": "shadows/W0/shelf-boxes/shelf-boxes-cj-lined-straw-basket-28x21x17-pair.png",
+    "layer": "layers/W0/shelf-boxes/shelf-boxes-cj-lined-straw-basket-28x21x17-pair--f14.png",
+    "shadow": "shadows/W0/shelf-boxes/shelf-boxes-cj-lined-straw-basket-28x21x17-pair--f14.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.437,
+      "soft": 0.728,
+      "rough": 0.342,
       "ok": true
      },
      "shadow": {
-      "cut": 0,
-      "torn": 6,
+      "cut": 19,
+      "torn": 19,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 104967,
-    "alpha_255_px": 94287,
-    "shadow_px": 39606,
+    "alpha_px": 69648,
+    "alpha_255_px": 64874,
+    "shadow_px": 113755,
     "bbox_px": [
-     1087,
-     231,
-     1839,
-     443
+     1088,
+     236,
+     1644,
+     417
     ],
     "registration": {
      "method": "sift-affine",
@@ -813,7 +817,16 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-work-W0-d-shelf-boxes-t2.json",
     "z": 20,
     "shadow_z": 19,
-    "default": true
+    "default": false,
+    "fix": {
+     "round": "QA round 14",
+     "by": "scripts/render/fb150_fix14.py",
+     "what": "the leather straps come down to the rim (they hung 8 px over it); the piece of wall is out of the layer, so no seam on the wall; one soft shade, a contact line on the shelf",
+     "previous": {
+      "layer": "assets/renders/fb148-2026-12-25/modern-country-work/layers/W0/shelf-boxes/shelf-boxes-cj-lined-straw-basket-28x21x17-pair.png",
+      "shadow": "assets/renders/fb148-2026-12-25/modern-country-work/shadows/W0/shelf-boxes/shelf-boxes-cj-lined-straw-basket-28x21x17-pair.png"
+     }
+    }
    },
    {
     "slot": "shelf-boxes",
@@ -870,7 +883,10 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": true,
+    "role_fix": "the default now (coordinator, 2026-12-29), until the baskets pass QA",
+    "z": 20,
+    "shadow_z": 19
    }
   ],
   "shelf-object": [
@@ -1746,5 +1762,6 @@
    "kind": "option",
    "why": "RL-modern-country-work-W0-o3-desk-organizer needs --approval FB150"
   }
- ]
+ ],
+ "updated": "2026-12-29T21:38:19+00:00"
 }

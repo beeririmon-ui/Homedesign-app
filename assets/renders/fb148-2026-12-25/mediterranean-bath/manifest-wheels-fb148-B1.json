@@ -855,30 +855,30 @@
     "run_list_id": "RL-mediterranean-bath-B1-o3-shower-dispensers",
     "step": "o3-shower-dispensers",
     "sku": "CJYD301460604DW",
-    "layer": "layers/B1/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
-    "shadow": "shadows/B1/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+    "layer": "layers/B1/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle--f14.png",
+    "shadow": "shadows/B1/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle--f14.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.773,
-      "rough": 0.705,
+      "soft": 0.704,
+      "rough": 0.801,
       "ok": true
      },
      "shadow": {
-      "cut": 17,
+      "cut": 0,
       "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 20583,
-    "alpha_255_px": 17214,
-    "shadow_px": 6806,
+    "alpha_px": 20400,
+    "alpha_255_px": 16812,
+    "shadow_px": 20785,
     "bbox_px": [
      2022,
      757,
      2220,
-     888
+     887
     ],
     "made": {
      "by": "scripts/render/fb150_w21_place.py",
@@ -888,7 +888,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 14",
+     "by": "scripts/render/fb150_fix14.py",
+     "what": "the pink-white rim round the pumps and at the feet of the bottles is out; round feet with a contact shade",
+     "previous": {
+      "layer": "assets/renders/fb148-2026-12-25/mediterranean-bath/layers/B1/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+      "shadow": "assets/renders/fb148-2026-12-25/mediterranean-bath/shadows/B1/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png"
+     }
+    }
    }
   ],
   "bath-mat": [
@@ -1781,16 +1790,16 @@
     "run_list_id": "RL-mediterranean-bath-B1-o2-bin",
     "step": "o2-bin",
     "sku": "12000058509469028",
-    "layer": "layers/B1/bin/waste-basket-aliexpress-hyacinth-taper-19x28.png",
-    "shadow": "shadows/B1/bin/waste-basket-aliexpress-hyacinth-taper-19x28.png",
+    "layer": "layers/B1/bin/waste-basket-aliexpress-hyacinth-taper-19x28--f14.png",
+    "shadow": "shadows/B1/bin/waste-basket-aliexpress-hyacinth-taper-19x28--f14.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.709,
-      "rough": 0.365,
+      "soft": 0.752,
+      "rough": 0.364,
       "ok": true
      },
      "contact": {
-      "dark": 0.187,
+      "dark": 0.482,
       "ok": true
      },
      "shadow": {
@@ -1801,14 +1810,14 @@
      },
      "ok": true
     },
-    "alpha_px": 23654,
-    "alpha_255_px": 21102,
-    "shadow_px": 10108,
+    "alpha_px": 23471,
+    "alpha_255_px": 20843,
+    "shadow_px": 10872,
     "bbox_px": [
      2074,
      1202,
      2226,
-     1398
+     1397
     ],
     "made": {
      "by": "scripts/render/fb150_w21_place.py",
@@ -1821,7 +1830,16 @@
     "default": false,
     "no_default": true,
     "z": 115,
-    "shadow_z": 114
+    "shadow_z": 114,
+    "fix": {
+     "round": "QA round 14",
+     "by": "scripts/render/fb150_fix14.py",
+     "what": "the light crescent of the studio floor by the base is out; contact shade",
+     "previous": {
+      "layer": "assets/renders/fb148-2026-12-25/mediterranean-bath/layers/B1/bin/waste-basket-aliexpress-hyacinth-taper-19x28.png",
+      "shadow": "assets/renders/fb148-2026-12-25/mediterranean-bath/shadows/B1/bin/waste-basket-aliexpress-hyacinth-taper-19x28.png"
+     }
+    }
    }
   ],
   "wall-sconce": [
@@ -1887,5 +1905,6 @@
    "kind": "default",
    "why": "RL-mediterranean-bath-B1-d-bin waits on the Seedream still RL-still-modern-country-boy-studio-still-under-desk-bin-1"
   }
- ]
+ ],
+ "updated": "2026-12-29T21:38:19+00:00"
 }
