@@ -51,10 +51,10 @@
      ],
      "default": false,
      "studio": null,
-     "layer": "../fb154/layers/M0-J/curtains/curtains-cj-japanese-linen-light-gray-150x260.png",
-     "shadow": "../fb154/shadows/M0-J/curtains/curtains-cj-japanese-linen-light-gray-150x260.png",
-     "alpha_px": 103634,
-     "alpha_255_px": 94714,
+     "layer": "fb154/layers/M0-J/curtains/curtains-cj-japanese-linen-light-gray-150x260--fix17.png",
+     "shadow": "fb154/shadows/M0-J/curtains/curtains-cj-japanese-linen-light-gray-150x260--fix17.png",
+     "alpha_px": 102066,
+     "alpha_255_px": 94775,
      "shadow_px": 13961,
      "bbox_px": [
       627,
@@ -64,8 +64,8 @@
      ],
      "edge_gates": {
       "jag": {
-       "soft": 1.0,
-       "rough": 0.211,
+       "soft": 0.911,
+       "rough": 0.216,
        "ok": true
       },
       "shadow": {
@@ -76,13 +76,29 @@
       },
       "ok": true
      },
-     "made": "scripts/render/fb150_w21_curtold.py",
-     "method": "the folds of the published curtain, colour and weave of this SKU in code, hem at the sold length",
+     "made": "scripts/render/fb150_fix17.py",
+     "method": "the whole cloth of the published curtain (its folds, weave and light) in the hue of the SKU",
      "hem_above_floor_m": 0.22,
-     "step": "o4-curtains",
+     "step": "r17-curtains",
      "rnd2": {
       "changed_outside": 0
-     }
+     },
+     "qa": {
+      "round": 17,
+      "verdict": "fail",
+      "now": "fixed, waits on QA"
+     },
+     "fix": {
+      "round": "QA round 17 fix, 2026-12-29",
+      "by": "scripts/render/fb150_fix17.py",
+      "what": "whole cloth behind the twigs; the front fold is back; the strip on the window frame is out; neutral light gray",
+      "step_before": "o4-curtains",
+      "previous": {
+       "layer": "fb154/layers/M0-J/curtains/curtains-cj-japanese-linen-light-gray-150x260.png",
+       "shadow": "fb154/shadows/M0-J/curtains/curtains-cj-japanese-linen-light-gray-150x260.png"
+      }
+     },
+     "note": "the card id says 150x260; the SKU drawn and sold here is 200x260 (CJYD218713937KP); the card was not renamed"
     }
    }
   }
@@ -96,22 +112,26 @@
     "layer": "layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
     "shadow": "shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
    },
-   "layer": "../fb154/layers/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502-whole.png",
-   "shadow": "../fb154/shadows/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502-whole.png",
-   "alpha_px": 105713,
-   "alpha_255_px": 105713,
+   "replace_in": [
+    "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-fix1-fb94c.json",
+    "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-r1-fix1-fb94c.json"
+   ],
+   "layer": "fb154/layers/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502-whole--fix17.png",
+   "shadow": "fb154/shadows/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502-whole--fix17.png",
+   "alpha_px": 102066,
+   "alpha_255_px": 94775,
    "shadow_px": 13961,
    "bbox_px": [
-    624,
-    219,
-    767,
-    1148
+    627,
+    223,
+    764,
+    1145
    ],
    "edge_gates": {
     "jag": {
-     "soft": 0.0,
-     "rough": 0.212,
-     "ok": false
+     "soft": 0.911,
+     "rough": 0.216,
+     "ok": true
     },
     "shadow": {
      "cut": 0,
@@ -119,10 +139,12 @@
      "note": false,
      "ok": true
     },
-    "ok": false
+    "ok": true
    },
-   "made": "scripts/render/fb150_w21_curtold.py",
-   "method": "the published curtain made whole behind the vase"
+   "made": "scripts/render/fb150_fix17.py",
+   "method": "the published curtain made whole from the pixels of the cloth that the vase layer carried; only the thin twigs are mended",
+   "what": "the default curtain whole behind the twigs",
+   "qa": "waits on QA"
   },
   {
    "slot": "vase",
@@ -132,21 +154,25 @@
     "layer": "layers/vase/vase-cj-black-matte-stoneware-jar-30-style4-fix1.png",
     "shadow": "shadows/vase/vase-cj-black-matte-stoneware-jar-30-style4.png"
    },
-   "layer": "../fb154/layers/M0-J/vase/vase-cj-black-matte-stoneware-jar-30-style4-whole.png",
-   "shadow": "../fb154/shadows/M0-J/vase/vase-cj-black-matte-stoneware-jar-30-style4-whole.png",
-   "alpha_px": 13071,
-   "alpha_255_px": 9304,
+   "replace_in": [
+    "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-fix1-fb94c.json",
+    "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-r1-fix1-fb94c.json"
+   ],
+   "layer": "fb154/layers/M0-J/vase/vase-cj-black-matte-stoneware-jar-30-style4--fix17.png",
+   "shadow": "fb154/shadows/M0-J/vase/vase-cj-black-matte-stoneware-jar-30-style4--fix17.png",
+   "alpha_px": 13925,
+   "alpha_255_px": 11059,
    "shadow_px": 2167,
    "bbox_px": [
     542,
-    839,
-    691,
+    832,
+    701,
     1164
    ],
    "edge_gates": {
     "jag": {
-     "soft": 0.617,
-     "rough": 1.258,
+     "soft": 0.386,
+     "rough": 1.325,
      "ok": false
     },
     "shadow": {
@@ -157,8 +183,11 @@
     },
     "ok": false
    },
-   "made": "scripts/render/fb150_w21_curtold.py",
-   "method": "pieces of the old curtain taken out from between the twigs"
+   "made": "scripts/render/fb150_fix17.py",
+   "method": "the twigs alone, taken from the picture itself; the pieces of the old curtain between them are out",
+   "what": "whole twigs, no pieces of the old curtain and no light strip on the window frame",
+   "qa": "waits on QA"
   }
- ]
+ ],
+ "paths_from": "assets/renders/living-room/japandi/m0j-2026-12-03"
 }

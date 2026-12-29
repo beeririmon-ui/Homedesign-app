@@ -50,21 +50,21 @@
      ],
      "default": false,
      "studio": null,
-     "layer": "../fb154/layers/M0-MED/curtains/curtains-cj-jute-braid-edge-150x300.png",
-     "shadow": "../fb154/shadows/M0-MED/curtains/curtains-cj-jute-braid-edge-150x300.png",
-     "alpha_px": 206946,
-     "alpha_255_px": 204918,
-     "shadow_px": 254364,
+     "layer": "fb154/layers/M0-MED/curtains/curtains-cj-jute-braid-edge-150x300--fix17.png",
+     "shadow": "fb154/shadows/M0-MED/curtains/curtains-cj-jute-braid-edge-150x300--fix17.png",
+     "alpha_px": 211790,
+     "alpha_255_px": 206044,
+     "shadow_px": 113296,
      "bbox_px": [
       0,
       0,
-      150,
-      1509
+      151,
+      1530
      ],
      "edge_gates": {
       "jag": {
-       "soft": 0.527,
-       "rough": 0.057,
+       "soft": 1.0,
+       "rough": 0.031,
        "ok": true
       },
       "shadow": {
@@ -75,18 +75,34 @@
       },
       "ok": true
      },
-     "made": "scripts/render/fb150_w21_refit.py",
-     "method": "the cloth of the bought room edit set between the side edges of the curtain of this place, hem at the sold height",
+     "made": "scripts/render/fb150_fix17.py",
+     "method": "cloth and braid of the paid edit; the braid 2 cm in from the edge as in the SKU; full length to the floor (the hem is just under the lower margin of the frame)",
      "hem_above_floor_m": 0.0,
-     "step": "o4-curtains",
+     "step": "r17-curtains",
      "rnd2": {
       "changed_outside": 0
      },
      "prompt_records": [
       "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-living-M0-MED-o4-curtains.json"
-     ]
+     ],
+     "qa": {
+      "round": 17,
+      "verdict": "fail",
+      "now": "fixed, waits on QA"
+     },
+     "fix": {
+      "round": "QA round 17 fix, 2026-12-29",
+      "by": "scripts/render/fb150_fix17.py",
+      "what": "full length: by the house camera the floor line of the cloth lies just under the lower margin of the frame, so the cloth runs out of the picture and no hem hangs over the floor; the braid is 2 cm in from the edge, with plain cloth outside it",
+      "step_before": "o4-curtains",
+      "previous": {
+       "layer": "fb154/layers/M0-MED/curtains/curtains-cj-jute-braid-edge-150x300.png",
+       "shadow": "fb154/shadows/M0-MED/curtains/curtains-cj-jute-braid-edge-150x300.png"
+      }
+     }
     }
    }
   }
- }
+ },
+ "paths_from": "assets/renders/living-room/mediterranean/m0med-2026-12-05"
 }

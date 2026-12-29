@@ -51,10 +51,10 @@
      ],
      "default": false,
      "studio": null,
-     "layer": "fb154/layers/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea.png",
-     "shadow": "fb154/shadows/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea.png",
-     "alpha_px": 323055,
-     "alpha_255_px": 320227,
+     "layer": "fb154/layers/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea--fix17.png",
+     "shadow": "fb154/shadows/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea--fix17.png",
+     "alpha_px": 325885,
+     "alpha_255_px": 315017,
      "shadow_px": 373379,
      "bbox_px": [
       0,
@@ -64,9 +64,9 @@
      ],
      "edge_gates": {
       "jag": {
-       "soft": 0.454,
-       "rough": 0.086,
-       "ok": false
+       "soft": 1.0,
+       "rough": 0.085,
+       "ok": true
       },
       "shadow": {
        "cut": 0,
@@ -74,18 +74,34 @@
        "note": false,
        "ok": true
       },
-      "ok": false
+      "ok": true
      },
-     "made": "scripts/render/fb150_w21_refit.py",
-     "method": "the two panels of the bought edit of the boy's room at the sold length, in milk tea",
+     "made": "scripts/render/fb150_fix17.py",
+     "method": "the right panel again from the paid edit of the boy's room, in milk tea; the light on its first fold held to the level of the other folds; the left panel as it passed",
      "hem_above_floor_m": 0.69,
-     "step": "o4-roman-blind",
+     "step": "r17-roman-blind",
      "rnd2": {
       "changed_outside": 0
+     },
+     "qa": {
+      "round": 17,
+      "verdict": "fail",
+      "now": "fixed, waits on QA"
+     },
+     "fix": {
+      "round": "QA round 17 fix, 2026-12-29",
+      "by": "scripts/render/fb150_fix17.py",
+      "what": "right panel again from the paid edit: no burnt fold, weave on every fold; the left panel is the one that passed",
+      "step_before": "o4-roman-blind",
+      "previous": {
+       "layer": "fb154/layers/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea.png",
+       "shadow": "fb154/shadows/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea.png"
+      }
      }
     }
    },
    "proposed_default": "curtains-cj-short-linen-sheer-pair-132x213-milk-tea"
   }
- }
+ },
+ "paths_from": "assets/renders/girl/warm-modern/stage1-2026-11-24"
 }

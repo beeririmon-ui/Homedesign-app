@@ -51,10 +51,10 @@
      ],
      "default": false,
      "studio": null,
-     "layer": "fb154/layers/M0-N/curtains/curtains-cj-japanese-linen-light-gray-150x260.png",
-     "shadow": "fb154/shadows/M0-N/curtains/curtains-cj-japanese-linen-light-gray-150x260.png",
-     "alpha_px": 163658,
-     "alpha_255_px": 153578,
+     "layer": "fb154/layers/M0-N/curtains/curtains-cj-japanese-linen-light-gray-150x260--fix17.png",
+     "shadow": "fb154/shadows/M0-N/curtains/curtains-cj-japanese-linen-light-gray-150x260--fix17.png",
+     "alpha_px": 163572,
+     "alpha_255_px": 155594,
      "shadow_px": 7008,
      "bbox_px": [
       373,
@@ -64,8 +64,8 @@
      ],
      "edge_gates": {
       "jag": {
-       "soft": 1.0,
-       "rough": 0.203,
+       "soft": 0.913,
+       "rough": 0.191,
        "ok": true
       },
       "shadow": {
@@ -76,13 +76,29 @@
       },
       "ok": true
      },
-     "made": "scripts/render/fb150_w21_curtold.py",
-     "method": "the folds of the published curtain, colour and weave of this SKU in code, hem at the sold length",
+     "made": "scripts/render/fb150_fix17.py",
+     "method": "the whole cloth of the published curtain (its folds, weave and light) in the hue of the SKU",
      "hem_above_floor_m": 0.22,
-     "step": "o4-curtains",
+     "step": "r17-curtains",
      "rnd2": {
       "changed_outside": 0
-     }
+     },
+     "qa": {
+      "round": 17,
+      "verdict": "fail",
+      "now": "fixed, waits on QA"
+     },
+     "fix": {
+      "round": "QA round 17 fix, 2026-12-29",
+      "by": "scripts/render/fb150_fix17.py",
+      "what": "whole cloth behind the plant with its own folds; light, folds and weave of the published cloth, neutral light gray",
+      "step_before": "o4-curtains",
+      "previous": {
+       "layer": "fb154/layers/M0-N/curtains/curtains-cj-japanese-linen-light-gray-150x260.png",
+       "shadow": "fb154/shadows/M0-N/curtains/curtains-cj-japanese-linen-light-gray-150x260.png"
+      }
+     },
+     "note": "the card id says 150x260; the SKU drawn and sold here is 200x260 (CJYD218713937KP); the card was not renamed"
     }
    }
   }
@@ -96,33 +112,38 @@
     "layer": "../layers/curtains/curtains-cj-japanese-linen-half-shade.png",
     "shadow": "../shadows/curtains/curtains-cj-japanese-linen-half-shade.png"
    },
-   "layer": "fb154/layers/M0-N/curtains/curtains-cj-japanese-linen-half-shade-whole.png",
-   "shadow": "fb154/shadows/M0-N/curtains/curtains-cj-japanese-linen-half-shade-whole.png",
-   "alpha_px": 165897,
-   "alpha_255_px": 165893,
+   "replace_in": [
+    "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/manifest-tour.json"
+   ],
+   "layer": "fb154/layers/M0-N/curtains/curtains-cj-japanese-linen-half-shade-whole--fix17.png",
+   "shadow": "fb154/shadows/M0-N/curtains/curtains-cj-japanese-linen-half-shade-whole--fix17.png",
+   "alpha_px": 163572,
+   "alpha_255_px": 155594,
    "shadow_px": 7008,
    "bbox_px": [
-    370,
+    373,
     0,
-    543,
-    1030
+    540,
+    1027
    ],
    "edge_gates": {
     "jag": {
-     "soft": 0.001,
-     "rough": 0.193,
-     "ok": false
+     "soft": 0.913,
+     "rough": 0.191,
+     "ok": true
     },
     "shadow": {
      "cut": 0,
-     "torn": 4,
+     "torn": 6,
      "note": false,
      "ok": true
     },
-    "ok": false
+    "ok": true
    },
-   "made": "scripts/render/fb150_w21_curtold.py",
-   "method": "the published curtain made whole behind the planter"
+   "made": "scripts/render/fb150_fix17.py",
+   "method": "the published curtain made whole behind the plant: its own folds from above and below, its own weave",
+   "what": "the default curtain whole behind the plant",
+   "qa": "waits on QA"
   },
   {
    "slot": "planter",
@@ -132,21 +153,24 @@
     "layer": "layers/planter/planter-cj-seagrass-belly.png",
     "shadow": "../shadows/planter/planter-cj-seagrass-belly.png"
    },
-   "layer": "fb154/layers/M0-N/planter/planter-cj-seagrass-belly-whole.png",
-   "shadow": "fb154/shadows/M0-N/planter/planter-cj-seagrass-belly-whole.png",
-   "alpha_px": 47802,
-   "alpha_255_px": 31224,
-   "shadow_px": 23060,
+   "replace_in": [
+    "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/manifest-tour.json"
+   ],
+   "layer": "fb154/layers/M0-N/planter/planter-cj-seagrass-belly--fix17.png",
+   "shadow": "fb154/shadows/M0-N/planter/planter-cj-seagrass-belly--fix17.png",
+   "alpha_px": 46807,
+   "alpha_255_px": 30594,
+   "shadow_px": 24913,
    "bbox_px": [
-    481,
+    469,
     433,
     811,
     1189
    ],
    "edge_gates": {
     "jag": {
-     "soft": 0.528,
-     "rough": 1.406,
+     "soft": 0.526,
+     "rough": 1.434,
      "ok": false
     },
     "contact": {
@@ -161,8 +185,11 @@
     },
     "ok": false
    },
-   "made": "scripts/render/fb150_w21_curtold.py",
-   "method": "pieces of the old curtain taken out from between the twigs"
+   "made": "scripts/render/fb150_fix17.py",
+   "method": "leaves and branches alone where they lie over the curtain; the pieces of the old cloth are out",
+   "what": "leaves and branches alone; no pieces of the old curtain, no torn shadow on the cloth",
+   "qa": "waits on QA"
   }
- ]
+ ],
+ "paths_from": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09"
 }
