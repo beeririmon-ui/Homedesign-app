@@ -8,9 +8,13 @@
 `assets/room-design/cutouts/candidates/<product id>.png` is the mask over the still (1024 px, JPEG 92, as in cutouts.py), and
 `index.json` beside it says of which still, on what evidence that still passed QA, how it was cut, and what is missing before it
 can be used. export_catalog.py and make-room-design.ts read only the folder above, so a candidate is not on the page until
-someone else said yes to it. `approve` reads that from the QA file (rows of `id`, `verdict`, `reason`), never from here. It moves
-only a product whose still is the one the registry gives it (pilot.still_of): the others keep their `eye` and wait, and the same
-command takes them once the registry has the still. A product with a `hold` in candidates.json does not go in at all.
+someone else said yes to it. `approve` reads that from the QA file (rows of `id`, `verdict`, `reason`, `mask_sha`), never from here.
+A verdict is of one mask: the row's `mask_sha` is the hash of the file QA read (pilot.sha), and a row without one, or of another
+mask, says nothing. So a mask that was cut again waits for its own reading, and a `fail` of the mask before it does not stop it. Of
+two readings of the same mask the later one holds (the date in the name of the QA file, then the order of the rows). `seen` in the
+index is the mask that `eye` is about. Every candidate with an `eye: ok` for the mask it has now is then moved, but only when its
+still is the one the registry gives the product (pilot.still_of): the others keep their `eye` and wait, and the same command takes
+them once the registry has the still. A product with a `hold` in candidates.json does not go in at all.
 
 A cut starts from one of the cutters of cutouts.py (or, for a lit lamp, whose shade has the paper's own light, from an outline
 drawn by hand), and then:
@@ -22,6 +26,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from multiprocessing import Pool
 
@@ -182,10 +187,22 @@ def cut(im, h):
     return m, h['base'] + '+seg+snap' + ('+hints by hand' if h.get('cut') or h.get('add') else '')
 
 
+def write(f, b):
+    """a new file under the old name: a copy of the tree may hold a hard link to the old one"""
+    with open(f + '.new', 'wb') as g:
+        g.write(b)
+    os.replace(f + '.new', f)
+
+
+def file_sha(f):
+    with open(f, 'rb') as g:
+        return PL.sha(g.read())
+
+
 def one(row):
     im = still(row['still'])
     m, how = cut(im, PL.load(HINTS)[row['id']])
-    cv2.imwrite(os.path.join(DIR, row['id'] + '.png'), u8(m) * 255, [cv2.IMWRITE_PNG_COMPRESSION, 9])
+    write(os.path.join(DIR, row['id'] + '.png'), cv2.imencode('.png', u8(m) * 255, [cv2.IMWRITE_PNG_COMPRESSION, 9])[1].tobytes())
     ys, xs = np.nonzero(m)
     return row['id'], dict(row, still_sha=PL.sha(im.tobytes()), **{'from': how}, box=[int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)])
 
@@ -199,34 +216,52 @@ def build(only):
         made = dict(p.imap(one, rows))
     for pid, r in made.items():
         was = old.get(pid) or {}
-        with open(os.path.join(DIR, pid + '.png'), 'rb') as f:
-            same = was.get('seen') == PL.sha(f.read()) and was.get('still_sha') == r['still_sha']
+        same = was.get('seen') == file_sha(os.path.join(DIR, pid + '.png')) and was.get('still_sha') == r['still_sha']
         r.pop('id')
-        # `seen` stays: it is the mask QA read, and tells `approve` that this one is another
+        # `seen` stays: it is the mask QA read, and tells that this one is another
         old[pid] = dict(r, over_plan=None, eye=was.get('eye') if same else None, why=was.get('why') if same else None, **{k: was[k] for k in ('seen', 'qa_cut') if k in was})
     save(old)
 
 
 def save(products):
     note = 'candidates only: the export does not read this folder; `eye` is what QA said'
-    with open(INDEX, 'w', encoding='utf-8') as f:
-        json.dump(dict(version=1, note=note, products=dict(sorted(products.items()))), f, ensure_ascii=False, indent=1)
-        f.write('\n')
+    write(INDEX, (json.dumps(dict(version=1, note=note, products=dict(sorted(products.items()))), ensure_ascii=False, indent=1) + '\n').encode('utf-8'))
+
+
+def day(name):
+    """the date in the name of a QA file; '' when it has none"""
+    return (re.findall(r'\d{4}-\d{2}-\d{2}', os.path.basename(name or '')) or [''])[-1]
+
+
+def verdicts(idx, qa, rows, shas):
+    """What a QA file says of the masks that lie here now goes into the index. `shas`: the hash of every one of them. (what the
+    file says of other masks, as lines to print)"""
+    other = []
+    for q in rows:
+        pid = q['id']
+        if pid not in idx:
+            continue
+        r = idx[pid]
+        if q.get('mask_sha') != shas[pid]:
+            other.append(f"not of this mask  {pid}: the row is of {q.get('mask_sha') or 'no mask by hash'}, the mask here is {shas[pid]}")
+            continue
+        if r.get('seen') == shas[pid] and r.get('eye') and day(r.get('qa_cut')) > day(qa):
+            other.append(f"an older reading  {pid}: {r['qa_cut']} is later")
+            continue
+        r.update(eye='ok' if q['verdict'] == 'pass' else 'fails', why=q['reason'], qa_cut=qa, seen=shas[pid])
+    return other
 
 
 def approve(qa):
-    said = {r['id']: r for r in PL.load(qa)}
     idx, kept, words = PL.load(INDEX)['products'], CU.index(), PL.names()
     hold = {r['id']: r['hold'] for r in PL.load(LIST)['products'] if r.get('hold')}
+    shas = {pid: file_sha(os.path.join(DIR, pid + '.png')) for pid in idx}
+    for line in verdicts(idx, os.path.relpath(os.path.abspath(qa), PL.REPO), PL.load(qa), shas):
+        print(line)
     for pid in list(idx):
-        r, q = idx[pid], said.get(pid)
-        # a candidate cut again after that QA is not the one QA saw: `seen` holds the mask of the first reading
+        r = idx[pid]
         f = os.path.join(DIR, pid + '.png')
-        sha = PL.sha(open(f, 'rb').read())
-        if not q or r.get('seen', sha) != sha:
-            continue
-        r.update(eye='ok' if q['verdict'] == 'pass' else 'fails', why=q['reason'], qa_cut=os.path.relpath(os.path.abspath(qa), PL.REPO), seen=sha)
-        if r['eye'] != 'ok':
+        if r.get('eye') != 'ok' or r.get('seen') != shas[pid]:
             continue
         path, why = PL.still_of(pid)
         wait = hold.get(pid) or (None if path == r['still'] else f"its still is not the product's in the registry yet ({why or path})")
