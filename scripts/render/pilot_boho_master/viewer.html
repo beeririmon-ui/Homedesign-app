@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><title>החדרים, לפני ואחרי</title>
-<meta name="claude:search" content="Before and after viewer for repaired home pictures in Hebrew: boho living room and bedroom, Mediterranean bedroom and bathroom. The person picks a room picture, compares the old and the repaired picture, swaps four cushions on the bed and zooms in. Dark full-screen photo with controls below.">
+<meta name="claude:search" content="Before and after viewer for repaired home pictures in Hebrew: boho living room and bedroom, Mediterranean bedroom and bathroom, kitchens, a country bathroom and a Nordic bedroom. The person picks a room picture, compares the old and the repaired picture, swaps four cushions on the bed and zooms in. Dark full-screen photo with controls below.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </footer>
 <script>{
 const $=i=>document.getElementById(i),N=['פשתן זית','כותנה פרומה חלודה','פשתן טבעי','פס יוטה'];
-const V=[{b:'mb0',y:680,c:[0,1,2,3],f:['mb0-c0','mb0-c1','mb0-c2','mb0-c3'],cx:.5,cy:.57},{b:'mb1',y:600,c:[0,3],f:['mb1-c0',0,0,'mb1-c1'],cx:.5,cy:.55},{b:'liv',cx:.5,cy:.6,m:'המסגרות ריקות בתמונה הזאת. ההדפסים נכנסים באתר.'},{b:'med0',cx:.5,cy:.6},{b:'med1',cx:.45,cy:.6},{b:'ba2',cx:.7,cy:.55},{b:'ba1',cx:.55,cy:.6}],T=['שינה בוהו','שינה בוהו, מהצד','סלון בוהו','שינה ים־תיכוני','שינה ים־תיכוני, מהצד','אמבטיה ים־תיכונית','אמבטיה, מבט שני'];
+const V=[{b:'mb0',y:680,c:[0,1,2,3],f:['mb0-c0','mb0-c1','mb0-c2','mb0-c3'],cx:.5,cy:.57},{b:'mb1',y:600,c:[0,3],f:['mb1-c0',0,0,'mb1-c1'],cx:.5,cy:.55},{b:'liv',cx:.5,cy:.6,m:'המסגרות ריקות בתמונה הזאת. ההדפסים נכנסים באתר.'},{b:'med0',cx:.5,cy:.6},{b:'med1',cx:.45,cy:.6},{b:'ba2',cx:.7,cy:.55},{b:'ba1',cx:.55,cy:.6},{b:'wd1',cx:.35,cy:.6},{b:'wd2',cx:.6,cy:.5},{b:'jd2',cx:.4,cy:.5},{b:'mb1c',cx:.55,cy:.6},{b:'nor',cx:.5,cy:.65}],T=['שינה בוהו','שינה בוהו, מהצד','סלון בוהו','שינה ים־תיכוני','שינה ים־תיכוני, מהצד','אמבטיה ים־תיכונית','אמבטיה, מבט שני','פינת אוכל חמה','מטבח חם','מטבח יפנדי','אמבטיה כפרית','שינה נורדי'];
 let v=0,c=0,old=false,z=0;
 const size=center=>{const s=$('s'),W=s.clientWidth,H=s.clientHeight,k=[1,2][z];let h=Math.max(H,W*.5625)*k,w=h*16/9;const x=(s.scrollLeft+W/2)/($('r').offsetWidth||1),y=(s.scrollTop+H/2)/($('r').offsetHeight||1);$('r').style.width=w+'px';$('r').style.height=h+'px';s.scrollLeft=(center?V[v].cx:x)*w-W/2;s.scrollTop=(center?V[v].cy:y)*h-H/2};
 const draw=()=>{const q=V[v],k=q.c||[];if(!k.includes(c))c=0;
