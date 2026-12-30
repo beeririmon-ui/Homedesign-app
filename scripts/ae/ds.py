@@ -434,6 +434,8 @@ def build_card(item_id, product, sku, freight, certs, room, slot, card_id, by):
     materials = [p.get("attr_value") for p in props if "material" in str(p.get("attr_name") or "").lower() and p.get("attr_value")]
     voltage = next((p.get("attr_value") for p in props if "voltage" in str(p.get("attr_name") or "").lower()), None)
     plug = next((p.get("attr_value") for p in props if "plug" in str(p.get("attr_name") or "").lower()), None)
+    # FB163: the seller's own "Certification" attribute (a statement, never a verified document)
+    stated = ", ".join(str(p.get("attr_value")) for p in props if "certific" in str(p.get("attr_name") or "").lower() and p.get("attr_value"))
     opts = sorted([o for o in (freight or {}).get("options") or [] if o.get("fee") is not None], key=lambda o: (o["fee"], o.get("days_max") or 999))
     cheapest = opts[0] if opts else None
     fastest = min(opts, key=lambda o: (o.get("days_max") or 999, o["fee"])) if opts else None
@@ -486,7 +488,7 @@ def build_card(item_id, product, sku, freight, certs, room, slot, card_id, by):
         "status": "candidate",
         "notes": " ".join(notes),
     }
-    if certs is not None or voltage or plug:
+    if certs is not None or voltage or plug or stated:
         safety = {"ce": None, "ip_rating": None, "toy_standard": [], "power": None, "plug_type": plug, "voltage": voltage,
                   "certificates": [], "source": "aliexpress.ds.product.get attributes"}
         for c in (certs or {}).get("certificates") or []:
@@ -494,6 +496,10 @@ def build_card(item_id, product, sku, freight, certs, room, slot, card_id, by):
             if url.startswith("https://"):
                 safety["certificates"].append({"name": name, "url": url, "verified": False})
             if "ce" == name.strip().lower() or name.lower().startswith("ce "):
+                safety["ce"] = True
+        if stated:
+            safety["source"] += "; seller states Certification: " + stated
+            if re.search(r"(?<![A-Za-z])CE(?![A-Za-z])", stated, re.I):
                 safety["ce"] = True
         if certs is not None:
             safety["source"] += " + aliexpress.ds.product.specialinfo.get"
