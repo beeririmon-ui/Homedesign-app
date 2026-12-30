@@ -9,7 +9,9 @@
   "google": 2.9988,
   "byteplus": 0.399
  },
- "stopped": {},
+ "stopped": {
+  "google": "HTTP 402: {\"error\":{\"message\":\"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and b (2026-12-30T12:16)"
+ },
  "jobs": {
   "c1-see-flash38": {
    "state": "generated",
@@ -2289,6 +2291,26 @@
     },
     "stopped": null
    }
+  },
+  "r1-see-flash38": {
+   "state": "failed",
+   "account": "google",
+   "model": "gemini-3.8-flash",
+   "mode": "see",
+   "est_usd": 0.0478,
+   "cost_usd": 0.0,
+   "images": 1,
+   "size": null,
+   "sha": "a5c615f57a089d31",
+   "prompt_sha": null,
+   "doc_sha": null,
+   "products": [],
+   "store": false,
+   "started": "2026-12-30T12:16:02+00:00",
+   "updated": "2026-12-30T12:16:02+00:00",
+   "http": 402,
+   "note": "HTTP 402: {\"error\":{\"message\":\"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your ",
+   "seconds": 0.4
   }
  },
  "events": [
@@ -2427,6 +2449,10 @@
   {
    "t": "2026-12-24T19:01:21+00:00",
    "msg": "c1-live-clean-composite-gemini-n1: a picture, $0.2526"
+  },
+  {
+   "t": "2026-12-30T12:16:02+00:00",
+   "msg": "google stopped: credit or quota"
   }
  ]
 }
