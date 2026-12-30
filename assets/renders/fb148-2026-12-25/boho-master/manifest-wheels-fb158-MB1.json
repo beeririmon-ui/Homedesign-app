@@ -16,89 +16,6 @@
  "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
  "layers": [],
  "wheels": {
-  "trinket-dish": {
-   "slot": "trinket-dish",
-   "z": 90,
-   "shadow_z": 89,
-   "default": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
-   "order": [
-    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
-    "trinket-dish-cj-dark-wood-footed-13"
-   ],
-   "sets": {
-    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": {
-     "default": true,
-     "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
-     "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
-     "source": "the frame's own default layer (unchanged)"
-    },
-    "trinket-dish-cj-dark-wood-footed-13": {
-     "products": [
-      {
-       "card_id": "trinket-dish-cj-dark-wood-footed-13",
-       "card": "data/leads/thin-wheels-2026-12-30/cards/trinket-dish-cj-dark-wood-footed-13.json",
-       "sku": "CJYD232941403CX",
-       "option": null,
-       "role": "trinket-dish"
-      }
-     ],
-     "default": false,
-     "studio": null,
-     "layer": "fb158/layers/MB1/trinket-dish/trinket-dish-cj-dark-wood-footed-13.png",
-     "shadow": "fb158/shadows/MB1/trinket-dish/trinket-dish-cj-dark-wood-footed-13.png",
-     "alpha_px": 2172,
-     "alpha_255_px": 1763,
-     "shadow_px": 3936,
-     "bbox_px": [
-      996,
-      814,
-      1075,
-      847
-     ],
-     "edge_gates": {
-      "jag": {
-       "soft": 0.578,
-       "rough": 1.084,
-       "ok": true
-      },
-      "shadow": {
-       "cut": 0,
-       "torn": 0,
-       "note": false,
-       "ok": true
-      },
-      "ok": true
-     },
-     "order_row": 74,
-     "option_in_wheel": 2,
-     "size_drawn_cm": {
-      "width": 13,
-      "depth": 13,
-      "height": 4.4
-     },
-     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
-     "perspective": {
-      "horizon_y": 651.1,
-      "foot": [
-       [
-        1036,
-        845,
-        610,
-        0.0
-       ]
-      ],
-      "body": "footdish"
-     },
-     "made": "scripts/render/fb158_opt.py",
-     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-e2.json",
-     "rnd2": {
-      "changed_outside": 0
-     },
-     "qa": "waits on QA",
-     "fit": "body moved to the drawing 0.81 -> 0.84 | own outline 0.91"
-    }
-   }
-  },
   "candle-holders": {
    "slot": "candle-holders",
    "z": 100,
@@ -183,5 +100,13 @@
    }
   }
  },
- "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers",
+ "dropped": [
+  {
+   "order_row": 74,
+   "slot": "trinket-dish",
+   "product": "trinket-dish-cj-dark-wood-footed-13",
+   "why": "QA round 20b: hidden behind the bed or the lamp, the product cannot be told"
+  }
+ ]
 }

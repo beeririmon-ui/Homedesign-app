@@ -115,13 +115,21 @@ def frame(f):
         li = M.get('light') or M.get('lights') or []
         for x in li if isinstance(li, list) else [li]:
             q = _find(roots, x.get('file') or x.get('light') or '') if isinstance(x, dict) and x.get('frame', fr) == fr else None
+            if q and x.get('product') and f.split('.')[1] == 'nordic' and r.startswith('dining') and x['product'] not in [w['product'] for w in o['rows']]:
+                continue          # one manifest for both kitchen frames: D1N has only the pendant, D2N only the sconce
             if q:
                 o['lights'].append(q)
         for w in dict.fromkeys([t.get('wheel_manifest'), *(t.get('wheel_manifests') or []), t['manifest']]):
             q = _find(roots, w or '')
             if not q:
                 continue
-            W = json.load(open(q, encoding='utf-8')).get('wheels') or {}
+            W = json.load(open(q, encoding='utf-8'))
+            for nb_ in W.get('neighbours') or [] if 'fb154' in os.path.basename(q) and r == 'living-room' else []:          # fb154: the whole default curtain and the clean pieces beside it, live since MOCK65
+                for r_ in o['rows']:
+                    a = _find([os.path.dirname(q), os.path.dirname(os.path.dirname(q)), *roots], nb_.get('layer') or '')
+                    if a and r_['slot'] == nb_.get('slot') and r_['product'] == nb_.get('product'):
+                        r_.update(layer=a, shadow=_find([os.path.dirname(q), os.path.dirname(os.path.dirname(q)), *roots], nb_.get('shadow') or '') or r_['shadow'])
+            W = W.get('wheels') or {}
             for sl, w_ in W.items():
                 if isinstance(w_, dict) and w_.get('frame', fr) == fr:
                     for k, e in (w_.get('sets') or {}).items():
@@ -146,7 +154,7 @@ def frame(f):
                 if look(x, 'layer') and x.get('product') != d0.get(sl):
                     o['wheels'].setdefault(sl, {})[x['product']] = (look(x, 'layer'), look(x, 'shadow'))
     site_state(f, o)
-    fx = lambda p: p[:-4] + '--fix18c.png' if p and os.path.exists(p[:-4] + '--fix18c.png') else p  # noqa: E731    the clean files of QA round 18, third fix
+    fx = lambda p: next((p[:-4] + k for k in ('--fix20.png', '--fix18c.png') if os.path.exists(p[:-4] + k)), p) if p else p  # noqa: E731    the clean files of QA round 18 (third fix) and of round 20 (px moved between two default layers, the default picture stays the same)
     for r in o['rows']:
         r.update({a: fx(r[a]) for a in ('layer', 'shadow')})
     for w in o['wheels'].values():

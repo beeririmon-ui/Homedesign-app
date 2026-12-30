@@ -16,7 +16,6 @@ NEAR = {
                                     [(1252.5, 1199), (1258, 1197), (1270, 1196), (1282, 1197), (1287, 1200), (1287.3, 1243.5), (1296, 1245.5), (1302.5, 1249.5), (1298, 1254.5), (1291, 1258), (1291, 1262.5), (1283, 1262.5), (1281, 1261), (1265, 1260), (1254, 1259), (1253, 1262.5), (1249.5, 1262), (1249, 1258), (1243, 1253.5), (1240.5, 1249), (1246, 1244.5), (1252.5, 1243)]],
                                  glow=[(1195.5, 1178, 5.5, 9), (1268, 1190.5, 5.5, 8.5)]),
                             dict(tile=('c1', 'ja-table'), skip=('tray', 'candle-holders'), area=[[1100, 1140], [1390, 1140], [1390, 1300], [1100, 1300]], onto='fixed-furniture'),
-                            dict(tile=('c2', 'ja-bowl'), skip=('bowl',), area=[[770, 1150], [990, 1150], [990, 1285], [770, 1285]], onto='fixed-furniture'),
                             dict(tile=('c6', 'ja-tray'), skip=('candle-holders',), made='tray', P=[(1146.8, 1262), (1148, 1258.5), (1172, 1251.5), (1178, 1250.5), (1316, 1254), (1322, 1255.5), (1324.5, 1260), (1324, 1264.5), (1307, 1275.5), (1302, 1277), (1298, 1276.8), (1153, 1271), (1148, 1269.5)])],
     'living-room.mediterranean': [dict(tile=('c2', 'med-table'), skip=('tray', 'candle-holders', 'bowl'), area=[[1520, 1200], [1810, 1225], [1815, 1376], [1520, 1352]], onto='fixed-furniture'),
                                   dict(tile=('c6', 'med-tray2'), skip=('candle-holders', 'bowl'), made='tray', scale=(.75, 1588, 1309), P=[(1480 + .3125 * x, 1180 + .3125 * (y - 727)) for x, y in [(203, 1130), (213, 1115), (235, 1098), (280, 1085), (345, 1081), (450, 1084), (900, 1112), (940, 1124), (962, 1145), (966, 1165), (962, 1190), (940, 1212), (895, 1228), (830, 1234), (760, 1234), (270, 1192), (225, 1172), (206, 1150)]])],
@@ -265,7 +264,19 @@ def _near(f):
     return s
 
 
-def near(f):
+PERM = ('living-room.boho', 'living-room.modern-country', 'living-room.japandi', 'living-room.mediterranean')          # their clean layers became new default files (--fix20, fb158_perm.py): no option needs a neighbour there
+
+
+NOT = ('master.warm-modern', 'master-mb1.warm-modern', 'bath-b1.warm-modern', 'boy.warm-modern')          # QA round 20b: the rows are cleaner without these neighbours
+
+
+def near(f, build=False):
+    if f in (*PERM, *NOT) and not build:
+        return {}
+    return near_(f)
+
+
+def near_(f):
     """the clean neighbours of a frame, kept as PNG in $W158/near/<frame> until their recipe changes"""
     if f not in _n:
         import hashlib

@@ -11,9 +11,12 @@ BYN[201] = dict(n=201, run=1, frame='dining-d2.nordic', slot='paper-towel-holder
 MODEL = 'stands a plain computer model of {what}. Turn the model into the real product, in exactly the same place, with exactly the same outline, size, angle and proportions: {mat} The surface it stands on and everything round it stay as they are; keep its soft contact shadow.'
 from fb158_rows import MAT, ROWS  # noqa: E402,F401
 from fb158_trace import CAP, TR  # noqa: E402
+import fb158_fix20 as F20  # noqa: E402
 
 for _n, (_o, _h) in TR.items():
     ROWS[_n]['trace'] = dict(k=1.368, out=_o, holes=_h, band=4, auto=1)
+F20.rows(ROWS)
+F20.kinds(__import__('fb158_solids'))
 
 
 def slot(n):
@@ -88,6 +91,8 @@ def base(n, **k):
 def _base(n, **k):
     f, sl = slot(n)
     q = ROWS[n]
+    if n in F20.LITBASE:
+        return F20.backdrop(n, f, sl, q.get('hide', ()))[0]
     return picture(f, swap=near(f), skip=(sl, *q.get('skip', ()), *(q.get('hide', ()) if k.pop('hid', 0) else ())), light=False, **k)
 
 
@@ -149,8 +154,8 @@ def trace(job, n, q, T, box):
     return C, o[..., 3] / 255
 
 
-SOFT = (10, 130, 156, 157)
-TINT = {**{n: (4, 1, -1, 6) for n in (81, 95, 134, 145)}, 57: (9, .6, 0, 0), 58: (8, .7, 0, 0), 156: (2, .7, .5, 0), 157: (2, .7, .5, 0), 133: (0, .35, 0, 0), 6: (0, .65, 0, 0), 28: (0, .65, 0, 0), 31: (-2, 1, .5, 3), 32: (-2, 1, .5, 3)}
+SOFT = (10, 57, 58, 130, 139, 140, 150, 151, 156, 157)
+TINT = {**{n: (4, 1, -1, 6) for n in (81, 95, 134, 145)}, 57: (9, .6, 0, 0), 58: (8, .7, 0, 0), 133: (0, .35, 0, 0), 6: (0, .65, 0, 0), 28: (0, .65, 0, 0), 31: (-2, 1, .5, 3), 32: (-2, 1, .5, 3)}
 MC2, MC1 = 'dining-d2.modern-country', 'dining.modern-country'
 LITS = {(MC2, 'counter-vessel'): ('k2', 'lit-mcd2-counter'), (MC2, 'paper-towel-holder'): ('k2', 'lit-mcd2-counter'), (MC2, 'open-shelf-ceramics'): ('k2', 'lit-mcd2-shelf'), (MC1, 'centerpiece-vase'): ('k2', 'lit-mcd1-table'), (MC1, 'candle-holders'): ('k2', 'lit-mcd1-table'),
         ('dining-d2.nordic', 'open-shelf-ceramics'): ('k2', 'lit-nd2-shelf'), ('dining.nordic', 'centerpiece-vase'): ('k3', 'lit-nd1-table'), (MC2, 'cutting-boards'): ('k3', 'lit-mcd2-board'),
@@ -367,12 +372,19 @@ def cut(job, n):
         l_ = cv2.cvtColor(np.float32(C) / 255, cv2.COLOR_BGR2LAB)
         l_ = np.dstack([np.clip(l_[..., 0] + dL * np.clip(l_[..., 0] / 60, .3, 1), 0, 97), l_[..., 1] * k_ + da, l_[..., 2] * k_ + db]).astype(np.float32)
         C = np.clip(cv2.cvtColor(l_, cv2.COLOR_LAB2BGR), 0, 1) * 255
+    if n in F20.TONE:          # after the photo of the SKU: the middle and the reach of the lightness, then the hue
+        l_ = cv2.cvtColor(np.float32(C) / 255, cv2.COLOR_BGR2LAB)
+        t_ = F20.TONE[n]
+        m0 = np.median(l_[a > .9], 0)
+        L1 = t_['L'] + (l_[..., 0] - m0[0]) * np.where(l_[..., 0] < m0[0], t_.get('dark', 1), t_.get('light', 1))
+        l_ = np.dstack([np.clip(L1, 0, 98), t_['a'] + (l_[..., 1] - m0[1]) * t_.get('c', 1), t_['b'] + (l_[..., 2] - m0[2]) * t_.get('c', 1)]).astype(np.float32)
+        C = np.clip(cv2.cvtColor(l_, cv2.COLOR_LAB2BGR), 0, 1) * 255
     if n in SOFT:          # an outline with small teeth: rounded off within a px
         a = np.clip((cv2.GaussianBlur(a, (0, 0), 1.6) - .5) * 1.9 + .5, 0, 1)
     o = np.dstack([C, a * 255])
     o[o[..., 3] < 3] = 0
     o = np.clip(o + .5, 0, 255).astype(np.uint8)
-    if q.get('flowers'):
+    if q.get('flowers') and n not in F20.BUNCH:
         o = on(o, bouquet(n))
     if q.get('booksT'):          # the books as the edit closed them, cut by their outline; not sold
         m = np.zeros((H * 4, WD * 4), np.uint8)
@@ -388,7 +400,18 @@ def cut(job, n):
             cv2.fillPoly(m, [np.int32(p_)], 1)
         D[m == 0] = 0
         o = on(o, D) if q.get('keep_under') else on(D, o)
-    if (f, sl) in LITS and os.path.exists(f'{SC}/edit/{LITS[f, sl][0]}/{LITS[f, sl][1]}.png'):
+    if n in F20.SCALE:
+        o, S = F20.scaled(o, S, F20.SCALE[n])
+    if n in F20.SHIFT:          # the finished piece a few px along its shelf
+        M_ = np.float32([[1, 0, F20.SHIFT[n][0]], [0, 1, F20.SHIFT[n][1]]])
+        o, S = cv2.warpAffine(o, M_, (WD, H)), cv2.warpAffine(S, M_, (WD, H), borderValue=(255,) * 4)
+    if n in F20.BUNCH:          # the whole bunch of the default picture, told from the repaired wall
+        o = on(o, F20.bunch(n, f, F20.backdrop(n, f, sl, q.get('hide', ()))[0]))
+    if n in F20.FIX:
+        if q.get('after'):          # the tone of the piece alone, before the room behind it
+            o, S = q['after'](n, o, S)
+        o, S = F20.apply(n, f, sl, o, S, q.get('hide', ()))
+    elif (f, sl) in LITS and os.path.exists(f'{SC}/edit/{LITS[f, sl][0]}/{LITS[f, sl][1]}.png'):
         o, S = lit(n, o, S)
     elif f in BACKDROP and (f, sl) in _w:          # the old plate has a ghost of the old piece here: the repaired surface goes with the option, its shadow in it
         w = _w[(f, sl)].copy()
@@ -445,7 +468,7 @@ def cut(job, n):
         if S_ is not None:
             w3 = w if S_.ndim == 2 else w[..., None]
             cv2.imwrite(f'{SC}/opt/{n}/nb-{k_}-s.png', np.uint8(S_ * (1 - w3) + 255 * w3 + .5))
-    if q.get('after'):
+    if q.get('after') and n not in F20.FIX:
         o, S = q['after'](n, o, S)
     p = f'{SC}/opt/{n}'
     os.makedirs(p, exist_ok=True)

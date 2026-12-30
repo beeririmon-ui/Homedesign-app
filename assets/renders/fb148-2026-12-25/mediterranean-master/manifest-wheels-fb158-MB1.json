@@ -15,90 +15,14 @@
  "of": "assets/renders/fb148-2026-12-25/mediterranean-master/manifest-wheels-fb148-MB1.json",
  "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
  "layers": [],
- "wheels": {
-  "nightstand-tray": {
+ "wheels": {},
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers",
+ "dropped": [
+  {
+   "order_row": 85,
    "slot": "nightstand-tray",
-   "z": 80,
-   "shadow_z": 79,
-   "default": "desk-tray-cj-acacia-organic-tray-30x20",
-   "order": [
-    "desk-tray-cj-acacia-organic-tray-30x20",
-    "tray-cj-acacia-octagon-25"
-   ],
-   "sets": {
-    "desk-tray-cj-acacia-organic-tray-30x20": {
-     "default": true,
-     "layer": "layers/MB1/nightstand-tray/desk-tray-cj-acacia-organic-tray-30x20.png",
-     "shadow": "shadows/MB1/nightstand-tray/desk-tray-cj-acacia-organic-tray-30x20.png",
-     "source": "the frame's own default layer (unchanged)"
-    },
-    "tray-cj-acacia-octagon-25": {
-     "products": [
-      {
-       "card_id": "tray-cj-acacia-octagon-25",
-       "card": "data/leads/thin-wheels-2026-12-30/cards/tray-cj-acacia-octagon-25.json",
-       "sku": "CJJJJTJT22692-MTP1017 35",
-       "option": null,
-       "role": "nightstand-tray"
-      }
-     ],
-     "default": false,
-     "studio": null,
-     "layer": "fb158/layers/MB1/nightstand-tray/tray-cj-acacia-octagon-25.png",
-     "shadow": "fb158/shadows/MB1/nightstand-tray/tray-cj-acacia-octagon-25.png",
-     "alpha_px": 2820,
-     "alpha_255_px": 2282,
-     "shadow_px": 5175,
-     "bbox_px": [
-      904,
-      821,
-      1034,
-      845
-     ],
-     "edge_gates": {
-      "jag": {
-       "soft": 0.596,
-       "rough": 0.395,
-       "ok": true
-      },
-      "shadow": {
-       "cut": 0,
-       "torn": 0,
-       "note": false,
-       "ok": true
-      },
-      "ok": true
-     },
-     "order_row": 85,
-     "option_in_wheel": 2,
-     "size_drawn_cm": {
-      "width": 25,
-      "depth": 25,
-      "height": 2
-     },
-     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
-     "perspective": {
-      "horizon_y": 654.5,
-      "foot": [
-       [
-        970,
-        839,
-        485,
-        0.0
-       ]
-      ],
-      "body": "octagon"
-     },
-     "made": "scripts/render/fb158_opt.py",
-     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s15.json",
-     "rnd2": {
-      "changed_outside": 0
-     },
-     "qa": "waits on QA",
-     "fit": " | own outline 0.91"
-    }
-   }
+   "product": "tray-cj-acacia-octagon-25",
+   "why": "QA round 20b: hidden behind the bed or the lamp, the product cannot be told"
   }
- },
- "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
+ ]
 }
