@@ -530,13 +530,13 @@
     "run_list_id": "RL-boho-hall-HDx-o2-wall-hooks",
     "step": "o2-wall-hooks",
     "sku": "CJYS105877501AZ",
-    "layer": "layers/HDx/wall-hooks/wall-hooks-cj-rattan-oval-frame-3-hooks-40.png",
-    "shadow": "shadows/HDx/wall-hooks/wall-hooks-cj-rattan-oval-frame-3-hooks-40.png",
+    "layer": "layers/HDx/wall-hooks/wall-hooks-cj-rattan-oval-frame-3-hooks-40--fix18.png",
+    "shadow": "shadows/HDx/wall-hooks/wall-hooks-cj-rattan-oval-frame-3-hooks-40--fix18.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.429,
-      "ok": true
+      "soft": 0.498,
+      "rough": 0.403,
+      "ok": false
      },
      "shadow": {
       "cut": 0,
@@ -544,16 +544,16 @@
       "note": false,
       "ok": true
      },
-     "ok": true
+     "ok": false
     },
-    "alpha_px": 15880,
-    "alpha_255_px": 6612,
-    "shadow_px": 19940,
+    "alpha_px": 13333,
+    "alpha_255_px": 10378,
+    "shadow_px": 38450,
     "bbox_px": [
-     133,
-     211,
+     134,
+     216,
      346,
-     431
+     437
     ],
     "made": {
      "by": "scripts/render/fb150_w21_diff.py",
@@ -563,7 +563,16 @@
      "changed_outside": 0
     },
     "default": false,
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-hall-HDx-o2-wall-hooks.json"
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-f18-rack.json",
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_place.py",
+     "what": "the same rack on the wall of this frame",
+     "previous": {
+      "layer": "layers/HDx/wall-hooks/wall-hooks-cj-rattan-oval-frame-3-hooks-40.png",
+      "shadow": "shadows/HDx/wall-hooks/wall-hooks-cj-rattan-oval-frame-3-hooks-40.png"
+     }
+    }
    }
   ],
   "wall-sconce": [
@@ -689,13 +698,13 @@
     "run_list_id": "RL-boho-hall-HDx-o3-wall-sconce",
     "step": "o3-wall-sconce",
     "sku": "12000051390790003",
-    "layer": "layers/HDx/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
-    "shadow": "shadows/HDx/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
-    "light": "light/HDx/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
+    "layer": "layers/HDx/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943--fix18.png",
+    "shadow": "shadows/HDx/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943--fix18.png",
+    "light": "light/HDx/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943--fix18.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.742,
+      "soft": 0.848,
+      "rough": 0.818,
       "ok": true
      },
      "shadow": {
@@ -706,14 +715,14 @@
      },
      "ok": true
     },
-    "alpha_px": 16724,
-    "alpha_255_px": 13840,
-    "shadow_px": 20486,
+    "alpha_px": 16427,
+    "alpha_255_px": 14422,
+    "shadow_px": 26692,
     "bbox_px": [
      499,
      328,
-     643,
-     526
+     656,
+     483
     ],
     "made": {
      "by": "scripts/render/fb150_w21_diff.py",
@@ -723,7 +732,17 @@
      "changed_outside": 0
     },
     "default": false,
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-hall-HDx-o3-wall-sconce.json"
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-hall-HDx-o3-wall-sconce.json",
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_flat.py",
+     "what": "the head as drawn for the other hall frame, mirrored: the arm goes into the socket, a low knob on top",
+     "previous": {
+      "layer": "layers/HDx/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
+      "shadow": "shadows/HDx/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
+      "light": "light/HDx/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png"
+     }
+    }
    }
   ],
   "table-lamp": [

@@ -521,12 +521,12 @@
    "run_list_id": "RL-modern-country-boy-K-boy-d-bedspread",
    "step": "d-bedspread",
    "sku": "CJCS299536706FU",
-   "layer": "layers/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220.png",
-   "shadow": "shadows/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220.png",
+   "layer": "layers/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220--fix18.png",
+   "shadow": "shadows/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220--fix18.png",
    "edge_gates": {
     "jag": {
      "soft": 1.0,
-     "rough": 0.749,
+     "rough": 0.619,
      "ok": true
     },
     "shadow": {
@@ -537,14 +537,14 @@
     },
     "ok": true
    },
-   "alpha_px": 180622,
-   "alpha_255_px": 167316,
-   "shadow_px": 59268,
+   "alpha_px": 175356,
+   "alpha_255_px": 163787,
+   "shadow_px": 42637,
    "bbox_px": [
     766,
     951,
-    1540,
-    1399
+    1541,
+    1400
    ],
    "registration": {
     "method": "sift-affine",
@@ -567,7 +567,19 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-d-bedspread.json",
    "z": 100,
    "shadow_z": 99,
-   "default": true
+   "default": true,
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "fix": {
+    "round": "QA round 18 fix, 2026-12-30",
+    "by": "scripts/render/fb150_fix18_beds.py",
+    "what": "pieces of the old striped bedding beside the hem taken out of the cover",
+    "previous": {
+     "layer": "layers/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220.png",
+     "shadow": "shadows/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220.png"
+    }
+   }
   },
   {
    "slot": "soft-toy",
@@ -1513,12 +1525,12 @@
     "run_list_id": "RL-modern-country-boy-K-boy-o3-bedding",
     "step": "o3-bedding",
     "sku": "CJCS2783876",
-    "layer": "layers/K-boy/bedding/bedding-cj-washed-linen-natural-set.png",
-    "shadow": "shadows/K-boy/bedding/bedding-cj-washed-linen-natural-set.png",
+    "layer": "layers/K-boy/bedding/bedding-cj-washed-linen-natural-set--fix18.png",
+    "shadow": "shadows/K-boy/bedding/bedding-cj-washed-linen-natural-set--fix18.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.959,
-      "rough": 0.776,
+      "soft": 0.983,
+      "rough": 0.61,
       "ok": true
      },
      "shadow": {
@@ -1529,14 +1541,14 @@
      },
      "ok": true
     },
-    "alpha_px": 280655,
-    "alpha_255_px": 261206,
-    "shadow_px": 8243,
+    "alpha_px": 255158,
+    "alpha_255_px": 239974,
+    "shadow_px": 6710,
     "bbox_px": [
      456,
      925,
-     1651,
-     1513
+     1582,
+     1330
     ],
     "made": {
      "by": "scripts/render/fb150_w21_hand.py",
@@ -1546,7 +1558,16 @@
      "changed_outside": 0
     },
     "default": false,
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-o3-bedding.json"
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-o3-bedding.json",
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_beds.py",
+     "what": "the stripes of the old bedding between the bars, on the post and on the floor taken out",
+     "previous": {
+      "layer": "layers/K-boy/bedding/bedding-cj-washed-linen-natural-set.png",
+      "shadow": "shadows/K-boy/bedding/bedding-cj-washed-linen-natural-set.png"
+     }
+    }
    }
   ],
   "pillowcase": [
@@ -1671,8 +1692,8 @@
     "run_list_id": "RL-modern-country-boy-K-boy-o3-pillowcase",
     "step": "o3-pillowcase",
     "sku": "CJYD301974206FU",
-    "layer": "layers/K-boy/pillowcase/pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green.png",
-    "shadow": "shadows/K-boy/pillowcase/pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green.png",
+    "layer": "layers/K-boy/pillowcase/pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green--fix18.png",
+    "shadow": "shadows/K-boy/pillowcase/pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green--fix18.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -1687,7 +1708,7 @@
      },
      "ok": true
     },
-    "alpha_px": 88744,
+    "alpha_px": 88743,
     "alpha_255_px": 79122,
     "shadow_px": 13330,
     "bbox_px": [
@@ -1704,7 +1725,16 @@
      "changed_outside": 0
     },
     "default": false,
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-o3-pillowcase.json"
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-o3-pillowcase.json",
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_beds.py",
+     "what": "the outline of the teddy bear gone from the left pillow",
+     "previous": {
+      "layer": "layers/K-boy/pillowcase/pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green.png",
+      "shadow": "shadows/K-boy/pillowcase/pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green.png"
+     }
+    }
    }
   ],
   "bedspread": [
@@ -1716,12 +1746,12 @@
     "run_list_id": "RL-modern-country-boy-K-boy-d-bedspread",
     "step": "d-bedspread",
     "sku": "CJCS299536706FU",
-    "layer": "layers/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220.png",
-    "shadow": "shadows/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220.png",
+    "layer": "layers/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220--fix18.png",
+    "shadow": "shadows/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220--fix18.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.749,
+      "rough": 0.619,
       "ok": true
      },
      "shadow": {
@@ -1732,14 +1762,14 @@
      },
      "ok": true
     },
-    "alpha_px": 180622,
-    "alpha_255_px": 167316,
-    "shadow_px": 59268,
+    "alpha_px": 175356,
+    "alpha_255_px": 163787,
+    "shadow_px": 42637,
     "bbox_px": [
      766,
      951,
-     1540,
-     1399
+     1541,
+     1400
     ],
     "registration": {
      "method": "sift-affine",
@@ -1762,7 +1792,19 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-d-bedspread.json",
     "z": 100,
     "shadow_z": 99,
-    "default": true
+    "default": true,
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_beds.py",
+     "what": "pieces of the old striped bedding beside the hem taken out of the cover",
+     "previous": {
+      "layer": "layers/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220.png",
+      "shadow": "shadows/K-boy/bedspread/bedspread-cj-muslin-grid-gauze-sage-160x220.png"
+     }
+    }
    },
    {
     "slot": "bedspread",
@@ -1772,8 +1814,8 @@
     "run_list_id": "RL-modern-country-boy-K-boy-o2-bedspread",
     "step": "o2-bedspread",
     "sku": "CJYD2786250",
-    "layer": "layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
-    "shadow": "shadows/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+    "layer": "layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--fix18.png",
+    "shadow": "shadows/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--fix18.png",
     "registration": {
      "method": "sift-affine",
      "inliers": 352,
@@ -1798,14 +1840,37 @@
     },
     "default": false,
     "fix": {
-     "round": "QA round 14, second pass",
-     "by": "scripts/render/fb150_fix14b_publish.py",
-     "what": "back to the file from before round 14: two ways were tried (the quilt of the boho room, the folds of the default spread of this bed); both leave a seam or a wrong light patch by the basket",
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_beds.py",
+     "what": "pieces of the old striped bedding beside the hem taken out of the cover",
      "previous": {
-      "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--f14.png",
-      "shadow": "assets/renders/fb148-2026-12-25/modern-country-boy/shadows/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--f14.png"
+      "layer": "layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+      "shadow": "shadows/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt.png"
      }
-    }
+    },
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.857,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 14,
+      "torn": 23,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 144755,
+    "alpha_255_px": 125353,
+    "shadow_px": 55844,
+    "bbox_px": [
+     745,
+     920,
+     1618,
+     1470
+    ]
    },
    {
     "slot": "bedspread",

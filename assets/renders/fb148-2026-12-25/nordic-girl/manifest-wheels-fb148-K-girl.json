@@ -247,30 +247,30 @@
     "run_list_id": "RL-nordic-girl-K-girl-o2-bedspread",
     "step": "o2-bedspread",
     "sku": "CJYD2786250",
-    "layer": "layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
-    "shadow": "shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+    "layer": "layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fix18.png",
+    "shadow": "shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fix18.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.877,
+      "rough": 0.507,
       "ok": true
      },
      "shadow": {
-      "cut": 74,
+      "cut": 0,
       "torn": 7,
-      "note": true,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 233433,
-    "alpha_255_px": 204464,
-    "shadow_px": 103330,
+    "alpha_px": 274775,
+    "alpha_255_px": 257672,
+    "shadow_px": 92286,
     "bbox_px": [
-     626,
+     622,
      886,
-     1439,
-     1511
+     1440,
+     1512
     ],
     "registration": {
      "method": "sift-affine",
@@ -294,7 +294,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_beds.py",
+     "what": "the second cover closed: the same picture, no longer see-through",
+     "previous": {
+      "layer": "layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+      "shadow": "shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png"
+     }
+    }
    }
   ],
   "cushions": [
@@ -660,12 +669,12 @@
     "run_list_id": "RL-nordic-girl-K-girl-o3-bedding",
     "step": "o3-bedding",
     "sku": "CJCS2783876",
-    "layer": "layers/K-girl/bedding/bedding-cj-washed-linen-natural-set.png",
-    "shadow": "shadows/K-girl/bedding/bedding-cj-washed-linen-natural-set.png",
+    "layer": "layers/K-girl/bedding/bedding-cj-washed-linen-natural-set--fix18.png",
+    "shadow": "shadows/K-girl/bedding/bedding-cj-washed-linen-natural-set--fix18.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.983,
-      "rough": 0.253,
+      "soft": 0.998,
+      "rough": 0.239,
       "ok": true
      },
      "shadow": {
@@ -676,14 +685,14 @@
      },
      "ok": true
     },
-    "alpha_px": 257779,
-    "alpha_255_px": 251049,
-    "shadow_px": 18335,
+    "alpha_px": 224299,
+    "alpha_255_px": 215861,
+    "shadow_px": 2072,
     "bbox_px": [
      447,
      908,
-     1400,
-     1424
+     1298,
+     1330
     ],
     "made": {
      "by": "scripts/render/fb150_w21_hand.py",
@@ -693,7 +702,16 @@
      "changed_outside": 0
     },
     "default": false,
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-girl-K-girl-o3-bedding.json"
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-girl-K-girl-o3-bedding.json",
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_beds.py",
+     "what": "the linen ends inside the hem of the cover",
+     "previous": {
+      "layer": "layers/K-girl/bedding/bedding-cj-washed-linen-natural-set.png",
+      "shadow": "shadows/K-girl/bedding/bedding-cj-washed-linen-natural-set.png"
+     }
+    }
    }
   ],
   "wall-sconce": [
@@ -705,9 +723,9 @@
     "run_list_id": "RL-nordic-girl-K-girl-o2-wall-sconce",
     "step": "o2-wall-sconce",
     "sku": "CJYD223337102BY",
-    "layer": "layers/K-girl/wall-sconce/wall-sconce-cj-black-swing-arm-fabric--v3.png",
-    "shadow": "shadows/K-girl/wall-sconce/wall-sconce-cj-black-swing-arm-fabric--v2.png",
-    "light": "light/K-girl/wall-sconce/wall-sconce-cj-black-swing-arm-fabric--v2.png",
+    "layer": "layers/K-girl/wall-sconce/wall-sconce-cj-black-swing-arm-fabric--fix18.png",
+    "shadow": "shadows/K-girl/wall-sconce/wall-sconce-cj-black-swing-arm-fabric--fix18.png",
+    "light": "light/K-girl/wall-sconce/wall-sconce-cj-black-swing-arm-fabric--fix18.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -716,15 +734,15 @@
      },
      "shadow": {
       "cut": 0,
-      "torn": 0,
+      "torn": 4,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 25134,
+    "alpha_px": 25130,
     "alpha_255_px": 18862,
-    "shadow_px": 34071,
+    "shadow_px": 33360,
     "bbox_px": [
      1320,
      432,
@@ -742,7 +760,17 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-girl-K-girl-o2-wall-sconce.json",
     "no_default": true,
     "z": 8,
-    "shadow_z": 7
+    "shadow_z": 7,
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_flat.py",
+     "what": "the cable and its shadow end behind the top edge of the board",
+     "previous": {
+      "layer": "layers/K-girl/wall-sconce/wall-sconce-cj-black-swing-arm-fabric--v3.png",
+      "shadow": "shadows/K-girl/wall-sconce/wall-sconce-cj-black-swing-arm-fabric--v2.png",
+      "light": "light/K-girl/wall-sconce/wall-sconce-cj-black-swing-arm-fabric--v2.png"
+     }
+    }
    }
   ],
   "bookshelf": [

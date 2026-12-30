@@ -645,12 +645,12 @@
     "run_list_id": "RL-nordic-hall-H0-o3-wall-hooks",
     "step": "o3-wall-hooks",
     "sku": "12000058112080850",
-    "layer": "layers/H0/wall-hooks/wall-hooks-aliexpress-pine-oval-pegs-4pcs.png",
-    "shadow": "shadows/H0/wall-hooks/wall-hooks-aliexpress-pine-oval-pegs-4pcs.png",
+    "layer": "layers/H0/wall-hooks/wall-hooks-aliexpress-pine-oval-pegs-4pcs--fix18.png",
+    "shadow": "shadows/H0/wall-hooks/wall-hooks-aliexpress-pine-oval-pegs-4pcs--fix18.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.765,
+      "soft": 0.889,
+      "rough": 1.041,
       "ok": true
      },
      "shadow": {
@@ -661,14 +661,14 @@
      },
      "ok": true
     },
-    "alpha_px": 13260,
-    "alpha_255_px": 9522,
-    "shadow_px": 14662,
+    "alpha_px": 4793,
+    "alpha_255_px": 3224,
+    "shadow_px": 9850,
     "bbox_px": [
-     280,
-     426,
-     514,
-     540
+     287,
+     448,
+     508,
+     521
     ],
     "made": {
      "by": "scripts/render/fb150_w21_diff.py",
@@ -678,7 +678,16 @@
      "changed_outside": 0
     },
     "default": false,
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-hall-H0-o3-wall-hooks.json"
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-hall-H0-o3-wall-hooks.json",
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_flat.py",
+     "what": "each hook to 60 % round its own middle: 10-11 cm; four units",
+     "previous": {
+      "layer": "layers/H0/wall-hooks/wall-hooks-aliexpress-pine-oval-pegs-4pcs.png",
+      "shadow": "shadows/H0/wall-hooks/wall-hooks-aliexpress-pine-oval-pegs-4pcs.png"
+     }
+    }
    }
   ],
   "console-vessel": [

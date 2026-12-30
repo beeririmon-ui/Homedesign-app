@@ -453,12 +453,12 @@
    },
    "run_list_id": "RL-japandi-girl-K-girl-d-bedspread",
    "step": "d-bedspread",
-   "layer": "layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
-   "shadow": "shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+   "layer": "layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fix18.png",
+   "shadow": "shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fix18.png",
    "edge_gates": {
     "jag": {
      "soft": 1.0,
-     "rough": 0.949,
+     "rough": 0.699,
      "ok": true
     },
     "shadow": {
@@ -469,14 +469,14 @@
     },
     "ok": true
    },
-   "alpha_px": 210063,
-   "alpha_255_px": 177144,
-   "shadow_px": 121359,
+   "alpha_px": 283673,
+   "alpha_255_px": 269624,
+   "shadow_px": 104433,
    "bbox_px": [
     680,
     928,
-    1662,
-    1428
+    1663,
+    1429
    ],
    "registration": {
     "method": "sift-affine",
@@ -499,7 +499,19 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-girl-K-girl-d-bedspread.json",
    "z": 90,
    "shadow_z": 89,
-   "default": true
+   "default": true,
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "fix": {
+    "round": "QA round 18 fix, 2026-12-30",
+    "by": "scripts/render/fb150_fix18_beds.py",
+    "what": "the default cover closed: the same picture, no longer see-through",
+    "previous": {
+     "layer": "layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+     "shadow": "shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png"
+    }
+   }
   },
   {
    "slot": "cushions",
@@ -1268,30 +1280,30 @@
     "option": null,
     "run_list_id": "RL-japandi-girl-K-girl-o2-pillowcase",
     "step": "o2-pillowcase",
-    "layer": "layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki.png",
-    "shadow": "shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki.png",
+    "layer": "layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki--fix18.png",
+    "shadow": "shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki--fix18.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.875,
-      "rough": 0.822,
+      "soft": 0.958,
+      "rough": 0.847,
       "ok": true
      },
      "shadow": {
-      "cut": 33,
-      "torn": 34,
-      "note": true,
+      "cut": 0,
+      "torn": 33,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 78693,
-    "alpha_255_px": 71694,
-    "shadow_px": 49050,
+    "alpha_px": 84772,
+    "alpha_255_px": 77559,
+    "shadow_px": 34785,
     "bbox_px": [
      469,
      771,
-     975,
-     1017
+     976,
+     1018
     ],
     "registration": {
      "method": "sift-affine",
@@ -1315,7 +1327,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_beds.py",
+     "what": "the corner under the old cushion drawn out: both pillows whole down to the sheet",
+     "previous": {
+      "layer": "layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki.png",
+      "shadow": "shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki.png"
+     }
+    }
    }
   ],
   "bedspread": [
@@ -1328,12 +1349,12 @@
     },
     "run_list_id": "RL-japandi-girl-K-girl-d-bedspread",
     "step": "d-bedspread",
-    "layer": "layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
-    "shadow": "shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+    "layer": "layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fix18.png",
+    "shadow": "shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fix18.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.949,
+      "rough": 0.699,
       "ok": true
      },
      "shadow": {
@@ -1344,14 +1365,14 @@
      },
      "ok": true
     },
-    "alpha_px": 210063,
-    "alpha_255_px": 177144,
-    "shadow_px": 121359,
+    "alpha_px": 283673,
+    "alpha_255_px": 269624,
+    "shadow_px": 104433,
     "bbox_px": [
      680,
      928,
-     1662,
-     1428
+     1663,
+     1429
     ],
     "registration": {
      "method": "sift-affine",
@@ -1374,7 +1395,19 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-girl-K-girl-d-bedspread.json",
     "z": 90,
     "shadow_z": 89,
-    "default": true
+    "default": true,
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_beds.py",
+     "what": "the default cover closed: the same picture, no longer see-through",
+     "previous": {
+      "layer": "layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+      "shadow": "shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png"
+     }
+    }
    },
    {
     "slot": "bedspread",
@@ -1710,13 +1743,13 @@
     "run_list_id": "RL-japandi-girl-K-girl-o2-pendant",
     "step": "o2-pendant",
     "sku": "CJYD243199105EV",
-    "layer": "layers/K-girl/pendant/pendant-cj-silk-pumpkin-lantern-30.png",
-    "shadow": "shadows/K-girl/pendant/pendant-cj-silk-pumpkin-lantern-30.png",
-    "light": "light/K-girl/pendant/pendant-cj-silk-pumpkin-lantern-30.png",
+    "layer": "layers/K-girl/pendant/pendant-cj-silk-pumpkin-lantern-30--fix18.png",
+    "shadow": "shadows/K-girl/pendant/pendant-cj-silk-pumpkin-lantern-30--fix18.png",
+    "light": "light/K-girl/pendant/pendant-cj-silk-pumpkin-lantern-30--fix18.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.241,
+      "soft": 0.695,
+      "rough": 0.252,
       "ok": true
      },
      "shadow": {
@@ -1727,14 +1760,14 @@
      },
      "ok": true
     },
-    "alpha_px": 27450,
-    "alpha_255_px": 22956,
-    "shadow_px": 2663,
+    "alpha_px": 17131,
+    "alpha_255_px": 15132,
+    "shadow_px": 0,
     "bbox_px": [
-     773,
+     796,
      0,
-     1021,
-     442
+     1001,
+     412
     ],
     "made": {
      "by": "scripts/render/fb150_w21_diff.py",
@@ -1744,10 +1777,20 @@
      "changed_outside": 0
     },
     "default": false,
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-girl-K-girl-o2-pendant.json",
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-f18-pumpkin.json",
     "no_default": true,
     "z": 120,
-    "shadow_z": 119
+    "shadow_z": 119,
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_place.py",
+     "what": "the pumpkin lantern with full round sides, thin close ribs and a black ring, 30 cm: drawn in code from the SKU, one paid edit made it silk",
+     "previous": {
+      "layer": "layers/K-girl/pendant/pendant-cj-silk-pumpkin-lantern-30.png",
+      "shadow": "shadows/K-girl/pendant/pendant-cj-silk-pumpkin-lantern-30.png",
+      "light": "light/K-girl/pendant/pendant-cj-silk-pumpkin-lantern-30.png"
+     }
+    }
    }
   ]
  },

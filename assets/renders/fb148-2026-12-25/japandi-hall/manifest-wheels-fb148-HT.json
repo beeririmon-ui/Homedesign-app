@@ -481,9 +481,9 @@
     "run_list_id": "RL-japandi-hall-HT-o3-wall-sconce",
     "step": "o3-wall-sconce",
     "sku": "CJYD2709371",
-    "layer": "layers/HT/wall-sconce/wall-sconce-cj-white-fabric-cube-15.png",
-    "shadow": "shadows/HT/wall-sconce/wall-sconce-cj-white-fabric-cube-15.png",
-    "light": "light/HT/wall-sconce/wall-sconce-cj-white-fabric-cube-15.png",
+    "layer": "layers/HT/wall-sconce/wall-sconce-cj-white-fabric-cube-15--fix18.png",
+    "shadow": "shadows/HT/wall-sconce/wall-sconce-cj-white-fabric-cube-15--fix18.png",
+    "light": "light/HT/wall-sconce/wall-sconce-cj-white-fabric-cube-15--fix18.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -498,7 +498,7 @@
      },
      "ok": true
     },
-    "alpha_px": 19519,
+    "alpha_px": 19518,
     "alpha_255_px": 17448,
     "shadow_px": 7260,
     "bbox_px": [
@@ -515,7 +515,17 @@
      "changed_outside": 0
     },
     "default": false,
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-hall-HT-o3-wall-sconce.json"
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-hall-HT-o3-wall-sconce.json",
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_flat.py",
+     "what": "the dark frame made thin and white, as sold",
+     "previous": {
+      "layer": "layers/HT/wall-sconce/wall-sconce-cj-white-fabric-cube-15.png",
+      "shadow": "shadows/HT/wall-sconce/wall-sconce-cj-white-fabric-cube-15.png",
+      "light": "light/HT/wall-sconce/wall-sconce-cj-white-fabric-cube-15.png"
+     }
+    }
    }
   ],
   "bench-cushion": [
@@ -585,8 +595,8 @@
     "run_list_id": "RL-japandi-hall-HT-o2-bench-cushion",
     "step": "o2-bench-cushion",
     "sku": "12000045641914393",
-    "layer": "layers/HT/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5.png",
-    "shadow": "shadows/HT/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5.png",
+    "layer": "layers/HT/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5--fix18.png",
+    "shadow": "shadows/HT/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5--fix18.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -594,21 +604,21 @@
       "ok": true
      },
      "shadow": {
-      "cut": 1548,
+      "cut": 1551,
       "torn": 67,
       "note": true,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 142921,
+    "alpha_px": 142656,
     "alpha_255_px": 125256,
-    "shadow_px": 87164,
+    "shadow_px": 78978,
     "bbox_px": [
      1132,
      1148,
-     2182,
-     1511
+     2183,
+     1512
     ],
     "registration": {
      "method": "sift-affine",
@@ -632,7 +642,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 18 fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18_flat.py",
+     "what": "the see-through streaks in the top of the cushion closed",
+     "previous": {
+      "layer": "layers/HT/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5.png",
+      "shadow": "shadows/HT/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5.png"
+     }
+    }
    }
   ],
   "bench-throw": [
