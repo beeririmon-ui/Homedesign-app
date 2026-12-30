@@ -98,7 +98,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 77.6,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "two shots drew ribs, not the square grid; this is our own grid-gauze still of the sibling blanket in the khaki of the SKU: compare the weave",
@@ -185,7 +185,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 82.9,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -277,10 +277,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 36.6,
-     "sku": 53.4,
-     "dL85": -16.8,
-     "dL50": -14.0,
-     "against": "product on white",
+     "sku": 65.0,
+     "dL85": -28.4,
+     "dL50": -15.2,
+     "against": "product area",
      "flag": true
     }
    },
@@ -358,7 +358,11 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 91.7,
-     "against": "scene photo without a crop"
+     "sku": 85.7,
+     "dL85": 6.0,
+     "dL50": 1.5,
+     "against": "product area",
+     "flag": false
     }
    },
    "note": "fixed as QA asked",
@@ -462,7 +466,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 39.9,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -668,7 +672,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 40.6,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -772,7 +776,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 60.1,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -857,7 +861,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 25.1,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "QA passed it before with a note: less wavy than the SKU",
@@ -865,9 +869,9 @@
   },
   {
    "still": "still-s30-x-pumpkin",
-   "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-pumpkin--v3.webp",
-   "sha256": "bc1cc601ccd84e21c27f30da0a9bd51d23a08bb251c5bb3fa553fbf1c4b8dd8e",
-   "batch": 7,
+   "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-pumpkin--v4.webp",
+   "sha256": "bee598e65b12c7ac3d6827f9c71b51589045244e68f1ea6994911aebb14ed5e8",
+   "batch": 8,
    "plan": "exists",
    "products": [
     {
@@ -898,70 +902,80 @@
    "prompt_records": [],
    "post": {
     "tool": "scripts/render/stills30/cutfix.py",
-    "recipe": "cutops3.py F['x-pumpkin']"
+    "recipe": "cutops4.py F['x-pumpkin']"
    },
    "facts": null,
    "check": {
     "supplier_pixels": {
      "verdict": "no copy",
      "photos": 5,
-     "inliers": 4,
-     "ncc": 0.006
+     "inliers": 3,
+     "ncc": null
     },
     "backdrop_lab": [
      91.9,
      1.0,
      6.9
     ],
-    "height_over_width_seen": 0.899,
+    "height_over_width_seen": 0.898,
     "fill": 0.719,
     "centre": [
      0.5,
      0.323
     ],
     "shadow_right_left": [
-     100481,
-     98521
+     96225,
+     94268
     ],
     "eye": "compared beside the SKU photo",
     "lab": [
-     93.9,
+     93.6,
      1.2,
      15.7
     ],
     "proportion": {
-     "seen": 0.899,
+     "seen": 0.898,
      "card_range": "no height or width on the card"
     },
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 96.8,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
-   "note": "20 ribs, ten dark lines of one width in front, both sides alike, height 0.41 of the width; the outermost line on each side starts at half height",
-   "status": "waits on QA (FOR-QA-STILLS-30-7); HD_PUBLIC=0",
+   "note": "every rib runs to the outline and is cut there, both sides alike, lines thin toward the ring and the sides, no line at the outline itself, the lower edge in the colour of the cloth. A 1 px break in some lines at half height, seen from x2",
+   "status": "waits on QA (FOR-QA-STILLS-30-8); HD_PUBLIC=0",
    "previous": {
-    "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-pumpkin--v2.webp",
-    "sha256": "d573eec3117613851fcb6f9ae44ef0302f4e93ecd60e9850d945279404300093",
+    "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-pumpkin--v3.webp",
+    "sha256": "bc1cc601ccd84e21c27f30da0a9bd51d23a08bb251c5bb3fa553fbf1c4b8dd8e",
     "post": {
      "tool": "scripts/render/stills30/cutfix.py",
-     "recipe": "cutops.py F['x-pumpkin']"
+     "recipe": "cutops3.py F['x-pumpkin']"
     },
-    "qa": "fail",
-    "note": "our own 3D body in code (height 0.42 of the width, round sides, 18 ribs); the text shot is not used",
+    "note": "20 ribs, ten dark lines of one width in front, both sides alike, height 0.41 of the width; the outermost line on each side starts at half height",
+    "left_out": null,
     "previous": {
-     "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-pumpkin.webp",
-     "sha256": "da1cd113befc81da48d217087a2a66bf1bead8deab68e081a5eac475d120a3a2",
+     "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-pumpkin--v2.webp",
+     "sha256": "d573eec3117613851fcb6f9ae44ef0302f4e93ecd60e9850d945279404300093",
      "post": {
-      "tool": "ex",
-      "pend": true
+      "tool": "scripts/render/stills30/cutfix.py",
+      "recipe": "cutops.py F['x-pumpkin']"
      },
      "qa": "fail",
-     "note": null
+     "note": "our own 3D body in code (height 0.42 of the width, round sides, 18 ribs); the text shot is not used",
+     "previous": {
+      "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-pumpkin.webp",
+      "sha256": "da1cd113befc81da48d217087a2a66bf1bead8deab68e081a5eac475d120a3a2",
+      "post": {
+       "tool": "ex",
+       "pend": true
+      },
+      "qa": "fail",
+      "note": null
+     }
     }
    },
-   "version": 3
+   "version": 4
   },
   {
    "still": "still-s30-duvet-lightgray",
@@ -1058,7 +1072,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 74.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -1147,10 +1161,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 89.4,
-     "sku": 89.1,
+     "sku": 89.2,
      "dL85": 0.3,
      "dL50": -0.8,
-     "against": "product on white",
+     "against": "product area",
      "flag": false
     }
    },
@@ -1253,7 +1267,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 48.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -1375,11 +1389,11 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 81.5,
-     "sku": 91.9,
-     "dL85": -10.4,
-     "dL50": -3.7,
-     "against": "product on white",
-     "flag": true
+     "sku": 81.2,
+     "dL85": 0.2,
+     "dL50": 0.8,
+     "against": "product area",
+     "flag": false
     }
    },
    "note": null,
@@ -1489,10 +1503,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 79.1,
-     "sku": 87.4,
-     "dL85": -8.3,
-     "dL50": -5.9,
-     "against": "product on white",
+     "sku": 86.2,
+     "dL85": -7.1,
+     "dL50": -9.5,
+     "against": "product area",
      "flag": false
     }
    },
@@ -1578,7 +1592,11 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 79.4,
-     "against": "scene photo without a crop"
+     "sku": 82.6,
+     "dL85": -3.2,
+     "dL50": -14.5,
+     "against": "product area",
+     "flag": false
     }
    },
    "note": null,
@@ -1663,10 +1681,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 83.2,
-     "sku": 82.3,
-     "dL85": 0.9,
-     "dL50": 5.8,
-     "against": "product on white",
+     "sku": 82.2,
+     "dL85": 1.0,
+     "dL50": 5.9,
+     "against": "product area",
      "flag": false
     }
    },
@@ -1753,7 +1771,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 91.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -1842,7 +1860,11 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 82.7,
-     "against": "scene photo without a crop"
+     "sku": 84.5,
+     "dL85": -1.8,
+     "dL50": -0.2,
+     "against": "product area",
+     "flag": false
     }
    },
    "note": null,
@@ -1944,7 +1966,11 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 61.6,
-     "against": "scene photo without a crop"
+     "sku": 84.5,
+     "dL85": -22.9,
+     "dL50": -3.3,
+     "against": "product area",
+     "flag": true
     }
    },
    "note": null,
@@ -2044,7 +2070,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 72.0,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -2137,7 +2163,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 79.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "a +2",
@@ -2243,7 +2269,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 82.8,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "b +2",
@@ -2432,7 +2458,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 81.1,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -2534,7 +2560,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 45.6,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -2643,10 +2669,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 51.1,
-     "sku": 55.6,
-     "dL85": -4.5,
+     "sku": 55.4,
+     "dL85": -4.4,
      "dL50": -5.1,
-     "against": "product on white",
+     "against": "product area",
      "flag": false
     }
    },
@@ -2734,10 +2760,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 83.4,
-     "sku": 85.2,
-     "dL85": -1.8,
-     "dL50": 1.0,
-     "against": "product on white",
+     "sku": 84.7,
+     "dL85": -1.3,
+     "dL50": 1.3,
+     "against": "product area",
      "flag": false
     }
    },
@@ -2821,7 +2847,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 55.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -2916,7 +2942,7 @@
      "sku": 65.8,
      "dL85": 1.7,
      "dL50": -4.5,
-     "against": "product on white",
+     "against": "product area",
      "flag": false
     }
    },
@@ -3203,7 +3229,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 93.8,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -3282,7 +3308,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 93.9,
-     "against": "scene photo without a crop"
+     "against": "skipped: product not cleanly separable"
     }
    },
    "note": "two lamps, 1.25 wider",
@@ -3383,7 +3409,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 85.2,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -3470,7 +3496,7 @@
     "backdrop_patch_px": 367,
     "lightness_p85": {
      "ours": 92.8,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -3553,7 +3579,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 97.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "the globe drawn again as one smooth even curve, round at the bottom, height/width 0.87",
@@ -3662,10 +3688,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 78.8,
-     "sku": 82.5,
+     "sku": 82.4,
      "dL85": -3.6,
-     "dL50": -0.6,
-     "against": "product on white",
+     "dL50": -0.4,
+     "against": "product area",
      "flag": false
     }
    },
@@ -3752,7 +3778,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 55.1,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -3847,11 +3873,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 83.8,
-     "sku": 86.5,
-     "dL85": -2.8,
-     "dL50": -3.3,
-     "against": "product on white",
-     "flag": false
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "fixed as QA asked",
@@ -3952,7 +3974,7 @@
     "backdrop_patch_px": 5,
     "lightness_p85": {
      "ours": 87.7,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -4043,10 +4065,10 @@
     "backdrop_patch_px": 696,
     "lightness_p85": {
      "ours": 97.1,
-     "sku": 90.8,
-     "dL85": 6.3,
-     "dL50": 8.0,
-     "against": "product on white",
+     "sku": 91.1,
+     "dL85": 6.0,
+     "dL50": 7.6,
+     "against": "product area",
      "flag": false
     }
    },
@@ -4134,7 +4156,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 95.6,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -4224,11 +4246,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 79.6,
-     "sku": 80.5,
-     "dL85": -0.8,
-     "dL50": -10.0,
-     "against": "product on white",
-     "flag": false
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "a little more golden than the SKU straw",
@@ -4329,11 +4347,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 90.1,
-     "sku": 82.1,
-     "dL85": 8.0,
-     "dL50": 69.7,
-     "against": "product on white",
-     "flag": false
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -4420,7 +4434,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 68.1,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -4521,7 +4535,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 47.3,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -4610,7 +4624,7 @@
     "backdrop_patch_px": 566,
     "lightness_p85": {
      "ours": 91.9,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -4815,10 +4829,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 79.6,
-     "sku": 80.5,
-     "dL85": -0.9,
+     "sku": 80.4,
+     "dL85": -0.8,
      "dL50": 4.4,
-     "against": "product on white",
+     "against": "product area",
      "flag": false
     }
    },
@@ -4898,7 +4912,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 87.2,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -4980,10 +4994,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 63.5,
-     "sku": 71.8,
-     "dL85": -8.4,
-     "dL50": -16.1,
-     "against": "product on white",
+     "sku": 70.6,
+     "dL85": -7.2,
+     "dL50": -14.8,
+     "against": "product area",
      "flag": false
     }
    },
@@ -5075,7 +5089,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 84.3,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -5154,7 +5168,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 80.8,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -5237,7 +5251,7 @@
      "sku": 81.8,
      "dL85": 8.5,
      "dL50": 1.6,
-     "against": "product on white",
+     "against": "product area",
      "flag": false
     }
    },
@@ -5316,7 +5330,7 @@
      "sku": 90.5,
      "dL85": 4.2,
      "dL50": -1.3,
-     "against": "product on white",
+     "against": "product area",
      "flag": false
     }
    },
@@ -5406,7 +5420,7 @@
     "backdrop_patch_px": 705,
     "lightness_p85": {
      "ours": 87.1,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -5485,10 +5499,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 95.0,
-     "sku": 79.1,
-     "dL85": 15.9,
+     "sku": 79.0,
+     "dL85": 16.0,
      "dL50": 11.3,
-     "against": "product on white",
+     "against": "product area",
      "flag": true
     }
    },
@@ -5568,7 +5582,7 @@
     "backdrop_patch_px": 7400,
     "lightness_p85": {
      "ours": 95.1,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -5667,9 +5681,9 @@
     "lightness_p85": {
      "ours": 70.4,
      "sku": 78.6,
-     "dL85": -8.3,
-     "dL50": 2.2,
-     "against": "product on white",
+     "dL85": -8.2,
+     "dL50": 2.3,
+     "against": "product area",
      "flag": false
     }
    },
@@ -5776,10 +5790,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 84.5,
-     "sku": 82.9,
-     "dL85": 1.6,
-     "dL50": -1.3,
-     "against": "product on white",
+     "sku": 88.1,
+     "dL85": -3.5,
+     "dL50": -6.2,
+     "against": "product area",
      "flag": false
     }
    },
@@ -5900,7 +5914,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 41.2,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "fixed as QA asked",
@@ -6120,7 +6134,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 35.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -6240,7 +6254,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 86.6,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -6333,7 +6347,11 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 40.2,
-     "against": "scene photo without a crop"
+     "sku": 57.4,
+     "dL85": -17.2,
+     "dL50": -15.5,
+     "against": "product area",
+     "flag": true
     }
    },
    "note": "drawn in code (3D body, exact facets), the wood taken from our own walnut board shot: two text shots drew a waist",
@@ -6453,11 +6471,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 76.5,
-     "sku": 85.5,
-     "dL85": -9.1,
-     "dL50": -5.9,
-     "against": "product on white",
-     "flag": false
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "one still for the 110 and the 130 cm pad",
@@ -6654,7 +6668,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 98.9,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "fixed as QA asked",
@@ -6676,9 +6690,9 @@
   },
   {
    "still": "still-s30-octagon-tray",
-   "layer": "assets/renders/stills-2026-12-30/stills/still-s30-octagon-tray.webp",
-   "sha256": "7b718425ad4c60746f0af752ae305ba13f736ba2b0488d818a5e98c64c09a75b",
-   "batch": 2,
+   "layer": "assets/renders/stills-2026-12-30/stills/still-s30-octagon-tray--v2.webp",
+   "sha256": "2e299f7536a668e485b50b9a492bde90d998cc9d6162ca3d54eec61a1879e8ef",
+   "batch": 8,
    "plan": "new",
    "products": [
     {
@@ -6710,7 +6724,8 @@
     "assets/prompts/stills-2026-12-30/STILLS30-octagon-tray.json"
    ],
    "post": {
-    "tool": "flat"
+    "tool": "scripts/render/stills30/cutfix.py",
+    "recipe": "cutops4.py F['octagon-tray']"
    },
    "facts": [
     "regular octagon with eight crisp corners",
@@ -6725,11 +6740,6 @@
      "inliers": 3,
      "ncc": null
     },
-    "colour": {
-     "de00_exposure_matched": 3.8,
-     "against": "SKU photo on white",
-     "note": null
-    },
     "backdrop_lab": [
      91.9,
      1.0,
@@ -6742,14 +6752,14 @@
      0.5
     ],
     "shadow_right_left": [
-     445598,
-     154138
+     321797,
+     153072
     ],
     "eye": "compared beside the SKU photo",
     "lab": [
-     39.8,
-     23.5,
-     28.1
+     54.2,
+     19.0,
+     26.2
     ],
     "proportion": {
      "seen": 0.558,
@@ -6760,16 +6770,27 @@
     },
     "backdrop_patch_px": 0,
     "lightness_p85": {
-     "ours": 49.1,
-     "sku": 63.4,
-     "dL85": -14.4,
-     "dL50": -8.8,
-     "against": "product on white",
-     "flag": true
+     "ours": 65.5,
+     "sku": 64.5,
+     "dL85": 1.0,
+     "dL50": 3.1,
+     "against": "product area",
+     "flag": false
     }
    },
-   "note": null,
-   "status": "waits on QA; HD_PUBLIC=0"
+   "note": "lighter, less red: L 53, lit side 66, a 18.5, b 26, dark stripes about 35; new shadow",
+   "status": "waits on QA (FOR-QA-STILLS-30-8); HD_PUBLIC=0",
+   "previous": {
+    "layer": "assets/renders/stills-2026-12-30/stills/still-s30-octagon-tray.webp",
+    "sha256": "7b718425ad4c60746f0af752ae305ba13f736ba2b0488d818a5e98c64c09a75b",
+    "post": {
+     "tool": "flat"
+    },
+    "note": null,
+    "left_out": null,
+    "previous": null
+   },
+   "version": 2
   },
   {
    "still": "still-s30-x-clay-pillars",
@@ -6844,7 +6865,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 75.9,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "one piece, as it is sold",
@@ -6930,10 +6951,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 85.4,
-     "sku": 90.9,
-     "dL85": -5.5,
-     "dL50": -3.2,
-     "against": "product on white",
+     "sku": 89.0,
+     "dL85": -3.5,
+     "dL50": -1.5,
+     "against": "product area",
      "flag": false
     }
    },
@@ -7039,7 +7060,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 94.8,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -7130,10 +7151,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 79.9,
-     "sku": 84.4,
+     "sku": 84.5,
      "dL85": -4.5,
-     "dL50": -11.0,
-     "against": "product on white",
+     "dL50": -11.2,
+     "against": "product area",
      "flag": false
     }
    },
@@ -7225,7 +7246,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 43.6,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -7336,7 +7357,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 99.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -7654,7 +7675,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 44.9,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -7739,7 +7760,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 69.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -7827,10 +7848,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 29.7,
-     "sku": 91.2,
-     "dL85": -61.5,
-     "dL50": -9.9,
-     "against": "product on white",
+     "sku": 41.3,
+     "dL85": -11.6,
+     "dL50": -4.3,
+     "against": "product area",
      "flag": true
     }
    },
@@ -7920,7 +7941,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 85.7,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -8010,11 +8031,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 32.4,
-     "sku": 90.6,
-     "dL85": -58.2,
-     "dL50": -64.8,
-     "against": "product on white",
-     "flag": true
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -8101,7 +8118,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 34.7,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "fixed as QA asked",
@@ -8202,7 +8219,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 34.0,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -8289,7 +8306,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 93.8,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "fixed as QA asked",
@@ -8497,7 +8514,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 77.3,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -8584,7 +8601,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 58.3,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "three ring holes seen on the fold",
@@ -8779,9 +8796,9 @@
     "lightness_p85": {
      "ours": 61.3,
      "sku": 64.1,
-     "dL85": -2.7,
-     "dL50": -8.4,
-     "against": "product on white",
+     "dL85": -2.8,
+     "dL50": -8.3,
+     "against": "product area",
      "flag": false
     }
    },
@@ -8869,7 +8886,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 85.1,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -8961,10 +8978,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 95.7,
-     "sku": 85.8,
-     "dL85": 9.9,
-     "dL50": 1.0,
-     "against": "product on white",
+     "sku": 86.9,
+     "dL85": 8.8,
+     "dL50": 0.9,
+     "against": "product area",
      "flag": false
     }
    },
@@ -9057,11 +9074,11 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 99.7,
-     "sku": 92.2,
-     "dL85": 7.5,
-     "dL50": -6.6,
-     "against": "product on white",
-     "flag": false
+     "sku": 83.2,
+     "dL85": 16.5,
+     "dL50": 3.3,
+     "against": "product area",
+     "flag": true
     }
    },
    "note": null,
@@ -9154,10 +9171,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 98.0,
-     "sku": 90.9,
-     "dL85": 7.1,
-     "dL50": 2.3,
-     "against": "product on white",
+     "sku": 90.0,
+     "dL85": 7.9,
+     "dL50": 2.9,
+     "against": "product area",
      "flag": false
     }
    },
@@ -9437,7 +9454,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 45.5,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -9751,7 +9768,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 50.1,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -10227,7 +10244,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 42.5,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -10313,10 +10330,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 32.9,
-     "sku": 41.3,
+     "sku": 41.2,
      "dL85": -8.3,
-     "dL50": -12.2,
-     "against": "product on white",
+     "dL50": -12.1,
+     "against": "product area",
      "flag": false
     }
    },
@@ -10414,10 +10431,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 80.9,
-     "sku": 71.4,
-     "dL85": 9.5,
-     "dL50": -5.5,
-     "against": "product on white",
+     "sku": 72.1,
+     "dL85": 8.8,
+     "dL50": -5.9,
+     "against": "product area",
      "flag": false
     }
    },
@@ -10426,9 +10443,9 @@
   },
   {
    "still": "still-s30-speckled-dish",
-   "layer": "assets/renders/stills-2026-12-30/stills/still-s30-speckled-dish.webp",
-   "sha256": "e333971aed67be765d9fbedf399d16b03edbcbb1531d8fa0672f7990df601049",
-   "batch": 3,
+   "layer": "assets/renders/stills-2026-12-30/stills/still-s30-speckled-dish--v2.webp",
+   "sha256": "461061f707ba36c67004e67028d87d424baeaf215e06ea6aa4d2d6c960c4701a",
+   "batch": 8,
    "plan": "new",
    "products": [
     {
@@ -10458,10 +10475,8 @@
     "assets/prompts/stills-2026-12-30/STILLS30-speckled-dish.json"
    ],
    "post": {
-    "tool": "grey",
-    "hex": "D6D2C8",
-    "Lg": 0.7,
-    "vs": 0.84
+    "tool": "scripts/render/stills30/cutfix.py",
+    "recipe": "cutops4.py F['speckled-dish']"
    },
    "facts": [
     "low straight wall on a small foot ring",
@@ -10473,13 +10488,8 @@
     "supplier_pixels": {
      "verdict": "no copy",
      "photos": 5,
-     "inliers": 4,
+     "inliers": 3,
      "ncc": null
-    },
-    "colour": {
-     "de00_exposure_matched": 0.3,
-     "against": "SKU colour read from the photo",
-     "note": null
     },
     "backdrop_lab": [
      91.9,
@@ -10493,14 +10503,14 @@
      0.5
     ],
     "shadow_right_left": [
-     187240,
-     111648
+     262101,
+     158805
     ],
     "eye": "compared beside the SKU photo",
     "lab": [
-     73.9,
-     -0.4,
-     5.4
+     67.8,
+     -0.2,
+     4.4
     ],
     "proportion": {
      "seen": 0.528,
@@ -10511,16 +10521,30 @@
     },
     "backdrop_patch_px": 0,
     "lightness_p85": {
-     "ours": 98.3,
+     "ours": 91.6,
      "sku": 86.1,
-     "dL85": 12.3,
-     "dL50": -4.6,
+     "dL85": 5.5,
+     "dL50": -9.7,
      "against": "crop",
-     "flag": true
+     "flag": false
     }
    },
-   "note": null,
-   "status": "waits on QA; HD_PUBLIC=0"
+   "note": "lit side 6 L darker, the rim brown instead of orange; new shadow",
+   "status": "waits on QA (FOR-QA-STILLS-30-8); HD_PUBLIC=0",
+   "previous": {
+    "layer": "assets/renders/stills-2026-12-30/stills/still-s30-speckled-dish.webp",
+    "sha256": "e333971aed67be765d9fbedf399d16b03edbcbb1531d8fa0672f7990df601049",
+    "post": {
+     "tool": "grey",
+     "hex": "D6D2C8",
+     "Lg": 0.7,
+     "vs": 0.84
+    },
+    "note": null,
+    "left_out": null,
+    "previous": null
+   },
+   "version": 2
   },
   {
    "still": "still-s30-steel-brush",
@@ -10607,7 +10631,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 31.7,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -10696,7 +10720,11 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 97.9,
-     "against": "scene photo without a crop"
+     "sku": 82.4,
+     "dL85": 15.5,
+     "dL50": 70.9,
+     "against": "product area",
+     "flag": true
     }
    },
    "note": null,
@@ -10979,7 +11007,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 81.2,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "fixed as QA asked",
@@ -11072,7 +11100,7 @@
      "sku": 82.4,
      "dL85": 2.0,
      "dL50": 2.2,
-     "against": "product on white",
+     "against": "product area",
      "flag": false
     }
    },
@@ -11157,7 +11185,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 34.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -11240,7 +11268,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 50.3,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -11316,10 +11344,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 62.3,
-     "sku": 65.6,
-     "dL85": -3.3,
-     "dL50": -2.9,
-     "against": "product on white",
+     "sku": 67.2,
+     "dL85": -4.9,
+     "dL50": -4.3,
+     "against": "product area",
      "flag": false
     }
    },
@@ -11412,11 +11440,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 73.8,
-     "sku": 65.9,
-     "dL85": 7.9,
-     "dL50": 7.9,
-     "against": "product on white",
-     "flag": false
+     "against": "skipped: product not cleanly separable"
     }
    },
    "note": null,
@@ -11424,9 +11448,9 @@
   },
   {
    "still": "still-s30-x-pad-ricewhite",
-   "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-pad-ricewhite.webp",
-   "sha256": "c7fefa84d21e79c6ca515af0c4672ec330b59858e01791a1d8f869cc7e6b3e25",
-   "batch": 3,
+   "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-pad-ricewhite--v2.webp",
+   "sha256": "9007a134cf8044c482242ac8895e56395c2b0d038274bc2a79099af46ef4cd48",
+   "batch": 8,
    "plan": "recolour",
    "products": [
     {
@@ -11453,9 +11477,8 @@
    "source": "our own earlier still still-f150-khaki-pad-raw",
    "prompt_records": [],
    "post": {
-    "tool": "ex",
-    "hex": "E6DFD3",
-    "Lg": 0.9
+    "tool": "scripts/render/stills30/cutfix.py",
+    "recipe": "cutops4.py F['x-pad-ricewhite']"
    },
    "facts": null,
    "check": {
@@ -11464,11 +11487,6 @@
      "photos": 6,
      "inliers": 0,
      "ncc": null
-    },
-    "colour": {
-     "de00_exposure_matched": 0.2,
-     "against": "SKU colour read from the photo",
-     "note": null
     },
     "backdrop_lab": [
      91.9,
@@ -11482,14 +11500,14 @@
      0.5
     ],
     "shadow_right_left": [
-     354709,
-     254301
+     212779,
+     135957
     ],
     "eye": "compared beside the SKU photo",
     "lab": [
-     88.2,
-     0.4,
-     6.5
+     91.3,
+     0.5,
+     4.3
     ],
     "against_sku_photo": {
      "sku_lab": [
@@ -11497,21 +11515,40 @@
       1.0,
       4.7
      ],
-     "dL": -8.5,
-     "da": -0.6,
-     "db": 1.9,
+     "dL": -5.4,
+     "da": -0.5,
+     "db": -0.4,
      "note": "the photo is overexposed, shaded or tinted: the lightness is only a bound"
     },
     "proportion": {
      "seen": 0.36,
      "card_range": "folded textile"
     },
-    "backdrop_patch_px": 0
+    "backdrop_patch_px": 0,
+    "lightness_p85": {
+     "ours": 96.4,
+     "sku": 97.8,
+     "dL85": -1.4,
+     "dL50": -6.6,
+     "against": "crop",
+     "flag": false
+    }
    },
-   "note": null,
-   "status": "left out: failed QA, two tries in code not right",
-   "left_out": "two tries in code: the colour is right (top L 96, front 82), but the drawn shadow stops halfway and the right side seems to float",
-   "on_site_allowed": false
+   "note": "front face L 85, top 96; one shadow along the whole lower edge",
+   "status": "waits on QA (FOR-QA-STILLS-30-8); HD_PUBLIC=0",
+   "previous": {
+    "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-pad-ricewhite.webp",
+    "sha256": "c7fefa84d21e79c6ca515af0c4672ec330b59858e01791a1d8f869cc7e6b3e25",
+    "post": {
+     "tool": "ex",
+     "hex": "E6DFD3",
+     "Lg": 0.9
+    },
+    "note": null,
+    "left_out": "two tries in code: the colour is right (top L 96, front 82), but the drawn shadow stops halfway and the right side seems to float",
+    "previous": null
+   },
+   "version": 2
   },
   {
    "still": "still-s30-x-roman-beige",
@@ -11585,7 +11622,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 72.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -11678,7 +11715,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 92.0,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -11763,7 +11800,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 79.7,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -11850,7 +11887,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 79.5,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -12047,7 +12084,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 90.0,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -12133,7 +12170,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 82.1,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -12307,7 +12344,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 78.6,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -12406,7 +12443,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 60.1,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -12505,7 +12542,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 79.2,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -12604,11 +12641,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 77.3,
-     "sku": 85.1,
-     "dL85": -7.7,
-     "dL50": -4.5,
-     "against": "product on white",
-     "flag": false
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -12699,11 +12732,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 99.6,
-     "sku": 91.2,
-     "dL85": 8.4,
-     "dL50": -5.3,
-     "against": "product on white",
-     "flag": false
+     "against": "skipped: product not cleanly separable"
     }
    },
    "note": null,
@@ -12793,10 +12822,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 49.7,
-     "sku": 49.0,
-     "dL85": 0.6,
-     "dL50": 7.0,
-     "against": "product on white",
+     "sku": 52.7,
+     "dL85": -3.1,
+     "dL50": 7.6,
+     "against": "product area",
      "flag": false
     }
    },
@@ -12886,10 +12915,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 63.5,
-     "sku": 62.6,
-     "dL85": 0.9,
-     "dL50": 0.0,
-     "against": "product on white",
+     "sku": 61.4,
+     "dL85": 2.1,
+     "dL50": 2.4,
+     "against": "product area",
      "flag": false
     }
    },
@@ -12975,7 +13004,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 90.0,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -13142,7 +13171,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 99.3,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -13238,7 +13267,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 88.5,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "fixed as QA asked",
@@ -13439,10 +13468,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 68.1,
-     "sku": 70.0,
-     "dL85": -2.0,
-     "dL50": -7.1,
-     "against": "product on white",
+     "sku": 70.2,
+     "dL85": -2.1,
+     "dL50": -7.2,
+     "against": "product area",
      "flag": false
     }
    },
@@ -13539,7 +13568,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 66.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -13622,10 +13651,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 93.2,
-     "sku": 91.3,
-     "dL85": 1.9,
-     "dL50": 2.4,
-     "against": "product on white",
+     "sku": 91.9,
+     "dL85": 1.3,
+     "dL50": 1.3,
+     "against": "product area",
      "flag": false
     }
    },
@@ -13751,7 +13780,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 49.1,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -13974,7 +14003,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 78.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -14074,7 +14103,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 45.3,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -14174,7 +14203,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 93.8,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -14260,7 +14289,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 82.5,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "a little mintier than the SKU, less melange",
@@ -14349,7 +14378,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 66.0,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -14438,7 +14467,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 35.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -14539,7 +14568,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 45.5,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -14640,7 +14669,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 47.2,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -14740,9 +14769,9 @@
     "lightness_p85": {
      "ours": 74.7,
      "sku": 80.5,
-     "dL85": -5.8,
-     "dL50": 2.1,
-     "against": "product on white",
+     "dL85": -5.9,
+     "dL50": 2.0,
+     "against": "product area",
      "flag": false
     }
    },
@@ -14832,10 +14861,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 93.0,
-     "sku": 88.0,
-     "dL85": 4.9,
-     "dL50": 5.0,
-     "against": "product on white",
+     "sku": 89.1,
+     "dL85": 3.9,
+     "dL50": 4.3,
+     "against": "product area",
      "flag": false
     }
    },
@@ -14924,7 +14953,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 98.2,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -15015,11 +15044,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 98.5,
-     "sku": 90.8,
-     "dL85": 7.7,
-     "dL50": 6.4,
-     "against": "product on white",
-     "flag": false
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -15113,7 +15138,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 80.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -15195,10 +15220,10 @@
     "backdrop_patch_px": 2,
     "lightness_p85": {
      "ours": 68.1,
-     "sku": 73.4,
-     "dL85": -5.3,
-     "dL50": 1.5,
-     "against": "product on white",
+     "sku": 73.2,
+     "dL85": -5.2,
+     "dL50": 1.8,
+     "against": "product area",
      "flag": false
     }
    },
@@ -15291,7 +15316,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 89.0,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -15369,7 +15394,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 92.5,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -15449,8 +15474,8 @@
      "ours": 63.5,
      "sku": 63.8,
      "dL85": -0.3,
-     "dL50": 3.1,
-     "against": "product on white",
+     "dL50": 3.2,
+     "against": "product area",
      "flag": false
     }
    },
@@ -15526,7 +15551,7 @@
     "backdrop_patch_px": 8155,
     "lightness_p85": {
      "ours": 96.9,
-     "against": "scene photo without a crop"
+     "against": "skipped: product not cleanly separable"
     }
    },
    "note": null,
@@ -15605,7 +15630,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 75.3,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -15685,7 +15710,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 65.0,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -15761,11 +15786,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 21.7,
-     "sku": 34.4,
-     "dL85": -12.7,
-     "dL50": -14.7,
-     "against": "product on white",
-     "flag": true
+     "against": "skipped: product not cleanly separable"
     }
    },
    "note": null,
@@ -15847,11 +15868,11 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 75.0,
-     "sku": 79.8,
-     "dL85": -4.8,
-     "dL50": 26.5,
-     "against": "product on white",
-     "flag": false
+     "sku": 86.9,
+     "dL85": -11.9,
+     "dL50": -14.3,
+     "against": "product area",
+     "flag": true
     }
    },
    "note": null,
@@ -15927,7 +15948,11 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 91.9,
-     "against": "scene photo without a crop"
+     "sku": 91.6,
+     "dL85": 0.3,
+     "dL50": -3.4,
+     "against": "product area",
+     "flag": false
     }
    },
    "note": "our own still: the arm is half as long, the shade lower (about 1.7 wide to 1 high), the backdrop new",
@@ -16017,10 +16042,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 71.9,
-     "sku": 74.6,
-     "dL85": -2.7,
-     "dL50": -9.2,
-     "against": "product on white",
+     "sku": 74.3,
+     "dL85": -2.4,
+     "dL50": -9.1,
+     "against": "product area",
      "flag": false
     }
    },
@@ -16100,7 +16125,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 72.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -16179,7 +16204,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 82.0,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -16259,7 +16284,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 90.1,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -16342,10 +16367,10 @@
     "backdrop_patch_px": 2348,
     "lightness_p85": {
      "ours": 93.3,
-     "sku": 89.3,
-     "dL85": 4.0,
-     "dL50": -2.8,
-     "against": "product on white",
+     "sku": 89.0,
+     "dL85": 4.4,
+     "dL50": -2.7,
+     "against": "product area",
      "flag": false
     }
    },
@@ -16489,10 +16514,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 88.0,
-     "sku": 89.9,
-     "dL85": -1.9,
+     "sku": 90.1,
+     "dL85": -2.1,
      "dL50": -7.6,
-     "against": "product on white",
+     "against": "product area",
      "flag": false
     }
    },
@@ -16582,7 +16607,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 84.4,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -16664,7 +16689,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 82.9,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -16743,7 +16768,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 69.7,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -16826,7 +16851,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 78.5,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -16834,9 +16859,9 @@
   },
   {
    "still": "still-s30-x-wood-pegs",
-   "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-wood-pegs--v2.webp",
-   "sha256": "88ec15c903c5121ad8b623869445c71790a57e9662d2fd754875f37f7f46a64d",
-   "batch": 6,
+   "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-wood-pegs--v3.webp",
+   "sha256": "863abf7ed3e5c57f4f81e120349cec4ce65e74d1b0bd0b2ff3f70524b4107ebc",
+   "batch": 8,
    "plan": "exists",
    "products": [
     {
@@ -16863,7 +16888,7 @@
    "prompt_records": [],
    "post": {
     "tool": "scripts/render/stills30/cutfix.py",
-    "recipe": "cutops.py F['x-wood-pegs']"
+    "recipe": "cutops4.py F['x-wood-pegs']"
    },
    "facts": null,
    "check": {
@@ -16878,42 +16903,58 @@
      1.0,
      6.9
     ],
-    "height_over_width_seen": 0.263,
-    "fill": 0.721,
+    "height_over_width_seen": 0.252,
+    "fill": 0.799,
     "centre": [
      0.5,
      0.5
     ],
     "shadow_right_left": [
-     291438,
-     206739
+     255620,
+     210837
     ],
     "eye": "compared beside the SKU photo",
     "lab": [
-     61.8,
-     13.7,
-     38.2
+     62.5,
+     13.0,
+     39.8
     ],
     "proportion": {
-     "seen": 0.263,
+     "seen": 0.252,
      "card_range": "no height or width on the card"
     },
-    "backdrop_patch_px": 0
+    "backdrop_patch_px": 0,
+    "lightness_p85": {
+     "ours": 70.4,
+     "sku": 69.7,
+     "dL85": 0.7,
+     "dL50": -4.2,
+     "against": "product area",
+     "flag": false
+    }
    },
-   "note": "one shadow to the right; the 8 cm peg still reads short because of the angle of the shot",
-   "status": "left out: failed QA, two tries in code not right",
+   "note": "the pale notch at the tips is gone; the top edge near the tip is a little lighter than the body",
+   "status": "waits on QA (FOR-QA-STILLS-30-8); HD_PUBLIC=0",
    "previous": {
-    "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-wood-pegs.webp",
-    "sha256": "2fa2c25c5d656181108d1f0c6e67fbf5df9d0e8b287da48dbf865a228c94608e",
+    "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-wood-pegs--v2.webp",
+    "sha256": "88ec15c903c5121ad8b623869445c71790a57e9662d2fd754875f37f7f46a64d",
     "post": {
-     "tool": "ex"
+     "tool": "scripts/render/stills30/cutfix.py",
+     "recipe": "cutops.py F['x-wood-pegs']"
     },
-    "qa": "fail",
-    "note": "the medium peg (8 cm) reads shorter because of the angle"
+    "note": "one shadow to the right; the 8 cm peg still reads short because of the angle of the shot",
+    "left_out": "two tries in code: length and spacing are right, but a pale notch stays at the tip of every peg",
+    "previous": {
+     "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-wood-pegs.webp",
+     "sha256": "2fa2c25c5d656181108d1f0c6e67fbf5df9d0e8b287da48dbf865a228c94608e",
+     "post": {
+      "tool": "ex"
+     },
+     "qa": "fail",
+     "note": "the medium peg (8 cm) reads shorter because of the angle"
+    }
    },
-   "version": 2,
-   "left_out": "two tries in code: length and spacing are right, but a pale notch stays at the tip of every peg",
-   "on_site_allowed": false
+   "version": 3
   },
   {
    "still": "still-s30-acacia-bowl",
@@ -16998,10 +17039,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 45.8,
-     "sku": 53.3,
-     "dL85": -7.5,
-     "dL50": -10.5,
-     "against": "product on white",
+     "sku": 51.3,
+     "dL85": -5.5,
+     "dL50": -9.4,
+     "against": "product area",
      "flag": false
     }
    },
@@ -17094,7 +17135,7 @@
      "sku": 33.8,
      "dL85": -4.5,
      "dL50": -7.1,
-     "against": "product on white",
+     "against": "product area",
      "flag": false
     }
    },
@@ -17292,7 +17333,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 58.7,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": "lightness set to the SKU photo",
@@ -17496,7 +17537,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 95.5,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -17586,7 +17627,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 33.9,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -17673,7 +17714,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 36.7,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -17765,10 +17806,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 86.6,
-     "sku": 84.6,
-     "dL85": 2.0,
-     "dL50": 0.0,
-     "against": "product on white",
+     "sku": 83.0,
+     "dL85": 3.6,
+     "dL50": 0.4,
+     "against": "product area",
      "flag": false
     }
    },
@@ -17865,10 +17906,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 78.8,
-     "sku": 72.5,
-     "dL85": 6.2,
-     "dL50": -2.7,
-     "against": "product on white",
+     "sku": 72.3,
+     "dL85": 6.5,
+     "dL50": -2.5,
+     "against": "product area",
      "flag": false
     }
    },
@@ -17970,10 +18011,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 43.6,
-     "sku": 92.2,
-     "dL85": -48.6,
-     "dL50": -8.0,
-     "against": "product on white",
+     "sku": 61.7,
+     "dL85": -18.1,
+     "dL50": -0.0,
+     "against": "product area",
      "flag": true
     }
    },
@@ -18058,7 +18099,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 91.0,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -18146,7 +18187,7 @@
     "backdrop_patch_px": 5359,
     "lightness_p85": {
      "ours": 98.5,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -18248,7 +18289,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 67.8,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -18339,10 +18380,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 88.2,
-     "sku": 89.9,
-     "dL85": -1.7,
-     "dL50": -2.4,
-     "against": "product on white",
+     "sku": 89.0,
+     "dL85": -0.8,
+     "dL50": 2.0,
+     "against": "product area",
      "flag": false
     }
    },
@@ -18748,7 +18789,11 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 78.6,
-     "against": "scene photo without a crop"
+     "sku": 71.8,
+     "dL85": 6.8,
+     "dL50": -5.8,
+     "against": "product area",
+     "flag": false
     }
    },
    "note": null,
@@ -18836,11 +18881,7 @@
     "backdrop_patch_px": 520,
     "lightness_p85": {
      "ours": 48.4,
-     "sku": 90.5,
-     "dL85": -42.1,
-     "dL50": -44.0,
-     "against": "product on white",
-     "flag": true
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -19037,7 +19078,7 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 99.6,
-     "against": "scene photo without a crop"
+     "against": "skipped: no even backdrop in the photo"
     }
    },
    "note": null,
@@ -19139,10 +19180,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 80.3,
-     "sku": 71.4,
-     "dL85": 8.8,
-     "dL50": 4.2,
-     "against": "product on white",
+     "sku": 71.3,
+     "dL85": 9.0,
+     "dL50": 4.3,
+     "against": "product area",
      "flag": false
     }
    },
@@ -19226,10 +19267,10 @@
     "backdrop_patch_px": 0,
     "lightness_p85": {
      "ours": 74.9,
-     "sku": 73.7,
+     "sku": 73.6,
      "dL85": 1.3,
      "dL50": 1.0,
-     "against": "product on white",
+     "against": "product area",
      "flag": false
     }
    },
@@ -19351,7 +19392,8 @@
    "version": 2
   }
  ],
- "updated": "2026-12-30T10:34:29+00:00",
+ "updated": "2026-12-30T10:39:41+00:00",
  "note_v2": "2026-12-30, FOR-QA-STILLS-30-6: 45 stills made again in code at $0 under new names (--v2); the earlier file is kept in \"previous\". 7 stills are left out (left_out).",
- "note_v3": "FOR-QA-STILLS-30-7: 7 stills made again in code (--v3), $0; 2 more left out. check.lightness_p85 is new on every row: the lit side against the SKU photo, flag above 10 L."
+ "note_v3": "FOR-QA-STILLS-30-7: 7 stills made again in code (--v3), $0; 2 more left out. check.lightness_p85 is new on every row: the lit side against the SKU photo, flag above 10 L.",
+ "note_v8": "FOR-QA-STILLS-30-8: 5 stills made again in code, $0. check.lightness_p85 is measured again on every row: the product area of the SKU photo only, skipped where it cannot be cut out."
 }

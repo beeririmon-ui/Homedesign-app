@@ -81,3 +81,19 @@ def stick3():   # the same body, glazed: soft joints that stay warm, window ligh
     R=v-2*(v*n).sum(-1)[:,None]*n; W=nz(np.array([-.55,.75,.45])); U=nz(np.cross(W,[0,1.,0])); V=np.cross(U,W); z=np.clip(R@W,1e-3,None); a,b=(R@U)/z,(R@V)/z; box=lambda a,b,wa,wb,s:np.clip((wa-np.abs(a))/s+.5,0,1)*np.clip((wb-np.abs(b))/s+.5,0,1)
     sp=box(a,b,.34,.42,.12)*(R@W>0)*sh*.42; W2=nz(np.array([.75,.45,.5])); U2=nz(np.cross(W2,[0,1.,0])); V2=np.cross(U2,W2); z2=np.clip(R@W2,1e-3,None); sp+=box((R@U2)/z2,(R@V2)/z2,.10,.45,.08)*(R@W2>0)*.16*ao; fr=.10*(1-np.clip(-(n*v).sum(-1),0,1))**4*ao
     return m,c0*E[:,None]*1.03+(sp+fr)[:,None]
+def pumpkin4():   # 20 ribs, ten in front, a panel in the middle: one dark line of the same width on the picture right to the outline, both sides alike
+    K=22; H=.360; EL=-7; E_=2.7; rib=np.pi/2+(np.arange(K)+.5)*2*np.pi/K; rad=lambda p:np.hypot(p[...,0],p[...,2])
+    def w_(p): return np.abs(np.cos((np.arctan2(p[...,2],p[...,0])-np.pi/2)*K/2))     # 0 on a rib
+    f=lambda w:1.+0*w
+    def d(p):
+        q=((rad(p)/f(w_(p)))**E_+np.abs(p[...,1]/H)**E_+1e-9)**(1/E_); return np.minimum((q-1)*H*.75,np.maximum(np.abs(rad(p)-.205)-.012,np.abs(p[...,1]+H*1.005)-.014))
+    m,p,n,v=march(d,EL,[0,0,0],1.12,k=.8); g=np.clip(-(n*v).sum(-1),0,1); y=p[:,1]/H; w=w_(p)
+    B=.70+.24*g+.05*np.exp(-((y+.1)/.55)**2)-.05*np.clip(y,0,1); c=np.array([1.,.86,.60])*(1-g[:,None])+np.array([1.,.90,.68])*g[:,None]; col=c*B[:,None]*(1-.10*np.clip(1-w/.30,0,1))[:,None]*(1+.03*(noise(p,9.,4)-.5)+.02*(noise(p*np.array([1,.25,1]),40.,6)-.5))[:,None]
+    ring=(np.abs(rad(p)-.205)<.03)&(p[:,1]<-H*.985); col=np.where(ring[:,None],np.array([.30,.27,.23])*(.5+.6*g[:,None]),col); hol=(rad(p)<.19)&(p[:,1]<-.3); col=np.where(hol[:,None],np.array([1.,.93,.74])*.95,col)
+    N=m.shape[0]; ln=np.zeros((N,N),np.uint8); t=np.linspace(-np.pi/2+.01,np.pi/2-.01,1600); e=np.radians(EL); cam=np.array([0,np.sin(e),np.cos(e)])*6.72*1.; ct,st=np.cos(t),np.sin(t)
+    for a in rib:
+        if np.sin(a)<.05: continue          # the ribs that are the outline itself need no line
+        r=np.abs(ct)**(2/E_); yy=H*np.sign(st)*np.abs(st)**(2/E_); P=np.stack([r*np.cos(a),yy,r*np.sin(a)],-1); nn=np.stack([r**(E_-1)*np.cos(a),np.sign(yy)*np.abs(yy/H)**(E_-1)/H,r**(E_-1)*np.sin(a)],-1); vis=(((cam-P)*nn).sum(-1)>0)&((r>.218)|(yy>0)); k=np.nonzero(vis)[0]; X,Y=project(P,EL,[0,0,0],1.12); X,Y=X[k],Y[k]; w_k=5.2*np.clip(.40+.60*np.clip((r[k]-.2)/.7,0,1)**.9*np.sqrt(np.sin(a)),.4,1)
+        dx,dy=X[-1]-X[-12],Y[-1]-Y[-12]; q=np.hypot(dx,dy)+1e-9; ex_=np.arange(0,16,.7); X=np.r_[X,X[-1]+dx/q*ex_]; Y=np.r_[Y,Y[-1]+dy/q*ex_]; w_k=np.r_[w_k,np.full(len(ex_),w_k[-1])]      # past the outline; the outline cuts it
+        for x,y,z in zip(X,Y,w_k): cv2.circle(ln,(int(x*16),int(y*16)),int(z*8),255,-1,cv2.LINE_AA,4)
+    l=ln[m].astype(float)/255; l=np.where(ring|hol,0,l)*.80; return m,col*(1-l[:,None])+np.array([.17,.13,.09])*l[:,None]

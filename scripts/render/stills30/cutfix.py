@@ -23,6 +23,14 @@ def vmap(P,m,pts):
     """heights moved: pts = (old y, new y) in shares of the picture"""
     H,W=m.shape; p=np.array(pts).reshape(-1,2)*H; Hn=int(max(H,p[-1,1]+(H-p[-1,0]))); y=np.interp(np.arange(Hn),np.r_[p[:,1],p[-1,1]+(H-p[-1,0])],np.r_[p[:,0],H]); y=cv2.GaussianBlur(y[:,None].astype(np.float32),(1,0),1,sigmaY=5)
     Y=np.repeat(y.astype(np.float32),W,1); X=np.repeat(np.arange(W,dtype=np.float32)[None],Hn,0); f=lambda A:cv2.remap(A.astype(np.float32),X,Y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); return f(P).astype(np.float64),f(m.astype(np.float32))>.5
+def slab(m,st=1.):
+    """the shadow of a flat piece that touches the floor along its whole lower outline, however far back its end lies"""
+    H,W=m.shape; M=m.astype(np.float32); cols=np.nonzero(m.any(0))[0]; bot=H-1-np.argmax(m[::-1],0); foot=np.zeros((H,W),np.float32); out=np.zeros((H,W),np.float32)
+    for x in cols: foot[max(0,bot[x]-6):bot[x]+4,x]=1
+    T=lambda A,dx,dy:cv2.warpAffine(A,np.float32([[1,0,dx*W],[0,1,dy*W]]),(W,H))
+    for dx,dy,s,a in((.002,.003,.004,.40),(.008,.006,.009,.22)): out=1-(1-out)*(1-a*cv2.GaussianBlur(T(foot,dx,dy),(0,0),s*W))
+    for dx,dy,s,a in((.014,.008,.010,.16),(.032,.015,.020,.12),(.055,.022,.032,.07)): out=1-(1-out)*(1-a*cv2.GaussianBlur(T(M,dx,dy),(0,0),s*W))
+    return 1-np.clip(out*st,0,.6)
 def lay(i,parts,wall=False,sh=1.,fill=.72,k=None,nb=None):
     """parts = [(P,m,dx,dy)] back to front, in units of the biggest part -> frame, shadow, file"""
     N=1024; box=[]; 
@@ -33,7 +41,7 @@ def lay(i,parts,wall=False,sh=1.,fill=.72,k=None,nb=None):
     for P,m,dx,dy in parts:
         T=np.float32([[k,0,N/2-k*((x0+x1)/2-dx)],[0,k,N/2-k*((y0+y1)/2-dy)]]); fl=cv2.INTER_AREA if k<.7 else cv2.INTER_CUBIC; mf=cv2.GaussianBlur(m.astype(np.float32),(0,0),max(.8,.45/k)); a=np.clip(cv2.warpAffine(mf,T,(N,N),flags=cv2.INTER_AREA if k<.7 else cv2.INTER_LINEAR),0,1); p=np.clip(cv2.warpAffine(np.clip(P,0,4).astype(np.float32),T,(N,N),flags=fl,borderMode=cv2.BORDER_REPLICATE),0,None); M.append((p,a))
     for p,a in M:
-        S_=shadow(a>.5,wall,sh)[...,None]**np.array([.90,1.,1.13]); o=o*S_; o=o*(1-a[...,None])+p*a[...,None]; al=np.maximum(al,a)
+        S_=(slab(a>.5,sh) if wall=='slab' else shadow(a>.5,wall,sh))[...,None]**np.array([.90,1.,1.13]); o=o*S_; o=o*(1-a[...,None])+p*a[...,None]; al=np.maximum(al,a)
     mo=al>.5; mq=mo.copy()
     if nb: mq[int(N/2+k*(y1-y0)/2)+2:]=False
     ys,xs=np.nonzero(mq); rm=np.hypot(ys-512,xs-512).max()/N
@@ -54,7 +62,7 @@ def one(i,src,wall=False,sh=1.,hs=1.,vs=1.,flip=False,lab_=None,rows=None,vm=Non
         xs=np.nonzero(m)[1]; w=np.ptp(xs); return lay(i,[(P,m,0,0),(P,m,w*(1+pair[0]),w*pair[1])],wall,sh,fill)
     return lay(i,[(P,m,0,0)],wall,sh,fill)
 raw=recipes.raw; X=lambda n:ex.f(n)[0]; F={}
-exec(open(S+'cutops.py').read()); exec(open(S+'cutops3.py').read())
+exec(open(S+'cutops.py').read()); exec(open(S+'cutops3.py').read()); exec(open(S+'cutops4.py').read())
 if __name__=='__main__':
     for i in sys.argv[1:] or list(F):
         try: F[i](); open(S+f'out/{i}.done','w').write('1')
