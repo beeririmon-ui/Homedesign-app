@@ -6,20 +6,40 @@
  "price_rule": "no_loss.recommended(): price_40 at 40% margin, price_25 is the FB55 exception (up to 10% above the market top). usd_ils 3.3. The market top is the category figure of market-prices.json (2026-10-09), not checked today",
  "score_rule": "interior-design-rules rubric: colour 30, material 25, form 25, scale 20, rounded to 0.5; the sourcing agent's own reading of the supplier photo",
  "summary": {
-  "candidates": 68,
-  "listings": 63,
-  "slot_types": 32,
+  "candidates": 138,
+  "listings": 115,
+  "slot_types": 41,
   "thin_wheels": 598,
-  "thin_wheels_with_a_candidate": 200,
-  "would_reach_3": 100,
+  "thin_wheels_with_a_candidate": 299,
+  "would_reach_3": 201,
   "by_price_flag": {
-   "within_market": 49,
-   "fb55_exception_needed": 8,
-   "market_unknown": 11
+   "within_market": 111,
+   "fb55_exception_needed": 15,
+   "market_unknown": 12
+  }
+ },
+ "runs": {
+  "1": {
+   "candidates": 68,
+   "listings": 63,
+   "fragile": 0,
+   "calls": 150,
+   "points": 1500,
+   "run_id": "thin-wheels-1230"
+  },
+  "2": {
+   "candidates": 70,
+   "listings": 58,
+   "fragile": 44,
+   "calls": 136,
+   "points": 1440,
+   "run_id": "thin-wheels-1230-r2"
   }
  },
  "proposals": [
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "tray",
    "card_id": "tray-cj-scalloped-lotus-wood-33",
    "name": "מגש עץ בצורת פרח, שפה גלית",
@@ -96,9 +116,13 @@
    "score": 7.5,
    "risks": "הקוטר נגזר מהאריזה (35×35); צילום הווריאנט עם קריסטלים, לצלם ריק",
    "image": "https://cf.cjdropshipping.com/quick/product/0460e3ad-4e5e-4cad-bdf1-a01135d1c656.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "tray",
    "card_id": "tray-cj-walnut-pebble-18x27",
    "name": "מגש אגוז בצורת חלוק",
@@ -188,9 +212,19 @@
    "score": 9.0,
    "risks": null,
    "image": "https://cf.cjdropshipping.com/quick/product/37462a60-10e7-4a5f-a340-afb8bc498aa2.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/work/desk-tray/desk-tray-cj-walnut-oval-27x18.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "tray",
    "card_id": "tray-cj-rattan-round-30",
    "name": "מגש ראטן עגול עם ידיות",
@@ -267,9 +301,13 @@
    "score": 9.0,
    "risks": "בים-תיכוני: עד שני חפצים קלועים בפריים",
    "image": "https://cf.cjdropshipping.com/quick/product/102ac360-e76d-4e5a-9e33-02a6325eabe2.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "tray",
    "card_id": "tray-cj-acacia-octagon-25",
    "name": "מגש שיטה מתומן",
@@ -355,9 +393,19 @@
    "score": 8.0,
    "risks": null,
    "image": "https://cf.cjdropshipping.com/203008/1287610035873.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/master/nightstand-tray/nightstand-tray-cj-acacia-octagon-tray-30x20.json",
+     "status": "candidate",
+     "same_sku": false
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "tray",
    "card_id": "tray-cj-slatted-black-wood-25x15",
    "name": "מגש שלבים מעץ שחור",
@@ -436,9 +484,19 @@
    "score": 8.5,
    "risks": "עמידות למים ליד כיור לא מוצהרת",
    "image": "https://oss-cf.cjdropshipping.com/product/2026/11/19/02/12219645-8607-43d4-81fd-31ba2ac4e795.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/bath/vanity-tray/vanity-tray-cj-slatted-wood-tray-25x15-brown.json",
+     "status": "candidate",
+     "same_sku": false
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "tray",
    "card_id": "tray-cj-notched-wood-brass-handles-30x20",
    "name": "מגש עץ עם ידיות פליז",
@@ -499,9 +557,19 @@
    "score": 8.5,
    "risks": "הידיות: לוודא שאינן זהב מבריק",
    "image": "https://cf.cjdropshipping.com/da13c704-1867-4014-8641-a873bc4729ac.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/pool/tray/pool-cj-acacia-tray-brass-handles-40.json",
+     "status": "candidate",
+     "same_sku": false
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "tray",
    "card_id": "tray-cj-dark-wood-footed-30x20",
    "name": "מגש עץ כהה על רגליים",
@@ -585,9 +653,13 @@
    "score": 8.5,
    "risks": "גובה 4 ס\"מ, מעט מעל המעטפת (עד 3)",
    "image": "https://cf.cjdropshipping.com/quick/product/e768e153-3a30-48cc-b5a1-a96f415fc8ae.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "dish",
    "card_id": "trinket-dish-cj-dark-wood-footed-13",
    "name": "צלוחית עץ עגולה על רגליות",
@@ -695,9 +767,13 @@
    "score": 8.0,
    "risks": "קוטר 12.9, מעט מעל המעטפת (8–12)",
    "image": "https://oss-cf.cjdropshipping.com/product/2025/03/17/03/173017da-0c67-49e4-acaf-ce8e2c637274_trans.jpeg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "candle-holders",
    "card_id": "candle-holders-cj-black-iron-ring-low",
    "name": "פמוט ברזל שחור עם טבעת",
@@ -776,9 +852,13 @@
    "score": 8.5,
    "risks": "לנר טייפר (קוטר 2.2): לא לבית הנורדי; מידות משוערות מהתמונה ומהאריזה",
    "image": "https://cf.cjdropshipping.com/29bb2981-649f-4b54-8506-43077b95ee06.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "candle-holders",
    "card_id": "candle-holders-cj-limestone-stacked-12",
    "name": "פמוט אבן מעוגל",
@@ -840,9 +920,13 @@
    "score": 9.0,
    "risks": "אבן: לא זכוכית, אבל דורשת אריזה מגינה; בתמונה זוג, נמכר בודד",
    "image": "https://oss-cf.cjdropshipping.com/product/2026/10/07/04/9d558df8-3b51-430e-8757-253a26ae07f7.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "desk-organizer",
    "card_id": "desk-organizer-cj-walnut-faceted-cup-8x10",
    "name": "כוס עטים מאגוז בפאות",
@@ -926,9 +1010,13 @@
    "score": 9.0,
    "risks": null,
    "image": "https://cf.cjdropshipping.com/1622100063613.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "desk-organizer",
    "card_id": "desk-organizer-cj-rustic-dark-wood-cup-14",
    "name": "כוס עטים מעץ גס כהה",
@@ -986,9 +1074,13 @@
    "score": 8.0,
    "risks": "גדולה מהמעטפת (קוטר 7–9); כל יחידה שונה",
    "image": "https://cf.cjdropshipping.com/0e5ba867-313f-4b73-9a34-f96aba378246.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "desk-organizer",
    "card_id": "desk-organizer-cj-wood-camera-cup",
    "name": "כוס עטים בצורת מצלמת עץ",
@@ -1096,9 +1188,13 @@
    "score": 8.0,
    "risks": "רק לחדרי ילדים; נמכר כאביזר שולחן ולא כצעצוע, אין EN 71 מוצהר; מידות מהאריזה",
    "image": "https://cf.cjdropshipping.com/20200728/2011449859927.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "desk-organizer",
    "card_id": "desk-organizer-cj-walnut-stripe-cup-8x10",
    "name": "כוס עטים מפסי עץ",
@@ -1202,9 +1298,19 @@
    "score": 9.0,
    "risks": "הספק קורא לגוון \"מהגוני\"; בתמונה פסים בגוון אגוז",
    "image": "https://cf.cjdropshipping.com/1623296183943.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/kids/pen-cup/pen-cup-cj-striped-walnut-pen-cup.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "bedding",
    "card_id": "bedding-cj-seersucker-shell-edge-almond-single",
    "name": "מצעי סירסאקר ליחיד, שפת צדף",
@@ -1318,9 +1424,13 @@
    "score": 9.0,
    "risks": "ציפה, סדין שטוח וציפית אחת; ציפה 150×200",
    "image": "https://cf.cjdropshipping.com/quick/product/45da77e6-bf16-4783-b27a-963bd5155dc4.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "bedding",
    "card_id": "bedding-cj-cotton-duvet-cover-khaki-220x240",
    "name": "ציפת כותנה חאקי 220×240",
@@ -1430,9 +1540,13 @@
    "score": 9.0,
    "risks": "ציפה בלבד, בלי ציפיות",
    "image": "https://cf.cjdropshipping.com/quick/product/b9d229bc-3e7f-4c83-9f8a-4659fac25e2a.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "bedding",
    "card_id": "bedding-cj-cotton-duvet-cover-sage-150x200",
    "name": "ציפת כותנה מרווה ליחיד",
@@ -1519,9 +1633,13 @@
    "score": 8.5,
    "risks": "ציפה בלבד; הירוק בתמונה מעט רווי, לבדוק מול הפלטה",
    "image": "https://cf.cjdropshipping.com/quick/product/41bcfaba-2910-41b3-beeb-811e682723a2.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "pillowcases",
    "card_id": "pillowcases-cj-cotton-ruffle-pair-milk-coffee",
    "name": "זוג ציפיות כותנה, מלמלה, קפה-חלב",
@@ -1625,9 +1743,24 @@
    "score": 8.5,
    "risks": null,
    "image": "https://cf.cjdropshipping.com/1618564434109.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/master/pillowcases/pillowcases-cj-washed-cotton-ruffle-pair-48x74-milk-coffee.json",
+     "status": "candidate",
+     "same_sku": true
+    },
+    {
+     "card": "data/products/kids/pillowcase/pillowcase-cj-washed-cotton-ruffle-pair-48x74-milk-coffee.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "pillowcases",
    "card_id": "pillowcases-cj-cotton-ruffle-pair-matcha",
    "name": "זוג ציפיות כותנה, מלמלה, מאצ׳ה",
@@ -1685,9 +1818,24 @@
    "score": 9.0,
    "risks": "במיטה עם מצעי המרווה לבדוק שהירוקים מתאימים",
    "image": "https://cf.cjdropshipping.com/1618564433832.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/master/pillowcases/pillowcases-cj-washed-cotton-ruffle-pair-48x74-matcha-green.json",
+     "status": "candidate",
+     "same_sku": true
+    },
+    {
+     "card": "data/products/kids/pillowcase/pillowcase-cj-washed-cotton-ruffle-pair-48x74-matcha-green.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "cushions",
    "card_id": "cushions-cj-chenille-check-coffee-30x50",
    "name": "כרית מותן שניל, משבצת קפה",
@@ -1749,9 +1897,19 @@
    "score": 8.5,
    "risks": "ציפה בלבד, בלי מילוי; צרה מהמעטפת (55–65)",
    "image": "https://cf.cjdropshipping.com/quick/product/98f8e7df-1d01-4e4a-aecc-299f25286bdf.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/cushions/cushions-cj-chenille-check-milky-white.json",
+     "status": "candidate",
+     "same_sku": false
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "cushions",
    "card_id": "cushions-cj-corduroy-windmill-cream-40",
    "name": "כרית קורדרוי שמנת, פסים מצטלבים",
@@ -1813,9 +1971,19 @@
    "score": 9.0,
    "risks": "ציפה בלבד, בלי מילוי",
    "image": "https://cf.cjdropshipping.com/quick/product/b22beb2d-8b89-484a-8f54-3a75631faa17.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/kids/cushions/cushions-cj-corduroy-windmill-patchwork-pink-40.json",
+     "status": "candidate",
+     "same_sku": false
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "cushions",
    "card_id": "cushions-cj-woven-cream-green-border-45",
    "name": "כרית ארוגה בשמנת עם שוליים ירוקים",
@@ -1873,9 +2041,19 @@
    "score": 9.0,
    "risks": "ציפה בלבד, בלי מילוי; בסלון הגלגל הוא של סטים",
    "image": "https://cf.cjdropshipping.com/quick/product/f737f484-b0a1-44a1-83cd-253e6018966e.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/cushions/cushions-cj-sandstone-chenille-flange.json",
+     "status": "candidate",
+     "same_sku": false
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "cushions",
    "card_id": "cushions-cj-wabi-beige-lumbar-30x50",
    "name": "כרית מותן בז׳ חלקה עם שוליים",
@@ -1960,9 +2138,13 @@
    "score": 8.0,
    "risks": "ציפה בלבד, בלי מילוי",
    "image": "https://cf.cjdropshipping.com/quick/product/9991420b-ef69-490d-9f4a-d2ca8926db6b.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "cushions",
    "card_id": "cushions-cj-woven-jute-band-45",
    "name": "כרית ארוגה עם פס חול",
@@ -2022,9 +2204,13 @@
    "score": 9.0,
    "risks": "ציפה בלבד, בלי מילוי; בסלון הגלגל הוא של סטים",
    "image": "https://oss-cf.cjdropshipping.com/product/2024/11/09/06/c5a7119d-02f9-4a30-a30e-d55f3683b6a9.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "bowl",
    "card_id": "bowl-cj-wood-pedestal-stand-large",
    "name": "מעמד עץ על רגל",
@@ -2103,9 +2289,13 @@
    "score": 8.5,
    "risks": "הספק לא מפרסם מידות: 28×11 הערכה מהאריזה, לאמת לפני רינדור",
    "image": "https://cf.cjdropshipping.com/1621045752517.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "bowl",
    "card_id": "bowl-cj-acacia-wood-20",
    "name": "קערת שיטה 20",
@@ -2205,9 +2395,13 @@
    "score": 9.0,
    "risks": null,
    "image": "https://cf.cjdropshipping.com/1617107453961.png",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "bowl",
    "card_id": "bowl-cj-light-wood-20",
    "name": "קערת עץ בהירה 20",
@@ -2288,9 +2482,13 @@
    "score": 8.0,
    "risks": "בתמונה גוון כתום-דבש: לוודא שלא רווי מדי לנורדי",
    "image": "https://cf.cjdropshipping.com/bdd29556-8b4e-46f0-90e3-38e88622861f.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "planter",
    "card_id": "floor-planter-cj-cotton-rope-two-tone-30",
    "name": "כיסוי עציץ מחבל דו-גוני 30",
@@ -2348,9 +2546,13 @@
    "score": 8.0,
    "risks": "כיסוי בלבד, צריך עציץ פנימי; ברחצה: לא על רצפה רטובה",
    "image": "https://cf.cjdropshipping.com/20210127/4328629102944.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "basket",
    "card_id": "basket-cj-seagrass-linen-band-32",
    "name": "סל קש ים עם פס פשתן",
@@ -2454,9 +2656,19 @@
    "score": 9.0,
    "risks": "הידיות PU; בנורדי עד פריט קלוע אחד נוסף בחדר",
    "image": "https://cf.cjdropshipping.com/1619058001518.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/entrance/basket/basket-cj-seagrass-linen-band-basket-large-32.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "table-runner",
    "card_id": "table-runner-cj-ramie-lace-edge-30x140",
    "name": "ראנר ראמי עם שפה קלועה",
@@ -2537,9 +2749,13 @@
    "score": 9.0,
    "risks": "רוחב 30, מתחת למעטפת (33–38)",
    "image": "https://cf.cjdropshipping.com/quick/product/7aa9aa5d-14ae-46f8-998c-09d5473150dd.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "table-runner",
    "card_id": "table-runner-cj-openweave-beige-30x140",
    "name": "ראנר באריגה פתוחה, בז׳",
@@ -2616,9 +2832,13 @@
    "score": 8.5,
    "risks": "רוחב 30, מתחת למעטפת (33–38); פרנזים קצרים",
    "image": "https://cf.cjdropshipping.com/quick/product/69aa4512-2b94-4792-8c55-819082d6d87e.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "toothbrush-cup",
    "card_id": "toothbrush-cup-cj-diatomite-beige",
    "name": "כוס מברשות מאדמה דיאטומית, בז׳",
@@ -2716,9 +2936,13 @@
    "score": 8.0,
    "risks": "גובה 11.5, מעט מעל המעטפת; חומר מינרלי, לבקש בדיקת נפילה",
    "image": "https://cf.cjdropshipping.com/495e2825-cca7-47ca-bf87-8d9d6b461d83.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "toothbrush-cup",
    "card_id": "toothbrush-cup-cj-diatomite-taupe",
    "name": "כוס מברשות מאדמה דיאטומית, טאופ",
@@ -2795,9 +3019,13 @@
    "score": 8.5,
    "risks": "גובה 11.5, מעט מעל המעטפת; חומר מינרלי, לבקש בדיקת נפילה",
    "image": "https://cf.cjdropshipping.com/53ce64ce-7458-4dcc-bd61-9a0725010ec8.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "toothbrush-cup",
    "card_id": "toothbrush-cup-cj-bamboo-waist",
    "name": "כוס מברשות מבמבוק",
@@ -2874,9 +3102,19 @@
    "score": 8.5,
    "risks": "לייבש אחרי שימוש; ביפני לא ליד עץ כהה",
    "image": "https://cf.cjdropshipping.com/849df41c-7ae1-4d6e-b47e-7d2a2aedcba9.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/bath/toothbrush-cup/toothbrush-cup-cj-bamboo-waisted-cup.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "soap-dispenser",
    "card_id": "soap-dispenser-cj-bamboo-square-black-pump",
    "name": "מתקן סבון מבמבוק עם משאבה שחורה",
@@ -3011,9 +3249,19 @@
    "score": 8.0,
    "risks": "מיכל פנימי לא מתואר אצל הספק",
    "image": "https://cf.cjdropshipping.com/quick/product/306f5103-ed49-4fe5-979e-f1496ee695b3.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/bath/soap-dispenser/soap-dispenser-cj-bamboo-square-black-pump.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "throw",
    "card_id": "sofa-cover-cj-herringbone-throw-grey-130x170",
    "name": "שמיכת אדרה אפורה עם פרנזים",
@@ -3069,9 +3317,13 @@
    "score": 8.0,
    "risks": "אקריליק ולא צמר; אפור ניטרלי, לבדוק שאינו כחלחל",
    "image": "https://cf.cjdropshipping.com/a0b6aa0f-d13f-408c-b8ed-c4cacc032c2b.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "throw",
    "card_id": "sofa-cover-cj-herringbone-throw-khaki-130x170",
    "name": "שמיכת אדרה חאקי עם פרנזים",
@@ -3172,9 +3424,13 @@
    "score": 8.0,
    "risks": "אקריליק; פרנזים כ-5–8 ס\"מ, במודרני החם מותר עד 3",
    "image": "https://cf.cjdropshipping.com/79efc9c0-da06-460c-a86a-1971f02d833b.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "throw",
    "card_id": "sofa-cover-cj-chenille-zigzag-coffee-127x170",
    "name": "שמיכת שניל זיגזג בחום קפה",
@@ -3230,9 +3486,19 @@
    "score": 8.0,
    "risks": "פוליאסטר; כהה, לבדוק מול הכריות",
    "image": "https://oss-cf.cjdropshipping.com/product/2026/04/10/07/0d83de00-8045-4932-b954-c017bccf3dc0.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/entrance/bench-throw/bench-throw-cj-chenille-popcorn-tassel-throw.json",
+     "status": "candidate",
+     "same_sku": false
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "throw",
    "card_id": "sofa-cover-cj-waffle-cotton-khaki-150x200",
    "name": "שמיכת ופל כותנה חאקי",
@@ -3333,9 +3599,19 @@
    "score": 8.5,
    "risks": null,
    "image": "https://cf.cjdropshipping.com/quick/product/82142e8d-4033-4974-81eb-d3ebc5aa2ba1.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/entrance/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "bin",
    "card_id": "bin-cj-bamboo-slat-striped-liner-22x27",
    "name": "פח במבוק עם בטנת פסים",
@@ -3433,9 +3709,13 @@
    "score": 8.0,
    "risks": "בטנת בד ברחצה: לכבס; ביפני לא ליד עץ כהה",
    "image": "https://cf.cjdropshipping.com/2047/2715507202988.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "bath-towels",
    "card_id": "bath-towels-cj-white-black-stripe-70x140",
    "name": "מגבת גוף לבנה עם פסים שחורים",
@@ -3516,9 +3796,13 @@
    "score": 8.5,
    "risks": "לוודא שהלבן חם ולא כחלחל",
    "image": "https://cf.cjdropshipping.com/15135264/4386215361_2088377480.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "bath-towels",
    "card_id": "bath-towels-cj-hamam-terracotta-100x180",
    "name": "מגבת חמאם בטרקוטה עם פרנזים",
@@ -3574,9 +3858,13 @@
    "score": 8.5,
    "risks": "הגוון בתמונה נוטה לאלמוג: לבדוק מול החלודה; דומה בסוג לפשטמל (בלעדי לים-תיכוני)",
    "image": "https://cf.cjdropshipping.com/1620787304666.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "bath-towels",
    "card_id": "bath-towels-cj-waffle-dark-gray-70x140",
    "name": "מגבת ופל אפור כהה",
@@ -3657,9 +3945,13 @@
    "score": 8.5,
    "risks": null,
    "image": "https://cf.cjdropshipping.com/quick/product/26646e9f-f5f5-45cc-aea4-8954e89b678a.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "tea-towel",
    "card_id": "tea-towel-cj-cotton-black-stripe-pair",
    "name": "זוג מגבות מטבח עם פס שחור",
@@ -3739,9 +4031,13 @@
    "score": 9.0,
    "risks": "נמכר כזוג (2 יחידות); הספק לא מפרסם מידה, 45×65 הערכה",
    "image": "https://cf.cjdropshipping.com/56dbd330-750d-4eb7-b4a0-b7fbb5cf8124.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "hand-towel",
    "card_id": "hand-towel-cj-linen-loop-raw-hemp-pair-35x55",
    "name": "זוג מגבות פשתן עם לולאה",
@@ -3818,9 +4114,19 @@
    "score": 8.5,
    "risks": "דומה בחומר למגבות הפשתן הקיימות: ההבדל בגוון ובלולאה",
    "image": "https://oss-cf.cjdropshipping.com/product/2026/11/12/03/cbb3e9bc-9724-4a76-8b81-c5b774584ba7.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/dining/tea-towel/tea-towel-cj-linen-hanging-towel-35x55-raw-hemp-2pc.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "tea-towel",
    "card_id": "tea-towel-cj-waffle-cotton-beige-pair",
    "name": "זוג מגבות ופל בז׳",
@@ -3921,9 +4227,13 @@
    "score": 8.0,
    "risks": "הספק לא מפרסם מידה: 45×65 הערכה",
    "image": "https://cf.cjdropshipping.com/2052/2564970161301.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "cutting-boards",
    "card_id": "serving-boards-cj-dark-wood-ring-32x17",
    "name": "קרש הגשה מעץ כהה עם טבעת",
@@ -4009,9 +4319,13 @@
    "score": 8.5,
    "risks": "הגוון בתמונה אדמדם; גובה 32, נמוך ל-cutting-boards (34–48)",
    "image": "https://cf.cjdropshipping.com/f5a141e4-d734-41a7-8ba0-9d41041e382d.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "cutting-boards",
    "card_id": "cutting-boards-cj-acacia-scalloped-40x25",
    "name": "קרש שיטה עם שפה גלית",
@@ -4067,9 +4381,13 @@
    "score": 9.0,
    "risks": null,
    "image": "https://cf.cjdropshipping.com/quick/product/2af416e1-7ddb-4c76-bfe5-4132d9a42a3d.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "cutting-boards",
    "card_id": "cutting-boards-cj-walnut-ring-33x21",
    "name": "קרש אגוז עם טבעת 33×21",
@@ -4155,9 +4473,19 @@
    "score": 9.0,
    "risks": "בתמונת הווריאנט יש כיתוב: לבקש או לבחור תמונה נקייה",
    "image": "https://oss-cf.cjdropshipping.com/product/2026/04/01/03/6b6dd629-db09-4fa5-a288-c3836fb97110_trans.jpeg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/dining/cutting-boards/cutting-boards-cj-walnut-board-handle-hole-33x21.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "cutting-boards",
    "card_id": "cutting-boards-cj-acacia-egg-34x27",
    "name": "קרש שיטה בצורת ביצה",
@@ -4236,9 +4564,19 @@
    "score": 8.0,
    "risks": "רוחב 27, מעט מעל המעטפת",
    "image": "https://cf.cjdropshipping.com/099cd9fd-e58d-48a0-955c-2838a4a826a9.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/dining/cutting-boards/cutting-boards-cj-acacia-irregular-paddle-board.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "paper-towel-holder",
    "card_id": "paper-towel-holder-cj-walnut-leather-strap",
    "name": "מתקן נייר סופג מאגוז עם רצועה",
@@ -4296,9 +4634,13 @@
    "score": 9.0,
    "risks": "סוג העור לא מפורט; מידות מהאריזה",
    "image": "https://cf.cjdropshipping.com/563fe8e7-2eb7-497d-806d-70880b0ef34a.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "paper-towel-holder",
    "card_id": "paper-towel-holder-cj-light-wood-post",
    "name": "מתקן נייר סופג מעץ בהיר",
@@ -4375,9 +4717,13 @@
    "score": 8.0,
    "risks": "בתמונה גידים של אורן: לוודא סוג עץ; מידות מהאריזה",
    "image": "https://cf.cjdropshipping.com/e579bf8e-cfae-480e-a45f-cfc2e4230350.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "wall-hooks",
    "card_id": "wall-hooks-cj-rubberwood-l-pegs-4",
    "name": "4 ווי עץ בהיר בצורת L",
@@ -4454,9 +4800,13 @@
    "score": 9.0,
    "risks": "סט של 4 ווים נפרדים",
    "image": "https://cf.cjdropshipping.com/dd730e96-f1e7-4851-be08-2a6f8858857a.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "wall-hooks",
    "card_id": "wall-hooks-cj-cast-iron-black-5",
    "name": "5 ווי ברזל שחור",
@@ -4535,9 +4885,13 @@
    "score": 8.5,
    "risks": "בכפרי ברזל שחור עד 2% מהפריים",
    "image": "https://cf.cjdropshipping.com/4c9fe32d-aa16-42f5-9001-2ba13f1682d5.png",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "wall-hooks",
    "card_id": "wall-hooks-cj-walnut-antique-brass-4",
    "name": "מתלה אגוז עם 4 ווי פליז עתיק",
@@ -4616,9 +4970,19 @@
    "score": 9.0,
    "risks": null,
    "image": "https://oss-cf.cjdropshipping.com/product/2026/10/08/07/eee4a2ee-4d88-4d3c-9296-26162462df5b_trans.jpeg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/entrance/wall-hooks/wall-hooks-cj-walnut-brass-hook-rail-4-40.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "condiment-set",
    "card_id": "condiment-set-cj-wood-brass-mill-pair-18",
    "name": "זוג מלחייה ומטחנה מעץ ופליז",
@@ -4676,9 +5040,13 @@
    "score": 9.0,
    "risks": "לוודא שהגימור מוברש ולא זהב מבריק; משלוח ל-435 גרם",
    "image": "https://cf.cjdropshipping.com/29c5e6cc-9fd8-4c44-851e-c4d85bd8344d.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "condiment-set",
    "card_id": "condiment-set-cj-acacia-crank-mill-pair-11",
    "name": "זוג מטחנות שיטה עם ידית",
@@ -4759,9 +5127,19 @@
    "score": 7.5,
    "risks": "זוג = 2 יחידות; גובה הגוף 10.8, מתחת למעטפת (15–20); הידית כסופה",
    "image": "https://cf.cjdropshipping.com/768e7d23-1817-4c2e-86aa-ca3b663f0d5b.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/dining/condiment-set/condiment-set-cj-acacia-pepper-mill-pair-11.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "canisters",
    "card_id": "canisters-cj-acacia-lidded-13x15",
    "name": "צנצנת שיטה עם מכסה",
@@ -4817,9 +5195,19 @@
    "score": 8.0,
    "risks": "יחידה אחת מול שלישייה בעמדה: המעצב יחליט אם בודדת",
    "image": "https://oss-cf.cjdropshipping.com/product/2026/11/30/09/7237659d-8131-4102-968a-994875e53dbe_water.jpeg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/dining/canisters/canisters-cj-acacia-airtight-canister-13x15-set3.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "storage-boxes",
    "card_id": "shelf-boxes-cj-black-cane-crate-30x20x14-pair",
    "name": "זוג ארגזי עץ שחור עם רשת קנה",
@@ -4917,9 +5305,13 @@
    "score": 8.5,
    "risks": "זוג = 2 יחידות; המשלוח עשוי להיות נפחי; בתמונת הווריאנט חטיף ממותג, לרנדר מתמונה אחרת",
    "image": "https://cf.cjdropshipping.com/quick/product/dc6556ea-7d0e-4409-bc1f-47008fefe2d7.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "toilet-paper-stand",
    "card_id": "toilet-paper-stand-cj-black-tray-brush-58",
    "name": "מעמד נייר שחור עם מדף ומברשת",
@@ -5038,9 +5430,13 @@
    "score": 8.5,
    "risks": "כולל מברשת: בעמדה הזאת מצוירת גם מברשת נפרדת; גובה 58.5, מעט מתחת למעטפת (60)",
    "image": "https://oss-cf.cjdropshipping.com/product/2024/09/05/07/988769f3-ffd1-4fcc-b49c-18226aadec5a_trans.jpeg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "shelf-vase",
    "card_id": "shelf-vase-cj-charred-wood-bottle-25",
    "name": "אגרטל עץ מפוחם 25",
@@ -5104,9 +5500,13 @@
    "score": 9.0,
    "risks": "לענפים יבשים בלבד; כל יחידה שונה; ל-shelf-vase נמוך ב-2 (27–33); ראש השוק הוא של אגרטל גדול, לקטן הוא 95",
    "image": "https://oss-cf.cjdropshipping.com/product/2026/05/27/01/6ef4905d-03d3-47c4-92c5-32c1012063a5.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "small-vase",
    "card_id": "vase-cj-raw-wood-bottle-20",
    "name": "אגרטל עץ גולמי 20",
@@ -5193,9 +5593,13 @@
    "score": 8.5,
    "risks": "לענפים יבשים בלבד; כל יחידה שונה; ל-shelf-vase נמוך (27–33); ראש השוק הוא של אגרטל גדול, לקטן הוא 95",
    "image": "https://oss-cf.cjdropshipping.com/product/2026/05/27/01/42747211-8675-44c8-af4c-24a1d7f48569.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "bookshelf",
    "card_id": "bookshelf-cj-pine-leather-strap-50",
    "name": "מדף אורן על רצועות עור",
@@ -5253,9 +5657,13 @@
    "score": 8.5,
    "risks": "עומק 16 מול 8–12; חומר הרצועה ועומס לא מפורסמים, בחדר ילדים מחייב עיגון לקיר",
    "image": "https://cf.cjdropshipping.com/1617343482922.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "bookends",
    "card_id": "bookends-cj-walnut-stripe-block-pair-15",
    "name": "זוג תומכי ספרים מאגוז עם פס",
@@ -5340,9 +5748,13 @@
    "score": 9.0,
    "risks": "זוג = 2 יחידות",
    "image": "https://cf.cjdropshipping.com/quick/product/6005e692-8540-47ee-813e-f6982db8cac9.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "bookends",
    "card_id": "bookends-cj-beech-arch-pair-17",
    "name": "זוג תומכי ספרים מאשור בקשת",
@@ -5398,9 +5810,19 @@
    "score": 8.5,
    "risks": "זוג = 2 יחידות; דומה לתומך שכבר נמצא בבתים אחרים",
    "image": "https://cf.cjdropshipping.com/1613803240634.png",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/kids/bookends/bookends-cj-beech-arch-pair.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "magazine-holder",
    "card_id": "magazine-holder-cj-cream-perforated-sling-33",
    "name": "מחזיק עיתונים ממתכת מחוררת, שמנת",
@@ -5489,9 +5911,13 @@
    "score": 8.0,
    "risks": "מידות מהאריזה; עמוק מהמעטפת בחדר ההורים (17–22)",
    "image": "https://cf.cjdropshipping.com/1619178838442.jpg",
-   "source": "new listing opened today"
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "wall-decor",
    "card_id": "wall-decor-cj-wood-chip-basket-pair",
    "name": "זוג סלי שבבי עץ לקיר",
@@ -5547,9 +5973,13 @@
    "score": 8.5,
    "risks": "זוג בחבילה אחת; קטנים לקיר הסלון; בלעדי לנורדי",
    "image": "https://cf.cjdropshipping.com/4f9029ee-0f93-426c-8e5c-6b38f4eac7e3.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   },
   {
+   "run": 1,
+   "fragile": null,
    "slot_type": "wall-decor",
    "card_id": "wall-decor-cj-woven-leaf-plates-set7",
    "name": "קיר צלחות ועלים קלועים, 7 חלקים",
@@ -5605,7 +6035,5741 @@
    "score": 9.0,
    "risks": "סט של 7 חלקים (עד 43×30 כל אחד); בסלון יש כבר קיר סלים, לבדוק מכסת סיבים",
    "image": "https://cf.cjdropshipping.com/quick/product/e3df794e-acca-490c-b77c-7df7c5ff3016.jpg",
-   "source": "opened in an earlier round, never offered for this slot"
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "throw",
+   "card_id": "bedspread-cj-gauze-khaki-150x200",
+   "name": "שמיכת גזה חאקי 150×200",
+   "houses": [
+    "mediterranean",
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "mediterranean",
+     "slots": [
+      "chair-throw"
+     ],
+     "frames": [
+      "work.mediterranean/chair-throw"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "תחליף לשמיכת המוסלין הבז׳ שירדה ב-CJ",
+     "options_now": {
+      "work.mediterranean/chair-throw": 1
+     }
+    },
+    {
+     "house": "warm-modern",
+     "slots": [
+      "chair-throw"
+     ],
+     "frames": [
+      "work.warm-modern/chair-throw"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "גזה רכה, מול האפור והמוסלין",
+     "options_now": {
+      "work.warm-modern/chair-throw": 2
+     }
+    }
+   ],
+   "pid": "2608250119401634900",
+   "vid": "2608250119401635913",
+   "sku": "CJZW309263414NM",
+   "variant": "Khaki Straight Hem-150X200cm",
+   "link": "https://cjdropshipping.com/product/-p-2608250119401634900.html",
+   "units": 1,
+   "cost_usd": 8.85,
+   "ship_usd": 11.79,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 68.1,
+   "price_40_ils": 169,
+   "price_25_ils": 129,
+   "market_typical_ils": 120,
+   "market_high_ils": 200,
+   "market_category": "throw",
+   "price_flag": "within_market",
+   "stock": 9905,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 150,
+    "depth": null,
+    "height": 200
+   },
+   "score": 8.5,
+   "risks": "תחליף ל-CJCS235508402BY: גזת כותנה באותה מידה ובשפה ישרה; כהה מעט מהמקור (#E2D3BC), ולכן השכבות המצוירות דורשות צביעה או ציור חדש",
+   "image": "https://cf.cjdropshipping.com/quick/product/3f075462-f3b6-45e1-98cc-29df86b58eca.jpg",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 400.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "small-vase",
+   "card_id": "nightstand-vase-cj-arch-bottle-cream-24",
+   "name": "אגרטל בקבוק עם פתח קשת 24",
+   "houses": [
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "warm-modern",
+     "slots": [
+      "nightstand-vase",
+      "window-sill-vase"
+     ],
+     "frames": [
+      "master-mb1.warm-modern/nightstand-vase",
+      "master.warm-modern/nightstand-vase",
+      "bath-b1.warm-modern/window-sill-vase"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "פתח קשת פסלי, מול הכד הקיים",
+     "options_now": {
+      "master-mb1.warm-modern/nightstand-vase": 1,
+      "master.warm-modern/nightstand-vase": 1,
+      "bath-b1.warm-modern/window-sill-vase": 1
+     }
+    }
+   ],
+   "pid": "AC92C444-8708-462C-AB69-7C485BC46A2E",
+   "vid": "51231368-BE32-4E96-9A87-7C7D18056179",
+   "sku": "CJJJJTCC01054-Arch",
+   "variant": "Arch",
+   "link": "https://cjdropshipping.com/product/-p-AC92C444-8708-462C-AB69-7C485BC46A2E.html",
+   "units": 1,
+   "cost_usd": 4.8,
+   "ship_usd": 8.77,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 44.8,
+   "price_40_ils": 119,
+   "price_25_ils": 89,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 10030,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 10,
+    "depth": 6,
+    "height": 24
+   },
+   "score": 9.0,
+   "risks": "שביר: 400 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/20200907/1174961935744.png",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 1470.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "medium-vase",
+   "card_id": "open-shelf-ceramics-cj-two-ear-cream-19",
+   "name": "כד שמנת עם שתי ידיות 19",
+   "houses": [
+    "mediterranean"
+   ],
+   "fits": [
+    {
+     "house": "mediterranean",
+     "slots": [
+      "open-shelf-ceramics"
+     ],
+     "frames": [
+      "dining-d2.mediterranean/open-shelf-ceramics",
+      "dining.mediterranean/open-shelf-ceramics"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "אמפורה קטנה בגוון סיד, מול כד החרס",
+     "options_now": {
+      "dining-d2.mediterranean/open-shelf-ceramics": 1,
+      "dining.mediterranean/open-shelf-ceramics": 1
+     }
+    }
+   ],
+   "pid": "AC92C444-8708-462C-AB69-7C485BC46A2E",
+   "vid": "B3026E02-981C-48E1-88E9-F5D9D2359199",
+   "sku": "CJJJJTCC01054-Binaural",
+   "variant": "Binaural",
+   "link": "https://cjdropshipping.com/product/-p-AC92C444-8708-462C-AB69-7C485BC46A2E.html",
+   "units": 1,
+   "cost_usd": 5.96,
+   "ship_usd": 22.26,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 1470 g; a quote to Israel exists for another SKU of this listing (2026-12-30)",
+   "ship_days": "12-50",
+   "landed_ils": 93.1,
+   "price_40_ils": 229,
+   "price_25_ils": 179,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 14104,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 11,
+    "depth": 11,
+    "height": 19
+   },
+   "score": 9.0,
+   "risks": "שביר: 1470 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/15994080/2418356515672.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 1670.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "medium-vase",
+   "card_id": "open-shelf-ceramics-cj-whitewashed-jar-trio",
+   "name": "שלישיית כדי חרס בשטיפת סיד",
+   "houses": [
+    "mediterranean"
+   ],
+   "fits": [
+    {
+     "house": "mediterranean",
+     "slots": [
+      "open-shelf-ceramics"
+     ],
+     "frames": [
+      "dining-d2.mediterranean/open-shelf-ceramics",
+      "dining.mediterranean/open-shelf-ceramics"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "שלושה גבהים עם ידיות, מול הכד הבודד",
+     "options_now": {
+      "dining-d2.mediterranean/open-shelf-ceramics": 1,
+      "dining.mediterranean/open-shelf-ceramics": 1
+     }
+    }
+   ],
+   "pid": "1475018508281712640",
+   "vid": "1475018508386570241",
+   "sku": "CJJT138838504DW",
+   "variant": "Mini set",
+   "link": "https://cjdropshipping.com/product/-p-1475018508281712640.html",
+   "units": 1,
+   "cost_usd": 7.66,
+   "ship_usd": 24.78,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 1670 g; a quote to Israel exists for another SKU of this listing (2026-10-13)",
+   "ship_days": "12-50",
+   "landed_ils": 107.1,
+   "price_40_ils": 259,
+   "price_25_ils": 199,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 44354,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 12,
+    "depth": 12,
+    "height": 19
+   },
+   "score": 8.5,
+   "risks": "שטיפת הסיד נוטה לתכלת: לבדוק מול הפלטה; שביר: 1670 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/49793d89-14f0-4b19-adab-7964819f5f51.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 800.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "small-vase",
+   "card_id": "centerpiece-vase-cj-stacked-pebble-white-24",
+   "name": "אגרטל אבנים נערמות לבן 24",
+   "houses": [
+    "nordic"
+   ],
+   "fits": [
+    {
+     "house": "nordic",
+     "slots": [
+      "centerpiece-vase",
+      "nightstand-vase",
+      "vase"
+     ],
+     "frames": [
+      "dining.nordic/centerpiece-vase",
+      "master-mb1.nordic/nightstand-vase",
+      "living-room.nordic/vase"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "צללית אבנים נערמות, מול הכד הקיים",
+     "options_now": {
+      "dining.nordic/centerpiece-vase": 1,
+      "master-mb1.nordic/nightstand-vase": 2,
+      "living-room.nordic/vase": 1
+     }
+    }
+   ],
+   "pid": "1660253920352022528",
+   "vid": "1660253920431714304",
+   "sku": "CJJT176251301AZ",
+   "variant": "White",
+   "link": "https://cjdropshipping.com/product/-p-1660253920352022528.html",
+   "units": 1,
+   "cost_usd": 2.98,
+   "ship_usd": 13.8,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 55.4,
+   "price_40_ils": 139,
+   "price_25_ils": 109,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 10720,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 11,
+    "depth": 11,
+    "height": 24.5
+   },
+   "score": 8.5,
+   "risks": "צורה פסלית: בנורדי עד פריט אחד כזה בפריים; שביר: 800 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/c52b8bbf-89c6-4ad6-a34c-f0c0d83f7a8c.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 740.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "small-vase",
+   "card_id": "nightstand-vase-cj-clay-flat-bottle-27",
+   "name": "אגרטל בקבוק שטוח מחימר 27",
+   "houses": [
+    "japandi",
+    "boho",
+    "mediterranean"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "vase",
+      "nightstand-vase",
+      "sill-vase"
+     ],
+     "frames": [
+      "living-room.japandi/vase",
+      "master-mb1.japandi/nightstand-vase",
+      "master.japandi/nightstand-vase",
+      "master-mb1.japandi/sill-vase",
+      "master.japandi/sill-vase"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "בקבוק ישר לענף אחד, מול הכדים",
+     "options_now": {
+      "living-room.japandi/vase": 1,
+      "master-mb1.japandi/nightstand-vase": 2,
+      "master.japandi/nightstand-vase": 2,
+      "master-mb1.japandi/sill-vase": 2,
+      "master.japandi/sill-vase": 2
+     }
+    },
+    {
+     "house": "boho",
+     "slots": [
+      "desk-vase",
+      "sill-vase",
+      "nightstand-vase"
+     ],
+     "frames": [
+      "work.boho/desk-vase",
+      "master-mb1.boho/sill-vase",
+      "master.boho/sill-vase",
+      "master-mb1.boho/nightstand-vase",
+      "master.boho/nightstand-vase"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 7,
+      "scale": 8
+     },
+     "why": "חימר גולמי גבוה, מול הזיגוג",
+     "options_now": {
+      "work.boho/desk-vase": 2,
+      "master-mb1.boho/sill-vase": 2,
+      "master.boho/sill-vase": 2,
+      "master-mb1.boho/nightstand-vase": 2,
+      "master.boho/nightstand-vase": 2
+     }
+    },
+    {
+     "house": "mediterranean",
+     "slots": [
+      "vase",
+      "desk-vase"
+     ],
+     "frames": [
+      "living-room.mediterranean/vase",
+      "work.mediterranean/desk-vase"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 7,
+      "scale": 8
+     },
+     "why": "חימר גולמי ישר, מול הכד",
+     "options_now": {
+      "living-room.mediterranean/vase": 1,
+      "work.mediterranean/desk-vase": 2
+     }
+    }
+   ],
+   "pid": "1412324148985860096",
+   "vid": "1412324150382563328",
+   "sku": "CJJT120361902BY",
+   "variant": "B",
+   "link": "https://cjdropshipping.com/product/-p-1412324148985860096.html",
+   "units": 1,
+   "cost_usd": 4.99,
+   "ship_usd": 13.06,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 59.6,
+   "price_40_ils": 149,
+   "price_25_ils": 119,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 31374,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 9,
+    "depth": 5,
+    "height": 27
+   },
+   "score": 8.5,
+   "risks": "צר (5 ס\"מ): להוסיף משקל בפנים; שביר: 740 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/afcae6a3-3a95-4443-8506-8f402baaf7de.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 1150.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "medium-vase",
+   "card_id": "shelf-vase-cj-folded-cream-23",
+   "name": "אגרטל קפלים שמנת 23",
+   "houses": [
+    "nordic",
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "nordic",
+     "slots": [
+      "centerpiece-vase",
+      "open-shelf-ceramics"
+     ],
+     "frames": [
+      "dining.nordic/centerpiece-vase",
+      "dining-d2.nordic/open-shelf-ceramics"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "קפלים רכים, מול הכד החלק",
+     "options_now": {
+      "dining.nordic/centerpiece-vase": 1,
+      "dining-d2.nordic/open-shelf-ceramics": 1
+     }
+    },
+    {
+     "house": "warm-modern",
+     "slots": [
+      "open-shelf-ceramics",
+      "nightstand-vase"
+     ],
+     "frames": [
+      "dining-d2.warm-modern/open-shelf-ceramics",
+      "dining.warm-modern/open-shelf-ceramics",
+      "master-mb1.warm-modern/nightstand-vase",
+      "master.warm-modern/nightstand-vase"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "קפלים אנכיים מפותלים, מול הכד החלק",
+     "options_now": {
+      "dining-d2.warm-modern/open-shelf-ceramics": 1,
+      "dining.warm-modern/open-shelf-ceramics": 1,
+      "master-mb1.warm-modern/nightstand-vase": 1,
+      "master.warm-modern/nightstand-vase": 1
+     }
+    }
+   ],
+   "pid": "2503050224471619500",
+   "vid": "2503050224481610000",
+   "sku": "CJJT231579404DW",
+   "variant": "JJA14 Warm White",
+   "link": "https://cjdropshipping.com/product/-p-2503050224471619500.html",
+   "units": 1,
+   "cost_usd": 3.5,
+   "ship_usd": 18.22,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 71.7,
+   "price_40_ils": 179,
+   "price_25_ils": 139,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 5823,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 12.5,
+    "depth": 12.5,
+    "height": 23
+   },
+   "score": 9.0,
+   "risks": "שביר: 1150 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/quick/product/a7f072e3-cee4-4dc5-9d9a-d3887e874900.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 1450.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "shelf-vase",
+   "card_id": "shelf-vase-cj-aged-clay-29",
+   "name": "כד חרס בלוי 29",
+   "houses": [
+    "mediterranean",
+    "boho"
+   ],
+   "fits": [
+    {
+     "house": "mediterranean",
+     "slots": [
+      "shelf-vase-right",
+      "shelf-vase"
+     ],
+     "frames": [
+      "master-mb1.mediterranean/shelf-vase-right",
+      "master.mediterranean/shelf-vase-right",
+      "work.mediterranean/shelf-vase"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "כתמי חרס וסיד, מול הכד הקיים",
+     "options_now": {
+      "master-mb1.mediterranean/shelf-vase-right": 2,
+      "master.mediterranean/shelf-vase-right": 2,
+      "work.mediterranean/shelf-vase": 2
+     }
+    },
+    {
+     "house": "boho",
+     "slots": [
+      "shelf-vase",
+      "window-sill-vase"
+     ],
+     "frames": [
+      "work.boho/shelf-vase",
+      "bath-b1.boho/window-sill-vase"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "חרס גולמי, מול הזיגוג",
+     "options_now": {
+      "work.boho/shelf-vase": 1,
+      "bath-b1.boho/window-sill-vase": 1
+     }
+    }
+   ],
+   "pid": "2506090836181620200",
+   "vid": "2506090836181620600",
+   "sku": "CJJT239698502BY",
+   "variant": "Medium",
+   "link": "https://cjdropshipping.com/product/-p-2506090836181620200.html",
+   "units": 1,
+   "cost_usd": 5.03,
+   "ship_usd": 22.0,
+   "ship_basis": "quote for this SKU, 2026-12-25",
+   "ship_days": "12-50",
+   "landed_ils": 89.2,
+   "price_40_ils": 219,
+   "price_25_ils": 169,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 9280,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 18,
+    "depth": 18,
+    "height": 29
+   },
+   "score": 8.5,
+   "risks": "שביר: 1450 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://oss-cf.cjdropshipping.com/product/2025/06/09/08/97b75512-a8ff-47b6-87b6-a78d1e0f6b1e_fine.jpeg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/master/shelf-vase-left/shelf-vase-left-cj-rustic-pottery-20x31.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 600.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "small-vase",
+   "card_id": "nightstand-vase-cj-matte-white-bottle-22",
+   "name": "אגרטל לבן מט 22",
+   "houses": [
+    "nordic",
+    "modern-country"
+   ],
+   "fits": [
+    {
+     "house": "nordic",
+     "slots": [
+      "nightstand-vase",
+      "centerpiece-vase"
+     ],
+     "frames": [
+      "master-mb1.nordic/nightstand-vase",
+      "dining.nordic/centerpiece-vase"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "בקבוק דק, מול הכדים",
+     "options_now": {
+      "master-mb1.nordic/nightstand-vase": 2,
+      "dining.nordic/centerpiece-vase": 1
+     }
+    },
+    {
+     "house": "modern-country",
+     "slots": [
+      "nightstand-vase"
+     ],
+     "frames": [
+      "master-mb1.modern-country/nightstand-vase",
+      "master.modern-country/nightstand-vase"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 8,
+      "form": 7,
+      "scale": 9
+     },
+     "why": "לבן פשוט, מול הכד",
+     "options_now": {
+      "master-mb1.modern-country/nightstand-vase": 1,
+      "master.modern-country/nightstand-vase": 1
+     }
+    }
+   ],
+   "pid": "9B94B524-49A2-46D6-87A4-C6981569DBE2",
+   "vid": "E91869BE-C08B-44A4-B23C-310424B94077",
+   "sku": "CJJJJTJT21188-White-L",
+   "variant": "White-L",
+   "link": "https://cjdropshipping.com/product/-p-9B94B524-49A2-46D6-87A4-C6981569DBE2.html",
+   "units": 1,
+   "cost_usd": 1.77,
+   "ship_usd": 11.29,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 43.1,
+   "price_40_ils": 109,
+   "price_25_ils": 89,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 10570,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 8.5,
+    "depth": 8.5,
+    "height": 22
+   },
+   "score": 8.5,
+   "risks": "שביר: 600 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/20200928/282195632524.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": {
+    "reason": "max 23 cm, under the 25 cm vase minimum",
+    "slot": "living-room/vase",
+    "by": "profit-fix"
+   }
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 600.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "small-vase",
+   "card_id": "sill-vase-cj-matte-black-bottle-22",
+   "name": "אגרטל שחור מט 22",
+   "houses": [
+    "japandi"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "nightstand-vase",
+      "sill-vase"
+     ],
+     "frames": [
+      "master-mb1.japandi/nightstand-vase",
+      "master.japandi/nightstand-vase",
+      "master-mb1.japandi/sill-vase",
+      "master.japandi/sill-vase"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "דיו מט וצוואר ארוך, מול הבהירים",
+     "options_now": {
+      "master-mb1.japandi/nightstand-vase": 2,
+      "master.japandi/nightstand-vase": 2,
+      "master-mb1.japandi/sill-vase": 2,
+      "master.japandi/sill-vase": 2
+     }
+    }
+   ],
+   "pid": "9B94B524-49A2-46D6-87A4-C6981569DBE2",
+   "vid": "9CC29F05-95DB-41F1-A0A9-2B138B593A51",
+   "sku": "CJJJJTJT21188-Black-L",
+   "variant": "Black-L",
+   "link": "https://cjdropshipping.com/product/-p-9B94B524-49A2-46D6-87A4-C6981569DBE2.html",
+   "units": 1,
+   "cost_usd": 1.77,
+   "ship_usd": 11.29,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 600 g; a quote to Israel exists for another SKU of this listing (2026-12-30)",
+   "ship_days": "12-50",
+   "landed_ils": 43.1,
+   "price_40_ils": 109,
+   "price_25_ils": 89,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 12798,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 8.5,
+    "depth": 8.5,
+    "height": 22
+   },
+   "score": 9.0,
+   "risks": "שביר: 600 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/20200928/550507582442.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": {
+    "reason": "max 23 cm, under the 25 cm vase minimum",
+    "slot": "living-room/vase",
+    "by": "profit-fix"
+   }
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 650.0,
+    "breakage_risk": "high"
+   },
+   "slot_type": "small-vase",
+   "card_id": "sill-vase-cj-black-slim-sculpted-25",
+   "name": "אגרטל שחור צר עם שפה פתוחה",
+   "houses": [
+    "japandi"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "sill-vase",
+      "nightstand-vase",
+      "vase"
+     ],
+     "frames": [
+      "master-mb1.japandi/sill-vase",
+      "master.japandi/sill-vase",
+      "master-mb1.japandi/nightstand-vase",
+      "master.japandi/nightstand-vase",
+      "living-room.japandi/vase"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 7
+     },
+     "why": "צללית דקה עם שפה לא סדירה, מול הכד הרחב",
+     "options_now": {
+      "master-mb1.japandi/sill-vase": 2,
+      "master.japandi/sill-vase": 2,
+      "master-mb1.japandi/nightstand-vase": 2,
+      "master.japandi/nightstand-vase": 2,
+      "living-room.japandi/vase": 1
+     }
+    }
+   ],
+   "pid": "1389867257131307008",
+   "vid": "1389867258456707072",
+   "sku": "CJJT111366502BY",
+   "variant": "Black medium",
+   "link": "https://cjdropshipping.com/product/-p-1389867257131307008.html",
+   "units": 1,
+   "cost_usd": 5.65,
+   "ship_usd": 11.92,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 58.0,
+   "price_40_ils": 149,
+   "price_25_ils": 109,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 40000,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 8,
+    "depth": 8,
+    "height": 25
+   },
+   "score": 8.5,
+   "risks": "קוטר 7.5: צר מהמעטפת (8–14); שביר: 650 גרם באריזה ליחידה, סיכון גבוה",
+   "image": "https://cf.cjdropshipping.com/1620204786555.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": {
+    "reason": "sculptural bottle, body diameter 7.5-8 (slot 12-22)",
+    "slot": "living-room/vase",
+    "by": "profit-fix"
+   }
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 750.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "small-vase",
+   "card_id": "window-sill-vase-cj-black-ribbed-24",
+   "name": "אגרטל שחור מצולע 24",
+   "houses": [
+    "warm-modern",
+    "japandi"
+   ],
+   "fits": [
+    {
+     "house": "warm-modern",
+     "slots": [
+      "window-sill-vase",
+      "nightstand-vase"
+     ],
+     "frames": [
+      "bath-b1.warm-modern/window-sill-vase",
+      "master-mb1.warm-modern/nightstand-vase",
+      "master.warm-modern/nightstand-vase"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 7,
+      "material": 9,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "צילוע אופקי כהה, מול הבהירים",
+     "options_now": {
+      "bath-b1.warm-modern/window-sill-vase": 1,
+      "master-mb1.warm-modern/nightstand-vase": 1,
+      "master.warm-modern/nightstand-vase": 1
+     }
+    },
+    {
+     "house": "japandi",
+     "slots": [
+      "vase",
+      "nightstand-vase"
+     ],
+     "frames": [
+      "living-room.japandi/vase",
+      "master-mb1.japandi/nightstand-vase",
+      "master.japandi/nightstand-vase"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "דיו מצולע, מול החלקים",
+     "options_now": {
+      "living-room.japandi/vase": 1,
+      "master-mb1.japandi/nightstand-vase": 2,
+      "master.japandi/nightstand-vase": 2
+     }
+    }
+   ],
+   "pid": "2612110847261612300",
+   "vid": "2612110847261613502",
+   "sku": "CJJT381125904DW",
+   "variant": "Black-M",
+   "link": "https://cjdropshipping.com/product/-p-2612110847261612300.html",
+   "units": 1,
+   "cost_usd": 2.38,
+   "ship_usd": 13.18,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 51.3,
+   "price_40_ils": 129,
+   "price_25_ils": 99,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 7422,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 13,
+    "depth": 13,
+    "height": 24
+   },
+   "score": 8.5,
+   "risks": "במודרני החם שחור רק כהדגשה; שביר: 750 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/quick/product/0947d33d-e5f3-46c2-9f3a-53cf0ab2d90f.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 830.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "medium-vase",
+   "card_id": "centerpiece-vase-cj-whitewash-ovoid-20",
+   "name": "אגרטל ביצתי בשטיפת סיד 20",
+   "houses": [
+    "modern-country",
+    "boho"
+   ],
+   "fits": [
+    {
+     "house": "modern-country",
+     "slots": [
+      "centerpiece-vase",
+      "open-shelf-ceramics"
+     ],
+     "frames": [
+      "dining.modern-country/centerpiece-vase",
+      "dining-d2.modern-country/open-shelf-ceramics"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "משיכות מכחול בשמנת, מול הכד החלק",
+     "options_now": {
+      "dining.modern-country/centerpiece-vase": 1,
+      "dining-d2.modern-country/open-shelf-ceramics": 1
+     }
+    },
+    {
+     "house": "boho",
+     "slots": [
+      "centerpiece-vase",
+      "open-shelf-ceramics"
+     ],
+     "frames": [
+      "dining.boho/centerpiece-vase",
+      "dining-d2.boho/open-shelf-ceramics",
+      "dining.boho/open-shelf-ceramics"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "קרם וחול במכחול, מול הזיגוג הכהה",
+     "options_now": {
+      "dining.boho/centerpiece-vase": 1,
+      "dining-d2.boho/open-shelf-ceramics": 1,
+      "dining.boho/open-shelf-ceramics": 1
+     }
+    }
+   ],
+   "pid": "2501310520321608700",
+   "vid": "2501310520321609000",
+   "sku": "CJJT228174201AZ",
+   "variant": "Water Can Be Added-14×14×20 cm",
+   "link": "https://cjdropshipping.com/product/-p-2501310520321608700.html",
+   "units": 1,
+   "cost_usd": 4.86,
+   "ship_usd": 14.18,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 62.8,
+   "price_40_ils": 159,
+   "price_25_ils": 119,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 5710,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 14,
+    "depth": 14,
+    "height": 20
+   },
+   "score": 8.5,
+   "risks": "שביר: 830 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/quick/product/10d1bd21-0077-49d2-a166-807ecadc9efa.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": {
+    "reason": "round-3 dining-room/floor-vase: 14 x 20 cm tabletop vase",
+    "slot": "dining-room/floor-vase",
+    "by": "sourcing-support"
+   }
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 900.0,
+    "breakage_risk": "high"
+   },
+   "slot_type": "medium-vase",
+   "card_id": "counter-vessel-cj-white-milk-jug-28",
+   "name": "קנקן חלב לבן 28",
+   "houses": [
+    "modern-country"
+   ],
+   "fits": [
+    {
+     "house": "modern-country",
+     "slots": [
+      "vase",
+      "counter-vessel",
+      "shelf-vase-right",
+      "console-vessel"
+     ],
+     "frames": [
+      "living-room.modern-country/vase",
+      "dining-d2.modern-country/counter-vessel",
+      "master-mb1.modern-country/shelf-vase-right",
+      "master.modern-country/shelf-vase-right",
+      "entry-h0.modern-country/console-vessel"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 10,
+      "scale": 9
+     },
+     "why": "קנקן חלב גבוה: חתימת הבית, מול הכדים",
+     "options_now": {
+      "living-room.modern-country/vase": 1,
+      "dining-d2.modern-country/counter-vessel": 1,
+      "master-mb1.modern-country/shelf-vase-right": 2,
+      "master.modern-country/shelf-vase-right": 2,
+      "entry-h0.modern-country/console-vessel": 2
+     }
+    }
+   ],
+   "pid": "2602190754471608600",
+   "vid": "2602190754471609100",
+   "sku": "CJYD276395101AZ",
+   "variant": "White Milk Jug",
+   "link": "https://cjdropshipping.com/product/-p-2602190754471608600.html",
+   "units": 1,
+   "cost_usd": 8.04,
+   "ship_usd": 15.07,
+   "ship_basis": "quote for this SKU, 2026-12-14",
+   "ship_days": "12-50",
+   "landed_ils": 76.3,
+   "price_40_ils": 189,
+   "price_25_ils": 149,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 8764,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 15,
+    "depth": 15,
+    "height": 28
+   },
+   "score": 9.0,
+   "risks": "בתמונה מבריק מעט; שביר: 900 גרם באריזה ליחידה, סיכון גבוה",
+   "image": "https://oss-cf.cjdropshipping.com/product/2026/02/19/07/706883ff-bde5-494c-a74e-3c8f3abb7f15.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/master/nightstand-vase/nightstand-vase-cj-white-milk-jug-28.json",
+     "status": "candidate",
+     "same_sku": true
+    },
+    {
+     "card": "data/products/vase/vase-cj-white-milk-jug-28.json",
+     "status": "candidate",
+     "same_sku": true
+    },
+    {
+     "card": "data/products/entrance/console-vessel/console-vessel-cj-white-milk-jug-28.json",
+     "status": "candidate",
+     "same_sku": true
+    },
+    {
+     "card": "data/products/work/desk-vase/desk-vase-cj-white-milk-jug-28.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 550.0,
+    "breakage_risk": "high"
+   },
+   "slot_type": "medium-vase",
+   "card_id": "open-shelf-ceramics-cj-floral-milk-jug-16",
+   "name": "קנקן חלב קטן עם פרחים 16",
+   "houses": [
+    "modern-country"
+   ],
+   "fits": [
+    {
+     "house": "modern-country",
+     "slots": [
+      "open-shelf-ceramics"
+     ],
+     "frames": [
+      "dining-d2.modern-country/open-shelf-ceramics"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 7
+     },
+     "why": "עיטור פרחים עדין, מול הכד החלק",
+     "options_now": {
+      "dining-d2.modern-country/open-shelf-ceramics": 1
+     }
+    }
+   ],
+   "pid": "2602270139331603300",
+   "vid": "2602270139331603600",
+   "sku": "CJYL276873101AZ",
+   "variant": "White",
+   "link": "https://cjdropshipping.com/product/-p-2602270139331603300.html",
+   "units": 1,
+   "cost_usd": 5.03,
+   "ship_usd": 10.65,
+   "ship_basis": "quote for this SKU, 2026-12-14",
+   "ship_days": "12-50",
+   "landed_ils": 51.7,
+   "price_40_ils": 129,
+   "price_25_ils": 99,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 9811,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 13.6,
+    "depth": 10,
+    "height": 16.2
+   },
+   "score": 8.5,
+   "risks": "נספר בתקציב הדוגמאות; נמוך ב-2 מהמעטפת (18–26); שביר: 550 גרם באריזה ליחידה, סיכון גבוה",
+   "image": "https://oss-cf.cjdropshipping.com/product/2026/02/27/01/333dd604-3ddf-4095-8c72-d6d7570b6a69_trans.jpeg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 950.0,
+    "breakage_risk": "high"
+   },
+   "slot_type": "medium-vase",
+   "card_id": "open-shelf-ceramics-cj-black-bead-handle-jug-18",
+   "name": "קנקן שחור עם ידית חרוזים 18",
+   "houses": [
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "warm-modern",
+     "slots": [
+      "open-shelf-ceramics"
+     ],
+     "frames": [
+      "dining-d2.warm-modern/open-shelf-ceramics",
+      "dining.warm-modern/open-shelf-ceramics"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "אספרסו עם ידית כדורים, מול כד הירח",
+     "options_now": {
+      "dining-d2.warm-modern/open-shelf-ceramics": 1,
+      "dining.warm-modern/open-shelf-ceramics": 1
+     }
+    }
+   ],
+   "pid": "2602271454181636800",
+   "vid": "2602271454181637200",
+   "sku": "CJJT276987201AZ",
+   "variant": "Black",
+   "link": "https://cjdropshipping.com/product/-p-2602271454181636800.html",
+   "units": 1,
+   "cost_usd": 7.96,
+   "ship_usd": 15.7,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 78.1,
+   "price_40_ils": 189,
+   "price_25_ils": 149,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 6872,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 15,
+    "depth": 12,
+    "height": 18
+   },
+   "score": 8.5,
+   "risks": "שחור כהדגשה בלבד; שביר: 950 גרם באריזה ליחידה, סיכון גבוה",
+   "image": "https://oss-cf.cjdropshipping.com/product/2026/02/27/14/09bd04cd-d285-4393-9acd-04dbbcb0f944_trans.jpeg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 1540.0,
+    "breakage_risk": "high"
+   },
+   "slot_type": "medium-vase",
+   "card_id": "vase-cj-white-round-jug-simple",
+   "name": "קנקן לבן עגול",
+   "houses": [
+    "modern-country"
+   ],
+   "fits": [
+    {
+     "house": "modern-country",
+     "slots": [
+      "centerpiece-vase",
+      "open-shelf-ceramics",
+      "vase"
+     ],
+     "frames": [
+      "dining.modern-country/centerpiece-vase",
+      "dining-d2.modern-country/open-shelf-ceramics",
+      "living-room.modern-country/vase"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 10,
+      "scale": 8
+     },
+     "why": "קנקן עגול עם ידית, מול הכד",
+     "options_now": {
+      "dining.modern-country/centerpiece-vase": 1,
+      "dining-d2.modern-country/open-shelf-ceramics": 1,
+      "living-room.modern-country/vase": 1
+     }
+    }
+   ],
+   "pid": "1622781038453862400",
+   "vid": "1622781038487416834",
+   "sku": "CJCC167846203CX",
+   "variant": "Simple kettle",
+   "link": "https://cjdropshipping.com/product/-p-1622781038453862400.html",
+   "units": 1,
+   "cost_usd": 3.9,
+   "ship_usd": 23.14,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 89.2,
+   "price_40_ils": 219,
+   "price_25_ils": 169,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 10306,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 18,
+    "depth": 14,
+    "height": 20
+   },
+   "score": 9.0,
+   "risks": "מידות לא מפורסמות: 18×20 הערכה מהאריזה, לאמת; שביר: 1540 גרם באריזה ליחידה, סיכון גבוה",
+   "image": "https://cf.cjdropshipping.com/1e889db9-0e26-400f-8ae2-b9da82f98414.jpg",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 1020.0,
+    "breakage_risk": "high"
+   },
+   "slot_type": "medium-vase",
+   "card_id": "open-shelf-ceramics-cj-ring-vase-23",
+   "name": "אגרטל טבעת מחורץ 23",
+   "houses": [
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "warm-modern",
+     "slots": [
+      "open-shelf-ceramics"
+     ],
+     "frames": [
+      "dining-d2.warm-modern/open-shelf-ceramics",
+      "dining.warm-modern/open-shelf-ceramics"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 10,
+      "scale": 8
+     },
+     "why": "טבעת מחורצת: חתימת הבית, מול כד הירח",
+     "options_now": {
+      "dining-d2.warm-modern/open-shelf-ceramics": 1,
+      "dining.warm-modern/open-shelf-ceramics": 1
+     }
+    }
+   ],
+   "pid": "1563730450559021056",
+   "vid": "1563730450642907136",
+   "sku": "CJJT155142001AZ",
+   "variant": "1 Style",
+   "link": "https://cjdropshipping.com/product/-p-1563730450559021056.html",
+   "units": 1,
+   "cost_usd": 4.17,
+   "ship_usd": 16.59,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 68.5,
+   "price_40_ils": 169,
+   "price_25_ils": 129,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 11757,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 21,
+    "depth": 9,
+    "height": 23.5
+   },
+   "score": 9.0,
+   "risks": "בלעדי למודרני החם; שביר: 1020 גרם באריזה ליחידה, סיכון גבוה",
+   "image": "https://cf.cjdropshipping.com/cf104dd7-cbd1-49ec-8006-3acb767ac8f6.jpg",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 750.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "medium-vase",
+   "card_id": "centerpiece-vase-cj-wavy-cream-21",
+   "name": "אגרטל גלי שמנת 21",
+   "houses": [
+    "nordic",
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "nordic",
+     "slots": [
+      "centerpiece-vase",
+      "open-shelf-ceramics"
+     ],
+     "frames": [
+      "dining.nordic/centerpiece-vase",
+      "dining-d2.nordic/open-shelf-ceramics"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "שלוש בליטות רכות, מול הכד",
+     "options_now": {
+      "dining.nordic/centerpiece-vase": 1,
+      "dining-d2.nordic/open-shelf-ceramics": 1
+     }
+    },
+    {
+     "house": "warm-modern",
+     "slots": [
+      "open-shelf-ceramics"
+     ],
+     "frames": [
+      "dining-d2.warm-modern/open-shelf-ceramics",
+      "dining.warm-modern/open-shelf-ceramics"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "מחורץ ומעוגל, מול כד הירח",
+     "options_now": {
+      "dining-d2.warm-modern/open-shelf-ceramics": 1,
+      "dining.warm-modern/open-shelf-ceramics": 1
+     }
+    }
+   ],
+   "pid": "2607091006111619300",
+   "vid": "2607091006121610100",
+   "sku": "CJJT297720901AZ",
+   "variant": "Geometric Thread",
+   "link": "https://cjdropshipping.com/product/-p-2607091006111619300.html",
+   "units": 1,
+   "cost_usd": 4.19,
+   "ship_usd": 13.18,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 57.3,
+   "price_40_ils": 149,
+   "price_25_ils": 109,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 6883,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 12.6,
+    "depth": 12.6,
+    "height": 21
+   },
+   "score": 9.0,
+   "risks": "שביר: 750 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/quick/product/33115a47-b6f3-4fa4-84d7-61571d003d70.jpg",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 520.0,
+    "breakage_risk": "low"
+   },
+   "slot_type": "medium-vase",
+   "card_id": "vase-cj-ikebana-black-ring-22",
+   "name": "קערת איקבנה שחורה 22",
+   "houses": [
+    "japandi"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "vase"
+     ],
+     "frames": [
+      "living-room.japandi/vase"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 10,
+      "scale": 8
+     },
+     "why": "כלי סויבן נמוך: חתימת הבית, מול הכד הגבוה",
+     "options_now": {
+      "living-room.japandi/vase": 1
+     }
+    }
+   ],
+   "pid": "1535136204348469248",
+   "vid": "1535136204512047104",
+   "sku": "CJJT149997006FU",
+   "variant": "6style-Medium",
+   "link": "https://cjdropshipping.com/product/-p-1535136204348469248.html",
+   "units": 1,
+   "cost_usd": 6.14,
+   "ship_usd": 10.27,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 54.2,
+   "price_40_ils": 139,
+   "price_25_ils": 109,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 40833,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 22,
+    "depth": 22,
+    "height": 5.8
+   },
+   "score": 9.0,
+   "risks": "הליסטינג מציין \"עם פגמים\": לבקש פריט תקין; בלי קנזן; שביר: 520 גרם באריזה ליחידה, סיכון נמוך",
+   "image": "https://cf.cjdropshipping.com/26613693-ad29-4286-a3e2-f2e26563a5dc.jpg",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 1050.0,
+    "breakage_risk": "low"
+   },
+   "slot_type": "medium-vase",
+   "card_id": "vase-cj-ikebana-black-pebble-15",
+   "name": "כלי איקבנה שחור עם קנזן 15",
+   "houses": [
+    "japandi"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "vase",
+      "shelf-vase"
+     ],
+     "frames": [
+      "living-room.japandi/vase",
+      "work.japandi/shelf-vase"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 6
+     },
+     "why": "חלוק נמוך עם קנזן, מול הכדים",
+     "options_now": {
+      "living-room.japandi/vase": 1,
+      "work.japandi/shelf-vase": 2
+     }
+    }
+   ],
+   "pid": "1539158941089935360",
+   "vid": "1539158941207375872",
+   "sku": "CJJT150712704DW",
+   "variant": "Black large-Medium",
+   "link": "https://cjdropshipping.com/product/-p-1539158941089935360.html",
+   "units": 1,
+   "cost_usd": 8.48,
+   "ship_usd": 16.97,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 84.0,
+   "price_40_ils": 209,
+   "price_25_ils": 159,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 39410,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 15,
+    "depth": 13,
+    "height": 6
+   },
+   "score": 8.5,
+   "risks": "נמוך מאוד מול המעטפת של shelf-vase; שביר: 1050 גרם באריזה ליחידה, סיכון נמוך",
+   "image": "https://cf.cjdropshipping.com/f8a976fd-1cff-4714-83b5-a098dbe64dfa.jpg",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 695.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "small-vase",
+   "card_id": "vanity-vase-cj-carved-swirl-15",
+   "name": "אגרטלון חרוט 15",
+   "houses": [
+    "boho",
+    "modern-country"
+   ],
+   "fits": [
+    {
+     "house": "boho",
+     "slots": [
+      "vanity-vase"
+     ],
+     "frames": [
+      "bath.boho/vanity-vase"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "חריטה גלית, מול החלקים",
+     "options_now": {
+      "bath.boho/vanity-vase": 2
+     }
+    },
+    {
+     "house": "modern-country",
+     "slots": [
+      "vanity-vase"
+     ],
+     "frames": [
+      "bath.modern-country/vanity-vase"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "חריטה רכה בשמנת, מול הקיימים",
+     "options_now": {
+      "bath.modern-country/vanity-vase": 2
+     }
+    }
+   ],
+   "pid": "2F335A31-0C88-45B0-9AED-A6E0C99B7337",
+   "vid": "9DB69AA5-1127-4BB1-B886-3C19E9C160D3",
+   "sku": "CJJJJTJT12632-D",
+   "variant": "D",
+   "link": "https://cjdropshipping.com/product/-p-2F335A31-0C88-45B0-9AED-A6E0C99B7337.html",
+   "units": 1,
+   "cost_usd": 4.06,
+   "ship_usd": 12.48,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 54.6,
+   "price_40_ils": 139,
+   "price_25_ils": 109,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 14082,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 8,
+    "depth": 8,
+    "height": 15
+   },
+   "score": 8.0,
+   "risks": "גובה 15, מעט מעל המעטפת (11–14); שביר: 695 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/20200629/4853936376494.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 705.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "bowl",
+   "card_id": "bowl-cj-black-rust-cone-23",
+   "name": "קערה שחורה שטוחה 23",
+   "houses": [
+    "japandi"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "bowl"
+     ],
+     "frames": [
+      "dining-d2.japandi/bowl",
+      "dining.japandi/bowl",
+      "living-room.japandi/bowl"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "קונוס שטוח בדיו וחלודה, מול הקערה הקיימת",
+     "options_now": {
+      "dining-d2.japandi/bowl": 1,
+      "dining.japandi/bowl": 1,
+      "living-room.japandi/bowl": 1
+     }
+    }
+   ],
+   "pid": "1690916058045100032",
+   "vid": "1690916058116403200",
+   "sku": "CJCJ182168903CX",
+   "variant": "Thick Black 9 Inches",
+   "link": "https://cjdropshipping.com/product/-p-1690916058045100032.html",
+   "units": 1,
+   "cost_usd": 4.66,
+   "ship_usd": 12.61,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 705 g; a quote to Israel exists for another SKU of this listing (2026-12-08)",
+   "ship_days": "12-50",
+   "landed_ils": 57.0,
+   "price_40_ils": 139,
+   "price_25_ils": 109,
+   "market_typical_ils": 49,
+   "market_high_ils": 130,
+   "market_category": "ceramic-bowl",
+   "price_flag": "fb55_exception_needed",
+   "stock": 13105,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 23.3,
+    "depth": 23.3,
+    "height": 5.8
+   },
+   "score": 9.0,
+   "risks": "שביר: 705 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/b23573c0-dd11-4663-97f6-a32b94f412c6_trans.jpeg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/dining/bowl/bowl-cj-rust-dot-white-bamboo-hat-bowl-23.json",
+     "status": "candidate",
+     "same_sku": false
+    }
+   ],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 450.0,
+    "breakage_risk": "high"
+   },
+   "slot_type": "bowl",
+   "card_id": "bowl-cj-openwork-lace-cream-22",
+   "name": "קערה שמנת עם שפה מחוררת 22",
+   "houses": [
+    "modern-country"
+   ],
+   "fits": [
+    {
+     "house": "modern-country",
+     "slots": [
+      "bowl"
+     ],
+     "frames": [
+      "dining.modern-country/bowl",
+      "living-room.modern-country/bowl"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "שפת תחרה, מול הקערה המנוקדת",
+     "options_now": {
+      "dining.modern-country/bowl": 1,
+      "living-room.modern-country/bowl": 1
+     }
+    }
+   ],
+   "pid": "2610270956091625700",
+   "vid": "2610270956091626601",
+   "sku": "CJYD352306802BY",
+   "variant": "8.75 inches",
+   "link": "https://cjdropshipping.com/product/-p-2610270956091625700.html",
+   "units": 1,
+   "cost_usd": 3.69,
+   "ship_usd": 9.4,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 450 g; a quote to Israel exists for another SKU of this listing (2026-12-14)",
+   "ship_days": "12-50",
+   "landed_ils": 43.2,
+   "price_40_ils": 109,
+   "price_25_ils": 89,
+   "market_typical_ils": 49,
+   "market_high_ils": 130,
+   "market_category": "ceramic-bowl",
+   "price_flag": "within_market",
+   "stock": 6011,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 22.5,
+    "depth": 22.5,
+    "height": 4.5
+   },
+   "score": 9.0,
+   "risks": "שביר: 450 גרם באריזה ליחידה, סיכון גבוה",
+   "image": "https://oss-cf.cjdropshipping.com/product/2026/10/27/09/b7de4d0d-cd26-4c04-9c1d-8ea870f0947d_trans.jpeg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 860.0,
+    "breakage_risk": "high"
+   },
+   "slot_type": "bowl",
+   "card_id": "bowl-cj-cream-footed-relief-23",
+   "name": "קערה שמנת על רגל 23",
+   "houses": [
+    "modern-country"
+   ],
+   "fits": [
+    {
+     "house": "modern-country",
+     "slots": [
+      "bowl"
+     ],
+     "frames": [
+      "dining.modern-country/bowl",
+      "living-room.modern-country/bowl"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 10,
+      "scale": 8
+     },
+     "why": "קערה על רגל עם תבליט: חתימת הבית, מול הקערה הנמוכה",
+     "options_now": {
+      "dining.modern-country/bowl": 1,
+      "living-room.modern-country/bowl": 1
+     }
+    }
+   ],
+   "pid": "2511020920411632600",
+   "vid": "2511020920411633500",
+   "sku": "CJYD257831106FU",
+   "variant": "White-9inch fruit platter",
+   "link": "https://cjdropshipping.com/product/-p-2511020920411632600.html",
+   "units": 1,
+   "cost_usd": 2.37,
+   "ship_usd": 14.57,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 860 g; a quote to Israel exists for another SKU of this listing (2026-12-17)",
+   "ship_days": "12-50",
+   "landed_ils": 55.9,
+   "price_40_ils": 139,
+   "price_25_ils": 109,
+   "market_typical_ils": 49,
+   "market_high_ils": 130,
+   "market_category": "ceramic-bowl",
+   "price_flag": "fb55_exception_needed",
+   "stock": 7467,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 23,
+    "depth": 23,
+    "height": 12
+   },
+   "score": 9.0,
+   "risks": "שביר: 860 גרם באריזה ליחידה, סיכון גבוה",
+   "image": "https://oss-cf.cjdropshipping.com/product/2025/11/02/09/21339257-c137-430b-856f-c06f1f7da341.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 140.0,
+    "breakage_risk": "low"
+   },
+   "slot_type": "dish",
+   "card_id": "desk-dish-cj-black-speckle-oval-9",
+   "name": "צלוחית אובלית שחורה 9.5",
+   "houses": [
+    "japandi"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "desk-dish"
+     ],
+     "frames": [
+      "work.japandi/desk-dish"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "דיו מנומר, מול הבהירה",
+     "options_now": {
+      "work.japandi/desk-dish": 1
+     }
+    }
+   ],
+   "pid": "1644659700631343104",
+   "vid": "1644659700841058304",
+   "sku": "CJCF172881704DW",
+   "variant": "Black rhyme",
+   "link": "https://cjdropshipping.com/product/-p-1644659700631343104.html",
+   "units": 1,
+   "cost_usd": 1.51,
+   "ship_usd": 5.49,
+   "ship_basis": "quote for this SKU, 2026-10-14",
+   "ship_days": "12-50",
+   "landed_ils": 23.1,
+   "price_40_ils": 59,
+   "price_25_ils": 49,
+   "market_typical_ils": 130,
+   "market_high_ils": 399,
+   "market_category": "tray",
+   "price_flag": "within_market",
+   "stock": 10844,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 9.5,
+    "depth": 8.4,
+    "height": 3
+   },
+   "score": 9.0,
+   "risks": "שביר: 140 גרם באריזה ליחידה, סיכון נמוך",
+   "image": "https://cf.cjdropshipping.com/7f4667b8-c8de-485a-85fb-b71ab0390bff.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/master/trinket-dish/trinket-dish-cj-reactive-glaze-oval-dish-9.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 140.0,
+    "breakage_risk": "low"
+   },
+   "slot_type": "dish",
+   "card_id": "trinket-dish-cj-brown-reactive-oval-9",
+   "name": "צלוחית אובלית בזיגוג חום 9.5",
+   "houses": [
+    "boho",
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "boho",
+     "slots": [
+      "trinket-dish",
+      "desk-dish"
+     ],
+     "frames": [
+      "master-mb1.boho/trinket-dish",
+      "master.boho/trinket-dish",
+      "work.boho/desk-dish"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "זיגוג ריאקטיבי חום, מול הקיימת",
+     "options_now": {
+      "master-mb1.boho/trinket-dish": 1,
+      "master.boho/trinket-dish": 1,
+      "work.boho/desk-dish": 1
+     }
+    },
+    {
+     "house": "warm-modern",
+     "slots": [
+      "desk-dish",
+      "trinket-dish"
+     ],
+     "frames": [
+      "work.warm-modern/desk-dish",
+      "master-mb1.warm-modern/trinket-dish",
+      "master.warm-modern/trinket-dish"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 8,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "אספרסו עם קו חול, מול הקיימת",
+     "options_now": {
+      "work.warm-modern/desk-dish": 1,
+      "master-mb1.warm-modern/trinket-dish": 1,
+      "master.warm-modern/trinket-dish": 1
+     }
+    }
+   ],
+   "pid": "1644659700631343104",
+   "vid": "1644659700790726656",
+   "sku": "CJCF172881703CX",
+   "variant": "Suiyuan",
+   "link": "https://cjdropshipping.com/product/-p-1644659700631343104.html",
+   "units": 1,
+   "cost_usd": 1.51,
+   "ship_usd": 5.49,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 140 g; a quote to Israel exists for another SKU of this listing (2026-10-14)",
+   "ship_days": "12-50",
+   "landed_ils": 23.1,
+   "price_40_ils": 59,
+   "price_25_ils": 49,
+   "market_typical_ils": 130,
+   "market_high_ils": 399,
+   "market_category": "tray",
+   "price_flag": "within_market",
+   "stock": 11421,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 9.5,
+    "depth": 8.4,
+    "height": 3
+   },
+   "score": 9.0,
+   "risks": "שביר: 140 גרם באריזה ליחידה, סיכון נמוך",
+   "image": "https://cf.cjdropshipping.com/1583597f-e715-4605-a275-9b59c418fd69.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/master/trinket-dish/trinket-dish-cj-reactive-glaze-oval-dish-9.json",
+     "status": "candidate",
+     "same_sku": false
+    }
+   ],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 120.0,
+    "breakage_risk": "low"
+   },
+   "slot_type": "dish",
+   "card_id": "trinket-dish-cj-taupe-petal-mini",
+   "name": "צלוחית עלי כותרת בטאופ",
+   "houses": [
+    "modern-country",
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "modern-country",
+     "slots": [
+      "trinket-dish",
+      "desk-dish"
+     ],
+     "frames": [
+      "master-mb1.modern-country/trinket-dish",
+      "master.modern-country/trinket-dish",
+      "work.modern-country/desk-dish"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "שפה גלית בטאופ, מול השמנת",
+     "options_now": {
+      "master-mb1.modern-country/trinket-dish": 2,
+      "master.modern-country/trinket-dish": 2,
+      "work.modern-country/desk-dish": 2
+     }
+    },
+    {
+     "house": "warm-modern",
+     "slots": [
+      "trinket-dish"
+     ],
+     "frames": [
+      "master-mb1.warm-modern/trinket-dish",
+      "master.warm-modern/trinket-dish"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 8,
+      "form": 7,
+      "scale": 8
+     },
+     "why": "טאופ מט, מול הטרוורטין",
+     "options_now": {
+      "master-mb1.warm-modern/trinket-dish": 1,
+      "master.warm-modern/trinket-dish": 1
+     }
+    }
+   ],
+   "pid": "770F20F0-AADF-47CA-8DF3-8C285882A9B0",
+   "vid": "4E6A9D5B-C686-4104-BB62-A8A94FB1FB89",
+   "sku": "CJJJJTCF01781-Grey-Mini dish",
+   "variant": "Grey-Mini dish",
+   "link": "https://cjdropshipping.com/product/-p-770F20F0-AADF-47CA-8DF3-8C285882A9B0.html",
+   "units": 1,
+   "cost_usd": 1.0,
+   "ship_usd": 5.24,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 20.6,
+   "price_40_ils": 59,
+   "price_25_ils": 49,
+   "market_typical_ils": 130,
+   "market_high_ils": 399,
+   "market_category": "tray",
+   "price_flag": "within_market",
+   "stock": 12318,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 10,
+    "depth": 10,
+    "height": 2.5
+   },
+   "score": 8.5,
+   "risks": "קוטר משוער; שביר: 120 גרם באריזה ליחידה, סיכון נמוך",
+   "image": "https://cf.cjdropshipping.com/20200613/11294300746256.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 250.0,
+    "breakage_risk": "low"
+   },
+   "slot_type": "dish",
+   "card_id": "desk-dish-cj-speckled-leaf-edge-10",
+   "name": "צלוחית מנוקדת 10",
+   "houses": [
+    "japandi",
+    "modern-country"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "desk-dish"
+     ],
+     "frames": [
+      "work.japandi/desk-dish"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 7,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "אבן מנוקדת ושפה לא סדירה",
+     "options_now": {
+      "work.japandi/desk-dish": 1
+     }
+    },
+    {
+     "house": "modern-country",
+     "slots": [
+      "desk-dish",
+      "trinket-dish"
+     ],
+     "frames": [
+      "work.modern-country/desk-dish",
+      "master-mb1.modern-country/trinket-dish",
+      "master.modern-country/trinket-dish"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 7,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "מנוקד, מול החלקים",
+     "options_now": {
+      "work.modern-country/desk-dish": 2,
+      "master-mb1.modern-country/trinket-dish": 2,
+      "master.modern-country/trinket-dish": 2
+     }
+    }
+   ],
+   "pid": "511D1299-68B9-4378-8BE1-F3EC938A8B94",
+   "vid": "6E79F853-79E6-42BB-AA07-90FF10B1613B",
+   "sku": "CJJJCFCF02033-Taste dish",
+   "variant": "Taste dish",
+   "link": "https://cjdropshipping.com/product/-p-511D1299-68B9-4378-8BE1-F3EC938A8B94.html",
+   "units": 1,
+   "cost_usd": 0.97,
+   "ship_usd": 6.87,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 250 g; a quote to Israel exists for another SKU of this listing (2026-12-17)",
+   "ship_days": "12-50",
+   "landed_ils": 25.9,
+   "price_40_ils": 69,
+   "price_25_ils": 59,
+   "market_typical_ils": 130,
+   "market_high_ils": 399,
+   "market_category": "tray",
+   "price_flag": "within_market",
+   "stock": 20000,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 10,
+    "depth": 10,
+    "height": 2.5
+   },
+   "score": 8.0,
+   "risks": "הלבן קר מעט; תמונה אחת בלבד בליסטינג; שביר: 250 גרם באריזה ליחידה, סיכון נמוך",
+   "image": "https://cf.cjdropshipping.com/20210103/989864838745.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 440.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "soap-dispenser",
+   "card_id": "soap-dispenser-cj-greige-round-ceramic-14",
+   "name": "מתקן סבון גריז' מעוגל",
+   "houses": [
+    "warm-modern",
+    "modern-country"
+   ],
+   "fits": [
+    {
+     "house": "warm-modern",
+     "slots": [
+      "soap-dispenser",
+      "sink-set-2"
+     ],
+     "frames": [
+      "bath.warm-modern/soap-dispenser",
+      "dining-d2.warm-modern/sink-set-2",
+      "dining.warm-modern/sink-set-2"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "גוף ומשאבה באותו גריז', מול המחורץ",
+     "options_now": {
+      "bath.warm-modern/soap-dispenser": 1,
+      "dining-d2.warm-modern/sink-set-2": 1,
+      "dining.warm-modern/sink-set-2": 1
+     }
+    },
+    {
+     "house": "modern-country",
+     "slots": [
+      "soap-dispenser",
+      "sink-set"
+     ],
+     "frames": [
+      "bath.modern-country/soap-dispenser",
+      "dining-d2.modern-country/sink-set"
+     ],
+     "score": 7.5,
+     "rubric": {
+      "colour": 7,
+      "material": 8,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "מעוגל ורך, מול הלבן",
+     "options_now": {
+      "bath.modern-country/soap-dispenser": 1,
+      "dining-d2.modern-country/sink-set": 1
+     }
+    }
+   ],
+   "pid": "2605220839011604900",
+   "vid": "2605220839011607900",
+   "sku": "CJYD290037608HS",
+   "variant": "Light Gray-Lotion bottle",
+   "link": "https://cjdropshipping.com/product/-p-2605220839011604900.html",
+   "units": 1,
+   "cost_usd": 3.19,
+   "ship_usd": 9.27,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 41.1,
+   "price_40_ils": 109,
+   "price_25_ils": 79,
+   "market_typical_ils": 60,
+   "market_high_ils": 153,
+   "market_category": "bath-accessories",
+   "price_flag": "within_market",
+   "stock": 5358,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 9,
+    "depth": 9,
+    "height": 14.5
+   },
+   "score": 9.0,
+   "risks": "נמוך (14.5 מול 16–19); המידות עם האריזה; שביר: 440 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://oss-cf.cjdropshipping.com/product/2026/05/22/08/2a0eb861-2e79-4ebc-88f1-f0a580800a42.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 440.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "soap-dispenser",
+   "card_id": "soap-dispenser-cj-black-round-ceramic-14",
+   "name": "מתקן סבון שחור מעוגל",
+   "houses": [
+    "japandi",
+    "nordic"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "sink-dispenser",
+      "soap-dispenser"
+     ],
+     "frames": [
+      "dining-d2.japandi/sink-dispenser",
+      "dining.japandi/sink-dispenser",
+      "bath.japandi/soap-dispenser"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "דיו מט מלא, מול הבהירים",
+     "options_now": {
+      "dining-d2.japandi/sink-dispenser": 1,
+      "dining.japandi/sink-dispenser": 1,
+      "bath.japandi/soap-dispenser": 2
+     }
+    },
+    {
+     "house": "nordic",
+     "slots": [
+      "soap-dispenser",
+      "sink-set"
+     ],
+     "frames": [
+      "bath.nordic/soap-dispenser",
+      "dining-d2.nordic/sink-set"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "פחם, מול השמנת",
+     "options_now": {
+      "bath.nordic/soap-dispenser": 2,
+      "dining-d2.nordic/sink-set": 1
+     }
+    }
+   ],
+   "pid": "2605220839011604900",
+   "vid": "2605220839011606300",
+   "sku": "CJYD290037604DW",
+   "variant": "Black-Lotion bottle",
+   "link": "https://cjdropshipping.com/product/-p-2605220839011604900.html",
+   "units": 1,
+   "cost_usd": 3.02,
+   "ship_usd": 9.27,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 440 g; a quote to Israel exists for another SKU of this listing (2026-12-30)",
+   "ship_days": "12-50",
+   "landed_ils": 40.6,
+   "price_40_ils": 109,
+   "price_25_ils": 79,
+   "market_typical_ils": 60,
+   "market_high_ils": 153,
+   "market_category": "bath-accessories",
+   "price_flag": "within_market",
+   "stock": 9318,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 9,
+    "depth": 9,
+    "height": 14.5
+   },
+   "score": 9.0,
+   "risks": "נמוך (14.5 מול 16–19); המידות עם האריזה; שביר: 440 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://oss-cf.cjdropshipping.com/product/2026/05/22/08/81e82045-885a-449c-a4dc-66a13d4b465c.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 370.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "toothbrush-cup",
+   "card_id": "toothbrush-cup-cj-greige-round-ceramic",
+   "name": "כוס מברשות גריז' מעוגלת",
+   "houses": [
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "warm-modern",
+     "slots": [
+      "toothbrush-cup"
+     ],
+     "frames": [
+      "bath.warm-modern/toothbrush-cup"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "גריז' מעוגל, זוג למתקן הסבון",
+     "options_now": {
+      "bath.warm-modern/toothbrush-cup": 1
+     }
+    }
+   ],
+   "pid": "2605220839011604900",
+   "vid": "2605220839011607100",
+   "sku": "CJYD290037606FU",
+   "variant": "Light Gray-Mouthwash cup",
+   "link": "https://cjdropshipping.com/product/-p-2605220839011604900.html",
+   "units": 1,
+   "cost_usd": 2.81,
+   "ship_usd": 8.39,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 370 g; a quote to Israel exists for another SKU of this listing (2026-12-30)",
+   "ship_days": "12-50",
+   "landed_ils": 37.0,
+   "price_40_ils": 99,
+   "price_25_ils": 79,
+   "market_typical_ils": 60,
+   "market_high_ils": 153,
+   "market_category": "bath-accessories",
+   "price_flag": "within_market",
+   "stock": 7149,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 8.5,
+    "depth": 8.5,
+    "height": 10
+   },
+   "score": 9.0,
+   "risks": "מידות משוערות; שביר: 370 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://oss-cf.cjdropshipping.com/product/2026/05/22/08/6e1ba521-d7f4-4d90-810f-e50e3bb1f13e.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 370.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "toothbrush-cup",
+   "card_id": "toothbrush-cup-cj-black-round-ceramic",
+   "name": "כוס מברשות שחורה מעוגלת",
+   "houses": [
+    "nordic"
+   ],
+   "fits": [
+    {
+     "house": "nordic",
+     "slots": [
+      "toothbrush-cup"
+     ],
+     "frames": [
+      "bath.nordic/toothbrush-cup"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "פחם מט, מול הטרוורטין",
+     "options_now": {
+      "bath.nordic/toothbrush-cup": 1
+     }
+    }
+   ],
+   "pid": "2605220839011604900",
+   "vid": "2605220839011605400",
+   "sku": "CJYD290037602BY",
+   "variant": "Black-Mouthwash cup",
+   "link": "https://cjdropshipping.com/product/-p-2605220839011604900.html",
+   "units": 1,
+   "cost_usd": 2.63,
+   "ship_usd": 8.39,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 370 g; a quote to Israel exists for another SKU of this listing (2026-12-30)",
+   "ship_days": "12-50",
+   "landed_ils": 36.4,
+   "price_40_ils": 99,
+   "price_25_ils": 69,
+   "market_typical_ils": 60,
+   "market_high_ils": 153,
+   "market_category": "bath-accessories",
+   "price_flag": "within_market",
+   "stock": 6439,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 8.5,
+    "depth": 8.5,
+    "height": 10
+   },
+   "score": 8.5,
+   "risks": "מידות משוערות; שביר: 370 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://oss-cf.cjdropshipping.com/product/2026/05/22/08/089989c2-7df7-4a2e-ab61-f677efede2ed_trans.jpeg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 320.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "toothbrush-cup",
+   "card_id": "toothbrush-cup-cj-wood-grain-relief-white",
+   "name": "כוס מברשות לבנה בתבליט גידי עץ",
+   "houses": [
+    "nordic"
+   ],
+   "fits": [
+    {
+     "house": "nordic",
+     "slots": [
+      "toothbrush-cup"
+     ],
+     "frames": [
+      "bath.nordic/toothbrush-cup"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "תבליט גידים, מול הטרוורטין",
+     "options_now": {
+      "bath.nordic/toothbrush-cup": 1
+     }
+    }
+   ],
+   "pid": "1609781772227719168",
+   "vid": "1609781772290633728",
+   "sku": "CJYS165425601AZ",
+   "variant": "White",
+   "link": "https://cjdropshipping.com/product/-p-1609781772227719168.html",
+   "units": 1,
+   "cost_usd": 0.93,
+   "ship_usd": 7.76,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 28.7,
+   "price_40_ils": 79,
+   "price_25_ils": 59,
+   "market_typical_ils": 60,
+   "market_high_ils": 153,
+   "market_category": "bath-accessories",
+   "price_flag": "within_market",
+   "stock": 10332,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 8,
+    "depth": 8,
+    "height": 8.5
+   },
+   "score": 8.0,
+   "risks": "גובה 8.5, מעט מתחת למעטפת (9–11); שביר: 320 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/0f3c6ffb-bbfc-4b1e-a17c-53020a4359e6.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": {
+    "reason": "round5d: wavy wood-grain relief ceramic cup 8x8.5 (h 5% under), white / dark teal / warm grey; modern-country ~6.5 (teal too cool for sage, modern relief), boho 4",
+    "slot": "bath/toothbrush-cup",
+    "by": "round5d"
+   }
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 320.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "toothbrush-cup",
+   "card_id": "toothbrush-cup-cj-wood-grain-relief-taupe",
+   "name": "כוס מברשות בטאופ, תבליט גידי עץ",
+   "houses": [
+    "japandi"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "toothbrush-cup"
+     ],
+     "frames": [
+      "bath.japandi/toothbrush-cup"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "אבן מט עם תבליט, מול השחור",
+     "options_now": {
+      "bath.japandi/toothbrush-cup": 2
+     }
+    }
+   ],
+   "pid": "1609781772227719168",
+   "vid": "1609781772294828032",
+   "sku": "CJYS165425602BY",
+   "variant": "Grey",
+   "link": "https://cjdropshipping.com/product/-p-1609781772227719168.html",
+   "units": 1,
+   "cost_usd": 0.93,
+   "ship_usd": 7.76,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 320 g; a quote to Israel exists for another SKU of this listing (2026-12-30)",
+   "ship_days": "12-50",
+   "landed_ils": 28.7,
+   "price_40_ils": 79,
+   "price_25_ils": 59,
+   "market_typical_ils": 60,
+   "market_high_ils": 153,
+   "market_category": "bath-accessories",
+   "price_flag": "within_market",
+   "stock": 14524,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 8,
+    "depth": 8,
+    "height": 8.5
+   },
+   "score": 8.0,
+   "risks": "גובה 8.5, מעט מתחת למעטפת (9–11); שביר: 320 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/e06b9e7d-0804-40f7-a141-bb173f69254a.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": {
+    "reason": "round5d: wavy wood-grain relief ceramic cup 8x8.5 (h 5% under), white / dark teal / warm grey; modern-country ~6.5 (teal too cool for sage, modern relief), boho 4",
+    "slot": "bath/toothbrush-cup",
+    "by": "round5d"
+   }
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 330.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "candle-holders",
+   "card_id": "candle-holders-cj-clay-pedestal-bead-10",
+   "name": "פמוט חרס על רגל עם כדורי עץ 10",
+   "houses": [
+    "boho",
+    "nordic"
+   ],
+   "fits": [
+    {
+     "house": "boho",
+     "slots": [
+      "candle-holders"
+     ],
+     "frames": [
+      "living-room.boho/candle-holders",
+      "dining.boho/candle-holders",
+      "master-mb1.boho/candle-holders",
+      "master.boho/candle-holders"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "רגל גבוהה וכדורי עץ, מול הנמוכים",
+     "options_now": {
+      "living-room.boho/candle-holders": 1,
+      "dining.boho/candle-holders": 2,
+      "master-mb1.boho/candle-holders": 2,
+      "master.boho/candle-holders": 2
+     }
+    },
+    {
+     "house": "nordic",
+     "slots": [
+      "candle-holders"
+     ],
+     "frames": [
+      "dining.nordic/candle-holders",
+      "living-room.nordic/candle-holders",
+      "master-mb1.nordic/candle-holders",
+      "master.nordic/candle-holders"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "חול מט עם עץ, מול הטרוורטין",
+     "options_now": {
+      "dining.nordic/candle-holders": 1,
+      "living-room.nordic/candle-holders": 1,
+      "master-mb1.nordic/candle-holders": 2,
+      "master.nordic/candle-holders": 2
+     }
+    }
+   ],
+   "pid": "2612240129511644600",
+   "vid": "2612240129511645503",
+   "sku": "CJYD386306805EV",
+   "variant": "High-With Handle",
+   "link": "https://cjdropshipping.com/product/-p-2612240129511644600.html",
+   "units": 1,
+   "cost_usd": 2.94,
+   "ship_usd": 7.88,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 330 g; a quote to Israel exists for another SKU of this listing (2026-12-25)",
+   "ship_days": "12-50",
+   "landed_ils": 35.7,
+   "price_40_ils": 89,
+   "price_25_ils": 69,
+   "market_typical_ils": 89,
+   "market_high_ils": 219,
+   "market_category": "candle-holder",
+   "price_flag": "within_market",
+   "stock": 8430,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 13.5,
+    "depth": 9.5,
+    "height": 10.2
+   },
+   "score": 8.5,
+   "risks": "לנר עמוד עד 8–9 ס\"מ; שביר: 330 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/quick/product/29756c59-2bd5-4f37-978d-fcc7e59f7a44.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 290.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "candle-holders",
+   "card_id": "candle-holders-cj-clay-pedestal-low-7",
+   "name": "פמוט חרס נמוך על רגל 7",
+   "houses": [
+    "japandi",
+    "warm-modern",
+    "modern-country"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "candle-holders"
+     ],
+     "frames": [
+      "dining.japandi/candle-holders",
+      "living-room.japandi/candle-holders"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "חרס גולמי ישר, מול השחורים",
+     "options_now": {
+      "dining.japandi/candle-holders": 1,
+      "living-room.japandi/candle-holders": 1
+     }
+    },
+    {
+     "house": "warm-modern",
+     "slots": [
+      "candle-holders"
+     ],
+     "frames": [
+      "dining.warm-modern/candle-holders",
+      "master-mb1.warm-modern/candle-holders",
+      "master.warm-modern/candle-holders",
+      "living-room.warm-modern/candle-holders"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 8,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "חול מט, מול הטרוורטין",
+     "options_now": {
+      "dining.warm-modern/candle-holders": 1,
+      "master-mb1.warm-modern/candle-holders": 1,
+      "master.warm-modern/candle-holders": 1,
+      "living-room.warm-modern/candle-holders": 2
+     }
+    },
+    {
+     "house": "modern-country",
+     "slots": [
+      "candle-holders"
+     ],
+     "frames": [
+      "dining.modern-country/candle-holders",
+      "living-room.modern-country/candle-holders",
+      "master-mb1.modern-country/candle-holders",
+      "master.modern-country/candle-holders"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 8,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "חרס פשוט, מול העץ",
+     "options_now": {
+      "dining.modern-country/candle-holders": 1,
+      "living-room.modern-country/candle-holders": 1,
+      "master-mb1.modern-country/candle-holders": 2,
+      "master.modern-country/candle-holders": 2
+     }
+    }
+   ],
+   "pid": "2612240129511644600",
+   "vid": "2612240129511645500",
+   "sku": "CJYD386306802BY",
+   "variant": "Short-Without Handle",
+   "link": "https://cjdropshipping.com/product/-p-2612240129511644600.html",
+   "units": 1,
+   "cost_usd": 2.76,
+   "ship_usd": 7.38,
+   "ship_basis": "quote for this SKU, 2026-12-25",
+   "ship_days": "12-50",
+   "landed_ils": 33.5,
+   "price_40_ils": 89,
+   "price_25_ils": 69,
+   "market_typical_ils": 89,
+   "market_high_ils": 219,
+   "market_category": "candle-holder",
+   "price_flag": "within_market",
+   "stock": 7607,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 9.5,
+    "depth": 9.5,
+    "height": 7.3
+   },
+   "score": 8.5,
+   "risks": "לנר עמוד; אפשר לזווג עם הגבוה; שביר: 290 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/quick/product/69bda78f-9eb3-48c9-9e87-8b39b90ed997.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/dining/candle-holders/candle-holders-cj-clay-low-pillar-9-5x7.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 320.0,
+    "breakage_risk": "high"
+   },
+   "slot_type": "candle-holders",
+   "card_id": "candle-holders-cj-cream-ring-chamberstick",
+   "name": "פמוט שמנת עם טבעת אחיזה",
+   "houses": [
+    "modern-country",
+    "boho"
+   ],
+   "fits": [
+    {
+     "house": "modern-country",
+     "slots": [
+      "candle-holders"
+     ],
+     "frames": [
+      "dining.modern-country/candle-holders",
+      "living-room.modern-country/candle-holders",
+      "master-mb1.modern-country/candle-holders",
+      "master.modern-country/candle-holders"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "פמוט יד מעוגל, מול העץ המחורט",
+     "options_now": {
+      "dining.modern-country/candle-holders": 1,
+      "living-room.modern-country/candle-holders": 1,
+      "master-mb1.modern-country/candle-holders": 2,
+      "master.modern-country/candle-holders": 2
+     }
+    },
+    {
+     "house": "boho",
+     "slots": [
+      "candle-holders"
+     ],
+     "frames": [
+      "living-room.boho/candle-holders",
+      "dining.boho/candle-holders",
+      "master-mb1.boho/candle-holders",
+      "master.boho/candle-holders"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "מנוקד עם טבעת, מול הברבור",
+     "options_now": {
+      "living-room.boho/candle-holders": 1,
+      "dining.boho/candle-holders": 2,
+      "master-mb1.boho/candle-holders": 2,
+      "master.boho/candle-holders": 2
+     }
+    }
+   ],
+   "pid": "1618826261957193728",
+   "vid": "1618826262020108288",
+   "sku": "CJJT166885902BY",
+   "variant": "Z1102B",
+   "link": "https://cjdropshipping.com/product/-p-1618826261957193728.html",
+   "units": 1,
+   "cost_usd": 1.8,
+   "ship_usd": 7.76,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 31.5,
+   "price_40_ils": 79,
+   "price_25_ils": 69,
+   "market_typical_ils": 89,
+   "market_high_ils": 219,
+   "market_category": "candle-holder",
+   "price_flag": "within_market",
+   "stock": 14296,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 13,
+    "depth": 11,
+    "height": 5
+   },
+   "score": 8.5,
+   "risks": "לנר טייפר (2.5): לא לנורדי; שביר: 320 גרם באריזה ליחידה, סיכון גבוה",
+   "image": "https://cf.cjdropshipping.com/7d748aac-ae62-41a6-85de-6ee0b16f03ab.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 150.0,
+    "breakage_risk": "low"
+   },
+   "slot_type": "candle-holders",
+   "card_id": "candle-holders-cj-black-spiral-disc-12",
+   "name": "פמוט דיסק שחור מחורץ 12",
+   "houses": [
+    "japandi"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "candle-holders"
+     ],
+     "frames": [
+      "dining.japandi/candle-holders",
+      "living-room.japandi/candle-holders"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "דיסק שטוח מחורץ, מול הפמוטים הגבוהים",
+     "options_now": {
+      "dining.japandi/candle-holders": 1,
+      "living-room.japandi/candle-holders": 1
+     }
+    }
+   ],
+   "pid": "1614846356055666688",
+   "vid": "1614846356126969856",
+   "sku": "CJJT166409404DW",
+   "variant": "Black",
+   "link": "https://cjdropshipping.com/product/-p-1614846356055666688.html",
+   "units": 1,
+   "cost_usd": 2.21,
+   "ship_usd": 5.62,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 25.8,
+   "price_40_ils": 69,
+   "price_25_ils": 59,
+   "market_typical_ils": 89,
+   "market_high_ils": 219,
+   "market_category": "candle-holder",
+   "price_flag": "within_market",
+   "stock": 10999,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 12,
+    "depth": 12,
+    "height": 3.5
+   },
+   "score": 9.0,
+   "risks": "לנר טייפר; שביר: 150 גרם באריזה ליחידה, סיכון נמוך",
+   "image": "https://cf.cjdropshipping.com/7c0c1c1b-c025-4fbe-8393-c81048e11a5f.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 150.0,
+    "breakage_risk": "low"
+   },
+   "slot_type": "candle-holders",
+   "card_id": "candle-holders-cj-terracotta-spiral-disc-12",
+   "name": "פמוט דיסק טרקוטה מחורץ 12",
+   "houses": [
+    "boho",
+    "mediterranean"
+   ],
+   "fits": [
+    {
+     "house": "boho",
+     "slots": [
+      "candle-holders"
+     ],
+     "frames": [
+      "living-room.boho/candle-holders",
+      "dining.boho/candle-holders",
+      "master-mb1.boho/candle-holders",
+      "master.boho/candle-holders"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "טרקוטה מחורצת, מול הקיימים",
+     "options_now": {
+      "living-room.boho/candle-holders": 1,
+      "dining.boho/candle-holders": 2,
+      "master-mb1.boho/candle-holders": 2,
+      "master.boho/candle-holders": 2
+     }
+    },
+    {
+     "house": "mediterranean",
+     "slots": [
+      "candle-holders"
+     ],
+     "frames": [
+      "living-room.mediterranean/candle-holders"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "טרקוטה שטוחה, מול הברזל",
+     "options_now": {
+      "living-room.mediterranean/candle-holders": 1
+     }
+    }
+   ],
+   "pid": "1614846356055666688",
+   "vid": "1614846356122775552",
+   "sku": "CJJT166409402BY",
+   "variant": "Brick red",
+   "link": "https://cjdropshipping.com/product/-p-1614846356055666688.html",
+   "units": 1,
+   "cost_usd": 2.21,
+   "ship_usd": 5.62,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 150 g; a quote to Israel exists for another SKU of this listing (2026-12-30)",
+   "ship_days": "12-50",
+   "landed_ils": 25.8,
+   "price_40_ils": 69,
+   "price_25_ils": 59,
+   "market_typical_ils": 89,
+   "market_high_ils": 219,
+   "market_category": "candle-holder",
+   "price_flag": "within_market",
+   "stock": 10205,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 12,
+    "depth": 12,
+    "height": 3.5
+   },
+   "score": 8.5,
+   "risks": "לנר טייפר; שביר: 150 גרם באריזה ליחידה, סיכון נמוך",
+   "image": "https://cf.cjdropshipping.com/57e3f6f9-c3ff-460c-ba45-d750a0a58165.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "candle-holders",
+   "card_id": "candle-holders-cj-black-iron-pedestal-trio",
+   "name": "שלישיית פמוטי ברזל שחור",
+   "houses": [
+    "nordic"
+   ],
+   "fits": [
+    {
+     "house": "nordic",
+     "slots": [
+      "candle-holders"
+     ],
+     "frames": [
+      "dining.nordic/candle-holders",
+      "living-room.nordic/candle-holders",
+      "master-mb1.nordic/candle-holders",
+      "master.nordic/candle-holders"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "שלושה גבהים בקו דק, מול הטרוורטין והחרס",
+     "options_now": {
+      "dining.nordic/candle-holders": 1,
+      "living-room.nordic/candle-holders": 1,
+      "master-mb1.nordic/candle-holders": 2,
+      "master.nordic/candle-holders": 2
+     }
+    }
+   ],
+   "pid": "2410090402361626300",
+   "vid": "2609160629271600200",
+   "sku": "CJYD215509802BY",
+   "variant": "Black on top set of 3",
+   "link": "https://cjdropshipping.com/product/-p-2410090402361626300.html",
+   "units": 1,
+   "cost_usd": 3.16,
+   "ship_usd": 7.76,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 36.0,
+   "price_40_ils": 89,
+   "price_25_ils": 69,
+   "market_typical_ils": 89,
+   "market_high_ils": 219,
+   "market_category": "candle-holder",
+   "price_flag": "within_market",
+   "stock": 9413,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 9,
+    "depth": 9,
+    "height": 15
+   },
+   "score": 8.5,
+   "risks": "במטבח ובסלון יש כבר זוג דומה: להתאים להורים ולסלון; בלי נרות",
+   "image": "https://oss-cf.cjdropshipping.com/product/2026/09/16/06/9eacb8b2-3555-48c2-96b3-cce5b4662cda.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": {
+    "reason": "SRC-LAST: pillar holders 7-15 cm, need 25-35",
+    "slot": "work/candle-holder",
+    "by": "src-last"
+   }
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 640.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "ledge-planter",
+   "card_id": "ledge-planter-cj-terracotta-column-16",
+   "name": "עציץ טרקוטה מחורץ עם ידיות",
+   "houses": [
+    "mediterranean",
+    "modern-country"
+   ],
+   "fits": [
+    {
+     "house": "mediterranean",
+     "slots": [
+      "ledge-planter"
+     ],
+     "frames": [
+      "bath-b1.mediterranean/ledge-planter"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 7
+     },
+     "why": "עמוד מחורץ, מול הטרקוטה החלקה",
+     "options_now": {
+      "bath-b1.mediterranean/ledge-planter": 2
+     }
+    },
+    {
+     "house": "modern-country",
+     "slots": [
+      "ledge-planter",
+      "herb-pots"
+     ],
+     "frames": [
+      "bath-b1.modern-country/ledge-planter",
+      "dining-d2.modern-country/herb-pots"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "טרקוטה מעוטרת, מול החלקה",
+     "options_now": {
+      "bath-b1.modern-country/ledge-planter": 2,
+      "dining-d2.modern-country/herb-pots": 1
+     }
+    }
+   ],
+   "pid": "2411191011111623800",
+   "vid": "2411191011111625400",
+   "sku": "CJYL220091410JQ",
+   "variant": "116W Model 16cm-With Tray",
+   "link": "https://cjdropshipping.com/product/-p-2411191011111623800.html",
+   "units": 1,
+   "cost_usd": 2.25,
+   "ship_usd": 11.79,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 46.3,
+   "price_40_ils": 119,
+   "price_25_ils": 89,
+   "market_typical_ils": 35,
+   "market_high_ils": 160,
+   "market_category": "planter",
+   "price_flag": "within_market",
+   "stock": 13073,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 16,
+    "depth": 16,
+    "height": 11
+   },
+   "score": 8.5,
+   "risks": "קוטר 16 מול 11–14; עם צלוחית; שביר: 640 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://oss-cf.cjdropshipping.com/product/2024/11/19/10/00b17253-d93d-4c1e-9c8d-9af75bb68bd6_trans.jpeg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": {
+    "reason": "round5-ceramics: red-clay pot with wavy floral rim 16-20, 0.74-1.24 kg; fit 6.5 (too cute), freight high",
+    "slot": "dining-room/tableware-set",
+    "by": "round5-ceramics"
+   }
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 1020.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "ledge-planter",
+   "card_id": "ledge-planter-cj-apricot-footed-matte-s",
+   "name": "עציץ מט על בסיס, אפרסק-שמנת",
+   "houses": [
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "warm-modern",
+     "slots": [
+      "ledge-planter"
+     ],
+     "frames": [
+      "bath-b1.warm-modern/ledge-planter"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 7
+     },
+     "why": "גליל על בסיס, מול הכד הקיים",
+     "options_now": {
+      "bath-b1.warm-modern/ledge-planter": 1
+     }
+    }
+   ],
+   "pid": "1516305711662379008",
+   "vid": "1516305711813373952",
+   "sku": "CJJT146668601AZ",
+   "variant": "Apricot-S",
+   "link": "https://cjdropshipping.com/product/-p-1516305711662379008.html",
+   "units": 1,
+   "cost_usd": 6.14,
+   "ship_usd": 16.59,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 75.0,
+   "price_40_ils": 189,
+   "price_25_ils": 149,
+   "market_typical_ils": 35,
+   "market_high_ils": 160,
+   "market_category": "planter",
+   "price_flag": "fb55_exception_needed",
+   "stock": 35741,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 16.5,
+    "depth": 16.5,
+    "height": 12
+   },
+   "score": 8.5,
+   "risks": "רחב מהמעטפת (11–14); מידות מהאריזה; שביר: 1020 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://cf.cjdropshipping.com/f85b7cdb-0597-4450-8fa8-7f0a7ea49995.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": {
+    "reason": "round-3 work/planter: desktop pot, M size about 18 cm (pack 18.5x18.5x16); needs pot 34-38 x 36-42",
+    "slot": "work/planter",
+    "by": "sourcing-support"
+   }
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 1320.0,
+    "breakage_risk": "low"
+   },
+   "slot_type": "ledge-planter",
+   "card_id": "ledge-planter-cj-grey-knit-cement-14",
+   "name": "עציץ מלט במרקם סריגה 14",
+   "houses": [
+    "japandi"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "ledge-planter"
+     ],
+     "frames": [
+      "bath-b1.japandi/ledge-planter"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "מלט במרקם עדין, מול הצילוע והחלוק",
+     "options_now": {
+      "bath-b1.japandi/ledge-planter": 2
+     }
+    }
+   ],
+   "pid": "C9CE93B3-3497-4145-8E3B-7305FC47A402",
+   "vid": "E53EB8B1-DE54-4426-9E06-877A219AE600",
+   "sku": "CJJJJTJT12501-A-S",
+   "variant": "A-S",
+   "link": "https://cjdropshipping.com/product/-p-C9CE93B3-3497-4145-8E3B-7305FC47A402.html",
+   "units": 1,
+   "cost_usd": 3.34,
+   "ship_usd": 20.37,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 78.2,
+   "price_40_ils": 189,
+   "price_25_ils": 149,
+   "market_typical_ils": 35,
+   "market_high_ils": 160,
+   "market_category": "planter",
+   "price_flag": "fb55_exception_needed",
+   "stock": 23290,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 14,
+    "depth": 14,
+    "height": 13
+   },
+   "score": 8.0,
+   "risks": "כבד: 1.3 ק\"ג; לאטום מבפנים ברחצה; שביר: 1320 גרם באריזה ליחידה, סיכון נמוך",
+   "image": "https://cf.cjdropshipping.com/20200628/10953411092298.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": {
+    "reason": "final-bath 2026-10-13: price-shipping: textured light-grey cement cylinders 12x7 to 18x8 / 14x13 / 17x17 cm, 0.6-2 kg billed; the 14x13 that fits the ledge envelope is 1.3 kg, lands near 75 ILS",
+    "slot": "bath/ledge-planter",
+    "by": "sourcing-support"
+   }
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "bath-mat",
+   "card_id": "bath-mat-cj-white-cotton-wreath-50x80",
+   "name": "שטיחון כותנה לבן עם תבליט",
+   "houses": [
+    "modern-country",
+    "mediterranean"
+   ],
+   "fits": [
+    {
+     "house": "modern-country",
+     "slots": [
+      "bath-mat"
+     ],
+     "frames": [
+      "bath-b1.modern-country/bath-mat",
+      "bath.modern-country/bath-mat"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "תבליט זר, מול הטאפטינג",
+     "options_now": {
+      "bath-b1.modern-country/bath-mat": 1,
+      "bath.modern-country/bath-mat": 1
+     }
+    },
+    {
+     "house": "mediterranean",
+     "slots": [
+      "bath-mat"
+     ],
+     "frames": [
+      "bath-b1.mediterranean/bath-mat"
+     ],
+     "score": 7.5,
+     "rubric": {
+      "colour": 7,
+      "material": 9,
+      "form": 7,
+      "scale": 7
+     },
+     "why": "כותנה חלקה, מול העץ והמסגרת",
+     "options_now": {
+      "bath-b1.mediterranean/bath-mat": 2
+     }
+    }
+   ],
+   "pid": "2605200703191629200",
+   "vid": "2605200703201620200",
+   "sku": "CJYD289736702BY",
+   "variant": "White-80x50cm",
+   "link": "https://cjdropshipping.com/product/-p-2605200703191629200.html",
+   "units": 1,
+   "cost_usd": 3.42,
+   "ship_usd": 8.14,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 38.1,
+   "price_40_ils": 99,
+   "price_25_ils": 79,
+   "market_typical_ils": 100,
+   "market_high_ils": 116,
+   "market_category": "bath-mat",
+   "price_flag": "within_market",
+   "stock": 5654,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 50,
+    "depth": 80,
+    "height": 1
+   },
+   "score": 8.0,
+   "risks": "ארוך מהמעטפת (55–70); נקרא מעט מלון",
+   "image": "https://oss-cf.cjdropshipping.com/product/2026/05/20/07/d3a75b30-650f-41a9-950d-96b0ecf3b603_trans.jpeg",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "bath-mat",
+   "card_id": "bath-mat-cj-charcoal-cotton-wreath-50x80",
+   "name": "שטיחון כותנה פחם עם תבליט",
+   "houses": [
+    "nordic"
+   ],
+   "fits": [
+    {
+     "house": "nordic",
+     "slots": [
+      "bath-mat"
+     ],
+     "frames": [
+      "bath-b1.nordic/bath-mat",
+      "bath.nordic/bath-mat"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 7,
+      "scale": 7
+     },
+     "why": "פחם, מול שני הלבנים",
+     "options_now": {
+      "bath-b1.nordic/bath-mat": 2,
+      "bath.nordic/bath-mat": 2
+     }
+    }
+   ],
+   "pid": "2605200703191629200",
+   "vid": "2605200703191629700",
+   "sku": "CJYD289736701AZ",
+   "variant": "Dark Gray-80x50cm",
+   "link": "https://cjdropshipping.com/product/-p-2605200703191629200.html",
+   "units": 1,
+   "cost_usd": 3.42,
+   "ship_usd": 8.14,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 350 g; a quote to Israel exists for another SKU of this listing (2026-12-30)",
+   "ship_days": "12-50",
+   "landed_ils": 38.1,
+   "price_40_ils": 99,
+   "price_25_ils": 79,
+   "market_typical_ils": 100,
+   "market_high_ils": 116,
+   "market_category": "bath-mat",
+   "price_flag": "within_market",
+   "stock": 6374,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 50,
+    "depth": 80,
+    "height": 1
+   },
+   "score": 8.0,
+   "risks": "ארוך מהמעטפת (55–70)",
+   "image": "https://oss-cf.cjdropshipping.com/product/2026/05/20/07/91f93f09-fa5a-4382-9a31-448252ac870a_trans.jpeg",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "storage-basket",
+   "card_id": "storage-basket-cj-chunky-rope-cream-34x28",
+   "name": "סל חבל עבה שמנת 34×28",
+   "houses": [
+    "nordic",
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "nordic",
+     "slots": [
+      "storage-basket",
+      "storage-boxes"
+     ],
+     "frames": [
+      "bath.nordic/storage-basket",
+      "entry-h0.nordic/storage-boxes"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "קליעה עבה, מול החבל הדק",
+     "options_now": {
+      "bath.nordic/storage-basket": 1,
+      "entry-h0.nordic/storage-boxes": 1
+     }
+    },
+    {
+     "house": "warm-modern",
+     "slots": [
+      "storage-basket"
+     ],
+     "frames": [
+      "bath.warm-modern/storage-basket"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 8,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "שמנת עבה, מול הדו-גוני",
+     "options_now": {
+      "bath.warm-modern/storage-basket": 1
+     }
+    }
+   ],
+   "pid": "0B756E6A-D845-4504-9010-65ED43E7D19A",
+   "vid": "2A3012C5-F6B6-492A-86C0-085FFB491B6B",
+   "sku": "CJJJJTFZ00160-White L",
+   "variant": "White L",
+   "link": "https://cjdropshipping.com/product/-p-0B756E6A-D845-4504-9010-65ED43E7D19A.html",
+   "units": 1,
+   "cost_usd": 5.3,
+   "ship_usd": 13.59,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 62.3,
+   "price_40_ils": 159,
+   "price_25_ils": 119,
+   "market_typical_ils": 69,
+   "market_high_ils": 300,
+   "market_category": "basket",
+   "price_flag": "within_market",
+   "stock": 12680,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 34,
+    "depth": 28,
+    "height": 15
+   },
+   "score": 8.5,
+   "risks": "קטן מהמעטפת של הרחצה (40×30×20)",
+   "image": "https://cf.cjdropshipping.com/2059/412342967251.png",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "storage-boxes",
+   "card_id": "shelf-boxes-cj-linen-rope-sand-small-pair",
+   "name": "זוג קופסאות בד חול עם חבל",
+   "houses": [
+    "mediterranean",
+    "modern-country"
+   ],
+   "fits": [
+    {
+     "house": "mediterranean",
+     "slots": [
+      "shelf-boxes"
+     ],
+     "frames": [
+      "work.mediterranean/shelf-boxes"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 8,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "בד חול וידיות חבל, מול הארגז",
+     "options_now": {
+      "work.mediterranean/shelf-boxes": 1
+     }
+    },
+    {
+     "house": "modern-country",
+     "slots": [
+      "shelf-boxes"
+     ],
+     "frames": [
+      "work.modern-country/shelf-boxes"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 7,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "בד רך, מול הקלועים",
+     "options_now": {
+      "work.modern-country/shelf-boxes": 2
+     }
+    }
+   ],
+   "pid": "1383639853308186624",
+   "vid": "1383639854784581632",
+   "sku": "CJJT108502916PK",
+   "variant": "Golden-Small",
+   "link": "https://cjdropshipping.com/product/-p-1383639853308186624.html",
+   "units": 2,
+   "cost_usd": 1.44,
+   "ship_usd": 9.26,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 40.1,
+   "price_40_ils": 99,
+   "price_25_ils": 79,
+   "market_typical_ils": 69,
+   "market_high_ils": 300,
+   "market_category": "basket",
+   "price_flag": "within_market",
+   "stock": 40000,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 30,
+    "depth": 20,
+    "height": 12
+   },
+   "score": 8.0,
+   "risks": "זוג = 2 יחידות; פתוחות מלמעלה; מידות מהאריזה; הרכב הבד לא מפורט",
+   "image": "https://cf.cjdropshipping.com/1618720197145.jpg",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "toy-basket",
+   "card_id": "toy-basket-cj-jute-cloth-box-38x27",
+   "name": "סל בד יוטה עם ידיות 38×27",
+   "houses": [
+    "japandi",
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "toy-basket"
+     ],
+     "frames": [
+      "boy.japandi/toy-basket",
+      "girl.japandi/toy-basket"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 8,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "מלבן בד ישר, מול סל החבל",
+     "options_now": {
+      "boy.japandi/toy-basket": 1,
+      "girl.japandi/toy-basket": 1
+     }
+    },
+    {
+     "house": "warm-modern",
+     "slots": [
+      "toy-basket"
+     ],
+     "frames": [
+      "boy.warm-modern/toy-basket",
+      "girl.warm-modern/toy-basket"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 8,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "חול עם ידיות חומות, מול הגלילים",
+     "options_now": {
+      "boy.warm-modern/toy-basket": 1,
+      "girl.warm-modern/toy-basket": 2
+     }
+    }
+   ],
+   "pid": "1398832562146775040",
+   "vid": "1398832563551866880",
+   "sku": "CJCC115082905EV",
+   "variant": "5style",
+   "link": "https://cjdropshipping.com/product/-p-1398832562146775040.html",
+   "units": 1,
+   "cost_usd": 3.25,
+   "ship_usd": 9.02,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 40.5,
+   "price_40_ils": 109,
+   "price_25_ils": 79,
+   "market_typical_ils": 69,
+   "market_high_ils": 300,
+   "market_category": "basket",
+   "price_flag": "within_market",
+   "stock": 28778,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 38,
+    "depth": 27,
+    "height": 28
+   },
+   "score": 8.0,
+   "risks": "מלבני מול מעטפת עגולה 32–36",
+   "image": "https://cf.cjdropshipping.com/1622342486121.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": {
+    "reason": "final-w2-storage: same jute-cloth box 38x27x28 (420 g): outside hall/shelf/bath envelopes",
+    "slot": "hall/storage-boxes",
+    "by": "sourcing-support"
+   }
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "storage-boxes",
+   "card_id": "shelf-boxes-cj-straw-open-34x23-pair",
+   "name": "זוג קופסאות קש פתוחות 34×23",
+   "houses": [
+    "boho",
+    "mediterranean"
+   ],
+   "fits": [
+    {
+     "house": "boho",
+     "slots": [
+      "shelf-boxes"
+     ],
+     "frames": [
+      "work.boho/shelf-boxes"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "קליעה פתוחה, מול הסלים עם המכסה",
+     "options_now": {
+      "work.boho/shelf-boxes": 2
+     }
+    },
+    {
+     "house": "mediterranean",
+     "slots": [
+      "shelf-boxes"
+     ],
+     "frames": [
+      "work.mediterranean/shelf-boxes"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "קש בזיגוג דבש, מול הארגז",
+     "options_now": {
+      "work.mediterranean/shelf-boxes": 1
+     }
+    }
+   ],
+   "pid": "1450731500688510976",
+   "vid": "1450731500910809088",
+   "sku": "CJJT132528701AZ",
+   "variant": "Yellow-XS",
+   "link": "https://cjdropshipping.com/product/-p-1450731500688510976.html",
+   "units": 2,
+   "cost_usd": 2.96,
+   "ship_usd": 8.02,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 46.0,
+   "price_40_ils": 119,
+   "price_25_ils": 89,
+   "market_typical_ils": 69,
+   "market_high_ils": 300,
+   "market_category": "basket",
+   "price_flag": "within_market",
+   "stock": 35820,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 34,
+    "depth": 23,
+    "height": 11
+   },
+   "score": 8.5,
+   "risks": "זוג = 2 יחידות; רחב ב-2 מהמעטפת",
+   "image": "https://cf.cjdropshipping.com/8d614ebe-24c6-40c3-aed7-757c1901754d.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "magazine-holder",
+   "card_id": "magazine-holder-cj-cognac-round-frame-46",
+   "name": "מחזיק עיתונים עור קוניאק במסגרת עגולה",
+   "houses": [
+    "warm-modern",
+    "boho"
+   ],
+   "fits": [
+    {
+     "house": "warm-modern",
+     "slots": [
+      "magazine-holder"
+     ],
+     "frames": [
+      "living-room.warm-modern/magazine-holder",
+      "master-mb1.warm-modern/magazine-holder",
+      "master.warm-modern/magazine-holder",
+      "work.warm-modern/magazine-holder"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 8,
+      "form": 9,
+      "scale": 7
+     },
+     "why": "קוניאק ומסגרת עגולה, מול צינור המתכת השחור",
+     "options_now": {
+      "living-room.warm-modern/magazine-holder": 1,
+      "master-mb1.warm-modern/magazine-holder": 1,
+      "master.warm-modern/magazine-holder": 1,
+      "work.warm-modern/magazine-holder": 1
+     }
+    },
+    {
+     "house": "boho",
+     "slots": [
+      "magazine-holder"
+     ],
+     "frames": [
+      "master-mb1.boho/magazine-holder",
+      "master.boho/magazine-holder",
+      "work.boho/magazine-holder"
+     ],
+     "score": 7.5,
+     "rubric": {
+      "colour": 8,
+      "material": 7,
+      "form": 7,
+      "scale": 7
+     },
+     "why": "עור חם, מול המקרמה",
+     "options_now": {
+      "master-mb1.boho/magazine-holder": 1,
+      "master.boho/magazine-holder": 1,
+      "work.boho/magazine-holder": 1
+     }
+    }
+   ],
+   "pid": "1552506454756831232",
+   "vid": "1552506454857494529",
+   "sku": "CJJT153350505EV",
+   "variant": "Light Brown-Metal magazine rack round",
+   "link": "https://cjdropshipping.com/product/-p-1552506454756831232.html",
+   "units": 1,
+   "cost_usd": 13.5,
+   "ship_usd": 24.5,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 125.4,
+   "price_40_ils": 309,
+   "price_25_ils": 239,
+   "market_typical_ils": null,
+   "market_high_ils": null,
+   "market_category": null,
+   "price_flag": "market_unknown",
+   "stock": 35879,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 46,
+    "depth": 12,
+    "height": 40
+   },
+   "score": 8.5,
+   "risks": "רחב מהמעטפת; אם PU: לא לבוהו; לוודא שהמתכת מט",
+   "image": "https://cf.cjdropshipping.com/68beea21-6c19-4f3a-8efc-580e4399a86a.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "tea-towel",
+   "card_id": "tea-towel-cj-linen-cotton-charcoal-45x60",
+   "name": "מגבת מטבח פשתן-כותנה פחם",
+   "houses": [
+    "japandi"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "tea-towel",
+      "hand-towel"
+     ],
+     "frames": [
+      "dining-d2.japandi/tea-towel",
+      "bath.japandi/hand-towel"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "דיו מקומט, מול הבהיר",
+     "options_now": {
+      "dining-d2.japandi/tea-towel": 1,
+      "bath.japandi/hand-towel": 1
+     }
+    }
+   ],
+   "pid": "1396647705073291264",
+   "vid": "1396647706507743232",
+   "sku": "CJCF114079904DW",
+   "variant": "Dark gray",
+   "link": "https://cjdropshipping.com/product/-p-1396647705073291264.html",
+   "units": 1,
+   "cost_usd": 3.87,
+   "ship_usd": 5.24,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 30.1,
+   "price_40_ils": 79,
+   "price_25_ils": 59,
+   "market_typical_ils": 129,
+   "market_high_ils": 180,
+   "market_category": "towels",
+   "price_flag": "within_market",
+   "stock": 26228,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 45,
+    "depth": null,
+    "height": 60
+   },
+   "score": 9.0,
+   "risks": null,
+   "image": "https://cf.cjdropshipping.com/1621821531623.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "tea-towel",
+   "card_id": "tea-towel-cj-waffle-sage-pair",
+   "name": "זוג מגבות ופל מרווה",
+   "houses": [
+    "modern-country"
+   ],
+   "fits": [
+    {
+     "house": "modern-country",
+     "slots": [
+      "tea-towel",
+      "hand-towel"
+     ],
+     "frames": [
+      "dining-d2.modern-country/tea-towel",
+      "bath.modern-country/hand-towel"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "ופל מרווה, מול הפשתן",
+     "options_now": {
+      "dining-d2.modern-country/tea-towel": 1,
+      "bath.modern-country/hand-towel": 1
+     }
+    }
+   ],
+   "pid": "2406170400421607300",
+   "vid": "2406170400421608400",
+   "sku": "CJYD206211707GT",
+   "variant": "Light Green",
+   "link": "https://cjdropshipping.com/product/-p-2406170400421607300.html",
+   "units": 2,
+   "cost_usd": 1.0,
+   "ship_usd": 6.36,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 27.6,
+   "price_40_ils": 69,
+   "price_25_ils": 59,
+   "market_typical_ils": 129,
+   "market_high_ils": 180,
+   "market_category": "towels",
+   "price_flag": "within_market",
+   "stock": 13641,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 45,
+    "depth": null,
+    "height": 65
+   },
+   "score": 8.5,
+   "risks": "זוג = 2 יחידות; מידה לא מפורסמת",
+   "image": "https://cf.cjdropshipping.com/quick/product/de2c55a5-9207-4b57-9635-4e5c650b2b98.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "tea-towel",
+   "card_id": "tea-towel-cj-pestemal-rust-fringe",
+   "name": "מגבת ארוגה חלודה עם פרנזים",
+   "houses": [
+    "boho"
+   ],
+   "fits": [
+    {
+     "house": "boho",
+     "slots": [
+      "tea-towel",
+      "hand-towel"
+     ],
+     "frames": [
+      "dining-d2.boho/tea-towel",
+      "bath.boho/hand-towel"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 7,
+      "material": 9,
+      "form": 9,
+      "scale": 7
+     },
+     "why": "אריגה דו-גונית ופרנזים, מול האדרה",
+     "options_now": {
+      "dining-d2.boho/tea-towel": 1,
+      "bath.boho/hand-towel": 1
+     }
+    }
+   ],
+   "pid": "2510181002101620400",
+   "vid": "2510181002101621200",
+   "sku": "CJYD256283205EV",
+   "variant": "Reddish Brown",
+   "link": "https://cjdropshipping.com/product/-p-2510181002101620400.html",
+   "units": 1,
+   "cost_usd": 2.44,
+   "ship_usd": 5.84,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 27.3,
+   "price_40_ils": 69,
+   "price_25_ils": 59,
+   "market_typical_ils": 129,
+   "market_high_ils": 180,
+   "market_category": "towels",
+   "price_flag": "within_market",
+   "stock": 6784,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 42,
+    "depth": null,
+    "height": 100
+   },
+   "score": 8.0,
+   "risks": "הגוון נוטה לבורדו: לבדוק; מידה מהאריזה (42×100) ארוכה מהמעטפת",
+   "image": "https://cf.cjdropshipping.com/quick/product/d6234fb3-4136-42b0-9463-46367245f12d.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "cushions",
+   "card_id": "cushions-cj-macrame-cream-45",
+   "name": "כרית מקרמה שמנת 45",
+   "houses": [
+    "boho"
+   ],
+   "fits": [
+    {
+     "house": "boho",
+     "slots": [
+      "cushions"
+     ],
+     "frames": [
+      "living-room.boho/cushions",
+      "master-mb1.boho/cushions",
+      "master.boho/cushions"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 8,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "צמות מקרמה, מול הפשתן החלק",
+     "options_now": {
+      "living-room.boho/cushions": 1,
+      "master-mb1.boho/cushions": 1,
+      "master.boho/cushions": 2
+     }
+    }
+   ],
+   "pid": "1E142DA0-E378-475C-AB9F-5D11D371F8CC",
+   "vid": "FB090A28-B68C-4F83-A21A-06617E115EAC",
+   "sku": "CJJJJFKD00116-C-45x45cm",
+   "variant": "C-45x45cm",
+   "link": "https://cjdropshipping.com/product/-p-1E142DA0-E378-475C-AB9F-5D11D371F8CC.html",
+   "units": 1,
+   "cost_usd": 9.22,
+   "ship_usd": 9.7,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 62.4,
+   "price_40_ils": 159,
+   "price_25_ils": 119,
+   "market_typical_ils": 100,
+   "market_high_ils": 180,
+   "market_category": "cushion-cover",
+   "price_flag": "within_market",
+   "stock": 10030,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 45,
+    "depth": null,
+    "height": 45
+   },
+   "score": 8.5,
+   "risks": "מקרמה: פריט אחד בפריים; לא ברור אם כולל מילוי",
+   "image": "https://cf.cjdropshipping.com/15472224/95128710768.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "cushions",
+   "card_id": "cushions-cj-wabi-melange-lumbar-30x50",
+   "name": "כרית מותן במלאנז׳ אבן",
+   "houses": [
+    "japandi",
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "cushions"
+     ],
+     "frames": [
+      "living-room.japandi/cushions",
+      "girl.japandi/cushions"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 8,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "מלאנז׳ אבן, מול הבהירים",
+     "options_now": {
+      "living-room.japandi/cushions": 1,
+      "girl.japandi/cushions": 2
+     }
+    },
+    {
+     "house": "warm-modern",
+     "slots": [
+      "cushions"
+     ],
+     "frames": [
+      "master-mb1.warm-modern/cushions",
+      "master.warm-modern/cushions",
+      "boy.warm-modern/cushions",
+      "girl.warm-modern/cushions"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 8,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "טאופ, מול הבוקלה",
+     "options_now": {
+      "master-mb1.warm-modern/cushions": 1,
+      "master.warm-modern/cushions": 1,
+      "boy.warm-modern/cushions": 1,
+      "girl.warm-modern/cushions": 1
+     }
+    }
+   ],
+   "pid": "2604010950111620100",
+   "vid": "2604010950111622200",
+   "sku": "CJZT281515407GT",
+   "variant": "Simple Knitted Edge Pressing-30x50cm-Pillowcase",
+   "link": "https://cjdropshipping.com/product/-p-2604010950111620100.html",
+   "units": 1,
+   "cost_usd": 3.15,
+   "ship_usd": 6.87,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 33.1,
+   "price_40_ils": 89,
+   "price_25_ils": 69,
+   "market_typical_ils": 100,
+   "market_high_ils": 180,
+   "market_category": "cushion-cover",
+   "price_flag": "within_market",
+   "stock": 7186,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 50,
+    "depth": null,
+    "height": 30
+   },
+   "score": 8.5,
+   "risks": "ציפה בלבד, בלי מילוי",
+   "image": "https://cf.cjdropshipping.com/quick/product/cf7e452d-b3f9-4e99-a163-c696400f404f.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "cushions",
+   "card_id": "cushions-cj-chenille-check-cream-30x50",
+   "name": "כרית מותן שניל, משבצת שמנת",
+   "houses": [
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "warm-modern",
+     "slots": [
+      "cushions"
+     ],
+     "frames": [
+      "master-mb1.warm-modern/cushions",
+      "master.warm-modern/cushions",
+      "boy.warm-modern/cushions",
+      "girl.warm-modern/cushions"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "שמנת במרקם משבצת, מול הבוקלה",
+     "options_now": {
+      "master-mb1.warm-modern/cushions": 1,
+      "master.warm-modern/cushions": 1,
+      "boy.warm-modern/cushions": 1,
+      "girl.warm-modern/cushions": 1
+     }
+    }
+   ],
+   "pid": "2607220939201603400",
+   "vid": "2607220939211605700",
+   "sku": "CJYD299890821UF",
+   "variant": "Small Plaid Milky White-30x50cm pillowcase",
+   "link": "https://cjdropshipping.com/product/-p-2607220939201603400.html",
+   "units": 1,
+   "cost_usd": 2.66,
+   "ship_usd": 5.6,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 149 g; a quote to Israel exists for another SKU of this listing (2026-10-11)",
+   "ship_days": "12-50",
+   "landed_ils": 27.3,
+   "price_40_ils": 69,
+   "price_25_ils": 59,
+   "market_typical_ils": 100,
+   "market_high_ils": 180,
+   "market_category": "cushion-cover",
+   "price_flag": "within_market",
+   "stock": 9643,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 50,
+    "depth": null,
+    "height": 30
+   },
+   "score": 8.5,
+   "risks": "ציפה בלבד; אותו דגם כמו הכרית בגוון קפה מהריצה הראשונה",
+   "image": "https://cf.cjdropshipping.com/quick/product/e1fd3cd7-2391-47b6-a4b0-b55daca2e6fc.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/cushions/cushions-cj-chenille-check-milky-white.json",
+     "status": "candidate",
+     "same_sku": false
+    }
+   ],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "cushions",
+   "card_id": "cushions-cj-woven-fine-stripes-30x50",
+   "name": "כרית מותן עם פסים ארוגים",
+   "houses": [
+    "boho"
+   ],
+   "fits": [
+    {
+     "house": "boho",
+     "slots": [
+      "cushions"
+     ],
+     "frames": [
+      "living-room.boho/cushions",
+      "master-mb1.boho/cushions",
+      "master.boho/cushions"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "שלושה פסים דקים, מול הפשתן החלק",
+     "options_now": {
+      "living-room.boho/cushions": 1,
+      "master-mb1.boho/cushions": 1,
+      "master.boho/cushions": 2
+     }
+    }
+   ],
+   "pid": "2411090614201601100",
+   "vid": "2411090614201602700",
+   "sku": "CJYD218860308HS",
+   "variant": "30x50cm-Three Fine Linen Models",
+   "link": "https://cjdropshipping.com/product/-p-2411090614201601100.html",
+   "units": 1,
+   "cost_usd": 1.74,
+   "ship_usd": 5.86,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 170 g; a quote to Israel exists for another SKU of this listing (2026-12-30)",
+   "ship_days": "12-50",
+   "landed_ils": 25.1,
+   "price_40_ils": 69,
+   "price_25_ils": 49,
+   "market_typical_ils": 100,
+   "market_high_ils": 180,
+   "market_category": "cushion-cover",
+   "price_flag": "within_market",
+   "stock": 13141,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 50,
+    "depth": null,
+    "height": 30
+   },
+   "score": 8.5,
+   "risks": "ציפה בלבד, בלי מילוי",
+   "image": "https://oss-cf.cjdropshipping.com/product/2024/11/09/06/70d4c6e9-e14f-4ae6-a725-9416246de67d.jpg",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "condiment-set",
+   "card_id": "condiment-set-cj-acacia-waisted-mill-pair-20",
+   "name": "זוג מטחנות שיטה עם מותן 20",
+   "houses": [
+    "modern-country",
+    "mediterranean"
+   ],
+   "fits": [
+    {
+     "house": "modern-country",
+     "slots": [
+      "condiment-set"
+     ],
+     "frames": [
+      "dining-d2.modern-country/condiment-set"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 8,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "קו מותן, מול הזוג הישר",
+     "options_now": {
+      "dining-d2.modern-country/condiment-set": 1
+     }
+    },
+    {
+     "house": "mediterranean",
+     "slots": [
+      "condiment-set"
+     ],
+     "frames": [
+      "dining-d2.mediterranean/condiment-set",
+      "dining.mediterranean/condiment-set"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "שיטה חמה, מול הקרמיקה",
+     "options_now": {
+      "dining-d2.mediterranean/condiment-set": 2,
+      "dining.mediterranean/condiment-set": 2
+     }
+    }
+   ],
+   "pid": "2504060226231609400",
+   "vid": "2504060226241600000",
+   "sku": "CJYD234662203CX",
+   "variant": "Two Simple Packages",
+   "link": "https://cjdropshipping.com/product/-p-2504060226231609400.html",
+   "units": 1,
+   "cost_usd": 7.63,
+   "ship_usd": 10.02,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 58.2,
+   "price_40_ils": 149,
+   "price_25_ils": 109,
+   "market_typical_ils": 60,
+   "market_high_ils": 130,
+   "market_category": "salt-pepper",
+   "price_flag": "fb55_exception_needed",
+   "stock": 7863,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 6,
+    "depth": 6,
+    "height": 20
+   },
+   "score": 8.5,
+   "risks": "יש חלון שקוף בגוף: לוודא שאינו זכוכית",
+   "image": "https://oss-cf.cjdropshipping.com/product/2025/04/06/02/3b44b50b-c1d9-4a39-b124-3e0af5993743_trans.jpeg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "table-runner",
+   "card_id": "table-runner-cj-linen-look-khaki-160",
+   "name": "ראנר חאקי עם קצה משולש",
+   "houses": [
+    "warm-modern",
+    "japandi"
+   ],
+   "fits": [
+    {
+     "house": "warm-modern",
+     "slots": [
+      "table-runner"
+     ],
+     "frames": [
+      "dining-d2.warm-modern/table-runner",
+      "dining.warm-modern/table-runner"
+     ],
+     "score": 7.5,
+     "rubric": {
+      "colour": 8,
+      "material": 7,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "קצה מחודד בגוון חאקי, מול הפשתן הישר",
+     "options_now": {
+      "dining-d2.warm-modern/table-runner": 1,
+      "dining.warm-modern/table-runner": 1
+     }
+    },
+    {
+     "house": "japandi",
+     "slots": [
+      "table-runner"
+     ],
+     "frames": [
+      "dining-d2.japandi/table-runner",
+      "dining.japandi/table-runner"
+     ],
+     "score": 7.5,
+     "rubric": {
+      "colour": 8,
+      "material": 7,
+      "form": 7,
+      "scale": 7
+     },
+     "why": "חאקי ארוג, מול הפשתן",
+     "options_now": {
+      "dining-d2.japandi/table-runner": 1,
+      "dining.japandi/table-runner": 1
+     }
+    }
+   ],
+   "pid": "2512200838021632400",
+   "vid": "2512200838021634000",
+   "sku": "CJYD266334709IR",
+   "variant": "Khaki-30x160cm",
+   "link": "https://cjdropshipping.com/product/-p-2512200838021632400.html",
+   "units": 1,
+   "cost_usd": 2.46,
+   "ship_usd": 7.07,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 31.4,
+   "price_40_ils": 79,
+   "price_25_ils": 69,
+   "market_typical_ils": 130,
+   "market_high_ils": 140,
+   "market_category": "table-runner",
+   "price_flag": "within_market",
+   "stock": 9030,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 30,
+    "depth": null,
+    "height": 160
+   },
+   "score": 7.5,
+   "risks": "160 מול 135–145: הקצוות ייפלו מהשולחן; ההרכב לא ברור",
+   "image": "https://cf.cjdropshipping.com/quick/product/8d9ea1e1-8cf0-41d0-9c0a-7462e50a96ea.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/table-runner/table-runner-cj-linen-look-triangle-end.json",
+     "status": "candidate",
+     "same_sku": false
+    }
+   ],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "table-runner",
+   "card_id": "table-runner-cj-crochet-sand-band-140",
+   "name": "ראנר סרוג עם פס חול 140",
+   "houses": [
+    "boho"
+   ],
+   "fits": [
+    {
+     "house": "boho",
+     "slots": [
+      "table-runner"
+     ],
+     "frames": [
+      "dining.boho/table-runner"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "סריגה פתוחה עם פס, מול המקרמה",
+     "options_now": {
+      "dining.boho/table-runner": 2
+     }
+    }
+   ],
+   "pid": "2608120833131615700",
+   "vid": "2608120833171612200",
+   "sku": "CJYD305560835IR",
+   "variant": "White-30x140cm",
+   "link": "https://cjdropshipping.com/product/-p-2608120833131615700.html",
+   "units": 1,
+   "cost_usd": 2.57,
+   "ship_usd": 5.92,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 174 g; a quote to Israel exists for another SKU of this listing (2026-10-11)",
+   "ship_days": "12-50",
+   "landed_ils": 28.0,
+   "price_40_ils": 79,
+   "price_25_ils": 59,
+   "market_typical_ils": 130,
+   "market_high_ils": 140,
+   "market_category": "table-runner",
+   "price_flag": "within_market",
+   "stock": 7675,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 30,
+    "depth": null,
+    "height": 140
+   },
+   "score": 9.0,
+   "risks": "רוחב 30, מתחת למעטפת; דגם אחות (פס שוקולד) נכשל ב-QA כי צויר חלק",
+   "image": "https://cf.cjdropshipping.com/quick/product/08504cd2-d6d6-4caa-acb8-df4f766a81a6.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/table-runner/table-runner-cj-pure-white-woven.json",
+     "status": "rejected",
+     "same_sku": false
+    }
+   ],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "table-runner",
+   "card_id": "table-runner-cj-openweave-black-band-140",
+   "name": "ראנר ארוג עם פס שחור",
+   "houses": [
+    "nordic"
+   ],
+   "fits": [
+    {
+     "house": "nordic",
+     "slots": [
+      "table-runner"
+     ],
+     "frames": [
+      "living-room.nordic/table-runner"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 8,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "פס פחם במרכז, מול המרווה",
+     "options_now": {
+      "living-room.nordic/table-runner": 1
+     }
+    }
+   ],
+   "pid": "2507140654251605800",
+   "vid": "2507140654261606800",
+   "sku": "CJYD242983215OL",
+   "variant": "Middle Black-30X140",
+   "link": "https://cjdropshipping.com/product/-p-2507140654251605800.html",
+   "units": 1,
+   "cost_usd": 2.67,
+   "ship_usd": 6.62,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 230 g; a quote to Israel exists for another SKU of this listing (2026-12-30)",
+   "ship_days": "12-50",
+   "landed_ils": 30.7,
+   "price_40_ils": 79,
+   "price_25_ils": 59,
+   "market_typical_ils": 130,
+   "market_high_ils": 140,
+   "market_category": "table-runner",
+   "price_flag": "within_market",
+   "stock": 5062,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 30,
+    "depth": null,
+    "height": 140
+   },
+   "score": 8.5,
+   "risks": "רוחב 30, מתחת למעטפת; פרנזים קצרים",
+   "image": "https://cf.cjdropshipping.com/quick/product/dad897f0-9687-4a61-b116-074a4c67fcad.jpg",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "throw",
+   "card_id": "sofa-cover-cj-frayed-gauze-linen-130x170",
+   "name": "שמיכת גזה עם שוליים מרופטים",
+   "houses": [
+    "japandi",
+    "mediterranean"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "sofa-cover"
+     ],
+     "frames": [
+      "living-room.japandi/sofa-cover"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "גזה מקומטת בגוון אבן, מול הסדין האפור",
+     "options_now": {
+      "living-room.japandi/sofa-cover": 1
+     }
+    },
+    {
+     "house": "mediterranean",
+     "slots": [
+      "sofa-cover",
+      "chair-throw"
+     ],
+     "frames": [
+      "living-room.mediterranean/sofa-cover",
+      "work.mediterranean/chair-throw"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "שוליים מרופטים, מול הגזה החלקה",
+     "options_now": {
+      "living-room.mediterranean/sofa-cover": 1,
+      "work.mediterranean/chair-throw": 1
+     }
+    }
+   ],
+   "pid": "2512150635481627600",
+   "vid": "2512150635481628100",
+   "sku": "CJZW264585003CX",
+   "variant": "Linen Brown-130X170cm",
+   "link": "https://cjdropshipping.com/product/-p-2512150635481627600.html",
+   "units": 1,
+   "cost_usd": 10.61,
+   "ship_usd": 10.28,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 520 g; a quote to Israel exists for another SKU of this listing (2026-12-29)",
+   "ship_days": "12-50",
+   "landed_ils": 68.9,
+   "price_40_ils": 169,
+   "price_25_ils": 129,
+   "market_typical_ils": 120,
+   "market_high_ils": 200,
+   "market_category": "throw",
+   "price_flag": "within_market",
+   "stock": 9672,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 130,
+    "depth": null,
+    "height": 170
+   },
+   "score": 9.0,
+   "risks": null,
+   "image": "https://cf.cjdropshipping.com/quick/product/26ba70a3-a630-45e7-84f2-8903c3bbb573.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/kids/bedspread/bedspread-cj-waffle-gauze-fringe-150x200.json",
+     "status": "candidate",
+     "same_sku": false
+    }
+   ],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "bedding",
+   "card_id": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "name": "ציפת כותנה תה-חלב ליחיד",
+   "houses": [
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "warm-modern",
+     "slots": [
+      "bedding"
+     ],
+     "frames": [
+      "boy.warm-modern/bedding",
+      "girl.warm-modern/bedding",
+      "master-mb1.warm-modern/bedding",
+      "master.warm-modern/bedding"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "חול-קרמל חלק, מול הפס והמוסלין",
+     "options_now": {
+      "boy.warm-modern/bedding": 1,
+      "girl.warm-modern/bedding": 1,
+      "master-mb1.warm-modern/bedding": 2,
+      "master.warm-modern/bedding": 2
+     }
+    }
+   ],
+   "pid": "2609090848021621000",
+   "vid": "2609090848021622139",
+   "sku": "CJYD314896240NM",
+   "variant": "Milk Tea-150x200cm",
+   "link": "https://cjdropshipping.com/product/-p-2609090848021621000.html",
+   "units": 1,
+   "cost_usd": 16.49,
+   "ship_usd": 17.85,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 1120 g; a quote to Israel exists for another SKU of this listing (2026-12-30)",
+   "ship_days": "12-50",
+   "landed_ils": 113.3,
+   "price_40_ils": 279,
+   "price_25_ils": 219,
+   "market_typical_ils": 370,
+   "market_high_ils": 480,
+   "market_category": "duvet-cover",
+   "price_flag": "within_market",
+   "stock": 7490,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 150,
+    "depth": null,
+    "height": 200
+   },
+   "score": 9.0,
+   "risks": "ציפה בלבד, בלי ציפית",
+   "image": "https://cf.cjdropshipping.com/quick/product/84d25293-9edc-4e9c-96d3-1395b1b4c5f0.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "pillowcases",
+   "card_id": "pillowcases-cj-cotton-ruffle-pair-charcoal",
+   "name": "זוג ציפיות כותנה, מלמלה, פחם",
+   "houses": [
+    "nordic"
+   ],
+   "fits": [
+    {
+     "house": "nordic",
+     "slots": [
+      "pillowcase"
+     ],
+     "frames": [
+      "boy.nordic/pillowcase",
+      "girl.nordic/pillowcase"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 8,
+      "form": 7,
+      "scale": 9
+     },
+     "why": "פחם, מול הבהירים",
+     "options_now": {
+      "boy.nordic/pillowcase": 2,
+      "girl.nordic/pillowcase": 2
+     }
+    }
+   ],
+   "pid": "1382987858389897216",
+   "vid": "1382987859941789696",
+   "sku": "CJZT108344016PK",
+   "variant": "Dark gray-48cmx74cm pair",
+   "link": "https://cjdropshipping.com/product/-p-1382987858389897216.html",
+   "units": 1,
+   "cost_usd": 7.2,
+   "ship_usd": 6.49,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 220 g; a quote to Israel exists for another SKU of this listing (2026-12-17)",
+   "ship_days": "12-50",
+   "landed_ils": 45.2,
+   "price_40_ils": 119,
+   "price_25_ils": 89,
+   "market_typical_ils": 95,
+   "market_high_ils": 145,
+   "market_category": "pillowcases",
+   "price_flag": "within_market",
+   "stock": 40000,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 74,
+    "depth": null,
+    "height": 48
+   },
+   "score": 8.0,
+   "risks": "כהה: לבדוק ניגוד בחדר הילדה",
+   "image": "https://cf.cjdropshipping.com/1618564433828.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "shower-dispensers",
+   "card_id": "shower-dispensers-cj-bamboo-square-set3",
+   "name": "סט 3 מתקני במבוק למקלחת",
+   "houses": [
+    "boho",
+    "japandi",
+    "nordic"
+   ],
+   "fits": [
+    {
+     "house": "boho",
+     "slots": [
+      "shower-dispensers"
+     ],
+     "frames": [
+      "bath-b1.boho/shower-dispensers",
+      "bath.boho/shower-dispensers"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 9,
+      "material": 7,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "שלוש קוביות במבוק, מול הקרמיקה",
+     "options_now": {
+      "bath-b1.boho/shower-dispensers": 2,
+      "bath.boho/shower-dispensers": 2
+     }
+    },
+    {
+     "house": "japandi",
+     "slots": [
+      "shower-dispensers"
+     ],
+     "frames": [
+      "bath-b1.japandi/shower-dispensers",
+      "bath.japandi/shower-dispensers"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 7,
+      "material": 8,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "במבוק מותר ברחצה, מול הקרמיקה",
+     "options_now": {
+      "bath-b1.japandi/shower-dispensers": 2,
+      "bath.japandi/shower-dispensers": 2
+     }
+    },
+    {
+     "house": "nordic",
+     "slots": [
+      "shower-dispensers"
+     ],
+     "frames": [
+      "bath-b1.nordic/shower-dispensers",
+      "bath.nordic/shower-dispensers"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 8,
+      "material": 7,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "עץ בהיר ומשאבה שחורה, מול הסט הקיים",
+     "options_now": {
+      "bath-b1.nordic/shower-dispensers": 1,
+      "bath.nordic/shower-dispensers": 1
+     }
+    }
+   ],
+   "pid": "2609181105441638000",
+   "vid": "2609181105441639200",
+   "sku": "CJYD317706501AZ",
+   "variant": "6.7x6.7x18-Black",
+   "link": "https://cjdropshipping.com/product/-p-2609181105441638000.html",
+   "units": 3,
+   "cost_usd": 3.3,
+   "ship_usd": 10.17,
+   "ship_basis": "quote for this SKU, 2026-10-13",
+   "ship_days": "12-50",
+   "landed_ils": 66.2,
+   "price_40_ils": 169,
+   "price_25_ils": 129,
+   "market_typical_ils": 60,
+   "market_high_ils": 153,
+   "market_category": "bath-accessories",
+   "price_flag": "fb55_exception_needed",
+   "stock": 8353,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 6.7,
+    "depth": 6.7,
+    "height": 18
+   },
+   "score": 8.0,
+   "risks": "סט = 3 יחידות; במבוק בתוך מקלחת: עמידות למים לא מוצהרת",
+   "image": "https://cf.cjdropshipping.com/quick/product/306f5103-ed49-4fe5-979e-f1496ee695b3.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [
+    {
+     "card": "data/products/bath/soap-dispenser/soap-dispenser-cj-bamboo-square-black-pump.json",
+     "status": "candidate",
+     "same_sku": true
+    }
+   ],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "toilet-brush",
+   "card_id": "toilet-brush-cj-black-steel-cylinder-40",
+   "name": "מברשת אסלה, גליל פלדה שחור",
+   "houses": [
+    "japandi",
+    "nordic",
+    "warm-modern",
+    "mediterranean"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "toilet-brush"
+     ],
+     "frames": [
+      "bath-b1.japandi/toilet-brush"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "דיו ישר, מול הקיימים",
+     "options_now": {
+      "bath-b1.japandi/toilet-brush": 2
+     }
+    },
+    {
+     "house": "nordic",
+     "slots": [
+      "toilet-brush"
+     ],
+     "frames": [
+      "bath-b1.nordic/toilet-brush"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 9,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "גליל פחם מלא, מול הלבן",
+     "options_now": {
+      "bath-b1.nordic/toilet-brush": 1
+     }
+    },
+    {
+     "house": "warm-modern",
+     "slots": [
+      "toilet-brush"
+     ],
+     "frames": [
+      "bath-b1.warm-modern/toilet-brush"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 7,
+      "material": 8,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "שחור מט, מול הקיים",
+     "options_now": {
+      "bath-b1.warm-modern/toilet-brush": 1
+     }
+    },
+    {
+     "house": "mediterranean",
+     "slots": [
+      "toilet-brush"
+     ],
+     "frames": [
+      "bath-b1.mediterranean/toilet-brush"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 7,
+      "material": 8,
+      "form": 8,
+      "scale": 9
+     },
+     "why": "שחור דק, מול הבהירים",
+     "options_now": {
+      "bath-b1.mediterranean/toilet-brush": 2
+     }
+    }
+   ],
+   "pid": "1648861732175089664",
+   "vid": "1648861799128764416",
+   "sku": "CJYS173905602BY",
+   "variant": "Black-Floor type",
+   "link": "https://cjdropshipping.com/product/-p-1648861732175089664.html",
+   "units": 1,
+   "cost_usd": 6.41,
+   "ship_usd": 15.39,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 71.9,
+   "price_40_ils": 179,
+   "price_25_ils": 139,
+   "market_typical_ils": 60,
+   "market_high_ils": 153,
+   "market_category": "bath-accessories",
+   "price_flag": "fb55_exception_needed",
+   "stock": 14549,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 10,
+    "depth": 10,
+    "height": 40
+   },
+   "score": 9.0,
+   "risks": null,
+   "image": "https://cf.cjdropshipping.com/01a3ba05-169d-4714-9f5f-d676703fb618.jpg",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": null,
+   "slot_type": "candle-holders",
+   "card_id": "candle-holder-cj-black-turned-wood-28",
+   "name": "פמוט עץ שחור גבוה 28",
+   "houses": [
+    "japandi",
+    "mediterranean"
+   ],
+   "fits": [
+    {
+     "house": "japandi",
+     "slots": [
+      "candle-holders"
+     ],
+     "frames": [
+      "dining.japandi/candle-holders",
+      "living-room.japandi/candle-holders"
+     ],
+     "score": 8.0,
+     "rubric": {
+      "colour": 9,
+      "material": 8,
+      "form": 8,
+      "scale": 7
+     },
+     "why": "קו דק וגבוה, מול הנמוכים",
+     "options_now": {
+      "dining.japandi/candle-holders": 1,
+      "living-room.japandi/candle-holders": 1
+     }
+    },
+    {
+     "house": "mediterranean",
+     "slots": [
+      "candle-holder"
+     ],
+     "frames": [
+      "work.mediterranean/candle-holder"
+     ],
+     "score": 7.5,
+     "rubric": {
+      "colour": 8,
+      "material": 7,
+      "form": 7,
+      "scale": 8
+     },
+     "why": "צללית מחורטת, מול הברזל",
+     "options_now": {
+      "work.mediterranean/candle-holder": 1
+     }
+    }
+   ],
+   "pid": "1192ED5E-1F78-4188-B6D1-86325F5E3020",
+   "vid": "A58A665B-584B-4BE8-9E82-B09535BC46BA",
+   "sku": "CJJJJTJT15498-Type E",
+   "variant": "Type E",
+   "link": "https://cjdropshipping.com/product/-p-1192ED5E-1F78-4188-B6D1-86325F5E3020.html",
+   "units": 1,
+   "cost_usd": 4.96,
+   "ship_usd": 7.15,
+   "ship_basis": "quote for this SKU, 2026-12-30",
+   "ship_days": "12-50",
+   "landed_ils": 40.0,
+   "price_40_ils": 99,
+   "price_25_ils": 79,
+   "market_typical_ils": 89,
+   "market_high_ils": 219,
+   "market_category": "candle-holder",
+   "price_flag": "within_market",
+   "stock": 30000,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 5.5,
+    "depth": 5.5,
+    "height": 28
+   },
+   "score": 8.0,
+   "risks": "לנר טייפר; צבוע ולא שרוף",
+   "image": "https://cf.cjdropshipping.com/20200729/4579223367377.jpg",
+   "source": "new listing opened today",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 1250.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "medium-vase",
+   "card_id": "vase-cj-matte-ivory-tall-34",
+   "name": "אגרטל שנהב מט 34",
+   "houses": [
+    "nordic",
+    "warm-modern"
+   ],
+   "fits": [
+    {
+     "house": "nordic",
+     "slots": [
+      "vase",
+      "shelf-vase"
+     ],
+     "frames": [
+      "living-room.nordic/vase",
+      "work.nordic/shelf-vase"
+     ],
+     "score": 9.0,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 9,
+      "scale": 8
+     },
+     "why": "כד גבוה וחלק, מול הקיים",
+     "options_now": {
+      "living-room.nordic/vase": 1,
+      "work.nordic/shelf-vase": 1
+     }
+    },
+    {
+     "house": "warm-modern",
+     "slots": [
+      "shelf-vase-right",
+      "shelf-vase"
+     ],
+     "frames": [
+      "master-mb1.warm-modern/shelf-vase-right",
+      "master.warm-modern/shelf-vase-right",
+      "work.warm-modern/shelf-vase"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 8,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "שנהב חלק, מול הכד הלבן",
+     "options_now": {
+      "master-mb1.warm-modern/shelf-vase-right": 1,
+      "master.warm-modern/shelf-vase-right": 1,
+      "work.warm-modern/shelf-vase": 1
+     }
+    }
+   ],
+   "pid": "2612110847261612300",
+   "vid": "2612110847261613501",
+   "sku": "CJJT381125903CX",
+   "variant": "White-L",
+   "link": "https://cjdropshipping.com/product/-p-2612110847261612300.html",
+   "units": 1,
+   "cost_usd": 4.04,
+   "ship_usd": 19.49,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 1250 g; a quote to Israel exists for another SKU of this listing (2026-12-30)",
+   "ship_days": "12-50",
+   "landed_ils": 77.6,
+   "price_40_ils": 189,
+   "price_25_ils": 149,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 5341,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 17,
+    "depth": 17,
+    "height": 34
+   },
+   "score": 9.0,
+   "risks": "הגובה נקרא מהתמונה ומהאריזה; שביר: 1250 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/08/072a1304-0783-49f0-9541-f35db26f060a.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
+  },
+  {
+   "run": 2,
+   "fragile": {
+    "weight_g": 1250.0,
+    "breakage_risk": "mid"
+   },
+   "slot_type": "shelf-vase",
+   "card_id": "shelf-vase-cj-matte-black-tall-34",
+   "name": "אגרטל שחור מט 34",
+   "houses": [
+    "warm-modern",
+    "japandi"
+   ],
+   "fits": [
+    {
+     "house": "warm-modern",
+     "slots": [
+      "shelf-vase-left"
+     ],
+     "frames": [
+      "master-mb1.warm-modern/shelf-vase-left",
+      "master.warm-modern/shelf-vase-left"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 8,
+      "material": 8,
+      "form": 9,
+      "scale": 9
+     },
+     "why": "כהה וחלק, מול הכד הכהה הקיים",
+     "options_now": {
+      "master-mb1.warm-modern/shelf-vase-left": 1,
+      "master.warm-modern/shelf-vase-left": 1
+     }
+    },
+    {
+     "house": "japandi",
+     "slots": [
+      "vase",
+      "shelf-vase"
+     ],
+     "frames": [
+      "living-room.japandi/vase",
+      "work.japandi/shelf-vase"
+     ],
+     "score": 8.5,
+     "rubric": {
+      "colour": 9,
+      "material": 9,
+      "form": 8,
+      "scale": 8
+     },
+     "why": "דיו גבוה, מול הכד הרחב",
+     "options_now": {
+      "living-room.japandi/vase": 1,
+      "work.japandi/shelf-vase": 2
+     }
+    }
+   ],
+   "pid": "2612110847261612300",
+   "vid": "2612110847261613503",
+   "sku": "CJJT381125905EV",
+   "variant": "Black-L",
+   "link": "https://cjdropshipping.com/product/-p-2612110847261612300.html",
+   "units": 1,
+   "cost_usd": 4.2,
+   "ship_usd": 19.49,
+   "ship_basis": "CJ weight rate 3.72 + 0.012612 x 1250 g; a quote to Israel exists for another SKU of this listing (2026-12-30)",
+   "ship_days": "12-50",
+   "landed_ils": 78.2,
+   "price_40_ils": 189,
+   "price_25_ils": 149,
+   "market_typical_ils": 327,
+   "market_high_ils": 655,
+   "market_category": "vase-large",
+   "price_flag": "within_market",
+   "stock": 9345,
+   "stock_date": "2026-12-30",
+   "dims_cm": {
+    "width": 17,
+    "depth": 17,
+    "height": 34
+   },
+   "score": 8.5,
+   "risks": "הגובה נקרא מהתמונה ומהאריזה; שביר: 1250 גרם באריזה ליחידה, סיכון בינוני",
+   "image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/08/b7c08475-d148-4f67-8711-f8c0a48ffcc2.jpg",
+   "source": "opened in an earlier round, never offered for this slot",
+   "existing_cards": [],
+   "rejected_before": null
   }
  ],
  "dropped_after_opening": [
@@ -5627,12 +11791,17 @@
   {
    "item": "towel-ring-cj-beech-white-ring",
    "why": "stock",
-   "detail": "Success"
+   "detail": "0"
   },
   {
    "item": "towel-ring-cj-walnut-black-ring",
    "why": "stock",
-   "detail": "Success"
+   "detail": "0"
+  },
+  {
+   "item": "bedspread-cj-six-layer-gauze-beige-150x200",
+   "why": "stock",
+   "detail": "0"
   }
  ]
 }
