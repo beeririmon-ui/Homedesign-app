@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>חדר שינה בוהו, לפני ואחרי</title>
+<meta name="claude:search" content="Before and after viewer for one boho bedroom picture in Hebrew. The person switches between two camera views, compares the old and the repaired picture, swaps four cushions on the bed and zooms in. Dark full-screen photo with controls below.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#14110f;color:#f3ebe0;font:16px/1.45 "Heebo",Arial,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#s{flex:1;overflow:auto;direction:ltr;background:#000;min-height:0;touch-action:pan-x pan-y}
+#r{position:relative;margin:auto}
+#r img{position:absolute;display:block;-webkit-user-select:none;user-select:none}
+#r .f{inset:0;width:100%;height:100%}
+#p,#o{transition:opacity .25s}
+footer{padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:grid;gap:10px;width:100%;max-width:760px;margin:auto}
+.row{display:flex;gap:8px}
+button{flex:1;min-height:46px;border:1px solid #5a4d40;border-radius:23px;background:none;color:inherit;font:inherit;font-size:15px;padding:0 8px;cursor:pointer}
+button[aria-pressed=true]{background:#dcb883;border-color:#dcb883;color:#1d1712;font-weight:700}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.c button{border-radius:14px;padding:4px 4px 8px;font-size:13px;line-height:1.25;overflow:hidden}
+.c span{display:block;height:58px;border-radius:10px;background-size:cover;background-position:center;margin-bottom:6px}
+#w[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="s" tabindex="0" aria-label="תמונת החדר, אפשר לגרור"><div id="r"><img id="b" class="f" alt="חדר השינה בסגנון בוהו"><img id="p" alt=""><img id="o" class="f" alt="החדר לפני התיקון"></div></div>
+<footer>
+<div class="row"><button id="after" aria-pressed="true">אחרי</button><button id="before" aria-pressed="false">לפני</button><button id="zoom" aria-pressed="false">תקריב</button></div>
+<div class="row"><button id="v0" aria-pressed="true">מול המיטה</button><button id="v1" aria-pressed="false">מהצד</button></div>
+<div id="w" class="c"></div>
+</footer>
+<script>{
+const $=i=>document.getElementById(i),N=['פשתן זית','כותנה פרומה חלודה','פשתן טבעי','פס יוטה'];
+const V=[{b:'mb0',y:680,c:[0,1,2,3],f:['mb0-c0','mb0-c1','mb0-c2','mb0-c3'],cx:.5,cy:.57},{b:'mb1',y:600,c:[0,3],f:['mb1-c0',0,0,'mb1-c1'],cx:.5,cy:.55}];
+let v=0,c=0,old=false,z=0;
+const size=center=>{const s=$('s'),W=s.clientWidth,H=s.clientHeight,k=[1,2][z];let h=Math.max(H,W*.5625)*k,w=h*16/9;const x=(s.scrollLeft+W/2)/($('r').offsetWidth||1),y=(s.scrollTop+H/2)/($('r').offsetHeight||1);$('r').style.width=w+'px';$('r').style.height=h+'px';s.scrollLeft=(center?V[v].cx:x)*w-W/2;s.scrollTop=(center?V[v].cy:y)*h-H/2};
+const draw=()=>{const q=V[v];if(!q.c.includes(c))c=0;
+ $('b').src=q.b+'.webp';$('o').src=q.b+'-old.webp';$('o').style.opacity=old?1:0;
+ const p=$('p');p.src=q.f[c]+'.webp';Object.assign(p.style,{left:1000/27.2+'%',top:q.y/15.3+'%',width:712/27.2+'%',height:400/15.3+'%'});
+ $('after').ariaPressed=!old;$('before').ariaPressed=old;$('zoom').ariaPressed=!!z;$('v0').ariaPressed=v==0;$('v1').ariaPressed=v==1;
+ $('w').innerHTML=q.c.map(i=>`<button data-i="${i}" aria-pressed="${i==c&&!old}"><span style="background-image:url(${q.f[i]}.webp)"></span>${N[i]}</button>`).join('')};
+$('after').onclick=()=>{old=false;draw()};$('before').onclick=()=>{old=true;draw()};
+$('zoom').onclick=()=>{z=1-z;draw();size(false)};
+[0,1].forEach(i=>$('v'+i).onclick=()=>{v=i;draw();size(true)});
+$('w').onclick=e=>{const t=e.target.closest('button');if(t){c=+t.dataset.i;old=false;draw()}};
+draw();size(true);const ro=new ResizeObserver(()=>size(false));ro.observe($('s'));
+}</script></body></html>
