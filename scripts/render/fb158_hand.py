@@ -54,6 +54,10 @@ def main(key, note, N, col):
     if '--fix21' in sys.argv:
         R = replaced21()
         G = [e[a] for e in R for a in ('layer', 'shadow') if a in e]
+    if '--fix22' in sys.argv:
+        from fb158_fix22 import new_rows
+        R = new_rows()
+        G = [e[a] for e in R for a in ('layer', 'shadow')]
     if '--fix20' in sys.argv:
         R = replaced()
         G = [e[a] for e in R for a in ('layer', 'shadow') if a in e]

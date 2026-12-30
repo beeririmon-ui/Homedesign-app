@@ -158,7 +158,7 @@ def put(N):
             if n in CORR:
                 e['card_correction'] = CORR[n]
             if str(n)[0] == 'C':
-                e.update(sold='the duvet cover only; sheet and pillow under it are white fillers', colour=dict(name=q['colour'], sku_lab=cut['sku_lab'], layer_lab=cut['layer_lab'], source='measured on the photo of the SKU'), drawing_of=cut['drawing_of'], method='one room edit: the drape of the bed in smooth cotton' if not cut['recoloured'] else 'one room edit in burnt orange (a clean mask of the cloth), recoloured in code to the colour measured on the photo of the SKU' if cut['by'] == 'fb158_cover.py' else 'the same drawing, the cloth recoloured in code to the colour measured on the photo of the SKU')
+                e.update(sold='the duvet cover only; sheet and pillow under it are white fillers', colour=dict(name=q['colour'], sku_lab=cut['sku_lab'], layer_lab=cut['layer_lab'], source='measured on the photo of the SKU'), drawing_of=cut['drawing_of'], method='one room edit: the drape of the bed in smooth cotton' if not cut['recoloured'] else 'one room edit in burnt orange (a clean mask of the cloth), recoloured in code to the colour measured on the photo of the SKU' if cut['by'] in ('fb158_cover.py', 'fb158_fix22.py') else 'the same drawing, the cloth recoloured in code to the colour measured on the photo of the SKU')
                 if cd is None:
                     e['card_note'] = 'no card yet for this colour and size of the listing 2609090848021621000'
             else:
