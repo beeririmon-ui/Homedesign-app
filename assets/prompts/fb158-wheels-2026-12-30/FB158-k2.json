@@ -1,0 +1,121 @@
+{
+ "id": "FB158-k2",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "prompt": "This image is a contact sheet of 4 separate photographs of finished rooms, divided by plain grey lines. Keep the sheet exactly: the same grid, the same grey lines, every photograph in its own cell with the same framing, camera, perspective, light and colours. Do not move, zoom, crop, mix or re-frame anything. In each photograph change ONLY what is written for it; every other thing stays exactly the same, pixel for pixel.\nTOP LEFT: a wood counter with cream tiles behind it. Take away ONLY two things: the white crackled vase and the paper towel roll with its wooden stand. Behind it everything continues evenly in the same light: no outline, halo, patch or ghost stays. Everything else stays exactly as it is, also the two terracotta herb pots.\nTOP RIGHT: a wooden wall shelf. Take away ONLY the tall beige jug with the handle. Behind it everything continues evenly in the same light: no outline, halo, patch or ghost stays. Everything else stays exactly as it is, also the amber bowls and the small round jar.\nBOTTOM LEFT: a dining table with a pale blue-grey linen runner. Take away everything that stands on the table: the fluted vase with its daisies, the two candle stands with their candles and flames, and the bowl of pears. The runner is empty and lies in one piece. Behind it everything continues evenly in the same light: no outline, halo, patch or ghost stays. Everything else stays exactly as it is, also the wooden chair behind the table, whole, and the green panelled wall.\nBOTTOM RIGHT: a pale wood wall shelf in warm light. Take away ONLY the round white vase. The shelf has one clean straight top edge. Behind it everything continues evenly in the same light: no outline, halo, patch or ghost stays. Everything else stays exactly as it is, also the framed picture in the black frame, whole.\nReal photograph quality: true material, fine natural texture, the light and the shadows of that room. No lettering, logo, label or number anywhere. No glow, halo or pale outline around an object. Add nothing else.",
+ "inputs": "one contact sheet of our own room pictures (no supplier image)",
+ "sheet_sha256": "a79d02f7e9b776a2f6f2405d26ff439776fdefe9fa810c502fc5e549ec3855cb",
+ "raw": "assets/renders/fb158-2026-12-30/raw/k2.webp",
+ "tiles": [
+  {
+   "id": "lit-mcd2-counter",
+   "box_px": [
+    1180,
+    560,
+    1620,
+    808
+   ],
+   "register": {
+    "method": "sift-affine",
+    "inliers": 186,
+    "median_residual_px": 0.882,
+    "unchanged_share": 0.1153,
+    "affine": [
+     [
+      1.0002,
+      -0.0002,
+      0.0983
+     ],
+     [
+      0.0003,
+      0.9992,
+      -0.0181
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lit-mcd2-shelf",
+   "box_px": [
+    230,
+    330,
+    550,
+    510
+   ],
+   "register": {
+    "method": "sift-affine",
+    "inliers": 82,
+    "median_residual_px": 0.843,
+    "unchanged_share": 0.1013,
+    "affine": [
+     [
+      1.0007,
+      -0.0002,
+      -0.1844
+     ],
+     [
+      -0.0003,
+      0.9995,
+      0.4701
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lit-mcd1-table",
+   "box_px": [
+    540,
+    545,
+    1260,
+    950
+   ],
+   "register": {
+    "method": "sift-affine",
+    "inliers": 48,
+    "median_residual_px": 0.785,
+    "unchanged_share": 0.2183,
+    "affine": [
+     [
+      0.9997,
+      -0.0002,
+      -0.0953
+     ],
+     [
+      -0.0004,
+      0.9999,
+      -0.1731
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lit-nd2-shelf",
+   "box_px": [
+    260,
+    300,
+    580,
+    480
+   ],
+   "register": {
+    "method": "grid",
+    "inliers": 13,
+    "median_residual_px": 0.581,
+    "unchanged_share": 0.0658,
+    "affine": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "usd": 0.102,
+ "ledger": "status/render-ledger.json"
+}

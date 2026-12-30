@@ -44,21 +44,21 @@
      ],
      "default": false,
      "studio": null,
-     "layer": "fb158/layers/D2N/paper-towel-holder/paper-towel-holder-cj-light-wood-post.png",
-     "shadow": "fb158/shadows/D2N/paper-towel-holder/paper-towel-holder-cj-light-wood-post.png",
-     "alpha_px": 8884,
-     "alpha_255_px": 7798,
-     "shadow_px": 4827,
+     "layer": "fb158/layers/D2N/paper-towel-holder/paper-towel-holder-cj-light-wood-post--v2.png",
+     "shadow": "fb158/shadows/D2N/paper-towel-holder/paper-towel-holder-cj-light-wood-post--v2.png",
+     "alpha_px": 18313,
+     "alpha_255_px": 10230,
+     "shadow_px": 689,
      "bbox_px": [
-      1449,
+      1434,
       571,
-      1525,
-      743
+      1540,
+      757
      ],
      "edge_gates": {
       "jag": {
-       "soft": 0.933,
-       "rough": 0.691,
+       "soft": 0.85,
+       "rough": 0.519,
        "ok": true
       },
       "shadow": {
@@ -96,9 +96,179 @@
      "rnd2": {
       "changed_outside": 0
      },
-     "qa": "waits on QA"
+     "qa": "waits on QA",
+     "fit": " | own outline not told apart (0.94): outline of the body"
+    }
+   }
+  },
+  "open-shelf-ceramics": {
+   "slot": "open-shelf-ceramics",
+   "z": 60,
+   "shadow_z": 60,
+   "default": "vase-cj-matte-moon-jar-white",
+   "order": [
+    "vase-cj-matte-moon-jar-white",
+    "shelf-vase-cj-folded-cream-23"
+   ],
+   "sets": {
+    "vase-cj-matte-moon-jar-white": {
+     "default": true,
+     "layer": "layers/open-shelf-ceramics/vase-cj-matte-moon-jar-white-fix3.png",
+     "shadow": null,
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "shelf-vase-cj-folded-cream-23": {
+     "products": [
+      {
+       "card_id": "shelf-vase-cj-folded-cream-23",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/shelf-vase-cj-folded-cream-23.json",
+       "sku": "CJJT231579404DW",
+       "option": null,
+       "role": "open-shelf-ceramics"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/D2N/open-shelf-ceramics/shelf-vase-cj-folded-cream-23.png",
+     "shadow": "fb158/shadows/D2N/open-shelf-ceramics/shelf-vase-cj-folded-cream-23.png",
+     "alpha_px": 23841,
+     "alpha_255_px": 13819,
+     "shadow_px": 113,
+     "bbox_px": [
+      348,
+      321,
+      507,
+      471
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 1.0,
+       "rough": 0.438,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 57,
+     "option_in_wheel": 2,
+     "size_drawn_cm": {
+      "width": 12.5,
+      "depth": 12.5,
+      "height": 23
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 640.9,
+      "foot": [
+       [
+        425,
+        455,
+        476,
+        0.0
+       ]
+      ],
+      "body": "folded"
+     },
+     "backdrop": "the layer carries the repaired surface round the piece: the plate has a mark of the old one there",
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s11.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.87 -> 0.90 | own outline 0.94"
+    }
+   }
+  },
+  "sink-set": {
+   "slot": "sink-set",
+   "z": 60,
+   "shadow_z": 60,
+   "default": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+   "order": [
+    "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+    "soap-dispenser-cj-black-round-ceramic-14"
+   ],
+   "sets": {
+    "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle": {
+     "default": true,
+     "layer": "layers/sink-set/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle-fix3.png",
+     "shadow": null,
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "soap-dispenser-cj-black-round-ceramic-14": {
+     "products": [
+      {
+       "card_id": "soap-dispenser-cj-black-round-ceramic-14",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/soap-dispenser-cj-black-round-ceramic-14.json",
+       "sku": "CJYD290037604DW",
+       "option": null,
+       "role": "sink-set"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/D2N/sink-set/soap-dispenser-cj-black-round-ceramic-14.png",
+     "shadow": "fb158/shadows/D2N/sink-set/soap-dispenser-cj-black-round-ceramic-14.png",
+     "alpha_px": 9932,
+     "alpha_255_px": 4215,
+     "shadow_px": 186,
+     "bbox_px": [
+      480,
+      656,
+      557,
+      765
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.935,
+       "rough": 0.533,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 59,
+     "option_in_wheel": 2,
+     "size_drawn_cm": {
+      "width": 9,
+      "depth": 9,
+      "height": 14.5
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 640.9,
+      "foot": [
+       [
+        520,
+        748,
+        485,
+        0.0
+       ]
+      ],
+      "body": "soap_black"
+     },
+     "backdrop": "the layer carries the repaired surface round the piece: the plate has a mark of the old one there",
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s12.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.87 -> 0.96 | own outline 0.98"
     }
    }
   }
- }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
 }

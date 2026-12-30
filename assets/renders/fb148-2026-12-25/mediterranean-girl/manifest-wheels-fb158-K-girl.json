@@ -48,21 +48,21 @@
      ],
      "default": false,
      "studio": null,
-     "layer": "fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-khaki-150x200.png",
-     "shadow": "fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-khaki-150x200.png",
-     "alpha_px": 237515,
-     "alpha_255_px": 232788,
-     "shadow_px": 274369,
+     "layer": "fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-khaki-150x200--v2.png",
+     "shadow": "fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-khaki-150x200--v2.png",
+     "alpha_px": 236907,
+     "alpha_255_px": 231964,
+     "shadow_px": 273717,
      "bbox_px": [
       459,
       896,
-      1314,
+      1319,
       1376
      ],
      "edge_gates": {
       "jag": {
-       "soft": 0.579,
-       "rough": 0.375,
+       "soft": 0.629,
+       "rough": 0.356,
        "ok": true
       },
       "shadow": {
@@ -99,7 +99,8 @@
      "rnd2": {
       "changed_outside": 0
      },
-     "qa": "waits on QA"
+     "qa": "waits on QA",
+     "fit": null
     },
     "bedding-cj-cotton-duvet-cover-bean-green-150x200": {
      "products": [
@@ -116,21 +117,21 @@
      ],
      "default": false,
      "studio": null,
-     "layer": "fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-bean-green-150x200.png",
-     "shadow": "fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-bean-green-150x200.png",
-     "alpha_px": 237515,
-     "alpha_255_px": 232788,
-     "shadow_px": 274369,
+     "layer": "fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-bean-green-150x200--v2.png",
+     "shadow": "fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-bean-green-150x200--v2.png",
+     "alpha_px": 236907,
+     "alpha_255_px": 231964,
+     "shadow_px": 273717,
      "bbox_px": [
       459,
       896,
-      1314,
+      1319,
       1376
      ],
      "edge_gates": {
       "jag": {
-       "soft": 0.579,
-       "rough": 0.375,
+       "soft": 0.629,
+       "rough": 0.356,
        "ok": true
       },
       "shadow": {
@@ -165,9 +166,89 @@
      "rnd2": {
       "changed_outside": 0
      },
-     "qa": "waits on QA"
+     "qa": "waits on QA",
+     "fit": null
     }
    }
   }
- }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers",
+ "replacements": [
+  {
+   "id": "fold-med-1",
+   "slot": "bedspread",
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "z": 90,
+   "action": "replace",
+   "layer": "fb158/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fold-med-1.png",
+   "shadow": "fb158/shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fold-med-1.png",
+   "replaces": {
+    "layer": "layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--f14.png",
+    "shadow": "shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--f14.png"
+   },
+   "what": "the same bedspread folded across the foot of the bed",
+   "bbox_px": [
+    907,
+    976,
+    1307,
+    1359
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.859,
+     "rough": 0.346,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "qa": "waits on QA",
+   "made": "scripts/render/fb158_fold.py",
+   "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-fold1.json",
+   "is_default": true
+  },
+  {
+   "id": "fold-med-2",
+   "slot": "bedspread",
+   "product": "bedspread-aliexpress-muslin-6-layer-lake-blue-150x200-556353",
+   "z": 90,
+   "action": "replace",
+   "layer": "fb158/layers/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-lake-blue-150x200-556353--fold-med-2.png",
+   "shadow": "fb158/shadows/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-lake-blue-150x200-556353--fold-med-2.png",
+   "replaces": {
+    "layer": "layers/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-lake-blue-150x200-556353--f14.png",
+    "shadow": "shadows/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-lake-blue-150x200-556353--f14.png"
+   },
+   "what": "the same bedspread folded across the foot of the bed, the same fold in the colour of this option (code)",
+   "bbox_px": [
+    907,
+    976,
+    1307,
+    1359
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.859,
+     "rough": 0.346,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "qa": "waits on QA",
+   "made": "scripts/render/fb158_fold.py",
+   "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-fold1.json",
+   "is_default": false
+  }
+ ]
 }

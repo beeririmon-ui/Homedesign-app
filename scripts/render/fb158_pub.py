@@ -13,6 +13,9 @@ from fb158_opt import BYN, MAT, ROWS
 from fb158_near import BACKDROP, NEAR, near
 from fb158_lib import *  # noqa: F401,F403
 from fb158_rest import HAND, beside, rest
+from fb158_combo import DROP, nb as with_row
+from fb158_fold import ROOMS, folded
+import fb158_masters as MA
 
 COV = json.load(open(LEADS + '/cotton-cover-colours.json', encoding='utf-8'))
 CROW = {r['id']: r for r in COV['rows']}
@@ -25,6 +28,9 @@ VERD = f'{REPO}/status/render-fb148-verdicts.json'
 
 def gate(sl, L, S):
     return ED.gates(sl, L, S if S.ndim == 2 else S[..., :3].min(2))
+
+
+ONLY_COVER = (149,)
 
 
 def num(v):
@@ -65,62 +71,53 @@ def bb(L):
     return [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
 
 
-def neighbours(f, M):
-    """[(slot, product, (layer, shadow), what, slots it is for)] that differ from the published ones"""
+def swaps(n):
+    """{(slot, product): (layer, shadow)} of the neighbours that go on together with this row, and only with it"""
+    f = BYN[n]['frame']
+    if str(n)[0] != 'C':
+        return {(k, row(f, k)['product'] if k != '_plate' else None): v for k, v in with_row(n).items()}
+    o = {(k, row(f, k)['product'] if k != '_plate' else None): v for k, v in beside(f).items() if k != 'bedding'}
+    for (f_, sl, pr) in HAND:
+        if f_ == f and row(f, sl):
+            for p in [row(f, sl)['product'], *frame(f)['wheels'].get(sl, {})]:
+                hit = next((q for q in ((f, sl, p), (f, sl, '*')) if q in HAND), None)
+                if hit == (f_, sl, pr) and (HAND[hit].get('off') or HAND[hit].get('move')):
+                    o[sl, p] = rest(f, sl, p)[:2]
+    return o
+
+
+def neighbours(n):
+    f = BYN[n]['frame']
     root, fr = frame(f)['root'], frame(f)['fr']
     o = []
-    if f in BACKDROP:
-        return o
-    nb = beside(f)
-    cov = any(k.startswith('bedding-cj-cotton') for k in (M['wheels'].get('bedding') or {}).get('sets', {}))
-    L_ = [(sl, row(f, sl)['product'] if sl != '_plate' else None, v) for sl, v in nb.items() if cov or (f, sl) not in {(a, b) for a, b, _ in HAND} or sl in near(f)]
-    if not cov:
-        L_ = [(sl, p, near(f)[sl]) for sl, p, _ in L_]
-    else:
-        for (f_, sl, pr) in HAND:
-            if f_ == f:
-                L_ += [(sl, p, rest(f, sl, p)[:2]) for p in frame(f)['wheels'].get(sl, {}) if pr in ('*', p)]
-    for sl, pr, (L, S) in L_:
+    for (sl, pr), (L, S) in swaps(n).items():
         if sl == '_plate':
-            rel = save(root, f'fb158/plate/{fr}/plate-clean.png', L)
-            o.append(dict(slot='_plate', layer=rel, replaces=dict(plate=os.path.relpath(frame(f)['plate'], root)), what='the plate, clean where only the plate shows under the changed pieces'))
+            o.append(dict(slot='_plate', layer=save(root, f'fb158/plate/{fr}/plate-clean.png', L), replaces=dict(plate=os.path.relpath(frame(f)['plate'], root)), what='the plate, clean where only the plate shows under the changed pieces', qa='waits on QA'))
             continue
         old = row(f, sl) if pr == row(f, sl)['product'] else dict(zip(('layer', 'shadow'), frame(f)['wheels'][sl][pr]))
-        d = dict(slot=sl.split('-2')[0] if sl == 'sink-set-2' else sl, product=pr, z=row(f, sl)['z0'], layer=save(root, f'fb158/layers/{fr}/{sl}/{pr or sl}--clean.png', L), replaces=dict(layer=os.path.relpath(old['layer'], root)))
+        d = dict(slot=re.sub('-2$', '', sl), product=pr, z=row(f, sl)['z0'], layer=save(root, f'fb158/layers/{fr}/{sl}/{pr or sl}--with-fb158.png', L), replaces=dict(layer=os.path.relpath(old['layer'], root)))
         if S is not None:
-            d['shadow'] = save(root, f'fb158/shadows/{fr}/{sl}/{pr or sl}--clean.png', S)
+            d['shadow'] = save(root, f'fb158/shadows/{fr}/{sl}/{pr or sl}--with-fb158.png', S)
             d['replaces']['shadow'] = os.path.relpath(old['shadow'], root) if old.get('shadow') else None
-        w = [q.get('what') for q in NEAR.get(f, []) if sl in (q.get('pare'), q.get('erase'), q.get('trim'), q.get('file'), q.get('made'), q.get('renew'), q.get('onto'))]
-        if (f, sl) in {(a, b) for a, b, _ in HAND} and cov:
-            w.append('without the pieces of the old bedding that its layer carried')
-            d['only_with'] = 'the cotton covers of this file: the old Dune bedding keeps the published layer'
-        d.update(what='; '.join(dict.fromkeys(v for v in w if v)) or 'a whole clean surface where the old pieces had left holes and marks', bbox_px=bb(L), edge_gates=gate(sl, L, S) if S is not None else None, qa='waits on QA')
+        cov = str(n)[0] == 'C'
+        mv = next((HAND[k].get('move') for k in ((f, sl, pr), (f, sl, '*')) if cov and k in HAND), None)
+        d.update(what=f'the same piece moved by {mv} px: it rests on the new cover' if mv else 'without the pieces of the old bedding that its layer carried' if cov else 'the piece whole and clean where the old product had left a hole or a piece of itself', bbox_px=bb(L), qa='waits on QA')
         o.append(d)
     return o
 
 
-def rnd2(f, sl, L, S):
-    """px that change outside the option, the default it replaces and the neighbours that change with it: must be 0"""
-    nb = {} if f in BACKDROP else near(f)
-    if sl == 'bedding':
-        nb = beside(f)
-    a, b = picture(f, light=False), picture(f, swap=dict(nb, **{sl: (L, S)}), light=False)
+def rnd2(n, L, S):
+    """px that change outside the option and the default it replaces, with the same neighbours on both sides: must be 0"""
+    f, sl = BYN[n]['frame'], BYN[n]['slot']
+    hide = ROWS[n].get('hide', ()) if n in ROWS else ()
+    nb = {k: v for (k, p), v in swaps(n).items() if k == '_plate' or p == row(f, k)['product']}
+    a, b = picture(f, swap=nb, skip=hide, light=False), picture(f, swap=dict(nb, **{sl: (L, S)}), skip=hide, light=False)
     z = (L[..., 3] > 0) | (S < 255)
     r = row(f, sl)
-    for l_, s_ in [(im(r['layer']), im(r['shadow']))] + ([(im(r['light']), None)] if r.get('light') else []):
-        z |= (l_[..., 3] if l_.ndim == 3 and l_.shape[2] == 4 else l_ if l_.ndim == 2 else l_.max(2)) > 0
-        if s_ is not None:
-            z |= (s_ if s_.ndim == 2 else s_.min(2)) < 255
-    for k, (l_, s_) in nb.items():
-        if k == '_plate':
-            z |= np.abs(l_[..., :3].astype(int) - im(frame(f)['plate'])[..., :3]).max(2) > 0
-            continue
-        for u, v in ((l_, im(row(f, k)['layer'])), (s_, im(row(f, k)['shadow']))):
-            if u is not None and v is not None:
-                if u.ndim != v.ndim:
-                    u, v = [a_ if a_.ndim == 2 else a_[..., :3].min(2) for a_ in (u, v)]
-                e = np.abs(u.astype(int) - v.astype(int))
-                z |= (e if e.ndim == 2 else e.max(2)) > 0
+    q, s_ = nb[sl] if sl in nb else (im(r['layer']), im(r['shadow']))
+    z |= q[..., 3] > 0
+    if s_ is not None:
+        z |= (s_ if s_.ndim == 2 else s_[..., :3].min(2)) < 255
     return int(((np.abs(a - b).max(2) > .5) & ~z).sum())
 
 
@@ -167,15 +164,22 @@ def put(N):
                 e['backdrop'] = 'the layer carries the repaired surface round the piece: the plate has a mark of the old one there'
             e['made'], e['prompt_record'] = 'scripts/render/' + cut['by'], f'assets/prompts/fb158-wheels-2026-12-30/FB158-{cut["job"]}.json'
             assert os.path.exists(f'{REPO}/{e["prompt_record"]}'), e['prompt_record']
-            e['rnd2'] = dict(changed_outside=rnd2(f, sl, L, S))
+            e['rnd2'] = dict(changed_outside=rnd2(n, L, S))
             e['qa'] = 'waits on QA'
+            e['fit'] = cut.get('fit')
+            nb = neighbours(n)
+            if nb:
+                e['neighbours'] = nb
+            if n in ROWS and ROWS[n].get('hide'):
+                e['hide_with'] = dict(slots=list(ROWS[n]['hide']), why='the pears of the room are drawn in this layer, down in the new bowl; the fixed pears of the old bowl go off with this option')
+            if n in ONLY_COVER:
+                e['only_with'] = 'the cotton covers of girl.warm-modern (C01, C02): the published Dune bedding has a hole behind the basket and leaves the wheel'
             W['sets'][pr] = e
             W['order'] = [k for k in W['order'] if k != pr] + [pr]
             print(n, f, sl, pr, 'edge', e['edge_gates']['ok'], 'rnd2', e['rnd2']['changed_outside'], '' if e['edge_gates']['ok'] else e['edge_gates'])
-        nb = neighbours(f, M)
-        if nb:
-            M['neighbours'] = nb
-            M['neighbours_note'] = 'on together with the options of this file (on the default picture they change nothing that is seen, or take off a fault named in "what")'
+        M.pop('neighbours', None)
+        M.pop('neighbours_note', None)
+        M['neighbours_note'] = 'neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers'
         os.makedirs(os.path.dirname(p), exist_ok=True)
         json.dump(M, open(p + '.tmp', 'w', encoding='utf-8'), indent=1, ensure_ascii=False, default=float)
         os.replace(p + '.tmp', p)
@@ -184,8 +188,51 @@ def put(N):
                 assert all(os.path.exists(f'{root}/{e[a]}') for a in ('layer', 'shadow') if e.get(a)), e['layer']
 
 
+def extra():
+    """the folded bedspreads and the repairs in the master bedrooms: files, a list "replacements" in the manifest of the frame, rows for QA"""
+    R, G = [], []
+
+    def one(f, i, sl, pr, old, L, S, what, **k):
+        F = frame(f)
+        root, fr, p = F['root'], F['fr'], mpath(f)
+        r_, s_ = f.split('.')
+        M = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else dict(id=f'{s_}-{r_}-wheels-fb158', frame=fr, frames=[fr], room_file=f, room=r_, style=s_, canvas=[WD, H], paths_from=os.path.relpath(root, REPO), of=os.path.relpath(F['manifest'], REPO), note='FB158 (2026-12-30): waits on QA. Paths resolve from paths_from', layers=[], wheels={})
+        e = dict(id=i, slot=sl, product=pr, z=row(f, sl)['z0'], action='replace', layer=save(root, f'fb158/layers/{fr}/{sl}/{pr}--{i}.png', L), shadow=save(root, f'fb158/shadows/{fr}/{sl}/{pr}--{i}.png', S), replaces=dict(layer=os.path.relpath(old[0], root), shadow=os.path.relpath(old[1], root) if old[1] else None), what=what, bbox_px=bb(L), edge_gates=gate(sl, L, S), qa='waits on QA', **k)
+        M['replacements'] = [q for q in M.get('replacements', []) if q['id'] != i] + [e]
+        json.dump(M, open(p + '.tmp', 'w', encoding='utf-8'), indent=1, ensure_ascii=False, default=float)
+        os.replace(p + '.tmp', p)
+        d = M['paths_from']
+        c = card(pr)
+        R.append(dict(n=i, room_file=f, frame=fr, slot=sl, product=pr, action='replace', layer=f'{d}/{e["layer"]}', shadow=f'{d}/{e["shadow"]}', old_layer=os.path.relpath(old[0], REPO), old_shadow=os.path.relpath(old[1], REPO) if old[1] else None, manifest=os.path.relpath(p, REPO), edge_ok=e['edge_gates']['ok'], what=what, sku=((c.get('supplier') or {}).get('sku')), **k))
+        G.extend([R[-1]['layer'], R[-1]['shadow'], R[-1]['manifest']])
+        print(i, f, sl, pr, 'edge', e['edge_gates']['ok'])
+    for k, r in ROOMS.items():
+        f = r['f']
+        for j, (pr, (L, S)) in enumerate(folded(f).items()):
+            d = row(f, 'bedspread')
+            old = (d['layer'], d['shadow']) if pr == d['product'] else frame(f)['wheels']['bedspread'][pr]
+            one(f, f'fold-{k}-{j + 1}', 'bedspread', pr, old, L, S, 'the same bedspread folded across the foot of the bed' + ('' if pr == d['product'] else ', the same fold in the colour of this option (code)'), made='scripts/render/fb158_fold.py', prompt_record='assets/prompts/fb158-wheels-2026-12-30/FB158-fold1.json', is_default=pr == d['product'])
+    f = MA.MC1
+    old = lambda f, sl, pr=None: (row(f, sl)['layer'], row(f, sl)['shadow']) if pr is None else frame(f)['wheels'][sl][pr]  # noqa: E731
+    one(f, 'c1_pillow1', 'pillowcases', row(f, 'pillowcases')['product'], old(f, 'pillowcases'), *MA.get('c1_pillow1'), 'the scraps of wall, trim and headboard beside and above the left pillow taken out', made='scripts/render/fb158_masters.py')
+    q = 'throw-cj-cotton-gauze-fringe-200x230-linen'
+    one(f, 'c1_throw2', 'throw', q, old(f, 'throw', q), *MA.get('c1_throw2'), 'the outline of before the third fix everywhere, only the torn side closed with the weave of the cloth beside it', made='scripts/render/fb158_masters.py')
+    f = 'master.warm-modern'
+    one(f, 'w0_pillow', 'pillowcases', row(f, 'pillowcases')['product'], old(f, 'pillowcases'), *MA.get('w0_pillow'), 'both pillows whole behind the cushion, from a new drawing', made='scripts/render/fb158_masters.py', prompt_record='assets/prompts/fb158-wheels-2026-12-30/FB158-c4.json', goes_with=['w0_bedding1', 'w0_bedding2', 'w0_cushion1'])
+    one(f, 'w0_bedding1', 'bedding', row(f, 'bedding')['product'], old(f, 'bedding'), *MA.get('w0_bedding1'), 'only the shadow file changes: a torn wedge beside the cushion taken out', made='scripts/render/fb158_masters.py')
+    q = next(iter(frame(f)['wheels']['bedding']))
+    one(f, 'w0_bedding2', 'bedding', q, old(f, 'bedding', q), *MA.get('w0_bedding2'), 'only the shadow file changes: a torn wedge beside the cushion taken out', made='scripts/render/fb158_masters.py')
+    one(f, 'w0_cushion1', 'cushions', row(f, 'cushions')['product'], old(f, 'cushions'), *MA.get('w0_cushion1'), 'only the shadow file changes: a loose blot becomes a soft shadow along the cushion', made='scripts/render/fb158_masters.py')
+    f = MA.MB1
+    for j, pr in enumerate([row(f, 'throw')['product'], *frame(f)['wheels']['throw']]):
+        one(f, f'w1_throw{j + 1}', 'throw', pr, old(f, 'throw', None if j == 0 else pr), *MA.get(f'w1_throw{j + 1}'), 'a new drawing of the throw: the far end is whole' + ('' if j == 0 else ' (the same drawing in the colour of this option, code)'), made='scripts/render/fb158_masters.py', prompt_record='assets/prompts/fb158-wheels-2026-12-30/FB158-e3.json')
+    return R, G
+
+
 def hand(key, note, N):
     R, G = [], []
+    if '--extra' in sys.argv:
+        R, G = extra()
     for n in N:
         f, sl = BYN[n]['frame'], BYN[n]['slot']
         p = mpath(f)
@@ -193,8 +240,8 @@ def hand(key, note, N):
         pr = meta(n)[0]
         e = M['wheels'][sl]['sets'][pr]
         d = M['paths_from']
-        R.append({k: v for k, v in dict(n=n, room_file=f, frame=M['frame'], slot=sl, product=pr, sku=e['products'][0]['sku'], option=e['products'][0]['option'], layer=f'{d}/{e["layer"]}', shadow=f'{d}/{e["shadow"]}', manifest=os.path.relpath(p, REPO), edge_ok=e['edge_gates']['ok'], rnd2=e['rnd2']['changed_outside'], made=e['made'], prompt_record=e['prompt_record'], proposed_default=e.get('proposed_default'), card_correction=e.get('card_correction'), note=e.get('note'), neighbours=[x['slot'] for x in M.get('neighbours', [])] or None).items() if v is not None})
-        G += [R[-1]['layer'], R[-1]['shadow'], R[-1]['manifest'], *[f'{d}/{x[a]}' for x in M.get('neighbours', []) for a in ('layer', 'shadow') if x.get(a)]]
+        R.append({k: v for k, v in dict(n=n, room_file=f, frame=M['frame'], slot=sl, product=pr, sku=e['products'][0]['sku'], option=e['products'][0]['option'], layer=f'{d}/{e["layer"]}', shadow=f'{d}/{e["shadow"]}', manifest=os.path.relpath(p, REPO), edge_ok=e['edge_gates']['ok'], rnd2=e['rnd2']['changed_outside'], made=e['made'], prompt_record=e['prompt_record'], proposed_default=e.get('proposed_default'), card_correction=e.get('card_correction'), note=e.get('note'), hide_with=(e.get('hide_with') or {}).get('slots'), only_with=e.get('only_with'), neighbours=[x['slot'] + ': ' + str(x.get('product')) for x in e.get('neighbours', [])] or None).items() if v is not None})
+        G += [R[-1]['layer'], R[-1]['shadow'], R[-1]['manifest'], *[f'{d}/{x[a]}' for x in e.get('neighbours', []) for a in ('layer', 'shadow') if x.get(a)]]
     assert not [g for g in G if not os.path.exists(f'{REPO}/{g}')]
     V = json.load(open(VERD, encoding='utf-8'))
     V[key] = dict(note=open(note, encoding='utf-8').read().strip(), date='2026-12-30', by='render-agent, FB158', status='waits on QA', rows=R)

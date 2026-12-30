@@ -19,6 +19,50 @@ ORDER = next(v for v in json.load(open(LEADS + '/render-order.json', encoding='u
 ROOM = {'dining': ('kitchen', 'D1'), 'dining-d2': ('kitchen', 'D2'), 'master': ('master', 'MB0'), 'master-mb1': ('master', 'MB1'), 'bath': ('bath', 'B2'), 'bath-b1': ('bath', 'B1'), 'work': ('work', 'W0'),
         'boy': ('boy', 'K-boy'), 'girl': ('girl', 'K-girl'), 'entry-h0': ('hall', 'H0'), 'entry-hdx': ('hall', 'HDx'), 'entry-ht': ('hall', 'HT')}
 _f, _i = {}, {}
+TOUR = SC + '/site/tour'          # the room files of the coming site (MOCK65 working copy): every option that a customer can put beside mine
+S66 = f'{REPO}/docs/qa/mock66-site-changes-2026-12-30.json'          # and what the next release changes in them
+
+
+def site_state(f, o):
+    """the options as the site will show them: the manifest of the room in the working copy, then the MOCK66 list"""
+    p = f'{TOUR}/fb148/{f}.manifest.json'
+    ab = lambda q: q and (q if q.startswith('/') else os.path.join(REPO, q))  # noqa: E731
+    if fb148(f) and os.path.exists(p):
+        M = json.load(open(p, encoding='utf-8'))
+        for r in o['rows']:
+            L = [x for x in M['layers'] if x['slot'] == r['slot']]
+            same = len(L) == 1 and L[0].get('layer') and os.path.dirname(ab(L[0]['layer'])) == os.path.dirname(r['layer'] or '') and os.path.basename(r['layer']).startswith(os.path.basename(L[0]['layer'])[:-4])
+            if len(L) == 1 and L[0].get('layer') and not same:          # same: the room manifest already names a later fix of the same picture
+                r.update(product=L[0]['product'], layer=ab(L[0]['layer']), shadow=ab(L[0].get('shadow')))
+        for sl, w in M['wheels'].items():
+            d = next((r['layer'] for r in o['rows'] if r['slot'] == sl), None)
+            q = {k: (ab(e['layer']), ab(e.get('shadow'))) for k, e in w['sets'].items() if e.get('layer') and ab(e['layer']) != d}
+            o['wheels'][sl] = q
+    for e in json.load(open(S66, encoding='utf-8'))['entries']:
+        if e['frame'] != f or not e.get('layer'):
+            continue
+        sl, new, w = e['slot'], (ab(e['layer']), ab(e.get('shadow'))), o['wheels'].setdefault(e['slot'], {})
+        r = next((r for r in o['rows'] if r['slot'] == sl), None)
+        if e['action'] == 'remove_option':
+            for k in [k for k, v in w.items() if v[0] == new[0]]:
+                w.pop(k)
+        elif e['action'] in ('add', 'replace', 'replace_product', 'set_default'):
+            old = ab(e.get('old_layer'))
+            if r and old and r['layer'] == old:
+                r.update(product=e['product'], layer=new[0], shadow=new[1] or r['shadow'])
+                continue
+            for k in [k for k, v in w.items() if old and v[0] == old]:
+                w.pop(k)
+            if e.get('default') and r and r['layer'] != new[0]:
+                w[r['product']] = (r['layer'], r['shadow'])
+                w = {k: v for k, v in w.items() if v[0] != new[0]}
+                o['wheels'][sl] = w
+                r.update(product=e['product'], layer=new[0], shadow=new[1])
+            elif not r or r['layer'] != new[0]:
+                k = e['product']
+                while k in w and w[k][0] != new[0]:
+                    k += '+'
+                w[k] = new
 
 
 def fb148(f):
@@ -37,7 +81,7 @@ def frame(f):
     if f in _f:
         return _f[f]
     r, s = f.split('.')
-    p = f'{REPO}/site/tools/tour/{f}.json'
+    p = f'{TOUR}/{f}.json' if os.path.exists(f'{TOUR}/{f}.json') and not fb148(f) else f'{REPO}/site/tools/tour/{f}.json'
     m148 = fb148(f)
     old = os.path.exists(p) and m148 is None
     o = dict(name=f, old=old, rows=[], wheels={}, lights=[])
@@ -59,6 +103,8 @@ def frame(f):
             o['M'] = M
         n = 0
         for q in M['layers']:
+            if q.get('frame', fr) == fr and q.get('default') is False and q.get('layer') and _find(roots, q['layer']):
+                o['wheels'].setdefault(q['slot'], {})[q.get('product')] = (_find(roots, q['layer']), _find(roots, q.get('shadow') or ''))
             if q.get('frame', fr) != fr or q.get('default') is False or not q.get('layer'):
                 continue
             if any(x['slot'] == q['slot'] for x in o['rows']) and q['slot'] == 'table-runner':
@@ -99,6 +145,13 @@ def frame(f):
             for x in w:
                 if look(x, 'layer') and x.get('product') != d0.get(sl):
                     o['wheels'].setdefault(sl, {})[x['product']] = (look(x, 'layer'), look(x, 'shadow'))
+    site_state(f, o)
+    fx = lambda p: p[:-4] + '--fix18c.png' if p and os.path.exists(p[:-4] + '--fix18c.png') else p  # noqa: E731    the clean files of QA round 18, third fix
+    for r in o['rows']:
+        r.update({a: fx(r[a]) for a in ('layer', 'shadow')})
+    for w in o['wheels'].values():
+        for k in w:
+            w[k] = tuple(fx(p) for p in w[k])
     o['rows'].sort(key=lambda q: q['z'])
     _f[f] = o
     return o

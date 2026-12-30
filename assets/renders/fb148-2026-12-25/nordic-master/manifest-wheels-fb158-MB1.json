@@ -1,0 +1,104 @@
+{
+ "id": "nordic-master-mb1-wheels-fb158",
+ "frame": "MB1",
+ "frames": [
+  "MB1"
+ ],
+ "room_file": "master-mb1.nordic",
+ "room": "master-mb1",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/fb148-2026-12-25/nordic-master",
+ "of": "assets/renders/fb148-2026-12-25/nordic-master/manifest-wheels-fb148-MB1.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "nightstand-vase": {
+   "slot": "nightstand-vase",
+   "z": 80,
+   "shadow_z": 79,
+   "default": "vase-cj-white-plum-hand-thrown",
+   "order": [
+    "vase-cj-white-plum-hand-thrown",
+    "nightstand-vase-cj-matte-white-bottle-22"
+   ],
+   "sets": {
+    "vase-cj-white-plum-hand-thrown": {
+     "default": true,
+     "layer": "../fixes/nordic-master-MB1/nightstand-vase/vase-cj-white-plum-hand-thrown-r3-fix2.png",
+     "shadow": "../fixes/nordic-master-MB1/nightstand-vase/vase-cj-white-plum-hand-thrown-r3-fix2-shadow.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "nightstand-vase-cj-matte-white-bottle-22": {
+     "products": [
+      {
+       "card_id": "nightstand-vase-cj-matte-white-bottle-22",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/nightstand-vase-cj-matte-white-bottle-22.json",
+       "sku": "CJJJJTJT21188-White-L",
+       "option": null,
+       "role": "nightstand-vase"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/MB1/nightstand-vase/nightstand-vase-cj-matte-white-bottle-22.png",
+     "shadow": "fb158/shadows/MB1/nightstand-vase/nightstand-vase-cj-matte-white-bottle-22.png",
+     "alpha_px": 3451,
+     "alpha_255_px": 2974,
+     "shadow_px": 5709,
+     "bbox_px": [
+      977,
+      741,
+      1017,
+      844
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.622,
+       "rough": 0.547,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 112,
+     "option_in_wheel": 3,
+     "size_drawn_cm": {
+      "width": 8.5,
+      "depth": 8.5,
+      "height": 22
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 686.8,
+      "foot": [
+       [
+        997,
+        842,
+        455,
+        0.0
+       ]
+      ],
+      "body": "bottle22w"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s19.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.79 -> 0.88 | own outline 0.97"
+    }
+   }
+  }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
+}

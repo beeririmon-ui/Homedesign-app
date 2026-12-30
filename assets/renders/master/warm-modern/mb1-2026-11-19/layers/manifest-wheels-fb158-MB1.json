@@ -1,0 +1,517 @@
+{
+ "id": "warm-modern-master-mb1-wheels-fb158",
+ "frame": "MB1",
+ "frames": [
+  "MB1"
+ ],
+ "room_file": "master-mb1.warm-modern",
+ "room": "master-mb1",
+ "style": "warm-modern",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/master/warm-modern/mb1-2026-11-19",
+ "of": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-fb16-fix1-fb94c.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "nightstand-vase": {
+   "slot": "nightstand-vase",
+   "z": 46,
+   "shadow_z": 45,
+   "default": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862-d",
+   "order": [
+    "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862-d",
+    "nightstand-vase-cj-arch-bottle-cream-24",
+    "window-sill-vase-cj-black-ribbed-24"
+   ],
+   "sets": {
+    "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862-d": {
+     "default": true,
+     "layer": "layers/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862-d.png",
+     "shadow": "shadows/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862-d.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "nightstand-vase-cj-arch-bottle-cream-24": {
+     "products": [
+      {
+       "card_id": "nightstand-vase-cj-arch-bottle-cream-24",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/nightstand-vase-cj-arch-bottle-cream-24.json",
+       "sku": "CJJJJTCC01054-Arch",
+       "option": null,
+       "role": "nightstand-vase"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/MB1/nightstand-vase/nightstand-vase-cj-arch-bottle-cream-24.png",
+     "shadow": "fb158/shadows/MB1/nightstand-vase/nightstand-vase-cj-arch-bottle-cream-24.png",
+     "alpha_px": 9039,
+     "alpha_255_px": 5807,
+     "shadow_px": 5430,
+     "bbox_px": [
+      921,
+      656,
+      983,
+      833
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 1.0,
+       "rough": 0.639,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 66,
+     "option_in_wheel": 2,
+     "size_drawn_cm": {
+      "width": 10,
+      "depth": 6,
+      "height": 24
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 640.9,
+      "foot": [
+       [
+        951,
+        826,
+        420,
+        0.0
+       ]
+      ],
+      "body": "archbottle"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-e1.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "as drawn",
+     "neighbours": [
+      {
+       "slot": "bedding",
+       "product": "bedding-cj-washed-linen-natural-set-natural-linen-1-8m",
+       "z": 52,
+       "layer": "fb158/layers/MB1/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m--with-fb158.png",
+       "replaces": {
+        "layer": "layers/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png",
+        "shadow": "shadows/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png"
+       },
+       "shadow": "fb158/shadows/MB1/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m--with-fb158.png",
+       "what": "the piece whole and clean where the old product had left a hole or a piece of itself",
+       "bbox_px": [
+        336,
+        673,
+        1726,
+        1485
+       ],
+       "qa": "waits on QA"
+      },
+      {
+       "slot": "pillowcases",
+       "product": "pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs",
+       "z": 50,
+       "layer": "fb158/layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs--with-fb158.png",
+       "replaces": {
+        "layer": "layers/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs.png",
+        "shadow": "shadows/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs.png"
+       },
+       "shadow": "fb158/shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs--with-fb158.png",
+       "what": "the piece whole and clean where the old product had left a hole or a piece of itself",
+       "bbox_px": [
+        1081,
+        647,
+        1720,
+        861
+       ],
+       "qa": "waits on QA"
+      },
+      {
+       "slot": "_plate",
+       "layer": "fb158/plate/MB1/plate-clean.png",
+       "replaces": {
+        "plate": "plate-fb16.png"
+       },
+       "what": "the plate, clean where only the plate shows under the changed pieces",
+       "qa": "waits on QA"
+      }
+     ]
+    },
+    "window-sill-vase-cj-black-ribbed-24": {
+     "products": [
+      {
+       "card_id": "window-sill-vase-cj-black-ribbed-24",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/window-sill-vase-cj-black-ribbed-24.json",
+       "sku": "CJJT381125904DW",
+       "option": null,
+       "role": "nightstand-vase"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/MB1/nightstand-vase/window-sill-vase-cj-black-ribbed-24.png",
+     "shadow": "fb158/shadows/MB1/nightstand-vase/window-sill-vase-cj-black-ribbed-24.png",
+     "alpha_px": 9222,
+     "alpha_255_px": 6459,
+     "shadow_px": 7336,
+     "bbox_px": [
+      921,
+      656,
+      983,
+      833
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.927,
+       "rough": 0.629,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 67,
+     "option_in_wheel": 3,
+     "size_drawn_cm": {
+      "width": 13,
+      "depth": 13,
+      "height": 24
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 640.9,
+      "foot": [
+       [
+        951,
+        826,
+        420,
+        0.0
+       ]
+      ],
+      "body": "ribbed24"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s13.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.92 -> 0.98 | own outline 0.98 | scaled 0.962 to the size of the SKU",
+     "neighbours": [
+      {
+       "slot": "bedding",
+       "product": "bedding-cj-washed-linen-natural-set-natural-linen-1-8m",
+       "z": 52,
+       "layer": "fb158/layers/MB1/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m--with-fb158.png",
+       "replaces": {
+        "layer": "layers/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png",
+        "shadow": "shadows/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png"
+       },
+       "shadow": "fb158/shadows/MB1/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m--with-fb158.png",
+       "what": "the piece whole and clean where the old product had left a hole or a piece of itself",
+       "bbox_px": [
+        336,
+        673,
+        1726,
+        1485
+       ],
+       "qa": "waits on QA"
+      },
+      {
+       "slot": "pillowcases",
+       "product": "pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs",
+       "z": 50,
+       "layer": "fb158/layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs--with-fb158.png",
+       "replaces": {
+        "layer": "layers/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs.png",
+        "shadow": "shadows/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs.png"
+       },
+       "shadow": "fb158/shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs--with-fb158.png",
+       "what": "the piece whole and clean where the old product had left a hole or a piece of itself",
+       "bbox_px": [
+        1081,
+        647,
+        1720,
+        861
+       ],
+       "qa": "waits on QA"
+      },
+      {
+       "slot": "_plate",
+       "layer": "fb158/plate/MB1/plate-clean.png",
+       "replaces": {
+        "plate": "plate-fb16.png"
+       },
+       "what": "the plate, clean where only the plate shows under the changed pieces",
+       "qa": "waits on QA"
+      }
+     ]
+    }
+   }
+  },
+  "shelf-vase-left": {
+   "slot": "shelf-vase-left",
+   "z": 18,
+   "shadow_z": 17,
+   "default": "vase-cj-charcoal-carved-style-b",
+   "order": [
+    "vase-cj-charcoal-carved-style-b",
+    "shelf-vase-cj-matte-black-tall-34"
+   ],
+   "sets": {
+    "vase-cj-charcoal-carved-style-b": {
+     "default": true,
+     "layer": "layers/shelf-vase-left/vase-cj-charcoal-carved-style-b-fb15.png",
+     "shadow": "shadows/shelf-vase-left/vase-cj-charcoal-carved-style-b-fb15.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "shelf-vase-cj-matte-black-tall-34": {
+     "products": [
+      {
+       "card_id": "shelf-vase-cj-matte-black-tall-34",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/shelf-vase-cj-matte-black-tall-34.json",
+       "sku": "CJJT381125905EV",
+       "option": null,
+       "role": "shelf-vase-left"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/MB1/shelf-vase-left/shelf-vase-cj-matte-black-tall-34.png",
+     "shadow": "fb158/shadows/MB1/shelf-vase-left/shelf-vase-cj-matte-black-tall-34.png",
+     "alpha_px": 8598,
+     "alpha_255_px": 7894,
+     "shadow_px": 11927,
+     "bbox_px": [
+      1102,
+      334,
+      1178,
+      473
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.578,
+       "rough": 0.423,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 84,
+     "option_in_wheel": 2,
+     "card_correction": {
+      "height": 30,
+      "source": "supplier photo"
+     },
+     "size_drawn_cm": {
+      "width": 17,
+      "depth": 17,
+      "height": 34
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 640.9,
+      "foot": [
+       [
+        1137,
+        472,
+        515,
+        0.0
+       ]
+      ],
+      "body": "tall30b"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s15.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.89 -> 0.97 | own outline not told apart (0.94): outline of the body | scaled 0.893 to the size of the SKU",
+     "neighbours": [
+      {
+       "slot": "bedding",
+       "product": "bedding-cj-washed-linen-natural-set-natural-linen-1-8m",
+       "z": 52,
+       "layer": "fb158/layers/MB1/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m--with-fb158.png",
+       "replaces": {
+        "layer": "layers/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png",
+        "shadow": "shadows/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png"
+       },
+       "shadow": "fb158/shadows/MB1/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m--with-fb158.png",
+       "what": "the piece whole and clean where the old product had left a hole or a piece of itself",
+       "bbox_px": [
+        336,
+        673,
+        1726,
+        1485
+       ],
+       "qa": "waits on QA"
+      },
+      {
+       "slot": "pillowcases",
+       "product": "pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs",
+       "z": 50,
+       "layer": "fb158/layers/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs--with-fb158.png",
+       "replaces": {
+        "layer": "layers/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs.png",
+        "shadow": "shadows/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs.png"
+       },
+       "shadow": "fb158/shadows/MB1/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs--with-fb158.png",
+       "what": "the piece whole and clean where the old product had left a hole or a piece of itself",
+       "bbox_px": [
+        1081,
+        647,
+        1720,
+        861
+       ],
+       "qa": "waits on QA"
+      },
+      {
+       "slot": "_plate",
+       "layer": "fb158/plate/MB1/plate-clean.png",
+       "replaces": {
+        "plate": "plate-fb16.png"
+       },
+       "what": "the plate, clean where only the plate shows under the changed pieces",
+       "qa": "waits on QA"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers",
+ "replacements": [
+  {
+   "id": "w1_throw1",
+   "slot": "throw",
+   "product": "sofa-cover-cj-cotton-muslin-fringe-pecan-150x200",
+   "z": 58,
+   "action": "replace",
+   "layer": "fb158/layers/MB1/throw/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200--w1_throw1.png",
+   "shadow": "fb158/shadows/MB1/throw/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200--w1_throw1.png",
+   "replaces": {
+    "layer": "layers/throw/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200.png",
+    "shadow": "shadows/throw/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200.png"
+   },
+   "what": "a new drawing of the throw: the far end is whole",
+   "bbox_px": [
+    504,
+    832,
+    1495,
+    1130
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.824,
+     "rough": 0.304,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "qa": "waits on QA",
+   "made": "scripts/render/fb158_masters.py",
+   "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-e3.json"
+  },
+  {
+   "id": "w1_throw2",
+   "slot": "throw",
+   "product": "sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200",
+   "z": 58,
+   "action": "replace",
+   "layer": "fb158/layers/MB1/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200--w1_throw2.png",
+   "shadow": "fb158/shadows/MB1/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200--w1_throw2.png",
+   "replaces": {
+    "layer": "layers/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200--fix18c.png",
+    "shadow": "shadows/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200--fix18c.png"
+   },
+   "what": "a new drawing of the throw: the far end is whole (the same drawing in the colour of this option, code)",
+   "bbox_px": [
+    504,
+    832,
+    1495,
+    1130
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.824,
+     "rough": 0.304,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "qa": "waits on QA",
+   "made": "scripts/render/fb158_masters.py",
+   "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-e3.json"
+  },
+  {
+   "id": "w1_throw3",
+   "slot": "throw",
+   "product": "sofa-cover-cj-cotton-muslin-fringe-clay-150x200",
+   "z": 58,
+   "action": "replace",
+   "layer": "fb158/layers/MB1/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200--w1_throw3.png",
+   "shadow": "fb158/shadows/MB1/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200--w1_throw3.png",
+   "replaces": {
+    "layer": "layers/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200--fix18c.png",
+    "shadow": "shadows/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200--fix18c.png"
+   },
+   "what": "a new drawing of the throw: the far end is whole (the same drawing in the colour of this option, code)",
+   "bbox_px": [
+    504,
+    832,
+    1495,
+    1130
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.824,
+     "rough": 0.304,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "qa": "waits on QA",
+   "made": "scripts/render/fb158_masters.py",
+   "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-e3.json"
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "id": "japandi-master-mb1-wheels-fb158",
+ "frame": "MB1",
+ "frames": [
+  "MB1"
+ ],
+ "room_file": "master-mb1.japandi",
+ "room": "master-mb1",
+ "style": "japandi",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/fb148-2026-12-25/japandi-master",
+ "of": "assets/renders/fb148-2026-12-25/japandi-master/manifest-wheels-fb148-MB1.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "nightstand-vase": {
+   "slot": "nightstand-vase",
+   "z": 60,
+   "shadow_z": 59,
+   "default": "nightstand-vase-cj-wabi-stoneware-flared-23",
+   "order": [
+    "nightstand-vase-cj-wabi-stoneware-flared-23",
+    "sill-vase-cj-matte-black-bottle-22"
+   ],
+   "sets": {
+    "nightstand-vase-cj-wabi-stoneware-flared-23": {
+     "default": true,
+     "layer": "layers/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
+     "shadow": "shadows/MB1/nightstand-vase/nightstand-vase-cj-wabi-stoneware-flared-23--v2.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "sill-vase-cj-matte-black-bottle-22": {
+     "products": [
+      {
+       "card_id": "sill-vase-cj-matte-black-bottle-22",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/sill-vase-cj-matte-black-bottle-22.json",
+       "sku": "CJJJJTJT21188-Black-L",
+       "option": null,
+       "role": "nightstand-vase"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/MB1/nightstand-vase/sill-vase-cj-matte-black-bottle-22.png",
+     "shadow": "fb158/shadows/MB1/nightstand-vase/sill-vase-cj-matte-black-bottle-22.png",
+     "alpha_px": 5213,
+     "alpha_255_px": 4584,
+     "shadow_px": 7979,
+     "bbox_px": [
+      935,
+      717,
+      985,
+      844
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.598,
+       "rough": 0.462,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 109,
+     "option_in_wheel": 3,
+     "size_drawn_cm": {
+      "width": 8.5,
+      "depth": 8.5,
+      "height": 22
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 646.0,
+      "foot": [
+       [
+        960,
+        842,
+        568,
+        0.0
+       ]
+      ],
+      "body": "bottle22b"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s19.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.90 -> 0.93 | own outline 0.95 | scaled 1.044 to the size of the SKU"
+    }
+   }
+  }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
+}

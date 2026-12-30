@@ -1,0 +1,108 @@
+{
+ "id": "mediterranean-bath-b1-wheels-fb158",
+ "frame": "B1",
+ "frames": [
+  "B1"
+ ],
+ "room_file": "bath-b1.mediterranean",
+ "room": "bath-b1",
+ "style": "mediterranean",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/fb148-2026-12-25/mediterranean-bath",
+ "of": "assets/renders/fb148-2026-12-25/mediterranean-bath/manifest-wheels-fb148-B1.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "toilet-brush": {
+   "slot": "toilet-brush",
+   "z": 110,
+   "shadow_z": 109,
+   "default": "toilet-brush-cj-fluted-ceramic-holder-black-handle",
+   "order": [
+    "toilet-brush-cj-fluted-ceramic-holder-black-handle",
+    "toilet-brush-cj-black-steel-cylinder-40"
+   ],
+   "sets": {
+    "toilet-brush-cj-fluted-ceramic-holder-black-handle": {
+     "default": true,
+     "layer": "layers/B1/toilet-brush/toilet-brush-cj-fluted-ceramic-holder-black-handle.png",
+     "shadow": "shadows/B1/toilet-brush/toilet-brush-cj-fluted-ceramic-holder-black-handle.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "toilet-brush-cj-black-steel-cylinder-40": {
+     "products": [
+      {
+       "card_id": "toilet-brush-cj-black-steel-cylinder-40",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/toilet-brush-cj-black-steel-cylinder-40.json",
+       "sku": "CJYS173905602BY",
+       "option": null,
+       "role": "toilet-brush"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/B1/toilet-brush/toilet-brush-cj-black-steel-cylinder-40.png",
+     "shadow": "fb158/shadows/B1/toilet-brush/toilet-brush-cj-black-steel-cylinder-40.png",
+     "alpha_px": 17244,
+     "alpha_255_px": 15775,
+     "shadow_px": 23174,
+     "bbox_px": [
+      1245,
+      1178,
+      1324,
+      1486
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.663,
+       "rough": 0.281,
+       "ok": true
+      },
+      "contact": {
+       "dark": 0.298,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 120,
+     "option_in_wheel": 3,
+     "size_drawn_cm": {
+      "width": 10,
+      "depth": 10,
+      "height": 40
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 727.6,
+      "foot": [
+       [
+        1284,
+        1474,
+        740,
+        0.0
+       ]
+      ],
+      "body": "toiletbrush"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s20.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.89 -> 0.91 | own outline 0.94"
+    }
+   }
+  }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
+}

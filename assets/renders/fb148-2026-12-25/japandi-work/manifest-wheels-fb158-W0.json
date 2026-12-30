@@ -44,25 +44,25 @@
      ],
      "default": false,
      "studio": null,
-     "layer": "fb158/layers/W0/bookends/bookends-cj-walnut-stripe-block-pair-15.png",
-     "shadow": "fb158/shadows/W0/bookends/bookends-cj-walnut-stripe-block-pair-15.png",
-     "alpha_px": 11822,
-     "alpha_255_px": 10331,
-     "shadow_px": 14789,
+     "layer": "fb158/layers/W0/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+     "shadow": "fb158/shadows/W0/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+     "alpha_px": 10350,
+     "alpha_255_px": 8994,
+     "shadow_px": 13838,
      "bbox_px": [
-      1376,
-      307,
-      1489,
+      1379,
+      308,
+      1485,
       418
      ],
      "edge_gates": {
       "jag": {
-       "soft": 0.865,
-       "rough": 0.332,
+       "soft": 0.877,
+       "rough": 0.337,
        "ok": true
       },
       "contact": {
-       "dark": 0.002,
+       "dark": 0.003,
        "ok": false
       },
       "shadow": {
@@ -102,13 +102,202 @@
       "body": "bookend_n"
      },
      "made": "scripts/render/fb158_opt.py",
-     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-r1.json",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-b2.json",
      "rnd2": {
       "changed_outside": 0
      },
-     "qa": "waits on QA"
+     "qa": "waits on QA",
+     "fit": null
+    }
+   }
+  },
+  "desk-dish": {
+   "slot": "desk-dish",
+   "z": 90,
+   "shadow_z": 89,
+   "default": "desk-dish-aliexpress-retro-raw-rim-dish-8-5",
+   "order": [
+    "desk-dish-aliexpress-retro-raw-rim-dish-8-5",
+    "trinket-dish-cj-reactive-glaze-oval-dish-9"
+   ],
+   "sets": {
+    "desk-dish-aliexpress-retro-raw-rim-dish-8-5": {
+     "default": true,
+     "layer": "layers/W0/desk-dish/desk-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+     "shadow": "shadows/W0/desk-dish/desk-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "trinket-dish-cj-reactive-glaze-oval-dish-9": {
+     "products": [
+      {
+       "card_id": "trinket-dish-cj-reactive-glaze-oval-dish-9",
+       "card": "data/products/master/trinket-dish/trinket-dish-cj-reactive-glaze-oval-dish-9.json",
+       "sku": "CJCF172881704DW",
+       "option": null,
+       "role": "desk-dish"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/W0/desk-dish/trinket-dish-cj-reactive-glaze-oval-dish-9--v2.png",
+     "shadow": "fb158/shadows/W0/desk-dish/trinket-dish-cj-reactive-glaze-oval-dish-9.png",
+     "alpha_px": 1620,
+     "alpha_255_px": 1290,
+     "shadow_px": 3120,
+     "bbox_px": [
+      1574,
+      866,
+      1647,
+      897
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.579,
+       "rough": 0.777,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 133,
+     "option_in_wheel": 2,
+     "size_drawn_cm": {
+      "width": 9.5,
+      "depth": 8.4,
+      "height": 3
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 712.3,
+      "foot": [
+       [
+        1610,
+        893,
+        765,
+        0.0
+       ]
+      ],
+      "body": "dish_black"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s21.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.83 -> 0.94 | own outline 0.91",
+     "neighbours": [
+      {
+       "slot": "chair-throw",
+       "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+       "z": 100,
+       "layer": "fb158/layers/W0/chair-throw/throw-cj-cotton-gauze-fringe-200x230-linen--with-fb158.png",
+       "replaces": {
+        "layer": "layers/W0/chair-throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
+        "shadow": "shadows/W0/chair-throw/throw-cj-cotton-gauze-fringe-200x230-linen.png"
+       },
+       "shadow": "fb158/shadows/W0/chair-throw/throw-cj-cotton-gauze-fringe-200x230-linen--with-fb158.png",
+       "what": "the piece whole and clean where the old product had left a hole or a piece of itself",
+       "bbox_px": [
+        1106,
+        881,
+        1570,
+        1466
+       ],
+       "qa": "waits on QA"
+      }
+     ]
+    }
+   }
+  },
+  "desk-tray": {
+   "slot": "desk-tray",
+   "z": 70,
+   "shadow_z": 69,
+   "default": "desk-tray-cj-black-walnut-tray-25x16",
+   "order": [
+    "desk-tray-cj-black-walnut-tray-25x16",
+    "desk-tray-cj-walnut-oval-27x18"
+   ],
+   "sets": {
+    "desk-tray-cj-black-walnut-tray-25x16": {
+     "default": true,
+     "layer": "layers/W0/desk-tray/desk-tray-cj-black-walnut-tray-25x16.png",
+     "shadow": "shadows/W0/desk-tray/desk-tray-cj-black-walnut-tray-25x16.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "desk-tray-cj-walnut-oval-27x18": {
+     "products": [
+      {
+       "card_id": "desk-tray-cj-walnut-oval-27x18",
+       "card": "data/products/work/desk-tray/desk-tray-cj-walnut-oval-27x18.json",
+       "sku": "CJYD375218902BY",
+       "option": null,
+       "role": "desk-tray"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/W0/desk-tray/desk-tray-cj-walnut-oval-27x18.png",
+     "shadow": "fb158/shadows/W0/desk-tray/desk-tray-cj-walnut-oval-27x18.png",
+     "alpha_px": 6316,
+     "alpha_255_px": 5435,
+     "shadow_px": 10064,
+     "bbox_px": [
+      972,
+      871,
+      1184,
+      904
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.624,
+       "rough": 0.327,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 145,
+     "option_in_wheel": 3,
+     "size_drawn_cm": {
+      "width": 27.0,
+      "depth": 18.0,
+      "height": null
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 712.3,
+      "foot": [
+       [
+        1078,
+        897,
+        775,
+        0.0
+       ]
+      ],
+      "body": "pebbletray"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s23.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.73 -> 0.88 | own outline 0.86"
     }
    }
   }
- }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
 }

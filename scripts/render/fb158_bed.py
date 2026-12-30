@@ -30,6 +30,14 @@ BED = {      # outlines by eye on the return at 1000 px wide: all = sheet, pillo
     'C11': dict(all=[(128, 130), (135, 112), (180, 100), (300, 75), (400, 63), (500, 61), (520, 62), (580, 47), (650, 41), (720, 42), (780, 47), (815, 60), (826, 72), (900, 77), (965, 85), (915, 97), (885, 110), (865, 135), (862, 200), (863, 280), (870, 340), (878, 400), (877, 495), (862, 492), (840, 475), (825, 455), (818, 430), (740, 405), (690, 385), (650, 368), (600, 350), (550, 330), (500, 320), (440, 310), (430, 313), (420, 313), (308, 298), (306, 290), (312, 270), (320, 255), (250, 240), (130, 205)],
                 cover=[(520, 62), (580, 47), (650, 41), (720, 42), (780, 47), (815, 60), (826, 72), (900, 77), (965, 85), (915, 97), (885, 110), (865, 135), (862, 200), (870, 340), (878, 400), (877, 495), (862, 492), (840, 475), (818, 430), (740, 405), (650, 368), (550, 330), (440, 310), (430, 313), (308, 298), (306, 290), (320, 255), (338, 200), (350, 165), (370, 135), (410, 110), (470, 80)]),
 }
+# on the canvas: off = what stands in front of the cloth (posts, boards) or lies outside every bedspread of the room; grow = cloth that goes on behind them up to their edge
+MED = [(1235.5, 1040), (1237, 1032), (1243, 1024), (1255, 1021), (1270, 1019.5), (1280, 1024), (1284, 1026.5), (1300, 1009), (1316, 996.5), (1330, 990.5), (1360, 981), (1500, 930), (1500, 1500), (1234.5, 1500), (1234.5, 1200)]
+BOHO = [(1226.5, 1020), (1228, 1012), (1236, 1004), (1250, 999), (1262, 999), (1276, 1003), (1282, 1010), (1284, 1015), (1288, 1012.5), (1320, 998), (1350, 985.5), (1400, 967.5), (1440, 955), (1500, 930), (1500, 1500), (1229, 1500), (1227, 1200)]
+BED['C07'].update(off=[MED], grow=[[(1240, 1015), (1290, 1000), (1318, 994), (1320, 997), (1300, 1011), (1284, 1028), (1272, 1020), (1243, 1025)]])
+BED['C09'].update(off=[BOHO], grow=[[(1270, 999), (1395, 968), (1400, 970), (1330, 1001), (1288, 1017), (1283, 1012)]])
+BED['C05'].update(off=[[(1400, 900), (1400, 983), (1470, 1002), (1515, 1015), (1548, 1036), (1570, 1062), (1582, 1100), (1590, 1200), (1700, 1200), (1700, 900)]])
+NORD = [(308 + 1.076 * x, 868 + 1.076 * y) for x, y in [(861, 520), (861, 150), (863, 136), (868, 121), (878, 109), (892, 102), (908, 97.5), (1000, 84), (1000, 520)]]
+BED['C11'].update(off=[NORD])
 CAST = {'warm-modern': (.4, 2.), 'boho': (.8, 2.5), 'mediterranean': (.5, 2.), 'modern-country': (.3, 1.5), 'nordic': (.1, .8), 'japandi': (.2, 1.5)}      # the colour of the light on white cloth in the room against the photo of the SKU
 
 
@@ -64,12 +72,12 @@ def cut(n):
     big = cv2.imread(f'{SC}/edit/{job}/{e}-big.png')
     k = big.shape[1] / 1000
     pc = f'{SC}/edit/{job}/masks.npz'
-    if os.path.exists(pc) and json.loads(str(np.load(pc)['key'])) == json.loads(json.dumps(b)):
+    if os.path.exists(pc) and json.loads(str(np.load(pc)['key'])) == json.loads(json.dumps({k: v for k, v in b.items() if k not in ('off', 'grow', 'hide1000')})):
         A, C = np.load(pc)['A'], np.load(pc)['C']
     else:
         A = settle(big, b['all'], b.get('band', 14), k)
         C = settle(big, b['cover'], b.get('cband', 24), k) & A
-        np.savez_compressed(pc, A=A, C=C, key=json.dumps(b))
+        np.savez_compressed(pc, A=A, C=C, key=json.dumps({k: v for k, v in b.items() if k not in ('off', 'grow', 'hide1000')}))
     lab = cv2.cvtColor(big.astype(np.float32) / 255, cv2.COLOR_BGR2LAB)
     c = C > 0
     if 'fold' in b:      # the reverse came out white: the same cloth on both sides
@@ -107,6 +115,18 @@ def cut(n):
     if b.get('hide1000'):          # the overhang that no bedspread of the room covers is tucked in behind the rail
         r_ = (x1 - x0) / 1000
         a *= 1 - cv2.GaussianBlur(np.float32(cv2.fillPoly(np.zeros((H, WD), np.uint8), [np.int32([(x0 + x * r_, y0 + y * r_) for x, y in p_]) for p_ in b['hide1000']], 1)), (0, 0), .7)
+    pol = lambda P_, z=0.: cv2.GaussianBlur(cv2.resize(cv2.fillPoly(np.zeros((H * 4, WD * 4), np.uint8), [np.int32((np.float32(p) + .5) * 4) for p in P_], 255), (WD, H), interpolation=cv2.INTER_AREA), (0, 0), .5).astype(np.float32) / 255  # noqa: E731
+    if b.get('grow'):
+        from fb158_near import fill
+        g = pol(b['grow'])
+        ys, xs = np.nonzero(cv2.dilate((g > 0).astype(np.uint8), np.ones((61, 61), np.uint8)))
+        z = (slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1))
+        kn = (cv2.erode((a > .98).astype(np.uint8), np.ones((5, 5), np.uint8))[z] > 0).astype(np.float32)
+        f_ = fill(o[z], kn)
+        o[z] = np.where((a[z] < .98)[..., None] & (g[z] > 0)[..., None], f_, o[z])
+        a = np.maximum(a, g)
+    if b.get('off'):
+        a = a * (1 - pol(b['off']))
     layer = np.dstack([o, a * 255])
     layer[layer[..., 3] < 3] = 0
     from fb158_near import softshadow

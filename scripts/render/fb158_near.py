@@ -6,7 +6,7 @@ from fb158_lib import *  # noqa: F401,F403
 NEAR = {
     'living-room.boho': [dict(pare='bowl', px=2, what='the pale fringe of the old background off the bowl'), dict(erase='candle-holders', area=[[1560, 1238], [1588, 1228], [1599, 1205], [1660, 1180], [1660, 1290], [1500, 1290], [1500, 1244], [1540, 1244]], what='the white patch beside the candlestick, which its layer carried'),
                          dict(tile=('c1', 'boho-table'), skip=('tray', 'bowl'), area=[[1505, 1180], [1880, 1190], [1885, 1240], [1870, 1296], [1505, 1280]], onto='fixed-furniture'),
-                         dict(tile=('c2', 'boho-tray'), skip=('bowl',), made='tray')],
+                         dict(tile=('c2', 'boho-tray'), skip=('bowl',), made='tray', P=[(1635.0, 1246.9), (1636.1, 1242.0), (1642.5, 1237.5), (1655.6, 1233.0), (1676.2, 1229.2), (1725.0, 1226.2), (1785.0, 1229.2), (1815.0, 1233.7), (1827.0, 1239.7), (1831.1, 1246.9), (1828.5, 1253.2), (1815.0, 1261.1), (1788.7, 1269.7), (1773.7, 1272.0), (1725.0, 1270.5), (1683.7, 1265.6), (1653.7, 1259.2), (1638.7, 1252.5)])],
     'living-room.modern-country': [dict(tile=('c1', 'mc-table'), skip=('tray', 'bowl'), area=[[1166, 1165], [1430, 1165], [1430, 1294], [1166, 1294]], onto='fixed-furniture'),
                                    dict(tile=('c1', 'mc-tray'), skip=('bowl',), made='tray', scale=(1.15, 1305, 1249), solid=('scallop23', [(1305, 1252, 657, 0)]))],
     'living-room.japandi': [dict(file='curtains', layer='fb154/layers/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502-whole--fix17.png', shadow='fb154/shadows/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502-whole--fix17.png', what='the whole curtain of fb154 (waits on QA there)'),
@@ -17,26 +17,29 @@ NEAR = {
                                  glow=[(1195.5, 1178, 5.5, 9), (1268, 1190.5, 5.5, 8.5)]),
                             dict(tile=('c1', 'ja-table'), skip=('tray', 'candle-holders'), area=[[1100, 1140], [1390, 1140], [1390, 1300], [1100, 1300]], onto='fixed-furniture'),
                             dict(tile=('c2', 'ja-bowl'), skip=('bowl',), area=[[770, 1150], [990, 1150], [990, 1285], [770, 1285]], onto='fixed-furniture'),
-                            dict(tile=('c6', 'ja-tray'), skip=('candle-holders',), made='tray', grow=31)],
+                            dict(tile=('c6', 'ja-tray'), skip=('candle-holders',), made='tray', P=[(1146.8, 1262), (1148, 1258.5), (1172, 1251.5), (1178, 1250.5), (1316, 1254), (1322, 1255.5), (1324.5, 1260), (1324, 1264.5), (1307, 1275.5), (1302, 1277), (1298, 1276.8), (1153, 1271), (1148, 1269.5)])],
     'living-room.mediterranean': [dict(tile=('c2', 'med-table'), skip=('tray', 'candle-holders', 'bowl'), area=[[1520, 1200], [1810, 1225], [1815, 1376], [1520, 1352]], onto='fixed-furniture'),
                                   dict(tile=('c6', 'med-tray2'), skip=('candle-holders', 'bowl'), made='tray', scale=(.75, 1588, 1309), P=[(1480 + .3125 * x, 1180 + .3125 * (y - 727)) for x, y in [(203, 1130), (213, 1115), (235, 1098), (280, 1085), (345, 1081), (450, 1084), (900, 1112), (940, 1124), (962, 1145), (966, 1165), (962, 1190), (940, 1212), (895, 1228), (830, 1234), (760, 1234), (270, 1192), (225, 1172), (206, 1150)]])],
-    'dining-d2.modern-country': [dict(tile=('c3', 'mcd2-board'), skip=('cutting-boards',), area=[[562, 568], [790, 568], [790, 772], [562, 772]]),
-                                 dict(tile=('c3', 'mcd2-counter'), skip=('counter-vessel', 'paper-towel-holder'), area=[[1330, 580], [1575, 580], [1575, 776], [1330, 776]]),
-                                 dict(tile=('c3', 'mcd2-shelf'), skip=('open-shelf-ceramics',), area=[[416, 345], [530, 345], [530, 461], [416, 461]])],
-    'dining.modern-country': [dict(tile=('c3', 'mcd1-table'), skip=('bowl',), area=[[930, 785], [1175, 785], [1175, 905], [960, 905]]),
-                              dict(tile=('c3', 'mcd1-table'), skip=('centerpiece-vase',), area=[[795, 548], [970, 548], [970, 938], [790, 938]]),
-                              dict(tile=('c3', 'mcd1-table'), skip=('candle-holders',), area=[[595, 690], [812, 690], [812, 956], [595, 956]])],
+    'dining-d2.modern-country': [dict(tile=('c3', 'mcd2-board'), skip=('cutting-boards',), auto=9, area=[[562, 568], [790, 568], [790, 772], [562, 772]]),
+                                 dict(tile=('c3', 'mcd2-counter'), skip=('counter-vessel', 'paper-towel-holder'), auto=9, area=[[1330, 580], [1575, 580], [1575, 776], [1330, 776]]),
+                                 dict(tile=('c3', 'mcd2-shelf'), skip=('open-shelf-ceramics',), auto=9, area=[[416, 345], [530, 345], [530, 461], [416, 461]])],
+    'dining.modern-country': [dict(tile=('c3', 'mcd1-table'), skip=('bowl',), auto=9, area=[[930, 785], [1175, 785], [1175, 905], [960, 905]]),
+                              dict(tile=('c3', 'mcd1-table'), skip=('centerpiece-vase',), auto=9, area=[[795, 548], [970, 548], [970, 938], [790, 938]]),
+                              dict(tile=('c3', 'mcd1-table'), skip=('candle-holders',), auto=9, area=[[595, 690], [812, 690], [812, 956], [595, 956]])],
     'master.warm-modern': [dict(tile=('c4', 'wm0-pillow'), skip=('cushions',), auto=9, area=[[1235, 762], [1602, 762], [1602, 928], [1235, 928]])],
     'master-mb1.warm-modern': [dict(tile=('c4', 'wm1-pillow'), skip=('cushions',), auto=7, area=[[1300, 690], [1580, 690], [1580, 868], [1300, 850]])],
     'dining-d2.nordic': [dict(tile=('c4', 'nd2-shelf'), skip=('open-shelf-ceramics',), auto=5, area=[[376, 346], [515, 346], [545, 457], [376, 457]]),
-                         dict(tile=('c4', 'nd2-sink'), skip=('sink-set',), area=[[478, 650], [560, 650], [560, 760], [478, 760]])],
-    'dining.nordic': [dict(tile=('c5', 'nd1-table'), skip=('centerpiece-vase',), area=[[770, 460], [1060, 460], [1060, 898], [770, 898]])],
+                         dict(tile=('c4', 'nd2-sink'), skip=('sink-set',), auto=9, area=[[478, 650], [560, 650], [560, 760], [478, 760]])],
+    'dining.nordic': [dict(tile=('c5', 'nd1-table'), skip=('centerpiece-vase',), auto=9, area=[[770, 460], [1060, 460], [1060, 898], [770, 898]])],
+    'dining-d2.japandi': [dict(tile=('k1', 'jd2-wall'), skip=('bowl', 'bowl-pears'), auto=9, area=[[1370, 665], [1440, 665], [1450, 720], [1370, 720]])],
+    'dining.japandi': [dict(tile=('k1', 'jd1-wall'), skip=('bowl', 'bowl-pears'), auto=9, area=[[2410, 670], [2510, 670], [2510, 725], [2410, 725]]),
+                       dict(tile=('k1', 'jd1-runner'), skip=('candle-holders',), auto=9, area=[[540, 880], [800, 860], [800, 925], [540, 955]])],
     'bath-b1.warm-modern': [dict(tile=('c5', 'wb1-brush'), skip=('toilet-brush',), area=[[1205, 1112], [1330, 1112], [1330, 1308], [1200, 1308]])],
     'boy.warm-modern': [dict(tile=('c5', 'boy-basket'), skip=('toy-basket',), area=[[690, 1185], [1060, 1185], [1060, 1525], [690, 1525]])],
     'girl.warm-modern': [dict(tile=('c5', 'girl-basket'), skip=('toy-basket',), area=[[670, 1015], [1080, 1015], [1080, 1525], [670, 1525]])],
 }
 _n, _w = {}, {}
-BACKDROP = ('dining-d2.modern-country', 'dining.modern-country', 'dining-d2.nordic', 'dining.nordic')      # the repaired surface travels in the layer of the option: plate and defaults stay as they are
+BACKDROP = ('dining-d2.modern-country', 'dining.modern-country', 'dining-d2.nordic', 'dining.nordic', 'dining-d2.japandi', 'dining.japandi')      # the repaired surface travels in the layer of the option: plate and defaults stay as they are
 
 
 def tilepic(job, k):

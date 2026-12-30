@@ -1,0 +1,108 @@
+{
+ "id": "modern-country-entry-h0-wheels-fb158",
+ "frame": "H0",
+ "frames": [
+  "H0"
+ ],
+ "room_file": "entry-h0.modern-country",
+ "room": "entry-h0",
+ "style": "modern-country",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/fb148-2026-12-25/modern-country-hall",
+ "of": "assets/renders/fb148-2026-12-25/modern-country-hall/manifest-wheels-fb148-H0.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "console-vessel": {
+   "slot": "console-vessel",
+   "z": 60,
+   "shadow_z": 59,
+   "default": "sill-vase-cj-cream-fluted-column-25",
+   "order": [
+    "sill-vase-cj-cream-fluted-column-25",
+    "console-vessel-cj-white-milk-jug-28"
+   ],
+   "sets": {
+    "sill-vase-cj-cream-fluted-column-25": {
+     "default": true,
+     "layer": "layers/H0/console-vessel/sill-vase-cj-cream-fluted-column-25.png",
+     "shadow": "shadows/H0/console-vessel/sill-vase-cj-cream-fluted-column-25.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "console-vessel-cj-white-milk-jug-28": {
+     "products": [
+      {
+       "card_id": "console-vessel-cj-white-milk-jug-28",
+       "card": "data/products/entrance/console-vessel/console-vessel-cj-white-milk-jug-28.json",
+       "sku": "CJYD276395101AZ",
+       "option": null,
+       "role": "console-vessel"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/H0/console-vessel/console-vessel-cj-white-milk-jug-28.png",
+     "shadow": "fb158/shadows/H0/console-vessel/console-vessel-cj-white-milk-jug-28.png",
+     "alpha_px": 23386,
+     "alpha_255_px": 21663,
+     "shadow_px": 30125,
+     "bbox_px": [
+      2025,
+      806,
+      2181,
+      1016
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.601,
+       "rough": 0.446,
+       "ok": true
+      },
+      "contact": {
+       "dark": 0.282,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 123,
+     "option_in_wheel": 3,
+     "size_drawn_cm": {
+      "width": 15,
+      "depth": 15,
+      "height": 28
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 722.5,
+      "foot": [
+       [
+        2092,
+        1012,
+        765,
+        0.0
+       ]
+      ],
+      "body": "milkjug"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s20.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.83 -> 0.88 | own outline 0.88 | scaled 0.967 to the size of the SKU"
+    }
+   }
+  }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
+}

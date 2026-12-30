@@ -44,25 +44,25 @@
      ],
      "default": false,
      "studio": null,
-     "layer": "fb158/layers/K-boy/bookends/bookends-cj-walnut-stripe-block-pair-15.png",
-     "shadow": "fb158/shadows/K-boy/bookends/bookends-cj-walnut-stripe-block-pair-15.png",
-     "alpha_px": 27288,
-     "alpha_255_px": 25281,
-     "shadow_px": 20597,
+     "layer": "fb158/layers/K-boy/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+     "shadow": "fb158/shadows/K-boy/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+     "alpha_px": 27108,
+     "alpha_255_px": 24776,
+     "shadow_px": 17816,
      "bbox_px": [
-      2015,
-      721,
-      2192,
-      898
+      2020,
+      722,
+      2188,
+      901
      ],
      "edge_gates": {
       "jag": {
-       "soft": 0.739,
-       "rough": 0.544,
+       "soft": 0.966,
+       "rough": 0.612,
        "ok": true
       },
       "contact": {
-       "dark": 0.2,
+       "dark": 0.117,
        "ok": true
       },
       "shadow": {
@@ -103,90 +103,229 @@
      },
      "not_sold": "the books",
      "made": "scripts/render/fb158_opt.py",
-     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-r1.json",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-b1.json",
      "rnd2": {
       "changed_outside": 0
      },
-     "qa": "waits on QA"
+     "qa": "waits on QA",
+     "fit": null
+    }
+   }
+  },
+  "toy-basket": {
+   "slot": "toy-basket",
+   "z": 60,
+   "shadow_z": 59,
+   "default": "basket-cj-jute-rope-cylinder-large",
+   "order": [
+    "basket-cj-jute-rope-cylinder-large",
+    "toy-basket-cj-jute-cloth-box-38x27"
+   ],
+   "sets": {
+    "basket-cj-jute-rope-cylinder-large": {
+     "default": true,
+     "layer": "layers/toy-basket/basket-cj-jute-rope-cylinder-large.png",
+     "shadow": "shadows/toy-basket/basket-cj-jute-rope-cylinder-large.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "toy-basket-cj-jute-cloth-box-38x27": {
+     "products": [
+      {
+       "card_id": "toy-basket-cj-jute-cloth-box-38x27",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/toy-basket-cj-jute-cloth-box-38x27.json",
+       "sku": "CJCC115082905EV",
+       "option": null,
+       "role": "toy-basket"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/K-boy/toy-basket/toy-basket-cj-jute-cloth-box-38x27.png",
+     "shadow": "fb158/shadows/K-boy/toy-basket/toy-basket-cj-jute-cloth-box-38x27.png",
+     "alpha_px": 89747,
+     "alpha_255_px": 87225,
+     "shadow_px": 99557,
+     "bbox_px": [
+      698,
+      1180,
+      1040,
+      1484
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.622,
+       "rough": 0.436,
+       "ok": true
+      },
+      "contact": {
+       "dark": 0.292,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 138,
+     "option_in_wheel": 2,
+     "size_drawn_cm": {
+      "width": 38,
+      "depth": 27,
+      "height": 28
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 673.2,
+      "foot": [
+       [
+        873,
+        1436,
+        765,
+        0.18
+       ]
+      ],
+      "body": "jutebox"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s22.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.89 -> 0.91 | own outline 0.92",
+     "neighbours": [
+      {
+       "slot": "bedspread",
+       "product": "bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown",
+       "z": 52,
+       "layer": "fb158/layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown--with-fb158.png",
+       "replaces": {
+        "layer": "layers/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown.png",
+        "shadow": "shadows/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown.png"
+       },
+       "shadow": "fb158/shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown--with-fb158.png",
+       "what": "the piece whole and clean where the old product had left a hole or a piece of itself",
+       "bbox_px": [
+        905,
+        923,
+        1402,
+        1258
+       ],
+       "qa": "waits on QA"
+      },
+      {
+       "slot": "bedding",
+       "product": "bedding-cj-stripe-cotton-single-set-light-brown-xs",
+       "z": 50,
+       "layer": "fb158/layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown-xs--with-fb158.png",
+       "replaces": {
+        "layer": "layers/bedding/bedding-cj-stripe-cotton-single-set-light-brown-xs-fb77-fb94.png",
+        "shadow": "shadows/bedding/bedding-cj-stripe-cotton-single-set-light-brown-xs.png"
+       },
+       "shadow": "fb158/shadows/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown-xs--with-fb158.png",
+       "what": "the piece whole and clean where the old product had left a hole or a piece of itself",
+       "bbox_px": [
+        472,
+        825,
+        1442,
+        1412
+       ],
+       "qa": "waits on QA"
+      }
+     ]
+    }
+   }
+  },
+  "pen-cup": {
+   "slot": "pen-cup",
+   "z": 46,
+   "shadow_z": 45,
+   "default": "desk-organizer-cj-walnut-beech-square-pen-cup-8x11-black-walnut",
+   "order": [
+    "desk-organizer-cj-walnut-beech-square-pen-cup-8x11-black-walnut",
+    "desk-organizer-cj-walnut-faceted-cup-8x10"
+   ],
+   "sets": {
+    "desk-organizer-cj-walnut-beech-square-pen-cup-8x11-black-walnut": {
+     "default": true,
+     "layer": "layers/pen-cup/desk-organizer-cj-walnut-beech-square-pen-cup-8x11-black-walnut.png",
+     "shadow": "shadows/pen-cup/desk-organizer-cj-walnut-beech-square-pen-cup-8x11-black-walnut.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "desk-organizer-cj-walnut-faceted-cup-8x10": {
+     "products": [
+      {
+       "card_id": "desk-organizer-cj-walnut-faceted-cup-8x10",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/desk-organizer-cj-walnut-faceted-cup-8x10.json",
+       "sku": "CJCC114686901AZ",
+       "option": null,
+       "role": "pen-cup"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/K-boy/pen-cup/desk-organizer-cj-walnut-faceted-cup-8x10.png",
+     "shadow": "fb158/shadows/K-boy/pen-cup/desk-organizer-cj-walnut-faceted-cup-8x10.png",
+     "alpha_px": 7700,
+     "alpha_255_px": 7070,
+     "shadow_px": 10557,
+     "bbox_px": [
+      2297,
+      800,
+      2389,
+      893
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.635,
+       "rough": 0.36,
+       "ok": true
+      },
+      "contact": {
+       "dark": 0.271,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 150,
+     "option_in_wheel": 3,
+     "size_drawn_cm": {
+      "width": 8,
+      "depth": 8,
+      "height": 10
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 673.2,
+      "foot": [
+       [
+        2342,
+        889,
+        775,
+        0.3
+       ]
+      ],
+      "body": "facetcup"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s24.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.89 -> 0.91 | own outline 0.96"
     }
    }
   }
  },
- "neighbours": [
-  {
-   "slot": "bedspread",
-   "product": "bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown",
-   "z": 52,
-   "layer": "fb158/layers/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown--clean.png",
-   "replaces": {
-    "layer": "layers/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown.png",
-    "shadow": "shadows/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown.png"
-   },
-   "shadow": "fb158/shadows/K-boy/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown--clean.png",
-   "what": "a whole clean surface where the old pieces had left holes and marks",
-   "bbox_px": [
-    905,
-    923,
-    1402,
-    1258
-   ],
-   "edge_gates": {
-    "jag": {
-     "soft": 0.768,
-     "rough": 0.424,
-     "ok": true
-    },
-    "shadow": {
-     "cut": 0,
-     "torn": 0,
-     "note": false,
-     "ok": true
-    },
-    "ok": true
-   },
-   "qa": "waits on QA"
-  },
-  {
-   "slot": "bedding",
-   "product": "bedding-cj-stripe-cotton-single-set-light-brown-xs",
-   "z": 50,
-   "layer": "fb158/layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown-xs--clean.png",
-   "replaces": {
-    "layer": "layers/bedding/bedding-cj-stripe-cotton-single-set-light-brown-xs-fb77-fb94.png",
-    "shadow": "shadows/bedding/bedding-cj-stripe-cotton-single-set-light-brown-xs.png"
-   },
-   "shadow": "fb158/shadows/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown-xs--clean.png",
-   "what": "a whole clean surface where the old pieces had left holes and marks",
-   "bbox_px": [
-    472,
-    825,
-    1442,
-    1412
-   ],
-   "edge_gates": {
-    "jag": {
-     "soft": 0.889,
-     "rough": 0.544,
-     "ok": true
-    },
-    "shadow": {
-     "cut": 2,
-     "torn": 22,
-     "note": false,
-     "ok": true
-    },
-    "ok": true
-   },
-   "qa": "waits on QA"
-  },
-  {
-   "slot": "_plate",
-   "layer": "fb158/plate/K-boy/plate-clean.png",
-   "replaces": {
-    "plate": "plate-fb16-fb94b.png"
-   },
-   "what": "the plate, clean where only the plate shows under the changed pieces"
-  }
- ],
- "neighbours_note": "on together with the options of this file (on the default picture they change nothing that is seen, or take off a fault named in \"what\")"
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
 }

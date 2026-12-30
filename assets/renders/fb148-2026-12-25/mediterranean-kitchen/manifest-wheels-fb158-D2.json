@@ -1,0 +1,104 @@
+{
+ "id": "mediterranean-dining-d2-wheels-fb158",
+ "frame": "D2",
+ "frames": [
+  "D2"
+ ],
+ "room_file": "dining-d2.mediterranean",
+ "room": "dining-d2",
+ "style": "mediterranean",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/fb148-2026-12-25/mediterranean-kitchen",
+ "of": "assets/renders/fb148-2026-12-25/mediterranean-kitchen/manifest-wheels-fb148-D2.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "open-shelf-ceramics": {
+   "slot": "open-shelf-ceramics",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+   "order": [
+    "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+    "open-shelf-ceramics-cj-two-ear-cream-19"
+   ],
+   "sets": {
+    "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar": {
+     "default": true,
+     "layer": "layers/D2/open-shelf-ceramics/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar--v2.png",
+     "shadow": "shadows/D2/open-shelf-ceramics/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar--v2.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "open-shelf-ceramics-cj-two-ear-cream-19": {
+     "products": [
+      {
+       "card_id": "open-shelf-ceramics-cj-two-ear-cream-19",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/open-shelf-ceramics-cj-two-ear-cream-19.json",
+       "sku": "CJJJJTCC01054-Binaural",
+       "option": null,
+       "role": "open-shelf-ceramics"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/D2/open-shelf-ceramics/open-shelf-ceramics-cj-two-ear-cream-19.png",
+     "shadow": "fb158/shadows/D2/open-shelf-ceramics/open-shelf-ceramics-cj-two-ear-cream-19.png",
+     "alpha_px": 4131,
+     "alpha_255_px": 3574,
+     "shadow_px": 5918,
+     "bbox_px": [
+      328,
+      460,
+      385,
+      546
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.563,
+       "rough": 0.998,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 49,
+     "option_in_wheel": 2,
+     "size_drawn_cm": {
+      "width": 11,
+      "depth": 11,
+      "height": 19
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 756.5,
+      "foot": [
+       [
+        345,
+        547,
+        445,
+        0.0
+       ]
+      ],
+      "body": "twoear"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s10.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.93 -> 0.96 | own outline 0.94 | scaled 1.045 to the size of the SKU"
+    }
+   }
+  }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
+}

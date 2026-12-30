@@ -44,25 +44,25 @@
      ],
      "default": false,
      "studio": null,
-     "layer": "fb158/layers/W0/bookends/bookends-cj-walnut-stripe-block-pair-15.png",
-     "shadow": "fb158/shadows/W0/bookends/bookends-cj-walnut-stripe-block-pair-15.png",
-     "alpha_px": 27918,
-     "alpha_255_px": 26236,
-     "shadow_px": 17801,
+     "layer": "fb158/layers/W0/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+     "shadow": "fb158/shadows/W0/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+     "alpha_px": 27528,
+     "alpha_255_px": 25102,
+     "shadow_px": 16530,
      "bbox_px": [
-      993,
-      289,
-      1239,
-      413
+      996,
+      290,
+      1237,
+      414
      ],
      "edge_gates": {
       "jag": {
-       "soft": 0.764,
-       "rough": 0.63,
+       "soft": 0.928,
+       "rough": 0.591,
        "ok": true
       },
       "contact": {
-       "dark": 0.0,
+       "dark": 0.001,
        "ok": false
       },
       "shadow": {
@@ -102,13 +102,98 @@
      },
      "not_sold": "the books",
      "made": "scripts/render/fb158_opt.py",
-     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-r1.json",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-b2.json",
      "rnd2": {
       "changed_outside": 0
      },
-     "qa": "waits on QA"
+     "qa": "waits on QA",
+     "fit": null
+    }
+   }
+  },
+  "desk-tray": {
+   "slot": "desk-tray",
+   "z": 44,
+   "shadow_z": 43,
+   "default": "pool-cj-travertine-organic-tray-24",
+   "order": [
+    "pool-cj-travertine-organic-tray-24",
+    "desk-tray-cj-walnut-oval-27x18"
+   ],
+   "sets": {
+    "pool-cj-travertine-organic-tray-24": {
+     "default": true,
+     "layer": "layers/desk-tray/pool-cj-travertine-organic-tray-24.png",
+     "shadow": "shadows/desk-tray/pool-cj-travertine-organic-tray-24-fb94.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "desk-tray-cj-walnut-oval-27x18": {
+     "products": [
+      {
+       "card_id": "desk-tray-cj-walnut-oval-27x18",
+       "card": "data/products/work/desk-tray/desk-tray-cj-walnut-oval-27x18.json",
+       "sku": "CJYD375218902BY",
+       "option": null,
+       "role": "desk-tray"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/W0/desk-tray/desk-tray-cj-walnut-oval-27x18.png",
+     "shadow": "fb158/shadows/W0/desk-tray/desk-tray-cj-walnut-oval-27x18.png",
+     "alpha_px": 3332,
+     "alpha_255_px": 2745,
+     "shadow_px": 6041,
+     "bbox_px": [
+      1053,
+      868,
+      1201,
+      892
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.601,
+       "rough": 0.387,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 134,
+     "option_in_wheel": 2,
+     "size_drawn_cm": {
+      "width": 27.0,
+      "depth": 18.0,
+      "height": null
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 702.1,
+      "foot": [
+       [
+        1127,
+        888,
+        560,
+        0.0
+       ]
+      ],
+      "body": "pebbletray"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s21.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": " | own outline 0.87"
     }
    }
   }
- }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
 }

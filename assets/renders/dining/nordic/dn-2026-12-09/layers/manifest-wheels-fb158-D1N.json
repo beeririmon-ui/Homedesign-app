@@ -1,0 +1,106 @@
+{
+ "id": "nordic-dining-wheels-fb158",
+ "frame": "D1N",
+ "frames": [
+  "D1N"
+ ],
+ "room_file": "dining.nordic",
+ "room": "dining",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/dining/nordic/dn-2026-12-09",
+ "of": "assets/renders/dining/nordic/dn-2026-12-09/layers/manifest-fb94.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "centerpiece-vase": {
+   "slot": "centerpiece-vase",
+   "z": 64,
+   "shadow_z": 64,
+   "default": "centerpiece-vase-cj-matte-frosted-tapered-28",
+   "order": [
+    "centerpiece-vase-cj-matte-frosted-tapered-28",
+    "shelf-vase-cj-folded-cream-23"
+   ],
+   "sets": {
+    "centerpiece-vase-cj-matte-frosted-tapered-28": {
+     "default": true,
+     "layer": "layers/centerpiece-vase/centerpiece-vase-cj-matte-frosted-tapered-28-fix3.png",
+     "shadow": null,
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "shelf-vase-cj-folded-cream-23": {
+     "products": [
+      {
+       "card_id": "shelf-vase-cj-folded-cream-23",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/shelf-vase-cj-folded-cream-23.json",
+       "sku": "CJJT231579404DW",
+       "option": null,
+       "role": "centerpiece-vase"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/D1N/centerpiece-vase/shelf-vase-cj-folded-cream-23.png",
+     "shadow": "fb158/shadows/D1N/centerpiece-vase/shelf-vase-cj-folded-cream-23.png",
+     "alpha_px": 58145,
+     "alpha_255_px": 39255,
+     "shadow_px": 1342,
+     "bbox_px": [
+      810,
+      471,
+      982,
+      901
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.892,
+       "rough": 0.439,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 58,
+     "option_in_wheel": 2,
+     "size_drawn_cm": {
+      "width": 12.5,
+      "depth": 12.5,
+      "height": 23
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 657.9,
+      "foot": [
+       [
+        886,
+        898,
+        672,
+        0.0
+       ]
+      ],
+      "body": "folded"
+     },
+     "not_sold": "the flowers of the room",
+     "backdrop": "the layer carries the repaired surface round the piece: the plate has a mark of the old one there",
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s12.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "body moved to the drawing 0.87 -> 0.91 | own outline 0.95"
+    }
+   }
+  }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
+}

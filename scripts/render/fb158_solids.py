@@ -119,19 +119,18 @@ def footed30(i):
 
 
 def compote(i):
-    P = [[0, .004], [.046, .003], [.0495, 0], [.051, .001], [.0505, .006], [.040, .016], [.024, .030], [.0185, .042], [.0195, .053], [.024, .0565], [.056, .059], [.071, .066], [.086, .082], [.0945, .098], [.0985, .1035], [.111, .1135], [.115, .1165], [.1145, .119], [.110, .1185], [.096, .1105], [.090, .099], [.078, .082], [.055, .071], [0, .068]]
+    """23 x 12: a shallow bowl under a wide, almost flat lace brim, a waisted stem, a beaded round foot (photo of the SKU)"""
+    P = [[0, .004], [.044, .003], [.0485, 0], [.0505, .001], [.0505, .005], [.045, .010], [.032, .020], [.0215, .034], [.0195, .046], [.024, .055], [.040, .0585], [.060, .065], [.075, .080], [.0825, .098], [.0845, .1055],
+         [.094, .1085], [.106, .1135], [.1135, .1185], [.115, .1200], [.1135, .1210], [.104, .1160], [.092, .1110], [.0815, .1075], [.077, .098], [.066, .080], [.046, .068], [0, .066]]
 
     def scal(p, a):
         r = np.hypot(p[:, 0], p[:, 1])
-        k = np.clip((r - .097) / .016, 0, 1) * (p[:, 2] > .09)
-        s = 1 + (.020 * np.cos(a * 10) + .010 * np.cos(a * 30)) * k * 1.
+        k = np.clip((r - .100) / .012, 0, 1) * (p[:, 2] > .10)
+        f = np.clip(1 - p[:, 2] / .010, 0, 1) * (r > .04)
         q = p.copy()
-        q[:, :2] *= (s - .012 * k)[:, None]
-        q[:, 2] += .0016 * np.cos(a * 10) * k
-        f = np.clip(1 - p[:, 2] / .012, 0, 1) * (r > .04)
-        q[:, :2] *= (1 + .02 * np.cos(a * 10) * f)[:, None]
+        q[:, :2] *= (1 + (.016 * np.abs(np.cos(a * 12)) - .010) * k + .022 * np.abs(np.cos(a * 9)) * f - .01 * f)[:, None]
         return q
-    return [(*turned(revolve(P, glaze([91, .5, 5], None, var=.4)), scal), 0.)]
+    return [(*turned(revolve(P, glaze([92, .5, 5], None, var=.4)), scal), 0.)]
 
 
 def milkjug(i):
@@ -304,20 +303,25 @@ def twoear(i):
 
 
 def archbottle(i):
-    n = [[.0145, .1690], [.0135, .1790], [.0130, .2050], [.0140, .2280], [.0175, .2370], [.0180, .2400]]
-    b = [[.0395, .0], [.0420, .003], [.0480, .070], [.0502, .105], [.0480, .130], [.0400, .1500], [.0260, .1620]]
-    R = b + n
+    """10 x 6 x 24 after the photo of the SKU: round shoulders, a foot a little narrower than the shoulders, an oval hole"""
+    R = [[.0410, 0], [.0430, .002], [.0455, .030], [.0488, .070], [.0503, .100], [.0496, .122], [.0465, .139], [.0405, .151], [.0315, .1585], [.0215, .1630], [.0165, .1690], [.0150, .178], [.0143, .205], [.0148, .225], [.0180, .2365], [.0195, .240]]
+    R = [[.0410, 0], [.0430, .002]] + spline(R[2:], False, 8).tolist() if hasattr(spline(R[2:], False, 8), 'tolist') else R
     out = [[-x, z] for x, z in R[::-1]] + R
-    hole = [[.0165, .040], [.0180, .060], [.0175, .095], [.0120, .1140], [0, .1200], [-.0120, .1140], [-.0175, .095], [-.0180, .060], [-.0165, .040], [-.0100, .0365], [.0100, .0365]]
-    o = np.float64(out)
-    hole = spline(hole, True, 10) if False else hole
-    return [(*relief(o, [hole], lambda d: .030 * np.sqrt(np.clip(1 - (1 - np.clip(d / .015, 0, 1)) ** 2, 0, 1)), plain([88, 0, 6])), 0.)]
+    t = np.linspace(0, 2 * np.pi, 80, endpoint=False)
+    hole = [[.0158 * np.cos(a) * (1 - .10 * np.sin(a) * -1), .080 + .0375 * np.sin(a)] for a in t]
+    return [(*relief(np.float64(out), [hole], lambda d: .030 * np.sqrt(np.clip(1 - (1 - np.clip(d / .016, 0, 1)) ** 2, 0, 1)), plain([88, 0, 6])), 0.)]
 
 
 def footdish(i):
-    P = [[0, .002], [.038, .001], [.040, 0], [.0415, .001], [.0415, .011], [.045, .013], [.060, .016], [.0640, .021], [.0650, .030], [.0650, .042], [.0640, .044], [.0615, .044], [.0600, .042], [.0590, .030], [.056, .025], [0, .024]]
-    g = wood([30, 9, 14], [43, 12, 20], 110, 8, False)
-    return [(*revolve(P, lambda R, Z, A, s, r: g((R * np.cos(A)).ravel(), (R * np.sin(A)).ravel()).reshape(*R.shape, 3)), 0.)]
+    """12.9 x 4.4: a round walnut tray with a thick low rim on small light wood balls"""
+    P = [[0, .0165], [.0600, .0165], [.0638, .0185], [.0648, .023], [.0648, .0405], [.0640, .0435], [.0622, .044], [.0600, .0435], [.0588, .041], [.0583, .034], [.056, .0318], [0, .0318]]
+    g = wood([27, 9, 13], [40, 12, 19], 110, 8, False)
+    o = [(*revolve(P, lambda R, Z, A, s, r: g((R * np.cos(A)).ravel(), (R * np.sin(A)).ravel()).reshape(*R.shape, 3)), 0.)]
+    for a in np.radians([225, 315, 45, 135]):
+        u, v = np.meshgrid(np.linspace(0, 2 * np.pi, 160), np.linspace(0, np.pi, 90))
+        n = np.stack([np.sin(v) * np.cos(u), np.sin(v) * np.sin(u), np.cos(v)], -1).reshape(-1, 3)
+        o.append((n * .0100 + [.043 * np.cos(a), .043 * np.sin(a), .0100], n, np.repeat(lab2lin([72, 8, 27])[None], len(n), 0), 0.))
+    return o
 
 
 def ovaldish(brown):
@@ -570,7 +574,15 @@ def smoothpoly(P, n=30):
     return spline(P, True, n)
 
 
-egg = smoothpoly([[0, .0], [.060, .004], [.108, .032], [.134, .085], [.135, .145], [.118, .215], [.088, .280], [.048, .326], [0, .340], [-.048, .326], [-.088, .280], [-.118, .215], [-.135, .145], [-.134, .085], [-.108, .032], [-.060, .004]])
+def eggline(w=.257, h=.34, m=.44, p=1.6, n=90):
+    """the outline of the SKU photo: widest at 44 % of the height, a round foot, a narrower top"""
+    lo = [[w / 2 * np.sqrt(max(1 - ((m - z) / m) ** 2, 0)), z * h] for z in m * (1 - np.cos(np.linspace(0, np.pi / 2, n)))]
+    hi = [[w / 2 * max(1 - ((z - m) / (1 - m)) ** p, 0) ** (1 / p), z * h] for z in m + (1 - m) * np.sin(np.linspace(0, np.pi / 2, n))[1:]]
+    R = lo + hi
+    return R + [[-x, z] for x, z in R[::-1]]
+
+
+egg = eggline()
 
 
 def scallopboard():
@@ -644,13 +656,13 @@ def chipbasket(i):
     P, N, C = [], [], []
     a = np.linspace(np.pi, 2 * np.pi, 1500)
     for z in np.arange(0, .147, .0004):
-        k = .80 + .20 * np.clip(z / .10, 0, 1) ** .7
+        k = .70 + .24 * np.sqrt(1 - (1 - min(z / .038, 1)) ** 2) + .06 * np.clip(z / .12, 0, 1)
         x, y = .095 * k * np.cos(a), .115 * k * np.sin(a) * 1.
         s = (a - np.pi) / np.pi * 9
         e = np.abs(s % 1 - .5)
-        c = lab2lin([63, 15, 40])[None] * np.where(e > .47, .35, .82 + .25 * np.sin(np.floor(s) * 2.4))[:, None]
+        c = lab2lin([62, 11, 32])[None] * np.where(e > .47, .35, .82 + .25 * np.sin(np.floor(s) * 2.4))[:, None]
         if z > .118:
-            c = np.repeat(lab2lin([66, 14, 42])[None], len(a), 0) * (.75 if z < .121 else 1)
+            c = np.repeat(lab2lin([66, 11, 34])[None], len(a), 0) * (.75 if z < .121 else 1)
         o_ = .004 if z > .118 else 0.
         P.append(np.stack([x * (1 + o_ * 10), y * (1 + o_ * 10), np.full(len(a), z)], 1))
         N.append(np.stack([np.cos(a), np.sin(a), 0 * a], 1))
@@ -659,16 +671,16 @@ def chipbasket(i):
             P.append(np.stack([x * .95, y * .95, np.full(len(a), z)], 1))
             N.append(-N[-1])
             C.append(c * .45)
-    b = relief([[-.095, 0], [.095, 0], [.095, .147], [-.095, .147]], [], flat_(.004, .001), plain([52, 14, 34]))
+    b = relief([[-.066, 0], [.066, 0], [.082, .010], [.0885, .030], [.095, .10], [.095, .147], [-.095, .147], [-.095, .10], [-.0885, .030], [-.082, .010]], [], flat_(.004, .001), plain([52, 14, 34]))
     o = [(np.vstack(P), np.vstack(N), np.vstack(C), 0.), (*b, 0.)]
     h = spline([[-.046, .135], [-.047, .165], [-.040, .205], [-.020, .230], [0, .235], [.020, .230], [.040, .205], [.047, .165], [.046, .135]], False, 14)
-    o.append((*tube(h, .0025, flat([64, 14, 40]), (1, 4.5)), 0.))
+    o.append((*tube(h, .0024, flat([31, 13, 12]), (4.2, 1)), 0.))
     return o
 
 
-KIND = dict(bookend_n=lambda i: plate_block(.10, .153, .020, .06, 1)(i)[:1], scallop23=scallop23, octagon=octagon, footed30=footed30, compote=compote, milkjug=milkjug, disc_black=spiraldisc([16, 0, -1]), disc_terra=spiraldisc([50, 17, 18]), claylow=claylow, ringvase=ringvase, beadjug=beadjug, soap_black=soapround([12, 0, 0]), soap_greige=soapround([66, 2, 13]),
+KIND = dict(bookend_n=lambda i: plate_block(.10, .153, .009, .06, 1)(i)[:1], scallop23=scallop23, octagon=octagon, footed30=footed30, compote=compote, milkjug=milkjug, disc_black=spiraldisc([16, 0, -1]), disc_terra=spiraldisc([50, 17, 18]), claylow=claylow, ringvase=ringvase, beadjug=beadjug, soap_black=soapround([12, 0, 0]), soap_greige=soapround([66, 2, 13]),
             bamboopump=bamboopump, postroll=postroll, twoear=twoear, archbottle=archbottle, footdish=footdish, dish_brown=ovaldish(True), dish_black=ovaldish(False), pebbletray=pebbletray, drumcup=drumcup, toiletbrush=toiletbrush, ropebasket=ropebasket,
-            bookend_l=plate_block(.10, .153, .020, .098, 1), bookend_r=plate_block(.10, .153, .020, -.098, 1), jutebox=jutebox, facetcup=facetcup, canecrate=canecrate, wavy21=wavy21, ringstick=ringstick, cone23=cone23, ikebana=ikebana, lpeg=lpeg, ironhook=ironhook, brassrail=brassrail, chipbasket=chipbasket,
+            bookend_l=plate_block(.10, .153, .009, .098, 1), bookend_r=plate_block(.10, .153, .009, -.098, 1), jutebox=jutebox, facetcup=facetcup, canecrate=canecrate, wavy21=wavy21, ringstick=ringstick, cone23=cone23, ikebana=ikebana, lpeg=lpeg, ironhook=ironhook, brassrail=brassrail, chipbasket=chipbasket,
             bowl_light=bowlwood(.20, .07, [60, 18, 44], [68, 15, 42]), bowl_acacia=bowlwood(.20, .075, [27, 12, 17], [47, 15, 28], .007, .04),
             ovoid=lambda i: turn_([[0, .004], [.030, .003], [.034, 0], [.036, .001], [.0365, .006], [.050, .030], [.0645, .065], [.070, .100], [.067, .135], [.053, .165], [.033, .181], [.0265, .187], [.0260, .191], [.0290, .197], [.0285, .200], [.0255, .2], [.022, .19], [0, .18]], [84, 1, 9], var=2.2, speck=.004),
             folded=lambda i: turn_([[0, .004], [.050, .003], [.053, 0], [.055, .002], [.0565, .05], [.0565, .12], [.057, .19], [.0575, .226], [.056, .229], [.053, .228], [.052, .2], [0, .19]], [87, .5, 5], var=.3, lobes=(6, .085, 11, .003)),
@@ -678,11 +690,11 @@ KIND = dict(bookend_n=lambda i: plate_block(.10, .153, .020, .06, 1)(i)[:1], sca
             aged29=lambda i: turn_([[0, .004], [.036, .003], [.040, 0], [.042, .002], [.0550, .055], [.0720, .120], [.0870, .180], [.0905, .207], [.0870, .233], [.0720, .254], [.0560, .265], [.0510, .271], [.0520, .280], [.0555, .287], [.0545, .290], [.0500, .289], [.046, .27], [0, .26]], [58, 3, 10], var=5., speck=.03),
             bottle22b=lambda i: turn_([[0, .003], [.036, .002], [.0385, 0], [.0405, .001], [.0425, .030], [.0425, .060], [.0390, .100], [.0300, .140], [.0215, .168], [.0190, .182], [.0205, .200], [.0275, .216], [.0290, .2195], [.0275, .220], [.0245, .218], [.017, .195], [0, .18]], [15, 0, -1], var=.6, speck=.0),
             bottle22w=lambda i: turn_([[0, .003], [.036, .002], [.0385, 0], [.0405, .001], [.0425, .030], [.0425, .060], [.0390, .100], [.0300, .140], [.0215, .168], [.0190, .182], [.0205, .200], [.0275, .216], [.0290, .2195], [.0275, .220], [.0245, .218], [.017, .195], [0, .18]], [90, .5, 4], var=.4),
-            board_egg=board(egg, [circ(0, .300, .0125)], .015, [44, 13, 28], [62, 13, 34], 5, 60), board_scallop=board(*scallopboard(), .015, [38, 13, 24], [56, 14, 32], 7, 70, soft=.0015), board_walnut=board(walnut33, [circ(.0145, .294, .0215)], .020, [30, 9, 13], [42, 10, 19], 9, 80), board_serv=board(serv32, [circ(-.044, .288, .0155)], .020, [38, 18, 26], [48, 20, 32], 11, 90))
+            board_egg=board(egg, [circ(0, .297, .0145)], .015, [44, 13, 28], [62, 13, 34], 5, 60), board_scallop=board(*scallopboard(), .015, [38, 13, 24], [56, 14, 32], 7, 70, soft=.0015), board_walnut=board(walnut33, [circ(.0145, .294, .0215)], .020, [30, 9, 13], [42, 10, 19], 9, 80), board_serv=board(serv32, [circ(-.044, .288, .0155)], .020, [38, 18, 26], [48, 20, 32], 11, 90))
 GLOSS = dict(compote=.10, milkjug=.05, beadjug=.10, cone23=.06, dish_brown=.2, dish_black=.12, toiletbrush=.06, wavy21=.0)
 
 
-def stand(f, kind, at, light=(-.62, .6, -.5), amb=.48, key=.62, edge=None, castk=.42, footk=.7, sb=5, surf=None, clip=None, wall=None, back=None, hor=None):
+def stand(f, kind, at, light=(-.62, .6, -.5), amb=.48, key=.62, edge=None, castk=.42, footk=.7, sb=5, surf=None, clip=None, wall=None, back=None, hor=None, reach=.15):
     """at: [(x, y, px per m, turn), ..]: the middle of the foot. Returns layer (BGRA uint8), shadow (uint8). surf: y of the back line of the surface (no shadow over it); clip: a function of (xx, yy) -> 0..1 the piece is hidden by"""
     hz = hor or horizon(f)[0]
     L, S = np.zeros((H, WD, 4), np.float32), np.ones((H, WD), np.float32)
@@ -703,12 +715,15 @@ def stand(f, kind, at, light=(-.62, .6, -.5), amb=.48, key=.62, edge=None, castk
         T = np.vstack(T)
         m = cast(T, sp, light)
         low = cast(T[T[:, 1] < sp.pos[1] + .006], sp, (0, 1, 0))
+        # a soft room shadow: it dies out within reach metres of the foot, so it never crosses to the wall, the curtain or past the end of the counter as a loose band
+        d = cv2.distanceTransform((low < .3).astype(np.uint8), cv2.DIST_L2, 5) / (reach * ppm)
+        m = m * np.clip(1 - d, 0, 1) ** 1.3
         s = np.maximum(cv2.GaussianBlur(m, (0, 0), sb) * castk, np.clip(cv2.GaussianBlur(low, (0, 0), 1.6) * 1.2, 0, 1) * footk)
         if surf is not None:
             s *= cv2.GaussianBlur((yy > (surf(xx) if callable(surf) else surf)).astype(np.float32), (0, 0), .8)
         if wall:
             dx, dy, b, k = wall
-            s = np.maximum(s, cv2.GaussianBlur(cv2.warpAffine(q[..., 3], np.float32([[1, 0, dx], [0, 1, dy]]), (WD, H)), (0, 0), b) * k * (yy < py))
+            s = np.maximum(s, cv2.GaussianBlur(cv2.warpAffine(q[..., 3], np.float32([[1, 0, dx], [0, 1, dy]]), (WD, H)), (0, 0), b) * k * ((yy < py) if footk else 1))
         if edge is not None:          # nothing falls on the front of the board
             s = s * np.clip(sp.yedge(xx) - yy + .5, 0, 1)
         S *= 1 - s

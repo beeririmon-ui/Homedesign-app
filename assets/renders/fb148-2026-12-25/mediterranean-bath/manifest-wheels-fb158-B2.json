@@ -1,0 +1,129 @@
+{
+ "id": "mediterranean-bath-wheels-fb158",
+ "frame": "B2",
+ "frames": [
+  "B2"
+ ],
+ "room_file": "bath.mediterranean",
+ "room": "bath",
+ "style": "mediterranean",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/fb148-2026-12-25/mediterranean-bath",
+ "of": "assets/renders/fb148-2026-12-25/mediterranean-bath/manifest-wheels-fb148-B2.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "toothbrush-cup": {
+   "slot": "toothbrush-cup",
+   "z": 90,
+   "shadow_z": 89,
+   "default": "toothbrush-cup-cj-silver-travertine-cup",
+   "order": [
+    "toothbrush-cup-cj-silver-travertine-cup",
+    "toothbrush-cup-cj-diatomite-beige"
+   ],
+   "sets": {
+    "toothbrush-cup-cj-silver-travertine-cup": {
+     "default": true,
+     "layer": "layers/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+     "shadow": "shadows/B2/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "toothbrush-cup-cj-diatomite-beige": {
+     "products": [
+      {
+       "card_id": "toothbrush-cup-cj-diatomite-beige",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/toothbrush-cup-cj-diatomite-beige.json",
+       "sku": "CJYS163559004DW",
+       "option": null,
+       "role": "toothbrush-cup"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/B2/toothbrush-cup/toothbrush-cup-cj-diatomite-beige.png",
+     "shadow": "fb158/shadows/B2/toothbrush-cup/toothbrush-cup-cj-diatomite-beige.png",
+     "alpha_px": 5245,
+     "alpha_255_px": 4632,
+     "shadow_px": 7602,
+     "bbox_px": [
+      2058,
+      863,
+      2120,
+      950
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.559,
+       "rough": 0.482,
+       "ok": true
+      },
+      "contact": {
+       "dark": 0.26,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 117,
+     "option_in_wheel": 3,
+     "size_drawn_cm": {
+      "width": 6,
+      "depth": 6,
+      "height": 11.5
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 707.2,
+      "foot": [
+       [
+        2089,
+        947,
+        890,
+        0.0
+       ]
+      ],
+      "body": "drumcup"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-s19.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "as drawn",
+     "neighbours": [
+      {
+       "slot": "vanity-vase",
+       "product": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+       "z": 100,
+       "layer": "fb158/layers/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12--with-fb158.png",
+       "replaces": {
+        "layer": "layers/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+        "shadow": "shadows/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png"
+       },
+       "shadow": "fb158/shadows/B2/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12--with-fb158.png",
+       "what": "the piece whole and clean where the old product had left a hole or a piece of itself",
+       "bbox_px": [
+        2123,
+        842,
+        2207,
+        957
+       ],
+       "qa": "waits on QA"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
+}

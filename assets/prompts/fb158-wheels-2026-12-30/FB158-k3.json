@@ -1,0 +1,121 @@
+{
+ "id": "FB158-k3",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "prompt": "This image is a contact sheet of 4 separate photographs of finished rooms, divided by plain grey lines. Keep the sheet exactly: the same grid, the same grey lines, every photograph in its own cell with the same framing, camera, perspective, light and colours. Do not move, zoom, crop, mix or re-frame anything. In each photograph change ONLY what is written for it; every other thing stays exactly the same, pixel for pixel.\nTOP LEFT: an oak dining table with a cream linen runner. Take away ONLY the white vase with all its olive twigs. Behind it everything continues evenly in the same light: no outline, halo, patch or ghost stays. Everything else stays exactly as it is, also the candles, the kitchen fronts and the runner.\nTOP RIGHT: a wood counter with a wall of cream tiles behind it. Take away ONLY the wooden cutting boards that lean on the wall. Behind it everything continues evenly in the same light: no outline, halo, patch or ghost stays. Everything else stays exactly as it is, also the soap bottle on its little wood tray, whole and with a clean outline, and the black hob on the right.\nBOTTOM LEFT: a pale stone kitchen counter with a low stone upstand and a pale plaster wall. Take away ONLY the soap bottle. Behind it everything continues evenly in the same light: no outline, halo, patch or ghost stays. Everything else stays exactly as it is, also the other things on the counter.\nBOTTOM RIGHT: a pale stone kitchen counter. Take away ONLY the paper towel roll with its stand. The counter top, its front edge and the wall are whole and even there. Behind it everything continues evenly in the same light: no outline, halo, patch or ghost stays. Everything else stays exactly as it is, also the other things on the counter.\nReal photograph quality: true material, fine natural texture, the light and the shadows of that room. No lettering, logo, label or number anywhere. No glow, halo or pale outline around an object. Add nothing else.",
+ "inputs": "one contact sheet of our own room pictures (no supplier image)",
+ "sheet_sha256": "d72bc461220c9861c8561cedc809f27682cfffc272acae044ba45c4f166e8834",
+ "raw": "assets/renders/fb158-2026-12-30/raw/k3.webp",
+ "tiles": [
+  {
+   "id": "lit-nd1-table",
+   "box_px": [
+    500,
+    455,
+    1300,
+    905
+   ],
+   "register": {
+    "method": "sift-affine",
+    "inliers": 65,
+    "median_residual_px": 0.728,
+    "unchanged_share": 0.5157,
+    "affine": [
+     [
+      1.0001,
+      -0.0002,
+      0.2849
+     ],
+     [
+      -0.0004,
+      0.9986,
+      1.1171
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lit-mcd2-board",
+   "box_px": [
+    440,
+    530,
+    900,
+    789
+   ],
+   "register": {
+    "method": "sift-affine",
+    "inliers": 53,
+    "median_residual_px": 0.986,
+    "unchanged_share": 0.0073,
+    "affine": [
+     [
+      0.9994,
+      0.0024,
+      -0.7606
+     ],
+     [
+      -0.0008,
+      1.0001,
+      0.4339
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lit-nd2-sink",
+   "box_px": [
+    380,
+    600,
+    680,
+    769
+   ],
+   "register": {
+    "method": "grid",
+    "inliers": 0,
+    "median_residual_px": null,
+    "unchanged_share": 0.5671,
+    "affine": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lit-nd2-towel",
+   "box_px": [
+    1290,
+    530,
+    1700,
+    761
+   ],
+   "register": {
+    "method": "grid",
+    "inliers": 18,
+    "median_residual_px": 0.564,
+    "unchanged_share": 0.7866,
+    "affine": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "usd": 0.102,
+ "ledger": "status/render-ledger.json"
+}
