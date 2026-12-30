@@ -92,7 +92,7 @@ SETS={
 'Bw':dict(frame='living-room.modern-country',cam=MC(),slot='framed-art',card='framed-art-cj-country-plate-wall-b-cream-yellow-set5',hide=('framed-art','picture-lights','wall-decor'),items=[('B',-40+a,147+b,20.3,20.3,3) for a,b in((-43,-3),(-21.5,13),(0,-3),(21.5,13),(43,-3))]),
 'Cw':dict(frame='living-room.modern-country',cam=MC(),slot='framed-art',card='framed-art-cj-country-plate-wall-c-rose-edge-set5',hide=('framed-art','picture-lights','wall-decor'),items=[('C',-40+a,147+b,18,18,2.2) for a,b in((-43,-3),(-21.5,11),(0,-3),(21.5,11),(43,-3))]),
 'S5':dict(frame='living-room.boho',cam=BO,slot='framed-art',card='framed-art-cj-straw-wall-plates-5pcs',hide=('framed-art','wall-decor'),items=[('S35',68,158,35,35,2.5),('S30',33,142,30,30,2.5),('S25',0,133,25,25,2.2),('S20a',-28.5,127,20,20,2),('S20b',62,125,20,20,2)]),
-'M3':dict(frame='living-room.boho',cam=BO,slot='framed-art',card='framed-art-cj-moroccan-straw-wall-baskets-anchor-55',hide=('framed-art','wall-decor'),items=[('M55',62,146,45,55,4),('M37',12,156,37,37,3),('M25',25.5,121.5,25,25,2.5)])}
+'M3':dict(frame='living-room.boho',cam=BO,slot='framed-art',card='framed-art-cj-moroccan-straw-wall-baskets-anchor-55',hide=('framed-art','wall-decor'),items=[('M55',50,146,45,55,4),('M37',0,156,37,37,3),('M25',13.5,121.5,25,25,2.5)])}
 SH={'living-room.modern-country':[(-.45,.75,.75,.30),(-.1,.2,.35,.28)],'living-room.mediterranean':[(.95,.35,.8,.34),(.2,.15,.3,.30)],'living-room.boho':[(1.1,.7,.7,.25),(.25,.25,.3,.20)]}
 REF={'living-room.modern-country':((190,205,214),1.06),'living-room.mediterranean':((222,228,232),.88),'living-room.boho':((214,224,232),.86)}
 def pair():
