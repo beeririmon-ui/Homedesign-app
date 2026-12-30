@@ -1,0 +1,494 @@
+{
+ "id": "room-real-boho-master-qa-2026-12-31",
+ "by": "qa-agent, independent, $0",
+ "frames": {
+  "mb0": {
+   "ready": false,
+   "why": "Pouf and mustard throw missing, and the plate, olive cushion, sconces and basket must be redrawn"
+  },
+  "mb1": {
+   "ready": false,
+   "why": "Closer. Cushion, tray, dish, candlesticks, nightstand and bedding/bench need a redraw; three faults can be fixed by code"
+  }
+ },
+ "counts": {
+  "mb0": {
+   "pass": 4,
+   "minor": 7,
+   "must-fix": 4
+  },
+  "mb1": {
+   "pass": 4,
+   "minor": 7,
+   "must-fix": 6
+  }
+ },
+ "accuracy": "wall items about +-1.5 cm; floor and table items +-10%, positions there +-10 cm; coordinates in 2720x1530 pixels",
+ "owner_complaints": [
+  {
+   "complaint": "Two different rooms",
+   "state": "Wall fixed: arch, headboard, plate and lamp positions agree within 1-2 cm. Not fixed: furniture and products (pouf, throw, basket, rack, nightstand, cushion)"
+  },
+  {
+   "complaint": "Straw plate another size, pasted",
+   "state": "Size fixed: 40 cm in both. Still looks pasted in MB0 because of its light; mild in MB1"
+  },
+  {
+   "complaint": "Wrong shadows and light direction",
+   "state": "Sun comes from the window side in both. Left over: plate and olive cushion in MB0, sill vase in both"
+  },
+  {
+   "complaint": "Not aligned to wall or shelf",
+   "state": "Fixed for all wall and shelf items. Left over: the olive cushion in MB0"
+  }
+ ],
+ "must_fix": [
+  {
+   "rank": 1,
+   "frame": "mb0 + mb1",
+   "issue": "One floor layout. The pouf is missing in MB0; basket and rack jump about 40 cm",
+   "method": "redraw in the room",
+   "how": "Decide the layout once, project it with geo.py into both views, then redraw the right floor corner of MB0. If the MB1 layout is kept, basket and rack fall mostly outside MB0",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 2,
+   "frame": "mb0",
+   "issue": "Mustard throw missing from the bed",
+   "method": "redraw in the room",
+   "how": "Redraw the bed of MB0 with the throw, or remove the throw from the MB1 bed",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 3,
+   "frame": "mb0 + mb1",
+   "issue": "Olive cushion: two different cushions; cut out and floating in MB0, leather-like and too big in MB1",
+   "method": "redraw in the room",
+   "how": "Both from the olive linen listing photo with a 50 x 30 size box",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 4,
+   "frame": "mb0",
+   "issue": "Wall plate split in light and shade by a vertical line",
+   "method": "redraw in the room",
+   "how": "Redraw the niche with the plate and the slat lines of MB1 in one go. In MB1 let the slats cross the plate in the same step",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 5,
+   "frame": "mb1",
+   "issue": "Bedding tufts look cracked and melted; bench top and the floor under it look oily and melted",
+   "method": "redraw in the room",
+   "how": "Redraw bed front and bench from the listing photo; no further sharpening",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 6,
+   "frame": "mb0",
+   "issue": "Sconces: wrong body and brown second disc",
+   "method": "redraw in the room",
+   "how": "Use the MB1 lamp as the reference",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 7,
+   "frame": "mb0",
+   "issue": "Basket is not the sold basket",
+   "method": "redraw in the room",
+   "how": "Same step as the floor corner",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 8,
+   "frame": "mb1",
+   "issue": "Nightstand square, in MB0 rounded",
+   "method": "redraw in the room",
+   "how": "Redraw to the MB0 shape",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 9,
+   "frame": "mb1",
+   "issue": "Orange line round the sill vase",
+   "method": "code",
+   "how": "Pull the edge in 2-3 px and refill from the window",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 10,
+   "frame": "mb1",
+   "issue": "Tray +44% and wrong dish",
+   "method": "redraw in the room",
+   "how": "One redraw with a 30 x 20 size box and the dish listing photo",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 11,
+   "frame": "mb1",
+   "issue": "Candlesticks without ribs, boat-shaped saucer, 13-15 cm off",
+   "method": "redraw in the room",
+   "how": "Same step as the nightstand",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 12,
+   "frame": "mb1",
+   "issue": "Black wedge at the left pillow corner",
+   "method": "code",
+   "how": "Fill from the pillow cloth next to it",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 13,
+   "frame": "mb1",
+   "issue": "Tone step above the left lamp, from the ceiling corner to the beam",
+   "method": "code",
+   "how": "Lightness jumps from 27 to 44 within about 16 px, exactly on the line where the MB0 picture ends (z 2.37 m). It passes for a beam shadow at first look. Even it out over 100 px or more",
+   "owner": "render-agent"
+  }
+ ],
+ "consistency": [
+  {
+   "item": "arch",
+   "verdict": "same",
+   "detail": "Outer width 189 cm in both, top 2.34 / 2.35 m, inner top 2.26 / 2.27 m. Edges within 1.5 cm at the measured points"
+  },
+  {
+   "item": "headboard",
+   "verdict": "same",
+   "detail": "X -1.60 to 0.22 / 0.23 m, top 1.13 m in both. The sun lies on its left part in MB0, on its middle and right in MB1"
+  },
+  {
+   "item": "window",
+   "verdict": "slightly different",
+   "detail": "Same type and sill. MB0 shows reed through the open sash; MB1 shows plain wall through it"
+  },
+  {
+   "item": "blind",
+   "verdict": "slightly different",
+   "detail": "Same reed. Roll about 20 cm lower in MB0 (about 1.38 / 1.59 m; grazing angle, +-10 cm). In MB0 reed goes on below the roll behind the sash glass"
+  },
+  {
+   "item": "nightstands",
+   "verdict": "different",
+   "detail": "Right one: rounded corners in MB0, square box in MB1; outer edge about 5 cm further out in MB1. Left one: outer edge within 1 cm, but the visible corner is also square in MB1"
+  },
+  {
+   "item": "wall plate",
+   "verdict": "same",
+   "detail": "40.0 / 40.7 cm wide, 40.5 / 40.3 cm high, centre within 1 cm. Card 40. Light on it differs (see must-fix)"
+  },
+  {
+   "item": "sconces",
+   "verdict": "different",
+   "detail": "Wall position within 1.5 cm. Another lamp body: MB0 has a flared collar and a bottom ring, MB1 a straight neck with a button cap. Globe 18 / 21-22 cm"
+  },
+  {
+   "item": "floor lamp",
+   "verdict": "slightly different",
+   "detail": "Base 9 cm apart; height 161 / 144 cm (-10%); shade 46 / 43 cm. MB0 weave swirls, MB1 is regular"
+  },
+  {
+   "item": "basket",
+   "verdict": "different",
+   "detail": "38 cm further right in MB1. MB0 is a coiled cord basket with smooth handles, MB1 plaited seagrass with rope handles. Width 36 / 33 cm"
+  },
+  {
+   "item": "rack",
+   "verdict": "different",
+   "detail": "Same object, 39-48 cm further right in MB1; width 37 / 32 cm"
+  },
+  {
+   "item": "pouf",
+   "verdict": "different",
+   "detail": "Only in MB1. Its floor spot (X 0.40-0.95, Y 18.4-18.9) is inside the MB0 picture, and partly where the MB0 rack stands"
+  },
+  {
+   "item": "mustard bench throw",
+   "verdict": "different",
+   "detail": "Only in MB1, across the bed and down its right side. MB0 shows the same part of the bed without it. The bench itself is just below the MB0 frame, which is correct"
+  },
+  {
+   "item": "pillows",
+   "verdict": "slightly different",
+   "detail": "Same place and rust red. MB0 bottoms are cut on a straight line; MB1 has a black hole at the left corner. Right pillow is much darker in MB1"
+  },
+  {
+   "item": "olive cushion",
+   "verdict": "different",
+   "detail": "MB0: flat linen lumbar, about 53 x 27 cm. MB1: fat, near-square, pebbled like leather, about 58-69 x 35 cm. Card 50 x 30"
+  },
+  {
+   "item": "green blanket",
+   "verdict": "slightly different",
+   "detail": "Same cloth type and fringe now. Forest green in MB0, lighter sage in MB1 (shade about L 19-34 / 25-37, less green)"
+  },
+  {
+   "item": "bedding pattern",
+   "verdict": "slightly different",
+   "detail": "Stripes at the foot and arches on top in both. Fluffy tufts in MB0, thin hard ridges in MB1. The big arch on the side is not visible from MB0"
+  },
+  {
+   "item": "tray",
+   "verdict": "different",
+   "detail": "30 cm in MB0. In MB1 it covers 192 px where a 30 x 20 tray covers 133: about +44%"
+  },
+  {
+   "item": "nightstand vase",
+   "verdict": "same",
+   "detail": "29 x 13 / 31 x 15 cm; place within about 15 cm. A little yellower in MB1"
+  },
+  {
+   "item": "dish",
+   "verdict": "different",
+   "detail": "MB0: straight wall, raw rim, 9.6 cm. MB1: footed white bowl, 11 cm"
+  },
+  {
+   "item": "candlesticks",
+   "verdict": "different",
+   "detail": "MB0: ribbed cup and ribbed round saucer. MB1: no ribs, squared cup, boat-shaped saucer. About 13-15 cm further right in MB1"
+  },
+  {
+   "item": "sill vase",
+   "verdict": "slightly different",
+   "detail": "17 x 28 / 17 x 30 cm, right size. About 45 cm nearer the bed wall in MB0; only a small shift in the MB0 picture"
+  },
+  {
+   "item": "sun patches",
+   "verdict": "slightly different",
+   "detail": "Same window shape at the same place in the niche. MB1 has slat lines, MB0 is one soft patch without them"
+  },
+  {
+   "item": "wall tone",
+   "verdict": "same",
+   "detail": "Colour distance 2-4 on plaster, 2-6 in the niche. MB1 as a whole is crisper and more contrasty (edge energy 33 against 20), which adds to the \"other camera\" feeling"
+  }
+ ],
+ "products": [
+  {
+   "frame": "mb0",
+   "product": "wall plate",
+   "verdict": "must-fix",
+   "reason": "Hangs flat, right size and braid. Sun ends in a vertical line through its centre while the wall on both sides is sunlit; hard grey shadow; black chips and a flat cut at the bottom"
+  },
+  {
+   "frame": "mb0",
+   "product": "olive cushion",
+   "verdict": "must-fix",
+   "reason": "Right size and cloth. Sharp dark outline, straight bottom, no dent and almost no shadow on the duvet: it floats over the fold"
+  },
+  {
+   "frame": "mb0",
+   "product": "sconces",
+   "verdict": "must-fix",
+   "reason": "Not the listing body (flared collar, bottom ring; listing: straight neck, button cap). Shadow of the back plate cut into the lamp as a ragged brown second disc"
+  },
+  {
+   "frame": "mb0",
+   "product": "basket",
+   "verdict": "must-fix",
+   "reason": "Not the listing: coiled cord and smooth handles. Listing is plaited seagrass with rope handles. Stands well"
+  },
+  {
+   "frame": "mb0",
+   "product": "sill vase",
+   "verdict": "minor",
+   "reason": "Right vase and size. Stepped edge, flat base with a black line, no shadow on the sill"
+  },
+  {
+   "frame": "mb0",
+   "product": "pillows",
+   "verdict": "minor",
+   "reason": "Stepped edge at x2, bottoms cut straight, no pressure on the duvet"
+  },
+  {
+   "frame": "mb0",
+   "product": "green blanket",
+   "verdict": "minor",
+   "reason": "Right cloth and colour. Upper edge against the duvet is a clean cut"
+  },
+  {
+   "frame": "mb0",
+   "product": "rack",
+   "verdict": "pass",
+   "reason": "Stands well, light and shadow right. No product card, identity not checked"
+  },
+  {
+   "frame": "mb0",
+   "product": "tray",
+   "verdict": "pass",
+   "reason": "30 cm, right wood"
+  },
+  {
+   "frame": "mb0",
+   "product": "nightstand vase",
+   "verdict": "pass",
+   "reason": "Right vase; faint pale edge at x2"
+  },
+  {
+   "frame": "mb0",
+   "product": "dish",
+   "verdict": "pass",
+   "reason": "Right dish, 9.6 cm for 8.5 (+13%), somewhat high"
+  },
+  {
+   "frame": "mb0",
+   "product": "candlesticks",
+   "verdict": "minor",
+   "reason": "Right shape and ribs; saucer about 14-15 cm for 13. Dark, without the metal shine"
+  },
+  {
+   "frame": "mb0",
+   "product": "bedding",
+   "verdict": "minor",
+   "reason": "Right tufts. A gap in the stripes at the foot"
+  },
+  {
+   "frame": "mb0",
+   "product": "blind",
+   "verdict": "minor",
+   "reason": "Even honey; the listing is streaked brown and yellow"
+  },
+  {
+   "frame": "mb0",
+   "product": "floor lamp",
+   "verdict": "minor",
+   "reason": "No product. Swirling weave, light outline round the shade and pole"
+  },
+  {
+   "frame": "mb1",
+   "product": "olive cushion",
+   "verdict": "must-fix",
+   "reason": "Sits naturally, good light. Wrong shape, size (+15 to +35%) and material: pebbled leather look, the listing is flat linen 50 x 30"
+  },
+  {
+   "frame": "mb1",
+   "product": "dish",
+   "verdict": "must-fix",
+   "reason": "Another product: a footed round bowl, 11 cm (+29%)"
+  },
+  {
+   "frame": "mb1",
+   "product": "tray",
+   "verdict": "must-fix",
+   "reason": "Right wood, stands well, about +44% too large"
+  },
+  {
+   "frame": "mb1",
+   "product": "candlesticks",
+   "verdict": "must-fix",
+   "reason": "Listing ribs are gone, saucer is boat-shaped, cup squared. Good contact and light"
+  },
+  {
+   "frame": "mb1",
+   "product": "bedding",
+   "verdict": "must-fix",
+   "reason": "Right pattern, wrong material: tufts look like cracks and hard ridges, melted at the front corner"
+  },
+  {
+   "frame": "mb1",
+   "product": "sill vase",
+   "verdict": "must-fix",
+   "reason": "Right vase and size. Orange line all round, confirmed; reads as a cut-out against the window"
+  },
+  {
+   "frame": "mb1",
+   "product": "pouf",
+   "verdict": "minor",
+   "reason": "Now matches the listing: one seam per side, flowers, medallion. Perspective right within about 30 px, 45 cm wide, height about 25-26 for 30 (-15%, on the limit). Light bits confirmed at the left edge and back corner. Contact line good"
+  },
+  {
+   "frame": "mb1",
+   "product": "wall plate",
+   "verdict": "minor",
+   "reason": "Right size, angle and braid, soft shadow. The slat light stops at its edge instead of crossing it"
+  },
+  {
+   "frame": "mb1",
+   "product": "sconces",
+   "verdict": "pass",
+   "reason": "Match the listing; best lamps of the two pictures. Card has no size"
+  },
+  {
+   "frame": "mb1",
+   "product": "basket",
+   "verdict": "pass",
+   "reason": "Matches the listing, 33 cm for 38 (-13%)"
+  },
+  {
+   "frame": "mb1",
+   "product": "rack",
+   "verdict": "pass",
+   "reason": "Stands well. No product card"
+  },
+  {
+   "frame": "mb1",
+   "product": "nightstand vase",
+   "verdict": "minor",
+   "reason": "Right shape, 31 cm. Yellower, hard contact line, hardly any shadow on the tray"
+  },
+  {
+   "frame": "mb1",
+   "product": "pillows",
+   "verdict": "minor",
+   "reason": "Lie well. Black wedge at the lower left corner"
+  },
+  {
+   "frame": "mb1",
+   "product": "green blanket",
+   "verdict": "minor",
+   "reason": "Right cloth now. Lighter than the listing"
+  },
+  {
+   "frame": "mb1",
+   "product": "mustard throw",
+   "verdict": "minor",
+   "reason": "Falls naturally. Wavy knit all over, the listing alternates openwork and plain panels; last tassels melted into a block"
+  },
+  {
+   "frame": "mb1",
+   "product": "blind",
+   "verdict": "minor",
+   "reason": "As MB0"
+  },
+  {
+   "frame": "mb1",
+   "product": "floor lamp",
+   "verdict": "pass",
+   "reason": "No product. Best version of the lamp"
+  }
+ ],
+ "artefacts": [
+  {
+   "frame": "mb1",
+   "type": "tone step",
+   "detail": "x 925-1110, y 140-180: edge of the warped MB0 wall. must-fix"
+  },
+  {
+   "frame": "mb1",
+   "type": "repeated texture",
+   "detail": "Fine dot pattern like leather on the plaster right of the bed (around x 1960-2600). Seen at x2, not at x1, not on a phone. Soften by code"
+  },
+  {
+   "frame": "mb0 + mb1",
+   "type": "smears",
+   "detail": "Brush-like streaks along the inner edge of the arch, small broken chips at its top; vertical streaks left of the bed in MB1. x2 only"
+  },
+  {
+   "frame": "mb1",
+   "type": "smears",
+   "detail": "Right side wall and corner (x 2620-2720): vertical streaks and an orange crack line. Visible at x1, at the frame edge"
+  },
+  {
+   "frame": "mb0",
+   "type": "seams",
+   "detail": "Faint vertical line right of the lamp (x about 2390, 1.8 lightness levels) and a faint cool step on the right wall (y about 1075). Below the visibility limit"
+  },
+  {
+   "frame": "mb1",
+   "type": "melted parts",
+   "detail": "Bench top and legs, floor under the bench, front duvet corner, last mustard tassels, bent little wood end above the arch"
+  }
+ ]
+}
