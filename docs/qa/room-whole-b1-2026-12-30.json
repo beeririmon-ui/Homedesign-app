@@ -1,0 +1,1061 @@
+{
+ "id": "room-whole-b1-2026-12-30",
+ "approval": "FB169, FB153",
+ "model": "gemini-3.1-flash-image 2K",
+ "cost_usd": 5.665,
+ "target_usd": 4,
+ "hard_stop_usd": 6,
+ "cost_by_frame": {
+  "mediterranean-bath": {
+   "calls": 11,
+   "cost_usd": 1.133
+  },
+  "mediterranean-master": {
+   "calls": 15,
+   "cost_usd": 1.545
+  },
+  "boho-living-room": {
+   "calls": 11,
+   "cost_usd": 1.133
+  },
+  "mediterranean-master-mb1": {
+   "calls": 10,
+   "cost_usd": 1.03
+  },
+  "mediterranean-bath-b1": {
+   "calls": 8,
+   "cost_usd": 0.824
+  }
+ },
+ "by": "render-agent, own eye at x1 and x2; not an independent QA",
+ "size_method": "pixels per cm estimated from the picture frames, pillows, nightstand and washbasin; about +-10%, so sizes near the limit are uncertain",
+ "code_after_the_model": [
+  "a drawn crop is registered (global affine, under 5 px at the corners, otherwise not at all) and blended back with a soft seam; no product was moved, scaled or rotated and no shadow was painted",
+  "empty plaster of the plate was laid over lamps and vases before they were drawn again",
+  "loose cable ends the model invented under five lamps were filled with the neighbouring plaster",
+  "one white balance per room (three gains, luminance kept) returns the plaster to the colour of the empty plate",
+  "the model loses 6 rows at the top and bottom; they are mirrored rows"
+ ],
+ "architecture": "registered against the plates: median shift about 0-1 px, scale 1.000 +-0.001",
+ "prints": {
+  "quads_measured_2720x1530": [
+   [
+    [
+     1374,
+     581
+    ],
+    [
+     1528.5,
+     576
+    ],
+    [
+     1531,
+     820
+    ],
+    [
+     1376.5,
+     822.5
+    ]
+   ],
+   [
+    [
+     1578.5,
+     572.5
+    ],
+    [
+     1746.5,
+     567
+    ],
+    [
+     1749,
+     819
+    ],
+    [
+     1581.5,
+     820
+    ]
+   ],
+   [
+    [
+     1801.5,
+     561
+    ],
+    [
+     1976.5,
+     554
+    ],
+    [
+     1978.5,
+     816
+    ],
+    [
+     1804,
+     818
+    ]
+   ]
+  ],
+  "note": "frames are where they were; the quad of frame 1 in the tour file runs over the wood at its lower left corner. Measured by eye at x2.",
+  "light": "multiply the print by the paper of this picture: print_quads.py shade on the new picture with --ref self, normalised on the shaded upper right part of the paper of frame 1, so that the slatted sun at its lower left stays on the print; no other gloss or shadow"
+ },
+ "frames": {
+  "boho-living-room": {
+   "curtains (reed blind)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "reeds and thread readable, light through them; stays paler than the listing because it is back-lit"
+   },
+   "framed-art (3 blank frames)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "oak frames did not move; paper blank and clean, spots gone; slatted sun crosses the lower left of frame 1"
+   },
+   "accent-sconces": {
+    "verdict": "open",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "no"
+    },
+    "note": "now the card lamp (open cage, cord round the arm; before it was another lamp); about 20-25% too large after 5 tries; right bulb looks almost off"
+   },
+   "wall-decor": {
+    "verdict": "open",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "no",
+     "size_within_10pct": "yes"
+    },
+    "note": "listing is honey straw, the picture stays dark brown as on the site today"
+   },
+   "rug (placeholder)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "not checkable",
+     "size_within_10pct": "not checkable"
+    },
+    "note": "one pattern, no ghost; the far left in the sun is pale but not burnt"
+   },
+   "planter + plant": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "clean leaves, one soft leaf shadow"
+   },
+   "basket": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "sofa-cover (gauze throw)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "cushions": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "orange and cream lean back; green is the most upright of the three but sits in the throw and against the orange one"
+   },
+   "burgundy throw": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "not checkable",
+     "size_within_10pct": "not checkable"
+    },
+    "note": ""
+   },
+   "table-runner": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "was a brown runner with a cream edge; now the card: cream openwork, one brown middle stripe, cream fringe"
+   },
+   "tray": {
+    "verdict": "open",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "no"
+    },
+    "note": "about 38 cm instead of 30"
+   },
+   "candle-holders": {
+    "verdict": "open",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "no",
+     "size_within_10pct": "yes"
+    },
+    "note": "the ring handle shows on neither piece now; candles unlit"
+   },
+   "bowl": {
+    "verdict": "open",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "no"
+    },
+    "note": "about 32 cm instead of 25"
+   },
+   "pendant": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "unchanged product; the cord now runs up out of the frame in front of the beam"
+   }
+  },
+  "mediterranean-master": {
+   "curtains": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "not checkable"
+    },
+    "note": ""
+   },
+   "bedside-sconces": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "equal pair, warm light on the wall; the cast shadow of the right lamp is drawn sharper than that of the left one"
+   },
+   "sill-vase": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "unchanged product"
+   },
+   "shelf-vase-left (clay jar)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "moved about 45 cm to the right, over the bed; size about +5%"
+   },
+   "shelf-vase-right": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "moved over the bed; mirrored jar/vase balance"
+   },
+   "planter (placeholder)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "not checkable",
+     "size_within_10pct": "not checkable"
+    },
+    "note": "tree larger than before"
+   },
+   "floor-lamp (placeholder)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "not checkable",
+     "size_within_10pct": "not checkable"
+    },
+    "note": ""
+   },
+   "magazine-holder": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "feet on the tiles, seen from above like the floor"
+   },
+   "nightstand-tray": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "nightstand-vase": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "trinket-dish": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "bedside-carafe (pitcher + jar)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "candle-holders": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "rim about 11-12 cm"
+   },
+   "pillowcases": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "bedding": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "not checkable"
+    },
+    "note": ""
+   },
+   "cushions": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "leans on the left pillow, corner sinks in the duvet"
+   },
+   "throw": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "real folds, sun over the left half; the ends lie on the bed, they do not hang to the floor"
+   }
+  },
+  "mediterranean-master-mb1": {
+   "curtains": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "not checkable"
+    },
+    "note": "one panel as today; on a dark rod, in MB0 the rod is light"
+   },
+   "bedside-sconces": {
+    "verdict": "open",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "no"
+    },
+    "note": "right lamp in size, left lamp about 15% too large; stronger orange glow on the left"
+   },
+   "sill-vase": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "moved to the left end of the sill"
+   },
+   "shelf-vase-left (clay jar)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "shelf-vase-right": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "planter (placeholder)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "not checkable",
+     "size_within_10pct": "not checkable"
+    },
+    "note": ""
+   },
+   "floor-lamp (placeholder)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "not checkable",
+     "size_within_10pct": "not checkable"
+    },
+    "note": "shade is a wider cone than in MB0"
+   },
+   "magazine-holder": {
+    "verdict": "open",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "no"
+    },
+    "note": "about 10-15% too large; the foot bars form a closed square, listing has two separate feet"
+   },
+   "nightstand-tray": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "nightstand-vase": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "smoother than the listing"
+   },
+   "trinket-dish": {
+    "verdict": "open",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "no",
+     "size_within_10pct": "yes"
+    },
+    "note": "reads as a thick block, not a flat slab"
+   },
+   "bedside-carafe (pitcher + jar)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "redder than the same set in MB0"
+   },
+   "candle-holders": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "pillowcases": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "bedding": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "not checkable"
+    },
+    "note": "cooler grey-beige than in MB0 because of the shade"
+   },
+   "cushions": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "throw": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "thrown over the corner of the bed, folds and tassels real; stripes jump direction at one fold"
+   }
+  },
+  "mediterranean-bath": {
+   "vanity-sconces": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "slab, black box, light only at top and bottom"
+   },
+   "shower-dispensers": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "a little pinker than the listing; stands in the niche shade"
+   },
+   "bath-mat": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "moved from the shower floor to the tiles outside; cut by the lower edge of the frame"
+   },
+   "shower-curtain": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "hangs on rings from a rail; the rail is new, before it hung on nothing"
+   },
+   "floor-planter (placeholder)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "not checkable",
+     "size_within_10pct": "not checkable"
+    },
+    "note": "cut by the left edge"
+   },
+   "towel-ladder (placeholder)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "not checkable",
+     "size_within_10pct": "not checkable"
+    },
+    "note": ""
+   },
+   "bath-towels": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "soap-dispenser": {
+    "verdict": "open",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "no",
+     "size_within_10pct": "yes"
+    },
+    "note": "colour greyer and shoulders rounder than the listing (sand yellow, straight)"
+   },
+   "toothbrush-cup": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "vanity-vase": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "about +10-15% to the cup"
+   },
+   "hand-towel": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   }
+  },
+  "mediterranean-bath-b1": {
+   "vanity-sconces (slab)": {
+    "verdict": "open",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "no"
+    },
+    "note": "about 15-20% too large; ladder top touches its lower edge in the view"
+   },
+   "shower-dispensers": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "wall-sconce (stone)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "about +10%"
+   },
+   "bath-mat": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "2:3, follows the tiles, warm sand"
+   },
+   "shower-curtain": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "rail is new, as in B2"
+   },
+   "floor-planter (placeholder)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "not checkable",
+     "size_within_10pct": "not checkable"
+    },
+    "note": "plant larger than before"
+   },
+   "towel-ladder (placeholder)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "not checkable",
+     "size_within_10pct": "not checkable"
+    },
+    "note": "square poles here, round poles in B2"
+   },
+   "bath-towels": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "stripes wider than in B2"
+   },
+   "toilet-paper-stand": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "post now goes through the spare rolls, as on the listing"
+   },
+   "ledge-planter (4 pots)": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": "two on each side of the flush plate; four in the right size do not fit beside it"
+   },
+   "candle (cup)": {
+    "verdict": "open",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "no"
+    },
+    "note": "about 15-20% too large; moved up to the window sill"
+   },
+   "toilet-brush": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   },
+   "bin": {
+    "verdict": "pass",
+    "answers": {
+     "on_surface": "yes",
+     "same_perspective": "yes",
+     "light_direction": "yes",
+     "shadow_soft": "yes",
+     "natural_edge": "yes",
+     "same_as_card": "yes",
+     "size_within_10pct": "yes"
+    },
+    "note": ""
+   }
+  }
+ }
+}

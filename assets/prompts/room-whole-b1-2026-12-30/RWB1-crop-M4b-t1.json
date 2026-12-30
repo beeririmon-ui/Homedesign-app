@@ -1,0 +1,35 @@
+{
+ "id": "RWB1-crop-M4b-t1",
+ "model": "gemini-3.1-flash-image",
+ "size": "2K",
+ "aspect_ratio": "1:1",
+ "seed": null,
+ "cost_usd": 0.103,
+ "inputs": [
+  {
+   "file": "c-M4.png",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha": "22c900b97c1b6016"
+  },
+  {
+   "file": "c-M4-box.png",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha": "0517ef9c13868d47"
+  },
+  {
+   "file": "ref-vase2.png",
+   "size": [
+    2048,
+    1024
+   ],
+   "sha": "0d7985c7129848e8"
+  }
+ ],
+ "prompt": "Image 1 is a close part of a photograph of a room; flat grey patches cover places where something was taken out. Image 2 is the same picture with magenta boxes that show the exact size and place of each object to photograph there. Never draw a box or a number, never leave grey. Each object is no bigger than its box; the rest of the grey is only the empty wall, floor or furniture that continues from around it.\nIn the box: the white unglazed hand-made clay vase of image 3 (left: studio photo, right: the same vase standing on a wall ledge). Copy its silhouette exactly: a mouth that slants like a spout and is higher on the right; a thick straight neck with one lower ring handle at the left and one higher ring handle at the right; a wide flat lopsided belly like a tilted plate, bulging more to the right; then a clear narrow waist; then a foot that widens like a bell. It is NOT a symmetric round urn: flared irregular mouth, two small ring handles high at the neck, wide lumpy belly, narrow waist, flared foot, standing on the top face of the white wall ledge, left side bright from the window, right side softly dark, thin dark contact line. It is exactly as high as the grey patch, not higher.\nEverything outside the grey stays exactly the same, same framing, same colours. Real camera photograph with the same light, softness and grain as image 1: soft unclipped shadows, natural edges, no outlines, no halos, no hard dark copy of the outline as shadow."
+}
