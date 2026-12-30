@@ -522,12 +522,12 @@
    },
    "run_list_id": "RL-japandi-girl-K-girl-d-cushions",
    "step": "d-cushions",
-   "layer": "layers/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
-   "shadow": "shadows/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+   "layer": "layers/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--fix18b.png",
+   "shadow": "shadows/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--fix18b.png",
    "edge_gates": {
     "jag": {
      "soft": 1.0,
-     "rough": 0.517,
+     "rough": 0.29,
      "ok": true
     },
     "shadow": {
@@ -538,14 +538,14 @@
     },
     "ok": true
    },
-   "alpha_px": 41644,
-   "alpha_255_px": 36264,
-   "shadow_px": 13808,
+   "alpha_px": 33170,
+   "alpha_255_px": 29758,
+   "shadow_px": 7253,
    "bbox_px": [
-    759,
-    882,
-    1174,
-    1030
+    760,
+    884,
+    1163,
+    1001
    ],
    "registration": {
     "method": "sift-affine",
@@ -568,7 +568,19 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-girl-K-girl-d-cushions.json",
    "z": 100,
    "shadow_z": 99,
-   "default": true
+   "default": true,
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "fix": {
+    "round": "QA round 18 second fix, 2026-12-30",
+    "by": "scripts/render/fb150_fix18b_beds.py",
+    "what": "the same cushion; the scraps of the default cover under it taken out, so covers 2 and 3 lie clean beside it",
+    "previous": {
+     "layer": "layers/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+     "shadow": "shadows/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png"
+    }
+   }
   },
   {
    "slot": "toy-basket",
@@ -577,34 +589,34 @@
    "option": null,
    "run_list_id": "RL-japandi-girl-K-girl-d-toy-basket",
    "step": "d-toy-basket",
-   "layer": "layers/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder.png",
-   "shadow": "shadows/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder.png",
+   "layer": "layers/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder--fix18b.png",
+   "shadow": "shadows/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder--fix18b.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.601,
+     "soft": 0.862,
+     "rough": 0.298,
      "ok": true
     },
     "contact": {
-     "dark": 0.704,
+     "dark": 0.363,
      "ok": true
     },
     "shadow": {
      "cut": 0,
-     "torn": 6,
+     "torn": 0,
      "note": false,
      "ok": true
     },
     "ok": true
    },
-   "alpha_px": 108648,
-   "alpha_255_px": 100689,
-   "shadow_px": 50602,
+   "alpha_px": 94158,
+   "alpha_255_px": 90406,
+   "shadow_px": 40580,
    "bbox_px": [
-    754,
-    1075,
-    1143,
-    1496
+    757,
+    1077,
+    1045,
+    1486
    ],
    "registration": {
     "method": "sift-affine",
@@ -627,7 +639,19 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-girl-K-girl-d-toy-basket.json",
    "z": 110,
    "shadow_z": 109,
-   "default": true
+   "default": true,
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "fix": {
+    "round": "QA round 18 second fix, 2026-12-30",
+    "by": "scripts/render/fb150_fix18b_beds.py",
+    "what": "the same basket without old cloth in the handles and beside it",
+    "previous": {
+     "layer": "layers/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder.png",
+     "shadow": "shadows/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder.png"
+    }
+   }
   }
  ],
  "wheels": {
@@ -1124,30 +1148,30 @@
     "option": null,
     "run_list_id": "RL-japandi-girl-K-girl-o2-bedding",
     "step": "o2-bedding",
-    "layer": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
-    "shadow": "shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+    "layer": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown--fix18b.png",
+    "shadow": "shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown--fix18b.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.88,
+      "soft": 0.815,
+      "rough": 0.437,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 0,
+      "torn": 17,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 155007,
-    "alpha_255_px": 127748,
-    "shadow_px": 0,
+    "alpha_px": 328048,
+    "alpha_255_px": 318339,
+    "shadow_px": 19348,
     "bbox_px": [
-     558,
-     952,
-     1723,
-     1503
+     452,
+     931,
+     1649,
+     1423
     ],
     "registration": {
      "method": "sift-affine",
@@ -1171,7 +1195,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 18 second fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18b_beds.py",
+     "what": "the striped set drawn whole under every cover: no blue strip beside the cover, no holes",
+     "previous": {
+      "layer": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+      "shadow": "shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png"
+     }
+    }
    },
    {
     "slot": "bedding",
@@ -1473,8 +1506,8 @@
     "run_list_id": "RL-japandi-girl-K-girl-o3-bedspread",
     "step": "o3-bedspread",
     "sku": "12000058941431805",
-    "layer": "layers/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-beige-150x200-556353.png",
-    "shadow": "shadows/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-beige-150x200-556353.png",
+    "layer": "layers/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-beige-150x200-556353--fix18b.png",
+    "shadow": "shadows/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-beige-150x200-556353--fix18b.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
@@ -1506,7 +1539,62 @@
      "changed_outside": 0
     },
     "default": false,
-    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-girl-K-girl-o3-bedspread.json"
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-girl-K-girl-o3-bedspread.json",
+    "fix": {
+     "round": "QA round 18 second fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18b_beds.py",
+     "what": "the blue-grey rim of the old bed along the edge of the cover in the colour of the cloth",
+     "previous": {
+      "layer": "layers/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-beige-150x200-556353.png",
+      "shadow": "shadows/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-beige-150x200-556353.png"
+     }
+    }
+   },
+   {
+    "step": "o4-bedspread",
+    "slot": "bedspread",
+    "product": "bedspread-cj-gauze-khaki-150x200",
+    "sku": "CJZW309263414NM",
+    "default": false,
+    "layer": "layers/K-girl/bedspread/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+    "shadow": "shadows/K-girl/bedspread/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.699,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 50,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 283419,
+    "alpha_255_px": 269624,
+    "shadow_px": 104433,
+    "bbox_px": [
+     680,
+     928,
+     1663,
+     1429
+    ],
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "replaces": {
+     "step": "o2-bedspread",
+     "product": "bedspread-cj-muslin-blanket-beige-150x200",
+     "sku": "CJCS235508402BY",
+     "why": "discontinued at CJ",
+     "was_default": false
+    },
+    "recoloured_from": "d-bedspread",
+    "method": "the drawn cloth of d-bedspread in the colour measured on the photo of the new SKU, L*a*b* [52.0, 5.0, 16.0] in the light of this room; outline and shadow unchanged",
+    "by": "scripts/render/fb150_fix18b_blanket.py",
+    "qa": "waiting"
    }
   ],
   "cushions": [
@@ -1519,12 +1607,12 @@
     },
     "run_list_id": "RL-japandi-girl-K-girl-d-cushions",
     "step": "d-cushions",
-    "layer": "layers/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
-    "shadow": "shadows/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+    "layer": "layers/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--fix18b.png",
+    "shadow": "shadows/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--fix18b.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.517,
+      "rough": 0.29,
       "ok": true
      },
      "shadow": {
@@ -1535,14 +1623,14 @@
      },
      "ok": true
     },
-    "alpha_px": 41644,
-    "alpha_255_px": 36264,
-    "shadow_px": 13808,
+    "alpha_px": 33170,
+    "alpha_255_px": 29758,
+    "shadow_px": 7253,
     "bbox_px": [
-     759,
-     882,
-     1174,
-     1030
+     760,
+     884,
+     1163,
+     1001
     ],
     "registration": {
      "method": "sift-affine",
@@ -1565,7 +1653,19 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-girl-K-girl-d-cushions.json",
     "z": 100,
     "shadow_z": 99,
-    "default": true
+    "default": true,
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "fix": {
+     "round": "QA round 18 second fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18b_beds.py",
+     "what": "the same cushion; the scraps of the default cover under it taken out, so covers 2 and 3 lie clean beside it",
+     "previous": {
+      "layer": "layers/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+      "shadow": "shadows/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png"
+     }
+    }
    },
    {
     "slot": "cushions",
@@ -1576,30 +1676,30 @@
     },
     "run_list_id": "RL-japandi-girl-K-girl-o2-cushions",
     "step": "o2-cushions",
-    "layer": "layers/K-girl/cushions/cushions-cj-linen-look-ivory.png",
-    "shadow": "shadows/K-girl/cushions/cushions-cj-linen-look-ivory.png",
+    "layer": "layers/K-girl/cushions/cushions-cj-linen-look-ivory--fix18b.png",
+    "shadow": "shadows/K-girl/cushions/cushions-cj-linen-look-ivory--fix18b.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.713,
+      "rough": 0.29,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 5,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 36074,
-    "alpha_255_px": 27652,
-    "shadow_px": 19682,
+    "alpha_px": 33180,
+    "alpha_255_px": 29758,
+    "shadow_px": 6988,
     "bbox_px": [
-     763,
-     872,
-     1174,
-     1028
+     760,
+     884,
+     1163,
+     1001
     ],
     "registration": {
      "method": "sift-affine",
@@ -1623,7 +1723,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 18 second fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18b_beds.py",
+     "what": "the ivory cushion whole: the tear closed, no scraps of old cloth under it",
+     "previous": {
+      "layer": "layers/K-girl/cushions/cushions-cj-linen-look-ivory.png",
+      "shadow": "shadows/K-girl/cushions/cushions-cj-linen-look-ivory.png"
+     }
+    }
    },
    {
     "slot": "cushions",
@@ -1681,34 +1790,34 @@
     "option": null,
     "run_list_id": "RL-japandi-girl-K-girl-d-toy-basket",
     "step": "d-toy-basket",
-    "layer": "layers/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder.png",
-    "shadow": "shadows/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder.png",
+    "layer": "layers/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder--fix18b.png",
+    "shadow": "shadows/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder--fix18b.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.601,
+      "soft": 0.862,
+      "rough": 0.298,
       "ok": true
      },
      "contact": {
-      "dark": 0.704,
+      "dark": 0.363,
       "ok": true
      },
      "shadow": {
       "cut": 0,
-      "torn": 6,
+      "torn": 0,
       "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 108648,
-    "alpha_255_px": 100689,
-    "shadow_px": 50602,
+    "alpha_px": 94158,
+    "alpha_255_px": 90406,
+    "shadow_px": 40580,
     "bbox_px": [
-     754,
-     1075,
-     1143,
-     1496
+     757,
+     1077,
+     1045,
+     1486
     ],
     "registration": {
      "method": "sift-affine",
@@ -1731,7 +1840,19 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-girl-K-girl-d-toy-basket.json",
     "z": 110,
     "shadow_z": 109,
-    "default": true
+    "default": true,
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "fix": {
+     "round": "QA round 18 second fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18b_beds.py",
+     "what": "the same basket without old cloth in the handles and beside it",
+     "previous": {
+      "layer": "layers/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder.png",
+      "shadow": "shadows/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder.png"
+     }
+    }
    }
   ],
   "pendant": [

@@ -1132,12 +1132,12 @@
     "option": null,
     "run_list_id": "RL-japandi-boy-K-boy-o2-bedding",
     "step": "o2-bedding",
-    "layer": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
-    "shadow": "shadows/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+    "layer": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown--fix18b.png",
+    "shadow": "shadows/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown--fix18b.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.713,
+      "soft": 0.953,
+      "rough": 0.361,
       "ok": true
      },
      "shadow": {
@@ -1148,14 +1148,14 @@
      },
      "ok": true
     },
-    "alpha_px": 59473,
-    "alpha_255_px": 46561,
-    "shadow_px": 0,
+    "alpha_px": 256252,
+    "alpha_255_px": 247562,
+    "shadow_px": 5186,
     "bbox_px": [
-     434,
-     931,
-     1730,
-     1403
+     441,
+     935,
+     1618,
+     1283
     ],
     "registration": {
      "method": "sift-affine",
@@ -1179,7 +1179,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 18 second fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18b_beds.py",
+     "what": "the striped set drawn whole: the turned duvet of the same product from our modern-country room at this bed, on the sheet of this bed; no torn grey, no blue, nothing under the hem",
+     "previous": {
+      "layer": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+      "shadow": "shadows/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png"
+     }
+    }
    },
    {
     "slot": "bedding",
@@ -1502,6 +1511,52 @@
     },
     "default": false,
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-japandi-boy-K-boy-o3-bedspread.json"
+   },
+   {
+    "step": "o4-bedspread",
+    "slot": "bedspread",
+    "product": "bedspread-cj-gauze-khaki-150x200",
+    "sku": "CJZW309263414NM",
+    "default": false,
+    "layer": "layers/K-boy/bedspread/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+    "shadow": "shadows/K-boy/bedspread/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.813,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 10,
+      "torn": 10,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 299083,
+    "alpha_255_px": 282596,
+    "shadow_px": 82410,
+    "bbox_px": [
+     663,
+     952,
+     1717,
+     1429
+    ],
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "replaces": {
+     "step": "o2-bedspread",
+     "product": "bedspread-cj-muslin-blanket-beige-150x200",
+     "sku": "CJCS235508402BY",
+     "why": "discontinued at CJ",
+     "was_default": false
+    },
+    "recoloured_from": "d-bedspread",
+    "method": "the drawn cloth of d-bedspread in the colour measured on the photo of the new SKU, L*a*b* [60.0, 5.0, 16.5] in the light of this room; outline and shadow unchanged",
+    "by": "scripts/render/fb150_fix18b_blanket.py",
+    "qa": "waiting"
    }
   ],
   "cushions": [

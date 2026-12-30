@@ -266,6 +266,56 @@
      "changed_outside": 0
     },
     "default": false
+   },
+   {
+    "step": "o3-bedspread",
+    "slot": "bedspread",
+    "product": "bedspread-cj-six-layer-gauze-quilt",
+    "sku": "CJYD278625005EV",
+    "option": {
+     "size": "150x200",
+     "other": "04-beige-khaki"
+    },
+    "default": false,
+    "layer": "layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt-04-beige-khaki--fix18b.png",
+    "shadow": "shadows/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt-04-beige-khaki--fix18b.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.934,
+      "rough": 0.678,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 80,
+      "torn": 37,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 192814,
+    "alpha_255_px": 174398,
+    "shadow_px": 63357,
+    "bbox_px": [
+     753,
+     902,
+     1463,
+     1447
+    ],
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "replaces": {
+     "step": "d-bedspread",
+     "product": "bedspread-cj-muslin-blanket-beige-150x200",
+     "sku": "CJCS235508402BY",
+     "why": "discontinued at CJ",
+     "was_default": true
+    },
+    "recoloured_from": "o2-bedspread",
+    "method": "the drawn cloth of o2-bedspread in the colour measured on the photo of the new SKU, L*a*b* [77.5, 3.0, 11.0] in the light of this room; outline and shadow unchanged",
+    "by": "scripts/render/fb150_fix18b_blanket.py",
+    "qa": "waiting"
    }
   ],
   "cushions": [
@@ -461,30 +511,30 @@
     "run_list_id": "RL-nordic-boy-K-boy-o2-pillowcase",
     "step": "o2-pillowcase",
     "sku": "CJYD223749804DW",
-    "layer": "layers/K-boy/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white.png",
-    "shadow": "shadows/K-boy/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white.png",
+    "layer": "layers/K-boy/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--fix18b.png",
+    "shadow": "shadows/K-boy/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--fix18b.png",
     "edge_gates": {
      "jag": {
-      "soft": 0.926,
-      "rough": 0.504,
+      "soft": 0.993,
+      "rough": 0.481,
       "ok": true
      },
      "shadow": {
-      "cut": 45,
-      "torn": 3,
-      "note": true,
+      "cut": 0,
+      "torn": 0,
+      "note": false,
       "ok": true
      },
      "ok": true
     },
-    "alpha_px": 85768,
-    "alpha_255_px": 79524,
-    "shadow_px": 20214,
+    "alpha_px": 84541,
+    "alpha_255_px": 78383,
+    "shadow_px": 16245,
     "bbox_px": [
      452,
      761,
-     943,
-     1008
+     936,
+     1009
     ],
     "registration": {
      "method": "sift-affine",
@@ -508,7 +558,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "QA round 18 second fix, 2026-12-30",
+     "by": "scripts/render/fb150_fix18b_beds.py",
+     "what": "the strip of the brown cushion and the scribbles on the wall taken out; a soft shadow of the pillow instead",
+     "previous": {
+      "layer": "layers/K-boy/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white.png",
+      "shadow": "shadows/K-boy/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white.png"
+     }
+    }
    }
   ],
   "toy-basket": [
