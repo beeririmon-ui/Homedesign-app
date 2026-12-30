@@ -1,0 +1,3119 @@
+{
+ "date": "2026-12-30",
+ "release": "MOCK66",
+ "final": false,
+ "after": "docs/qa/mock66-site-changes-2026-12-30.json",
+ "supersedes": "the bedroom, children, bathroom and work entries of mock66-site-changes-fb158-2026-12-30.json; the clean round 19 replacements are carried over here",
+ "counts": {
+  "entries": 89,
+  "apply_now": 34,
+  "on_hold": 55,
+  "by_action": {
+   "replace": 41,
+   "add": 48
+  }
+ },
+ "fields": "default: is this layer the default of its slot after the release. z: order in the render manifest (the site renumbers). option null = the card variant is named by step and sku. old_layer and json_pointers were read from the site manifests on disk. apply after MOCK65: old_layer and json_pointers were read from the MOCK65 working copy, not from the repo. set_sale: the picture stays, sale = soon. replace_product: another product takes the same place (product, sku, layer and shadow change together). set_default: the option at the pointer becomes the default . set_variant: same picture, another colour of the card is sold. remove_option: the option leaves the wheel. old_layer = the file in the MOCK65 working copy; old_layer_after_mock66 = the file that stands there if the MOCK66 or round 19 list was applied first. neighbours_to_wire false = do not wire the neighbours that the render manifest lists for the option",
+ "sets": {
+  "set:girl.warm-modern.bed": "ציפות C01 ו-C02, השכנים, הפלטה הנקייה והסל 149 יחד, ובאותו רגע Dune יורד מהגלגל",
+  "set:girl.nordic.bed": "שני הכיסויים המקופלים ושלוש הכריות המונמכות יחד עם C11 ו-C12, אחרי העברת הכרטיס",
+  "set:girl.mediterranean.bed": "שני הכיסויים המקופלים קודם; C07 ו-C08 אחרי העברת הכרטיס",
+  "set:master.warm-modern.bed": "ארבעת קובצי w0 יחד",
+  "set:master.japandi.bed": "שבעת הקבצים של סבב 19 יחד",
+  "set:<room>.<slot>": "שורה בודדת"
+ },
+ "entries": [
+  {
+   "frame": "girl.nordic",
+   "slot": "bedspread",
+   "step": "fold-nordic-1",
+   "option": null,
+   "product": "bedspread-cj-six-layer-gauze-150x200-light-gray",
+   "sku": "CJYD278625011KP",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-150x200-light-gray--fold-nordic-1.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-150x200-light-gray--fold-nordic-1.png",
+   "light": null,
+   "z": 50,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-150x200-light-gray.png",
+   "old_layer_after_mock66": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-150x200-light-gray--fix18b.png",
+   "json_pointers": [
+    "/layers/4",
+    "/wheels/bedspread/sets/bedspread-cj-six-layer-gauze-150x200-light-gray-room"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "set": "set:girl.nordic.bed",
+   "hold": "יחד עם C11 ו-C12 (הכרטיס של הציפות רק ב-data/leads): עם מצעי Dune הקיפול חושף ציור מטושטש בתמונת ברירת המחדל",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הקיפול נראה טבעי, נקי עם כל המצעים. חייב לעלות עם שלוש הכריות המונמכות: בלעדיהן הכרית מרחפת מעל המיטה, ב-×1. מצעי הפסים ו-Dune, שהיו מוסתרים, נראים עכשיו מטושטשים"
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "bedspread",
+   "step": "fold-nordic-2",
+   "option": null,
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "sku": "CJYD2786250",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fold-nordic-2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fold-nordic-2.png",
+   "light": null,
+   "z": 50,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+   "old_layer_after_mock66": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fix18.png",
+   "json_pointers": [
+    "/wheels/bedspread/sets/bedspread-cj-six-layer-gauze-quilt-04-beige-khaki"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "set": "set:girl.nordic.bed",
+   "hold": "יחד עם C11 ו-C12 (הכרטיס של הציפות רק ב-data/leads): עם מצעי Dune הקיפול חושף ציור מטושטש בתמונת ברירת המחדל",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כמו fold-nordic-1"
+  },
+  {
+   "frame": "girl.mediterranean",
+   "slot": "bedspread",
+   "step": "fold-med-1",
+   "option": null,
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "sku": "CJYD2786250",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-girl/fb158/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fold-med-1.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-girl/fb158/shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fold-med-1.png",
+   "light": null,
+   "z": 90,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/mediterranean-girl/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--f14.png",
+   "json_pointers": [
+    "/layers/8",
+    "/wheels/bedspread/sets/bedspread-cj-six-layer-gauze-quilt-04-beige-khaki"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.mediterranean.manifest.json",
+   "set": "set:girl.mediterranean.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "טבעי ונקי עם כל חמשת המצעים"
+  },
+  {
+   "frame": "girl.mediterranean",
+   "slot": "bedspread",
+   "step": "fold-med-2",
+   "option": null,
+   "product": "bedspread-aliexpress-muslin-6-layer-lake-blue-150x200-556353",
+   "sku": "12000058941431825",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-girl/fb158/layers/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-lake-blue-150x200-556353--fold-med-2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-girl/fb158/shadows/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-lake-blue-150x200-556353--fold-med-2.png",
+   "light": null,
+   "z": 90,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/mediterranean-girl/layers/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-lake-blue-150x200-556353--f14.png",
+   "json_pointers": [
+    "/wheels/bedspread/sets/bedspread-aliexpress-muslin-6-layer-lake-blue-150x200-556353"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.mediterranean.manifest.json",
+   "set": "set:girl.mediterranean.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כמו fold-med-1"
+  },
+  {
+   "frame": "master-mb1.modern-country",
+   "slot": "pillowcases",
+   "step": "c1_pillow1",
+   "option": null,
+   "product": "pillowcases-cj-linen-pair-coconut-button",
+   "sku": "CJYD2803805",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/fb158/layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--c1_pillow1.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/fb158/shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--c1_pillow1.png",
+   "light": null,
+   "z": 20,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+   "old_layer_after_mock66": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--fix18c.png",
+   "json_pointers": [
+    "/layers/1",
+    "/wheels/pillowcases/sets/pillowcases-cj-linen-pair-coconut-button"
+   ],
+   "manifest": "site/tools/tour/fb148/master-mb1.modern-country.manifest.json",
+   "set": "set:master-mb1.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "השארית הירוקה והמשולש הבהיר נעלמו"
+  },
+  {
+   "frame": "master-mb1.modern-country",
+   "slot": "throw",
+   "step": "c1_throw2",
+   "option": null,
+   "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+   "sku": "CJYD308038203CX",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/fb158/layers/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--c1_throw2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/fb158/shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--c1_throw2.png",
+   "light": null,
+   "z": 30,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2.png",
+   "old_layer_after_mock66": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2--fix18c.png",
+   "json_pointers": [
+    "/wheels/throw/sets/throw-cj-cotton-gauze-fringe-200x230-linen"
+   ],
+   "manifest": "site/tools/tour/fb148/master-mb1.modern-country.manifest.json",
+   "set": "set:master-mb1.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "קו המתאר חזר והקרע סגור; הטלאי חלק מעט משאר המארג, ב-×2"
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "pillowcases",
+   "step": "w0_pillow",
+   "option": null,
+   "product": "pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs",
+   "sku": null,
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs--w0_pillow.png",
+   "shadow": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs--w0_pillow.png",
+   "light": null,
+   "z": 50,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs-fb77.png",
+   "old_layer_after_mock66": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs-fb77--fix18c.png",
+   "json_pointers": [
+    "/layers/16"
+   ],
+   "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-fb16-fb94c.json",
+   "set": "set:master.warm-modern.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "שתי הכריות שלמות וטבעיות"
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "bedding",
+   "step": "w0_bedding1",
+   "option": null,
+   "product": "bedding-cj-washed-linen-natural-set-natural-linen-1-8m",
+   "sku": null,
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/layers/MB0/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m--w0_bedding1.png",
+   "shadow": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/shadows/MB0/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m--w0_bedding1.png",
+   "light": null,
+   "z": 52,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m-fb15.png",
+   "json_pointers": [
+    "/layers/17"
+   ],
+   "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-fb16-fb94c.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-wheels-r1-fb94c.json",
+     "json_pointers": [
+      "/layers/17"
+     ]
+    },
+    {
+     "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-wheels-r2-fb94c.json",
+     "json_pointers": [
+      "/layers/17",
+      "/wheels/bedding/sets/bedding-cj-washed-linen-natural-set-natural-linen-1-8m"
+     ]
+    }
+   ],
+   "set": "set:master.warm-modern.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "רק הצל השתנה; נקי"
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "bedding",
+   "step": "w0_bedding2",
+   "option": null,
+   "product": "bedding-cj-washed-cotton-khaki-set-220x240",
+   "sku": null,
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/layers/MB0/bedding/bedding-cj-washed-cotton-khaki-set-220x240--w0_bedding2.png",
+   "shadow": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/shadows/MB0/bedding/bedding-cj-washed-cotton-khaki-set-220x240--w0_bedding2.png",
+   "light": null,
+   "z": 52,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/bedding/bedding-cj-washed-cotton-khaki-set-220x240.png",
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-washed-cotton-khaki-set-220x240"
+   ],
+   "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-wheels-r2-fb94c.json",
+   "set": "set:master.warm-modern.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "רק הצל השתנה; נקי"
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "cushions",
+   "step": "w0_cushion1",
+   "option": null,
+   "product": "cushions-cj-boucle-teddy-milk-tea-30x50",
+   "sku": null,
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/layers/MB0/cushions/cushions-cj-boucle-teddy-milk-tea-30x50--w0_cushion1.png",
+   "shadow": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/shadows/MB0/cushions/cushions-cj-boucle-teddy-milk-tea-30x50--w0_cushion1.png",
+   "light": null,
+   "z": 55,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/cushions/cushions-cj-boucle-teddy-milk-tea-30x50.png",
+   "json_pointers": [
+    "/layers/18"
+   ],
+   "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-fb16-fb94c.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-wheels-r1-fb94c.json",
+     "json_pointers": [
+      "/layers/18"
+     ]
+    },
+    {
+     "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-wheels-r2-fb94c.json",
+     "json_pointers": [
+      "/layers/18"
+     ]
+    }
+   ],
+   "set": "set:master.warm-modern.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הצל רך וטבעי; נשאר פירור לבן ליד הפינה השמאלית, ב-×2"
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "throw",
+   "step": "w1_throw1",
+   "option": null,
+   "product": "sofa-cover-cj-cotton-muslin-fringe-pecan-150x200",
+   "sku": null,
+   "layer": "assets/renders/master/warm-modern/mb1-2026-11-19/fb158/layers/MB1/throw/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200--w1_throw1.png",
+   "shadow": "assets/renders/master/warm-modern/mb1-2026-11-19/fb158/shadows/MB1/throw/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200--w1_throw1.png",
+   "light": null,
+   "z": 58,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/throw/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200.png",
+   "json_pointers": [
+    "/layers/20"
+   ],
+   "manifest": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-fb16-fix1-fb94c.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-r2-nodisc-fb94c.json",
+     "json_pointers": [
+      "/layers/20",
+      "/wheels/throw/sets/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200"
+     ]
+    }
+   ],
+   "set": "set:master-mb1.warm-modern.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הקצה הרחוק שלם, והפרנזים ברורים"
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "throw",
+   "step": "w1_throw2",
+   "option": null,
+   "product": "sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200",
+   "sku": null,
+   "layer": "assets/renders/master/warm-modern/mb1-2026-11-19/fb158/layers/MB1/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200--w1_throw2.png",
+   "shadow": "assets/renders/master/warm-modern/mb1-2026-11-19/fb158/shadows/MB1/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200--w1_throw2.png",
+   "light": null,
+   "z": 58,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200.png",
+   "old_layer_after_mock66": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200--fix18c.png",
+   "json_pointers": [
+    "/wheels/throw/sets/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200"
+   ],
+   "manifest": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-r2-nodisc-fb94c.json",
+   "set": "set:master-mb1.warm-modern.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כמו w1_throw1; הפס האפרסקי נעלם"
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "throw",
+   "step": "w1_throw3",
+   "option": null,
+   "product": "sofa-cover-cj-cotton-muslin-fringe-clay-150x200",
+   "sku": null,
+   "layer": "assets/renders/master/warm-modern/mb1-2026-11-19/fb158/layers/MB1/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200--w1_throw3.png",
+   "shadow": "assets/renders/master/warm-modern/mb1-2026-11-19/fb158/shadows/MB1/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200--w1_throw3.png",
+   "light": null,
+   "z": 58,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200.png",
+   "old_layer_after_mock66": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200--fix18c.png",
+   "json_pointers": [
+    "/wheels/throw/sets/sofa-cover-cj-cotton-muslin-fringe-clay-150x200"
+   ],
+   "manifest": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-r2-nodisc-fb94c.json",
+   "set": "set:master-mb1.warm-modern.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כמו w1_throw1; הפס האפרסקי נעלם"
+  },
+  {
+   "frame": "work.japandi",
+   "slot": "chair-throw",
+   "step": "fb158-133-neighbour",
+   "option": null,
+   "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-work/fb158/layers/W0/chair-throw/throw-cj-cotton-gauze-fringe-200x230-linen--with-fb158.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-work/fb158/shadows/W0/chair-throw/throw-cj-cotton-gauze-fringe-200x230-linen--with-fb158.png",
+   "light": null,
+   "z": 100,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-work/layers/W0/chair-throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
+   "json_pointers": [
+    "/layers/9",
+    "/wheels/chair-throw/sets/throw-cj-cotton-gauze-fringe-200x230-linen"
+   ],
+   "manifest": "site/tools/tour/fb148/work.japandi.manifest.json",
+   "set": "set:work.japandi.desk-dish",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "מוריד כתם אפור מאחורי הצלוחית, גם בברירת המחדל"
+  },
+  {
+   "frame": "work.japandi",
+   "slot": "desk-dish",
+   "step": "fb158-133",
+   "option": null,
+   "product": "trinket-dish-cj-reactive-glaze-oval-dish-9",
+   "sku": "CJCF172881704DW",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-work/fb158/layers/W0/desk-dish/trinket-dish-cj-reactive-glaze-oval-dish-9--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-work/fb158/shadows/W0/desk-dish/trinket-dish-cj-reactive-glaze-oval-dish-9.png",
+   "light": null,
+   "z": 90,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/work.japandi.manifest.json",
+   "set": "set:work.japandi.desk-dish",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הגודל, הגוון והמגע תקינים. הקצוות מחודדים מעט מהמק\"ט, והנקודות הבהירות של הזיגוג כמעט לא נראות. צריך את שמיכת הכיסא הנקייה: בלעדיה נשאר כתם אפור מאחורי הצלוחית",
+   "stock": {
+    "in_stock": null,
+    "date": null,
+    "qty": null,
+    "source": "not read"
+   },
+   "neighbours_to_wire": true
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "nightstand-vase",
+   "step": "fb158-64",
+   "option": null,
+   "product": "nightstand-vase-cj-arch-bottle-cream-24",
+   "sku": "CJJJJTCC01054-Arch",
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/layers/MB0/nightstand-vase/nightstand-vase-cj-arch-bottle-cream-24.png",
+   "shadow": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/shadows/MB0/nightstand-vase/nightstand-vase-cj-arch-bottle-cream-24.png",
+   "light": null,
+   "z": 46,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-fb16-fb94c.json",
+   "set": "set:master.warm-modern.nightstand-vase",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/nightstand-vase-cj-arch-bottle-cream-24.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הגודל, הפתח והגוון תואמים; הכתפיים מעט משופעות. **לא להעלות את השכנים של השורה** (bedding, pillowcases, _plate): על הכרית הכתומה מופיעים עלים ירוקים ותפר בהיר, ב-×1. בלעדיהם נקי",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 10030,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "nightstand-vase",
+   "step": "fb158-66",
+   "option": null,
+   "product": "nightstand-vase-cj-arch-bottle-cream-24",
+   "sku": "CJJJJTCC01054-Arch",
+   "layer": "assets/renders/master/warm-modern/mb1-2026-11-19/fb158/layers/MB1/nightstand-vase/nightstand-vase-cj-arch-bottle-cream-24.png",
+   "shadow": "assets/renders/master/warm-modern/mb1-2026-11-19/fb158/shadows/MB1/nightstand-vase/nightstand-vase-cj-arch-bottle-cream-24.png",
+   "light": null,
+   "z": 46,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-fb16-fix1-fb94c.json",
+   "set": "set:master-mb1.warm-modern.nightstand-vase",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/nightstand-vase-cj-arch-bottle-cream-24.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "נקי, ורובו נראה מעל המיטה; החלק התחתון של הפתח מוסתר. **לא להעלות את השכנים של השורה** (bedding, pillowcases, _plate): הם מורידים את הצל ומשנים את הכריות",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 10030,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "trinket-dish",
+   "step": "fb158-68",
+   "option": null,
+   "product": "trinket-dish-cj-dark-wood-footed-13",
+   "sku": "CJYD232941403CX",
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/layers/MB0/trinket-dish/trinket-dish-cj-dark-wood-footed-13.png",
+   "shadow": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/shadows/MB0/trinket-dish/trinket-dish-cj-dark-wood-footed-13.png",
+   "light": null,
+   "z": 46,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-fb16-fb94c.json",
+   "set": "set:master.warm-modern.trinket-dish",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/trinket-dish-cj-dark-wood-footed-13.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "העגול של המק\"ט, רגלי הכדור והגודל נכונים. **לא להעלות את השכנים של השורה**: הם פוגעים בכריות",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 6377,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "master.boho",
+   "slot": "trinket-dish",
+   "step": "fb158-72",
+   "option": null,
+   "product": "trinket-dish-cj-dark-wood-footed-13",
+   "sku": "CJYD232941403CX",
+   "layer": "assets/renders/fb148-2026-12-25/boho-master/fb158/layers/MB0/trinket-dish/trinket-dish-cj-dark-wood-footed-13.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-master/fb158/shadows/MB0/trinket-dish/trinket-dish-cj-dark-wood-footed-13.png",
+   "light": null,
+   "z": 100,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/master.boho.manifest.json",
+   "set": "set:master.boho.trinket-dish",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/trinket-dish-cj-dark-wood-footed-13.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "תואם; כשליש מוסתר מאחורי השמיכה, אבל המוצר מזוהה",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 6377,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "nightstand-tray",
+   "step": "fb158-81",
+   "option": null,
+   "product": "desk-tray-cj-walnut-oval-27x18",
+   "sku": "CJYD375218902BY",
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/layers/MB0/nightstand-tray/desk-tray-cj-walnut-oval-27x18.png",
+   "shadow": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/shadows/MB0/nightstand-tray/desk-tray-cj-walnut-oval-27x18.png",
+   "light": null,
+   "z": 44,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-fb16-fb94c.json",
+   "set": "set:master.warm-modern.nightstand-tray",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הצורה והגודל תקינים. **לא להעלות את השכנים של השורה**: הם פוגעים בכריות",
+   "stock": {
+    "in_stock": null,
+    "date": null,
+    "qty": null,
+    "source": "not read"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "bath.warm-modern",
+   "slot": "soap-dispenser",
+   "step": "fb158-93",
+   "option": null,
+   "product": "soap-dispenser-cj-greige-round-ceramic-14",
+   "sku": "CJYD290037608HS",
+   "layer": "assets/renders/bath/warm-modern/stage1-2026-11-17/fb158/layers/B2/soap-dispenser/soap-dispenser-cj-greige-round-ceramic-14.png",
+   "shadow": "assets/renders/bath/warm-modern/stage1-2026-11-17/fb158/shadows/B2/soap-dispenser/soap-dispenser-cj-greige-round-ceramic-14.png",
+   "light": null,
+   "z": 46,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/bath/warm-modern/stage1-2026-11-17/layers/manifest-fb16.json",
+   "set": "set:bath.warm-modern.soap-dispenser",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/soap-dispenser-cj-greige-round-ceramic-14.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הצורה, המשאבה והגודל תואמים; מעט אפור יותר מהגריג' של המק\"ט",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 5358,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "bath.warm-modern",
+   "slot": "vanity-tray",
+   "step": "fb158-95",
+   "option": null,
+   "product": "desk-tray-cj-walnut-oval-27x18",
+   "sku": "CJYD375218902BY",
+   "layer": "assets/renders/bath/warm-modern/stage1-2026-11-17/fb158/layers/B2/vanity-tray/desk-tray-cj-walnut-oval-27x18.png",
+   "shadow": "assets/renders/bath/warm-modern/stage1-2026-11-17/fb158/shadows/B2/vanity-tray/desk-tray-cj-walnut-oval-27x18.png",
+   "light": null,
+   "z": 44,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/bath/warm-modern/stage1-2026-11-17/layers/manifest-fb16.json",
+   "set": "set:bath.warm-modern.vanity-tray",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הצורה והגודל תואמים; הסבון והכוס יושבים עליו נכון",
+   "stock": {
+    "in_stock": null,
+    "date": null,
+    "qty": null,
+    "source": "not read"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "bath-b1.warm-modern",
+   "slot": "window-sill-vase",
+   "step": "fb158-96",
+   "option": null,
+   "product": "nightstand-vase-cj-arch-bottle-cream-24",
+   "sku": "CJJJJTCC01054-Arch",
+   "layer": "assets/renders/bath/warm-modern/b1-2026-11-19/fb158/layers/B1/window-sill-vase/nightstand-vase-cj-arch-bottle-cream-24.png",
+   "shadow": "assets/renders/bath/warm-modern/b1-2026-11-19/fb158/shadows/B1/window-sill-vase/nightstand-vase-cj-arch-bottle-cream-24.png",
+   "light": null,
+   "z": 46,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/bath/warm-modern/b1-2026-11-19/layers/manifest-fb16.json",
+   "set": "set:bath-b1.warm-modern.window-sill-vase",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/nightstand-vase-cj-arch-bottle-cream-24.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הגודל, הפתח והגוון תואמים; הכתפיים מעט משופעות מהמק\"ט. **לא להעלות את השכנים של השורה** (bin, _plate): הם פוגעים בפח בצד השני של החדר",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 10030,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "bath-b1.warm-modern",
+   "slot": "toilet-brush",
+   "step": "fb158-99",
+   "option": null,
+   "product": "toilet-brush-cj-black-steel-cylinder-40",
+   "sku": "CJYS173905602BY",
+   "layer": "assets/renders/bath/warm-modern/b1-2026-11-19/fb158/layers/B1/toilet-brush/toilet-brush-cj-black-steel-cylinder-40.png",
+   "shadow": "assets/renders/bath/warm-modern/b1-2026-11-19/fb158/shadows/B1/toilet-brush/toilet-brush-cj-black-steel-cylinder-40.png",
+   "light": null,
+   "z": 48,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/bath/warm-modern/b1-2026-11-19/layers/manifest-fb16.json",
+   "set": "set:bath-b1.warm-modern.toilet-brush",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/toilet-brush-cj-black-steel-cylinder-40.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הצורה והגודל תואמים. **לא להעלות את השכנים של השורה** (bin, _plate): הם מציירים פס וחתך אדמדם על הפח ושוברים את הפנל. בלעדיהם נקי; נשאר כתם בהיר קטן על הקיר מעל הידית, ב-×2",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 14549,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "bath.warm-modern",
+   "slot": "storage-basket",
+   "step": "fb158-100",
+   "option": null,
+   "product": "storage-basket-cj-chunky-rope-cream-34x28",
+   "sku": "CJJJJTFZ00160-White L",
+   "layer": "assets/renders/bath/warm-modern/stage1-2026-11-17/fb158/layers/B2/storage-basket/storage-basket-cj-chunky-rope-cream-34x28.png",
+   "shadow": "assets/renders/bath/warm-modern/stage1-2026-11-17/fb158/shadows/B2/storage-basket/storage-basket-cj-chunky-rope-cream-34x28.png",
+   "light": null,
+   "z": 38,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/bath/warm-modern/stage1-2026-11-17/layers/manifest-fb16.json",
+   "set": "set:bath.warm-modern.storage-basket",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/storage-basket-cj-chunky-rope-cream-34x28.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הגודל, הידיות והגוון תואמים; הסריגה מעט עדינה מהחבל העבה שבמק\"ט",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 12680,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "bath.nordic",
+   "slot": "storage-basket",
+   "step": "fb158-101",
+   "option": null,
+   "product": "storage-basket-cj-chunky-rope-cream-34x28",
+   "sku": "CJJJJTFZ00160-White L",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-bath/fb158/layers/B2/storage-basket/storage-basket-cj-chunky-rope-cream-34x28.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-bath/fb158/shadows/B2/storage-basket/storage-basket-cj-chunky-rope-cream-34x28.png",
+   "light": null,
+   "z": 30,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/bath.nordic.manifest.json",
+   "set": "set:bath.nordic.storage-basket",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/storage-basket-cj-chunky-rope-cream-34x28.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כמו 100; יושב נכון על המדף, גם עם המגבות האחרות",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 12680,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "master.boho",
+   "slot": "candle-holders",
+   "step": "fb158-106",
+   "option": null,
+   "product": "candle-holders-cj-terracotta-spiral-disc-12",
+   "sku": "CJJT166409402BY",
+   "layer": "assets/renders/fb148-2026-12-25/boho-master/fb158/layers/MB0/candle-holders/candle-holders-cj-terracotta-spiral-disc-12.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-master/fb158/shadows/MB0/candle-holders/candle-holders-cj-terracotta-spiral-disc-12.png",
+   "light": null,
+   "z": 90,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/master.boho.manifest.json",
+   "set": "set:master.boho.candle-holders",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/candle-holders-cj-terracotta-spiral-disc-12.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הדיסקה, הצינור והגודל תואמים; נמכר פמוט אחד, הנר לא כלול",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 10205,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "master-mb1.boho",
+   "slot": "candle-holders",
+   "step": "fb158-107",
+   "option": null,
+   "product": "candle-holders-cj-terracotta-spiral-disc-12",
+   "sku": "CJJT166409402BY",
+   "layer": "assets/renders/fb148-2026-12-25/boho-master/fb158/layers/MB1/candle-holders/candle-holders-cj-terracotta-spiral-disc-12.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-master/fb158/shadows/MB1/candle-holders/candle-holders-cj-terracotta-spiral-disc-12.png",
+   "light": null,
+   "z": 100,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/master-mb1.boho.manifest.json",
+   "set": "set:master-mb1.boho.candle-holders",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/candle-holders-cj-terracotta-spiral-disc-12.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כמו 106",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 10205,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "nightstand-vase",
+   "step": "fb158-108",
+   "option": null,
+   "product": "sill-vase-cj-matte-black-bottle-22",
+   "sku": "CJJJJTJT21188-Black-L",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/fb158/layers/MB0/nightstand-vase/sill-vase-cj-matte-black-bottle-22.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/fb158/shadows/MB0/nightstand-vase/sill-vase-cj-matte-black-bottle-22.png",
+   "light": null,
+   "z": 60,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.nightstand-vase",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/sill-vase-cj-matte-black-bottle-22.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הצורה, הגובה והשחור המט תואמים; נקי עם כל המגשים",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 12798,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "master-mb1.japandi",
+   "slot": "nightstand-vase",
+   "step": "fb158-109",
+   "option": null,
+   "product": "sill-vase-cj-matte-black-bottle-22",
+   "sku": "CJJJJTJT21188-Black-L",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/fb158/layers/MB1/nightstand-vase/sill-vase-cj-matte-black-bottle-22.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/fb158/shadows/MB1/nightstand-vase/sill-vase-cj-matte-black-bottle-22.png",
+   "light": null,
+   "z": 60,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/master-mb1.japandi.manifest.json",
+   "set": "set:master-mb1.japandi.nightstand-vase",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/sill-vase-cj-matte-black-bottle-22.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כמו 108",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 12798,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "master-mb1.nordic",
+   "slot": "nightstand-vase",
+   "step": "fb158-112",
+   "option": null,
+   "product": "nightstand-vase-cj-matte-white-bottle-22",
+   "sku": "CJJJJTJT21188-White-L",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-master/fb158/layers/MB1/nightstand-vase/nightstand-vase-cj-matte-white-bottle-22.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-master/fb158/shadows/MB1/nightstand-vase/nightstand-vase-cj-matte-white-bottle-22.png",
+   "light": null,
+   "z": 80,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/master-mb1.nordic.manifest.json",
+   "set": "set:master-mb1.nordic.nightstand-vase",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/nightstand-vase-cj-matte-white-bottle-22.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הצורה והגובה תואמים; הלבן קר מעט מהמק\"ט",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 10570,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "bath.japandi",
+   "slot": "soap-dispenser",
+   "step": "fb158-118",
+   "option": null,
+   "product": "soap-dispenser-cj-black-round-ceramic-14",
+   "sku": "CJYD290037604DW",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-bath/fb158/layers/B2/soap-dispenser/soap-dispenser-cj-black-round-ceramic-14.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/fb158/shadows/B2/soap-dispenser/soap-dispenser-cj-black-round-ceramic-14.png",
+   "light": null,
+   "z": 80,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/bath.japandi.manifest.json",
+   "set": "set:bath.japandi.soap-dispenser",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/soap-dispenser-cj-black-round-ceramic-14.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הגודל, הגימור והמשאבה תואמים; הכתף מעוגלת יותר, ובמק\"ט הגוף מתרחב כלפי מטה",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 9318,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "bath.nordic",
+   "slot": "soap-dispenser",
+   "step": "fb158-119",
+   "option": null,
+   "product": "soap-dispenser-cj-black-round-ceramic-14",
+   "sku": "CJYD290037604DW",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-bath/fb158/layers/B2/soap-dispenser/soap-dispenser-cj-black-round-ceramic-14.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-bath/fb158/shadows/B2/soap-dispenser/soap-dispenser-cj-black-round-ceramic-14.png",
+   "light": null,
+   "z": 40,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/bath.nordic.manifest.json",
+   "set": "set:bath.nordic.soap-dispenser",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/soap-dispenser-cj-black-round-ceramic-14.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כמו 118; קצה תחתון מעט משונן ב-×2",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 9318,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "bath-b1.mediterranean",
+   "slot": "toilet-brush",
+   "step": "fb158-120",
+   "option": null,
+   "product": "toilet-brush-cj-black-steel-cylinder-40",
+   "sku": "CJYS173905602BY",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-bath/fb158/layers/B1/toilet-brush/toilet-brush-cj-black-steel-cylinder-40.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-bath/fb158/shadows/B1/toilet-brush/toilet-brush-cj-black-steel-cylinder-40.png",
+   "light": null,
+   "z": 120,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/bath-b1.mediterranean.manifest.json",
+   "set": "set:bath-b1.mediterranean.toilet-brush",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/toilet-brush-cj-black-steel-cylinder-40.json אל data/products; שילוב: לנקות את שכבת bath-mat-cj-solid-wood-slatted-61x45 מהידית הישנה",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הצורה והגודל תואמים. **מוחזק:** עם שטיח העץ (solid-wood-slatted) נראית ידית כפולה, ב-×1; שארית המברשת הישנה נמצאת בשכבת השטיח",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 14549,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "work.boho",
+   "slot": "desk-dish",
+   "step": "fb158-130",
+   "option": null,
+   "product": "trinket-dish-cj-dark-wood-footed-13",
+   "sku": "CJYD232941403CX",
+   "layer": "assets/renders/fb148-2026-12-25/boho-work/fb158/layers/W0/desk-dish/trinket-dish-cj-dark-wood-footed-13--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-work/fb158/shadows/W0/desk-dish/trinket-dish-cj-dark-wood-footed-13--v2.png",
+   "light": null,
+   "z": 110,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/work.boho.manifest.json",
+   "set": "set:work.boho.desk-dish",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/trinket-dish-cj-dark-wood-footed-13.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "העגול של המק\"ט, רגלי כדור וגודל נכונים; העץ מעט סגלגל, המגע רך",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 6377,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "work.boho",
+   "slot": "desk-dish",
+   "step": "fb158-131",
+   "option": null,
+   "product": "trinket-dish-cj-reactive-glaze-oval-dish-9",
+   "sku": "CJCF172881703CX",
+   "layer": "assets/renders/fb148-2026-12-25/boho-work/fb158/layers/W0/desk-dish/trinket-dish-cj-reactive-glaze-oval-dish-9.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-work/fb158/shadows/W0/desk-dish/trinket-dish-cj-reactive-glaze-oval-dish-9.png",
+   "light": null,
+   "z": 110,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/work.boho.manifest.json",
+   "set": "set:work.boho.desk-dish",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הזיגוג החום-קרם והגודל תואמים; השפה מעט מרוחה ב-×2",
+   "stock": {
+    "in_stock": null,
+    "date": null,
+    "qty": null,
+    "source": "not read"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "work.warm-modern",
+   "slot": "desk-tray",
+   "step": "fb158-134",
+   "option": null,
+   "product": "desk-tray-cj-walnut-oval-27x18",
+   "sku": "CJYD375218902BY",
+   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/fb158/layers/W0/desk-tray/desk-tray-cj-walnut-oval-27x18.png",
+   "shadow": "assets/renders/work/warm-modern/stage1-2026-11-20/fb158/shadows/W0/desk-tray/desk-tray-cj-walnut-oval-27x18.png",
+   "light": null,
+   "z": 44,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-fb16-fix1-fb94b.json",
+   "set": "set:work.warm-modern.desk-tray",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הצורה, הגודל והגוון תואמים; נקי עם שני האגרטלים",
+   "stock": {
+    "in_stock": null,
+    "date": null,
+    "qty": null,
+    "source": "not read"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "work.boho",
+   "slot": "desk-tray",
+   "step": "fb158-135",
+   "option": null,
+   "product": "tray-cj-acacia-octagon-25",
+   "sku": "CJJJJTJT22692-MTP1017 35",
+   "layer": "assets/renders/fb148-2026-12-25/boho-work/fb158/layers/W0/desk-tray/tray-cj-acacia-octagon-25.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-work/fb158/shadows/W0/desk-tray/tray-cj-acacia-octagon-25.png",
+   "light": null,
+   "z": 140,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/work.boho.manifest.json",
+   "set": "set:work.boho.desk-tray",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/tray-cj-acacia-octagon-25.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "מתומן, 25 ס\"מ, שוכב נכון; נקי עם הכוסות האחרות",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 10000,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "toy-basket",
+   "step": "fb158-138",
+   "option": null,
+   "product": "toy-basket-cj-jute-cloth-box-38x27",
+   "sku": "CJCC115082905EV",
+   "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb158/layers/K-boy/toy-basket/toy-basket-cj-jute-cloth-box-38x27.png",
+   "shadow": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb158/shadows/K-boy/toy-basket/toy-basket-cj-jute-cloth-box-38x27.png",
+   "light": null,
+   "z": 60,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-fb16-fb94c.json",
+   "set": "set:boy.warm-modern.toy-basket",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/toy-basket-cj-jute-cloth-box-38x27.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הבד, הידיות והגודל תואמים; מדרגה קטנה בקצה השמאלי, ב-×2. נקי עם כל השמיכות. לא צריך את השכנים",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 28778,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "work.boho",
+   "slot": "shelf-boxes",
+   "step": "fb158-142",
+   "option": null,
+   "product": "shelf-boxes-cj-black-cane-crate-30x20x14-pair",
+   "sku": "CJYD315125101AZ",
+   "layer": "assets/renders/fb148-2026-12-25/boho-work/fb158/layers/W0/shelf-boxes/shelf-boxes-cj-black-cane-crate-30x20x14-pair.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-work/fb158/shadows/W0/shelf-boxes/shelf-boxes-cj-black-cane-crate-30x20x14-pair.png",
+   "light": null,
+   "z": 60,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/work.boho.manifest.json",
+   "set": "set:work.boho.shelf-boxes",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/shelf-boxes-cj-black-cane-crate-30x20x14-pair.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "זוג, מסגרת שחורה וגודל תואמים. במק\"ט רשת ריבועים פתוחה, ובציור קליעת ראטן צפופה יותר; נראה רק ב-×2",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 6200,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "work.mediterranean",
+   "slot": "shelf-vase",
+   "step": "fb158-143",
+   "option": null,
+   "product": "shelf-vase-left-cj-rustic-pottery-20x31",
+   "sku": "CJJT239698502BY",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-work/fb158/layers/W0/shelf-vase/shelf-vase-left-cj-rustic-pottery-20x31.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-work/fb158/shadows/W0/shelf-vase/shelf-vase-left-cj-rustic-pottery-20x31.png",
+   "light": null,
+   "z": 50,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/work.mediterranean.manifest.json",
+   "set": "set:work.mediterranean.shelf-vase",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הגובה, הכתף והגוון תקינים. הבלאי מצויר ככתמים לבנים מתקלפים, ובמק\"ט סדקים אחידים עם כתמים חומים",
+   "stock": {
+    "in_stock": null,
+    "date": null,
+    "qty": null,
+    "source": "not read"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "work.mediterranean",
+   "slot": "desk-tray",
+   "step": "fb158-144",
+   "option": null,
+   "product": "tray-cj-acacia-octagon-25",
+   "sku": "CJJJJTJT22692-MTP1017 35",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-work/fb158/layers/W0/desk-tray/tray-cj-acacia-octagon-25.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-work/fb158/shadows/W0/desk-tray/tray-cj-acacia-octagon-25.png",
+   "light": null,
+   "z": 130,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/work.mediterranean.manifest.json",
+   "set": "set:work.mediterranean.desk-tray",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/tray-cj-acacia-octagon-25.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "מתומן, 25 ס\"מ, הפרספקטיבה והצל תקינים",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 10000,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "work.japandi",
+   "slot": "desk-tray",
+   "step": "fb158-145",
+   "option": null,
+   "product": "desk-tray-cj-walnut-oval-27x18",
+   "sku": "CJYD375218902BY",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-work/fb158/layers/W0/desk-tray/desk-tray-cj-walnut-oval-27x18.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-work/fb158/shadows/W0/desk-tray/desk-tray-cj-walnut-oval-27x18.png",
+   "light": null,
+   "z": 70,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/work.japandi.manifest.json",
+   "set": "set:work.japandi.desk-tray",
+   "hold": "שילוב: לנקות את שכבת desk-organizer-cj-cave-stone-pen-cup-8x11 מהמגש הישן",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הצורה, הגודל והגוון תואמים, ונקי עם כוס ברירת המחדל. **מוחזק:** עם הכוס השנייה (cave-stone) נשארות פיסות מהמגש הישן על המגש החדש, ב-×1–×2; הן בשכבת הכוס",
+   "stock": {
+    "in_stock": null,
+    "date": null,
+    "qty": null,
+    "source": "not read"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "toy-basket",
+   "step": "fb158-149",
+   "option": null,
+   "product": "toy-basket-cj-jute-cloth-box-38x27",
+   "sku": "CJCC115082905EV",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/toy-basket/toy-basket-cj-jute-cloth-box-38x27.png",
+   "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/shadows/K-girl/toy-basket/toy-basket-cj-jute-cloth-box-38x27.png",
+   "light": null,
+   "z": 60,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2-fb94.json",
+   "set": "set:girl.warm-modern.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/toy-basket-cj-jute-cloth-box-38x27.json אל data/products; שילוב: רק אחרי ש-C01 ו-C02 במקום Dune",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "נקי עם ציפות הכותנה בלבד: עם מצעי Dune יש מאחוריו חור גדול, ב-×1. מדרגה קטנה בקצה השמאלי, ב-×2",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 28778,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "work.japandi",
+   "slot": "bookends",
+   "step": "fb158-132",
+   "option": null,
+   "product": "bookends-cj-walnut-stripe-block-pair-15",
+   "sku": "CJYD202832601AZ",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-work/fb158/layers/W0/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-work/fb158/shadows/W0/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+   "light": null,
+   "z": 110,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/work.japandi.manifest.json",
+   "set": "set:work.japandi.bookends",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bookends-cj-walnut-stripe-block-pair-15.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "ברירת המחדל החדשה. הלוח דק עכשיו (0.9 ס\"מ), הפס, הגוון והזוג תואמים; בלי פנים עליונות, על קצה המדף",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 13414,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "work.warm-modern",
+   "slot": "bookends",
+   "step": "fb158-141",
+   "option": null,
+   "product": "bookends-cj-walnut-stripe-block-pair-15",
+   "sku": "CJYD202832601AZ",
+   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/fb158/layers/W0/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+   "shadow": "assets/renders/work/warm-modern/stage1-2026-11-20/fb158/shadows/W0/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+   "light": null,
+   "z": 44,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-fb16-fix1-fb94b.json",
+   "set": "set:work.warm-modern.bookends",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bookends-cj-walnut-stripe-block-pair-15.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "הלוח דק, והשאריות ליד הספרים ירדו",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 13414,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "bookends",
+   "step": "fb158-152",
+   "option": null,
+   "product": "bookends-cj-walnut-stripe-block-pair-15",
+   "sku": "CJYD202832601AZ",
+   "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb158/layers/K-boy/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+   "shadow": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb158/shadows/K-boy/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+   "light": null,
+   "z": 46,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-fb16-fb94c.json",
+   "set": "set:boy.warm-modern.bookends",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bookends-cj-walnut-stripe-block-pair-15.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "ברירת המחדל החדשה. הלוח דק, החור בספר נסגר והלוח השחור נקי",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 13414,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bookends",
+   "step": "fb158-153",
+   "option": null,
+   "product": "bookends-cj-walnut-stripe-block-pair-15",
+   "sku": "CJYD202832601AZ",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+   "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/shadows/K-girl/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+   "light": null,
+   "z": 46,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2-fb94.json",
+   "set": "set:girl.warm-modern.bookends",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bookends-cj-walnut-stripe-block-pair-15.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "ברירת המחדל החדשה. כמו 152: הפס הבהיר בצד הספר נעלם",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 13414,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "bookends",
+   "step": "fb158-154",
+   "option": null,
+   "product": "bookends-cj-walnut-stripe-block-pair-15",
+   "sku": "CJYD202832601AZ",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/layers/K-boy/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/shadows/K-boy/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+   "light": null,
+   "z": 40,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
+   "set": "set:boy.japandi.bookends",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bookends-cj-walnut-stripe-block-pair-15.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "ברירת המחדל החדשה. הלוח דק; המגע, הצל ולוח המתכת תקינים",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 13414,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "bookends",
+   "step": "fb158-155",
+   "option": null,
+   "product": "bookends-cj-walnut-stripe-block-pair-15",
+   "sku": "CJYD202832601AZ",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/layers/K-girl/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/shadows/K-girl/bookends/bookends-cj-walnut-stripe-block-pair-15--v2.png",
+   "light": null,
+   "z": 50,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
+   "set": "set:girl.japandi.bookends",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bookends-cj-walnut-stripe-block-pair-15.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "ברירת המחדל החדשה. הלוח דק; המגע והצל תקינים",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 13414,
+    "source": "card"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bedspread",
+   "step": "fb158-C01-neighbour",
+   "option": null,
+   "product": "bedspread-cj-waffle-gauze-fringe-150x200-linen-brown",
+   "sku": null,
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-linen-brown--with-fb158.png",
+   "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/shadows/K-girl/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-linen-brown--with-fb158.png",
+   "light": null,
+   "z": 52,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-linen-brown-fix1.png",
+   "json_pointers": [
+    "/layers/7"
+   ],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2-fb94.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-r2-pool-fb94.json",
+     "json_pointers": [
+      "/layers/7"
+     ]
+    }
+   ],
+   "set": "set:girl.warm-modern.bed",
+   "hold": "הכרטיס של הציפות רק ב-data/leads; להעלות באותו רגע עם C01 ו-C02 ועם הורדת Dune",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "רק עם ציפות הכותנה"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "pillowcase",
+   "step": "fb158-C01-neighbour",
+   "option": null,
+   "product": "pillowcases-cj-washed-linen-double-ruffle-48x74-primary-color",
+   "sku": null,
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/pillowcase/pillowcases-cj-washed-linen-double-ruffle-48x74-primary-color--with-fb158.png",
+   "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/shadows/K-girl/pillowcase/pillowcases-cj-washed-linen-double-ruffle-48x74-primary-color--with-fb158.png",
+   "light": null,
+   "z": 51,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/pillowcase/pillowcases-cj-washed-linen-double-ruffle-48x74-primary-color-fb94.png",
+   "json_pointers": [
+    "/layers/6"
+   ],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2-fb94.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-r2-pool-fb94.json",
+     "json_pointers": [
+      "/layers/6"
+     ]
+    }
+   ],
+   "set": "set:girl.warm-modern.bed",
+   "hold": "הכרטיס של הציפות רק ב-data/leads; להעלות באותו רגע עם C01 ו-C02 ועם הורדת Dune",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "רק עם ציפות הכותנה"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "soft-toy",
+   "step": "fb158-C01-neighbour",
+   "option": null,
+   "product": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285-girl-35",
+   "sku": null,
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/soft-toy/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285-girl-35--with-fb158.png",
+   "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/shadows/K-girl/soft-toy/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285-girl-35--with-fb158.png",
+   "light": null,
+   "z": 57,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/soft-toy/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285-girl-35.png",
+   "json_pointers": [
+    "/layers/11"
+   ],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2-fb94.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-r2-pool-fb94.json",
+     "json_pointers": [
+      "/layers/11"
+     ]
+    }
+   ],
+   "set": "set:girl.warm-modern.bed",
+   "hold": "הכרטיס של הציפות רק ב-data/leads; להעלות באותו רגע עם C01 ו-C02 ועם הורדת Dune",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "רק עם ציפות הכותנה"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "cushions",
+   "step": "fb158-C01-neighbour",
+   "option": null,
+   "product": "cushions-cj-dusty-pink-corduroy-patchwork-45",
+   "sku": null,
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45--with-fb158.png",
+   "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/shadows/K-girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45--with-fb158.png",
+   "light": null,
+   "z": 55,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45-fb15-fb77-fb94.png",
+   "json_pointers": [
+    "/layers/10"
+   ],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2-fb94.json",
+   "set": "set:girl.warm-modern.bed",
+   "hold": "הכרטיס של הציפות רק ב-data/leads; להעלות באותו רגע עם C01 ו-C02 ועם הורדת Dune",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "רק עם ציפות הכותנה"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "toy-basket",
+   "step": "fb158-C01-neighbour",
+   "option": null,
+   "product": "basket-cj-cotton-rope-white-l",
+   "sku": null,
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/toy-basket/basket-cj-cotton-rope-white-l--with-fb158.png",
+   "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/shadows/K-girl/toy-basket/basket-cj-cotton-rope-white-l--with-fb158.png",
+   "light": null,
+   "z": 60,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/toy-basket/basket-cj-cotton-rope-white-l-fix2.png",
+   "json_pointers": [
+    "/layers/12"
+   ],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2-fb94.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-r2-pool-fb94.json",
+     "json_pointers": [
+      "/wheels/toy-basket/sets/basket-cj-cotton-rope-white-l"
+     ]
+    }
+   ],
+   "set": "set:girl.warm-modern.bed",
+   "hold": "הכרטיס של הציפות רק ב-data/leads; להעלות באותו רגע עם C01 ו-C02 ועם הורדת Dune",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "רק עם ציפות הכותנה"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bedspread",
+   "step": "fb158-C01-neighbour",
+   "option": null,
+   "product": "bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown",
+   "sku": null,
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown--with-fb158.png",
+   "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/shadows/K-girl/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown--with-fb158.png",
+   "light": null,
+   "z": 52,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown-fix1.png",
+   "json_pointers": [
+    "/layers/8"
+   ],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2-fb94.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-r2-pool-fb94.json",
+     "json_pointers": [
+      "/layers/8"
+     ]
+    }
+   ],
+   "set": "set:girl.warm-modern.bed",
+   "hold": "הכרטיס של הציפות רק ב-data/leads; להעלות באותו רגע עם C01 ו-C02 ועם הורדת Dune",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "רק עם ציפות הכותנה"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bedspread",
+   "step": "fb158-C01-neighbour",
+   "option": null,
+   "product": "bedspread-cj-waffle-gauze-fringe-150x200-pink",
+   "sku": null,
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-pink--with-fb158.png",
+   "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/shadows/K-girl/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-pink--with-fb158.png",
+   "light": null,
+   "z": 52,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-pink-fix1.png",
+   "json_pointers": [
+    "/layers/9"
+   ],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2-fb94.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-r2-pool-fb94.json",
+     "json_pointers": [
+      "/layers/9"
+     ]
+    }
+   ],
+   "set": "set:girl.warm-modern.bed",
+   "hold": "הכרטיס של הציפות רק ב-data/leads; להעלות באותו רגע עם C01 ו-C02 ועם הורדת Dune",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "רק עם ציפות הכותנה"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "toy-basket",
+   "step": "fb158-C01-neighbour",
+   "option": null,
+   "product": "toy-basket-cj-jute-rope-cylinder",
+   "sku": null,
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder--with-fb158.png",
+   "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/shadows/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder--with-fb158.png",
+   "light": null,
+   "z": 60,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/toy-basket/toy-basket-cj-jute-rope-cylinder-fix2.png",
+   "json_pointers": [
+    "/wheels/toy-basket/sets/toy-basket-cj-jute-rope-cylinder"
+   ],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-r2-pool-fb94.json",
+   "set": "set:girl.warm-modern.bed",
+   "hold": "הכרטיס של הציפות רק ב-data/leads; להעלות באותו רגע עם C01 ו-C02 ועם הורדת Dune",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "רק עם ציפות הכותנה"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bedding",
+   "step": "fb158-C01",
+   "option": {
+    "color": "milk tea",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896240NM",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-milk-tea-150x200.png",
+   "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-milk-tea-150x200.png",
+   "light": null,
+   "z": 50,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2-fb94.json",
+   "set": "set:girl.warm-modern.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "ברירת המחדל החדשה. שלוש השמיכות ושני הסלים נקיים עכשיו. להעלות יחד עם השכנים, ולהוריד את Dune",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 7490,
+    "source": "coordinator: all cotton cover SKUs in stock"
+   },
+   "neighbours_to_wire": true
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bedding",
+   "step": "fb158-C02",
+   "option": {
+    "color": "light gray",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896249WD",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-light-gray-150x200.png",
+   "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-light-gray-150x200.png",
+   "light": null,
+   "z": 50,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2-fb94.json",
+   "set": "set:girl.warm-modern.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כמו C01; אפור-אבן חם. הכרטיס: וריאנט CJYD314896249WD בכרטיס milk-tea",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": null,
+    "source": "coordinator: all cotton cover SKUs in stock"
+   },
+   "neighbours_to_wire": true
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "pillowcase",
+   "step": "fb158-C03-neighbour",
+   "option": null,
+   "product": "pillowcase-cj-pure-linen-envelope-pair-48x74",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/layers/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74--with-fb158.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/shadows/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74--with-fb158.png",
+   "light": null,
+   "z": 80,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-boy/layers/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74.png",
+   "json_pointers": [
+    "/layers/7",
+    "/wheels/pillowcase/sets/pillowcase-cj-pure-linen-envelope-pair-48x74"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
+   "set": "set:boy.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "נבדק גם עם המצעים הקיימים: החלפה קבועה"
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "pillowcase",
+   "step": "fb158-C03-neighbour",
+   "option": null,
+   "product": "pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/layers/K-boy/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki--with-fb158.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/shadows/K-boy/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki--with-fb158.png",
+   "light": null,
+   "z": 80,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-boy/layers/K-boy/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki.png",
+   "json_pointers": [
+    "/wheels/pillowcase/sets/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
+   "set": "set:boy.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "נבדק גם עם המצעים הקיימים: החלפה קבועה"
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "bedding",
+   "step": "fb158-C03",
+   "option": {
+    "color": "light gray",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896249WD",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/layers/K-boy/bedding/bedding-cj-cotton-duvet-cover-light-gray-150x200.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/shadows/K-boy/bedding/bedding-cj-cotton-duvet-cover-light-gray-150x200.png",
+   "light": null,
+   "z": 70,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
+   "set": "set:boy.japandi.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "ברירת המחדל החדשה. הכתמים ליד הכריות ירדו; נקי עם כל הצירופים. הכרטיס: וריאנט CJYD314896249WD בכרטיס milk-tea",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": null,
+    "source": "coordinator: all cotton cover SKUs in stock"
+   },
+   "neighbours_to_wire": true
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "bedding",
+   "step": "fb158-C04",
+   "option": {
+    "color": "silver gray",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896270RI",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/layers/K-boy/bedding/bedding-cj-cotton-duvet-cover-silver-gray-150x200.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/shadows/K-boy/bedding/bedding-cj-cotton-duvet-cover-silver-gray-150x200.png",
+   "light": null,
+   "z": 70,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
+   "set": "set:boy.japandi.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "אפור ניטרלי; קרוב מאוד ל-C03 בחדר החשוך. הכרטיס: וריאנט CJYD314896270RI בכרטיס milk-tea",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": null,
+    "source": "coordinator: all cotton cover SKUs in stock"
+   },
+   "neighbours_to_wire": true
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "bedspread",
+   "step": "fb158-C05-neighbour",
+   "option": null,
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--with-fb158.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--with-fb158.png",
+   "light": null,
+   "z": 90,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt.png",
+   "old_layer_after_mock66": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--fix18.png",
+   "json_pointers": [
+    "/layers/8",
+    "/wheels/bedspread/sets/bedspread-cj-six-layer-gauze-quilt-04-beige-khaki"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
+   "set": "set:girl.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "נבדק גם עם המצעים הקיימים: החלפה קבועה"
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "pillowcase",
+   "step": "fb158-C05-neighbour",
+   "option": null,
+   "product": "pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki--with-fb158.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki--with-fb158.png",
+   "light": null,
+   "z": 80,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki.png",
+   "old_layer_after_mock66": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki--fix18.png",
+   "json_pointers": [
+    "/wheels/pillowcase/sets/pillowcase-cj-washed-linen-envelope-pair-48x74-light-khaki"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
+   "set": "set:girl.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "נבדק גם עם המצעים הקיימים: החלפה קבועה"
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "bedding",
+   "step": "fb158-C05",
+   "option": {
+    "color": "light gray",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896249WD",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-light-gray-150x200--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-light-gray-150x200--v2.png",
+   "light": null,
+   "z": 70,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
+   "set": "set:girl.japandi.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "ברירת המחדל החדשה. השבב בפינה והטלאי עם ציפית 2 ירדו. הכרטיס: וריאנט CJYD314896249WD בכרטיס milk-tea",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": null,
+    "source": "coordinator: all cotton cover SKUs in stock"
+   },
+   "neighbours_to_wire": true
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "bedding",
+   "step": "fb158-C06",
+   "option": {
+    "color": "dark green",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896237KP",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-dark-green-150x200--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-dark-green-150x200--v2.png",
+   "light": null,
+   "z": 70,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
+   "set": "set:girl.japandi.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כמו C05; הירוק תואם ולא מבצבץ. הכרטיס: וריאנט CJYD314896237KP בכרטיס milk-tea",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": null,
+    "source": "coordinator: all cotton cover SKUs in stock"
+   },
+   "neighbours_to_wire": true
+  },
+  {
+   "frame": "girl.mediterranean",
+   "slot": "bedding",
+   "step": "fb158-C07",
+   "option": {
+    "color": "khaki",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896231EV",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-khaki-150x200--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-girl/fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-khaki-150x200--v2.png",
+   "light": null,
+   "z": 70,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/girl.mediterranean.manifest.json",
+   "set": "set:girl.mediterranean.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "ברירת המחדל החדשה. הכיסויים מקופלים לרוחב קצה המיטה, והציפה נראית היטב; נגמרת בקו העמוד. הכרטיס: וריאנט CJYD314896231EV בכרטיס milk-tea",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": null,
+    "source": "coordinator: all cotton cover SKUs in stock"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "girl.mediterranean",
+   "slot": "bedding",
+   "step": "fb158-C08",
+   "option": {
+    "color": "bean green",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-bean-green-150x200",
+   "sku": "CJYD314896216PK",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-bean-green-150x200--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-girl/fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-bean-green-150x200--v2.png",
+   "light": null,
+   "z": 70,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/girl.mediterranean.manifest.json",
+   "set": "set:girl.mediterranean.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-sage-150x200.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כמו C07; קו ירוק דק מעל ראש העמוד, ב-×2",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 8205,
+    "source": "coordinator: all cotton cover SKUs in stock"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "girl.boho",
+   "slot": "bedding",
+   "step": "fb158-C09",
+   "option": {
+    "color": "milk tea",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896240NM",
+   "layer": "assets/renders/fb148-2026-12-25/boho-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-milk-tea-150x200--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-girl/fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-milk-tea-150x200--v2.png",
+   "light": null,
+   "z": 70,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/girl.boho.manifest.json",
+   "set": "set:girl.boho.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "ברירת המחדל החדשה. נקי עם כל הצירופים; נגמרת בקו העמוד",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": 7490,
+    "source": "coordinator: all cotton cover SKUs in stock"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "girl.boho",
+   "slot": "bedding",
+   "step": "fb158-C10",
+   "option": {
+    "color": "yellow",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896225YB",
+   "layer": "assets/renders/fb148-2026-12-25/boho-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-yellow-150x200--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-girl/fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-yellow-150x200--v2.png",
+   "light": null,
+   "z": 70,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/girl.boho.manifest.json",
+   "set": "set:girl.boho.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "נגמרת בקו העמוד; נשאר משולש צהוב כהה צר בין השמיכה לעמוד, הגיוני. הכרטיס: וריאנט CJYD314896225YB בכרטיס milk-tea",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": null,
+    "source": "coordinator: all cotton cover SKUs in stock"
+   },
+   "neighbours_to_wire": false
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "cushions",
+   "step": "fb158-C11-neighbour",
+   "option": null,
+   "product": "cushions-cj-dusty-pink-corduroy-patchwork-45",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/layers/K-girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45--with-fb158.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/shadows/K-girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45--with-fb158.png",
+   "light": null,
+   "z": 60,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45-r2.png",
+   "json_pointers": [
+    "/layers/5",
+    "/wheels/cushions/sets/cushions-cj-dusty-pink-corduroy-patchwork-45"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "set": "set:girl.nordic.bed",
+   "hold": "יחד עם C11 ו-C12 (הכרטיס של הציפות רק ב-data/leads): עם מצעי Dune הקיפול חושף ציור מטושטש בתמונת ברירת המחדל",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כרית מונמכת: יחד עם fold-nordic-1 ו-2, לכל המצעים"
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "cushions",
+   "step": "fb158-C11-neighbour",
+   "option": null,
+   "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/layers/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--with-fb158.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/shadows/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--with-fb158.png",
+   "light": null,
+   "z": 60,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "set": "set:girl.nordic.bed",
+   "hold": "יחד עם C11 ו-C12 (הכרטיס של הציפות רק ב-data/leads): עם מצעי Dune הקיפול חושף ציור מטושטש בתמונת ברירת המחדל",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כרית מונמכת: יחד עם fold-nordic-1 ו-2, לכל המצעים. האפשרות נוספת ב-MOCK66: שם להשתמש בקובץ הזה במקום old_layer"
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "cushions",
+   "step": "fb158-C11-neighbour",
+   "option": null,
+   "product": "cushions-cj-boucle-teddy",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/layers/K-girl/cushions/cushions-cj-boucle-teddy--with-fb158.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/shadows/K-girl/cushions/cushions-cj-boucle-teddy--with-fb158.png",
+   "light": null,
+   "z": 60,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/cushions/cushions-cj-boucle-teddy.png",
+   "old_layer_after_mock66": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/cushions/cushions-cj-boucle-teddy--fix18b.png",
+   "json_pointers": [
+    "/wheels/cushions/sets/cushions-cj-boucle-teddy-white-45x45"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "set": "set:girl.nordic.bed",
+   "hold": "יחד עם C11 ו-C12 (הכרטיס של הציפות רק ב-data/leads): עם מצעי Dune הקיפול חושף ציור מטושטש בתמונת ברירת המחדל",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "כרית מונמכת: יחד עם fold-nordic-1 ו-2, לכל המצעים"
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "bedding",
+   "step": "fb158-C11",
+   "option": {
+    "color": "silver gray",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896270RI",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-silver-gray-150x200--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-silver-gray-150x200--v2.png",
+   "light": null,
+   "z": 30,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "set": "set:girl.nordic.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "ברירת המחדל החדשה. הכיסוי מקופל והציפה נראית היטב. ניטרלית במדידה (S 2–4%), ונראית קרירה מעט מול הוורוד. הכרטיס: וריאנט CJYD314896270RI בכרטיס milk-tea",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": null,
+    "source": "coordinator: all cotton cover SKUs in stock"
+   },
+   "neighbours_to_wire": true
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "bedding",
+   "step": "fb158-C12",
+   "option": {
+    "color": "khaki",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896231EV",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-khaki-150x200--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-khaki-150x200--v2.png",
+   "light": null,
+   "z": 30,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "set": "set:girl.nordic.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round20b-2026-12-30",
+   "note": "החאקי נראה ונבדל היטב מ-C11. הכרטיס: וריאנט CJYD314896231EV בכרטיס milk-tea",
+   "stock": {
+    "in_stock": true,
+    "date": "2026-12-30",
+    "qty": null,
+    "source": "coordinator: all cotton cover SKUs in stock"
+   },
+   "neighbours_to_wire": true
+  },
+  {
+   "frame": "master-mb1.boho",
+   "slot": "pillowcases",
+   "step": "o3-pillowcases",
+   "option": null,
+   "product": "pillowcases-cj-linen-pair-coconut-button",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-master/shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2--fix18c.png",
+   "light": null,
+   "z": 110,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2.png",
+   "json_pointers": [
+    "/wheels/pillowcases/sets/pillowcases-cj-linen-pair-coconut-button"
+   ],
+   "manifest": "site/tools/tour/fb148/master-mb1.boho.manifest.json",
+   "set": "set:master-mb1.boho.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": " (מסבב 19, ללא שינוי)"
+  },
+  {
+   "frame": "master.modern-country",
+   "slot": "pillowcases",
+   "step": "o3-pillowcases",
+   "option": null,
+   "product": "pillowcases-aliexpress-french-flax-linen-envelope-50x70-pea-green-1pcs",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--fix18c.png",
+   "light": null,
+   "z": 20,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+   "json_pointers": [
+    "/wheels/pillowcases/sets/pillowcases-aliexpress-french-flax-linen-envelope-50x70-pea-green-1pcs"
+   ],
+   "manifest": "site/tools/tour/fb148/master.modern-country.manifest.json",
+   "set": "set:master.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": " (מסבב 19, ללא שינוי)"
+  },
+  {
+   "frame": "master.modern-country",
+   "slot": "throw",
+   "step": "o2-throw",
+   "option": null,
+   "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/throw/throw-cj-cotton-gauze-fringe-200x230-linen--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/throw/throw-cj-cotton-gauze-fringe-200x230-linen--fix18c.png",
+   "light": null,
+   "z": 30,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
+   "json_pointers": [
+    "/wheels/throw/sets/throw-cj-cotton-gauze-fringe-200x230-linen"
+   ],
+   "manifest": "site/tools/tour/fb148/master.modern-country.manifest.json",
+   "set": "set:master.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": " (מסבב 19, ללא שינוי)"
+  },
+  {
+   "frame": "master-mb1.modern-country",
+   "slot": "bedding",
+   "step": null,
+   "option": null,
+   "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+   "sku": null,
+   "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1--fix18c.png",
+   "shadow": "assets/renders/master/modern-country/fb130-2026-12-20/shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1--fix18c.png",
+   "light": null,
+   "z": 10,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png",
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-cotton-linen-gauze-cover-natural-220x240"
+   ],
+   "manifest": "site/tools/tour/fb148/master-mb1.modern-country.manifest.json",
+   "set": "set:master-mb1.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": " (מסבב 19, ללא שינוי)"
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "bedding",
+   "step": "d-bedding",
+   "option": null,
+   "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--fix18c.png",
+   "light": null,
+   "z": 100,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+   "json_pointers": [
+    "/layers/9",
+    "/wheels/bedding/sets/bedding-cj-cotton-linen-gauze-cover-natural-220x240"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": " (מסבב 19, ללא שינוי)"
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "bedding",
+   "step": "o2-bedding",
+   "option": null,
+   "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--fix18c.png",
+   "light": null,
+   "z": 100,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": " (מסבב 19, ללא שינוי)"
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "bedding",
+   "step": "o3-bedding",
+   "option": null,
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/bedding/bedding-cj-muslin-cotton-duvet-dune--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/bedding/bedding-cj-muslin-cotton-duvet-dune--fix18c.png",
+   "light": null,
+   "z": 100,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": "Dune ירד מהמדף: עד שיוחלף נשאר בקרוב, אבל הקובץ נכנס עם הסט (מסבב 19, ללא שינוי)"
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "cushions",
+   "step": "o2-cushions",
+   "option": null,
+   "product": "cushions-cj-linen-look-charcoal",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/cushions/cushions-cj-linen-look-charcoal--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/cushions/cushions-cj-linen-look-charcoal--fix18c.png",
+   "light": null,
+   "z": 110,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/cushions/cushions-cj-linen-look-charcoal.png",
+   "json_pointers": [
+    "/wheels/cushions/sets/cushions-cj-linen-look-charcoal"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": " (מסבב 19, ללא שינוי)"
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "cushions",
+   "step": "o3-cushions",
+   "option": null,
+   "product": "cushions-cj-washed-cotton-frayed-ultimate-dark-gray",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/cushions/cushions-cj-washed-cotton-frayed--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/cushions/cushions-cj-washed-cotton-frayed--fix18c.png",
+   "light": null,
+   "z": 110,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/cushions/cushions-cj-washed-cotton-frayed.png",
+   "json_pointers": [
+    "/wheels/cushions/sets/cushions-cj-washed-cotton-frayed-ultimate-dark-gray"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": " (מסבב 19, ללא שינוי)"
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "pillowcases",
+   "step": "o2-pillowcases",
+   "option": null,
+   "product": "pillowcases-aliexpress-french-flax-linen-envelope-50x70-dark-grey-1pcs",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--fix18c.png",
+   "light": null,
+   "z": 90,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+   "json_pointers": [
+    "/wheels/pillowcases/sets/pillowcases-aliexpress-french-flax-linen-envelope-50x70-dark-grey-1pcs"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": " (מסבב 19, ללא שינוי)"
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "pillowcases",
+   "step": "o3-pillowcases",
+   "option": null,
+   "product": "pillowcases-cj-pure-linen-envelope-pair-48x74-a-pair-of-rain-and-dew-hemp",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--fix18c.png",
+   "light": null,
+   "z": 90,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+   "json_pointers": [
+    "/wheels/pillowcases/sets/pillowcases-cj-pure-linen-envelope-pair-48x74-a-pair-of-rain-and-dew-hemp"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": " (מסבב 19, ללא שינוי)"
+  },
+  {
+   "frame": "master-mb1.nordic",
+   "slot": "pillowcases",
+   "step": "o3-pillowcases",
+   "option": null,
+   "product": "pillowcases-cj-washed-linen-envelope-pair-48x74-half-white",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white--fix18c.png",
+   "light": null,
+   "z": 40,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png",
+   "json_pointers": [
+    "/wheels/pillowcases/sets/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white"
+   ],
+   "manifest": "site/tools/tour/fb148/master-mb1.nordic.manifest.json",
+   "set": "set:master-mb1.nordic.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": " (מסבב 19, ללא שינוי)"
+  }
+ ],
+ "plates": [
+  {
+   "site_config": "site/tools/tour/girl.warm-modern.json",
+   "plate": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/plate/K-girl/plate-clean.png",
+   "old_plate": "assets/renders/girl/warm-modern/stage1-2026-11-24/plate-fb16-fb94.png",
+   "set": "set:girl.warm-modern.bed",
+   "note": "רק יחד עם C01/C02 והורדת Dune"
+  }
+ ],
+ "superseded_round19": [
+  {
+   "frame": "boy.japandi",
+   "slot": "bedding",
+   "step": "fb158-C03",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/layers/K-boy/bedding/bedding-cj-cotton-duvet-cover-light-gray-150x200.png"
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "bedding",
+   "step": "fb158-C04",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/layers/K-boy/bedding/bedding-cj-cotton-duvet-cover-silver-gray-150x200.png"
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "bedding",
+   "step": "fb158-C05",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-light-gray-150x200.png"
+  },
+  {
+   "frame": "girl.boho",
+   "slot": "bedding",
+   "step": "fb158-C09",
+   "layer": "assets/renders/fb148-2026-12-25/boho-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-milk-tea-150x200.png"
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "pillowcases",
+   "step": null,
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs-fb77--fix18c.png"
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "throw",
+   "step": null,
+   "layer": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200--fix18c.png"
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "throw",
+   "step": null,
+   "layer": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200--fix18c.png"
+  }
+ ],
+ "neighbours_not_to_wire": [
+  {
+   "rows": [
+    "64",
+    "65",
+    "68",
+    "81",
+    "83"
+   ],
+   "frame": "master.warm-modern",
+   "slots": [
+    "bedding",
+    "pillowcases",
+    "_plate"
+   ],
+   "why": "עלים ירוקים ותפר בהיר על הכרית הכתומה, ב-×1"
+  },
+  {
+   "rows": [
+    "66",
+    "67",
+    "84"
+   ],
+   "frame": "master-mb1.warm-modern",
+   "slots": [
+    "bedding",
+    "pillowcases",
+    "_plate"
+   ],
+   "why": "מוריד את הצל של הכרית ומשנה את קצה הכרית הקטנה"
+  },
+  {
+   "rows": [
+    "96",
+    "99"
+   ],
+   "frame": "bath-b1.warm-modern",
+   "slots": [
+    "bin",
+    "_plate"
+   ],
+   "why": "פס וחתך אדמדם על הפח, פנל שבור"
+  },
+  {
+   "rows": [
+    "138"
+   ],
+   "frame": "boy.warm-modern",
+   "slots": [
+    "bedspread",
+    "bedding"
+   ],
+   "why": "לא נחוץ: אותה תמונה בלעדיהם"
+  }
+ ],
+ "manifests_to_wire": [
+  {
+   "site_config": "site/tools/tour/work.japandi.json",
+   "manifest": "assets/renders/fb148-2026-12-25/japandi-work/manifest-wheels-fb158-W0.json",
+   "options": [
+    "trinket-dish-cj-reactive-glaze-oval-dish-9",
+    "desk-tray-cj-walnut-oval-27x18",
+    "bookends-cj-walnut-stripe-block-pair-15"
+   ],
+   "leave_out": []
+  },
+  {
+   "site_config": "site/tools/tour/master.warm-modern.json",
+   "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-wheels-fb158-MB0.json",
+   "options": [
+    "nightstand-vase-cj-arch-bottle-cream-24",
+    "trinket-dish-cj-dark-wood-footed-13",
+    "desk-tray-cj-walnut-oval-27x18"
+   ],
+   "leave_out": [
+    "window-sill-vase-cj-black-ribbed-24",
+    "shelf-vase-cj-matte-black-tall-34"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/master-mb1.warm-modern.json",
+   "manifest": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-fb158-MB1.json",
+   "options": [
+    "nightstand-vase-cj-arch-bottle-cream-24"
+   ],
+   "leave_out": [
+    "window-sill-vase-cj-black-ribbed-24",
+    "shelf-vase-cj-matte-black-tall-34"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/master.boho.json",
+   "manifest": "assets/renders/fb148-2026-12-25/boho-master/manifest-wheels-fb158-MB0.json",
+   "options": [
+    "trinket-dish-cj-dark-wood-footed-13",
+    "candle-holders-cj-terracotta-spiral-disc-12"
+   ],
+   "leave_out": [
+    "trinket-dish-cj-reactive-glaze-oval-dish-9"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/master-mb1.boho.json",
+   "manifest": "assets/renders/fb148-2026-12-25/boho-master/manifest-wheels-fb158-MB1.json",
+   "options": [
+    "candle-holders-cj-terracotta-spiral-disc-12"
+   ],
+   "leave_out": [
+    "trinket-dish-cj-dark-wood-footed-13"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/bath.nordic.json",
+   "manifest": "assets/renders/fb148-2026-12-25/nordic-bath/manifest-wheels-fb158-B2.json",
+   "options": [
+    "storage-basket-cj-chunky-rope-cream-34x28",
+    "soap-dispenser-cj-black-round-ceramic-14"
+   ],
+   "leave_out": [
+    "toothbrush-cup-cj-diatomite-beige"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/bath.warm-modern.json",
+   "manifest": "assets/renders/bath/warm-modern/stage1-2026-11-17/layers/manifest-wheels-fb158-B2.json",
+   "options": [
+    "soap-dispenser-cj-greige-round-ceramic-14",
+    "desk-tray-cj-walnut-oval-27x18",
+    "storage-basket-cj-chunky-rope-cream-34x28"
+   ],
+   "leave_out": []
+  },
+  {
+   "site_config": "site/tools/tour/bath-b1.warm-modern.json",
+   "manifest": "assets/renders/bath/warm-modern/b1-2026-11-19/layers/manifest-wheels-fb158-B1.json",
+   "options": [
+    "nightstand-vase-cj-arch-bottle-cream-24",
+    "toilet-brush-cj-black-steel-cylinder-40"
+   ],
+   "leave_out": []
+  },
+  {
+   "site_config": "site/tools/tour/master.japandi.json",
+   "manifest": "assets/renders/fb148-2026-12-25/japandi-master/manifest-wheels-fb158-MB0.json",
+   "options": [
+    "sill-vase-cj-matte-black-bottle-22"
+   ],
+   "leave_out": []
+  },
+  {
+   "site_config": "site/tools/tour/master-mb1.japandi.json",
+   "manifest": "assets/renders/fb148-2026-12-25/japandi-master/manifest-wheels-fb158-MB1.json",
+   "options": [
+    "sill-vase-cj-matte-black-bottle-22"
+   ],
+   "leave_out": []
+  },
+  {
+   "site_config": "site/tools/tour/master-mb1.nordic.json",
+   "manifest": "assets/renders/fb148-2026-12-25/nordic-master/manifest-wheels-fb158-MB1.json",
+   "options": [
+    "nightstand-vase-cj-matte-white-bottle-22"
+   ],
+   "leave_out": []
+  },
+  {
+   "site_config": "site/tools/tour/bath.japandi.json",
+   "manifest": "assets/renders/fb148-2026-12-25/japandi-bath/manifest-wheels-fb158-B2.json",
+   "options": [
+    "soap-dispenser-cj-black-round-ceramic-14"
+   ],
+   "leave_out": []
+  },
+  {
+   "site_config": "site/tools/tour/bath-b1.mediterranean.json",
+   "manifest": "assets/renders/fb148-2026-12-25/mediterranean-bath/manifest-wheels-fb158-B1.json",
+   "options": [
+    "toilet-brush-cj-black-steel-cylinder-40"
+   ],
+   "leave_out": []
+  },
+  {
+   "site_config": "site/tools/tour/work.boho.json",
+   "manifest": "assets/renders/fb148-2026-12-25/boho-work/manifest-wheels-fb158-W0.json",
+   "options": [
+    "trinket-dish-cj-dark-wood-footed-13",
+    "trinket-dish-cj-reactive-glaze-oval-dish-9",
+    "tray-cj-acacia-octagon-25",
+    "shelf-boxes-cj-black-cane-crate-30x20x14-pair"
+   ],
+   "leave_out": []
+  },
+  {
+   "site_config": "site/tools/tour/work.warm-modern.json",
+   "manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-fb158-W0.json",
+   "options": [
+    "desk-tray-cj-walnut-oval-27x18",
+    "bookends-cj-walnut-stripe-block-pair-15"
+   ],
+   "leave_out": []
+  },
+  {
+   "site_config": "site/tools/tour/boy.warm-modern.json",
+   "manifest": "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-wheels-fb158-K-boy.json",
+   "options": [
+    "toy-basket-cj-jute-cloth-box-38x27",
+    "bookends-cj-walnut-stripe-block-pair-15"
+   ],
+   "leave_out": [
+    "desk-organizer-cj-walnut-faceted-cup-8x10"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/boy.japandi.json",
+   "manifest": "assets/renders/fb148-2026-12-25/japandi-boy/manifest-wheels-fb158-K-boy.json",
+   "options": [
+    "bookends-cj-walnut-stripe-block-pair-15",
+    "bedding-cj-cotton-duvet-cover-light-gray-150x200",
+    "bedding-cj-cotton-duvet-cover-silver-gray-150x200"
+   ],
+   "leave_out": [
+    "desk-organizer-cj-walnut-faceted-cup-8x10"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/girl.japandi.json",
+   "manifest": "assets/renders/fb148-2026-12-25/japandi-girl/manifest-wheels-fb158-K-girl.json",
+   "options": [
+    "bookends-cj-walnut-stripe-block-pair-15",
+    "bedding-cj-cotton-duvet-cover-light-gray-150x200",
+    "bedding-cj-cotton-duvet-cover-dark-green-150x200"
+   ],
+   "leave_out": [
+    "desk-organizer-cj-walnut-faceted-cup-8x10"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/work.mediterranean.json",
+   "manifest": "assets/renders/fb148-2026-12-25/mediterranean-work/manifest-wheels-fb158-W0.json",
+   "options": [
+    "shelf-vase-left-cj-rustic-pottery-20x31",
+    "tray-cj-acacia-octagon-25"
+   ],
+   "leave_out": []
+  },
+  {
+   "site_config": "site/tools/tour/girl.warm-modern.json",
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-fb158-K-girl.json",
+   "options": [
+    "toy-basket-cj-jute-cloth-box-38x27",
+    "bookends-cj-walnut-stripe-block-pair-15",
+    "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+    "bedding-cj-cotton-duvet-cover-light-gray-150x200"
+   ],
+   "leave_out": [
+    "desk-organizer-cj-walnut-faceted-cup-8x10"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/girl.mediterranean.json",
+   "manifest": "assets/renders/fb148-2026-12-25/mediterranean-girl/manifest-wheels-fb158-K-girl.json",
+   "options": [
+    "bedding-cj-cotton-duvet-cover-khaki-150x200",
+    "bedding-cj-cotton-duvet-cover-bean-green-150x200"
+   ],
+   "leave_out": []
+  },
+  {
+   "site_config": "site/tools/tour/girl.boho.json",
+   "manifest": "assets/renders/fb148-2026-12-25/boho-girl/manifest-wheels-fb158-K-girl.json",
+   "options": [
+    "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+    "bedding-cj-cotton-duvet-cover-yellow-150x200"
+   ],
+   "leave_out": []
+  },
+  {
+   "site_config": "site/tools/tour/girl.nordic.json",
+   "manifest": "assets/renders/fb148-2026-12-25/nordic-girl/manifest-wheels-fb158-K-girl.json",
+   "options": [
+    "bedding-cj-cotton-duvet-cover-silver-gray-150x200",
+    "bedding-cj-cotton-duvet-cover-khaki-150x200"
+   ],
+   "leave_out": []
+  }
+ ],
+ "not_to_add": [
+  {
+   "frame": "master.warm-modern",
+   "slot": "nightstand-vase",
+   "step": "fb158-65",
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/layers/MB0/nightstand-vase/window-sill-vase-cj-black-ribbed-24.png",
+   "why": "המרקם שגוי: במק\"ט חריטות דקות ולא אחידות, ובציור טבעות עבות ואחידות. הכתף רחבה והבסיס צר יותר. נראה ב-×1–×2",
+   "fix": "re-edit"
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "nightstand-vase",
+   "step": "fb158-67",
+   "layer": "assets/renders/master/warm-modern/mb1-2026-11-19/fb158/layers/MB1/nightstand-vase/window-sill-vase-cj-black-ribbed-24.png",
+   "why": "כמו 65",
+   "fix": "re-edit"
+  },
+  {
+   "frame": "master.boho",
+   "slot": "trinket-dish",
+   "step": "fb158-73",
+   "layer": "assets/renders/fb148-2026-12-25/boho-master/fb158/layers/MB0/trinket-dish/trinket-dish-cj-reactive-glaze-oval-dish-9.png",
+   "why": "פיסה לבנה חתוכה בשפה הימנית של הצלוחית, בתמונת ברירת המחדל, ב-×1–×2. הזיגוג והגודל תואמים",
+   "fix": "code"
+  },
+  {
+   "frame": "master-mb1.boho",
+   "slot": "trinket-dish",
+   "step": "fb158-74",
+   "layer": "assets/renders/fb148-2026-12-25/boho-master/fb158/layers/MB1/trinket-dish/trinket-dish-cj-dark-wood-footed-13.png",
+   "why": "מוסתר מאחורי המצעים: רואים רק את השפה, בלי הרגליים, ולא מזהים את המוצר. להוריד",
+   "fix": "drop"
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "shelf-vase-left",
+   "step": "fb158-83",
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/layers/MB0/shelf-vase-left/shelf-vase-cj-matte-black-tall-34.png",
+   "why": "הילה לבנה לאורך הצד הימני של האגרטל, בינו לבין הצל, ופיסות בהירות בצוואר ובבסיס, ב-×1–×2. הצורה והגובה (30) תואמים",
+   "fix": "code"
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "shelf-vase-left",
+   "step": "fb158-84",
+   "layer": "assets/renders/master/warm-modern/mb1-2026-11-19/fb158/layers/MB1/shelf-vase-left/shelf-vase-cj-matte-black-tall-34.png",
+   "why": "כמו 83",
+   "fix": "code"
+  },
+  {
+   "frame": "master-mb1.mediterranean",
+   "slot": "nightstand-tray",
+   "step": "fb158-85",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-master/fb158/layers/MB1/nightstand-tray/tray-cj-acacia-octagon-25.png",
+   "why": "רוב המגש מוסתר מאחורי המנורה והמצעים: לא רואים שהוא מתומן, וההחלפה כמעט לא משנה דבר. להוריד",
+   "fix": "drop"
+  },
+  {
+   "frame": "bath.nordic",
+   "slot": "toothbrush-cup",
+   "step": "fb158-86",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-bath/fb158/layers/B2/toothbrush-cup/toothbrush-cup-cj-diatomite-beige.png",
+   "why": "רחב ונמוך מדי: 6.9×11 במקום 6×11.5, יחס 1.55 במקום כ-1.95 בצילום. הבסיס מעוגל, ובמק\"ט ישר. נראה ב-×1–×2. להצר ולהגביה; הגוון מעט חם מהמק\"ט",
+   "fix": "code"
+  },
+  {
+   "frame": "bath-b1.boho",
+   "slot": "window-sill-vase",
+   "step": "fb158-97",
+   "layer": "assets/renders/fb148-2026-12-25/boho-bath/fb158/layers/B1/window-sill-vase/shelf-vase-left-cj-rustic-pottery-20x31.png",
+   "why": "נמוך ורחב מדי: יחס גובה לרוחב 1.35, ובמק\"ט 1.6 (בטן 18, גובה 29). נראה ב-×1 כמו הכד הקטן של אותו דף, ולא כמו הבינוני שנמכר. להצר לכ-85%",
+   "fix": "code"
+  },
+  {
+   "frame": "bath.boho",
+   "slot": "soap-dispenser",
+   "step": "fb158-98",
+   "layer": "assets/renders/fb148-2026-12-25/boho-bath/fb158/layers/B2/soap-dispenser/soap-dispenser-cj-bamboo-square-black-pump.png",
+   "why": "הצורה, העץ והמשאבה תואמים. הקצה התחתון משונן ואין צל מגע, ולכן הבקבוק נראה חתוך ומרחף, ב-×1.5–×2",
+   "fix": "code"
+  },
+  {
+   "frame": "bath.mediterranean",
+   "slot": "toothbrush-cup",
+   "step": "fb158-117",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-bath/fb158/layers/B2/toothbrush-cup/toothbrush-cup-cj-diatomite-beige.png",
+   "why": "כמו 86, ובולט יותר: 7×9.8, יחס 1.35. נראה כמו כוס נמוכה, ב-×1",
+   "fix": "code"
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "pen-cup",
+   "step": "fb158-139",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/layers/K-boy/pen-cup/desk-organizer-cj-walnut-faceted-cup-8x10.png",
+   "why": "הפרופורציה שגויה: הכוס רחבה מדי, כ-12 ס\"מ במקום עד 9 (במק\"ט 6.3 למעלה ו-8 למטה, גובה 10). בצילום המק\"ט היא גבוהה מרוחבה, ובציור רוחב וגובה שווים; ליד הכוס הקיימת היא נראית כמו קערה, ב-×1. לצמצם את הרוחב לכ-75–80%. הפאות, העץ והפרספקטיבה תקינים",
+   "fix": "code"
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "pen-cup",
+   "step": "fb158-140",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/layers/K-girl/pen-cup/desk-organizer-cj-walnut-faceted-cup-8x10.png",
+   "why": "הפרופורציה שגויה: הכוס רחבה מדי, כ-12 ס\"מ במקום עד 9 (במק\"ט 6.3 למעלה ו-8 למטה, גובה 10). בצילום המק\"ט היא גבוהה מרוחבה, ובציור רוחב וגובה שווים; ליד הכוס הקיימת היא נראית כמו קערה, ב-×1. לצמצם את הרוחב לכ-75–80%. הפאות, העץ והפרספקטיבה תקינים",
+   "fix": "code"
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "pen-cup",
+   "step": "fb158-150",
+   "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb158/layers/K-boy/pen-cup/desk-organizer-cj-walnut-faceted-cup-8x10.png",
+   "why": "הפרופורציה שגויה: הכוס רחבה מדי, כ-12 ס\"מ במקום עד 9 (במק\"ט 6.3 למעלה ו-8 למטה, גובה 10). בצילום המק\"ט היא גבוהה מרוחבה, ובציור רוחב וגובה שווים; ליד הכוס הקיימת היא נראית כמו קערה, ב-×1. לצמצם את הרוחב לכ-75–80%. הפאות, העץ והפרספקטיבה תקינים",
+   "fix": "code"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "pen-cup",
+   "step": "fb158-151",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/pen-cup/desk-organizer-cj-walnut-faceted-cup-8x10.png",
+   "why": "הפרופורציה שגויה: הכוס רחבה מדי, כ-12 ס\"מ במקום עד 9 (במק\"ט 6.3 למעלה ו-8 למטה, גובה 10). בצילום המק\"ט היא גבוהה מרוחבה, ובציור רוחב וגובה שווים; ליד הכוס הקיימת היא נראית כמו קערה, ב-×1. לצמצם את הרוחב לכ-75–80%. הפאות, העץ והפרספקטיבה תקינים",
+   "fix": "code"
+  }
+ ],
+ "default_decisions": [
+  {
+   "order_row": "132",
+   "frame": "work.japandi",
+   "slot": "bookends",
+   "verdict": "pass",
+   "works_as_default": "כן"
+  },
+  {
+   "order_row": "152",
+   "frame": "boy.warm-modern",
+   "slot": "bookends",
+   "verdict": "pass",
+   "works_as_default": "כן"
+  },
+  {
+   "order_row": "153",
+   "frame": "girl.warm-modern",
+   "slot": "bookends",
+   "verdict": "pass",
+   "works_as_default": "כן"
+  },
+  {
+   "order_row": "154",
+   "frame": "boy.japandi",
+   "slot": "bookends",
+   "verdict": "pass",
+   "works_as_default": "כן"
+  },
+  {
+   "order_row": "155",
+   "frame": "girl.japandi",
+   "slot": "bookends",
+   "verdict": "pass",
+   "works_as_default": "כן"
+  },
+  {
+   "order_row": "C01",
+   "frame": "girl.warm-modern",
+   "slot": "bedding",
+   "verdict": "pass",
+   "works_as_default": "כן, יחד עם השכנים ועם הורדת Dune"
+  },
+  {
+   "order_row": "C03",
+   "frame": "boy.japandi",
+   "slot": "bedding",
+   "verdict": "pass",
+   "works_as_default": "כן"
+  },
+  {
+   "order_row": "C05",
+   "frame": "girl.japandi",
+   "slot": "bedding",
+   "verdict": "pass",
+   "works_as_default": "כן"
+  },
+  {
+   "order_row": "C07",
+   "frame": "girl.mediterranean",
+   "slot": "bedding",
+   "verdict": "pass",
+   "works_as_default": "כן, יחד עם הכיסויים המקופלים"
+  },
+  {
+   "order_row": "C09",
+   "frame": "girl.boho",
+   "slot": "bedding",
+   "verdict": "pass",
+   "works_as_default": "כן"
+  },
+  {
+   "order_row": "C11",
+   "frame": "girl.nordic",
+   "slot": "bedding",
+   "verdict": "pass",
+   "works_as_default": "כן, יחד עם הכיסויים המקופלים והכריות המונמכות"
+  }
+ ],
+ "cards_to_move": [
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/nightstand-vase-cj-arch-bottle-cream-24.json",
+   "to": "data/products",
+   "frees": [
+    "master.warm-modern fb158-64",
+    "master-mb1.warm-modern fb158-66",
+    "bath-b1.warm-modern fb158-96"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/trinket-dish-cj-dark-wood-footed-13.json",
+   "to": "data/products",
+   "frees": [
+    "master.warm-modern fb158-68",
+    "master.boho fb158-72",
+    "work.boho fb158-130"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/soap-dispenser-cj-greige-round-ceramic-14.json",
+   "to": "data/products",
+   "frees": [
+    "bath.warm-modern fb158-93"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/toilet-brush-cj-black-steel-cylinder-40.json",
+   "to": "data/products",
+   "frees": [
+    "bath-b1.warm-modern fb158-99",
+    "bath-b1.mediterranean fb158-120"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/storage-basket-cj-chunky-rope-cream-34x28.json",
+   "to": "data/products",
+   "frees": [
+    "bath.warm-modern fb158-100",
+    "bath.nordic fb158-101"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/candle-holders-cj-terracotta-spiral-disc-12.json",
+   "to": "data/products",
+   "frees": [
+    "master.boho fb158-106",
+    "master-mb1.boho fb158-107"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/sill-vase-cj-matte-black-bottle-22.json",
+   "to": "data/products",
+   "frees": [
+    "master.japandi fb158-108",
+    "master-mb1.japandi fb158-109"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/nightstand-vase-cj-matte-white-bottle-22.json",
+   "to": "data/products",
+   "frees": [
+    "master-mb1.nordic fb158-112"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/soap-dispenser-cj-black-round-ceramic-14.json",
+   "to": "data/products",
+   "frees": [
+    "bath.japandi fb158-118",
+    "bath.nordic fb158-119"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/tray-cj-acacia-octagon-25.json",
+   "to": "data/products",
+   "frees": [
+    "work.boho fb158-135",
+    "work.mediterranean fb158-144"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/toy-basket-cj-jute-cloth-box-38x27.json",
+   "to": "data/products",
+   "frees": [
+    "boy.warm-modern fb158-138",
+    "girl.warm-modern fb158-149"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/shelf-boxes-cj-black-cane-crate-30x20x14-pair.json",
+   "to": "data/products",
+   "frees": [
+    "work.boho fb158-142"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/bookends-cj-walnut-stripe-block-pair-15.json",
+   "to": "data/products",
+   "frees": [
+    "work.japandi fb158-132",
+    "work.warm-modern fb158-141",
+    "boy.warm-modern fb158-152",
+    "girl.warm-modern fb158-153",
+    "boy.japandi fb158-154",
+    "girl.japandi fb158-155"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json",
+   "to": "data/products",
+   "frees": [
+    "girl.warm-modern fb158-C01",
+    "girl.warm-modern fb158-C02",
+    "boy.japandi fb158-C03",
+    "boy.japandi fb158-C04",
+    "girl.japandi fb158-C05",
+    "girl.japandi fb158-C06",
+    "girl.mediterranean fb158-C07",
+    "girl.boho fb158-C09",
+    "girl.boho fb158-C10",
+    "girl.nordic fb158-C11",
+    "girl.nordic fb158-C12"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-sage-150x200.json",
+   "to": "data/products",
+   "frees": [
+    "girl.mediterranean fb158-C08"
+   ]
+  }
+ ],
+ "site_layers_to_clean": [
+  {
+   "frame": "bath-b1.mediterranean",
+   "slot": "bath-mat",
+   "product": "bath-mat-cj-solid-wood-slatted-61x45",
+   "why": "שארית הידית הישנה בשכבה: ידית כפולה, ב-×1",
+   "blocks": "fb158-120"
+  },
+  {
+   "frame": "work.japandi",
+   "slot": "desk-organizer",
+   "product": "desk-organizer-cj-cave-stone-pen-cup-8x11",
+   "why": "פיסות מהמגש הישן בשכבה",
+   "blocks": "fb158-145"
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "bedding",
+   "product": "bedding-cj-stripe-cotton-single-set",
+   "why": "מטושטש; נחשף אחרי קיפול הכיסוי, ב-×1–×2",
+   "blocks": "לא חוסם"
+  }
+ ],
+ "site_wiring": [
+  "לא לחבר מניפסט שלם של FB158: רק את האפשרויות שב-options.",
+  "השכנים שנחוצים מופיעים כאן כהחלפות קבועות, ולכן לא צריך שדה neighbours במנוע.",
+  "הפלטה של girl.warm-modern (plates) נכנסת רק יחד עם C01 ו-C02.",
+  "להחליף לפי קובץ בכל מקום שהוא מופיע (json_pointers וגם also_in)."
+ ],
+ "missing_paths": [],
+ "checks": {
+  "duplicate_entries": 0,
+  "replaces_without_pointer": [
+   [
+    "girl.nordic",
+    "cushions",
+    "fb158-C11-neighbour"
+   ]
+  ],
+  "missing_files": []
+ },
+ "note": "No site file was changed"
+}
