@@ -1,0 +1,968 @@
+{
+ "date": "2026-12-30",
+ "scope": "FOR-QA-WALLS68: 6 wall options, 7 stills, 6 wall-set stills",
+ "by": "qa-agent",
+ "checked": 19,
+ "total": 19,
+ "summary": {
+  "pass": 1,
+  "pass-with-note": 11,
+  "fail": 7
+ },
+ "method": {
+  "colour": "CIEDE2000 matched for exposure, method of scripts/render/stills30/gate.py, limit 5; sample areas picked by hand",
+  "pasted": "run_test of assets/renders/tools/finish/pasted_test.py on the room stack, with the old framed-art and the hide_with slots off. GRAIN counts the weave as noise; the sconces in the same rooms score 3.8-10",
+  "outside": "the renderer's own result (0 px), and the published layers equal the frames checked; the mediterranean frame pair is unchanged left of the cut and empty right of it",
+  "supplier_photos": "read from the scratch copies; no new downloads"
+ },
+ "baskets": {
+  "card_sku": "CJJT147992703CX (3Combination)",
+  "rules": "FB92, FB93 ו-FB106 לא קובעים מק\"ט או הרכב לסלים המרוקאיים. ההרכב 55+40+37+35 בא משער העין של המעצב (docs/proposals/eye-gate-2026-12-17.md), \"4 חלקים, תמונה 3\"; design-round-2026-12-17 סעיף 6 התנה את 3Combination בכך שיש בו ארבעת החלקים, והתנאי לא מתקיים",
+  "options": [
+   {
+    "sku": "CJJT147992703CX",
+    "variant": "3Combination",
+    "pieces_in_variant_photo": "3: 55x45 סגלגל, 37, 25",
+    "cost_usd": 65.42,
+    "freight_il_usd": 41.81,
+    "retail_ils": 849,
+    "weight_g": 3020,
+    "stock": "לא ידוע (inventoryNum ריק במטמון)"
+   },
+   {
+    "sku": "CJJT147992704DW",
+    "variant": "4Combination",
+    "pieces_in_variant_photo": "5: 55 עגול, 40, 37, 35, 25",
+    "cost_usd": 119.6,
+    "freight_il_usd": "אין הצעה במטמון; הערכה לפי משקל כ-48",
+    "retail_ils": "לא חושב; הערכה כ-1,330 באותו יחס",
+    "weight_g": 3520,
+    "stock": "לא ידוע (inventoryNum ריק במטמון)"
+   }
+  ],
+  "match": "אף מק\"ט אינו בדיוק ארבעת החלקים. הקרוב להרכב שאושר הוא 4Combination: יש בו את כל הארבעה, ועוד סל 25 שחור",
+  "recommendation": "להשאיר את 3Combination: העוגן 55 קיים, המחיר והמשלוח ידועים, והכרטיס כבר עליו. המעצב מעדכן את אישור ההרכב ל-55×45 + 37 + 25. לפני מכירה: לקרוא מלאי, ולתקן את price_note ב-data/economics/products.json שכותב \"אשכול של 4\"",
+  "decided": false
+ },
+ "size_over_sofa": {
+  "sofa_cm": 220,
+  "rule": "interior-design-rules: שני שליש עד שלושה רבעים מרוחב הספה",
+  "A": "129 ס\"מ, 59%",
+  "B": "72 ס\"מ, 33%",
+  "C": "66 ס\"מ, 30%",
+  "answer": "כן, B ו-C נראות קטנות מעל הספה. המידות נכונות למוצר, והחמישייה 80×80 כתובה ב-Bible, לכן זו הערה למעצב ולא כשל",
+  "proposal": "קשת או שורה של 5 עם רווח 6–8: B כ-126–134 ס\"מ, C כ-114–122 ס\"מ"
+ },
+ "rows": [
+  {
+   "id": "wall-A",
+   "role": "wall",
+   "frame": "living-room.modern-country",
+   "slot": "framed-art",
+   "card_id": "framed-art-cj-country-plate-wall-a-yellow-set7",
+   "sku": "CJYD257831112LO",
+   "still": null,
+   "layer": "assets/renders/living-room/modern-country/m0mc-2026-12-05/walls68/layers/M0-MC/framed-art/framed-art-cj-country-plate-wall-a-yellow-set7.png",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "fail",
+   "on_site_allowed": false,
+   "reason": "6 מתוך 7 הצלחות (22 ו-17.7) צוירו בשפה כמעט חלקה עם קו גפן דק. במק\"ט לכל הגדלים אותה שפה: גלילים בולטים וקצה משונן, כמו בצלחת המרכזית. נראה ב-×2, ונראה כמו שני סטים שונים. הצל נופל ימינה ולמטה. בפריים הזה החלון מימין, והצל של המנורות ושל העיגול נופל שמאלה ולמטה",
+   "fix": "$0, בקוד: להשתמש בפנים של A10 (הצלחת המרכזית) לכל 7 הצלחות, בגודל של כל אחת. גוון אחד לכולן. ב-SH של modern-country לשנות dx מ-0.55 ו-0.1 ל-0, או לערך שלילי קטן. לייצא מחדש שכבה, צל וצילום",
+   "owner": "render-agent",
+   "colour": {
+    "A 25.8": {
+     "sku": [
+      88.7,
+      -1.9,
+      32.3
+     ],
+     "ours": [
+      88.3,
+      0.3,
+      26.8
+     ],
+     "de00": 2.9,
+     "de00_exposure_matched": 3.0
+    },
+    "A 22/17.7": {
+     "sku": [
+      82.5,
+      0.9,
+      24.1
+     ],
+     "ours": [
+      86.7,
+      1.7,
+      21.5
+     ],
+     "de00": 3.2,
+     "de00_exposure_matched": 2.0
+    }
+   },
+   "pasted": {
+    "score": 1.12,
+    "fails": [
+     "GRAIN 1.60 (noisier than the plate)"
+    ],
+    "sharp_ratio": 0.958,
+    "grain_ratio": 1.605,
+    "edge_rows_x1": 0,
+    "shadow_rows_x1": 0
+   },
+   "layer_equals_checked_frame": true,
+   "px_outside_change": 0
+  },
+  {
+   "id": "wall-B",
+   "role": "wall",
+   "frame": "living-room.modern-country",
+   "slot": "framed-art",
+   "card_id": "framed-art-cj-country-plate-wall-b-cream-yellow-set5",
+   "sku": "CJJT156359601AZ",
+   "still": null,
+   "layer": "assets/renders/living-room/modern-country/m0mc-2026-12-05/walls68/layers/M0-MC/framed-art/framed-art-cj-country-plate-wall-b-cream-yellow-set5.png",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "fail",
+   "on_site_allowed": false,
+   "reason": "צורה אחרת: השפה שטוחה, עם קבוצות של קווים. במק\"ט \"חצאית\" של גלים עמוקים ורחבים סביב כל השפה, וקו מתאר גלי. נראה ב-×2. הצל נופל ימינה ולמטה. בפריים הזה החלון מימין, והצל של המנורות ושל העיגול נופל שמאלה ולמטה",
+   "fix": "צילום חדש של צלחת אחת: שפה עמוקה של גלים רחבים ורצופים, קו מתאר גלי, חריצים קטנים רק בקצה, זיגוג מבריק. אחר כך להרכיב באותו קוד, עם אותו תיקון צל כמו ב-A",
+   "owner": "render-agent",
+   "colour": {
+    "B": {
+     "sku": [
+      71.3,
+      2.3,
+      21.9
+     ],
+     "ours": [
+      84.2,
+      1.3,
+      18.8
+     ],
+     "de00": 9.3,
+     "de00_exposure_matched": 3.3
+    }
+   },
+   "pasted": {
+    "score": 0.41,
+    "fails": [
+     "GRAIN 1.37 (noisier than the plate)"
+    ],
+    "sharp_ratio": 0.99,
+    "grain_ratio": 1.369,
+    "edge_rows_x1": 0,
+    "shadow_rows_x1": 0
+   },
+   "layer_equals_checked_frame": true,
+   "px_outside_change": 0
+  },
+  {
+   "id": "wall-C",
+   "role": "wall",
+   "frame": "living-room.modern-country",
+   "slot": "framed-art",
+   "card_id": "framed-art-cj-country-plate-wall-c-rose-edge-set5",
+   "sku": "CJCF175623901AZ",
+   "still": null,
+   "layer": "assets/renders/living-room/modern-country/m0mc-2026-12-05/walls68/layers/M0-MC/framed-art/framed-art-cj-country-plate-wall-c-rose-edge-set5.png",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "pass-with-note",
+   "on_site_allowed": true,
+   "reason": "הכמות (5), הטבעת ו-8 הפרחים נכונים. הפרחים קטנים (כ-0.095 מהקוטר, במק\"ט כ-0.125) וכתומים מעט, והקצה פחות גלי (2.5% מול 5.2%). הצל נופל ימינה ולמטה. בפריים הזה החלון מימין, והצל של המנורות ושל העיגול נופל שמאלה ולמטה",
+   "fix": "לא חוסם. $0: אותו תיקון צל כמו ב-A, כשמייצאים את A",
+   "owner": "render-agent",
+   "colour": {
+    "C": {
+     "sku": [
+      88.5,
+      1.5,
+      5.5
+     ],
+     "ours": [
+      91.9,
+      2.0,
+      7.5
+     ],
+     "de00": 2.7,
+     "de00_exposure_matched": 1.4
+    }
+   },
+   "pasted": {
+    "score": 0.54,
+    "fails": [
+     "GRAIN 1.41 (noisier than the plate)"
+    ],
+    "sharp_ratio": 0.945,
+    "grain_ratio": 1.41,
+    "edge_rows_x1": 0,
+    "shadow_rows_x1": 0
+   },
+   "layer_equals_checked_frame": true,
+   "px_outside_change": 0
+  },
+  {
+   "id": "wall-MED",
+   "role": "wall",
+   "frame": "living-room.mediterranean",
+   "slot": "wall-plates",
+   "card_id": "wall-plates-cj-med-set-a-green-and-painted-19",
+   "sku": "CJCF143663904DW",
+   "still": null,
+   "layer": "assets/renders/living-room/mediterranean/m0med-2026-12-05/walls68/layers/M0-MED/wall-plates/wall-plates-cj-med-set-a-green-and-painted-19.png",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "pass-with-note",
+   "on_site_allowed": true,
+   "reason": "הכמות, המשולש, המידות והפרספקטיבה נכונים. השפה הקלועה של הירוקה צרה מהמק\"ט והנימור חלש. לצלחת המצוירת יש שפה מודרגת, ובמק\"ט היא קערונית חלקה. 3 שורות EDGE בבדיקת ההדבקה: בעין אין הילה, וקו השפה החום קיים במוצר",
+   "fix": "אין תיקון חוסם. האתר חייב להציג אותה רק עם זוג המסגרות, ולצייר הדפסים רק ב-quads 0 ו-1",
+   "owner": "render-agent",
+   "colour": {
+    "MED green": {
+     "sku": [
+      51.2,
+      -11.3,
+      11.9
+     ],
+     "ours": [
+      59.2,
+      -9.5,
+      9.2
+     ],
+     "de00": 7.8,
+     "de00_exposure_matched": 3.2
+    }
+   },
+   "pasted": {
+    "score": 5.0,
+    "fails": [
+     "GRAIN 2.78 (noisier than the plate)",
+     "EDGE x3"
+    ],
+    "sharp_ratio": 0.909,
+    "grain_ratio": 2.776,
+    "edge_rows_x1": 3,
+    "shadow_rows_x1": 0
+   },
+   "layer_equals_checked_frame": true,
+   "px_outside_change": 0
+  },
+  {
+   "id": "wall-S5",
+   "role": "wall",
+   "frame": "living-room.boho",
+   "slot": "framed-art",
+   "card_id": "framed-art-cj-straw-wall-plates-5pcs",
+   "sku": "CJJT140168501AZ",
+   "still": null,
+   "layer": "assets/renders/living-room/boho/m0b-2026-12-09/walls68/layers/M0-B/framed-art/framed-art-cj-straw-wall-plates-5pcs.png",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "pass-with-note",
+   "on_site_allowed": true,
+   "reason": "חמש הצלחות, הדוגמאות והגדלים נכונים. בצלחת 35 עלי הכותרת צרים מהמק\"ט, והרקע הכהה ביניהם רחב יותר. הצל כבד: כ-30 רמות מימין לצלחות, ובמסגרות שהיו שם 1–7. 5 שורות SHADOW בבדיקת ההדבקה",
+   "fix": "לא חוסם. $0, מומלץ: להחליש את הצל בבוהו לכ-60% (0.42 ל-0.25, 0.35 ל-0.2) ולחמם אותו מעט",
+   "owner": "render-agent",
+   "colour": {
+    "S35": {
+     "sku": [
+      45.4,
+      5.7,
+      15.9
+     ],
+     "ours": [
+      51.1,
+      6.4,
+      15.9
+     ],
+     "de00": 5.7,
+     "de00_exposure_matched": 1.1
+    },
+    "S30": {
+     "sku": [
+      49.8,
+      3.2,
+      12.7
+     ],
+     "ours": [
+      50.2,
+      4.5,
+      14.6
+     ],
+     "de00": 1.8,
+     "de00_exposure_matched": 1.7
+    },
+    "S25": {
+     "sku": [
+      60.9,
+      3.5,
+      17.2
+     ],
+     "ours": [
+      56.7,
+      4.8,
+      19.2
+     ],
+     "de00": 4.1,
+     "de00_exposure_matched": 2.0
+    },
+    "S20a": {
+     "sku": [
+      57.2,
+      3.6,
+      12.1
+     ],
+     "ours": [
+      56.3,
+      4.4,
+      15.0
+     ],
+     "de00": 2.1,
+     "de00_exposure_matched": 2.0
+    },
+    "S20b": {
+     "sku": [
+      54.4,
+      7.1,
+      15.7
+     ],
+     "ours": [
+      47.5,
+      9.1,
+      18.7
+     ],
+     "de00": 7.2,
+     "de00_exposure_matched": 3.2
+    }
+   },
+   "pasted": {
+    "score": 6.82,
+    "fails": [
+     "SHARP 0.67 (softer)",
+     "GRAIN 16.24 (noisier than the plate)",
+     "SHADOW x5"
+    ],
+    "sharp_ratio": 0.674,
+    "grain_ratio": 16.241,
+    "edge_rows_x1": 0,
+    "shadow_rows_x1": 5
+   },
+   "layer_equals_checked_frame": true,
+   "px_outside_change": 0
+  },
+  {
+   "id": "wall-M3",
+   "role": "wall",
+   "frame": "living-room.boho",
+   "slot": "framed-art",
+   "card_id": "framed-art-cj-moroccan-straw-wall-baskets-anchor-55",
+   "sku": "CJJT147992703CX",
+   "still": null,
+   "layer": "assets/renders/living-room/boho/m0b-2026-12-09/walls68/layers/M0-B/framed-art/framed-art-cj-moroccan-straw-wall-baskets-anchor-55.png",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "fail",
+   "on_site_allowed": false,
+   "reason": "העוגן 55×45 נראה כמו לוח סגלגל של מקלות ישרים, חתוך בקו נקי. במק\"ט זו רפיה פרועה בשתי שכבות, עם קצוות לא אחידים. זה הפריט הגדול, ונראה כבר ב-×1. גם הצל כבד ואפור, וה-BLACK נמוך ב-6 מהחדר. הכמות (3) והגדלים תואמים ל-3Combination",
+   "fix": "צילום חדש רק של העוגן: רפיה דקה ופרועה, קצוות לא אחידים, הפס השני מציץ מאחור, מרכז סגלגל צר עם חרוזים. לנקות את השבר הכהה מימין למטה בסל 37. להחליש את הצל כמו ב-S5",
+   "owner": "render-agent",
+   "colour": {
+    "M55": {
+     "sku": [
+      56.7,
+      7.5,
+      24.7
+     ],
+     "ours": [
+      64.6,
+      9.7,
+      25.8
+     ],
+     "de00": 7.1,
+     "de00_exposure_matched": 1.6
+    },
+    "M37": {
+     "sku": [
+      57.3,
+      3.9,
+      14.5
+     ],
+     "ours": [
+      52.6,
+      6.7,
+      13.9
+     ],
+     "de00": 5.6,
+     "de00_exposure_matched": 3.6
+    },
+    "M25": {
+     "sku": [
+      44.4,
+      4.3,
+      14.4
+     ],
+     "ours": [
+      44.1,
+      7.4,
+      17.2
+     ],
+     "de00": 3.3,
+     "de00_exposure_matched": 3.3
+    }
+   },
+   "pasted": {
+    "score": 9.2,
+    "fails": [
+     "SHARP 0.49 (softer)",
+     "GRAIN 10.63 (noisier than the plate)",
+     "BLACK -6.0",
+     "SHADOW x4"
+    ],
+    "sharp_ratio": 0.495,
+    "grain_ratio": 10.628,
+    "edge_rows_x1": 0,
+    "shadow_rows_x1": 4
+   },
+   "layer_equals_checked_frame": true,
+   "px_outside_change": 0
+  },
+  {
+   "id": "still-s30-patina-set",
+   "role": "still",
+   "frame": null,
+   "slot": "bedside-carafe",
+   "card_id": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+   "sku": "CJJT316296205EV",
+   "still": "still-s30-patina-set",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-s30-patina-set--v2.webp",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "pass-with-note",
+   "on_site_allowed": true,
+   "reason": "הכתפיים, התחתית הצרה והפטינה נכונות. הידית זוויתית (במק\"ט מעוגלת), וצוואר הכד הקטן נמוך מהמק\"ט",
+   "fix": "אין",
+   "owner": "render-agent",
+   "colour": {
+    "patina-set": {
+     "sku": [
+      56.9,
+      4.6,
+      13.3
+     ],
+     "ours": [
+      54.7,
+      7.5,
+      17.2
+     ],
+     "de00": 3.9,
+     "de00_exposure_matched": 3.6
+    }
+   }
+  },
+  {
+   "id": "still-s30-green-cruet-set",
+   "role": "still",
+   "frame": null,
+   "slot": "condiment-set",
+   "card_id": "condiment-set-cj-kiln-stoneware-oil-cruet-trio",
+   "sku": "CJYD289918001AZ",
+   "still": "still-s30-green-cruet-set",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-s30-green-cruet-set--v2.webp",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "pass-with-note",
+   "on_site_allowed": true,
+   "reason": "המטחנות נכונות: בכרטיס condiment-set-cj-rubberwood-mill-pair-6in הן גלילים חלקים, בדיוק כך. הבקבוק בצורה הנכונה, אבל עם נקודות כהות, ובמק\"ט כתמים בהירים וגבשושיות. הידית קטנה מעט",
+   "fix": "אין",
+   "owner": "render-agent",
+   "colour": {
+    "green-cruet": {
+     "sku": [
+      61.3,
+      -0.2,
+      5.3
+     ],
+     "ours": [
+      60.4,
+      -0.4,
+      9.2
+     ],
+     "de00": 3.1,
+     "de00_exposure_matched": 3.0
+    },
+    "mills": {
+     "sku": [
+      68.5,
+      11.8,
+      30.0
+     ],
+     "ours": [
+      69.7,
+      11.1,
+      36.8
+     ],
+     "de00": 3.4,
+     "de00_exposure_matched": 3.2
+    }
+   }
+  },
+  {
+   "id": "still-s30-plaid-green",
+   "role": "still",
+   "frame": null,
+   "slot": "cushions",
+   "card_id": "cushions-cj-linen-look-ivory",
+   "sku": "CJZT242978820TG",
+   "still": "still-s30-plaid-green",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-s30-plaid-green--v2.webp",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "pass-with-note",
+   "on_site_allowed": true,
+   "reason": "המשבצות והקווים הלבנים והסגולים נכונים. הירוק רווי מעט מהמק\"ט (a ‏-12.8 מול -6.4), בתוך השער",
+   "fix": "אין. אם נוגעים בו: להזיז את הירוק ב-+4 ב-a",
+   "owner": "render-agent",
+   "colour": {
+    "plaid green check": {
+     "sku": [
+      51.0,
+      -6.4,
+      31.1
+     ],
+     "ours": [
+      46.0,
+      -12.8,
+      32.8
+     ],
+     "de00": 6.6,
+     "de00_exposure_matched": 4.6
+    },
+    "plaid yellow check": {
+     "sku": [
+      76.0,
+      3.9,
+      33.0
+     ],
+     "ours": [
+      73.6,
+      5.0,
+      43.9
+     ],
+     "de00": 4.4,
+     "de00_exposure_matched": 4.3
+    }
+   }
+  },
+  {
+   "id": "still-s30-ring-board",
+   "role": "still",
+   "frame": null,
+   "slot": "serving-boards",
+   "card_id": "serving-boards-cj-dark-wood-ring-32x17",
+   "sku": "CJJT122685502BY",
+   "still": "still-s30-ring-board",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-s30-ring-board--v2.webp",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "pass",
+   "on_site_allowed": true,
+   "reason": "הצללית, החור בפינה, הכיוון והגוון תואמים",
+   "fix": "אין",
+   "owner": "render-agent",
+   "colour": {
+    "ring-board": {
+     "sku": [
+      59.9,
+      19.4,
+      30.8
+     ],
+     "ours": [
+      51.3,
+      19.2,
+      31.1
+     ],
+     "de00": 8.1,
+     "de00_exposure_matched": 1.7
+    }
+   }
+  },
+  {
+   "id": "still-s30-curtain-diamond",
+   "role": "still",
+   "frame": null,
+   "slot": "curtains",
+   "card_id": "curtains-cj-diamond-lace-insert-150x300",
+   "sku": "CJYD241248732FU",
+   "still": "still-s30-curtain-diamond",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-s30-curtain-diamond--v2.webp",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "pass-with-note",
+   "on_site_allowed": true,
+   "reason": "התחרה, המעוינים והגדילים תואמים. בתמונת המק\"ט נראים שני פסי תחרה, והתמונה לא מראה את כל 150 הס\"מ. בצילום המקופל נראה פס אחד, וזה סביר לקיפול",
+   "fix": "לכתוב בדף \"פסי תחרה לאורך הווילון\", בלי מספר",
+   "owner": "render-agent",
+   "colour": {
+    "diamond cloth": {
+     "sku": [
+      59.8,
+      3.6,
+      6.9
+     ],
+     "ours": [
+      78.9,
+      2.2,
+      8.1
+     ],
+     "de00": 15.1,
+     "de00_exposure_matched": 2.8
+    }
+   }
+  },
+  {
+   "id": "still-s30-hyacinth-round-bin",
+   "role": "still",
+   "frame": null,
+   "slot": "bin",
+   "card_id": "bin-aliexpress-natural-water-hyacinth-waste-basket",
+   "sku": "12000060218374998",
+   "still": "still-s30-hyacinth-round-bin",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-s30-hyacinth-round-bin--v2.webp",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "pass-with-note",
+   "on_site_allowed": true,
+   "reason": "הצמות האנכיות, העלים הרחבים וההיצרות נכונים. הקליעה סדורה ואחידה מהמק\"ט",
+   "fix": "אין",
+   "owner": "render-agent",
+   "colour": {
+    "hyacinth": {
+     "sku": [
+      82.3,
+      8.7,
+      29.7
+     ],
+     "ours": [
+      72.9,
+      8.4,
+      31.0
+     ],
+     "de00": 6.7,
+     "de00_exposure_matched": 1.8
+    }
+   }
+  },
+  {
+   "id": "still-s30-x-tassel-curtain",
+   "role": "still",
+   "frame": null,
+   "slot": "curtains",
+   "card_id": "pool-cj-linen-look-tassel-curtain",
+   "sku": "CJYD241248707GT",
+   "still": "still-s30-x-tassel-curtain",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-s30-x-tassel-curtain--v2.webp",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "fail",
+   "on_site_allowed": false,
+   "reason": "הגדילים גדולים פי 2 בערך: כ-14% מרוחב הקיפול, מול כ-6% ברוחב הבד בצילום המק\"ט, וכ-8.5% בצילום curtain-diamond מאותו ליסטינג. זה הפרט היחיד שמזהה את הדגם, ונראה ב-×1",
+   "fix": "$0, בקוד: להקטין את הגדילים לכ-55% באורך וברוחב, לשמור על המרווח, ולמלא מתחתם בבד. גודל היעד כמו בצילום curtain-diamond",
+   "owner": "render-agent",
+   "colour": {
+    "x-tassel cloth": {
+     "sku": [
+      53.4,
+      2.5,
+      6.1
+     ],
+     "ours": [
+      78.6,
+      1.3,
+      8.6
+     ],
+     "de00": 20.6,
+     "de00_exposure_matched": 2.7
+    }
+   }
+  },
+  {
+   "id": "still-w68-framed-art-cj-country-plate-wall-a-yellow-set7",
+   "role": "still",
+   "frame": null,
+   "slot": "framed-art",
+   "card_id": "framed-art-cj-country-plate-wall-a-yellow-set7",
+   "sku": "CJYD257831112LO",
+   "still": "still-w68-framed-art-cj-country-plate-wall-a-yellow-set7",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-country-plate-wall-a-yellow-set7.webp",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "fail",
+   "on_site_allowed": false,
+   "reason": "אותה סיבה כמו השכבה בחדר: 6 מתוך 7 הצלחות בלי השפה המגולפת",
+   "fix": "לייצא מחדש יחד עם השכבה",
+   "owner": "render-agent",
+   "colour": {
+    "A 25.8": {
+     "sku": [
+      88.7,
+      -1.9,
+      32.3
+     ],
+     "ours": [
+      88.3,
+      0.3,
+      26.8
+     ],
+     "de00": 2.9,
+     "de00_exposure_matched": 3.0
+    },
+    "A 22/17.7": {
+     "sku": [
+      82.5,
+      0.9,
+      24.1
+     ],
+     "ours": [
+      86.7,
+      1.7,
+      21.5
+     ],
+     "de00": 3.2,
+     "de00_exposure_matched": 2.0
+    }
+   }
+  },
+  {
+   "id": "still-w68-framed-art-cj-country-plate-wall-b-cream-yellow-set5",
+   "role": "still",
+   "frame": null,
+   "slot": "framed-art",
+   "card_id": "framed-art-cj-country-plate-wall-b-cream-yellow-set5",
+   "sku": "CJJT156359601AZ",
+   "still": "still-w68-framed-art-cj-country-plate-wall-b-cream-yellow-set5",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-country-plate-wall-b-cream-yellow-set5.webp",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "fail",
+   "on_site_allowed": false,
+   "reason": "אותה סיבה כמו השכבה בחדר: שפה שטוחה במקום גלים",
+   "fix": "לייצא מחדש יחד עם השכבה",
+   "owner": "render-agent",
+   "colour": {
+    "B": {
+     "sku": [
+      71.3,
+      2.3,
+      21.9
+     ],
+     "ours": [
+      84.2,
+      1.3,
+      18.8
+     ],
+     "de00": 9.3,
+     "de00_exposure_matched": 3.3
+    }
+   }
+  },
+  {
+   "id": "still-w68-framed-art-cj-country-plate-wall-c-rose-edge-set5",
+   "role": "still",
+   "frame": null,
+   "slot": "framed-art",
+   "card_id": "framed-art-cj-country-plate-wall-c-rose-edge-set5",
+   "sku": "CJCF175623901AZ",
+   "still": "still-w68-framed-art-cj-country-plate-wall-c-rose-edge-set5",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-country-plate-wall-c-rose-edge-set5.webp",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "pass-with-note",
+   "on_site_allowed": true,
+   "reason": "פרחים קטנים וקצה פחות גלי מהמק\"ט",
+   "fix": "אין",
+   "owner": "render-agent",
+   "colour": {
+    "C": {
+     "sku": [
+      88.5,
+      1.5,
+      5.5
+     ],
+     "ours": [
+      91.9,
+      2.0,
+      7.5
+     ],
+     "de00": 2.7,
+     "de00_exposure_matched": 1.4
+    }
+   }
+  },
+  {
+   "id": "still-w68-wall-plates-cj-med-set-a-green-and-painted-19",
+   "role": "still",
+   "frame": null,
+   "slot": "wall-plates",
+   "card_id": "wall-plates-cj-med-set-a-green-and-painted-19",
+   "sku": "CJCF143663904DW",
+   "still": "still-w68-wall-plates-cj-med-set-a-green-and-painted-19",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-wall-plates-cj-med-set-a-green-and-painted-19.webp",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "pass-with-note",
+   "on_site_allowed": true,
+   "reason": "שפה צרה בירוקה, שפה מודרגת במצוירת",
+   "fix": "אין",
+   "owner": "render-agent",
+   "colour": {
+    "MED green": {
+     "sku": [
+      51.2,
+      -11.3,
+      11.9
+     ],
+     "ours": [
+      59.2,
+      -9.5,
+      9.2
+     ],
+     "de00": 7.8,
+     "de00_exposure_matched": 3.2
+    }
+   }
+  },
+  {
+   "id": "still-w68-framed-art-cj-straw-wall-plates-5pcs",
+   "role": "still",
+   "frame": null,
+   "slot": "framed-art",
+   "card_id": "framed-art-cj-straw-wall-plates-5pcs",
+   "sku": "CJJT140168501AZ",
+   "still": "still-w68-framed-art-cj-straw-wall-plates-5pcs",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-straw-wall-plates-5pcs.webp",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "pass-with-note",
+   "on_site_allowed": true,
+   "reason": "עלי כותרת צרים בצלחת 35",
+   "fix": "אין",
+   "owner": "render-agent",
+   "colour": {
+    "S35": {
+     "sku": [
+      45.4,
+      5.7,
+      15.9
+     ],
+     "ours": [
+      51.1,
+      6.4,
+      15.9
+     ],
+     "de00": 5.7,
+     "de00_exposure_matched": 1.1
+    },
+    "S30": {
+     "sku": [
+      49.8,
+      3.2,
+      12.7
+     ],
+     "ours": [
+      50.2,
+      4.5,
+      14.6
+     ],
+     "de00": 1.8,
+     "de00_exposure_matched": 1.7
+    },
+    "S25": {
+     "sku": [
+      60.9,
+      3.5,
+      17.2
+     ],
+     "ours": [
+      56.7,
+      4.8,
+      19.2
+     ],
+     "de00": 4.1,
+     "de00_exposure_matched": 2.0
+    },
+    "S20a": {
+     "sku": [
+      57.2,
+      3.6,
+      12.1
+     ],
+     "ours": [
+      56.3,
+      4.4,
+      15.0
+     ],
+     "de00": 2.1,
+     "de00_exposure_matched": 2.0
+    },
+    "S20b": {
+     "sku": [
+      54.4,
+      7.1,
+      15.7
+     ],
+     "ours": [
+      47.5,
+      9.1,
+      18.7
+     ],
+     "de00": 7.2,
+     "de00_exposure_matched": 3.2
+    }
+   }
+  },
+  {
+   "id": "still-w68-framed-art-cj-moroccan-straw-wall-baskets-anchor-55",
+   "role": "still",
+   "frame": null,
+   "slot": "framed-art",
+   "card_id": "framed-art-cj-moroccan-straw-wall-baskets-anchor-55",
+   "sku": "CJJT147992703CX",
+   "still": "still-w68-framed-art-cj-moroccan-straw-wall-baskets-anchor-55",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-moroccan-straw-wall-baskets-anchor-55.webp",
+   "key": "FOR-QA-WALLS68",
+   "verdict": "fail",
+   "on_site_allowed": false,
+   "reason": "אותה סיבה כמו השכבה בחדר: העוגן אינו רפיה פרועה",
+   "fix": "לייצא מחדש יחד עם השכבה",
+   "owner": "render-agent",
+   "colour": {
+    "M55": {
+     "sku": [
+      56.7,
+      7.5,
+      24.7
+     ],
+     "ours": [
+      64.6,
+      9.7,
+      25.8
+     ],
+     "de00": 7.1,
+     "de00_exposure_matched": 1.6
+    },
+    "M37": {
+     "sku": [
+      57.3,
+      3.9,
+      14.5
+     ],
+     "ours": [
+      52.6,
+      6.7,
+      13.9
+     ],
+     "de00": 5.6,
+     "de00_exposure_matched": 3.6
+    },
+    "M25": {
+     "sku": [
+      44.4,
+      4.3,
+      14.4
+     ],
+     "ours": [
+      44.1,
+      7.4,
+      17.2
+     ],
+     "de00": 3.3,
+     "de00_exposure_matched": 3.3
+    }
+   }
+  }
+ ]
+}
