@@ -1,0 +1,2365 @@
+{
+ "id": "fb163-freed-products-2026-12-30",
+ "date": "2026-12-30",
+ "by": "sourcing-agent",
+ "rule": "FB163",
+ "status": "findings from local files; nothing was changed, priced or put on sale",
+ "basis": "git 758fa85dd; still_exists = the studio picture the generated tour uses; site/.generated of 2026-12-30 04:47; AliExpress and CJ caches. No network call. Hazards were read from listing text and from our own renders, not from supplier photos",
+ "ranks": {
+  "a1": "rendered, priced, 10+ in the last stock read: only the rule and the flag",
+  "a2": "rendered, needs a small $0 fix first",
+  "b": "design ruling and slot exist, needs a render",
+  "c": "needs the owner (price or place) or a design score"
+ },
+ "summary": {
+  "a": 16,
+  "a1": 9,
+  "a2": 7,
+  "b": 6,
+  "c": 10,
+  "b_room_renders": 13,
+  "b_stills": 7,
+  "a_stills_missing": 5,
+  "a_held_places_opened": 37,
+  "b_products": 6,
+  "a_stills_not_in_b": 4,
+  "note": "176890 is counted in a (work rooms) and in b (nordic kids' rooms): one product, one still"
+ },
+ "products": [
+  {
+   "card_id": "toy-cars-aliexpress-4pc-wooden-baby-car-754833",
+   "rank": "a1",
+   "card_file": "data/products/kids/toy-cars/toy-cars-aliexpress-4pc-wooden-baby-car-754833.json",
+   "room": "kids",
+   "card_slot": "toy-cars",
+   "sku": "12000058783707673",
+   "url": "https://www.aliexpress.com/item/1005012601754833.html",
+   "design_scores": {
+    "boho": 6.5,
+    "mediterranean": 7.0,
+    "modern-country": 7.0,
+    "nordic": 6.5
+   },
+   "price": {
+    "current_ils": 59,
+    "units": 1,
+    "margin_pct": 47.8,
+    "flag": "ok",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 3.98,
+   "stock": 1028,
+   "stock_date": "2026-10-11",
+   "stock_under_10": false,
+   "rendered_frames": [
+    {
+     "frame": "boy.mediterranean",
+     "slot": "toy-cars",
+     "held": true
+    },
+    {
+     "frame": "boy.modern-country",
+     "slot": "toy-cars",
+     "held": true
+    },
+    {
+     "frame": "boy.warm-modern",
+     "slot": "toy-cars",
+     "held": true
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": true,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: CE",
+    "where": "data/sources/aliexpress/1005012601754833.json, ae_item_properties, read 2026-10-11",
+    "card_says": null
+   },
+   "voltage": [],
+   "plug": null,
+   "seller_age": [
+    "0-3Y"
+   ],
+   "kind": "toy",
+   "hazard": {
+    "level": "high",
+    "age_label": "3+",
+    "why_he": "הליסטינג מכוון לגיל 0–3 (\"Baby Teether\"), בלי מסמך; גלגלים קטנים ומידה לא כתובה. לא למכור כנשכן או לתינוק"
+   },
+   "blocks": [
+    "AE stock and price are from 2026-10-11: read again"
+   ]
+  },
+  {
+   "card_id": "toy-cars-cj-beech-peg-bus",
+   "rank": "a1",
+   "card_file": "data/products/kids/toy-cars/toy-cars-cj-beech-peg-bus.json",
+   "room": "kids",
+   "card_slot": "toy-cars",
+   "sku": "CJYD256498201AZ",
+   "url": "https://cjdropshipping.com/product/-p-2510210529201638800.html",
+   "design_scores": {
+    "boho": 7.0,
+    "japandi": 7.5,
+    "mediterranean": 7.0,
+    "nordic": 6.5
+   },
+   "price": {
+    "current_ils": 129,
+    "units": 3,
+    "margin_pct": 30.0,
+    "flag": "below-floor",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 3.07,
+   "stock": 7549,
+   "stock_date": "2026-12-30",
+   "stock_under_10": false,
+   "rendered_frames": [
+    {
+     "frame": "boy.boho",
+     "slot": "toy-cars",
+     "held": true
+    },
+    {
+     "frame": "boy.japandi",
+     "slot": "toy-cars",
+     "held": true
+    },
+    {
+     "frame": "boy.mediterranean",
+     "slot": "toy-cars",
+     "held": true
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": true,
+   "seller_ce": {
+    "stated": false,
+    "quote": null,
+    "where": "no CE wording in the stored CJ listing",
+    "card_says": null
+   },
+   "voltage": [
+    null
+   ],
+   "plug": null,
+   "price_40": {
+    "ils": 79,
+    "margin_pct": 43.8,
+    "landed_ils": 29.5
+   },
+   "price_25": {
+    "ils": 59,
+    "margin_pct": 28.2
+   },
+   "kind": "toy",
+   "hazard": {
+    "level": "high",
+    "age_label": "3+",
+    "why_he": "דמויות יתד נשלפות: חלקים קטנים, סכנת חנק. הליסטינג נקרא \"Infant Grip Trolley\""
+   },
+   "blocks": [
+    "price is for 3 units (₪129, 30%): below 40%, no better alternative recorded"
+   ],
+   "price_note": "price_40/25 are for one bus"
+  },
+  {
+   "card_id": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285",
+   "rank": "a1",
+   "card_file": "data/products/kids/soft-toy/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285.json",
+   "room": "kids",
+   "card_slot": "soft-toy",
+   "sku": "12000046795670253",
+   "url": "https://www.aliexpress.com/item/1005008817063285.html",
+   "design_scores": {
+    "boho": 6.0,
+    "mediterranean": 7.0,
+    "modern-country": 7.0,
+    "nordic": 7.0
+   },
+   "price": {
+    "current_ils": 99,
+    "units": 1,
+    "margin_pct": 40.3,
+    "flag": "ok",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 10.19,
+   "stock": 273,
+   "stock_date": "2026-12-17",
+   "stock_under_10": false,
+   "rendered_frames": [
+    {
+     "frame": "boy.modern-country",
+     "slot": "soft-toy",
+     "held": true
+    },
+    {
+     "frame": "boy.warm-modern",
+     "slot": "soft-toy",
+     "held": true
+    },
+    {
+     "frame": "girl.modern-country",
+     "slot": "soft-toy",
+     "held": true
+    },
+    {
+     "frame": "girl.nordic",
+     "slot": "toys",
+     "held": true
+    },
+    {
+     "frame": "girl.warm-modern",
+     "slot": "soft-toy",
+     "held": true
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": true,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: CE",
+    "where": "data/sources/aliexpress/1005008817063285.json, ae_item_properties, read 2026-12-17",
+    "card_says": null
+   },
+   "voltage": [],
+   "plug": null,
+   "seller_age": [
+    "18+"
+   ],
+   "kind": "toy",
+   "hazard": {
+    "level": "medium",
+    "age_label": "3+",
+    "why_he": "בדגמים הלבושים נראים ברינדור שלנו כפתורים ועניבה: אולי נתלשים. המוכר כותב \"for Infant\" וגם גיל 18+: סתירה. לא לשינה של תינוק"
+   },
+   "blocks": [
+    "boy frames show the \"bear\" SKU 12000050510684712 (stock 285, 2026-12-17)"
+   ]
+  },
+  {
+   "card_id": "doll-aliexpress-cotton-filled-waldorf-doll-512465",
+   "rank": "a1",
+   "card_file": "data/products/kids/doll/doll-aliexpress-cotton-filled-waldorf-doll-512465.json",
+   "room": "kids",
+   "card_slot": "doll",
+   "sku": "12000049866060828",
+   "url": "https://www.aliexpress.com/item/1005009689512465.html",
+   "design_scores": {
+    "boho": 7.0,
+    "mediterranean": 7.0,
+    "modern-country": 7.0,
+    "nordic": 6.5
+   },
+   "price": {
+    "current_ils": 169,
+    "units": 1,
+    "margin_pct": 25.7,
+    "flag": "ok",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 27.39,
+   "stock": 50,
+   "stock_date": "2026-12-17",
+   "stock_under_10": false,
+   "rendered_frames": [
+    {
+     "frame": "girl.boho",
+     "slot": "doll",
+     "held": true
+    },
+    {
+     "frame": "girl.mediterranean",
+     "slot": "doll",
+     "held": true
+    },
+    {
+     "frame": "girl.modern-country",
+     "slot": "doll",
+     "held": true
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": true,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: CE",
+    "where": "data/sources/aliexpress/1005009689512465.json, ae_item_properties, read 2026-12-17",
+    "card_says": true
+   },
+   "voltage": [],
+   "plug": null,
+   "seller_age": [
+    "14+y"
+   ],
+   "kind": "toy",
+   "hazard": {
+    "level": "medium",
+    "age_label": "3+ (the seller: 14+)",
+    "why_he": "שיער צמר ארוך, כפתורים ובגדים נשלפים. המוכר כותב 14+"
+   },
+   "blocks": [
+    "designer audit 2026-10: the seller photos may be another maker's (images-artisan-suspected); later scored 7.0",
+    "25.7% margin (FB55 exception, already priced)"
+   ]
+  },
+  {
+   "card_id": "kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712",
+   "rank": "a1",
+   "card_file": "data/products/dining/kitchen-sconce/kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712.json",
+   "room": "dining-room",
+   "card_slot": "kitchen-sconce",
+   "sku": "12000057899204447",
+   "url": "https://www.aliexpress.com/item/1005012258778712.html",
+   "design_scores": {
+    "mediterranean": 7.0,
+    "japandi": 4.0,
+    "modern-country": 6.0,
+    "boho": 8.0,
+    "nordic": 4.0
+   },
+   "price": {
+    "current_ils": 609,
+    "units": 2,
+    "margin_pct": 40.3,
+    "flag": "above-market",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 8.95,
+   "stock": 1011,
+   "stock_date": "2026-12-17",
+   "stock_under_10": false,
+   "rendered_frames": [
+    {
+     "frame": "dining-d2.mediterranean",
+     "slot": "kitchen-sconce",
+     "held": false
+    },
+    {
+     "frame": "dining.mediterranean",
+     "slot": "kitchen-sconce",
+     "held": false
+    },
+    {
+     "frame": "entry-hdx.boho",
+     "slot": "wall-sconce",
+     "held": true
+    },
+    {
+     "frame": "entry-ht.boho",
+     "slot": "wall-sconce",
+     "held": true
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": true,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: ce, CQC, ROHS, SAA, UL",
+    "where": "data/sources/aliexpress/1005012258778712.json, ae_item_properties, read 2026-12-17",
+    "card_says": true
+   },
+   "voltage": [
+    "90-260V"
+   ],
+   "plug": null,
+   "kind": "lamp",
+   "blocks": [
+    "price above market (₪609 a pair; market top ₪349): already sold like this in the Mediterranean kitchen"
+   ],
+   "hold_reason": "slot-wide hold: the default of the wheel had ce:null"
+  },
+  {
+   "card_id": "kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733",
+   "rank": "a1",
+   "card_file": "data/products/dining/kitchen-sconce/kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733.json",
+   "room": "dining-room",
+   "card_slot": "kitchen-sconce",
+   "sku": "12000050204184192",
+   "url": "https://www.aliexpress.com/item/1005009799313733.html",
+   "design_scores": {
+    "mediterranean": 7.0,
+    "japandi": 4.5,
+    "modern-country": 6.0,
+    "boho": 8.0,
+    "nordic": 4.5
+   },
+   "price": {
+    "current_ils": 289,
+    "units": 1,
+    "margin_pct": 41.0,
+    "flag": "ok",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 29.4,
+   "stock": 38,
+   "stock_date": "2026-12-17",
+   "stock_under_10": false,
+   "rendered_frames": [
+    {
+     "frame": "dining-d2.boho",
+     "slot": "kitchen-sconce",
+     "held": false
+    },
+    {
+     "frame": "dining-d2.mediterranean",
+     "slot": "kitchen-sconce",
+     "held": false
+    },
+    {
+     "frame": "dining.boho",
+     "slot": "kitchen-sconce",
+     "held": false
+    },
+    {
+     "frame": "dining.mediterranean",
+     "slot": "kitchen-sconce",
+     "held": false
+    },
+    {
+     "frame": "entry-hdx.mediterranean",
+     "slot": "wall-sconce",
+     "held": true
+    },
+    {
+     "frame": "entry-ht.mediterranean",
+     "slot": "wall-sconce",
+     "held": true
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": false,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: ce, ROHS",
+    "where": "data/sources/aliexpress/1005009799313733.json, ae_item_properties, read 2026-12-17",
+    "card_says": true
+   },
+   "voltage": [
+    "90-260V"
+   ],
+   "plug": null,
+   "kind": "lamp",
+   "blocks": [
+    "no studio still"
+   ],
+   "hold_reason": "slot-wide hold"
+  },
+  {
+   "card_id": "pendant-aliexpress-scalloped-pleated-shade-26-ivory",
+   "rank": "a1",
+   "card_file": "data/products/kids/pendant/pendant-aliexpress-scalloped-pleated-shade-26-ivory.json",
+   "room": "kids",
+   "card_slot": "pendant",
+   "sku": "12000060257573710",
+   "url": "https://www.aliexpress.com/item/1005013107568882.html",
+   "design_scores": {
+    "boho": 5.5,
+    "modern-country": 8.0,
+    "nordic": 6.0
+   },
+   "price": {
+    "current_ils": 269,
+    "units": 1,
+    "margin_pct": 40.5,
+    "flag": "ok",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 17.02,
+   "stock": 9995,
+   "stock_date": "2026-10-12",
+   "stock_under_10": false,
+   "rendered_frames": [
+    {
+     "frame": "boy.modern-country",
+     "slot": "pendant",
+     "held": true
+    },
+    {
+     "frame": "girl.modern-country",
+     "slot": "pendant",
+     "held": true
+    },
+    {
+     "frame": "work.modern-country",
+     "slot": "pendant",
+     "held": true
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": true,
+   "seller_ce": {
+    "stated": false,
+    "quote": null,
+    "where": "data/sources/aliexpress/1005013107568882.json, ae_item_properties, read 2026-10-12",
+    "card_says": null
+   },
+   "voltage": [],
+   "plug": null,
+   "kind": "lamp",
+   "blocks": [
+    "the cord set is IKEA HAVSDJUP, bought separately; stock read 2026-10-12"
+   ],
+   "ce_note": "the shade has no wiring. The cord set's page says: \"מוצר זה נושא תווית סימון תקן אירופאי CE\" (data/leads/ce-pumpkin-lamp-2026-12-30.md; the card's safety.certificates)"
+  },
+  {
+   "card_id": "wall-sconce-aliexpress-telescopic-swing-arm-wall-176890",
+   "rank": "a1",
+   "card_file": "data/products/work/wall-sconce/wall-sconce-aliexpress-telescopic-swing-arm-wall-176890.json",
+   "room": "work",
+   "card_slot": "wall-sconce",
+   "sku": "12000037266296479",
+   "url": "https://www.aliexpress.com/item/1005006456176890.html",
+   "design_scores": {
+    "mediterranean": 6.5,
+    "japandi": 7.5,
+    "modern-country": 6.5,
+    "boho": 6.0,
+    "nordic": 7.5
+   },
+   "price": {
+    "current_ils": 489,
+    "units": 1,
+    "margin_pct": 40.8,
+    "flag": "ok",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 44.83,
+   "stock": 98,
+   "stock_date": "2026-11-20",
+   "stock_under_10": false,
+   "rendered_frames": [],
+   "layer_exists": true,
+   "still_exists": false,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: CCC, ce",
+    "where": "data/sources/aliexpress/1005006456176890.json, ae_item_properties, read 2026-11-20",
+    "card_says": null
+   },
+   "voltage": [
+    "220 V"
+   ],
+   "plug": null,
+   "kind": "lamp",
+   "pending_release": "MOCK66 list adds it to work.japandi and work.nordic (layers in assets/renders/fb148-2026-12-25). Without the card fix the rule keeps it held or shows no CE",
+   "blocks": [
+    "card says ce:null though the listing states ce",
+    "no studio still",
+    "also approved for nordic boy/girl: see the (b) row"
+   ]
+  },
+  {
+   "card_id": "wall-sconce-aliexpress-led-wall-lamp-wood-262208",
+   "rank": "a1",
+   "card_file": "data/products/work/wall-sconce/wall-sconce-aliexpress-led-wall-lamp-wood-262208.json",
+   "room": "work",
+   "card_slot": "wall-sconce",
+   "sku": "12000044617655036",
+   "url": "https://www.aliexpress.com/item/1005008328262208.html",
+   "design_scores": {
+    "mediterranean": 6.5,
+    "japandi": 6.5,
+    "modern-country": 6.0,
+    "boho": 5.5,
+    "nordic": 7.0
+   },
+   "price": {
+    "current_ils": 259,
+    "units": 1,
+    "margin_pct": 40.3,
+    "flag": "ok",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 21.49,
+   "stock": 104,
+   "stock_date": "2026-12-17",
+   "stock_under_10": false,
+   "rendered_frames": [],
+   "layer_exists": true,
+   "still_exists": false,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: CCC, ce, ROHS",
+    "where": "data/sources/aliexpress/1005008328262208.json, ae_item_properties, read 2026-12-17",
+    "card_says": null
+   },
+   "voltage": [
+    "220 V",
+    "110 V",
+    "90-260V"
+   ],
+   "plug": null,
+   "kind": "lamp",
+   "pending_release": "MOCK66 list adds it to work.nordic",
+   "blocks": [
+    "card says ce:null though the listing states ce",
+    "no studio still",
+    "voltage lists 220, 110 and 90-260V: the SKU has no voltage in its name, ask"
+   ]
+  },
+  {
+   "card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+   "rank": "a2",
+   "card_file": "data/products/entrance/wall-sconce/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.json",
+   "room": "hall",
+   "card_slot": "wall-sconce",
+   "sku": "12000058820511399",
+   "url": "https://www.aliexpress.com/item/1005012606915640.html",
+   "design_scores": {
+    "mediterranean": 7.0,
+    "japandi": 5.0,
+    "modern-country": 6.0,
+    "boho": 8.0,
+    "nordic": 5.0
+   },
+   "price": {
+    "current_ils": 209,
+    "units": 1,
+    "margin_pct": 41.2,
+    "flag": "ok",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 23.66,
+   "stock": 9,
+   "stock_date": "2026-10-12",
+   "stock_under_10": true,
+   "rendered_frames": [
+    {
+     "frame": "entry-hdx.boho",
+     "slot": "wall-sconce",
+     "held": true
+    },
+    {
+     "frame": "entry-hdx.mediterranean",
+     "slot": "wall-sconce",
+     "held": true
+    },
+    {
+     "frame": "entry-ht.boho",
+     "slot": "wall-sconce",
+     "held": true
+    },
+    {
+     "frame": "entry-ht.mediterranean",
+     "slot": "wall-sconce",
+     "held": true
+    },
+    {
+     "frame": "living-room.boho",
+     "slot": "accent-sconces",
+     "held": false
+    },
+    {
+     "frame": "master-mb1.boho",
+     "slot": "bedside-sconces",
+     "held": true
+    },
+    {
+     "frame": "master-mb1.mediterranean",
+     "slot": "bedside-sconces",
+     "held": true
+    },
+    {
+     "frame": "master.boho",
+     "slot": "bedside-sconces",
+     "held": true
+    },
+    {
+     "frame": "master.mediterranean",
+     "slot": "bedside-sconces",
+     "held": true
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": true,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: ce, LVD",
+    "where": "data/sources/aliexpress/1005012606915640.json, ae_item_properties, read 2026-10-12",
+    "card_says": null
+   },
+   "voltage": [
+    "90-260V"
+   ],
+   "plug": null,
+   "kind": "lamp",
+   "todo": [
+    "read stock again: 9 on 2026-10-12 (rule: 10+)",
+    "card safety.ce -> true"
+   ],
+   "hold_reason": "card says ce:null (LVD only); the listing states ce and LVD. Sold already in living-room.boho"
+  },
+  {
+   "card_id": "ceiling-lights-aliexpress-retro-led-bamboo-woven-086617",
+   "rank": "a2",
+   "card_file": "data/products/corridor/ceiling-lights/ceiling-lights-aliexpress-retro-led-bamboo-woven-086617.json",
+   "room": "corridor",
+   "card_slot": "ceiling-lights",
+   "sku": "12000044371424730",
+   "url": "https://www.aliexpress.com/item/1005008248086617.html",
+   "design_scores": {
+    "boho": 8.0,
+    "mediterranean": 7.0,
+    "nordic": 4.5
+   },
+   "price": {
+    "current_ils": 129,
+    "units": 1,
+    "margin_pct": 41.3,
+    "flag": "ok",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 13.65,
+   "stock": 19,
+   "stock_date": "2026-12-17",
+   "stock_under_10": false,
+   "rendered_frames": [
+    {
+     "frame": "entry-hc.boho",
+     "slot": "ceiling-lights",
+     "held": true
+    },
+    {
+     "frame": "entry-hc.mediterranean",
+     "slot": "ceiling-lights",
+     "held": true
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": true,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: ce",
+    "where": "data/sources/aliexpress/1005008248086617.json, ae_item_properties, read 2026-12-17",
+    "card_says": null
+   },
+   "voltage": [
+    "220 V"
+   ],
+   "plug": null,
+   "kind": "lamp",
+   "todo": [
+    "draft card: fill HEX and visual_weight",
+    "card safety.ce -> true (the bath copy of the same listing already says true)",
+    "sell only the E27 220-240v SKU; the listing also has E26 110-120V"
+   ],
+   "hold_reason": "card says ce:null"
+  },
+  {
+   "card_id": "wall-sconce-aliexpress-travertine-walnut-cylinder-332886-hall",
+   "rank": "a2",
+   "card_file": "data/products/entrance/wall-sconce/wall-sconce-aliexpress-travertine-walnut-cylinder-332886-hall.json",
+   "room": "hall",
+   "card_slot": "wall-sconce",
+   "sku": "12000051976080270",
+   "url": "https://www.aliexpress.com/item/1005010327332886.html",
+   "design_scores": {
+    "mediterranean": 6.5,
+    "japandi": 7.0,
+    "modern-country": 5.0,
+    "boho": 5.5,
+    "nordic": 5.0
+   },
+   "price": {
+    "current_ils": 379.0,
+    "margin_pct": 28.1,
+    "source": "provisional, computed by the site; no row in economics"
+   },
+   "cost_usd": 27.63,
+   "stock": 544,
+   "stock_date": "2026-10-14",
+   "stock_under_10": false,
+   "rendered_frames": [
+    {
+     "frame": "entry-ht.japandi",
+     "slot": "wall-sconce",
+     "held": true
+    },
+    {
+     "frame": "work.japandi",
+     "slot": "wall-sconce",
+     "held": false
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": true,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: ce",
+    "where": "data/sources/aliexpress/1005010327332886.json, ae_item_properties, read 2026-10-14",
+    "card_says": true
+   },
+   "voltage": [
+    "220 V",
+    "110 V",
+    "90-260V"
+   ],
+   "plug": null,
+   "kind": "lamp",
+   "todo": [
+    "shipping for SKU …270 was never read (31.92$ is for …272)",
+    "₪379 is 28.1%: below 40%, needs a price row"
+   ],
+   "hold_reason": "slot-wide hold: option 2, the fabric cube, has no CE"
+  },
+  {
+   "card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914",
+   "rank": "a2",
+   "card_file": "data/products/work/pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.json",
+   "room": "work",
+   "card_slot": "pendant",
+   "sku": "12000048965034927",
+   "url": "https://www.aliexpress.com/item/1005009394200914.html",
+   "design_scores": {
+    "mediterranean": 7.0,
+    "japandi": 4.5,
+    "modern-country": 6.0,
+    "boho": 8.0,
+    "nordic": 4.5
+   },
+   "price": {
+    "current_ils": 199,
+    "units": 1,
+    "margin_pct": 40.6,
+    "flag": "ok",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 7.05,
+   "stock": 59,
+   "stock_date": "2026-12-17",
+   "stock_under_10": false,
+   "rendered_frames": [],
+   "layer_exists": true,
+   "still_exists": false,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: ce, ROHS",
+    "where": "data/sources/aliexpress/1005009394200914.json, ae_item_properties, read 2026-12-17",
+    "card_says": null
+   },
+   "voltage": [
+    "90-260V"
+   ],
+   "plug": null,
+   "kind": "lamp",
+   "pending_release": "MOCK66 list adds it to work.boho (QA round 18: allowed)",
+   "todo": [
+    "draft card: fill HEX and visual_weight",
+    "card safety.ce -> true (the kids copy of the same listing already says true)",
+    "18 cm is read from the SKU name, not confirmed"
+   ],
+   "hold_reason": "card says ce:null"
+  },
+  {
+   "card_id": "doll-aliexpress-linen-bunny-doll-063285",
+   "rank": "a2",
+   "card_file": "data/products/kids/doll/doll-aliexpress-linen-bunny-doll-063285.json",
+   "room": "kids",
+   "card_slot": "doll",
+   "sku": "12000046795670252",
+   "url": "https://www.aliexpress.com/item/1005008817063285.html",
+   "design_scores": {
+    "boho": 6.5,
+    "japandi": 7.0,
+    "mediterranean": 7.5,
+    "modern-country": 7.0,
+    "nordic": 7.0
+   },
+   "price": {
+    "current_ils": 109,
+    "units": 1,
+    "margin_pct": 43.0,
+    "flag": "ok",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 10.69,
+   "stock": 4,
+   "stock_date": "2026-12-17",
+   "stock_under_10": true,
+   "rendered_frames": [
+    {
+     "frame": "girl.japandi",
+     "slot": "doll",
+     "held": true
+    },
+    {
+     "frame": "girl.mediterranean",
+     "slot": "doll",
+     "held": true
+    },
+    {
+     "frame": "girl.modern-country",
+     "slot": "doll",
+     "held": true
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": true,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: CE",
+    "where": "data/sources/aliexpress/1005008817063285.json, ae_item_properties, read 2026-12-17",
+    "card_says": true
+   },
+   "voltage": [],
+   "plug": null,
+   "seller_age": [
+    "18+"
+   ],
+   "kind": "toy",
+   "hazard": {
+    "level": "medium",
+    "age_label": "3+",
+    "why_he": "ברינדור כפתורים ועניבה, ובכרטיס \"בלי כפתורים\": לבדוק בצילום הספק. המוכר כותב 18+"
+   },
+   "todo": [
+    "stock was 4 on 2026-12-17 (rule: 10+)"
+   ]
+  },
+  {
+   "card_id": "toy-cars-aliexpress-wooden-toys-beech-wood-138166",
+   "rank": "a2",
+   "card_file": "data/products/kids/toy-cars/toy-cars-aliexpress-wooden-toys-beech-wood-138166.json",
+   "room": "kids",
+   "card_slot": "toy-cars",
+   "sku": "12000051036628188",
+   "url": "https://www.aliexpress.com/item/1005010072138166.html",
+   "design_scores": {
+    "boho": 6.5,
+    "mediterranean": 7.0,
+    "nordic": 7.0
+   },
+   "price": {
+    "current_ils": 279,
+    "units": 3,
+    "margin_pct": 40.6,
+    "flag": "above-market",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 10.92,
+   "stock": 4,
+   "stock_date": "2026-12-17",
+   "stock_under_10": true,
+   "rendered_frames": [
+    {
+     "frame": "boy.mediterranean",
+     "slot": "toy-cars",
+     "held": true
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": false,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: CE",
+    "where": "data/sources/aliexpress/1005010072138166.json, ae_item_properties, read 2026-12-17",
+    "card_says": true
+   },
+   "voltage": [],
+   "plug": null,
+   "seller_age": [
+    "4-6y",
+    "6-12Y"
+   ],
+   "price_40": {
+    "ils": 109,
+    "margin_pct": 42.2,
+    "landed_ils": 42.6
+   },
+   "price_25": {
+    "ils": 89,
+    "margin_pct": 31.6
+   },
+   "kind": "toy",
+   "hazard": {
+    "level": "medium",
+    "age_label": "4+ (the seller)",
+    "why_he": "מחפר עם זרוע וציר נעים: צביטת אצבע, חלקים קטנים"
+   },
+   "todo": [
+    "stock was 4 on 2026-12-17",
+    "₪279 for 3 is above market (₪199 top): sell one unit",
+    "no studio still"
+   ],
+   "price_note": "one unit"
+  },
+  {
+   "card_id": "toy-cars-aliexpress-children-s-montessori-traffic-147494",
+   "rank": "a2",
+   "card_file": "data/products/kids/toy-cars/toy-cars-aliexpress-children-s-montessori-traffic-147494.json",
+   "room": "kids",
+   "card_slot": "toy-cars",
+   "sku": "12000038572010531",
+   "url": "https://www.aliexpress.com/item/1005006335147494.html",
+   "design_scores": {
+    "boho": 5.0,
+    "nordic": 7.5
+   },
+   "price": {
+    "current_ils": 149.0,
+    "margin_pct": 47.3,
+    "source": "provisional, computed by the site; no row in economics"
+   },
+   "cost_usd": 13.86,
+   "stock": 997,
+   "stock_date": "2026-10-13",
+   "stock_under_10": false,
+   "rendered_frames": [
+    {
+     "frame": "boy.nordic",
+     "slot": "toys",
+     "held": true
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": true,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: CE, Europe certified (CE)",
+    "where": "data/sources/aliexpress/1005006335147494.json, ae_item_properties, read 2026-10-13",
+    "card_says": true
+   },
+   "voltage": [],
+   "plug": null,
+   "seller_age": [
+    "0-3Y",
+    "3-6Y",
+    "6-12Y"
+   ],
+   "price_40": {
+    "ils": 129,
+    "margin_pct": 40.7,
+    "landed_ils": 52.3
+   },
+   "price_25": {
+    "ils": 99,
+    "margin_pct": 25.9
+   },
+   "kind": "toy",
+   "hazard": {
+    "level": "medium",
+    "age_label": "3+",
+    "why_he": "מכוניות צבועות, הרכב הצבע לא ידוע; המוכר כותב 0–3 בלי מסמך. חלקים קטנים"
+   },
+   "todo": [
+    "no price row: ₪129 at 40%",
+    "stock 997 is from 2026-10-13"
+   ]
+  },
+  {
+   "card_id": "toy-cars-aliexpress-beech-bus-dark-wheels-10",
+   "rank": "b",
+   "card_file": "data/leads/fb147-2026-12-25/cards/toy-cars/toy-cars-aliexpress-beech-bus-dark-wheels-10.json",
+   "room": "kids",
+   "card_slot": "toy-cars",
+   "sku": "12000044144227186",
+   "url": "https://www.aliexpress.com/item/1005008182991767.html",
+   "design_scores": {},
+   "price": null,
+   "cost_usd": 4.85,
+   "stock": 25,
+   "stock_date": "2026-12-25",
+   "stock_under_10": false,
+   "rendered_frames": [],
+   "layer_exists": false,
+   "still_exists": false,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: CE",
+    "where": "data/sources/aliexpress/1005008182991767.json, ae_item_properties, read 2026-12-25",
+    "card_says": null
+   },
+   "voltage": [],
+   "plug": null,
+   "seller_age": [
+    "4-6y",
+    "7-12Y"
+   ],
+   "price_40": {
+    "ils": 59,
+    "margin_pct": 42.0,
+    "landed_ils": 22.6
+   },
+   "price_25": {
+    "ils": 49,
+    "margin_pct": 32.3
+   },
+   "renders": 5,
+   "render_frames": [
+    "boy.warm-modern",
+    "boy.boho",
+    "boy.modern-country",
+    "boy.japandi",
+    "girl.nordic"
+   ],
+   "stills": 1,
+   "kind": "toy",
+   "design_ruling": "FB147: 8.5 warm-modern, 8 boho/modern-country/japandi, 7.5 nordic girl; the only condition was EN71",
+   "hazard": {
+    "level": "medium",
+    "age_label": "4+ (the seller)",
+    "why_he": "דגם \"Pinball bus\": לבדוק אם יש כדורים או יתדות נשלפים; גלגלים קטנים"
+   },
+   "blocks": [
+    "card is in data/leads: move to data/products",
+    "no price row yet",
+    "same product in five houses: a temporary exception (FB106.6)"
+   ]
+  },
+  {
+   "card_id": "soft-toy-aliexpress-linen-bunny-dress-35",
+   "rank": "b",
+   "card_file": "data/leads/fb147-2026-12-25/cards/soft-toy/soft-toy-aliexpress-linen-bunny-dress-35.json",
+   "room": "kids",
+   "card_slot": "soft-toy",
+   "sku": "12000058206327357",
+   "url": "https://www.aliexpress.com/item/1005012373631195.html",
+   "design_scores": {},
+   "price": null,
+   "cost_usd": 10.29,
+   "stock": 49,
+   "stock_date": "2026-12-25",
+   "stock_under_10": false,
+   "rendered_frames": [],
+   "layer_exists": false,
+   "still_exists": false,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: CE",
+    "where": "data/sources/aliexpress/1005012373631195.json, ae_item_properties, read 2026-12-25",
+    "card_says": null
+   },
+   "voltage": [],
+   "plug": null,
+   "seller_age": [
+    "18+",
+    "14+y"
+   ],
+   "price_40": {
+    "ils": 109,
+    "margin_pct": 44.5,
+    "landed_ils": 40.5
+   },
+   "price_25": {
+    "ils": 79,
+    "margin_pct": 27.4
+   },
+   "renders": 1,
+   "render_frames": [
+    "girl.mediterranean"
+   ],
+   "stills": 1,
+   "kind": "toy",
+   "design_ruling": "FB147: 7.5, only EN71 was missing",
+   "hazard": {
+    "level": "medium",
+    "age_label": "3+ (the seller: 14+)",
+    "why_he": "בגדים וכפתורים אפשריים; \"Baby Comfort Toy\" בכותרת מול 14+ במפרט. לא לשינה של תינוק"
+   },
+   "blocks": [
+    "card is in data/leads: move",
+    "no price row yet"
+   ]
+  },
+  {
+   "card_id": "soft-toy-aliexpress-linen-bunny-striped-35",
+   "rank": "b",
+   "card_file": "data/leads/fb147-2026-12-25/cards/soft-toy/soft-toy-aliexpress-linen-bunny-striped-35.json",
+   "room": "kids",
+   "card_slot": "soft-toy",
+   "sku": "12000058206327358",
+   "url": "https://www.aliexpress.com/item/1005012373631195.html",
+   "design_scores": {},
+   "price": null,
+   "cost_usd": 10.19,
+   "stock": 47,
+   "stock_date": "2026-12-25",
+   "stock_under_10": false,
+   "rendered_frames": [],
+   "layer_exists": false,
+   "still_exists": false,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: CE",
+    "where": "data/sources/aliexpress/1005012373631195.json, ae_item_properties, read 2026-12-25",
+    "card_says": null
+   },
+   "voltage": [],
+   "plug": null,
+   "seller_age": [
+    "18+",
+    "14+y"
+   ],
+   "price_40": {
+    "ils": 99,
+    "margin_pct": 40.3,
+    "landed_ils": 40.2
+   },
+   "price_25": {
+    "ils": 79,
+    "margin_pct": 27.8
+   },
+   "renders": 1,
+   "render_frames": [
+    "boy.mediterranean"
+   ],
+   "stills": 1,
+   "kind": "toy",
+   "design_ruling": "FB147: 7.5, only EN71 was missing",
+   "hazard": {
+    "level": "medium",
+    "age_label": "3+ (the seller: 14+)",
+    "why_he": "כמו הארנבת בשמלה"
+   },
+   "blocks": [
+    "card is in data/leads: move",
+    "no price row yet"
+   ]
+  },
+  {
+   "card_id": "soft-toy-aliexpress-crochet-lion-26",
+   "rank": "b",
+   "card_file": "data/products/kids/soft-toy/soft-toy-aliexpress-crochet-lion-26.json",
+   "room": "kids",
+   "card_slot": "soft-toy",
+   "sku": "12000048494718554",
+   "url": "https://www.aliexpress.com/item/1005009252059427.html",
+   "design_scores": {},
+   "price": null,
+   "cost_usd": 14.52,
+   "stock": 10976,
+   "stock_date": "2026-12-23",
+   "stock_under_10": false,
+   "rendered_frames": [],
+   "layer_exists": false,
+   "still_exists": false,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: CE",
+    "where": "data/sources/aliexpress/1005009252059427.json, ae_item_properties, read 2026-12-23",
+    "card_says": true
+   },
+   "voltage": [],
+   "plug": null,
+   "seller_age": [
+    "18+",
+    "14+y"
+   ],
+   "price_40": {
+    "ils": 169,
+    "margin_pct": 42.2,
+    "landed_ils": 66.8
+   },
+   "price_25": {
+    "ils": 129,
+    "margin_pct": 27.4
+   },
+   "renders": 2,
+   "render_frames": [
+    "boy.boho (lion, SKU 12000048494718554)",
+    "girl.boho (monkey, SKU 12000048889474036)"
+   ],
+   "stills": 2,
+   "kind": "toy",
+   "design_ruling": "status/design-rulings-src-last-b-2026-12-23.json A8: 8.0, \"opens first if an EN71 report comes\"; the slot was left out, so it comes back to the room file",
+   "hazard": {
+    "level": "medium",
+    "age_label": "3+ (the seller: 14+)",
+    "why_he": "סרוג: לולאות וחוטים, עיניים שאולי נתלשות. הכותרת אומרת \"Newborn Sleep Aid\": לא לתינוק ולא לעריסה"
+   },
+   "blocks": [
+    "₪169 at 40% is 12% over the market top (₪151): FB55 price ₪129 (25%); the monkey ₪139",
+    "no price row yet"
+   ]
+  },
+  {
+   "card_id": "wall-sconce-aliexpress-telescopic-swing-arm-wall-176890",
+   "rank": "b",
+   "card_file": "data/products/work/wall-sconce/wall-sconce-aliexpress-telescopic-swing-arm-wall-176890.json",
+   "room": "work",
+   "card_slot": "wall-sconce",
+   "sku": "12000037266296479",
+   "url": "https://www.aliexpress.com/item/1005006456176890.html",
+   "design_scores": {
+    "mediterranean": 6.5,
+    "japandi": 7.5,
+    "modern-country": 6.5,
+    "boho": 6.0,
+    "nordic": 7.5
+   },
+   "price": {
+    "current_ils": 489,
+    "units": 1,
+    "margin_pct": 40.8,
+    "flag": "ok",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 44.83,
+   "stock": 98,
+   "stock_date": "2026-11-20",
+   "stock_under_10": false,
+   "rendered_frames": [],
+   "layer_exists": false,
+   "still_exists": false,
+   "seller_ce": {
+    "stated": true,
+    "quote": "Certification: CCC, ce",
+    "where": "data/sources/aliexpress/1005006456176890.json, ae_item_properties, read 2026-11-20",
+    "card_says": null
+   },
+   "voltage": [
+    "220 V"
+   ],
+   "plug": null,
+   "renders": 2,
+   "render_frames": [
+    "boy.nordic",
+    "girl.nordic"
+   ],
+   "stills": 1,
+   "kind": "lamp",
+   "design_ruling": "7.5, default of both kids' rooms, \"conditional on CE and hardwiring\" (status/fb153-picks-2026-12-30.json, ce_conditional)",
+   "hazard": {
+    "level": "low",
+    "age_label": null,
+    "why_he": "זרוע מתקפלת: צביטה. בחדר ילדים רק חיבור קבוע לקיר, בלי כבל תלוי"
+   },
+   "blocks": [
+    "hardwiring to be confirmed (SKU \"Wall Control\")",
+    "dimensions missing: arm must be 30-45",
+    "stock 98 is from 2026-11-20"
+   ]
+  },
+  {
+   "card_id": "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40",
+   "rank": "b",
+   "card_file": "data/products/entrance/ceiling-light/ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40.json",
+   "room": "hall",
+   "card_slot": "ceiling-light",
+   "sku": "12000060627931541",
+   "url": "https://www.aliexpress.com/item/1005013246071028.html",
+   "design_scores": {
+    "mediterranean": 5.5,
+    "japandi": 8.5,
+    "modern-country": 5.5,
+    "boho": 5.5,
+    "nordic": 8.5
+   },
+   "price": {
+    "current_ils": 169,
+    "units": 1,
+    "margin_pct": 35.4,
+    "flag": "below-floor",
+    "source": "data/economics/products.json"
+   },
+   "cost_usd": 6.62,
+   "stock": 84,
+   "stock_date": "2026-10-12",
+   "stock_under_10": false,
+   "rendered_frames": [
+    {
+     "frame": "living-room.japandi",
+     "slot": "pendant",
+     "held": false
+    }
+   ],
+   "layer_exists": true,
+   "still_exists": false,
+   "seller_ce": {
+    "stated": false,
+    "quote": null,
+    "where": "data/sources/aliexpress/1005013246071028.json, ae_item_properties, read 2026-10-12",
+    "card_says": null
+   },
+   "voltage": [],
+   "plug": null,
+   "renders": 2,
+   "render_frames": [
+    "boy.japandi",
+    "girl.japandi"
+   ],
+   "stills": 1,
+   "kind": "lamp",
+   "design_ruling": "8.5, default of both rooms; dropped only as ce_conditional (\"needs an E27 kit with CE\", status/fb153-picks-2026-12-30.json)",
+   "ce_note": "a shade without wiring; the paired IKEA HAVSDJUP set's page states CE",
+   "hazard": {
+    "level": "low",
+    "age_label": null,
+    "why_he": "נייר: נקרע, הרחק ממיטה גבוהה; נורת LED עד 10W; כבל קבוע לתקרה"
+   },
+   "blocks": [
+    "40 cm wide against the kids' envelope of 28: check in clay before paying",
+    "₪169 is 35.4%: below 40%",
+    "it gives these rooms a pendant with a stated CE beside the pumpkin lantern"
+   ]
+  }
+ ],
+ "leads": [
+  {
+   "rank": "c",
+   "id": "AE 1005009708565171 (SJ LIGHTING / Claeted)",
+   "sku": "12000049916532889",
+   "kind": "lamp",
+   "slot": "kids pendant (warm-modern, japandi), work.japandi pendant",
+   "design": "same look as the pumpkin lantern (7.5 japandi)",
+   "quote": "Certification: CCC, ce, CQC, EMC, FCC, LVD, pse, ROHS, SAA, UL",
+   "where": "AliExpress attribute, 2026-10-11",
+   "voltage": "90-260V",
+   "price_40_ils": 569,
+   "price_25_ils": 439,
+   "landed_ils": 238.0,
+   "stock": "998-999 on sibling 30 cm SKUs, 2026-10-11",
+   "renders": "0 if the shape matches the existing pumpkin layer (QA to confirm)",
+   "owner": "₪439 at 25%, or keep the current lamp at ₪369 (FB160)",
+   "rejected_because": "no DoC"
+  },
+  {
+   "rank": "c",
+   "id": "AE 1005011795155235, linen bunny in green trousers",
+   "sku": "12000056588712397",
+   "kind": "toy",
+   "slot": "soft-toy",
+   "design": "not scored; \"looks good\" (round5e)",
+   "quote": "Certification: CE",
+   "where": "AliExpress attribute, 2026-10-18",
+   "price_40_ils": 169,
+   "price_25_ils": 129,
+   "landed_ils": 68.2,
+   "stock": "44, 2026-10-18",
+   "hazard_he": "בגדים ומכנסיים, חלקים אפשריים; גובה 35–40 לא כתוב; המוכר כותב גם 0–3",
+   "owner": "price; designer score first",
+   "rejected_because": "EN71 only"
+  },
+  {
+   "rank": "c",
+   "id": "AE 1005012821836768, linen bunny with removable clothes",
+   "sku": "12000059469968911",
+   "kind": "toy",
+   "slot": "soft-toy",
+   "design": "\"pleasant and country\" (round5f)",
+   "quote": "Certification: CE",
+   "where": "AliExpress attribute, 2026-10-18",
+   "price_40_ils": 119,
+   "price_25_ils": 89,
+   "landed_ils": 45.7,
+   "stock": "40, 2026-10-18",
+   "hazard_he": "בגדים נשלפים: חלקים קטנים; גובה לא כתוב",
+   "owner": "price; designer score first",
+   "rejected_because": "EN71 only"
+  },
+  {
+   "rank": "c",
+   "id": "AE 1005012659634583, long-ear bunny in a printed dress",
+   "sku": "12000058961943679",
+   "kind": "toy",
+   "slot": "soft-toy",
+   "design": "borderline, polyester",
+   "quote": "Certification: CE",
+   "where": "AliExpress attribute, 2026-10-18",
+   "price_40_ils": 129,
+   "price_25_ils": 99,
+   "landed_ils": 51.7,
+   "stock": "19, 2026-10-18",
+   "hazard_he": "הכותרת \"for Newborn Shower\": לא לתינוק",
+   "owner": "designer score first",
+   "rejected_because": "EN71 only"
+  },
+  {
+   "rank": "c",
+   "id": "CJ 1461883744800608256, classic unpainted beech car",
+   "sku": "vid 1461883744888688641",
+   "kind": "toy",
+   "slot": "toy-cars, set of 3",
+   "design": "agent guess: nordic 8, japandi 8",
+   "quote": "no CE; \"3C configuration category: wooden toys under 14 years old\"",
+   "where": "CJ description, 2026-10-13",
+   "price_40_ils": 109,
+   "price_25_ils": 89,
+   "landed_ils": 44.4,
+   "stock": "not read",
+   "hazard_he": "גלגלים קטנים, מידה מהאריזה",
+   "owner": "price; designer score first",
+   "rejected_because": "EN71 only"
+  },
+  {
+   "rank": "c",
+   "id": "toy-cars-aliexpress-baby-wooden-toys-beech-975232",
+   "sku": "12000033159892618",
+   "kind": "toy",
+   "slot": "toy-cars",
+   "design": "card: nordic 7.0, boho 6.5; designer audit: keep",
+   "quote": "Certification: CE",
+   "where": "AliExpress attribute, 2026-10-13",
+   "price_40_ils": 49,
+   "price_25_ils": 39,
+   "landed_ils": 18.7,
+   "stock": "996, 2026-10-13",
+   "hazard_he": "\"Baby Teething Newborn\" בכותרת מול גיל 4–6 במפרט: רק 3+",
+   "owner": "price",
+   "rejected_because": "EN71"
+  },
+  {
+   "rank": "c",
+   "id": "toys-cj-beech-animal-rollers",
+   "sku": "vid 1371283855423705088",
+   "kind": "toy",
+   "slot": "nordic boy/girl toys",
+   "design": "FB147: 8.0, conditional on EN71 and size",
+   "quote": "none",
+   "where": "CJ, 2026-12-25",
+   "price_40_ils": 79,
+   "price_25_ils": 59,
+   "landed_ils": 31.1,
+   "stock": "not read",
+   "hazard_he": "גלגלים; המידה לא פורסמה",
+   "owner": null,
+   "rejected_because": "EN71 and a missing size: the size still blocks the render"
+  },
+  {
+   "rank": "c",
+   "id": "dining-pendant-aliexpress-japanese-creative-silk-led-050326",
+   "sku": "12000060717048356",
+   "kind": "lamp",
+   "slot": "dining-pendant, japandi (50 cm)",
+   "design": "japandi 7.5, nordic 7.0",
+   "quote": "Certification: EMC, LVD, CCC, ce, ROHS",
+   "where": "AliExpress attribute, 2026-11-20; the card wrote \"CE not declared\"",
+   "voltage": "220 V",
+   "price_40_ils": 1039,
+   "price_25_ils": 799,
+   "landed_ils": 435.2,
+   "stock": "499, 2026-11-20",
+   "owner": "price far above the market category top (₪295; design comparables up to ₪652)",
+   "rejected_because": "CE misread"
+  },
+  {
+   "rank": "c",
+   "id": "dining-pendant-aliexpress-silk-pendant-lights-ceiling-951535",
+   "sku": "12000044430660074",
+   "kind": "lamp",
+   "slot": "dining-pendant, japandi (50 cm)",
+   "design": "japandi 7.5, nordic 7.0",
+   "quote": "Certification: CCC, ce, CQC, EMC, FCC, GS, LVD, pse, ROHS, SAA, UL, VDE, EAC",
+   "where": "AliExpress attribute, 2026-11-20; the card wrote \"CE not declared\"",
+   "voltage": "90-260V",
+   "price_40_ils": 1149,
+   "price_25_ils": 879,
+   "landed_ils": 479.9,
+   "stock": "168, card note",
+   "owner": "price; 74 days without tracking",
+   "rejected_because": "CE misread"
+  },
+  {
+   "rank": "c",
+   "id": "exterior-wall-light-aliexpress-gu10-simple-wall-light-288507",
+   "sku": "12000047663483818",
+   "kind": "lamp",
+   "slot": "exterior-wall-light, nordic",
+   "design": "nordic 6.5 (marked proposal under FB162)",
+   "quote": "Certification: ce, ROHS",
+   "where": "AliExpress attribute, 2026-11-20; the card wrote \"CE is not declared\"",
+   "voltage": "90-260V",
+   "price_40_ils": 139,
+   "price_25_ils": 109,
+   "landed_ils": 56.4,
+   "stock": "15, 2026-11-20",
+   "owner": "price; the listing has no IP rating in its attributes: ask",
+   "rejected_because": "CE misread"
+  }
+ ],
+ "still_blocked": [
+  {
+   "id": "soft-toy-aliexpress-30cm-lovely-curly-teddy-548628",
+   "frames": [
+    {
+     "frame": "boy.mediterranean",
+     "slot": "soft-toy",
+     "held": true
+    },
+    {
+     "frame": "boy.modern-country",
+     "slot": "soft-toy",
+     "held": true
+    },
+    {
+     "frame": "girl.mediterranean",
+     "slot": "soft-toy",
+     "held": true
+    },
+    {
+     "frame": "girl.modern-country",
+     "slot": "soft-toy",
+     "held": true
+    }
+   ],
+   "why": "looks like a branded bear (card note, art director 2026-10-14: \"Not for sale unless the owner clears it\"). Removing the EN 71 rule alone would put it on sale. Needs its own hold row",
+   "rendered": true
+  },
+  {
+   "id": "kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685",
+   "frames": [
+    {
+     "frame": "master-mb1.boho",
+     "slot": "bedside-sconces",
+     "held": true
+    },
+    {
+     "frame": "master.boho",
+     "slot": "bedside-sconces",
+     "held": true
+    }
+   ],
+   "why": "CE stated, EU plug, but the listing was unsaleable on 2026-12-17 (code 604)",
+   "rendered": true
+  },
+  {
+   "id": "ceiling-light-aliexpress-semi-circular-natural-handmade-958145",
+   "frames": [
+    {
+     "frame": "entry-hc.boho",
+     "slot": "ceiling-lights",
+     "held": true
+    }
+   ],
+   "why": "CE stated, but all SKUs unsaleable on 2026-12-17",
+   "rendered": true
+  },
+  {
+   "id": "doll-aliexpress-soft-plush-toys-waldorf-664801",
+   "why": "the seller photo shows another doll maker's name on the box"
+  },
+  {
+   "id": "toy-cars-aliexpress-let-s-make-wooden-192455",
+   "why": "marketed 0-36 months with a silicone teether, no document; 6.5"
+  },
+  {
+   "id": "AE 1005007814077089 skateboard",
+   "why": "every SKU is \"random colour\": cannot be shown faithfully"
+  },
+  {
+   "id": "exterior-wall-light-aliexpress-led-outdoor-wall-light-315391",
+   "why": "100-120V only, no CE"
+  },
+  {
+   "id": "Roman blinds (5 cards)",
+   "why": "held for cords (EN 13120), not EN 71 or CE. A cord by a child's bed is a real strangulation hazard: FB163 does not open them"
+  },
+  {
+   "id": "doll prams (Bug, retail shelf price)",
+   "why": "Israeli retailers' products (FB59)"
+  },
+  {
+   "id": "other CE-stated cards, misread as \"CE not declared\", with a score under 7 or no route",
+   "cards": [
+    "dining-pendant-aliexpress-japan-wabi-sabi-linen-297564 (japandi 7.0, landed ₪499, 60 days)",
+    "dining-pendant-aliexpress-japanese-silk-pendant-lamp-572500 (6.5)",
+    "dining-pendant-aliexpress-wabi-sibi-japanese-medieval-459882 (6.5)",
+    "dining-pendant-aliexpress-winfordo-cloth-ceiling-light-337877 (6.5)",
+    "exterior-wall-light-…-784923 (6.5, attribute ip54)",
+    "…-202813 (6.0)",
+    "…-691913 (5.0, stock 3)",
+    "…-393774 (5.5, no route)",
+    "wall-sconce-…-116337 (6.0)",
+    "floor-lamp-…-192521 (japandi 7.0, freight $265)"
+   ]
+  },
+  {
+   "id": "FB162 list",
+   "why": "the 6 items held for EN 71 (deer head, sloth tieback, two floor mats, star cushion, beanbag) were dropped by the designer at 5.0-6.5: the new rule frees none"
+  }
+ ],
+ "no_ce_lamps": [
+  {
+   "card_id": "pendant-cj-silk-pumpkin-lantern-30",
+   "voltage_and_reason": "open by FB160 (owner). Listing says \"<= 36V\"; mains not confirmed",
+   "decision": "opens",
+   "stock": 9425,
+   "price_ils": 369,
+   "frames": [
+    {
+     "frame": "boy.warm-modern",
+     "slot": "pendant",
+     "held": true
+    },
+    {
+     "frame": "girl.warm-modern",
+     "slot": "pendant",
+     "held": true
+    }
+   ]
+  },
+  {
+   "card_id": "wall-sconce-cj-travertine-cube-updown-12",
+   "voltage_and_reason": "220V stated. work.mediterranean: no CE alternative in the wheel",
+   "decision": "offer, marked",
+   "stock": 9600,
+   "price_ils": 299,
+   "frames": [
+    {
+     "frame": "work.mediterranean",
+     "slot": "wall-sconce",
+     "held": true
+    },
+    {
+     "frame": "work.warm-modern",
+     "slot": "wall-sconce",
+     "held": false
+    }
+   ]
+  },
+  {
+   "card_id": "accent-sconces-cj-travertine-block-updown-8x16",
+   "voltage_and_reason": "220V stated. master.mediterranean: the wheel has a CE lamp (915640)",
+   "decision": "stay held there; sold already in living-room.warm-modern",
+   "stock": 9081,
+   "price_ils": 299,
+   "frames": [
+    {
+     "frame": "living-room.warm-modern",
+     "slot": "accent-sconces",
+     "held": false
+    },
+    {
+     "frame": "master-mb1.mediterranean",
+     "slot": "bedside-sconces",
+     "held": true
+    },
+    {
+     "frame": "master.mediterranean",
+     "slot": "bedside-sconces",
+     "held": true
+    }
+   ]
+  },
+  {
+   "card_id": "wall-sconce-cj-travertine-dome-15-alt",
+   "voltage_and_reason": "\"Voltage <=36V\", mains input not stated",
+   "decision": "stay out until CJ confirms 220-240V. WARNING: on sale today in 6 frames",
+   "stock": null,
+   "price_ils": 299,
+   "frames": [
+    {
+     "frame": "dining-d2.mediterranean",
+     "slot": "kitchen-sconce",
+     "held": false
+    },
+    {
+     "frame": "dining-d2.warm-modern",
+     "slot": "kitchen-sconce",
+     "held": false
+    },
+    {
+     "frame": "dining.mediterranean",
+     "slot": "kitchen-sconce",
+     "held": false
+    },
+    {
+     "frame": "dining.warm-modern",
+     "slot": "kitchen-sconce",
+     "held": false
+    },
+    {
+     "frame": "entry-hdx.mediterranean",
+     "slot": "wall-sconce",
+     "held": true
+    },
+    {
+     "frame": "entry-ht.mediterranean",
+     "slot": "wall-sconce",
+     "held": true
+    },
+    {
+     "frame": "master-mb1.mediterranean",
+     "slot": "bedside-sconces",
+     "held": true
+    },
+    {
+     "frame": "master-mb1.warm-modern",
+     "slot": "bedside-sconces",
+     "held": false
+    },
+    {
+     "frame": "master.mediterranean",
+     "slot": "bedside-sconces",
+     "held": true
+    },
+    {
+     "frame": "master.warm-modern",
+     "slot": "bedside-sconces",
+     "held": false
+    },
+    {
+     "frame": "work.mediterranean",
+     "slot": "wall-sconce",
+     "held": true
+    }
+   ]
+  },
+  {
+   "card_id": "wall-sconce-cj-white-fabric-cube-15-hall",
+   "voltage_and_reason": "\"<=36V\", mains not confirmed",
+   "decision": "stay out until CJ confirms; no alternative in entry-h0.nordic",
+   "stock": 9841,
+   "price_ils": 269,
+   "frames": [
+    {
+     "frame": "entry-h0.nordic",
+     "slot": "wall-sconce",
+     "held": true
+    },
+    {
+     "frame": "entry-ht.japandi",
+     "slot": "wall-sconce",
+     "held": true
+    }
+   ]
+  },
+  {
+   "card_id": "bedside-sconces-cj-white-fabric-cube-15",
+   "voltage_and_reason": "\"<=36V\", mains not confirmed",
+   "decision": "stay out until CJ confirms; no alternative in master.japandi",
+   "stock": 9841,
+   "price_ils": 499,
+   "frames": [
+    {
+     "frame": "master-mb1.japandi",
+     "slot": "bedside-sconces",
+     "held": true
+    },
+    {
+     "frame": "master.japandi",
+     "slot": "bedside-sconces",
+     "held": true
+    }
+   ]
+  },
+  {
+   "card_id": "wall-sconce-cj-black-swing-arm-fabric",
+   "voltage_and_reason": "220V stated. MOCK66 adds it to nordic boy and girl: a kids' room, no CE",
+   "decision": "stay held there; 176890 (CE stated) is the alternative, rank b. Sold already in work.nordic",
+   "stock": 14662,
+   "price_ils": 519,
+   "frames": [
+    {
+     "frame": "work.nordic",
+     "slot": "wall-sconce",
+     "held": false
+    }
+   ]
+  },
+  {
+   "card_id": "wall-sconce-cj-linen-cone-black",
+   "voltage_and_reason": "no voltage, plug or CE; card status rejected; no price",
+   "decision": "stay out",
+   "stock": 6686,
+   "price_ils": null,
+   "frames": [
+    {
+     "frame": "master-mb1.japandi",
+     "slot": "bedside-sconces",
+     "held": true
+    },
+    {
+     "frame": "master.japandi",
+     "slot": "bedside-sconces",
+     "held": true
+    }
+   ]
+  },
+  {
+   "card_id": "wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943",
+   "voltage_and_reason": "the seller writes \"Certification: NONE\"",
+   "decision": "stay out: make 915640 the default of master.boho",
+   "stock": null,
+   "price_ils": 169,
+   "frames": [
+    {
+     "frame": "master-mb1.boho",
+     "slot": "bedside-sconces",
+     "held": true
+    },
+    {
+     "frame": "master.boho",
+     "slot": "bedside-sconces",
+     "held": true
+    }
+   ]
+  }
+ ],
+ "no_ce_lamps_on_sale_today": [
+  {
+   "card_id": "bedside-sconces-cj-linen-wave-flush",
+   "frames": [
+    "dining-d2.nordic",
+    "master-mb1.nordic",
+    "master.nordic"
+   ]
+  },
+  {
+   "card_id": "dining-pendant-cj-woven-straw-dome-50",
+   "frames": [
+    "dining.mediterranean"
+   ]
+  },
+  {
+   "card_id": "dining-pendant-cj-wild-grass-shade-40",
+   "frames": [
+    "dining.mediterranean"
+   ]
+  },
+  {
+   "card_id": "pendant-cj-silk-ribbed-pumpkin-40",
+   "frames": [
+    "dining.warm-modern",
+    "work.warm-modern"
+   ]
+  },
+  {
+   "card_id": "pendant-cj-pleated-pumpkin-lantern-40",
+   "frames": [
+    "living-room.nordic",
+    "living-room.warm-modern"
+   ]
+  },
+  {
+   "card_id": "accent-sconces-cj-ribbed-travertine-half-cylinder-wood-bracket",
+   "frames": [
+    "living-room.warm-modern"
+   ]
+  },
+  {
+   "card_id": "floor-lamp-cj-pleated-walnut-stem-158",
+   "frames": [
+    "living-room.warm-modern"
+   ]
+  },
+  {
+   "card_id": "pendant-cj-tiered-fabric-drum",
+   "frames": [
+    "living-room.warm-modern"
+   ]
+  },
+  {
+   "card_id": "bedside-sconces-cj-linen-half-drum-black-trim",
+   "frames": [
+    "master-mb1.nordic",
+    "master.nordic"
+   ]
+  },
+  {
+   "card_id": "wall-sconce-cj-travertine-cone-walnut",
+   "frames": [
+    "master-mb1.warm-modern",
+    "master.warm-modern"
+   ]
+  },
+  {
+   "card_id": "wall-sconce-cj-travertine-disc-25",
+   "frames": [
+    "master.warm-modern"
+   ]
+  },
+  {
+   "card_id": "wall-sconce-cj-black-swing-arm-fabric",
+   "frames": [
+    "work.nordic"
+   ]
+  }
+ ],
+ "floor_lamps": {
+  "boho_master": "none",
+  "mediterranean_master": "none",
+  "why": "the document never blocked them. Every CE-stated floor lamp in the cache fails on design (best card score 6.0 in both houses) or freight ($59-$718)",
+  "nearest": [
+   {
+    "id": "floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated",
+    "score": "boho 6.0, mediterranean 6.0",
+    "price_ils": 1259,
+    "ce": "stated",
+    "plug": "IL type H"
+   },
+   {
+    "id": "AE 1005012600582704, bamboo and fabric, handmade",
+    "ce": "stated",
+    "cost_usd": 195.83,
+    "landed_ils": 646.2,
+    "price_40_ils": 1549,
+    "note": "EU plug SKU exists; 74 days, no tracking; not scored by the designer"
+   }
+  ],
+  "next": "a new search (needs API quota)"
+ },
+ "cards_with_ce_misread": [
+  {
+   "card_file": "data/products/master/floor-lamp/floor-lamp-aliexpress-japanese-wood-andon-small-warm-192521.json",
+   "quote": "Certification: RoHS, CE, CCC, ce, ROHS",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/corridor/ceiling-lights/ceiling-lights-aliexpress-retro-led-bamboo-woven-086617.json",
+   "quote": "Certification: ce",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/kids/soft-toy/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285.json",
+   "quote": "Certification: CE",
+   "kind": "toy"
+  },
+  {
+   "card_file": "data/products/kids/toy-cars/toy-cars-aliexpress-4pc-wooden-baby-car-754833.json",
+   "quote": "Certification: CE",
+   "kind": "toy"
+  },
+  {
+   "card_file": "data/products/kids/toy-cars/toy-cars-aliexpress-let-s-make-wooden-192455.json",
+   "quote": "Certification: CE",
+   "kind": "toy"
+  },
+  {
+   "card_file": "data/products/dining/dining-pendant/dining-pendant-aliexpress-winfordo-cloth-ceiling-light-337877.json",
+   "quote": "Certification: ce, ROHS, VDE, UL, SAA, RoHS",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/dining/dining-pendant/dining-pendant-aliexpress-japanese-silk-pendant-lamp-572500.json",
+   "quote": "Certification: CCC, ce, GS, LVD, UL, EAC",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/dining/dining-pendant/dining-pendant-aliexpress-japan-wabi-sabi-linen-297564.json",
+   "quote": "Certification: CCC, ce, CQC, EMC, FCC, GS, LVD, pse, ROHS, SAA, UL, VDE, EAC, NONE",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/dining/dining-pendant/dining-pendant-aliexpress-japanese-creative-silk-led-050326.json",
+   "quote": "Certification: EMC, LVD, CCC, ce, ROHS",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/dining/dining-pendant/dining-pendant-aliexpress-silk-pendant-lights-ceiling-951535.json",
+   "quote": "Certification: CCC, ce, CQC, EMC, FCC, GS, LVD, pse, ROHS, SAA, UL, VDE, EAC",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/dining/dining-pendant/dining-pendant-aliexpress-wabi-sibi-japanese-medieval-459882.json",
+   "quote": "Certification: CCC, ce, CQC, ROHS",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/bath/towel-ring/towel-ring-aliexpress-bathroom-towel-ring-hook-827023.json",
+   "quote": "Certification: CE, EAC, FCC",
+   "kind": "other"
+  },
+  {
+   "card_file": "data/products/entrance/ceiling-light/ceiling-light-aliexpress-semi-circular-natural-handmade-958145.json",
+   "quote": "Certification: ce, ROHS",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/entrance/wall-sconce/wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640.json",
+   "quote": "Certification: ce, LVD",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/entrance/exterior-wall-light/exterior-wall-light-aliexpress-led-wall-light-outdoor-393774.json",
+   "quote": "Certification: ce",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/entrance/exterior-wall-light/exterior-wall-light-aliexpress-5w-outdoor-ip65-led-784923.json",
+   "quote": "Certification: UL, CE, ce",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/entrance/exterior-wall-light/exterior-wall-light-aliexpress-waterproof-led-outdoor-wall-691913.json",
+   "quote": "Certification: RoHS, CE, CCC, ce, ROHS",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/entrance/exterior-wall-light/exterior-wall-light-aliexpress-gu10-base-outdoor-waterproof-202813.json",
+   "quote": "Certification: RoHS, CE, ce, ROHS",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/entrance/exterior-wall-light/exterior-wall-light-aliexpress-gu10-simple-wall-light-288507.json",
+   "quote": "Certification: ce, ROHS",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/work/pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.json",
+   "quote": "Certification: ce, ROHS",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/work/wall-sconce/wall-sconce-aliexpress-hotel-wall-lamps-wood-116337.json",
+   "quote": "Certification: CCC, ce, EMC, ROHS, SAA",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/work/wall-sconce/wall-sconce-aliexpress-telescopic-swing-arm-wall-176890.json",
+   "quote": "Certification: CCC, ce",
+   "kind": "lamp"
+  },
+  {
+   "card_file": "data/products/work/wall-sconce/wall-sconce-aliexpress-led-wall-lamp-wood-262208.json",
+   "quote": "Certification: CCC, ce, ROHS",
+   "kind": "lamp"
+  }
+ ],
+ "toy_slots_to_open": [
+  {
+   "frame": "boy.boho",
+   "slot": "toy-cars"
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "toy-cars"
+  },
+  {
+   "frame": "boy.mediterranean",
+   "slot": "toy-cars"
+  },
+  {
+   "frame": "boy.mediterranean",
+   "slot": "soft-toy"
+  },
+  {
+   "frame": "boy.modern-country",
+   "slot": "toy-cars"
+  },
+  {
+   "frame": "boy.modern-country",
+   "slot": "soft-toy"
+  },
+  {
+   "frame": "boy.nordic",
+   "slot": "toys"
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "toy-cars"
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "soft-toy"
+  },
+  {
+   "frame": "girl.boho",
+   "slot": "doll"
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "doll"
+  },
+  {
+   "frame": "girl.mediterranean",
+   "slot": "soft-toy"
+  },
+  {
+   "frame": "girl.mediterranean",
+   "slot": "doll"
+  },
+  {
+   "frame": "girl.modern-country",
+   "slot": "soft-toy"
+  },
+  {
+   "frame": "girl.modern-country",
+   "slot": "doll"
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "toys"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "soft-toy"
+  }
+ ],
+ "lamp_slots_to_open": [
+  {
+   "frame": "entry-hdx.boho",
+   "slot": "wall-sconce",
+   "card_id": "kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712",
+   "when": "now"
+  },
+  {
+   "frame": "entry-ht.boho",
+   "slot": "wall-sconce",
+   "card_id": "kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712",
+   "when": "now"
+  },
+  {
+   "frame": "entry-hdx.mediterranean",
+   "slot": "wall-sconce",
+   "card_id": "kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733",
+   "when": "now"
+  },
+  {
+   "frame": "entry-ht.mediterranean",
+   "slot": "wall-sconce",
+   "card_id": "kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733",
+   "when": "now"
+  },
+  {
+   "frame": "boy.modern-country",
+   "slot": "pendant",
+   "card_id": "pendant-aliexpress-scalloped-pleated-shade-26-ivory",
+   "when": "now"
+  },
+  {
+   "frame": "girl.modern-country",
+   "slot": "pendant",
+   "card_id": "pendant-aliexpress-scalloped-pleated-shade-26-ivory",
+   "when": "now"
+  },
+  {
+   "frame": "work.modern-country",
+   "slot": "pendant",
+   "card_id": "pendant-aliexpress-scalloped-pleated-shade-26-ivory",
+   "when": "now"
+  },
+  {
+   "frame": "entry-hdx.boho",
+   "slot": "wall-sconce",
+   "card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+   "when": "after its todo list"
+  },
+  {
+   "frame": "entry-hdx.mediterranean",
+   "slot": "wall-sconce",
+   "card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+   "when": "after its todo list"
+  },
+  {
+   "frame": "entry-ht.boho",
+   "slot": "wall-sconce",
+   "card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+   "when": "after its todo list"
+  },
+  {
+   "frame": "entry-ht.mediterranean",
+   "slot": "wall-sconce",
+   "card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+   "when": "after its todo list"
+  },
+  {
+   "frame": "master-mb1.boho",
+   "slot": "bedside-sconces",
+   "card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+   "when": "after its todo list"
+  },
+  {
+   "frame": "master-mb1.mediterranean",
+   "slot": "bedside-sconces",
+   "card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+   "when": "after its todo list"
+  },
+  {
+   "frame": "master.boho",
+   "slot": "bedside-sconces",
+   "card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+   "when": "after its todo list"
+  },
+  {
+   "frame": "master.mediterranean",
+   "slot": "bedside-sconces",
+   "card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+   "when": "after its todo list"
+  },
+  {
+   "frame": "entry-hc.boho",
+   "slot": "ceiling-lights",
+   "card_id": "ceiling-lights-aliexpress-retro-led-bamboo-woven-086617",
+   "when": "after its todo list"
+  },
+  {
+   "frame": "entry-hc.mediterranean",
+   "slot": "ceiling-lights",
+   "card_id": "ceiling-lights-aliexpress-retro-led-bamboo-woven-086617",
+   "when": "after its todo list"
+  },
+  {
+   "frame": "entry-ht.japandi",
+   "slot": "wall-sconce",
+   "card_id": "wall-sconce-aliexpress-travertine-walnut-cylinder-332886-hall",
+   "when": "after its todo list"
+  }
+ ],
+ "site_changes": [
+  {
+   "n": 1,
+   "file": "site/shared/src/sale-hold.ts",
+   "change": "Delete TOYS, the \"safety-toy\" reason and its HOLD text; slotHold() returns only the Roman blind. safetyHold() for a lamp asks a new ceStated(card): safety.ce === true, or a paired cord set whose certificate name states CE. It is asked per product, not per slot. why_he for a lamp: \"המוכר לא כותב CE, ולכן המנורה לא נמכרת.\" Update the header comment (FB163)."
+  },
+  {
+   "n": 2,
+   "file": "site/tools/make-fb148-rooms.ts (lines 511-537)",
+   "change": "Line 527 holds the whole slot when one option has no CE. Hold per option: write `sale` only if some option is held, and list the free ones in `sale_free` (the mechanism FB155 already uses, make-tour-room.ts:2204). If the first option is held and another is free, put the free one first. Line 518 returns the old slot config as is, so an old `sale` stays forever: recompute sale fields before returning `old`. Then run the generator for all fb148 frames."
+  },
+  {
+   "n": 3,
+   "file": "site/tools/tour/{boy,girl}.warm-modern.json (hand-written)",
+   "change": "Remove sale, sale_he and sale_why_he from toy-cars and soft-toy. Remove them from pendant too (FB160). Leave roman-blind."
+  },
+  {
+   "n": 4,
+   "file": "site/tools/tour/*.json (generated)",
+   "change": "After change 2 no toy slot has `sale`. Check the list in toy_slots_to_open. Lamps to open: lamp_slots_to_open."
+  },
+  {
+   "n": 5,
+   "file": "site/tools/tour/holds.json",
+   "change": "Add \"unsold\" rows BEFORE change 1 ships: soft-toy-aliexpress-30cm-lovely-curly-teddy-548628 (looks like a brand's bear), and a hold for the lamps in no_ce_lamps whose decision is \"stay out\". Check: \"unsold\" removes the product page everywhere; the travertine dome is sold in six frames, so that row needs the manager's word."
+  },
+  {
+   "n": 6,
+   "file": "site/tools/lib/tour-safety.ts",
+   "change": "Follows sale-hold.ts. Pass ceStated instead of `safety?.ce === true` here and in build-catalog.ts:674. `sale_free` cards are already treated as sold."
+  },
+  {
+   "n": 7,
+   "file": "site/tools/build-catalog.ts (786, 855)",
+   "change": "publicSafety(card.safety, kind) where kind is toy, lamp or null, so a toy or lamp without a document always has a safety block. 855 needs no edit."
+  },
+  {
+   "n": 8,
+   "file": "site/shared/src/safety.ts, safety-lines.ts; site/web/src/components/SafetyRow.tsx",
+   "change": "New first line \"אין תקינה מוצהרת\" for a toy or a lamp with no verified document. For a lamp whose seller writes CE, a second line: \"המוכר כותב CE, אין מסמך\". For a toy never print the bare \"CE\" line (safety-lines.ts:34) and never \"תקן צעצועים\". publicSafety must not return null for these kinds. Bug to fix here: AliExpress cards keep the LISTING url in certificates[].url (e.g. waldorf doll), so seller_claim is false and the page says \"תעודה: CE (לפי הספק, לא אומתה)\". Treat an unverified certificate as a seller claim: seller_claim = !verified."
+  },
+  {
+   "n": 9,
+   "file": "data/catalog/ (new kids-notes-he.json) + Product.tsx + the tour panel",
+   "change": "A line from `hazard` in this file: age and small parts, e.g. \"מגיל 3 ומעלה. יש חלקים קטנים\". Beside the price, as contents_he is shown. Required for every toy in rank a and b."
+  },
+  {
+   "n": 10,
+   "file": "site/web/src/tour/TourPage.tsx (379, 476, 4896), data.ts (163, 443), Waitlist.tsx (26), pages/Product.tsx (126, 244), pages/Shop.tsx (61), web/src/api/mock.ts (149)",
+   "change": "No logic edit: they ask holdOfReason or slot.sale. Update the EN 71 comments, and in 4896 replace \"מחכים לתקן בטיחות\" with \"עוד לא במכירה\", because what stays held is a blind or a lamp."
+  },
+  {
+   "n": 11,
+   "file": "site/api/src/lib/owner-cart.ts (73), lib/store.ts (84, 146), routes/public.ts (76)",
+   "change": "No edit: they follow slotHold. Reseed D1 (api/scripts/seed): rows still marked availability_reason \"safety-toy\" are no longer explained by holdOfReason and would answer \"not available\"."
+  },
+  {
+   "n": 12,
+   "file": "site/shared/src/room-design/pick.ts (181)",
+   "change": "\"Design your room\" will start offering toys. Keep them out there with its own list, or accept it: the manager decides."
+  },
+  {
+   "n": 13,
+   "file": "tests",
+   "change": "web/test/mock59-sale-hold.test.ts (rule at 28-36; \"every toy and blind\"; n > 20; the toy page and the toy in the saved cart: use a blind). api/test/mock59-sale-hold.test.ts (toy-x: the add is accepted). e2e/mock59.spec.ts (drop toy-cars). web/test/mock6-tour.test.ts:157-190 and e2e/mock6.spec.ts:51-62, 156-190 (HELD holds only the blind; recount the held numbers). tools/test/mock57-fb148.test.ts:187, 205-214 (toys \"notify\"; entry-h0.nordic; boy.modern-country pendant is now sold). web/test/mock60-room-design.test.ts:55. shared/test/shared.test.ts:437-491 and web/test/product-bits.test.ts:67-95 (the new lines). New test: no toy or lamp page without a document lacks \"אין תקינה מוצהרת\", and no toy page contains \"EN 71\" or \"CE\"."
+  },
+  {
+   "n": 14,
+   "file": "data/products (sourcing agent, not the frontend)",
+   "change": "Set safety.ce true with a seller-claim certificate on the lamps in cards_with_ce_misread. Root cause: scripts/ae/ds.py:488-500 fills ce only from specialinfo, which our app may not call, and never reads the \"Certification\" attribute in ae_item_properties. For toys leave ce as it is."
+  }
+ ]
+}
