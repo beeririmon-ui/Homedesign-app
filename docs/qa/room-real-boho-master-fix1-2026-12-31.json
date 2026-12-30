@@ -1,0 +1,121 @@
+{
+ "id": "room-real-boho-master-fix1-2026-12-31",
+ "by": "render-agent",
+ "status": "own check only, not QA",
+ "base": "docs/qa/room-real-boho-master-qa-2026-12-31.json",
+ "out": [
+  "assets/renders/room-real-boho-master-2026-12-31/mb0--v2.png",
+  "assets/renders/room-real-boho-master-2026-12-31/mb1--v2.png",
+  "assets/renders/room-real-boho-master-2026-12-31/fix1-before-after-x2.jpg"
+ ],
+ "must_fix": [
+  {
+   "rank": 1,
+   "what": "one floor layout",
+   "state": "fixed with a deviation",
+   "detail": "MB0 now shows the pouf lower right, basket cut at the right edge, no rack. Pouf centre by eye: MB0 (0.72,18.71), MB1 (0.66,18.53). Asked: (0.72,18.79). I aimed at (0.70,18.68), between the order and where MB1's pouf really stands; about 19 cm apart remains (accuracy +-10)."
+  },
+  {
+   "rank": 2,
+   "what": "mustard throw",
+   "state": "fixed",
+   "detail": "Folded on the bench only in MB1, listing knit and long twisted fringe; green blanket whole across the bed."
+  },
+  {
+   "rank": 3,
+   "what": "olive cushion",
+   "state": "fixed",
+   "detail": "Same cushion and sun patch in both, linen, sinks into the duvet. MB0 about 50-53 cm wide, MB1 is that cushion projected (about 50)."
+  },
+  {
+   "rank": 4,
+   "what": "plate split",
+   "state": "fixed",
+   "detail": "No vertical split. Window patch with slats carried from MB1; one diagonal bar and fine slats cross the plate in both views. The wide vertical mullion band is left off the plate on purpose."
+  },
+  {
+   "rank": 5,
+   "what": "bedding, bench, floor",
+   "state": "fixed, one side effect",
+   "detail": "Fluffy tufts on top, side and foot; bench and floor solid and sharp. The bench became a cleaner, slimmer plank bench than before. Last two lines at the bottom duvet corner are still flat."
+  },
+  {
+   "rank": 6,
+   "what": "MB0 sconces",
+   "state": "fixed",
+   "detail": "Listing lamp, both sides, no second disc."
+  },
+  {
+   "rank": 7,
+   "what": "MB0 basket",
+   "state": "fixed",
+   "detail": "Plaited seagrass with rope handles."
+  },
+  {
+   "rank": 8,
+   "what": "MB1 nightstand",
+   "state": "fixed",
+   "detail": "Rounded corners, both tables; right one moved to the computed place."
+  },
+  {
+   "rank": 9,
+   "what": "sill vase outline",
+   "state": "fixed",
+   "detail": "Orange line gone (code). At x3 the rim is a little soft."
+  },
+  {
+   "rank": 10,
+   "what": "tray and dish",
+   "state": "fixed with a deviation",
+   "detail": "Tray 105 px where 123 is computed (about 26 cm, -15%), dish about 8 cm. In MB0 30 cm / 9.6 cm, untouched."
+  },
+  {
+   "rank": 11,
+   "what": "candlesticks",
+   "state": "fixed",
+   "detail": "Fluted cup, ribbed round saucer, scroll handle. Aimed at plan X 0.44 / 0.64; MB0 reads 0.46 / 0.66."
+  },
+  {
+   "rank": 12,
+   "what": "black wedge",
+   "state": "fixed",
+   "detail": "Pillow corner replaced."
+  },
+  {
+   "rank": 13,
+   "what": "tone step",
+   "state": "fixed",
+   "detail": "Spread over 100+ px (code); a faint line is left at x2."
+  }
+ ],
+ "also_changed": [
+  "MB0 room corner moved from X 1.50 to 1.70 (MB1 reads 1.67; the basket at 1.53 stood in the wall)",
+  "MB1 graded 3.6 a* less pink to meet MB0",
+  "MB1 pillows are the MB0 pillows, projected",
+  "MB1 leather-like dots and side-wall streaks softened"
+ ],
+ "new_or_left": [
+  "MB1 bench is a new shape; check it against any other picture of this room",
+  "MB0 pouf is a darker red-brown than MB1's (shade side against sun side)",
+  "MB1 pouf unchanged: not square in plan by about 15 cm, a little low",
+  "MB0 tufts are flatter cords, MB1 fluffy",
+  "sill vase: MB0 still about 45 cm nearer the bed wall; blind roll about 20 cm lower in MB0",
+  "floor lamp weave swirls in MB0; the pole changes wood tone near y 940",
+  "MB1 tray slightly small, MB0 dish slightly large",
+  "plate more honey than the pale listing",
+  "arch edge still has small brush streaks at x2"
+ ],
+ "cost": {
+  "calls": 17,
+  "usd": 1.7352,
+  "ledger": "FB170b-*"
+ },
+ "scripts": "scripts/render/room_real/fix1/",
+ "prompts": "assets/prompts/fb170b-2026-12-31/",
+ "lesson": [
+  "The model redraws small things 20-30% larger than the collage: feed them about 0.8 of the wanted size, or say the shape looks short from this angle",
+  "A light pattern must be painted on roughly first; words alone changed nothing",
+  "A whole-picture redraw is 0.8% shallower than 16:9 2720x1530: stretch the last rows"
+ ],
+ "ledger_note": "First two calls ran in parallel and raced on the ledger; the mid-1 row was repaired, writes are now locked"
+}

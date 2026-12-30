@@ -1,0 +1,13 @@
+from final import *
+def go(n):
+  i=crop('x0.png',(985,260,1753,692),'in-m0p.png')
+  call('mb0-plate-'+n,[i],"Edit image 1, a detail of a bedroom photo: a round braided corn husk plate on a terracotta niche wall in low sun that falls through a slatted window blind. The light on the wall is right, but the plate is lit evenly, as if the shadows went behind it. Change only the light on the plate: the same slanted pattern crosses it without a break. The soft dark diagonal bar of the window frame that ends at the plate's left rim runs on over the plate, slanting down to the right, and leaves at its right rim where the dark bar on the right goes on; the soft vertical dark band below the plate runs up over the plate's right half; the fine slat lines of light and shade cross the braid too, soft and a little broken by its relief. Sunlit parts are pale natural straw, shaded parts are a soft warm grey brown. The plate keeps exactly its place, size, outline and spiral braid. The wall and everything else stay exactly as they are, same framing. One real photograph, no cut edge, no halo, no text.")
+def guide():
+  A=rd('x0.png').astype(np.float32);k=768/1278.;yy,xx=np.mgrid[0:H,0:W].astype(np.float32);X=(xx-985)/k;Yy=(yy-260)/k
+  t=Yy-.262*(X-370)-350  # distance below the window bar's axis
+  bar=np.exp(-(np.abs(t)/21)**4);sl=.5+.5*np.sin(2*np.pi*t/19)
+  pl=np.zeros((H,W),np.uint8);cv2.ellipse(pl,(int(985+621*k),int(260+306*k)),(int(181*k),int(184*k)),0,0,360,255,-1);p=cv2.GaussianBlur(pl,(0,0),1.5).astype(np.float32)/255
+  f=(1-.42*bar)*(1-.20*sl*(1-bar));tint=np.stack([1-(1-f)*.85,1-(1-f)*.95,f],-1);A=A*(1-p[...,None])+A*tint*1.06*p[...,None]
+  cv2.imwrite(S+'pg.png',A.clip(0,255).astype(np.uint8));i=crop('pg.png',(985,260,1753,692),'in-m0p2.png')
+  call('mb0-plate-2',[i],"Edit image 1, a detail of a bedroom photo: a round braided corn husk plate on a terracotta niche wall in low sun that falls through a slatted window blind. The light and shade on the plate were painted on roughly. Make them real: redraw the plate at exactly the same place, size, outline and spiral braid, with the same soft diagonal shadow bar of the window frame crossing it from its left rim to its right rim, and the same fine slanted slat lines of sun and shade over the whole plate, bending a little over the relief of the braid, all in one line with the pattern on the wall at both sides. Pale natural straw in the sun, warm grey brown in the shade. The plate's own shadow at its right rim is soft and thin, with a smooth edge. The wall and everything else stay exactly as they are, same framing. One real photograph, no cut edge, no halo, no text.")
+if __name__=='__main__': guide()

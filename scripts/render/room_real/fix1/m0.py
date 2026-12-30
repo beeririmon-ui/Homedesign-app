@@ -1,0 +1,20 @@
+from m0corner import *
+T=" Everything else in the picture stays exactly as it is, same framing, same camera. One real photograph: no cut edge, no halo, no outline, nothing floating, nothing added, no text."
+def build():
+  A=corner(lamps(niche(a)));cv2.imwrite(S+'col0.png',A.clip(0,255).astype(np.uint8))
+def right(n):
+  i=crop('col0.png',(1860,0,2720,1530),'in-m0r.png')
+  call('mb0-right-'+n,[i],"Edit image 1, the right part of a bohemian bedroom photo. The leather pouf, the seagrass basket, the wall lamp, a strip of the wall and the floor boards were pasted in roughly by hand. Redraw them so that they were really photographed in this room, each at exactly the same place, size, outline, perspective and pattern as it has now. "
+  "POUF: a square low leather pouf of cognac leather with white seams: a round medallion with a stitched snowflake in the middle of the top, honeycomb panels round it, a small stitched flower in each corner, one white seam down the middle of each side. It stands on the floor BEHIND the bed corner and is partly cut by the picture edge. Slightly soft, bulging leather sides, soft rounded edges; low warm daylight from the left on its top, its side in soft warm shade; narrow dark contact line and a soft shadow on the boards to the right. "
+  "BASKET: plaited natural seagrass belly basket with thin twisted rope handles, standing on the floor in the corner, cut by the right picture edge, soft shadow on the wall. "
+  "WALL LAMP: round flat pale wood base, short chrome joint, thick straight wooden neck with a small button cap on top, round open bamboo lattice globe, glowing softly, with a faint lattice pattern of light on the plaster. "
+  "FLOOR: old dark brown wooden boards that run away from the camera, same boards as at the lower part of the picture. WALL: one even warm-grey clay plaster behind the floor lamp up to the room corner, no vertical stripes, no patches; the corner of the room is the vertical line near the right edge; the side wall is the same plaster. The floor lamp keeps its place and shape, its pole goes straight down and its round wooden foot is hidden behind the pouf. There is no magazine rack."+T,ar='9:16')
+def mid(n):
+  i=crop('col0.png',(560,120,2060,964),'in-m0c.png')
+  call('mb0-mid-'+n,[i],"Edit image 1, the head end of a bed in a bohemian bedroom. The straw plate, the two wall lamps, the sun patch and the olive cushion were pasted in roughly by hand. Redraw them so that they were really photographed in this room, each at exactly the same place, size, outline and pattern as it has now. "
+  "SUN: one low warm sun through a window with a slatted blind on the left throws one slanted window-shaped patch on the terracotta niche, with soft blurred bars of the slats, crossing the plate and running on over the dark headboard and the pillows. "
+  "PLATE: round flat plate of chunky braided pale corn husk, hanging flat on the wall. The slat bars of light and shade run across it without a break, just as on the wall beside it; it is NOT split in a light and a dark half; natural straw colour, never white; the braid throws tiny shadows; a thin soft shadow at its lower right rim. "
+  "WALL LAMPS, one on each side: round flat pale wood base, short chrome joint, thick straight wooden neck with a small button cap on top, round open bamboo lattice globe, softly glowing, with a faint lattice pattern of light on the plaster; nothing else behind the base. "
+  "OLIVE CUSHION: thin flat linen lumbar cushion, 50 by 30 cm, plain crumpled olive linen. It leans back against the two rust pillows with its weight: its bottom edge sinks a few centimetres into the soft duvet, which folds up round it, it presses a dent and a crease in both pillows, corners soft and uneven, a narrow dark contact line and a soft shadow on the pillow and duvet to its right. "
+  "RUST PILLOWS: their bottoms sink into the duvet too, with a soft irregular line, not a straight cut. NICHE: smooth arch edge, terracotta clay plaster."+T)
+if __name__=='__main__': globals()[sys.argv[1]](*sys.argv[2:])
