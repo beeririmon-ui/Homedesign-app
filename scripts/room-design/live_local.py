@@ -17,7 +17,9 @@ Money: through the pilot's own ledger (pilot.py Ledger, status/dyr-pilot-ledger.
 cost is written BEFORE anything is sent, per provider, and settled to what the server counted for each call. A run that dies
 on the way stays in the ledger at its worst, as `sending`: `pilot.py settle` closes it.
 
-The room: one of the pilot's cases (pilot.py case c1 ...), by its code. Its photo, the plan and the result are only in the
+The room: one of the pilot's cases (pilot.py case c1 ...), or a photo the owner sent for the pilot (r1 ..., FB136) after somebody saw
+that there are no people in it; by its code. For an r room `--eye` is the way: the first reader's answer is corrected by hand in
+room.json, and the plan is made of the corrected list (eye_answer). Its photo, the plan and the result are only in the
 scratch folder (DYR_WORK). The keys come from the environment (GEMINI_API_KEY; BYTEPLUS_ARK_API_KEY, or the pilot's
 Seedream_api_key) and are never printed or written. The guide is the server's own (`apart`), or with `--guide dim` the same shapes over a dimmed copy of the photo.
 Every prompt that is sent, and every picture a model gives back (also one the gate then refuses), is kept beside the plan.
@@ -49,6 +51,69 @@ def server(job, live):
     if r.returncode or not line:
         raise RuntimeError('live_server.mts gave no answer: ' + PL.hide(next((x for x in r.stderr.splitlines() if 'Error' in x), 'no word')))
     return json.loads(line)
+
+
+def eye_answer(room, w, h):
+    """room.json, corrected by eye, in the words of a first reader's answer (0..1000, [y, x]), so that the server plans from it at $0;
+    and what leaves with no product in its place, which the server's own plan has no way to say (an icon only swaps). An object may
+    have its `outline` ([x, y] shares), as it was drawn by eye. A thing that stays must have a kind no ticked icon swaps.
+    (the answer, [{name, kind, box, mask} in px])"""
+    k = lambda p: [round(min(1, max(0, p[1])) * 1000), round(min(1, max(0, p[0])) * 1000)]
+    line = lambda v: dict(kind=v.get('kind', 'wall'), a=k(v['a']), b=k(v['b']))
+    objs, out = [], []
+    for o in room['objects']:
+        x, y, bw, bh = o['box']
+        if o['action'] == 'remove':
+            out.append(dict(id=f"x{o['id']}", kind=o['kind'], name=o['name'], box=[round(x * w), round(y * h), round(bw * w), round(bh * h)],
+                            **({'mask': [dict(x=round(a * w), y=round(b * h)) for a, b in o['outline']]} if o.get('outline') else {})))
+            continue
+        objs.append(dict(kind=o['kind'], name=o['name'], box=k([x, y]) + k([x + bw, y + bh]), mask=[k(q) for q in o['outline']] if o.get('outline') else None, hidden=bool(o.get('hidden')), sure=100,
+                         **({'on': o['on']} if o.get('on') else {})))
+    ref, wall = room.get('reference'), room.get('wall')
+    return dict(photo='ok', room=room['room'], objects=objs, reference=line(ref) if ref else None, wall=line(wall) if wall else None, light=room['light'], windows=[k(b[:2]) + k([b[0] + b[2], b[1] + b[3]]) for b in room.get('windows') or []],
+                floor=room.get('floor') or 'unknown', free=[dict(where=f['where'], box=k(f['box'][:2]) + k([f['box'][0] + f['box'][2], f['box'][1] + f['box'][3]])) for f in room.get('free') or []], anchors=[]), out
+
+
+def eye_regions(plan, room, w, h):
+    """where a thing leaves and its outline was drawn by eye, the picture may change only in that outline and a little around it
+    (region_mask), not in the whole box: in a full room a box holds half of the things that stay"""
+    drawn = [(o['box'], o['outline']) for o in room['objects'] if o.get('outline') and o['action'] != 'keep']
+    for r in plan.get('regions') or []:
+        if r['of'] != 'out':
+            continue
+        b = r.get('own') or r['box']
+        hit = next((line for box, line in drawn if all(abs(u - v) <= 3 for u, v in zip([box[0] * w, box[1] * h, box[2] * w, box[3] * h], b))), None)
+        if hit:
+            r['outline'] = [[x * w, y * h] for x, y in hit]
+
+
+def move_plan(plan, nudge, room=None, w=0, h=0):
+    """a piece moved by hand is moved in the plan itself: its outline, its base and its region go with it, so that the page looks for
+    it, measures it and takes its shadow where it was really pasted. With a room corrected by eye, what stays beside the new
+    place is kept there too. (what was moved, for the server's own copy: [{n, box, by}])"""
+    done = []
+    for line in plan['lines']:
+        for at, b in enumerate(sorted(line['pieces'], key=lambda q: q[0])):
+            dx, dy = nudge.get((line['n'], at)) or nudge.get(line['n'], (0, 0))
+            if not (dx or dy):
+                continue
+            was = list(b)
+            done.append(dict(n=line['n'], box=was, by=[dx, dy]))
+            near = lambda q: all(abs(u - v) < 1 for u, v in zip(q, was))
+            for g in plan.get('geometry') or []:
+                if g['n'] == line['n'] and near(g['box']):
+                    g['box'] = [was[0] + dx, was[1] + dy, *was[2:]]
+                    for f in g.get('foot') or []:
+                        f.update(x=f['x'] + dx, y=f['y'] + dy)
+            for r in plan['regions']:
+                if r['of'] == 'in' and near(r['own']):
+                    r['own'], r['box'] = [was[0] + dx, was[1] + dy, *was[2:]], [r['box'][0] + dx, r['box'][1] + dy, *r['box'][2:]]
+                    if room:
+                        far = lambda k: k[0] > r['box'][0] + r['box'][2] or k[0] + k[2] < r['box'][0] or k[1] > r['box'][1] + r['box'][3] or k[1] + k[3] < r['box'][1]
+                        stays = [[o['box'][0] * w - 10, o['box'][1] * h - 10, o['box'][2] * w + 20, o['box'][3] * h + 20] for o in room['objects'] if o['action'] == 'keep' and o['kind'] not in ('sofa', 'armchair', 'table', 'bed', 'shelf', 'rug', 'curtain', 'tv')]
+                        r['keep'] = [k for k in stays if not far(k)]
+            b[0], b[1] = was[0] + dx, was[1] + dy
+    return done
 
 
 def dim_guide(photo, sheet, plan, yellow=False, quiet=False, name='guide-dim.jpg'):
@@ -343,11 +408,16 @@ def paste_products(photo, plan, cat, out, nudge=None, fit='plan', lean=0.0):
         cut, a = still[ys.min():ys.max() + 1, xs.min():xs.max() + 1], m[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.float32)
         if how.get('eye') != 'ok':
             print(f"  CUT-OUT NOT APPROVED: {line['product_id']} ({how.get('eye') or 'not looked at'}: {how.get('why') or how.get('from')}): look at it in the composed picture")
+        fringe = None
         if icon == 'cushions':
+            full = a.shape
             # a clean placeholder: without a bitten fringe or the paper between its threads (tidy_soft)
             a = tidy_soft(a)
             ys, xs = np.nonzero(a > 0.5)
             cut, a = cut[ys.min():ys.max() + 1, xs.min():xs.max() + 1], a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+            # the card's size is the cloth's, and the placeholder has no fringe; the model draws the fringe. So a cushion with
+            # tassels at its sides comes back wider by them, and that is its true size (r1, 2026-12-30: 1.3 times, refused twice)
+            fringe = [round(full[1] / a.shape[1], 3), round(full[0] / a.shape[0], 3)]
         bx0, by0, bx1, by1 = body_of(a)
         geo = sorted(feet.get(line['n'], []), key=lambda p: p['box'][0])
         for at, (x, y, w, h) in enumerate(sorted(line['pieces'], key=lambda b: b[0])):
@@ -386,21 +456,39 @@ def paste_products(photo, plan, cat, out, nudge=None, fit='plan', lean=0.0):
                 back = (ph - 1 - min(lows)) if lows else 0
                 # (the first reader's wall line is good to about 1% of the picture: that much is kept clear of it)
                 base = max(y + h, (fy[0] + fy[1]) / 2 + back + 0.008 * im.shape[0])
-            dx, dy = (nudge or {}).get(line['n'], (0, 0))
+            dx, dy = (nudge or {}).get((line['n'], at)) or (nudge or {}).get(line['n'], (0, 0))
             x0 = round(x + w / 2 - pw / 2 + dx)
             y0 = round(y + h / 2 - ph / 2 + dy) if icon == 'art' else round(base - ph + dy)
             x0, y0 = max(0, min(im.shape[1] - pw, x0)), max(0, min(im.shape[0] - ph, y0))
             turn = 0.0
             if lean and icon == 'cushions' and len(line['pieces']) > 1:
                 # a pair of cushions leans a little apart, each towards its own end of the sofa
-                turn = -lean if at == 0 else lean if at == len(line['pieces']) - 1 else 0.0
+                turn = lean if at == 0 else -lean if at == len(line['pieces']) - 1 else 0.0  # (positive is anticlockwise)
             if icon == 'cushions':
                 # a cushion's own pixels are what the page shows in the end: its outline is smoothed (a jagged step of the mask
                 # goes), and the studio's backdrop is taken out of its rim (a pale rim shows on a dark cushion)
                 alpha = (cv2.GaussianBlur((alpha > 0.5).astype(np.float32), (0, 0), 3.5) > 0.5).astype(np.float32)
                 piece = clean_rim(piece.clip(0, 255).astype(np.uint8), alpha).astype(np.float32)
             # the mask is drawn in by a little over one px, so no rim of the backdrop comes with the thing
-            alpha = cv2.GaussianBlur(cv2.erode((alpha > 0.5).astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), 0.7)
+            small = cut.shape[1] / pw
+            if icon in ('cushions', 'throw') or small < 2:
+                alpha = cv2.GaussianBlur(cv2.erode((alpha > 0.5).astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), 0.7)
+            else:
+                # made small, in a photo of a whole room: a handle is 3 px there, and that rim would take it away. So the rim is
+                # drawn in at the still's own size, and a px is as covered as it really is
+                r = max(1, round(small * 0.4))
+                own = cv2.erode((a > 0.5).astype(np.float32), np.ones((2 * r + 1, 2 * r + 1), np.uint8))
+                if icon == 'art':
+                    # a sliver of the studio's shadow under a round thing: gone, when nothing of the thing itself is that thin
+                    whole = cv2.morphologyEx(own, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))
+                    own = whole if whole.sum() > 0.98 * own.sum() else own
+                    # a round thing is round: its outline is the ellipse that fits it, without the scraps of shadow at its rim
+                    cs, _ = cv2.findContours(own.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+                    oval = np.zeros(own.shape, np.uint8)
+                    cv2.ellipse(oval, cv2.fitEllipse(max(cs, key=cv2.contourArea)), 1, -1)
+                    if (oval > 0)[own > 0].sum() > 0.97 * max(own.sum(), oval.sum()):
+                        own = np.minimum(own, oval.astype(np.float32))
+                alpha = cv2.resize(own, (pw, ph), interpolation=cv2.INTER_AREA)
             if turn:
                 # about the middle of its lower edge, which stays on the seat line
                 R = cv2.getRotationMatrix2D((pw / 2, ph - 1), turn, 1.0)
@@ -446,7 +534,7 @@ def paste_products(photo, plan, cat, out, nudge=None, fit='plan', lean=0.0):
                 im *= (1 - soft)[..., None]
             im[y0:y0 + ph, x0:x0 + pw] = im[y0:y0 + ph, x0:x0 + pw] * (1 - alpha) + piece * alpha
             put.append(dict(n=line['n'], kind=icon, box=[x0, y0, pw, ph], outline=[round(v) for v in (x, y, w, h)], base=round(base), gain=round(gain, 2), nudge=[dx, dy],
-                            **({'hidden': round(hidden, 2)} if hidden > 0.005 else {})))
+                            **({'fringe': fringe} if fringe and max(fringe) > 1.1 else {}), **({'hidden': round(hidden, 2)} if hidden > 0.005 else {})))
             label[y0:y0 + ph, x0:x0 + pw][alpha[..., 0] > 0.5] = len(put)
     path = os.path.join(out, 'composed-input.jpg')
     with open(path, 'wb') as f:
@@ -490,6 +578,13 @@ def region_mask(shape, regions, of, also=(), things=None):
     for r in regions:
         if r['of'] != of:
             continue
+        if r.get('outline'):
+            # drawn by eye: that shape and 0.8% of the picture around it, for its soft edge and its close shadow
+            one = np.zeros(shape[:2], np.uint8)
+            cv2.fillPoly(one, [np.round(np.float32(r['outline'])).astype(np.int32)], 1)
+            k = 2 * round(0.008 * max(shape[:2])) + 1
+            m = np.maximum(m, cv2.dilate(one, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))).astype(np.float32))
+            continue
         one = np.zeros(shape[:2], np.float32)
         one[rect(r['box'])] = 1
         own = np.zeros(shape[:2], np.float32)
@@ -513,7 +608,7 @@ def region_mask(shape, regions, of, also=(), things=None):
     # the soft rim does not run into a thing that stays: its box keeps 10 px around it, and the thing itself is left at 0
     guard = np.zeros(shape[:2], np.float32)
     for r in regions:
-        if r['of'] == of:
+        if r['of'] == of and not r.get('outline'):
             for k in r.get('keep') or []:
                 guard[rect([k[0] + 5, k[1] + 5, k[2] - 10, k[3] - 10])] = 1
     soft = soft * np.where(m > 0.5, 1, 1 - cv2.GaussianBlur(guard, (0, 0), 2))
@@ -654,7 +749,8 @@ def fit_soft(final, room, res, res_lab, base, mine, p, read, cover, hue=None, hu
     how = dict(n=p['n'], kind=p['kind'], box=p['box'], by=None, w=None, h=None, did='kept', scale=1.0)
     if clean and pw > 0:
         dw, dh, dbox = soft_width(drawn)
-        how.update(by='outline', w=round(dw / pw, 3), h=round(dh / ph, 3))
+        fw, fh = p.get('fringe') or (1, 1)
+        how.update(by='outline', w=round(dw / pw / fw, 3), h=round(dh / ph / fh, 3))
     elif read:
         how.update(by='reader', w=float(read['w']), h=float(read['h']))
     else:
@@ -1355,8 +1451,11 @@ def main(argv=None):
     ap.add_argument('room')
     ap.add_argument('--renderer', choices=['gemini', 'seedream'], required=True)
     ap.add_argument('--cleaner', choices=['gemini', 'seedream'])
-    ap.add_argument('--nudge', default='', help="composite: move a pasted product by hand, px: 'lamp:dx,dy;basket:dx,dy' (the icon's name, or the plan's number). For the pilot only: the page has no hand")
+    ap.add_argument('--nudge', default='', help="composite: move a pasted product by hand, px: 'lamp:dx,dy;basket:dx,dy' (the icon's name, or the plan's number; 'cushions.2' is the second piece from the left alone). For the pilot only: the page has no hand")
     ap.add_argument('--clean-from-run', default='', help="clean-composite: an earlier run of this tool whose first call was paid for (c1-live-clean-composite-gemini-k5): its stripped room is used again, the first call is not made, and only the seat is paid for")
+    ap.add_argument('--clean-file', default='', help="clean-composite: a stripped room in the scratch, at the photo's size, looked at and put right by hand (scraps, a second strip): the products are pasted onto it as it is, and no first call is made")
+    ap.add_argument('--strip-again', default='', help="with --only-clean and --eye: ids of room.json ('12,15'). Only these leave, from the picture of --clean-file: what the first strip left standing")
+    ap.add_argument('--only-clean', action='store_true', help='clean-composite: the first call alone. Its stripped room is looked at, and a later run pastes onto it (--clean-from-run), so no product is paid for on a room that was stripped badly')
     ap.add_argument('--lean', type=float, default=0.0, help='composite: a pair of cushions is pasted leaning apart by this many degrees (0: upright, as its still shows it)')
     ap.add_argument('--own-pixels', default='none', help="for the eye only: kinds (cushions) shown by their own pasted pixels from the start. The default (FB144) is the model's own drawing, brought to its pasted size in code; its own pixels come in only as the look's fallback")
     ap.add_argument('--choose', default='', help="the product an icon is turned to, as the visitor's wheel does: 'cushions:<product id>' (several with ';'). It must be offered in the style (--allow lets a product in)")
@@ -1372,6 +1471,7 @@ def main(argv=None):
     ap.add_argument('--ticks', help='icons, comma separated (default: the ready ticks)')
     ap.add_argument('--cap', type=int, default=4, help='products in one picture')
     ap.add_argument('--see-from', help="a pilot `see` job whose paid answer is the diagnosis (c1-see-flash38): no call to the reader, and the very sheet that was looked at is what is sent")
+    ap.add_argument('--eye', action='store_true', help='the plan is made of room.json as it was corrected by eye (no call to the reader): its objects, their outlines, its free places, and what it removes with nothing in its place')
     ap.add_argument('--allow', help='products let into the style by name, comma separated, as room.json `allow` does in the pilot: a technical check, never the look of the style')
     ap.add_argument('--guide', choices=['apart', 'dim', 'dim-apart'], default='apart', help="apart: the server's dark sheet. dim: the designer's plan B, the same shapes over a dimmed grey copy of the photo, sent as the page would send a guide drawn over the photo, with the wording of `over`. dim-apart: the same picture with the wording of `apart` (the hybrid: the base yellow, image 2 said to be a grey copy)")
     ap.add_argument('--marks', choices=['full', 'quiet'], default='full', help='quiet (dim guides only): corner ticks instead of whole frames and no number badges: less for a model to copy')
@@ -1380,12 +1480,30 @@ def main(argv=None):
     ap.add_argument('--approve')
     ap.add_argument('--cap-usd', type=float)
     a = ap.parse_args(argv)
-    if not PL.ROOM_ID.match(a.room) or a.room[0] != 'c':
-        raise SystemExit('one of our own rooms only (c0..c9): a visitor\'s or the owner\'s photo is not for this tool')
+    if not PL.ROOM_ID.match(a.room) or a.room[0] not in 'cr':
+        raise SystemExit("one of our own rooms (c0..c9), or a photo the owner sent for the pilot (r1..r9, FB136): never a visitor's")
     photo = PL.rdir(a.room, 'work.jpg')
     if not os.path.exists(photo):
         raise SystemExit(f'{a.room}: no photo (pilot.py case {a.room})')
+    if a.room[0] == 'r' and not os.path.exists(PL.rdir(a.room, 'room.json')):
+        raise SystemExit(f'{a.room}: no room.json (pilot.py diagnosed {a.room}); nothing was sent')
     room, meta = PL.load(PL.rdir(a.room, 'room.json')), PL.load(PL.rdir(a.room, 'meta.json'))
+    if a.room[0] == 'r' and not (room.get('seen') or {}).get('no_people'):
+        raise SystemExit(f'{a.room}: nothing was sent: nobody has looked that there are no people in the photo (pilot.py photo --no-people <who looked>)')
+    clean_file = os.path.abspath(a.clean_file) if a.clean_file else ''
+    if clean_file:
+        import cv2
+        im = cv2.imread(clean_file)
+        if os.path.commonpath([clean_file, PL.work()]) != PL.work() or im is None or (im.shape[1], im.shape[0]) != (meta['w'], meta['h']):
+            raise SystemExit("--clean-file: a picture in the scratch folder, at the photo's size; nothing was sent")
+    if a.strip_again:
+        if not (a.only_clean and a.eye and clean_file):
+            raise SystemExit('--strip-again needs --only-clean, --eye and --clean-file; nothing was sent')
+        ids = {int(i) for i in a.strip_again.split(',')}
+        room['objects'] = [dict(o, action='remove') if o['id'] in ids else o for o in room['objects'] if o['action'] == 'keep' or o['id'] in ids]
+        photo = clean_file
+    if a.room[0] == 'r' and 'seedream' in (a.renderer, a.cleaner):
+        raise SystemExit("a photo of the owner's home goes only to Google in this tool: --renderer gemini; nothing was sent")
     live = a.approve is not None
     if live and (a.approve != PL.RULE or not a.cap_usd or a.cap_usd <= 0):
         raise SystemExit(f'a live run needs --approve {PL.RULE} and --cap-usd over 0; nothing was sent')
@@ -1404,9 +1522,16 @@ def main(argv=None):
         see = PL.jdir(a.see_from, 'answer.json')
         if not a.see_from.startswith(a.room + '-see-') or not os.path.exists(see):
             raise SystemExit(f'{a.see_from}: no answer of a diagnosis of {a.room} in the scratch; nothing was sent')
+    also = []
+    if a.eye:
+        if a.see_from:
+            raise SystemExit('--eye or --see-from, not both')
+        ans, also = eye_answer(room, meta['w'], meta['h'])
+        see = PL.rdir(a.room, 'answer-eye.json')
+        PL.save(see, ans)
     name = f"{a.room}-live-{a.passes}-{a.renderer}{'+' + a.cleaner if a.cleaner else ''}{'-' + a.guide if a.guide != 'apart' else ''}{'-quiet' if a.marks == 'quiet' else ''}{'-old' if a.old_size else ''}-{a.tag}"
     job = dict(photo=photo, catalog_dir=cat, out_dir=os.path.join(PL.work(), 'live', name), cap_usd=0, style=a.style, width_cm=(room.get('reference') or {}).get('width_cm'),
-               focal35=room.get('focal35') or meta.get('focal35'), height_cm=room.get('height_cm'), see_answer=see, allow=a.allow.split(',') if a.allow else None,
+               focal35=room.get('focal35') or meta.get('focal35'), height_cm=room.get('height_cm'), see_answer=see, also_out=also or None, allow=a.allow.split(',') if a.allow else None,
                ref=dict(kind=room['reference']['kind'], a=dict(x=room['reference']['a'][0] * meta['w'], y=room['reference']['a'][1] * meta['h']), b=dict(x=room['reference']['b'][0] * meta['w'], y=room['reference']['b'][1] * meta['h'])) if room.get('reference') else None, ticks=a.ticks.split(',') if a.ticks else None,
                env=dict(ROOM_DESIGN_RENDERER=a.renderer, ROOM_DESIGN_CLEANER=a.cleaner, ROOM_DESIGN_PASSES=a.passes, ROOM_DESIGN_GUIDE='apart', ROOM_DESIGN_CHECK=a.check, ROOM_DESIGN_SEE_MODEL=a.see,
                         ROOM_DESIGN_CAP=str(a.cap), ROOM_DESIGN_OLD_SIZE='on' if a.old_size else None, ROOM_DESIGN_MARKS='quiet' if a.marks == 'quiet' and a.guide == 'dim-apart' else None))
@@ -1428,6 +1553,8 @@ def main(argv=None):
         return
     print(f'{name}: the dry walk (the server\'s mock models, no call)')
     dry = server(dict(job, mode='mock'), False)
+    if a.eye and dry.get('plan'):
+        eye_regions(dry['plan'], room, meta['w'], meta['h'])
     if a.passes == 'items' and (dry.get('plan') or {}).get('crops'):
         cut_crops(photo, job, dry['plan'], a)
         dry = server(dict(job, mode='mock'), False)
@@ -1436,11 +1563,15 @@ def main(argv=None):
         nudge = {}
         for part in (a.nudge.split(';') if a.nudge else []):
             n, _, v = part.partition(':')
+            n, _, which = n.partition('.')  # 'cushions.2': the second one from the left alone
             # by the icon's name ('lamp:25,0') or by the plan's number: a number is another product when the ticks change
             line = next((x for x in dry['plan']['lines'] if x['n'] and (x['icon'] == n or str(x['n']) == n)), None)
             if not line:
                 raise SystemExit(f'--nudge {part}: no such product in the plan; nothing was sent')
-            nudge[line['n']] = tuple(int(c) for c in v.split(','))
+            nudge[(line['n'], int(which) - 1) if which else line['n']] = tuple(int(c) for c in v.split(','))
+        if nudge:
+            job['moved'] = move_plan(dry['plan'], nudge, room if a.eye else None, meta['w'], meta['h'])
+            nudge = {}
         # `clean-composite`: the products are pasted onto the stripped room. From a pilot job that was paid for already (the seat
         # step alone), else from the first call; in the dry walk that call is the mock's, which gives the photo back as it is
         strip = a.passes == 'clean-composite' and dry['plan']['steps'][0] == 'clean'
@@ -1468,6 +1599,8 @@ def main(argv=None):
             with open(cleaned, 'wb') as f:
                 f.write(PL.jpeg_bytes(im, 95))
             print('  the stripped room, from a pilot job already paid for (whole: it took out more than this plan asks):', cleaned)
+        elif strip and clean_file and not a.strip_again:
+            cleaned = clean_file
         elif strip and a.clean_from_run:
             src = next((os.path.join(PL.work(), 'live', a.clean_from_run, f) for f in ('cleaned.jpg', 'cleaned.png') if os.path.exists(os.path.join(PL.work(), 'live', a.clean_from_run, f))), None)
             if not a.clean_from_run.startswith(a.room + '-live-clean-composite-') or not src:
@@ -1485,7 +1618,10 @@ def main(argv=None):
         for f in os.listdir(job['out_dir']):
             if f.startswith('call-') and '-clean' not in f:
                 os.remove(os.path.join(job['out_dir'], f))
+        moved_plan = dry['plan']  # with what was moved by hand and drawn by eye: the server's own copy knows neither
         dry = server(dict(job, mode='mock'), False)
+        if dry.get('plan'):
+            dry['plan'] = moved_plan
     elif a.guide != 'apart' and dry.get('guide'):
         job['guide_file'] = dim_guide(photo, dry['guide'], dry['plan'], yellow=a.guide == 'dim-apart', quiet=a.marks == 'quiet')
         job['env']['ROOM_DESIGN_GUIDE'] = 'over' if a.guide == 'dim' else 'dim'
@@ -1514,11 +1650,18 @@ def main(argv=None):
     n = len((dry.get('plan') or {}).get('crops') or []) if a.passes == 'items' else 1
     worst['google'] += (n - 1) * 2 * w['check']
     worst[ACCOUNT[a.renderer]] += n * 2 * w['render']
-    if a.passes == 'two' or (a.passes == 'clean-composite' and not (a.clean_from or a.clean_from_run) and (dry.get('plan') or {}).get('steps', [''])[0] == 'clean'):
+    if a.passes == 'two' or (a.passes == 'clean-composite' and not (a.clean_from or a.clean_from_run or clean_file) and (dry.get('plan') or {}).get('steps', [''])[0] == 'clean'):
         worst[ACCOUNT[a.cleaner or a.renderer]] += 2 * w['clean']
     looked = a.passes == 'clean-composite' and any(x['n'] and x['icon'] in SOFT_KINDS for x in (dry.get('plan') or {}).get('lines') or [])
     if looked:
         worst['google'] += 3 * w['check']  # the second reader's look at the page's finished picture: once a try, and once more at a cushion's own pixels
+    held = None
+    if a.only_clean:
+        held = round(sum(worst.values()) / 1e6, 4)  # the server holds the price of a whole run before its first call; what this run may spend is `worst`
+        if a.passes != 'clean-composite' or a.clean_from or a.clean_from_run or (dry.get('plan') or {}).get('steps', [''])[0] != 'clean':
+            raise SystemExit('--only-clean: there is nothing to strip in this run; nothing was sent')
+        worst = {'google': w['see'], 'byteplus': 0}
+        worst[ACCOUNT[a.cleaner or a.renderer]] += 2 * w['clean']
     worst = {k: round(v / 1e6, 4) for k, v in worst.items() if v}
     total = round(sum(worst.values()), 4)
     L = PL.Ledger()
@@ -1547,19 +1690,22 @@ def main(argv=None):
         L.event(f'{name}: sending, up to ${total:.3f}')
         try:
             first = None
-            reused = a.clean_from or a.clean_from_run
+            reused = a.clean_from or a.clean_from_run or (clean_file and not a.strip_again)
             base = job.get('clean_file') if a.passes == 'clean-composite' and reused else None
             if a.passes == 'clean-composite' and dry['plan']['steps'][0] != 'clean':
                 base = photo  # nothing leaves: the photo itself is the room without the products
             if a.passes == 'clean-composite' and not reused and dry['plan']['steps'][0] == 'clean':
                 # the first call: the room is stripped; the products are pasted onto what came back, and only then the second call
-                first = server(dict(job, mode='live', cap_usd=total, stage='clean'), True)
+                for f in ('cleaned.jpg', 'cleaned.png'):  # the mock's, of the dry walk: it is the photo itself, and never a stripped room
+                    if os.path.exists(os.path.join(job['out_dir'], f)):
+                        os.remove(os.path.join(job['out_dir'], f))
+                first = server(dict(job, mode='live', cap_usd=held or total, stage='clean'), True)
                 cleaned = (first.get('run') or {}).get('cleaned')
                 if cleaned:
                     base = job['clean_file'] = stripped(cleaned)
                     job['guide_file'] = paste_products(base, dry['plan'], cat, job['out_dir'], nudge, a.fit, a.lean)
-            if first is not None and not (first.get('run') or {}).get('cleaned'):
-                rec = first  # the room was not stripped: nothing is pasted and no second call is made
+            if first is not None and (a.only_clean or not (first.get('run') or {}).get('cleaned')):
+                rec = first  # it was all that was asked, or the room was not stripped: nothing is pasted and no second call is made
             else:
                 rec = server(dict(job, mode='live', cap_usd=total), True)
                 rec['calls'] = ((first or {}).get('calls') or []) + (rec.get('calls') or [])
@@ -1601,12 +1747,13 @@ def main(argv=None):
             L.event(f'{name}: no end was seen ({PL.hide(str(e))}); it stays at its worst (pilot.py settle)')
             raise SystemExit(f'{name}: the run died; the ledger keeps it at its worst')
         show(rec)
+        PL.save(os.path.join(job['out_dir'], 'plan.json'), dry['plan'])  # the plan the page worked by (--page-again reads it)
         # every call of the run, with why a failed one failed: to read afterwards (k9's refusal left nothing behind)
         PL.save(os.path.join(job['out_dir'], 'calls.json'), [dict(c, why=PL.hide(c['why'])) if c.get('why') else c for c in rec.get('calls') or []])
         paid = {p: 0.0 for p in worst}
         for c in rec.get('calls') or []:
             paid[ACCOUNT.get(c['provider'], 'google')] = paid.get(ACCOUNT.get(c['provider'], 'google'), 0.0) + c['cost_micros'] / 1e6
-        ok = bool((rec.get('run') or {}).get('picture'))
+        ok = bool((rec.get('run') or {}).get('cleaned' if a.only_clean else 'picture'))
         for p in worst:
             calls = [dict(role=c['role'], model=c['model'], usd=round(c['cost_micros'] / 1e6, 5), s=round(c['ms'] / 1000, 1), http=c['http'], fault=c['fault'],
                           **({'why': PL.hide(c['why'])} if c.get('why') else {})) for c in rec.get('calls') or [] if ACCOUNT.get(c['provider'], 'google') == p]

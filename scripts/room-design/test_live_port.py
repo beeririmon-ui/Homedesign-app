@@ -408,9 +408,54 @@ class Harness(unittest.TestCase):
         self.assertGreater((m & square).sum() / square.sum(), 0.97)
         self.assertLess((m & ~square).sum() / (with_shadow & ~square).sum(), 0.2)
 
-    def test_only_our_own_rooms(self):
-        for room in ('r1', 't1', 'x'):
-            self.assertIn('our own rooms only', self.refused([room, '--renderer', 'gemini', '--approve', 'FB136', '--cap-usd', '1']))
+    def test_only_our_rooms_and_the_pilots_photos(self):
+        for room in ('t1', 'x'):
+            self.assertIn("never a visitor's", self.refused([room, '--renderer', 'gemini', '--approve', 'FB136', '--cap-usd', '1']))
+
+    def test_a_photo_of_the_owner_needs_an_eye_and_goes_only_to_google(self):
+        import numpy as np
+        import tempfile
+        was = os.environ.get('DYR_WORK')
+        self.addCleanup(lambda: os.environ.pop('DYR_WORK', None) if was is None else os.environ.update(DYR_WORK=was))
+        with tempfile.TemporaryDirectory() as d:
+            os.environ['DYR_WORK'] = d
+            os.makedirs(PL.rdir('r1'))
+            with open(PL.rdir('r1', 'work.jpg'), 'wb') as f:
+                f.write(PL.jpeg_bytes(np.zeros((30, 40, 3), np.uint8)))
+            PL.save(PL.rdir('r1', 'meta.json'), dict(w=40, h=30, focal35=None, L=50))
+            PL.save(PL.rdir('r1', 'room.json'), dict(id='r1', objects=[], seen=dict(no_people=False)))
+            paid = ['--approve', 'FB136', '--cap-usd', '1']
+            self.assertIn('no people', self.refused(['r1', '--renderer', 'gemini'] + paid))
+            PL.save(PL.rdir('r1', 'room.json'), dict(id='r1', objects=[], seen=dict(no_people=True)))
+            self.assertIn('only to Google', self.refused(['r1', '--renderer', 'seedream'] + paid))
+            self.assertIn('only to Google', self.refused(['r1', '--renderer', 'gemini', '--cleaner', 'seedream'] + paid))
+
+    def test_a_room_corrected_by_eye(self):
+        import numpy as np
+        o = lambda i, kind, action, box, **k: dict(id=i, kind=kind, action=action, name=f'thing {i}', box=box, **k)
+        line = [[0.2, 0.2], [0.4, 0.2], [0.4, 0.4]]
+        room = dict(room='living', light='left', reference=dict(kind='sofa', a=[0.1, 0.9], b=[0.6, 0.9]), wall=None,
+                    objects=[o(1, 'sofa', 'keep', [0.1, 0.5, 0.5, 0.4]), o(2, 'throw', 'replace', [0.2, 0.2, 0.2, 0.2], outline=line), o(3, 'small', 'remove', [0.5, 0.5, 0.1, 0.2], outline=line)])
+        ans, also = LL.eye_answer(room, 200, 100)
+        self.assertEqual([x['kind'] for x in ans['objects']], ['sofa', 'throw'])       # what only leaves is not the server's to plan
+        self.assertEqual((also[0]['name'], also[0]['box']), ('thing 3', [100, 50, 20, 20]))
+        self.assertEqual(ans['objects'][0]['box'], [500, 100, 900, 600])
+        # only inside the outline may the picture change, not in the whole box
+        plan = dict(regions=[dict(of='out', own=[40, 20, 40, 20], box=[36, 18, 48, 25], keep=[])])
+        LL.eye_regions(plan, room, 200, 100)
+        m = LL.region_mask((100, 200), plan['regions'], 'out')
+        self.assertGreater(m[24:34, 73:77].mean(), 0.75)
+        self.assertLess(float(m[42, 38]), 0.1)
+
+    def test_a_piece_moved_by_hand_takes_its_region_along(self):
+        plan = dict(lines=[dict(n=2, pieces=[[100, 10, 20, 20], [10, 10, 20, 20]])], geometry=[dict(n=2, box=[100, 10, 20, 20])],
+                    regions=[dict(of='in', own=[100, 10, 20, 20], box=[98, 8, 24, 25], keep=[]), dict(of='in', own=[10, 10, 20, 20], box=[8, 8, 24, 25], keep=[])])
+        moved = LL.move_plan(plan, {(2, 1): (50, 5)})  # the second from the left alone
+        self.assertEqual(moved, [dict(n=2, box=[100, 10, 20, 20], by=[50, 5])])
+        self.assertEqual(plan['lines'][0]['pieces'], [[150, 15, 20, 20], [10, 10, 20, 20]])
+        self.assertEqual(plan['regions'][0]['own'], [150, 15, 20, 20])
+        self.assertEqual(plan['regions'][1]['own'], [10, 10, 20, 20])
+        self.assertEqual(plan['geometry'][0]['box'], [150, 15, 20, 20])
 
     def test_a_live_run_needs_its_approval_and_its_cap(self):
         if not os.path.exists(PL.rdir('c1', 'work.jpg')):

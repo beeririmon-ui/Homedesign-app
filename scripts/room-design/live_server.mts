@@ -57,6 +57,22 @@ type In = {
   height_cm?: number;
   ticks?: string[];
   see_answer?: string;
+  /**
+   * What leaves the photo with no product in its place, px: room.json's `remove`,
+   * corrected by eye. The server's own plan takes out only what a ticked icon swaps
+   */
+  also_out?: {
+    id: string;
+    kind: string;
+    name: string;
+    box: [number, number, number, number];
+    mask?: { x: number; y: number }[];
+  }[];
+  /**
+   * Pieces moved by hand (live_local.py --nudge): the plan's own outline before, and by how much, px. The server holds a
+   * pasted piece to its plan, so the plan moves with it
+   */
+  moved?: { n: number; box: [number, number, number, number]; by: [number, number] }[];
   /** plan B: the guide drawn over a dimmed copy of the photo (live_local.py draws it): sent as the page would send its own */
   guide_file?: string;
   /** `composite`: pasted.json, where live_local.py really put every piece */
@@ -127,7 +143,13 @@ let calls = 0;
 const kept = (r: RoomRenderer): RoomRenderer => ({
   id: r.id,
   max_cost_usd_micros: r.max_cost_usd_micros,
-  render: async (call, signal) => {
+  render: async (asked, signal) => {
+    // the fixed text keeps every cable: not when cables are what leaves
+    const call =
+      asked.mode === "clean" &&
+      input.also_out?.some((o) => /\bcables?\b/.test(o.name))
+        ? { ...asked, prompt: asked.prompt.replace("sockets, cables,", "sockets,") }
+        : asked;
     const n = ++calls;
     mkdirSync(input.out_dir, { recursive: true });
     writeFileSync(
@@ -360,6 +382,40 @@ try {
       `jobs: ${jres.status} ${((await jres.json()) as { error: string }).error}`,
     );
   const job = (await jres.json()) as JobCreated;
+  for (const m of input.moved ?? []) {
+    const plan = jobs.jobs.get(job.id)!.body!.plan;
+    const item = plan.items.find((i) => i.n === m.n);
+    for (const s of [
+      ...(item?.shapes ?? []),
+      ...plan.guide.pieces.filter((p) => p.n === m.n),
+    ])
+      if (s.box.every((v, i) => Math.abs(v - m.box[i]!) < 1)) {
+        s.box = [s.box[0] + m.by[0], s.box[1] + m.by[1], s.box[2], s.box[3]];
+        const foot = s.foot?.map((f) => ({ x: f.x + m.by[0], y: f.y + m.by[1] }));
+        if (foot) s.foot = foot;
+      }
+  }
+  if (input.also_out?.length) {
+    // both copies of the plan: the one the run reads (the prompt and the guide's stripes) and the one the page is given
+    const plan = jobs.jobs.get(job.id)!.body!.plan;
+    const regions = input.also_out.map((o) => ({
+      of: "out" as const,
+      own: o.box,
+      box: o.box,
+      keep: [],
+    }));
+    for (const o of input.also_out) {
+      plan.outs.push({ ...o, why: "in_the_way" } as never);
+      plan.guide.outs.push({
+        box: o.box,
+        ...(o.mask ? { mask: o.mask } : {}),
+      });
+    }
+    plan.regions.push(...regions);
+    if (job.plan.regions !== plan.regions) job.plan.regions.push(...regions);
+    job.plan.outs.push(...input.also_out.map((o) => ({ id: o.id, box: o.box })));
+    if (job.plan.steps[0] !== "clean") job.plan.steps.unshift("clean");
+  }
   out.plan = {
     steps: job.plan.steps,
     guide_mode: job.plan.guide_mode,

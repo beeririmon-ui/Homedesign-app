@@ -4,14 +4,12 @@
  "privacy": "rooms by their code only: no photo, path, prompt or word of a photo is written here",
  "cap_usd": 5.0,
  "stop_usd": 4.7,
- "spent_usd": 3.3978,
+ "spent_usd": 4.1354,
  "by_provider": {
-  "google": 2.9988,
+  "google": 3.7364,
   "byteplus": 0.399
  },
- "stopped": {
-  "google": "HTTP 402: {\"error\":{\"message\":\"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and b (2026-12-30T12:16)"
- },
+ "stopped": {},
  "jobs": {
   "c1-see-flash38": {
    "state": "generated",
@@ -2311,6 +2309,873 @@
    "http": 402,
    "note": "HTTP 402: {\"error\":{\"message\":\"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your ",
    "seconds": 0.4
+  },
+  "r1-see-lite35": {
+   "state": "generated",
+   "account": "google",
+   "model": "gemini-3.5-flash-lite",
+   "mode": "see",
+   "est_usd": 0.0311,
+   "cost_usd": 0.00971,
+   "images": 1,
+   "size": null,
+   "sha": "a5c615f57a089d31",
+   "prompt_sha": null,
+   "doc_sha": null,
+   "products": [],
+   "store": false,
+   "started": "2026-12-30T14:19:07+00:00",
+   "updated": "2026-12-30T14:19:15+00:00",
+   "usage": {
+    "total_tokens": 5298,
+    "total_input_tokens": 1861,
+    "total_cached_tokens": 0,
+    "total_output_tokens": 3437,
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 1861
+   },
+   "seconds": 8.1,
+   "http": 200,
+   "result": {
+    "gate": "eye",
+    "objects": 17,
+    "photo": "ok"
+   }
+  },
+  "r1-live-clean-composite-gemini-s1-google": {
+   "state": "failed-billed",
+   "account": "google",
+   "mode": "live",
+   "model": "gemini",
+   "est_usd": 0.22,
+   "cost_usd": 0.0,
+   "started": "2026-12-30T14:24:26+00:00",
+   "store": false,
+   "note": "the server's own path (live_local.py): the cost of every call of this provider in the run",
+   "updated": "2026-12-30T14:24:27+00:00",
+   "calls": [
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    }
+   ],
+   "result": {
+    "picture": false,
+    "verdict": null,
+    "look": null,
+    "page": null,
+    "tries": null,
+    "run": "daily_cap",
+    "stopped": null
+   }
+  },
+  "r1-live-clean-composite-gemini-s2-google": {
+   "state": "generated",
+   "account": "google",
+   "mode": "live",
+   "model": "gemini",
+   "est_usd": 0.22,
+   "cost_usd": 0.10265,
+   "started": "2026-12-30T14:25:03+00:00",
+   "store": false,
+   "note": "the server's own path (live_local.py): the cost of every call of this provider in the run",
+   "updated": "2026-12-30T14:25:19+00:00",
+   "calls": [
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "clean",
+     "model": "gemini-3.1-flash-image",
+     "usd": 0.10265,
+     "s": 12.5,
+     "http": 200,
+     "fault": null
+    }
+   ],
+   "result": {
+    "picture": true,
+    "verdict": null,
+    "look": null,
+    "page": null,
+    "tries": null,
+    "run": {
+     "id": "r_HUrYD-r0ibHZx1y9BdgvGx",
+     "state": "queued",
+     "error": null,
+     "tries": 0,
+     "counted": false,
+     "expires_at": "2026-12-31T14:25:04.370Z"
+    },
+    "stopped": null
+   }
+  },
+  "r1-live-clean-composite-gemini-s3-google": {
+   "state": "generated",
+   "account": "google",
+   "mode": "live",
+   "model": "gemini",
+   "est_usd": 0.22,
+   "cost_usd": 0.10257,
+   "started": "2026-12-30T14:26:58+00:00",
+   "store": false,
+   "note": "the server's own path (live_local.py): the cost of every call of this provider in the run",
+   "updated": "2026-12-30T14:27:15+00:00",
+   "calls": [
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "clean",
+     "model": "gemini-3.1-flash-image",
+     "usd": 0.10257,
+     "s": 14.2,
+     "http": 200,
+     "fault": null
+    }
+   ],
+   "result": {
+    "picture": true,
+    "verdict": null,
+    "look": null,
+    "page": null,
+    "tries": null,
+    "run": {
+     "id": "r_tblRgqMpDcAmmBnGTmRBBM",
+     "state": "queued",
+     "error": null,
+     "tries": 0,
+     "counted": false,
+     "expires_at": "2026-12-31T14:26:58.543Z"
+    },
+    "stopped": null
+   }
+  },
+  "r1-live-clean-composite-gemini-a1-google": {
+   "state": "generated",
+   "account": "google",
+   "mode": "live",
+   "model": "gemini",
+   "est_usd": 0.37,
+   "cost_usd": 0.26143,
+   "started": "2026-12-30T14:29:48+00:00",
+   "store": false,
+   "note": "the server's own path (live_local.py): the cost of every call of this provider in the run",
+   "updated": "2026-12-30T14:32:08+00:00",
+   "calls": [
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "render",
+     "model": "gemini-3.1-flash-image",
+     "usd": 0.10472,
+     "s": 13.6,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.01301,
+     "s": 7.1,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.0129,
+     "s": 5.6,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "render",
+     "model": "gemini-3.1-flash-image",
+     "usd": 0.10477,
+     "s": 14.5,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.013,
+     "s": 7.4,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.01301,
+     "s": 5.9,
+     "http": 200,
+     "fault": null
+    }
+   ],
+   "result": {
+    "picture": true,
+    "verdict": {
+     "pass": false,
+     "fails": [
+      {
+       "code": "size",
+       "n": 2,
+       "ratio": 1.454786206896553
+      }
+     ],
+     "sizes": {
+      "1": [
+       {
+        "w": 0.97,
+        "h": 1.01
+       }
+      ],
+      "2": [
+       {
+        "w": 1.37,
+        "h": 1.16
+       },
+       {
+        "w": 1.45,
+        "h": 1.13
+       }
+      ],
+      "3": [
+       {
+        "w": 1.08,
+        "h": 1.06
+       }
+      ],
+      "4": [
+       {
+        "w": 1.08,
+        "h": 0.91
+       }
+      ]
+     }
+    },
+    "look": [
+     {
+      "soft": [
+       {
+        "n": 2,
+        "fails": [],
+        "next": "show"
+       },
+       {
+        "n": 3,
+        "fails": [
+         "missing"
+        ],
+        "next": "again"
+       }
+      ],
+      "list_only": [],
+      "message_he": null
+     },
+     {
+      "soft": [
+       {
+        "n": 2,
+        "fails": [
+         "flat"
+        ],
+        "next": "list"
+       },
+       {
+        "n": 3,
+        "fails": [
+         "flat"
+        ],
+        "next": "list"
+       }
+      ],
+      "list_only": [
+       2,
+       3
+      ],
+      "message_he": "לא כל המוצרים בתמונה: מה שחסר מסומן ברשימה."
+     }
+    ],
+    "page": {
+     "gate": false,
+     "own": [],
+     "only": [
+      2,
+      3
+     ],
+     "hue": [],
+     "again": true
+    },
+    "tries": [
+     {
+      "verdict": {
+       "pass": false,
+       "fails": [
+        {
+         "code": "size",
+         "n": 2,
+         "ratio": 1.5254068965517256
+        },
+        {
+         "code": "size",
+         "n": 3,
+         "ratio": 1.6667234042553194
+        },
+        {
+         "code": "size",
+         "n": 4,
+         "ratio": 0.8057704918032784
+        }
+       ],
+       "sizes": {
+        "1": [
+         {
+          "w": 1.01,
+          "h": 1
+         }
+        ],
+        "2": [
+         {
+          "w": 1.45,
+          "h": 1.18
+         },
+         {
+          "w": 1.53,
+          "h": 1.19
+         }
+        ],
+        "3": [
+         {
+          "w": 1.67,
+          "h": 1.62
+         }
+        ],
+        "4": [
+         {
+          "w": 1,
+          "h": 0.81
+         }
+        ]
+       }
+      },
+      "passed": [
+       4
+      ],
+      "failed": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "verdict": {
+       "pass": false,
+       "fails": [
+        {
+         "code": "size",
+         "n": 2,
+         "ratio": 1.454786206896553
+        }
+       ],
+       "sizes": {
+        "1": [
+         {
+          "w": 0.97,
+          "h": 1.01
+         }
+        ],
+        "2": [
+         {
+          "w": 1.37,
+          "h": 1.16
+         },
+         {
+          "w": 1.45,
+          "h": 1.13
+         }
+        ],
+        "3": [
+         {
+          "w": 1.08,
+          "h": 1.06
+         }
+        ],
+        "4": [
+         {
+          "w": 1.08,
+          "h": 0.91
+         }
+        ]
+       }
+      },
+      "passed": [
+       4
+      ],
+      "failed": [
+       1
+      ],
+      "kept": [
+       4
+      ]
+     }
+    ],
+    "run": {
+     "id": "r_ADpfIf28FJJklWdCUi3xeD",
+     "state": "done",
+     "error": null,
+     "tries": 2,
+     "counted": true,
+     "expires_at": "2026-12-31T14:30:44.145Z",
+     "sizes": {
+      "1": [
+       {
+        "w": 0.97,
+        "h": 1.01
+       }
+      ],
+      "2": [
+       {
+        "w": 1.37,
+        "h": 1.16
+       },
+       {
+        "w": 1.45,
+        "h": 1.13
+       }
+      ],
+      "3": [
+       {
+        "w": 1.08,
+        "h": 1.06
+       }
+      ],
+      "4": [
+       {
+        "w": 1.08,
+        "h": 0.91
+       }
+      ]
+     }
+    },
+    "stopped": null
+   }
+  },
+  "r1-live-clean-composite-gemini-b1-google": {
+   "state": "generated",
+   "account": "google",
+   "mode": "live",
+   "model": "gemini",
+   "est_usd": 0.37,
+   "cost_usd": 0.26129,
+   "started": "2026-12-30T14:35:10+00:00",
+   "store": false,
+   "note": "the server's own path (live_local.py): the cost of every call of this provider in the run",
+   "updated": "2026-12-30T14:38:13+00:00",
+   "calls": [
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "render",
+     "model": "gemini-3.1-flash-image",
+     "usd": 0.10472,
+     "s": 13.9,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.01299,
+     "s": 14.5,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.01292,
+     "s": 15.4,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "render",
+     "model": "gemini-3.1-flash-image",
+     "usd": 0.10477,
+     "s": 13.5,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.01299,
+     "s": 11.1,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.01292,
+     "s": 13.1,
+     "http": 200,
+     "fault": null
+    }
+   ],
+   "result": {
+    "picture": true,
+    "verdict": {
+     "pass": false,
+     "fails": [
+      {
+       "code": "pasted",
+       "n": 1
+      },
+      {
+       "code": "flat",
+       "n": 2
+      },
+      {
+       "code": "size",
+       "n": 2,
+       "ratio": 1.3610931677018645
+      },
+      {
+       "code": "flat",
+       "n": 3
+      }
+     ],
+     "sizes": {
+      "1": [
+       {
+        "w": 1.07,
+        "h": 1.03
+       }
+      ],
+      "2": [
+       {
+        "w": 1.23,
+        "h": 1.14
+       },
+       {
+        "w": 1.36,
+        "h": 1.12
+       }
+      ],
+      "3": [
+       {
+        "w": 1.06,
+        "h": 1.03
+       }
+      ],
+      "4": [
+       {
+        "w": 1.07,
+        "h": 0.98
+       }
+      ]
+     }
+    },
+    "look": [
+     {
+      "soft": [
+       {
+        "n": 2,
+        "fails": [
+         "flat"
+        ],
+        "next": "again"
+       },
+       {
+        "n": 3,
+        "fails": [
+         "flat"
+        ],
+        "next": "again"
+       }
+      ],
+      "list_only": [],
+      "message_he": null
+     },
+     {
+      "soft": [
+       {
+        "n": 2,
+        "fails": [
+         "flat"
+        ],
+        "next": "list"
+       },
+       {
+        "n": 3,
+        "fails": [
+         "flat"
+        ],
+        "next": "list"
+       }
+      ],
+      "list_only": [
+       2,
+       3
+      ],
+      "message_he": "לא כל המוצרים בתמונה: מה שחסר מסומן ברשימה."
+     }
+    ],
+    "page": {
+     "gate": false,
+     "own": [],
+     "only": [
+      2,
+      3
+     ],
+     "hue": [],
+     "again": true
+    },
+    "tries": [
+     {
+      "verdict": {
+       "pass": false,
+       "fails": [
+        {
+         "code": "pasted",
+         "n": 1
+        },
+        {
+         "code": "flat",
+         "n": 2
+        },
+        {
+         "code": "flat",
+         "n": 3
+        },
+        {
+         "code": "pasted",
+         "n": 4
+        }
+       ],
+       "sizes": {
+        "1": [
+         {
+          "w": 1.13,
+          "h": 1.03
+         }
+        ],
+        "2": [
+         {
+          "w": 1.24,
+          "h": 1.13
+         },
+         {
+          "w": 1.23,
+          "h": 1.04
+         }
+        ],
+        "3": [
+         {
+          "w": 1.1,
+          "h": 1.11
+         }
+        ],
+        "4": [
+         {
+          "w": 0.98,
+          "h": 0.86
+         }
+        ]
+       }
+      },
+      "passed": [
+       4
+      ],
+      "failed": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "verdict": {
+       "pass": false,
+       "fails": [
+        {
+         "code": "pasted",
+         "n": 1
+        },
+        {
+         "code": "flat",
+         "n": 2
+        },
+        {
+         "code": "size",
+         "n": 2,
+         "ratio": 1.3610931677018645
+        },
+        {
+         "code": "flat",
+         "n": 3
+        }
+       ],
+       "sizes": {
+        "1": [
+         {
+          "w": 1.07,
+          "h": 1.03
+         }
+        ],
+        "2": [
+         {
+          "w": 1.23,
+          "h": 1.14
+         },
+         {
+          "w": 1.36,
+          "h": 1.12
+         }
+        ],
+        "3": [
+         {
+          "w": 1.06,
+          "h": 1.03
+         }
+        ],
+        "4": [
+         {
+          "w": 1.07,
+          "h": 0.98
+         }
+        ]
+       }
+      },
+      "passed": [
+       4
+      ],
+      "failed": [
+       1
+      ],
+      "kept": [
+       4
+      ]
+     }
+    ],
+    "run": {
+     "id": "r_EZaaBmsTlmw-NLR0wc9IX1",
+     "state": "done",
+     "error": null,
+     "tries": 2,
+     "counted": true,
+     "expires_at": "2026-12-31T14:36:33.960Z",
+     "sizes": {
+      "1": [
+       {
+        "w": 1.07,
+        "h": 1.03
+       }
+      ],
+      "2": [
+       {
+        "w": 1.23,
+        "h": 1.14
+       },
+       {
+        "w": 1.36,
+        "h": 1.12
+       }
+      ],
+      "3": [
+       {
+        "w": 1.06,
+        "h": 1.03
+       }
+      ],
+      "4": [
+       {
+        "w": 1.07,
+        "h": 0.98
+       }
+      ]
+     }
+    },
+    "stopped": null
+   }
   }
  },
  "events": [
@@ -2453,6 +3318,50 @@
   {
    "t": "2026-12-30T12:16:02+00:00",
    "msg": "google stopped: credit or quota"
+  },
+  {
+   "t": "2026-12-30T14:18:53+00:00",
+   "msg": "google opened again by hand"
+  },
+  {
+   "t": "2026-12-30T14:24:26+00:00",
+   "msg": "r1-live-clean-composite-gemini-s1: sending, up to $0.220"
+  },
+  {
+   "t": "2026-12-30T14:24:27+00:00",
+   "msg": "r1-live-clean-composite-gemini-s1: no picture, $0.0000"
+  },
+  {
+   "t": "2026-12-30T14:25:03+00:00",
+   "msg": "r1-live-clean-composite-gemini-s2: sending, up to $0.220"
+  },
+  {
+   "t": "2026-12-30T14:25:19+00:00",
+   "msg": "r1-live-clean-composite-gemini-s2: a picture, $0.1027"
+  },
+  {
+   "t": "2026-12-30T14:26:58+00:00",
+   "msg": "r1-live-clean-composite-gemini-s3: sending, up to $0.220"
+  },
+  {
+   "t": "2026-12-30T14:27:15+00:00",
+   "msg": "r1-live-clean-composite-gemini-s3: a picture, $0.1026"
+  },
+  {
+   "t": "2026-12-30T14:29:48+00:00",
+   "msg": "r1-live-clean-composite-gemini-a1: sending, up to $0.370"
+  },
+  {
+   "t": "2026-12-30T14:32:08+00:00",
+   "msg": "r1-live-clean-composite-gemini-a1: a picture, $0.2614"
+  },
+  {
+   "t": "2026-12-30T14:35:10+00:00",
+   "msg": "r1-live-clean-composite-gemini-b1: sending, up to $0.370"
+  },
+  {
+   "t": "2026-12-30T14:38:13+00:00",
+   "msg": "r1-live-clean-composite-gemini-b1: a picture, $0.2613"
   }
  ]
 }
