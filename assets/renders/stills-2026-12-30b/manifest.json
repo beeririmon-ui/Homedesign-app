@@ -5,9 +5,9 @@
  "approval": "FB153, FB163",
  "note": "7 studio stills made again after docs/qa/stills30-*, and 6 stills of the wall sets. No supplier picture went into a call or a file.",
  "model": "gemini-3.1-flash-image",
- "images": 20,
- "spend_usd": 1.4922,
- "qa": "FOR-QA-WALLS68",
+ "images": 23,
+ "spend_usd": 1.6968,
+ "qa": "FOR-QA-WALLS68-R2",
  "stills": [
   {
    "still": "still-s30-patina-set",
@@ -80,7 +80,7 @@
     "tool": "scripts/render/walls68/post.py"
    },
    "note": "colour muted in code; the jar is the C03D137 of the card",
-   "status": "waits on QA (FOR-QA-WALLS68); HD_PUBLIC=0"
+   "status": "pass-with-note, docs/qa/walls68-qa-2026-12-30.json"
   },
   {
    "still": "still-s30-green-cruet-set",
@@ -153,7 +153,7 @@
     "tool": "scripts/render/walls68/post.py"
    },
    "note": "mills drawn as the plain straight pillars of the card condiment-set-cj-rubberwood-mill-pair-6in; the dents are softer than the SKU",
-   "status": "waits on QA (FOR-QA-WALLS68); HD_PUBLIC=0"
+   "status": "pass-with-note, docs/qa/walls68-qa-2026-12-30.json"
   },
   {
    "still": "still-s30-plaid-green",
@@ -225,7 +225,7 @@
     "tool": "scripts/render/walls68/post.py"
    },
    "note": "white and purple lines take turns, as on the SKU photo",
-   "status": "waits on QA (FOR-QA-WALLS68); HD_PUBLIC=0"
+   "status": "pass-with-note, docs/qa/walls68-qa-2026-12-30.json"
   },
   {
    "still": "still-s30-ring-board",
@@ -295,7 +295,7 @@
     "tool": "scripts/render/walls68/post.py"
    },
    "note": "hole at the top left as on the SKU photo, not mirrored",
-   "status": "waits on QA (FOR-QA-WALLS68); HD_PUBLIC=0"
+   "status": "pass, docs/qa/walls68-qa-2026-12-30.json"
   },
   {
    "still": "still-s30-curtain-diamond",
@@ -365,7 +365,7 @@
     "tool": "scripts/render/walls68/post.py"
    },
    "note": "one band is seen on the fold; the curtain has several",
-   "status": "waits on QA (FOR-QA-WALLS68); HD_PUBLIC=0"
+   "status": "pass-with-note, docs/qa/walls68-qa-2026-12-30.json"
   },
   {
    "still": "still-s30-hyacinth-round-bin",
@@ -435,14 +435,14 @@
     "tool": "scripts/render/walls68/post.py"
    },
    "note": "the braids are more regular than on the SKU",
-   "status": "waits on QA (FOR-QA-WALLS68); HD_PUBLIC=0"
+   "status": "pass-with-note, docs/qa/walls68-qa-2026-12-30.json"
   },
   {
    "still": "still-s30-x-tassel-curtain",
-   "layer": "assets/renders/stills-2026-12-30b/stills/still-s30-x-tassel-curtain--v2.webp",
-   "sha256": "35b255c21e6c38ae80ebc8c657599194067cb5c33a1c2dc0e92acef02e589512",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-s30-x-tassel-curtain--v3.webp",
+   "sha256": "9b26677140916232d058bca310d4e134e1b11ac002b6b03a183ac69eedfe0f71",
    "batch": "retakes",
-   "version": 2,
+   "version": 3,
    "plan": "new",
    "products": [
     {
@@ -466,18 +466,18 @@
      ]
     }
    ],
-   "source": "text-only still",
+   "source": "our own shot of the sister curtain curtain-diamond (same CJ listing, same cloth and tassels); the lace band was replaced in code by its own plain cloth",
    "prompt_records": [
-    "assets/prompts/walls-stills-2026-12-30/WS30-x-tassel-curtain.json"
+    "assets/prompts/walls-stills-2026-12-30/WS30-curtain-diamond.json"
    ],
-   "used_take": "assets/prompts/walls-stills-2026-12-30/WS30-x-tassel-curtain.json",
+   "used_take": "assets/prompts/walls-stills-2026-12-30/WS30-curtain-diamond.json",
    "replaces": {
     "layer": "assets/renders/stills-2026-12-30/stills/still-s30-x-tassel-curtain.webp",
     "sha256": "7b235ef7b185d15ef55a8e369142eca177a47f3238c1f20dbc2f6f16eef0007f",
     "why_failed": "the small cream tassels cannot be made from any picture we have",
     "qa": "docs/qa/stills30-b-2026-12-30.md"
    },
-   "answers": "small cream tassels, grey-beige cloth",
+   "answers": "tassels at the size of the curtain-diamond still (about 60% of before), cloth unchanged",
    "check": {
     "supplier_pixels": {
      "verdict": "no copy",
@@ -490,28 +490,33 @@
      1.0,
      6.9
     ],
-    "height_over_width_seen": 0.672,
+    "height_over_width_seen": 0.734,
     "fill": 0.721,
     "centre": [
      0.5,
      0.5
     ],
-    "rmax": 0.382,
+    "rmax": 0.391,
     "shadow_right_left": [
-     856628,
-     114897
+     1018922,
+     177039
     ]
    },
    "post": {
-    "tool": "scripts/render/walls68/post.py"
+    "tool": "scripts/render/walls68/plain.py"
    },
-   "note": "the tassels read a little large",
-   "status": "waits on QA (FOR-QA-WALLS68); HD_PUBLIC=0"
+   "note": "shrinking the old tassels in code left visible patches; the sister shot has tassels at the size QA named as the target",
+   "status": "waits on QA (FOR-QA-WALLS68-R2); HD_PUBLIC=0",
+   "previous": {
+    "layer": "assets/renders/stills-2026-12-30b/stills/still-s30-x-tassel-curtain--v2.webp",
+    "sha256": "35b255c21e6c38ae80ebc8c657599194067cb5c33a1c2dc0e92acef02e589512",
+    "verdict": "fail"
+   }
   },
   {
    "still": "still-w68-framed-art-cj-country-plate-wall-a-yellow-set7",
-   "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-country-plate-wall-a-yellow-set7.webp",
-   "sha256": "f1765a5baeacfa15f90ee7ec4bde37dbd4339756065335fc20c785ac8e09ee57",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-country-plate-wall-a-yellow-set7--v2.webp",
+   "sha256": "8a6adcec7d9694b21b4c92e3255e300ea730c3ae683f68eca18ff1a918218171",
    "batch": "walls",
    "plan": "new",
    "products": [
@@ -540,17 +545,23 @@
     "supplier_pixels": {
      "verdict": "no copy",
      "photos": 16,
-     "inliers": 3,
+     "inliers": 2,
      "ncc": null
     }
    },
    "note": null,
-   "status": "waits on QA (FOR-QA-WALLS68); HD_PUBLIC=0"
+   "status": "waits on QA (FOR-QA-WALLS68-R2); HD_PUBLIC=0",
+   "previous": {
+    "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-country-plate-wall-a-yellow-set7.webp",
+    "sha256": "f1765a5baeacfa15f90ee7ec4bde37dbd4339756065335fc20c785ac8e09ee57",
+    "verdict": "fail"
+   },
+   "version": 2
   },
   {
    "still": "still-w68-framed-art-cj-country-plate-wall-b-cream-yellow-set5",
-   "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-country-plate-wall-b-cream-yellow-set5.webp",
-   "sha256": "b57d715fa4a084ece942f1143c4eb477b44b966e958460cef37a93ed8329f262",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-country-plate-wall-b-cream-yellow-set5--v2.webp",
+   "sha256": "f16d2aead999207a778a32bf7b6d898ac47ea1ae76a797d5bb7c0865f5904eca",
    "batch": "walls",
    "plan": "new",
    "products": [
@@ -573,18 +584,24 @@
    ],
    "source": "our own shots of the pieces, arranged in code as on the wall of the room",
    "prompt_records": [
-    "assets/prompts/walls-stills-2026-12-30/WS30-sheet4.json"
+    "assets/prompts/walls-stills-2026-12-30/WS30-B-t3.json"
    ],
    "check": {
     "supplier_pixels": {
      "verdict": "no copy",
      "photos": 5,
-     "inliers": 3,
+     "inliers": 2,
      "ncc": null
     }
    },
    "note": null,
-   "status": "waits on QA (FOR-QA-WALLS68); HD_PUBLIC=0"
+   "status": "waits on QA (FOR-QA-WALLS68-R2); HD_PUBLIC=0",
+   "previous": {
+    "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-country-plate-wall-b-cream-yellow-set5.webp",
+    "sha256": "b57d715fa4a084ece942f1143c4eb477b44b966e958460cef37a93ed8329f262",
+    "verdict": "fail"
+   },
+   "version": 2
   },
   {
    "still": "still-w68-framed-art-cj-country-plate-wall-c-rose-edge-set5",
@@ -623,7 +640,7 @@
     }
    },
    "note": null,
-   "status": "waits on QA (FOR-QA-WALLS68); HD_PUBLIC=0"
+   "status": "pass-with-note, docs/qa/walls68-qa-2026-12-30.json"
   },
   {
    "still": "still-w68-wall-plates-cj-med-set-a-green-and-painted-19",
@@ -663,7 +680,7 @@
     }
    },
    "note": null,
-   "status": "waits on QA (FOR-QA-WALLS68); HD_PUBLIC=0"
+   "status": "pass-with-note, docs/qa/walls68-qa-2026-12-30.json"
   },
   {
    "still": "still-w68-framed-art-cj-straw-wall-plates-5pcs",
@@ -703,12 +720,12 @@
     }
    },
    "note": null,
-   "status": "waits on QA (FOR-QA-WALLS68); HD_PUBLIC=0"
+   "status": "pass-with-note, docs/qa/walls68-qa-2026-12-30.json"
   },
   {
    "still": "still-w68-framed-art-cj-moroccan-straw-wall-baskets-anchor-55",
-   "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-moroccan-straw-wall-baskets-anchor-55.webp",
-   "sha256": "82654ba105bed486e071dd2631a29a9baecb69b815a062226ff5c8aac010448d",
+   "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-moroccan-straw-wall-baskets-anchor-55--v2.webp",
+   "sha256": "d667fb9ac1214a73981e6ff515b1651e30ba86d997487567575f9e2fca5b686a",
    "batch": "walls",
    "plan": "new",
    "products": [
@@ -732,18 +749,25 @@
    "source": "our own shots of the pieces, arranged in code as on the wall of the room",
    "prompt_records": [
     "assets/prompts/walls-stills-2026-12-30/WS30-sheet2.json",
-    "assets/prompts/walls-stills-2026-12-30/WS30-M55-t2.json"
+    "assets/prompts/walls-stills-2026-12-30/WS30-M55-t3.json"
    ],
    "check": {
     "supplier_pixels": {
      "verdict": "no copy",
      "photos": 8,
-     "inliers": 6,
-     "ncc": 0.003
+     "inliers": 4,
+     "ncc": 0.005
     }
    },
    "note": null,
-   "status": "waits on QA (FOR-QA-WALLS68); HD_PUBLIC=0"
+   "status": "waits on QA (FOR-QA-WALLS68-R2); HD_PUBLIC=0",
+   "previous": {
+    "layer": "assets/renders/stills-2026-12-30b/stills/still-w68-framed-art-cj-moroccan-straw-wall-baskets-anchor-55.webp",
+    "sha256": "82654ba105bed486e071dd2631a29a9baecb69b815a062226ff5c8aac010448d",
+    "verdict": "fail"
+   },
+   "version": 2
   }
- ]
+ ],
+ "updated": "2026-12-30T15:09:43+00:00"
 }
