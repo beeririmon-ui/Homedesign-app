@@ -1,0 +1,102 @@
+{
+ "id": "nordic-entry-h0-wheels-fb158",
+ "frame": "H0",
+ "frames": [
+  "H0"
+ ],
+ "room_file": "entry-h0.nordic",
+ "room": "entry-h0",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/fb148-2026-12-25/nordic-hall",
+ "of": "assets/renders/fb148-2026-12-25/nordic-hall/manifest-wheels-fb148-H0.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "wall-hooks": {
+   "slot": "wall-hooks",
+   "z": 50,
+   "shadow_z": 49,
+   "default": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+   "order": [
+    "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+    "wall-hooks-cj-rubberwood-l-pegs-4"
+   ],
+   "sets": {
+    "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4": {
+     "default": true,
+     "layer": "../../master/nordic/fb128-2026-12-19/layers/H0/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.png",
+     "shadow": "../../master/nordic/fb128-2026-12-19/shadows/H0/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "wall-hooks-cj-rubberwood-l-pegs-4": {
+     "products": [
+      {
+       "card_id": "wall-hooks-cj-rubberwood-l-pegs-4",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/wall-hooks-cj-rubberwood-l-pegs-4.json",
+       "sku": "CJJT156555002BY",
+       "option": null,
+       "role": "wall-hooks"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/H0/wall-hooks/wall-hooks-cj-rubberwood-l-pegs-4--v2.png",
+     "shadow": "fb158/shadows/H0/wall-hooks/wall-hooks-cj-rubberwood-l-pegs-4--v2.png",
+     "alpha_px": 7244,
+     "alpha_255_px": 6096,
+     "shadow_px": 1413,
+     "bbox_px": [
+      245,
+      459,
+      493,
+      536
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.601,
+       "rough": 1.146,
+       "ok": false
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": false
+     },
+     "order_row": 121,
+     "option_in_wheel": 3,
+     "size_drawn_cm": {
+      "width": 3,
+      "depth": 6.5,
+      "height": 6.5
+     },
+     "method": "plain bodies at the size of the SKU on the clean wall, then one edit to the real material, cut in code",
+     "perspective": {
+      "horizon_y": 717.4,
+      "foot": [
+       [
+        363,
+        535
+       ]
+      ],
+      "body": "hooks"
+     },
+     "made": "scripts/render/fb158_text.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-t9.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "outline from diff"
+    }
+   }
+  }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
+}

@@ -17,6 +17,12 @@ from fb158_combo import DROP, nb as with_row
 from fb158_fold import ROOMS, folded
 import fb158_masters as MA
 
+try:          # step 4: textiles and hooks, drawn by fb158_text.py
+    import fb158_text as TX
+    KIND = {**{n: 'the room edited once: the new cloth in the fold and the place of the default piece, cut in code' for n in TX.SKIN}, **{n: 'a plain body at the size of the SKU on the bed, then one edit to the real cloth, cut in code' for n in TX.CUSH}, **{n: 'plain bodies at the size of the SKU on the clean wall, then one edit to the real material, cut in code' for n in TX.HOOK}}
+except ImportError:
+    KIND = {}
+WITH = {60: ['w0_pillow', 'w0_bedding1', 'w0_bedding2'], 61: ['w0_pillow', 'w0_bedding1', 'w0_bedding2']}
 COV = json.load(open(LEADS + '/cotton-cover-colours.json', encoding='utf-8'))
 CROW = {r['id']: r for r in COV['rows']}
 CARDS = {'Bean Green': 'sage-150x200', 'Khaki': 'khaki-220x240', 'Milk Tea': 'milk-tea-150x200'}
@@ -74,6 +80,8 @@ def bb(L):
 def swaps(n):
     """{(slot, product): (layer, shadow)} of the neighbours that go on together with this row, and only with it"""
     f = BYN[n]['frame']
+    if n in KIND:
+        return {}
     if str(n)[0] != 'C':
         return {(k, row(f, k)['product'] if k != '_plate' else None): v for k, v in with_row(n).items()}
     o = {(k, row(f, k)['product'] if k != '_plate' else None): v for k, v in beside(f).items() if k != 'bedding'}
@@ -112,7 +120,7 @@ def rnd2(n, L, S):
     hide = ROWS[n].get('hide', ()) if n in ROWS else ()
     nb = {k: v for (k, p), v in swaps(n).items() if k == '_plate' or p == row(f, k)['product']}
     a, b = picture(f, swap=nb, skip=hide, light=False), picture(f, swap=dict(nb, **{sl: (L, S)}), skip=hide, light=False)
-    z = (L[..., 3] > 0) | (S < 255)
+    z = (L[..., 3] > 0) | ((S if S.ndim == 2 else S[..., :3].min(2)) < 255)
     r = row(f, sl)
     q, s_ = nb[sl] if sl in nb else (im(r['layer']), im(r['shadow']))
     z |= q[..., 3] > 0
@@ -142,7 +150,7 @@ def put(N):
             W = M['wheels'].setdefault(slot2, dict(slot=sl[:-2] if sl.endswith('-2') else sl, z=r['z0'], shadow_z=r.get('shadow_z') if r.get('shadow_z') is not None else r['z0'], default=r['product'], order=[r['product']],
                                                    sets={r['product']: dict(default=True, layer=os.path.relpath(r['layer'], root), shadow=os.path.relpath(r['shadow'], root) if r['shadow'] else None, source="the frame's own default layer (unchanged)")}))
             e = dict(products=[dict(card_id=pr, card=cd, sku=q['sku'], option=op, role=sl)], default=False, studio=None, layer=save(root, f'fb158/layers/{fr}/{sl}/{pr}.png', L), shadow=save(root, f'fb158/shadows/{fr}/{sl}/{pr}.png', S),
-                     alpha_px=int((L[..., 3] > 0).sum()), alpha_255_px=int((L[..., 3] == 255).sum()), shadow_px=int((S < 255).sum()), bbox_px=bb(L), edge_gates=gate(sl, L, S), order_row=n, option_in_wheel=q.get('option'))
+                     alpha_px=int((L[..., 3] > 0).sum()), alpha_255_px=int((L[..., 3] == 255).sum()), shadow_px=int(((S if S.ndim == 2 else S[..., :3].min(2)) < 255).sum()), bbox_px=bb(L), edge_gates=gate(sl, L, S), order_row=n, option_in_wheel=q.get('option'))
             if not e['edge_gates']['ok'] and not e['edge_gates'].get('contact', {'ok': 1})['ok'] and ROWS.get(n, {}).get('opt', {}).get('edge'):
                 e['edge_gates']['why'] = 'it stands on a shelf above eye level: the top of the shelf, where its contact shadow lies, is not seen'
             if n in PROPOSED:
@@ -150,15 +158,19 @@ def put(N):
             if n in CORR:
                 e['card_correction'] = CORR[n]
             if str(n)[0] == 'C':
-                e.update(sold='the duvet cover only; sheet and pillow under it are white fillers', colour=dict(name=q['colour'], sku_lab=cut['sku_lab'], layer_lab=cut['layer_lab'], source='measured on the photo of the SKU'), drawing_of=cut['drawing_of'], method='one room edit: the drape of the bed in smooth cotton' if not cut['recoloured'] else 'the same drawing, the cloth recoloured in code to the colour measured on the photo of the SKU')
+                e.update(sold='the duvet cover only; sheet and pillow under it are white fillers', colour=dict(name=q['colour'], sku_lab=cut['sku_lab'], layer_lab=cut['layer_lab'], source='measured on the photo of the SKU'), drawing_of=cut['drawing_of'], method='one room edit: the drape of the bed in smooth cotton' if not cut['recoloured'] else 'one room edit in burnt orange (a clean mask of the cloth), recoloured in code to the colour measured on the photo of the SKU' if cut['by'] == 'fb158_cover.py' else 'the same drawing, the cloth recoloured in code to the colour measured on the photo of the SKU')
                 if cd is None:
                     e['card_note'] = 'no card yet for this colour and size of the listing 2609090848021621000'
             else:
                 e.update(size_drawn_cm=dim, method='3D body at the size of the SKU in the camera of the frame, then one edit to the real material', perspective=dict(horizon_y=cut['horizon'], foot=cut['at'], body=cut['kind']))
-                fl = [k for k in ('flowers', 'books', 'keep') if ROWS[n].get(k)]
+                fl = [k for k in ('flowers', 'books', 'keep') if ROWS.get(n, {}).get(k)]
                 if fl:
                     e['not_sold'] = {'flowers': 'the flowers of the room', 'books': 'the books', 'keep': 'the pieces beside it'}[fl[0]]
-                if ROWS[n].get('note'):
+                if n in KIND:
+                    e['method'] = KIND[n]
+                if n in WITH:
+                    e['goes_with'] = WITH[n]
+                if ROWS.get(n, {}).get('note'):
                     e['note'] = ROWS[n]['note']
             if f in BACKDROP and str(n)[0] != 'C':
                 e['backdrop'] = 'the layer carries the repaired surface round the piece: the plate has a mark of the old one there'

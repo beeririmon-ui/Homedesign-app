@@ -28,8 +28,32 @@ def replaced():
     return o
 
 
+WHAT21 = {'bath.mediterranean': 'only the shadow is new (the layer is a copy under a new name): no blots on the wall beside the cup, clean with all three vases and all cups', 'dining.boho': 'the curtain goes on whole where a piece of the old candle holder was: opens row 104', 'boy.nordic': 'pieces of the old bedding out of the cover', 'master-mb1.nordic': 'pieces of the old bedding out of the throw', 'master-mb1.mediterranean': 'pieces of the old bedding out of the throw',
+          'master-mb1.warm-modern': 'pieces of the default cushion moved from the bedding into the layer of that cushion (the default picture is the same); in the khaki bedding also its dark contour closed'}
+
+
+def replaced21():
+    import fb158_fix21 as X
+    o = []
+    for f, sl, k, _ in X.JOBS:
+        pr = k or row(f, sl)['product']
+        L, S = X.pub(f, sl, k)
+        n = lambda p: p[:-4] + '--fix21.png'  # noqa: E731
+        assert os.path.exists(n(L)) and os.path.exists(L), L
+        e = dict(id=f'fix21-{f}-{sl}' + ('' if k is None else '-' + pr[-14:]), room_file=f, frame=frame(f)['fr'], slot=re.sub('-2$', '', sl), product=pr, action='replace', is_default=k is None, layer=os.path.relpath(n(L), REPO), old_layer=os.path.relpath(L, REPO), what=WHAT21[f], made='scripts/render/fb158_fix21.py')
+        if os.path.exists(n(S)):
+            e.update(shadow=os.path.relpath(n(S), REPO), old_shadow=os.path.relpath(S, REPO))
+        if f == 'master-mb1.warm-modern':
+            e['goes_with'] = 'the three fix21 files of master-mb1.warm-modern: in together'
+        o.append(e)
+    return o
+
+
 def main(key, note, N, col):
     R, G = [], []
+    if '--fix21' in sys.argv:
+        R = replaced21()
+        G = [e[a] for e in R for a in ('layer', 'shadow') if a in e]
     if '--fix20' in sys.argv:
         R = replaced()
         G = [e[a] for e in R for a in ('layer', 'shadow') if a in e]
@@ -40,7 +64,7 @@ def main(key, note, N, col):
         e = M['wheels'][sl]['sets'][meta(n)[0]]
         d = M['paths_from']
         R.append({k: v for k, v in dict(n=n, room_file=f, frame=M['frame'], slot=sl, product=meta(n)[0], sku=e['products'][0]['sku'], option=e['products'][0]['option'], layer=f'{d}/{e["layer"]}', shadow=f'{d}/{e["shadow"]}', manifest=os.path.relpath(p, REPO), edge_ok=e['edge_gates']['ok'], rnd2=e['rnd2']['changed_outside'], made=e['made'], prompt_record=e['prompt_record'],
-                                        proposed_default=e.get('proposed_default'), card_correction=e.get('card_correction'), note=e.get('note'), hide_with=(e.get('hide_with') or {}).get('slots'), only_with=e.get('only_with'), neighbours=[x['slot'] + ': ' + str(x.get('product')) for x in e.get('neighbours', [])] or None).items() if v is not None})
+                                        proposed_default=e.get('proposed_default'), card_correction=e.get('card_correction'), note=e.get('note'), goes_with=e.get('goes_with'), hide_with=(e.get('hide_with') or {}).get('slots'), only_with=e.get('only_with'), neighbours=[x['slot'] + ': ' + str(x.get('product')) for x in e.get('neighbours', [])] or None).items() if v is not None})
         G += [R[-1]['layer'], R[-1]['shadow'], R[-1]['manifest'], *[f'{d}/{x[a]}' for x in e.get('neighbours', []) for a in ('layer', 'shadow') if x.get(a)]]
     if col:
         CU = 'cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master'

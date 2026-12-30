@@ -1,0 +1,102 @@
+{
+ "id": "boho-entry-ht-wheels-fb158",
+ "frame": "HT",
+ "frames": [
+  "HT"
+ ],
+ "room_file": "entry-ht.boho",
+ "room": "entry-ht",
+ "style": "boho",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/fb148-2026-12-25/boho-hall",
+ "of": "assets/renders/fb148-2026-12-25/boho-hall/manifest-wheels-fb148-HT.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "wall-hooks": {
+   "slot": "wall-hooks",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "wall-hooks-cj-walnut-block-peg-set-of-4",
+   "order": [
+    "wall-hooks-cj-walnut-block-peg-set-of-4",
+    "wall-hooks-cj-walnut-brass-hook-rail-4-40"
+   ],
+   "sets": {
+    "wall-hooks-cj-walnut-block-peg-set-of-4": {
+     "default": true,
+     "layer": "layers/HT/wall-hooks/wall-hooks-cj-walnut-block-peg-set-of-4.png",
+     "shadow": "shadows/HT/wall-hooks/wall-hooks-cj-walnut-block-peg-set-of-4.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "wall-hooks-cj-walnut-brass-hook-rail-4-40": {
+     "products": [
+      {
+       "card_id": "wall-hooks-cj-walnut-brass-hook-rail-4-40",
+       "card": "data/products/entrance/wall-hooks/wall-hooks-cj-walnut-brass-hook-rail-4-40.json",
+       "sku": "CJYD323352703CX",
+       "option": null,
+       "role": "wall-hooks"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/HT/wall-hooks/wall-hooks-cj-walnut-brass-hook-rail-4-40.png",
+     "shadow": "fb158/shadows/HT/wall-hooks/wall-hooks-cj-walnut-brass-hook-rail-4-40.png",
+     "alpha_px": 13769,
+     "alpha_255_px": 11780,
+     "shadow_px": 2117,
+     "bbox_px": [
+      1349,
+      353,
+      1623,
+      443
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.722,
+       "rough": 0.63,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 127,
+     "option_in_wheel": 3,
+     "size_drawn_cm": {
+      "width": 40,
+      "depth": 5.7,
+      "height": null
+     },
+     "method": "plain bodies at the size of the SKU on the clean wall, then one edit to the real material, cut in code",
+     "perspective": {
+      "horizon_y": 734.4,
+      "foot": [
+       [
+        1485,
+        442
+       ]
+      ],
+      "body": "hooks"
+     },
+     "made": "scripts/render/fb158_text.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-t5.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "outline from diff"
+    }
+   }
+  }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
+}

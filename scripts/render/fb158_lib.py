@@ -154,7 +154,7 @@ def frame(f):
                 if look(x, 'layer') and x.get('product') != d0.get(sl):
                     o['wheels'].setdefault(sl, {})[x['product']] = (look(x, 'layer'), look(x, 'shadow'))
     site_state(f, o)
-    fx = lambda p: next((p[:-4] + k for k in ('--fix20.png', '--fix18c.png') if os.path.exists(p[:-4] + k)), p) if p else p  # noqa: E731    the clean files of QA round 18 (third fix) and of round 20 (px moved between two default layers, the default picture stays the same)
+    fx = lambda p: next((p[:-4] + k for k in ('--fix21.png', '--fix20.png', '--fix18c.png') if os.path.exists(p[:-4] + k) and not (k == '--fix20.png' and '/desk-dish/' in p)), p) if p else p  # noqa: E731    the clean files of QA round 18 (third fix) and of round 20 (px moved between two default layers, the default picture stays the same)
     for r in o['rows']:
         r.update({a: fx(r[a]) for a in ('layer', 'shadow')})
     for w in o['wheels'].values():

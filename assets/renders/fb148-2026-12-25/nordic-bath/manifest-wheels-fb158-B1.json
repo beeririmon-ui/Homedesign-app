@@ -1,0 +1,102 @@
+{
+ "id": "nordic-bath-b1-wheels-fb158",
+ "frame": "B1",
+ "frames": [
+  "B1"
+ ],
+ "room_file": "bath-b1.nordic",
+ "room": "bath-b1",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/fb148-2026-12-25/nordic-bath",
+ "of": "assets/renders/fb148-2026-12-25/nordic-bath/manifest-wheels-fb148-B1.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "bath-towels": {
+   "slot": "bath-towels",
+   "z": 130,
+   "shadow_z": 129,
+   "default": "bath-towels-cj-waffle-cotton-milky-white-70x140",
+   "order": [
+    "bath-towels-cj-waffle-cotton-milky-white-70x140",
+    "bath-towels-cj-white-black-stripe-70x140"
+   ],
+   "sets": {
+    "bath-towels-cj-waffle-cotton-milky-white-70x140": {
+     "default": true,
+     "layer": "layers/B1/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.png",
+     "shadow": "shadows/B1/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "bath-towels-cj-white-black-stripe-70x140": {
+     "products": [
+      {
+       "card_id": "bath-towels-cj-white-black-stripe-70x140",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/bath-towels-cj-white-black-stripe-70x140.json",
+       "sku": "CJJJJFMJ00034-White-140x70-CM",
+       "option": null,
+       "role": "bath-towels"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/B1/bath-towels/bath-towels-cj-white-black-stripe-70x140.png",
+     "shadow": "fb158/shadows/B1/bath-towels/bath-towels-cj-white-black-stripe-70x140.png",
+     "alpha_px": 91895,
+     "alpha_255_px": 85369,
+     "shadow_px": 95444,
+     "bbox_px": [
+      2307,
+      642,
+      2584,
+      1294
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.984,
+       "rough": 0.357,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 91,
+     "option_in_wheel": 2,
+     "size_drawn_cm": {
+      "width": 70,
+      "depth": null,
+      "height": 140
+     },
+     "method": "the room edited once: the new cloth in the fold and the place of the default piece, cut in code",
+     "perspective": {
+      "horizon_y": 717.4,
+      "foot": [
+       [
+        2435,
+        1293
+       ]
+      ],
+      "body": "skin"
+     },
+     "made": "scripts/render/fb158_text.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-t7.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "outline from alpha"
+    }
+   }
+  }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
+}

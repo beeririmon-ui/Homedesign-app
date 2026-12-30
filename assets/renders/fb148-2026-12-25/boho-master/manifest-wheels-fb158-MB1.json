@@ -98,9 +98,141 @@
      "fit": " | own outline 0.89"
     }
    }
+  },
+  "cushions": {
+   "slot": "cushions",
+   "z": 130,
+   "shadow_z": 129,
+   "default": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+   "order": [
+    "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+    "cushions-cj-woven-jute-band-45"
+   ],
+   "sets": {
+    "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master": {
+     "default": true,
+     "layer": "layers/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--v2.png",
+     "shadow": "shadows/MB1/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--v2.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "cushions-cj-woven-jute-band-45": {
+     "products": [
+      {
+       "card_id": "cushions-cj-woven-jute-band-45",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/cushions-cj-woven-jute-band-45.json",
+       "sku": "CJYD218860301AZ",
+       "option": null,
+       "role": "cushions"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/MB1/cushions/cushions-cj-woven-jute-band-45.png",
+     "shadow": "fb158/shadows/MB1/cushions/cushions-cj-woven-jute-band-45.png",
+     "alpha_px": 42736,
+     "alpha_255_px": 40552,
+     "shadow_px": 57206,
+     "bbox_px": [
+      1228,
+      717,
+      1465,
+      930
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.819,
+       "rough": 0.255,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 76,
+     "option_in_wheel": 2,
+     "size_drawn_cm": {
+      "width": 45,
+      "depth": null,
+      "height": 45
+     },
+     "method": "a plain body at the size of the SKU on the bed, then one edit to the real cloth, cut in code",
+     "perspective": {
+      "horizon_y": 651.1,
+      "foot": [
+       [
+        1240,
+        716
+       ],
+       [
+        1295,
+        728
+       ],
+       [
+        1350,
+        732
+       ],
+       [
+        1405,
+        732
+       ],
+       [
+        1464,
+        726
+       ],
+       [
+        1456,
+        790
+       ],
+       [
+        1454,
+        860
+       ],
+       [
+        1458,
+        938
+       ],
+       [
+        1400,
+        930
+       ],
+       [
+        1340,
+        924
+       ],
+       [
+        1285,
+        918
+       ],
+       [
+        1230,
+        912
+       ],
+       [
+        1238,
+        850
+       ],
+       [
+        1242,
+        780
+       ]
+      ],
+      "body": "cushion"
+     },
+     "made": "scripts/render/fb158_text.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-t4.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "outline from guide"
+    }
+   }
   }
  },
- "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers",
  "dropped": [
   {
    "order_row": 74,
@@ -108,5 +240,6 @@
    "product": "trinket-dish-cj-dark-wood-footed-13",
    "why": "QA round 20b: hidden behind the bed or the lamp, the product cannot be told"
   }
- ]
+ ],
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
 }

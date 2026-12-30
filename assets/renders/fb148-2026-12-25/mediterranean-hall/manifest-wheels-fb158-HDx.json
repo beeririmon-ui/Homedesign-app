@@ -1,0 +1,102 @@
+{
+ "id": "mediterranean-entry-hdx-wheels-fb158",
+ "frame": "HDx",
+ "frames": [
+  "HDx"
+ ],
+ "room_file": "entry-hdx.mediterranean",
+ "room": "entry-hdx",
+ "style": "mediterranean",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/fb148-2026-12-25/mediterranean-hall",
+ "of": "assets/renders/fb148-2026-12-25/mediterranean-hall/manifest-wheels-fb148-HDx.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "wall-hooks": {
+   "slot": "wall-hooks",
+   "z": 40,
+   "shadow_z": 39,
+   "default": "wall-hooks-aliexpress-black-rail-5-tri-hooks-40",
+   "order": [
+    "wall-hooks-aliexpress-black-rail-5-tri-hooks-40",
+    "wall-hooks-cj-cast-iron-black-5"
+   ],
+   "sets": {
+    "wall-hooks-aliexpress-black-rail-5-tri-hooks-40": {
+     "default": true,
+     "layer": "layers/HDx/wall-hooks/wall-hooks-aliexpress-black-rail-5-tri-hooks-40.png",
+     "shadow": "shadows/HDx/wall-hooks/wall-hooks-aliexpress-black-rail-5-tri-hooks-40.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "wall-hooks-cj-cast-iron-black-5": {
+     "products": [
+      {
+       "card_id": "wall-hooks-cj-cast-iron-black-5",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/wall-hooks-cj-cast-iron-black-5.json",
+       "sku": "CJJT129112302BY",
+       "option": null,
+       "role": "wall-hooks"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/HDx/wall-hooks/wall-hooks-cj-cast-iron-black-5.png",
+     "shadow": "fb158/shadows/HDx/wall-hooks/wall-hooks-cj-cast-iron-black-5.png",
+     "alpha_px": 5437,
+     "alpha_255_px": 3156,
+     "shadow_px": 5905,
+     "bbox_px": [
+      20,
+      81,
+      191,
+      168
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.657,
+       "rough": 1.301,
+       "ok": false
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": false
+     },
+     "order_row": 124,
+     "option_in_wheel": 3,
+     "size_drawn_cm": {
+      "width": 6,
+      "depth": 5,
+      "height": 11
+     },
+     "method": "plain bodies at the size of the SKU on the clean wall, then one edit to the real material, cut in code",
+     "perspective": {
+      "horizon_y": 758.2,
+      "foot": [
+       [
+        109,
+        167
+       ]
+      ],
+      "body": "hooks"
+     },
+     "made": "scripts/render/fb158_text.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-t6.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "outline from diff"
+    }
+   }
+  }
+ },
+ "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
+}

@@ -181,6 +181,87 @@
      "fit": " | own outline 0.93"
     }
    }
+  },
+  "chair-throw": {
+   "slot": "chair-throw",
+   "z": 100,
+   "shadow_z": 99,
+   "default": "bedspread-cj-gauze-khaki-150x200",
+   "order": [
+    "bedspread-cj-gauze-khaki-150x200",
+    "sofa-cover-cj-frayed-gauze-linen-130x170"
+   ],
+   "sets": {
+    "bedspread-cj-gauze-khaki-150x200": {
+     "default": true,
+     "layer": "layers/W0/chair-throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+     "shadow": "shadows/W0/chair-throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "sofa-cover-cj-frayed-gauze-linen-130x170": {
+     "products": [
+      {
+       "card_id": "sofa-cover-cj-frayed-gauze-linen-130x170",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/sofa-cover-cj-frayed-gauze-linen-130x170.json",
+       "sku": "CJZW264585003CX",
+       "option": null,
+       "role": "chair-throw"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/W0/chair-throw/sofa-cover-cj-frayed-gauze-linen-130x170.png",
+     "shadow": "fb158/shadows/W0/chair-throw/sofa-cover-cj-frayed-gauze-linen-130x170.png",
+     "alpha_px": 80837,
+     "alpha_255_px": 75966,
+     "shadow_px": 10021,
+     "bbox_px": [
+      1154,
+      1095,
+      1610,
+      1391
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.84,
+       "rough": 0.7,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 129,
+     "option_in_wheel": 2,
+     "size_drawn_cm": {
+      "width": 130,
+      "depth": null,
+      "height": 170
+     },
+     "method": "the room edited once: the new cloth in the fold and the place of the default piece, cut in code",
+     "perspective": {
+      "horizon_y": 702.1,
+      "foot": [
+       [
+        1388,
+        1390
+       ]
+      ],
+      "body": "skin"
+     },
+     "made": "scripts/render/fb158_text.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-t2.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA",
+     "fit": "outline from diff"
+    }
+   }
   }
  },
  "neighbours_note": "neighbours stand in the option they belong to: they go on together with that option and only then. The default picture of the room keeps its published layers"
