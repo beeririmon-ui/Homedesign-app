@@ -13,24 +13,24 @@
   "code": 8
  },
  "default_in_kids_rooms": {
-  "boy": "כן: הקפה נראה נכון כברירת מחדל, חם ורגוע מול הירוק והאגוז",
-  "girl": "כן בגוון: תה בחלב מתאים לוורוד ולאגוז. עולה כברירת מחדל רק אחרי תיקון הקפל השרוף"
+  "boy": "כן: הקפה נראה נכון כברירת מחדל",
+  "girl": "כן: תה בחלב נראה נכון כברירת מחדל, אחרי תיקון הקפל השרוף"
  },
  "frames": {
   "warm-modern-kitchen D1": {
-   "new_options_allowed": 0,
+   "new_options_allowed": 1,
    "total_new": 1
   },
   "warm-modern-work W0": {
-   "new_options_allowed": 0,
+   "new_options_allowed": 1,
    "total_new": 1
   },
   "warm-modern-master MB0": {
-   "new_options_allowed": 1,
+   "new_options_allowed": 2,
    "total_new": 2
   },
   "warm-modern-master MB1": {
-   "new_options_allowed": 1,
+   "new_options_allowed": 2,
    "total_new": 2
   },
   "warm-modern-bath B1": {
@@ -46,158 +46,105 @@
    "total_new": 1
   },
   "warm-modern-girl K-girl": {
-   "new_options_allowed": 0,
+   "new_options_allowed": 1,
    "total_new": 1
   },
   "nordic-living M0-N": {
-   "new_options_allowed": 0,
+   "new_options_allowed": 1,
    "total_new": 1
   },
   "japandi-living M0-J": {
-   "new_options_allowed": 0,
+   "new_options_allowed": 1,
    "total_new": 1
   },
   "mediterranean-living M0-MED": {
-   "new_options_allowed": 0,
+   "new_options_allowed": 1,
    "total_new": 1
   }
  },
  "site_wiring": [
   {
    "n": 1,
-   "what": "הנתיבים בשבעה מניפסטים לא ייפתחו באתר",
-   "detail": "make-tour-room.ts פותח כל קובץ מתיקיית layers של קובץ החדר. ב-W0, MB0, MB1, B1, B2, M0-J, M0-MED האפשרות כתובה ‎../fb154/… (יחסית ל-layers/), וברירת המחדל יחסית לתיקיית החדר. לתקן ל-fb154/… לפני החיבור. ב-D1, K-boy, K-girl, M0-N הנתיבים נפתחים",
-   "files": [
-    "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-fb154-W0.json",
-    "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-wheels-fb154-MB0.json",
-    "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-fb154-MB1.json",
-    "assets/renders/bath/warm-modern/b1-2026-11-19/layers/manifest-wheels-fb154-B1.json",
-    "assets/renders/bath/warm-modern/stage1-2026-11-17/layers/manifest-wheels-fb154-B2.json",
-    "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-fb154-M0-J.json",
-    "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/manifest-wheels-fb154-M0-MED.json"
-   ],
-   "owner": "render-agent"
+   "what": "להוסיף את 13 המניפסטים שב-manifests_to_wire ל-wheel_manifests של כל חדר, בסוף",
+   "detail": "כל הנתיבים נפתחים מתיקיית החדר, וכל מניפסט מכיל רק אפשרויות שעברו; אין צורך בשורות ב-studio-exclude.json. להוסיף רק כשהכרטיסים של האפשרויות שבו אושרו",
+   "owner": "frontend-dev"
   },
   {
    "n": 2,
-   "what": "להוסיף את המניפסט לרשימת wheel_manifests של קובץ החדר, בסוף",
-   "detail": "עכשיו רלוונטי רק ל-bath-b1, bath, master, master-mb1, ואחרי ניקוי הציפיות גם boy. בשאר החדרים אין אפשרות שעברה: לא מוסיפים. dining, work, girl ו-boy משתמשים היום ב-wheel_manifest יחיד או בשניהם; הרשימה נטענת אחריו",
+   "what": "הזוהר של הווילון הרומאי בחדרי הילדים",
+   "detail": "האתר מחבר זוהר של עמדה לברירת המחדל שלה. כשהזוג הקצר יהפוך לברירת מחדל, הזוהר יצייר עליו קו אלכסוני, נראה ב-×1. לקשור את הזוהר לפי product שלו. כל עוד הזוג הוא אפשרות ולא ברירת מחדל, אין בעיה",
    "owner": "frontend-dev"
   },
   {
    "n": 3,
-   "what": "הזוהר של הווילון הרומאי בחדרי הילדים",
-   "detail": "fb16.glows כולל זוהר עם slot roman-blind, והאתר מחבר אותו לברירת המחדל של העמדה. כשהזוג הקצר יהפוך לברירת מחדל הזוהר יעבור אליו, ויופיע על הבד קו אלכסוני בצורת הווילון הרומאי, נראה ב-×1. לקשור את הזוהר למוצר ולא לברירת המחדל. גם לכלי הרינדור: grade() ב-fb150_w21_curtold.py מוסיף אותו תמיד",
-   "owner": "frontend-dev + render-agent"
+   "what": "שמונה שכבות השכנים מחליפות קבצים קיימים",
+   "detail": "להחליף לפי הקובץ בכל מקום שהוא מופיע, כמו fixes() ב-layer-gate.ts, גם בברירת המחדל שבמניפסטים fb154: אחרת הבנייה נעצרת כי ברירת המחדל לא זהה. המפתח neighbours עצמו לא נקרא. אחרי ההחלפה לכתוב מחדש את ה-pin של living-room.nordic ו-living-room.japandi",
+   "owner": "frontend-dev"
   },
   {
    "n": 4,
-   "what": "האגוז בהורים נמצא באותו מניפסט ונכשל",
-   "detail": "לפני החיבור להוסיף ל-studio-exclude.json: master/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown, או להמתין לתיקון",
-   "owner": "frontend-dev"
-  },
-  {
-   "n": 5,
-   "what": "neighbours לא נקרא על ידי האתר",
-   "detail": "אין ב-make-tour-room.ts טיפול במפתח neighbours, וברירת המחדל במניפסט חייבת להיות אותו קובץ כמו בחדר. אחרי תיקון, צריך להחליף את השכבות במניפסט החדר עצמו. עכשיו לא מחליפים: ארבע השכבות נכשלו",
-   "owner": "frontend-dev"
-  },
-  {
-   "n": 6,
    "what": "הכרטיסים",
-   "detail": "כל הכרטיסים candidate. וילונות המקלחת, הזוגות, האפור והקלוע עוד ב-data/leads, והאתר קורא מ-data/products",
+   "detail": "כולם candidate. וילונות המקלחת, הזוגות, האפור והקלוע עוד ב-data/leads",
    "owner": "sourcing-agent"
   },
   {
-   "n": 7,
+   "n": 5,
    "what": "שמות ואורכים",
-   "detail": "בחדר הילד שם העמדה הוא וילון רומאי, והזוג אינו כזה: לשנות לווילון. להציג \"מוצג באורך X ס\"מ\" (FB154). מזהה הכרטיס של האפור כתוב 150x260, והמק\"ט המצויר הוא 200×260",
+   "detail": "שם העמדה בחדרי הילדים צריך להיות וילון ולא וילון רומאי. להציג \"מוצג באורך X ס\"מ\" (FB154). מזהה הכרטיס של האפור כתוב 150x260, והמק\"ט הוא 200×260",
    "owner": "frontend-dev"
   }
  ],
- "neighbour_layers_to_clean": [
-  {
-   "frame": "work.warm-modern",
-   "slot": "wall-sconce",
-   "product": "wall-sconce-cj-black-swan-arm-pleated-linen",
-   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen-v2.png",
-   "verdict": "needs-cleaning",
-   "new_file": false,
-   "why": "השכבה נושאת מלבן מהקיר ומהווילון הישן: כתם לבן גדול על וילון Amber, נראה ב-×1. להשאיר בשכבה רק את המנורה ואת האור שלה על הקיר",
-   "fix": "code"
-  },
-  {
-   "frame": "work.warm-modern",
-   "slot": "wall-sconce",
-   "product": "wall-sconce-cj-rubberwood-pleated",
-   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/wall-sconce/wall-sconce-cj-rubberwood-pleated.png",
-   "verdict": "needs-cleaning",
-   "new_file": false,
-   "why": "השכבה נושאת מלבן מהקיר ומהווילון הישן: כתם לבן גדול על וילון Amber, נראה ב-×1. להשאיר בשכבה רק את המנורה ואת האור שלה על הקיר",
-   "fix": "code"
-  },
-  {
-   "frame": "boy.warm-modern",
-   "slot": "pillowcase",
-   "product": "(ברירת המחדל)",
-   "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/layers/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp-fb94c.png",
-   "verdict": "needs-cleaning",
-   "new_file": false,
-   "why": "שתי חתיכות קיר ירוקות מעל הכרית מכסות את תחתית הפאנל הימני, נראה ב-×1–×2. לחתוך לכרית בלבד",
-   "fix": "code"
-  },
-  {
-   "frame": "boy.warm-modern",
-   "slot": "pillowcase",
-   "product": "pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki",
-   "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/layers/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki-fb94c.png",
-   "verdict": "needs-cleaning",
-   "new_file": false,
-   "why": "שתי חתיכות קיר ירוקות מעל הכרית מכסות את תחתית הפאנל הימני, נראה ב-×1–×2. לחתוך לכרית בלבד",
-   "fix": "code"
-  },
-  {
-   "frame": "living-room.nordic",
-   "slot": "curtains",
-   "product": "curtains-cj-japanese-linen-half-shade",
-   "layer": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/layers/M0-N/curtains/curtains-cj-japanese-linen-half-shade-whole.png",
-   "verdict": "fail",
-   "new_file": true,
-   "why": "קצות הקפלים משוננים וקו חד לאורך השפה הימנית במקום ההשלמה, ב-×2; פחות טוב ממה שבאתר",
-   "fix": "code"
-  },
-  {
-   "frame": "living-room.nordic",
-   "slot": "planter",
-   "product": "planter-cj-seagrass-belly",
-   "layer": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/layers/M0-N/planter/planter-cj-seagrass-belly-whole.png",
-   "verdict": "fail",
-   "new_file": true,
-   "why": "חתיכות מהווילון החום עוד בין העלים, ב-×2 עם האפור",
-   "fix": "code"
-  },
-  {
-   "frame": "living-room.japandi",
-   "slot": "curtains",
-   "product": "curtains-aliexpress-linen-blend-s-fold-180502",
-   "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/layers/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502-whole.png",
-   "verdict": "fail",
-   "new_file": true,
-   "why": "קפל קטוע וכתם כהה במקום ההשלמה, ב-×2; פחות טוב ממה שבאתר",
-   "fix": "code"
-  },
-  {
-   "frame": "living-room.japandi",
-   "slot": "vase",
-   "product": "vase-cj-black-matte-stoneware-jar-30-style4",
-   "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/layers/M0-J/vase/vase-cj-black-matte-stoneware-jar-30-style4-whole.png",
-   "verdict": "fail",
-   "new_file": true,
-   "why": "הענפים נחתכו לחתיכות מרחפות על הבד, ופס בהיר נשאר על מסגרת החלון, ב-×1–×2; פחות טוב ממה שבאתר",
-   "fix": "code"
-  }
- ],
+ "neighbour_layers_to_clean": [],
  "site_changes": [
+  {
+   "frame": "dining.warm-modern",
+   "slot": "curtains",
+   "step": "r17-curtains",
+   "option": {
+    "color": "brown",
+    "size": "200x260",
+    "style": "hook"
+   },
+   "product": "curtains-cj-japanese-linen-half-shade-200x260-brown",
+   "sku": "CJYD218713910JQ",
+   "layer": "assets/renders/dining/warm-modern/stage1-2026-11-20/fb154/layers/D1/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown--fix17.png",
+   "shadow": "assets/renders/dining/warm-modern/stage1-2026-11-20/fb154/shadows/D1/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown--fix17.png",
+   "light": null,
+   "z": 10,
+   "default": false,
+   "action": "add",
+   "old_layer": null,
+   "json_pointers": [],
+   "manifest": "assets/renders/dining/warm-modern/stage1-2026-11-20/manifest-wheels-fb154-D1.json",
+   "set": null,
+   "hold": "הכרטיס ב-data/products עוד בסטטוס candidate: צריך מחיר מאושר",
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": null
+  },
+  {
+   "frame": "work.warm-modern",
+   "slot": "curtains",
+   "step": "r17-curtains",
+   "option": {
+    "color": "amber",
+    "size": "132x274"
+   },
+   "product": "curtains-cj-wabi-linen-sheer-132x274-amber",
+   "sku": "CJYD370939225YB",
+   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/fb154/layers/W0/curtains/curtains-cj-wabi-linen-sheer-132x274-amber--fix17.png",
+   "shadow": "assets/renders/work/warm-modern/stage1-2026-11-20/fb154/shadows/W0/curtains/curtains-cj-wabi-linen-sheer-132x274-amber--fix17.png",
+   "light": null,
+   "z": 10,
+   "default": false,
+   "action": "add",
+   "old_layer": null,
+   "json_pointers": [],
+   "manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-fb154-W0.json",
+   "set": "set:work.warm-modern",
+   "hold": "הכרטיס ב-data/products עוד בסטטוס candidate: צריך מחיר מאושר",
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": null
+  },
   {
    "frame": "master.warm-modern",
    "slot": "curtains",
@@ -223,6 +170,31 @@
    "note": null
   },
   {
+   "frame": "master.warm-modern",
+   "slot": "curtains",
+   "step": "r17-curtains-walnut",
+   "option": {
+    "color": "brown",
+    "size": "200x260",
+    "style": "hook"
+   },
+   "product": "curtains-cj-japanese-linen-half-shade-200x260-brown",
+   "sku": "CJYD218713910JQ",
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb154/layers/MB0/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown--fix17.png",
+   "shadow": "assets/renders/master/warm-modern/stage1-2026-11-17/fb154/shadows/MB0/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown--fix17.png",
+   "light": null,
+   "z": 10,
+   "default": false,
+   "action": "add",
+   "old_layer": null,
+   "json_pointers": [],
+   "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-wheels-fb154-walnut-MB0.json",
+   "set": null,
+   "hold": "הכרטיס ב-data/products עוד בסטטוס candidate: צריך מחיר מאושר",
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": null
+  },
+  {
    "frame": "master-mb1.warm-modern",
    "slot": "curtains",
    "step": "o4-curtains",
@@ -241,6 +213,31 @@
    "old_layer": null,
    "json_pointers": [],
    "manifest": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-fb154-MB1.json",
+   "set": null,
+   "hold": "הכרטיס ב-data/products עוד בסטטוס candidate: צריך מחיר מאושר",
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": null
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "curtains",
+   "step": "r17-curtains-walnut",
+   "option": {
+    "color": "brown",
+    "size": "200x260",
+    "style": "hook"
+   },
+   "product": "curtains-cj-japanese-linen-half-shade-200x260-brown",
+   "sku": "CJYD218713910JQ",
+   "layer": "assets/renders/master/warm-modern/mb1-2026-11-19/fb154/layers/MB1/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown--fix17.png",
+   "shadow": "assets/renders/master/warm-modern/mb1-2026-11-19/fb154/shadows/MB1/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown--fix17.png",
+   "light": null,
+   "z": 10,
+   "default": false,
+   "action": "add",
+   "old_layer": null,
+   "json_pointers": [],
+   "manifest": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-fb154-walnut-MB1.json",
    "set": null,
    "hold": "הכרטיס ב-data/products עוד בסטטוס candidate: צריך מחיר מאושר",
    "verdict_from": "fb150-round17-2026-12-29",
@@ -362,10 +359,328 @@
    "old_layer": null,
    "json_pointers": [],
    "manifest": "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-wheels-fb154-K-boy.json",
-   "set": "set:boy.warm-modern-pair",
-   "hold": "הכרטיס עוד ב-data/leads (candidate): להעביר ל-data/products עם מחיר מאושר; שתי הציפיות צריכות ניקוי קודם (neighbour_layers_to_clean)",
+   "set": "set:boy.warm-modern",
+   "hold": "הכרטיס עוד ב-data/leads (candidate): להעביר ל-data/products עם מחיר מאושר",
    "verdict_from": "fb150-round17-2026-12-29",
-   "note": "ברירת מחדל לפי FB155 כשהמוחזק משתחרר; הווילון הרומאי נשאר אפשרות. להוריד יחד את הזוהר של roman-blind (site_wiring 3)"
+   "note": "ברירת מחדל לפי FB155 כשהכרטיס מאושר; הווילון הרומאי נשאר אפשרות. קודם site_wiring 2"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "roman-blind",
+   "step": "r17-roman-blind",
+   "option": {
+    "color": "milk-tea",
+    "size": "132x213",
+    "set": "pair"
+   },
+   "product": "curtains-cj-short-linen-sheer-pair-132x213-milk-tea",
+   "sku": "CJYD375151547UF",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb154/layers/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea--fix17.png",
+   "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb154/shadows/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea--fix17.png",
+   "light": null,
+   "z": 10,
+   "default": true,
+   "action": "add",
+   "old_layer": null,
+   "json_pointers": [],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-fb154-K-girl.json",
+   "set": null,
+   "hold": "הכרטיס עוד ב-data/leads (candidate): להעביר ל-data/products עם מחיר מאושר",
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": "ברירת מחדל לפי FB155 כשהכרטיס מאושר; הווילון הרומאי נשאר אפשרות. קודם site_wiring 2"
+  },
+  {
+   "frame": "living-room.nordic",
+   "slot": "curtains",
+   "step": "r17-curtains",
+   "option": {
+    "color": "light-gray",
+    "size": "200x260",
+    "style": "hook"
+   },
+   "product": "curtains-cj-japanese-linen-light-gray-150x260",
+   "sku": "CJYD218713937KP",
+   "layer": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/layers/M0-N/curtains/curtains-cj-japanese-linen-light-gray-150x260--fix17.png",
+   "shadow": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/shadows/M0-N/curtains/curtains-cj-japanese-linen-light-gray-150x260--fix17.png",
+   "light": null,
+   "z": 10,
+   "default": false,
+   "action": "add",
+   "old_layer": null,
+   "json_pointers": [],
+   "manifest": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/manifest-wheels-fb154-M0-N.json",
+   "set": "set:living-room.nordic",
+   "hold": "הכרטיס עוד ב-data/leads (candidate): להעביר ל-data/products עם מחיר מאושר",
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": null
+  },
+  {
+   "frame": "living-room.japandi",
+   "slot": "curtains",
+   "step": "r17-curtains",
+   "option": {
+    "color": "light-gray",
+    "size": "200x260",
+    "style": "hook"
+   },
+   "product": "curtains-cj-japanese-linen-light-gray-150x260",
+   "sku": "CJYD218713937KP",
+   "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/layers/M0-J/curtains/curtains-cj-japanese-linen-light-gray-150x260--fix17.png",
+   "shadow": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/shadows/M0-J/curtains/curtains-cj-japanese-linen-light-gray-150x260--fix17.png",
+   "light": null,
+   "z": 10,
+   "default": false,
+   "action": "add",
+   "old_layer": null,
+   "json_pointers": [],
+   "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-fb154-M0-J.json",
+   "set": "set:living-room.japandi",
+   "hold": "הכרטיס עוד ב-data/leads (candidate): להעביר ל-data/products עם מחיר מאושר",
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": null
+  },
+  {
+   "frame": "living-room.mediterranean",
+   "slot": "curtains",
+   "step": "r17-curtains",
+   "option": {
+    "color": "jute-lace-wear-rod-type",
+    "size": "150x300"
+   },
+   "product": "curtains-cj-jute-braid-edge-150x300",
+   "sku": "CJYD241248724XC",
+   "layer": "assets/renders/living-room/mediterranean/m0med-2026-12-05/fb154/layers/M0-MED/curtains/curtains-cj-jute-braid-edge-150x300--fix17.png",
+   "shadow": "assets/renders/living-room/mediterranean/m0med-2026-12-05/fb154/shadows/M0-MED/curtains/curtains-cj-jute-braid-edge-150x300--fix17.png",
+   "light": null,
+   "z": 10,
+   "default": false,
+   "action": "add",
+   "old_layer": null,
+   "json_pointers": [],
+   "manifest": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/manifest-wheels-fb154-M0-MED.json",
+   "set": null,
+   "hold": "הכרטיס עוד ב-data/leads (candidate): להעביר ל-data/products עם מחיר מאושר",
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": null
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "pillowcase",
+   "step": null,
+   "option": null,
+   "product": "pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp",
+   "sku": null,
+   "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb154/layers/K-boy/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp--fix17.png",
+   "shadow": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb154/shadows/K-boy/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp--fix17.png",
+   "light": null,
+   "z": 51,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/layers/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp-fb94c.png",
+   "json_pointers": [
+    "/layers/7"
+   ],
+   "manifest": "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-fb16-fb94c.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-wheels-r2-fb94c.json",
+     "json_pointers": [
+      "/layers/7",
+      "/wheels/pillowcase/sets/pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp",
+      "/pillowcase/wheel/sets/pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp"
+     ]
+    }
+   ],
+   "set": "set:boy.warm-modern",
+   "hold": null,
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": "אפשר להעלות כבר עכשיו: נקי גם עם הווילון שבאתר"
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "pillowcase",
+   "step": null,
+   "option": null,
+   "product": "pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki",
+   "sku": null,
+   "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb154/layers/K-boy/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki--fix17.png",
+   "shadow": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb154/shadows/K-boy/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki--fix17.png",
+   "light": null,
+   "z": 51,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/layers/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki-fb94c.png",
+   "json_pointers": [
+    "/wheels/pillowcase/sets/pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki",
+    "/pillowcase/wheel/sets/pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki"
+   ],
+   "manifest": "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-wheels-r2-fb94c.json",
+   "also_in": [],
+   "set": "set:boy.warm-modern",
+   "hold": null,
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": "אפשר להעלות כבר עכשיו: נקי גם עם הווילון שבאתר"
+  },
+  {
+   "frame": "work.warm-modern",
+   "slot": "wall-sconce",
+   "step": null,
+   "option": null,
+   "product": "wall-sconce-cj-black-swan-arm-pleated-linen",
+   "sku": null,
+   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/fb154/layers/W0/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen--fix17.png",
+   "shadow": "assets/renders/work/warm-modern/stage1-2026-11-20/fb154/shadows/W0/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen--fix17.png",
+   "light": null,
+   "z": 14,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen-v2.png",
+   "json_pointers": [
+    "/wheels/wall-sconce/sets/wall-sconce-cj-black-swan-arm-pleated-linen",
+    "/wall-sconce/wheel/sets/wall-sconce-cj-black-swan-arm-pleated-linen"
+   ],
+   "manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-r2-pool-fb94.json",
+   "also_in": [],
+   "set": "set:work.warm-modern",
+   "hold": null,
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": "אפשר להעלות כבר עכשיו: נקי גם עם הווילון שבאתר"
+  },
+  {
+   "frame": "work.warm-modern",
+   "slot": "wall-sconce",
+   "step": null,
+   "option": null,
+   "product": "wall-sconce-cj-rubberwood-pleated",
+   "sku": null,
+   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/fb154/layers/W0/wall-sconce/wall-sconce-cj-rubberwood-pleated--fix17.png",
+   "shadow": "assets/renders/work/warm-modern/stage1-2026-11-20/fb154/shadows/W0/wall-sconce/wall-sconce-cj-rubberwood-pleated--fix17.png",
+   "light": null,
+   "z": 14,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/wall-sconce/wall-sconce-cj-rubberwood-pleated.png",
+   "json_pointers": [
+    "/wheels/wall-sconce/sets/wall-sconce-cj-rubberwood-pleated",
+    "/wall-sconce/wheel/sets/wall-sconce-cj-rubberwood-pleated"
+   ],
+   "manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-r2-pool-fb94.json",
+   "also_in": [],
+   "set": "set:work.warm-modern",
+   "hold": null,
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": "אפשר להעלות כבר עכשיו: נקי גם עם הווילון שבאתר"
+  },
+  {
+   "frame": "living-room.nordic",
+   "slot": "curtains",
+   "step": null,
+   "option": null,
+   "product": "curtains-cj-japanese-linen-half-shade",
+   "sku": null,
+   "layer": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/layers/M0-N/curtains/curtains-cj-japanese-linen-half-shade-whole--fix17.png",
+   "shadow": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/shadows/M0-N/curtains/curtains-cj-japanese-linen-half-shade-whole--fix17.png",
+   "light": null,
+   "z": 10,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/layers/curtains/curtains-cj-japanese-linen-half-shade.png",
+   "json_pointers": [
+    "/layers/0"
+   ],
+   "manifest": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/manifest-tour.json",
+   "also_in": [],
+   "set": "set:living-room.nordic",
+   "hold": null,
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": "אפשר להעלות כבר עכשיו: נקי גם עם הווילון שבאתר"
+  },
+  {
+   "frame": "living-room.nordic",
+   "slot": "planter",
+   "step": null,
+   "option": null,
+   "product": "planter-cj-seagrass-belly",
+   "sku": null,
+   "layer": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/layers/M0-N/planter/planter-cj-seagrass-belly--fix17.png",
+   "shadow": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/shadows/M0-N/planter/planter-cj-seagrass-belly--fix17.png",
+   "light": null,
+   "z": 32,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/layers/planter/planter-cj-seagrass-belly.png",
+   "json_pointers": [
+    "/layers/7"
+   ],
+   "manifest": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/manifest-tour.json",
+   "also_in": [],
+   "set": "set:living-room.nordic",
+   "hold": null,
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": "אפשר להעלות כבר עכשיו: נקי גם עם הווילון שבאתר"
+  },
+  {
+   "frame": "living-room.japandi",
+   "slot": "curtains",
+   "step": null,
+   "option": null,
+   "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "sku": null,
+   "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/layers/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502-whole--fix17.png",
+   "shadow": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/shadows/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502-whole--fix17.png",
+   "light": null,
+   "z": 10,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "json_pointers": [
+    "/layers/0"
+   ],
+   "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-fix1-fb94c.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-r1-fix1-fb94c.json",
+     "json_pointers": [
+      "/layers/0"
+     ]
+    }
+   ],
+   "set": "set:living-room.japandi",
+   "hold": null,
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": "אפשר להעלות כבר עכשיו: נקי גם עם הווילון שבאתר"
+  },
+  {
+   "frame": "living-room.japandi",
+   "slot": "vase",
+   "step": null,
+   "option": null,
+   "product": "vase-cj-black-matte-stoneware-jar-30-style4",
+   "sku": null,
+   "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/layers/M0-J/vase/vase-cj-black-matte-stoneware-jar-30-style4--fix17.png",
+   "shadow": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/shadows/M0-J/vase/vase-cj-black-matte-stoneware-jar-30-style4--fix17.png",
+   "light": null,
+   "z": 16,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/vase/vase-cj-black-matte-stoneware-jar-30-style4-fix1.png",
+   "json_pointers": [
+    "/layers/3"
+   ],
+   "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-fix1-fb94c.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-r1-fix1-fb94c.json",
+     "json_pointers": [
+      "/layers/3",
+      "/wheels/vase/sets/vase-cj-black-matte-stoneware-jar-30-style4"
+     ]
+    }
+   ],
+   "set": "set:living-room.japandi",
+   "hold": null,
+   "verdict_from": "fb150-round17-2026-12-29",
+   "note": "אפשר להעלות כבר עכשיו: נקי גם עם הווילון שבאתר"
   }
  ],
  "site_changes_file": "docs/qa/mock65-site-changes-curtains-2026-12-29.json",
@@ -376,7 +691,7 @@
   "האגרטל השני בסלון הג'אפנדי (589009) מוסתר באתר, ולכן לא נבדק.",
   "וילון Amber לסלון המודרני החם לא צויר, כמו שדווח: מחכה להחלטה."
  ],
- "note": "not merged; no layer, manifest or site file was changed",
+ "note": "not merged; no layer, manifest or site file was changed. rows and counts are the first pass; second_pass has the recheck, and frames, site_changes, site_wiring and counts_after_second_pass hold the state after it",
  "method": "x1 and x2 in the finished room beside the SKU photo, the default curtain and the room without a curtain; composed as the site does (a slot glow goes only with the default); every option of the neighbours in the site wheel manifests that touches the curtain; hem height through the camera and the house plan; far RND2 measured here",
  "rows": [
   {
@@ -985,6 +1300,736 @@
    "hold": null,
    "render_manifest": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/manifest-wheels-fb154-M0-MED.json",
    "site_config": "site/tools/tour/living-room.mediterranean.json"
+  }
+ ],
+ "second_pass": {
+  "date": "2026-12-30",
+  "key": "FOR-QA-FB150-R17-FIX",
+  "curtain_counts": {
+   "pass": 5,
+   "pass-with-note": 3
+  },
+  "neighbour_counts": {
+   "pass": 8
+  },
+  "method": "same crops and rules as the first pass, composed as the site does; every changed neighbour also with the curtain that is on the site now; every manifest path opened from the folder of the room file",
+  "default_picture_nordic": {
+   "px_over_8": 9588,
+   "px_over_25": 1715,
+   "box": [
+    463,
+    441,
+    552,
+    814
+   ],
+   "verdict": "pass",
+   "reason": "כל ההבדל מאחורי העציץ; אותו דבר או נקי יותר"
+  },
+  "rows": [
+   {
+    "room": "warm-modern-kitchen",
+    "frame": "D1",
+    "site_frame": "dining.warm-modern",
+    "slot": "curtains",
+    "role": "option",
+    "option": {
+     "color": "brown",
+     "size": "200x260",
+     "style": "hook"
+    },
+    "sku": "CJYD218713910JQ",
+    "card_id": "curtains-cj-japanese-linen-half-shade-200x260-brown",
+    "layer": "assets/renders/dining/warm-modern/stage1-2026-11-20/fb154/layers/D1/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown--fix17.png",
+    "shadow": "assets/renders/dining/warm-modern/stage1-2026-11-20/fb154/shadows/D1/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown--fix17.png",
+    "light": null,
+    "scope": "recheck",
+    "step": "r17-curtains",
+    "step_before": "o4-curtains",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass",
+    "reason": "הבד נעצר בקו השולחן, משענת הכיסא והמושב; שפת העץ שלמה, בלי שאריות. האורך 0.25 מ'",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/dining/warm-modern/stage1-2026-11-20/fb154/layers/D1/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "lab_median": [
+     31.0,
+     7.7,
+     14.6
+    ],
+    "hem_m": {
+     "measured": 0.25,
+     "expected": 0.22,
+     "hidden": false
+    },
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": "הכרטיס ב-data/products עוד בסטטוס candidate: צריך מחיר מאושר",
+    "render_manifest": "assets/renders/dining/warm-modern/stage1-2026-11-20/manifest-wheels-fb154-D1.json",
+    "site_config": "site/tools/tour/dining.warm-modern.json"
+   },
+   {
+    "room": "warm-modern-girl",
+    "frame": "K-girl",
+    "site_frame": "girl.warm-modern",
+    "slot": "roman-blind",
+    "role": "option",
+    "option": {
+     "color": "milk-tea",
+     "size": "132x213",
+     "set": "pair"
+    },
+    "sku": "CJYD375151547UF",
+    "card_id": "curtains-cj-short-linen-sheer-pair-132x213-milk-tea",
+    "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb154/layers/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea--fix17.png",
+    "shadow": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb154/shadows/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea--fix17.png",
+    "light": null,
+    "scope": "recheck",
+    "step": "r17-roman-blind",
+    "step_before": "o4-roman-blind",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass",
+    "reason": "הקפל השרוף נעלם והמארג נראה בכל הקפלים; הגוון תה בחלב, שוליים ב-0.69–0.71, בלי חבל",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb154/layers/K-girl/roman-blind/curtains-cj-short-linen-sheer-pair-132x213-milk-tea.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "lab_median": [
+     63.8,
+     4.8,
+     12.9
+    ],
+    "hem_m": {
+     "measured": 0.7,
+     "expected": 0.69,
+     "hidden": false
+    },
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": "הכרטיס עוד ב-data/leads (candidate): להעביר ל-data/products עם מחיר מאושר",
+    "render_manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-fb154-K-girl.json",
+    "site_config": "site/tools/tour/girl.warm-modern.json"
+   },
+   {
+    "room": "warm-modern-work",
+    "frame": "W0",
+    "site_frame": "work.warm-modern",
+    "slot": "curtains",
+    "role": "option",
+    "option": {
+     "color": "amber",
+     "size": "132x274"
+    },
+    "sku": "CJYD370939225YB",
+    "card_id": "curtains-cj-wabi-linen-sheer-132x274-amber",
+    "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/fb154/layers/W0/curtains/curtains-cj-wabi-linen-sheer-132x274-amber--fix17.png",
+    "shadow": "assets/renders/work/warm-modern/stage1-2026-11-20/fb154/shadows/W0/curtains/curtains-cj-wabi-linen-sheer-132x274-amber--fix17.png",
+    "light": null,
+    "scope": "recheck",
+    "step": "r17-curtains",
+    "step_before": "o4-curtains",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass-with-note",
+    "reason": "הפס המנותק נעלם; נקי עם שתי המנורות המחליפות ושני העציצים. הקפל הימני מסתיים מעט גבוה מהשאר, כמו בברירת המחדל",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/work/warm-modern/stage1-2026-11-20/fb154/layers/W0/curtains/curtains-cj-wabi-linen-sheer-132x274-amber.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "lab_median": [
+     53.6,
+     9.3,
+     21.7
+    ],
+    "hem_m": {
+     "measured": 0.1,
+     "expected": 0.08,
+     "hidden": false
+    },
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": "הכרטיס ב-data/products עוד בסטטוס candidate: צריך מחיר מאושר",
+    "render_manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-fb154-W0.json",
+    "site_config": "site/tools/tour/work.warm-modern.json"
+   },
+   {
+    "room": "warm-modern-master",
+    "frame": "MB0",
+    "site_frame": "master.warm-modern",
+    "slot": "curtains",
+    "role": "option",
+    "option": {
+     "color": "brown",
+     "size": "200x260",
+     "style": "hook"
+    },
+    "sku": "CJYD218713910JQ",
+    "card_id": "curtains-cj-japanese-linen-half-shade-200x260-brown",
+    "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb154/layers/MB0/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown--fix17.png",
+    "shadow": "assets/renders/master/warm-modern/stage1-2026-11-17/fb154/shadows/MB0/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown--fix17.png",
+    "light": null,
+    "scope": "recheck",
+    "step": "r17-curtains-walnut",
+    "step_before": "o5-curtains",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass-with-note",
+    "reason": "חום אגוז עם מארג בכל הקפלים, האדן לא נראה דרך הבד, שוליים ב-0.22 מ'. נקודות בהירות זעירות לאורך שפת השמיכה, מהשכבה של השמיכה עצמה, ב-×2",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb154/layers/MB0/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "lab_median": [
+     32.2,
+     8.0,
+     14.0
+    ],
+    "hem_m": {
+     "measured": 0.22,
+     "expected": 0.22,
+     "hidden": false
+    },
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": "הכרטיס ב-data/products עוד בסטטוס candidate: צריך מחיר מאושר",
+    "render_manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-wheels-fb154-walnut-MB0.json",
+    "site_config": "site/tools/tour/master.warm-modern.json"
+   },
+   {
+    "room": "warm-modern-master",
+    "frame": "MB1",
+    "site_frame": "master-mb1.warm-modern",
+    "slot": "curtains",
+    "role": "option",
+    "option": {
+     "color": "brown",
+     "size": "200x260",
+     "style": "hook"
+    },
+    "sku": "CJYD218713910JQ",
+    "card_id": "curtains-cj-japanese-linen-half-shade-200x260-brown",
+    "layer": "assets/renders/master/warm-modern/mb1-2026-11-19/fb154/layers/MB1/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown--fix17.png",
+    "shadow": "assets/renders/master/warm-modern/mb1-2026-11-19/fb154/shadows/MB1/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown--fix17.png",
+    "light": null,
+    "scope": "recheck",
+    "step": "r17-curtains-walnut",
+    "step_before": "o5-curtains",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass",
+    "reason": "בד אטום ואחיד, האדן לא נראה דרכו; שוליים ב-0.22 מ', מאחורי הספסל. הגוון זהה ל-MB0",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/master/warm-modern/mb1-2026-11-19/fb154/layers/MB1/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "lab_median": [
+     31.6,
+     8.0,
+     14.4
+    ],
+    "hem_m": {
+     "measured": 0.22,
+     "expected": 0.22,
+     "hidden": false
+    },
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": "הכרטיס ב-data/products עוד בסטטוס candidate: צריך מחיר מאושר",
+    "render_manifest": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-fb154-walnut-MB1.json",
+    "site_config": "site/tools/tour/master-mb1.warm-modern.json"
+   },
+   {
+    "room": "nordic-living",
+    "frame": "M0-N",
+    "site_frame": "living-room.nordic",
+    "slot": "curtains",
+    "role": "option",
+    "option": {
+     "color": "light-gray",
+     "size": "200x260",
+     "style": "hook"
+    },
+    "sku": "CJYD218713937KP",
+    "card_id": "curtains-cj-japanese-linen-light-gray-150x260",
+    "layer": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/layers/M0-N/curtains/curtains-cj-japanese-linen-light-gray-150x260--fix17.png",
+    "shadow": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/shadows/M0-N/curtains/curtains-cj-japanese-linen-light-gray-150x260--fix17.png",
+    "light": null,
+    "scope": "recheck",
+    "step": "r17-curtains",
+    "step_before": "o4-curtains",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass",
+    "reason": "הבד שלם מאחורי העציץ, הקפלים ישרים, אין שאריות חומות; אפור בהיר ניטרלי. המכפלת מאחורי הספסל",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/layers/M0-N/curtains/curtains-cj-japanese-linen-light-gray-150x260.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "lab_median": [
+     53.3,
+     1.2,
+     7.6
+    ],
+    "hem_m": {
+     "measured": null,
+     "expected": 0.22,
+     "hidden": true
+    },
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": "הכרטיס עוד ב-data/leads (candidate): להעביר ל-data/products עם מחיר מאושר",
+    "render_manifest": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/manifest-wheels-fb154-M0-N.json",
+    "site_config": "site/tools/tour/living-room.nordic.json"
+   },
+   {
+    "room": "japandi-living",
+    "frame": "M0-J",
+    "site_frame": "living-room.japandi",
+    "slot": "curtains",
+    "role": "option",
+    "option": {
+     "color": "light-gray",
+     "size": "200x260",
+     "style": "hook"
+    },
+    "sku": "CJYD218713937KP",
+    "card_id": "curtains-cj-japanese-linen-light-gray-150x260",
+    "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/layers/M0-J/curtains/curtains-cj-japanese-linen-light-gray-150x260--fix17.png",
+    "shadow": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/shadows/M0-J/curtains/curtains-cj-japanese-linen-light-gray-150x260--fix17.png",
+    "light": null,
+    "scope": "recheck",
+    "step": "r17-curtains",
+    "step_before": "o4-curtains",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass",
+    "reason": "הקפל הקדמי חזר, הענפים שלמים, הפס על מסגרת החלון נעלם; אפור בהיר ניטרלי. נח בקפלים על המדף, כמו ברירת המחדל",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/layers/M0-J/curtains/curtains-cj-japanese-linen-light-gray-150x260.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "lab_median": [
+     22.7,
+     0.8,
+     3.9
+    ],
+    "hem_m": {
+     "measured": null,
+     "expected": 0.22,
+     "hidden": true
+    },
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": "הכרטיס עוד ב-data/leads (candidate): להעביר ל-data/products עם מחיר מאושר",
+    "render_manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-fb154-M0-J.json",
+    "site_config": "site/tools/tour/living-room.japandi.json"
+   },
+   {
+    "room": "mediterranean-living",
+    "frame": "M0-MED",
+    "site_frame": "living-room.mediterranean",
+    "slot": "curtains",
+    "role": "option",
+    "option": {
+     "color": "jute-lace-wear-rod-type",
+     "size": "150x300"
+    },
+    "sku": "CJYD241248724XC",
+    "card_id": "curtains-cj-jute-braid-edge-150x300",
+    "layer": "assets/renders/living-room/mediterranean/m0med-2026-12-05/fb154/layers/M0-MED/curtains/curtains-cj-jute-braid-edge-150x300--fix17.png",
+    "shadow": "assets/renders/living-room/mediterranean/m0med-2026-12-05/fb154/shadows/M0-MED/curtains/curtains-cj-jute-braid-edge-150x300--fix17.png",
+    "light": null,
+    "scope": "recheck",
+    "step": "r17-curtains",
+    "step_before": "o4-curtains",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass-with-note",
+    "reason": "הבד יוצא מתחתית הפריים, ולפי המצלמה מגיע לרצפה; הסרט הקלוע מעט פנימה מהקצה, כמו במוצר. דוגמת הסרט מפושטת לעומת הפרח שבמוצר, ב-×2",
+    "fix": null,
+    "previous_verdict": "fail",
+    "previous_layer": "assets/renders/living-room/mediterranean/m0med-2026-12-05/fb154/layers/M0-MED/curtains/curtains-cj-jute-braid-edge-150x300.png",
+    "edge_gate_ok": true,
+    "rnd2_far_px": 0,
+    "lab_median": [
+     68.0,
+     1.9,
+     14.2
+    ],
+    "hem_m": {
+     "measured": null,
+     "expected": 0.0,
+     "hidden": true
+    },
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": "הכרטיס עוד ב-data/leads (candidate): להעביר ל-data/products עם מחיר מאושר",
+    "render_manifest": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/manifest-wheels-fb154-M0-MED.json",
+    "site_config": "site/tools/tour/living-room.mediterranean.json"
+   },
+   {
+    "room": "warm-modern-boy",
+    "frame": "K-boy",
+    "site_frame": "boy.warm-modern",
+    "slot": "pillowcase",
+    "role": "default",
+    "card_id": "pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp",
+    "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb154/layers/K-boy/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp--fix17.png",
+    "shadow": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb154/shadows/K-boy/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp--fix17.png",
+    "light": null,
+    "replaces": "assets/renders/boy/warm-modern/stage1-2026-11-24/layers/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp-fb94c.png",
+    "replaces_shadow": "assets/renders/boy/warm-modern/stage1-2026-11-24/shadows/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp-fb94c.png",
+    "replace_in": [
+     "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-fb16-fb94c.json",
+     "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-wheels-r2-fb94c.json"
+    ],
+    "scope": "neighbour-cleaned",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass",
+    "reason": "חתיכות הקיר הירוקות נעלמו, גם עם הווילון הרומאי",
+    "fix": null,
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": null,
+    "set": "set:boy.warm-modern"
+   },
+   {
+    "room": "warm-modern-boy",
+    "frame": "K-boy",
+    "site_frame": "boy.warm-modern",
+    "slot": "pillowcase",
+    "role": "option",
+    "card_id": "pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki",
+    "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb154/layers/K-boy/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki--fix17.png",
+    "shadow": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb154/shadows/K-boy/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki--fix17.png",
+    "light": null,
+    "replaces": "assets/renders/boy/warm-modern/stage1-2026-11-24/layers/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki-fb94c.png",
+    "replaces_shadow": "assets/renders/boy/warm-modern/stage1-2026-11-24/shadows/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki-fb94c.png",
+    "replace_in": [
+     "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-fb16-fb94c.json",
+     "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-wheels-r2-fb94c.json"
+    ],
+    "scope": "neighbour-cleaned",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass",
+    "reason": "חתיכות הקיר הירוקות נעלמו, גם עם הווילון הרומאי",
+    "fix": null,
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": null,
+    "set": "set:boy.warm-modern"
+   },
+   {
+    "room": "warm-modern-work",
+    "frame": "W0",
+    "site_frame": "work.warm-modern",
+    "slot": "wall-sconce",
+    "role": "option",
+    "card_id": "wall-sconce-cj-black-swan-arm-pleated-linen",
+    "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/fb154/layers/W0/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen--fix17.png",
+    "shadow": "assets/renders/work/warm-modern/stage1-2026-11-20/fb154/shadows/W0/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen--fix17.png",
+    "light": null,
+    "replaces": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen-v2.png",
+    "replaces_shadow": "assets/renders/work/warm-modern/stage1-2026-11-20/shadows/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen-v2.png",
+    "replace_in": [
+     "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-r2-pool-fb94.json"
+    ],
+    "scope": "neighbour-cleaned",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass",
+    "reason": "רק המנורה והאור שלה על הקיר; נקי עם Amber ועם וילון ברירת המחדל",
+    "fix": null,
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": null,
+    "set": "set:work.warm-modern"
+   },
+   {
+    "room": "warm-modern-work",
+    "frame": "W0",
+    "site_frame": "work.warm-modern",
+    "slot": "wall-sconce",
+    "role": "option",
+    "card_id": "wall-sconce-cj-rubberwood-pleated",
+    "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/fb154/layers/W0/wall-sconce/wall-sconce-cj-rubberwood-pleated--fix17.png",
+    "shadow": "assets/renders/work/warm-modern/stage1-2026-11-20/fb154/shadows/W0/wall-sconce/wall-sconce-cj-rubberwood-pleated--fix17.png",
+    "light": null,
+    "replaces": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/wall-sconce/wall-sconce-cj-rubberwood-pleated.png",
+    "replaces_shadow": "assets/renders/work/warm-modern/stage1-2026-11-20/shadows/wall-sconce/wall-sconce-cj-rubberwood-pleated.png",
+    "replace_in": [
+     "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-r2-pool-fb94.json"
+    ],
+    "scope": "neighbour-cleaned",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass",
+    "reason": "רק המנורה והאור שלה על הקיר; נקי עם Amber ועם וילון ברירת המחדל",
+    "fix": null,
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": null,
+    "set": "set:work.warm-modern"
+   },
+   {
+    "room": "nordic-living",
+    "frame": "M0-N",
+    "site_frame": "living-room.nordic",
+    "slot": "curtains",
+    "role": "default",
+    "card_id": "curtains-cj-japanese-linen-half-shade",
+    "layer": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/layers/M0-N/curtains/curtains-cj-japanese-linen-half-shade-whole--fix17.png",
+    "shadow": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/shadows/M0-N/curtains/curtains-cj-japanese-linen-half-shade-whole--fix17.png",
+    "light": null,
+    "replaces": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/layers/curtains/curtains-cj-japanese-linen-half-shade.png",
+    "replaces_shadow": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/shadows/curtains/curtains-cj-japanese-linen-half-shade.png",
+    "replace_in": [
+     "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/manifest-tour.json"
+    ],
+    "scope": "neighbour-cleaned",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass",
+    "reason": "וילון ברירת המחדל שלם מאחורי העציץ",
+    "fix": null,
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": null,
+    "set": "set:living-room.nordic"
+   },
+   {
+    "room": "nordic-living",
+    "frame": "M0-N",
+    "site_frame": "living-room.nordic",
+    "slot": "planter",
+    "role": "default",
+    "card_id": "planter-cj-seagrass-belly",
+    "layer": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/layers/M0-N/planter/planter-cj-seagrass-belly--fix17.png",
+    "shadow": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb154/shadows/M0-N/planter/planter-cj-seagrass-belly--fix17.png",
+    "light": null,
+    "replaces": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/layers/planter/planter-cj-seagrass-belly.png",
+    "replaces_shadow": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/shadows/planter/planter-cj-seagrass-belly.png",
+    "replace_in": [
+     "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/manifest-tour.json"
+    ],
+    "scope": "neighbour-cleaned",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass",
+    "reason": "עלים וענפים בלבד. תמונת ברירת המחדל שונה ב-9,588 פיקסלים, כולם מאחורי העציץ: צללים קרועים ושאריות נעלמו, והתמונה נראית אותו דבר או נקייה יותר ב-×1 וב-×2",
+    "fix": null,
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": null,
+    "set": "set:living-room.nordic"
+   },
+   {
+    "room": "japandi-living",
+    "frame": "M0-J",
+    "site_frame": "living-room.japandi",
+    "slot": "curtains",
+    "role": "default",
+    "card_id": "curtains-aliexpress-linen-blend-s-fold-180502",
+    "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/layers/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502-whole--fix17.png",
+    "shadow": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/shadows/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502-whole--fix17.png",
+    "light": null,
+    "replaces": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+    "replaces_shadow": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+    "replace_in": [
+     "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-fix1-fb94c.json",
+     "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-r1-fix1-fb94c.json"
+    ],
+    "scope": "neighbour-cleaned",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass",
+    "reason": "וילון ברירת המחדל שלם מאחורי הענפים",
+    "fix": null,
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": null,
+    "set": "set:living-room.japandi"
+   },
+   {
+    "room": "japandi-living",
+    "frame": "M0-J",
+    "site_frame": "living-room.japandi",
+    "slot": "vase",
+    "role": "default",
+    "card_id": "vase-cj-black-matte-stoneware-jar-30-style4",
+    "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/layers/M0-J/vase/vase-cj-black-matte-stoneware-jar-30-style4--fix17.png",
+    "shadow": "assets/renders/living-room/japandi/m0j-2026-12-03/fb154/shadows/M0-J/vase/vase-cj-black-matte-stoneware-jar-30-style4--fix17.png",
+    "light": null,
+    "replaces": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/vase/vase-cj-black-matte-stoneware-jar-30-style4-fix1.png",
+    "replaces_shadow": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+    "replace_in": [
+     "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-fix1-fb94c.json",
+     "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-r1-fix1-fb94c.json"
+    ],
+    "scope": "neighbour-cleaned",
+    "key": "FOR-QA-FB150-R17-FIX",
+    "verdict": "pass",
+    "reason": "הענפים שלמים והפס על מסגרת החלון נעלם; תמונת ברירת המחדל נראית אותו דבר",
+    "fix": null,
+    "round": "17-pass2",
+    "on_site_allowed": true,
+    "hold": null,
+    "set": "set:living-room.japandi"
+   }
+  ]
+ },
+ "counts_after_second_pass": {
+  "curtains": {
+   "pass": 6,
+   "pass-with-note": 9
+  },
+  "curtains_allowed": 15,
+  "of": 15,
+  "neighbours_allowed": 8,
+  "on_hold": 15
+ },
+ "site_wiring_first_pass": [
+  {
+   "n": 1,
+   "what": "הנתיבים בשבעה מניפסטים לא ייפתחו באתר",
+   "detail": "make-tour-room.ts פותח כל קובץ מתיקיית layers של קובץ החדר. ב-W0, MB0, MB1, B1, B2, M0-J, M0-MED האפשרות כתובה ‎../fb154/… (יחסית ל-layers/), וברירת המחדל יחסית לתיקיית החדר. לתקן ל-fb154/… לפני החיבור. ב-D1, K-boy, K-girl, M0-N הנתיבים נפתחים",
+   "files": [
+    "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-fb154-W0.json",
+    "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-wheels-fb154-MB0.json",
+    "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-fb154-MB1.json",
+    "assets/renders/bath/warm-modern/b1-2026-11-19/layers/manifest-wheels-fb154-B1.json",
+    "assets/renders/bath/warm-modern/stage1-2026-11-17/layers/manifest-wheels-fb154-B2.json",
+    "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-fb154-M0-J.json",
+    "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/manifest-wheels-fb154-M0-MED.json"
+   ],
+   "owner": "render-agent"
+  },
+  {
+   "n": 2,
+   "what": "להוסיף את המניפסט לרשימת wheel_manifests של קובץ החדר, בסוף",
+   "detail": "עכשיו רלוונטי רק ל-bath-b1, bath, master, master-mb1, ואחרי ניקוי הציפיות גם boy. בשאר החדרים אין אפשרות שעברה: לא מוסיפים. dining, work, girl ו-boy משתמשים היום ב-wheel_manifest יחיד או בשניהם; הרשימה נטענת אחריו",
+   "owner": "frontend-dev"
+  },
+  {
+   "n": 3,
+   "what": "הזוהר של הווילון הרומאי בחדרי הילדים",
+   "detail": "fb16.glows כולל זוהר עם slot roman-blind, והאתר מחבר אותו לברירת המחדל של העמדה. כשהזוג הקצר יהפוך לברירת מחדל הזוהר יעבור אליו, ויופיע על הבד קו אלכסוני בצורת הווילון הרומאי, נראה ב-×1. לקשור את הזוהר למוצר ולא לברירת המחדל. גם לכלי הרינדור: grade() ב-fb150_w21_curtold.py מוסיף אותו תמיד",
+   "owner": "frontend-dev + render-agent"
+  },
+  {
+   "n": 4,
+   "what": "האגוז בהורים נמצא באותו מניפסט ונכשל",
+   "detail": "לפני החיבור להוסיף ל-studio-exclude.json: master/curtains/curtains-cj-japanese-linen-half-shade-200x260-brown, או להמתין לתיקון",
+   "owner": "frontend-dev"
+  },
+  {
+   "n": 5,
+   "what": "neighbours לא נקרא על ידי האתר",
+   "detail": "אין ב-make-tour-room.ts טיפול במפתח neighbours, וברירת המחדל במניפסט חייבת להיות אותו קובץ כמו בחדר. אחרי תיקון, צריך להחליף את השכבות במניפסט החדר עצמו. עכשיו לא מחליפים: ארבע השכבות נכשלו",
+   "owner": "frontend-dev"
+  },
+  {
+   "n": 6,
+   "what": "הכרטיסים",
+   "detail": "כל הכרטיסים candidate. וילונות המקלחת, הזוגות, האפור והקלוע עוד ב-data/leads, והאתר קורא מ-data/products",
+   "owner": "sourcing-agent"
+  },
+  {
+   "n": 7,
+   "what": "שמות ואורכים",
+   "detail": "בחדר הילד שם העמדה הוא וילון רומאי, והזוג אינו כזה: לשנות לווילון. להציג \"מוצג באורך X ס\"מ\" (FB154). מזהה הכרטיס של האפור כתוב 150x260, והמק\"ט המצויר הוא 200×260",
+   "owner": "frontend-dev"
+  }
+ ],
+ "manifests_to_wire": [
+  {
+   "site_config": "site/tools/tour/dining.warm-modern.json",
+   "add_to_wheel_manifests": "manifest-wheels-fb154-D1.json",
+   "options": [
+    "curtains-cj-japanese-linen-half-shade-200x260-brown"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/work.warm-modern.json",
+   "add_to_wheel_manifests": "layers/manifest-wheels-fb154-W0.json",
+   "options": [
+    "curtains-cj-wabi-linen-sheer-132x274-amber"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/master.warm-modern.json",
+   "add_to_wheel_manifests": "layers/manifest-wheels-fb154-MB0.json",
+   "options": [
+    "curtains-cj-wabi-linen-sheer-132x274-linen"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/master.warm-modern.json",
+   "add_to_wheel_manifests": "layers/manifest-wheels-fb154-walnut-MB0.json",
+   "options": [
+    "curtains-cj-japanese-linen-half-shade-200x260-brown"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/master-mb1.warm-modern.json",
+   "add_to_wheel_manifests": "layers/manifest-wheels-fb154-MB1.json",
+   "options": [
+    "curtains-cj-wabi-linen-sheer-132x274-linen"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/master-mb1.warm-modern.json",
+   "add_to_wheel_manifests": "layers/manifest-wheels-fb154-walnut-MB1.json",
+   "options": [
+    "curtains-cj-japanese-linen-half-shade-200x260-brown"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/bath-b1.warm-modern.json",
+   "add_to_wheel_manifests": "layers/manifest-wheels-fb154-B1.json",
+   "options": [
+    "shower-curtain-cj-linen-look-charcoal-200x240",
+    "shower-curtain-cj-waffle-120-dark-brown-180x200"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/bath.warm-modern.json",
+   "add_to_wheel_manifests": "layers/manifest-wheels-fb154-B2.json",
+   "options": [
+    "shower-curtain-cj-linen-look-charcoal-200x240",
+    "shower-curtain-cj-waffle-120-dark-brown-180x200"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/boy.warm-modern.json",
+   "add_to_wheel_manifests": "manifest-wheels-fb154-K-boy.json",
+   "options": [
+    "curtains-cj-short-linen-sheer-pair-132x213-coffee"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/girl.warm-modern.json",
+   "add_to_wheel_manifests": "manifest-wheels-fb154-K-girl.json",
+   "options": [
+    "curtains-cj-short-linen-sheer-pair-132x213-milk-tea"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/living-room.nordic.json",
+   "add_to_wheel_manifests": "manifest-wheels-fb154-M0-N.json",
+   "options": [
+    "curtains-cj-japanese-linen-light-gray-150x260"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/living-room.japandi.json",
+   "add_to_wheel_manifests": "layers/manifest-wheels-fb154-M0-J.json",
+   "options": [
+    "curtains-cj-japanese-linen-light-gray-150x260"
+   ]
+  },
+  {
+   "site_config": "site/tools/tour/living-room.mediterranean.json",
+   "add_to_wheel_manifests": "layers/manifest-wheels-fb154-M0-MED.json",
+   "options": [
+    "curtains-cj-jute-braid-edge-150x300"
+   ]
   }
  ]
 }
