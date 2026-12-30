@@ -4,12 +4,12 @@
  "final": false,
  "after": "MOCK66 as frozen at 4f55b8632 (mock66-site-changes-2026-12-30, mock66-site-changes-fb158-final-2026-12-30, status/mock66-colours-2026-12-30)",
  "counts": {
-  "entries": 46,
-  "apply_now": 35,
-  "on_hold": 11,
+  "entries": 62,
+  "apply_now": 44,
+  "on_hold": 18,
   "by_action": {
    "replace": 12,
-   "add": 34
+   "add": 50
   }
  },
  "fields": "default: is this layer the default of its slot after the release. z: order in the render manifest (the site renumbers). option null = the card variant is named by step and sku. old_layer and json_pointers were read from the site manifests on disk. apply after MOCK65: old_layer and json_pointers were read from the MOCK65 working copy, not from the repo. set_sale: the picture stays, sale = soon. replace_product: another product takes the same place (product, sku, layer and shadow change together). set_default: the option at the pointer becomes the default . set_variant: same picture, another colour of the card is sold. remove_option: the option leaves the wheel. old_layer = the file in the MOCK65 working copy; old_layer_after_mock66 = the file that stands there if the MOCK66 or round 19 list was applied first. neighbours_to_wire false = do not wire the neighbours that the render manifest lists for the option. json_pointers were read from the MOCK66 working copy with its lists applied. drawn_as = the name in the render manifest where it differs from the card. card_note = where the SKU is",
@@ -1097,6 +1097,343 @@
    "note": "דיסק מחורץ 12 ס\"מ, אדום מעט יותר מהמק\"ט; נקי בברירת המחדל ועם במבוק וראנר הקרמל. הווילונות נוקו (fix21): נקי עם כולם",
    "card": "data/products/candle-holders/candle-holders-cj-terracotta-spiral-disc-12.json",
    "card_note": "הכרטיס כבר ב-data/products של עותק העבודה של MOCK66"
+  },
+  {
+   "frame": "work.boho",
+   "slot": "shelf-object",
+   "step": "o2-shelf-object",
+   "option": null,
+   "product": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23",
+   "sku": "12000057617920298",
+   "layer": "assets/renders/fb148-2026-12-25/boho-work/layers/W0/shelf-object/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--fix22.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-work/shadows/W0/shelf-object/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23--fix22.png",
+   "light": null,
+   "z": 70,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/work.boho.manifest.json",
+   "set": "set:work.boho.shelf-object",
+   "hold": null,
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "הבסיס כולו על המדף, והפרספקטיבה תקינה. ב-×2 שפת החימר החומה של המק\"ט כמעט לא נראית"
+  },
+  {
+   "frame": "master.modern-country",
+   "slot": "shelf-vase-left",
+   "step": "o2-shelf-vase-left",
+   "option": null,
+   "product": "vase-cj-relief-milk-jug-large",
+   "sku": "CJJT276753701AZ",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/shelf-vase-left/vase-cj-relief-milk-jug-large--fix22.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/shelf-vase-left/vase-cj-relief-milk-jug-large--fix22.png",
+   "light": null,
+   "z": 74,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/master.modern-country.manifest.json",
+   "set": "set:master.modern-country.shelf-vase-left",
+   "hold": null,
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "רגל גבוהה, מותן צר וידית מעוטרת כמו במק\"ט; יושב על המדף. התבליט פשוט מעט מהצילום",
+   "new_slot": true
+  },
+  {
+   "frame": "master-mb1.modern-country",
+   "slot": "shelf-vase-left",
+   "step": "o2-shelf-vase-left",
+   "option": null,
+   "product": "vase-cj-relief-milk-jug-large",
+   "sku": "CJJT276753701AZ",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/shelf-vase-left/vase-cj-relief-milk-jug-large--fix22.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/shelf-vase-left/vase-cj-relief-milk-jug-large--fix22.png",
+   "light": null,
+   "z": 84,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/master-mb1.modern-country.manifest.json",
+   "set": "set:master-mb1.modern-country.shelf-vase-left",
+   "hold": null,
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "כמו MB0; הפרספקטיבה והמגע תקינים",
+   "new_slot": true
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "bedding",
+   "step": "fb158-C13",
+   "option": {
+    "color": "dark gray",
+    "size": "220x240"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896263KP",
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/layers/MB0/bedding/bedding-cj-cotton-duvet-cover-dark-gray-220x240--v2.png",
+   "shadow": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/shadows/MB0/bedding/bedding-cj-cotton-duvet-cover-dark-gray-220x240--v2.png",
+   "light": null,
+   "z": 52,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-fb16-fb94c.json",
+   "set": "set:master.warm-modern.bedding",
+   "hold": null,
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "החתיכות על השידה והכתם על הכרית ירדו; נקי גם עם כרית 60",
+   "drawn_as": "bedding-cj-cotton-duvet-cover-dark-gray-220x240",
+   "card_note": "המק\"ט הוא וריאנט בכרטיס הציפות הקיים; לא נחוץ כרטיס חדש"
+  },
+  {
+   "frame": "master.modern-country",
+   "slot": "bedding",
+   "step": "fb158-C21",
+   "option": {
+    "color": "bean green",
+    "size": "220x240"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896218RI",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/fb158/layers/MB0/bedding/bedding-cj-cotton-duvet-cover-bean-green-220x240--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/fb158/shadows/MB0/bedding/bedding-cj-cotton-duvet-cover-bean-green-220x240.png",
+   "light": null,
+   "z": 10,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/master.modern-country.manifest.json",
+   "set": "set:master.modern-country.bedding",
+   "hold": null,
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "קו המנטה ירד כמעט כולו; נשאר קו של כפיקסל, רק ב-×2. נקי עם כל השכנים",
+   "drawn_as": "bedding-cj-cotton-duvet-cover-bean-green-220x240",
+   "card_note": "המק\"ט הוא וריאנט בכרטיס הציפות הקיים; לא נחוץ כרטיס חדש"
+  },
+  {
+   "frame": "boy.modern-country",
+   "slot": "bedding",
+   "step": "fb158-C26",
+   "option": {
+    "color": "bean green",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896216PK",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/fb158/layers/K-boy/bedding/bedding-cj-cotton-duvet-cover-bean-green-150x200--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-boy/fb158/shadows/K-boy/bedding/bedding-cj-cotton-duvet-cover-bean-green-150x200--v2.png",
+   "light": null,
+   "z": 80,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/boy.modern-country.manifest.json",
+   "set": "set:boy.modern-country.bedding",
+   "hold": null,
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "הקורה נקייה; נקי עם כל הציפיות, הכיסויים והסלים",
+   "drawn_as": "bedding-cj-cotton-duvet-cover-bean-green-150x200",
+   "card_note": "המק\"ט הוא וריאנט בכרטיס הציפות הקיים; לא נחוץ כרטיס חדש"
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "cushions",
+   "step": "fb158-61",
+   "option": null,
+   "product": "cushions-cj-wabi-melange-lumbar-30x50",
+   "sku": "CJZT281515407GT",
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/layers/MB0/cushions/cushions-cj-wabi-melange-lumbar-30x50.png",
+   "shadow": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/shadows/MB0/cushions/cushions-cj-wabi-melange-lumbar-30x50--v2.png",
+   "light": null,
+   "z": 55,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-fb16-fb94c.json",
+   "set": "set:master.warm-modern.cushions",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/cushions-cj-wabi-melange-lumbar-30x50.json אל data/products",
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "הכתם על הכרית ירד. ב-×2 מדרגה קטנה בתחתית, ליד המצעים"
+  },
+  {
+   "frame": "bath.nordic",
+   "slot": "bath-towels",
+   "step": "fb158-90",
+   "option": null,
+   "product": "bath-towels-cj-white-black-stripe-70x140",
+   "sku": "CJJJJFMJ00034-White-140x70-CM",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-bath/fb158/layers/B2/bath-towels/bath-towels-cj-white-black-stripe-70x140--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-bath/fb158/shadows/B2/bath-towels/bath-towels-cj-white-black-stripe-70x140.png",
+   "light": null,
+   "z": 20,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/bath.nordic.manifest.json",
+   "set": "set:bath.nordic.bath-towels",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bath-towels-cj-white-black-stripe-70x140.json אל data/products",
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "שני פסים מול ארבעה, כמו במק\"ט. ב-×2 הפס שנוסף במגבת העליונה מעט מקוטע"
+  },
+  {
+   "frame": "bath-b1.nordic",
+   "slot": "bath-towels",
+   "step": "fb158-91",
+   "option": null,
+   "product": "bath-towels-cj-white-black-stripe-70x140",
+   "sku": "CJJJJFMJ00034-White-140x70-CM",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-bath/fb158/layers/B1/bath-towels/bath-towels-cj-white-black-stripe-70x140--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-bath/fb158/shadows/B1/bath-towels/bath-towels-cj-white-black-stripe-70x140.png",
+   "light": null,
+   "z": 130,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/bath-b1.nordic.manifest.json",
+   "set": "set:bath-b1.nordic.bath-towels",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bath-towels-cj-white-black-stripe-70x140.json אל data/products",
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "שני פסים מול ארבעה בשתי המגבות"
+  },
+  {
+   "frame": "bath.modern-country",
+   "slot": "bath-towels",
+   "step": "fb158-115",
+   "option": null,
+   "product": "bath-towels-cj-white-black-stripe-70x140",
+   "sku": "CJJJJFMJ00034-White-140x70-CM",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-bath/fb158/layers/B2/bath-towels/bath-towels-cj-white-black-stripe-70x140--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-bath/fb158/shadows/B2/bath-towels/bath-towels-cj-white-black-stripe-70x140.png",
+   "light": null,
+   "z": 60,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/bath.modern-country.manifest.json",
+   "set": "set:bath.modern-country.bath-towels",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bath-towels-cj-white-black-stripe-70x140.json אל data/products",
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "שני פסים מול ארבעה"
+  },
+  {
+   "frame": "bath-b1.modern-country",
+   "slot": "bath-towels",
+   "step": "fb158-116",
+   "option": null,
+   "product": "bath-towels-cj-white-black-stripe-70x140",
+   "sku": "CJJJJFMJ00034-White-140x70-CM",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-bath/fb158/layers/B1/bath-towels/bath-towels-cj-white-black-stripe-70x140--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-bath/fb158/shadows/B1/bath-towels/bath-towels-cj-white-black-stripe-70x140.png",
+   "light": null,
+   "z": 80,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/bath-b1.modern-country.manifest.json",
+   "set": "set:bath-b1.modern-country.bath-towels",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bath-towels-cj-white-black-stripe-70x140.json אל data/products",
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "שני פסים מול ארבעה, בשני צידי המגבת"
+  },
+  {
+   "frame": "entry-h0.modern-country",
+   "slot": "wall-hooks",
+   "step": "fb158-122",
+   "option": null,
+   "product": "wall-hooks-cj-walnut-brass-hook-rail-4-40",
+   "sku": "CJYD323352703CX",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-hall/fb158/layers/H0/wall-hooks/wall-hooks-cj-walnut-brass-hook-rail-4-40--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-hall/fb158/shadows/H0/wall-hooks/wall-hooks-cj-walnut-brass-hook-rail-4-40--v2.png",
+   "light": null,
+   "z": 10,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/entry-h0.modern-country.manifest.json",
+   "set": "set:entry-h0.modern-country.wall-hooks",
+   "hold": null,
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "פליז עבה, חבק גלילי, קרש ומידה כמו במק\"ט. החריצים בכדורים לא נראים ב-×1–×2 (הכדור כ-10 פיקסלים), וגם ב-×3 חסרים רק מקרוב: הערה בלבד"
+  },
+  {
+   "frame": "entry-hdx.mediterranean",
+   "slot": "wall-hooks",
+   "step": "fb158-124",
+   "option": null,
+   "product": "wall-hooks-cj-cast-iron-black-5",
+   "sku": "CJJT129112302BY",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-hall/fb158/layers/HDx/wall-hooks/wall-hooks-cj-cast-iron-black-5--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-hall/fb158/shadows/HDx/wall-hooks/wall-hooks-cj-cast-iron-black-5--v2.png",
+   "light": null,
+   "z": 40,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/entry-hdx.mediterranean.manifest.json",
+   "set": "set:entry-hdx.mediterranean.wall-hooks",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/wall-hooks-cj-cast-iron-black-5.json אל data/products",
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "ראש מסמר מרובע וכיפוף חד כמו במק\"ט. שער הקצוות נכשל על הצל הרך: בעין תקין"
+  },
+  {
+   "frame": "entry-ht.mediterranean",
+   "slot": "wall-hooks",
+   "step": "fb158-125",
+   "option": null,
+   "product": "wall-hooks-cj-cast-iron-black-5",
+   "sku": "CJJT129112302BY",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-hall/fb158/layers/HT/wall-hooks/wall-hooks-cj-cast-iron-black-5--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-hall/fb158/shadows/HT/wall-hooks/wall-hooks-cj-cast-iron-black-5--v2.png",
+   "light": null,
+   "z": 30,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/entry-ht.mediterranean.manifest.json",
+   "set": "set:entry-ht.mediterranean.wall-hooks",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/wall-hooks-cj-cast-iron-black-5.json אל data/products",
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "כמו 124"
+  },
+  {
+   "frame": "entry-hdx.boho",
+   "slot": "wall-hooks",
+   "step": "fb158-126",
+   "option": null,
+   "product": "wall-hooks-cj-walnut-brass-hook-rail-4-40",
+   "sku": "CJYD323352703CX",
+   "layer": "assets/renders/fb148-2026-12-25/boho-hall/fb158/layers/HDx/wall-hooks/wall-hooks-cj-walnut-brass-hook-rail-4-40--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-hall/fb158/shadows/HDx/wall-hooks/wall-hooks-cj-walnut-brass-hook-rail-4-40--v2.png",
+   "light": null,
+   "z": 20,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/entry-hdx.boho.manifest.json",
+   "set": "set:entry-hdx.boho.wall-hooks",
+   "hold": null,
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "פליז עבה, חבק גלילי, קרש ומידה כמו במק\"ט. החריצים בכדורים לא נראים ב-×1–×2 (הכדור כ-10 פיקסלים), וגם ב-×3 חסרים רק מקרוב: הערה בלבד"
+  },
+  {
+   "frame": "entry-ht.boho",
+   "slot": "wall-hooks",
+   "step": "fb158-127",
+   "option": null,
+   "product": "wall-hooks-cj-walnut-brass-hook-rail-4-40",
+   "sku": "CJYD323352703CX",
+   "layer": "assets/renders/fb148-2026-12-25/boho-hall/fb158/layers/HT/wall-hooks/wall-hooks-cj-walnut-brass-hook-rail-4-40--v2.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-hall/fb158/shadows/HT/wall-hooks/wall-hooks-cj-walnut-brass-hook-rail-4-40--v2.png",
+   "light": null,
+   "z": 10,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/entry-ht.boho.manifest.json",
+   "set": "set:entry-ht.boho.wall-hooks",
+   "hold": null,
+   "verdict_from": "fb158-round22-2026-12-30, second pass",
+   "note": "פליז עבה, חבק גלילי, קרש ומידה כמו במק\"ט. החריצים בכדורים לא נראים ב-×1–×2 (הכדור כ-10 פיקסלים), וגם ב-×3 חסרים רק מקרוב: הערה בלבד"
   }
  ],
  "manifests_to_wire": [
@@ -1113,12 +1450,11 @@
    "site_config": "site/tools/tour/master.warm-modern.json",
    "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-wheels-fb158-MB0.json",
    "options": [
-    "cushions-cj-corduroy-windmill-cream-40"
-   ],
-   "leave_out": [
+    "cushions-cj-corduroy-windmill-cream-40",
     "bedding-cj-cotton-duvet-cover-dark-gray-220x240",
     "cushions-cj-wabi-melange-lumbar-30x50"
    ],
+   "leave_out": [],
    "how": "wheel_manifests"
   },
   {
@@ -1311,124 +1647,146 @@
    ],
    "leave_out": [],
    "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/master.modern-country.json",
+   "manifest": "assets/renders/fb148-2026-12-25/modern-country-master/manifest-wheels-fb158-MB0.json",
+   "options": [
+    "bedding-cj-cotton-duvet-cover-bean-green-220x240"
+   ],
+   "leave_out": [],
+   "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/boy.modern-country.json",
+   "manifest": "assets/renders/fb148-2026-12-25/modern-country-boy/manifest-wheels-fb158-K-boy.json",
+   "options": [
+    "bedding-cj-cotton-duvet-cover-bean-green-150x200"
+   ],
+   "leave_out": [],
+   "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/bath.nordic.json",
+   "manifest": "assets/renders/fb148-2026-12-25/nordic-bath/manifest-wheels-fb158-B2.json",
+   "options": [
+    "bath-towels-cj-white-black-stripe-70x140"
+   ],
+   "leave_out": [],
+   "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/bath-b1.nordic.json",
+   "manifest": "assets/renders/fb148-2026-12-25/nordic-bath/manifest-wheels-fb158-B1.json",
+   "options": [
+    "bath-towels-cj-white-black-stripe-70x140"
+   ],
+   "leave_out": [],
+   "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/bath.modern-country.json",
+   "manifest": "assets/renders/fb148-2026-12-25/modern-country-bath/manifest-wheels-fb158-B2.json",
+   "options": [
+    "bath-towels-cj-white-black-stripe-70x140"
+   ],
+   "leave_out": [],
+   "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/bath-b1.modern-country.json",
+   "manifest": "assets/renders/fb148-2026-12-25/modern-country-bath/manifest-wheels-fb158-B1.json",
+   "options": [
+    "bath-towels-cj-white-black-stripe-70x140"
+   ],
+   "leave_out": [],
+   "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/entry-h0.modern-country.json",
+   "manifest": "assets/renders/fb148-2026-12-25/modern-country-hall/manifest-wheels-fb158-H0.json",
+   "options": [
+    "wall-hooks-cj-walnut-brass-hook-rail-4-40"
+   ],
+   "leave_out": [],
+   "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/entry-hdx.mediterranean.json",
+   "manifest": "assets/renders/fb148-2026-12-25/mediterranean-hall/manifest-wheels-fb158-HDx.json",
+   "options": [
+    "wall-hooks-cj-cast-iron-black-5"
+   ],
+   "leave_out": [],
+   "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/entry-ht.mediterranean.json",
+   "manifest": "assets/renders/fb148-2026-12-25/mediterranean-hall/manifest-wheels-fb158-HT.json",
+   "options": [
+    "wall-hooks-cj-cast-iron-black-5"
+   ],
+   "leave_out": [],
+   "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/entry-hdx.boho.json",
+   "manifest": "assets/renders/fb148-2026-12-25/boho-hall/manifest-wheels-fb158-HDx.json",
+   "options": [
+    "wall-hooks-cj-walnut-brass-hook-rail-4-40"
+   ],
+   "leave_out": [],
+   "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/entry-ht.boho.json",
+   "manifest": "assets/renders/fb148-2026-12-25/boho-hall/manifest-wheels-fb158-HT.json",
+   "options": [
+    "wall-hooks-cj-walnut-brass-hook-rail-4-40"
+   ],
+   "leave_out": [],
+   "how": "rows go into the fb148 manifest of the room"
   }
  ],
  "not_to_add": [
-  {
-   "frame": "master.warm-modern",
-   "slot": "bedding",
-   "step": "fb158-C13",
-   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/layers/MB0/bedding/bedding-cj-cotton-duvet-cover-dark-gray-220x240.png",
-   "why": "הגוון תואם והקיפול טוב. בצד השמאלי נשארו חתיכות אפורות משוננות על חזית השידה ומעל השמיכה, ב-×2; ועם כרית 60 מופיע כתם כהה על הכרית הכתומה, ב-×1–×2",
-   "fix": "code"
-  },
-  {
-   "frame": "master.modern-country",
-   "slot": "bedding",
-   "step": "fb158-C21",
-   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/fb158/layers/MB0/bedding/bedding-cj-cotton-duvet-cover-bean-green-220x240.png",
-   "why": "הגוון תואם, והגלישה מעל לוח הרגליים הנמוך סבירה. לאורך כל השוליים עובר קו מנטה בהיר על הקרש הלבן ועל הרגליים, כמו גזירה, ב-×1–×2. לנקות את הקו",
-   "fix": "code"
-  },
-  {
-   "frame": "boy.modern-country",
-   "slot": "bedding",
-   "step": "fb158-C26",
-   "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/fb158/layers/K-boy/bedding/bedding-cj-cotton-duvet-cover-bean-green-150x200.png",
-   "why": "הגוון תואם. על קורת המיטה מתחת לציפה כתמים אפורים ולבנים ופיסות מנטה, ב-×1–×2. לנקות את הקורה",
-   "fix": "code"
-  },
-  {
-   "frame": "master.warm-modern",
-   "slot": "cushions",
-   "step": "fb158-61",
-   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/fb158/layers/MB0/cushions/cushions-cj-wabi-melange-lumbar-30x50.png",
-   "why": "הכרית עצמה תואמת (מלאנז׳, שוליים שטוחים, 30×50). על הכרית הכתומה מימינה נשאר כתם כהה אנכי, שארית של צל, ב-×1. להוריד אותו מהצל",
-   "fix": "code"
-  },
-  {
-   "frame": "bath.nordic",
-   "slot": "bath-towels",
-   "step": "fb158-90",
-   "layer": "assets/renders/fb148-2026-12-25/nordic-bath/fb158/layers/B2/bath-towels/bath-towels-cj-white-black-stripe-70x140.png",
-   "why": "במק\"ט שני פסים דקים בצד אחד של הרצועה וארבעה בצד השני; בציור פס אחד בלבד במקום שניים. נראה ב-×1, והלקוח יכול לספור. להוסיף את הפס השני בקוד",
-   "fix": "code"
-  },
-  {
-   "frame": "bath-b1.nordic",
-   "slot": "bath-towels",
-   "step": "fb158-91",
-   "layer": "assets/renders/fb148-2026-12-25/nordic-bath/fb158/layers/B1/bath-towels/bath-towels-cj-white-black-stripe-70x140.png",
-   "why": "כמו 90, וכאן יש רק שלושה פסים בצד השני במקום ארבעה. נראה ב-×1–×2",
-   "fix": "code"
-  },
   {
    "frame": "dining.boho",
    "slot": "table-runner",
    "step": "fb158-103",
    "layer": "assets/renders/fb148-2026-12-25/boho-kitchen/fb158/layers/D1/table-runner/table-runner-cj-crochet-sand-band-140.png",
-   "why": "זה לא המוצר שנמכר. בצילום של CJYD305560835IR (White) יש שני פסי חול רחבים בצדדים ומרכז לבן, בלי שרשרת; בציור פסים צרים ושרשרת באמצע, שהם האפשרות Middle Rhombus של אותו דף. לקוח יראה את זה ב-×1. לצייר לפי צילום המק\"ט. לשים לב: הוא יהיה דומה מאוד לראנר ברירת המחדל של החדר",
-   "fix": "re-edit"
-  },
-  {
-   "frame": "bath.modern-country",
-   "slot": "bath-towels",
-   "step": "fb158-115",
-   "layer": "assets/renders/fb148-2026-12-25/modern-country-bath/fb158/layers/B2/bath-towels/bath-towels-cj-white-black-stripe-70x140.png",
-   "why": "כמו 90: פס אחד במקום שניים",
-   "fix": "code"
-  },
-  {
-   "frame": "bath-b1.modern-country",
-   "slot": "bath-towels",
-   "step": "fb158-116",
-   "layer": "assets/renders/fb148-2026-12-25/modern-country-bath/fb158/layers/B1/bath-towels/bath-towels-cj-white-black-stripe-70x140.png",
-   "why": "כמו 90: פס אחד במקום שניים, בשני צידי המגבת",
-   "fix": "code"
-  },
-  {
-   "frame": "entry-h0.modern-country",
-   "slot": "wall-hooks",
-   "step": "fb158-122",
-   "layer": "assets/renders/fb148-2026-12-25/modern-country-hall/fb158/layers/H0/wall-hooks/wall-hooks-cj-walnut-brass-hook-rail-4-40.png",
-   "why": "הקרש, האורך ומספר הווים תואמים. הווים שונים: במק\"ט צינור פליז עבה עם חבק גלילי וראש מחורץ; בציור וו דק עם לוחית אליפטית וברגים, כהה יותר. נראה ב-×1–×2",
-   "fix": "re-edit"
-  },
-  {
-   "frame": "entry-hdx.mediterranean",
-   "slot": "wall-hooks",
-   "step": "fb158-124",
-   "layer": "assets/renders/fb148-2026-12-25/mediterranean-hall/fb158/layers/HDx/wall-hooks/wall-hooks-cj-cast-iron-black-5.png",
-   "why": "במק\"ט ראש מרובע רחב כמו מסמר, וכיפוף חד; בציור רצועה מעוגלת בצורת S בלי ראש, וזה מה שמזהה את המוצר. נראה ב-×2. הכמות, הגודל והגוון תקינים. שער הקצוות: בעין תקין",
-   "fix": "re-edit"
-  },
-  {
-   "frame": "entry-ht.mediterranean",
-   "slot": "wall-hooks",
-   "step": "fb158-125",
-   "layer": "assets/renders/fb148-2026-12-25/mediterranean-hall/fb158/layers/HT/wall-hooks/wall-hooks-cj-cast-iron-black-5.png",
-   "why": "כמו 124: בלי הראש המרובע ובלי הכיפוף החד",
-   "fix": "re-edit"
-  },
-  {
-   "frame": "entry-hdx.boho",
-   "slot": "wall-hooks",
-   "step": "fb158-126",
-   "layer": "assets/renders/fb148-2026-12-25/boho-hall/fb158/layers/HDx/wall-hooks/wall-hooks-cj-walnut-brass-hook-rail-4-40.png",
-   "why": "כמו 122",
-   "fix": "re-edit"
-  },
-  {
-   "frame": "entry-ht.boho",
-   "slot": "wall-hooks",
-   "step": "fb158-127",
-   "layer": "assets/renders/fb148-2026-12-25/boho-hall/fb158/layers/HT/wall-hooks/wall-hooks-cj-walnut-brass-hook-rail-4-40.png",
-   "why": "כמו 122",
-   "fix": "re-edit"
+   "why": "ירד: צויר וריאנט אחר, והמוצר הנכון דומה מאוד לראנר ברירת המחדל",
+   "fix": "drop"
   }
  ],
- "default_decisions": [],
+ "default_decisions": [
+  {
+   "frame": "master.modern-country",
+   "slot": "shelf-vase-left",
+   "product": "vase-cj-relief-milk-jug-large",
+   "sku": "CJJT276753701AZ",
+   "verdict": "pass-with-note",
+   "works_as_default": "כן. לעמדה אין ברירת מחדל, וזה המוצר היחיד שצויר בה. אותו מק\"ט כבר ברירת המחדל על השידה (nightstand-vase) ואפשרות במדף הימני: המעצב יכול להחליף בהמשך"
+  },
+  {
+   "frame": "master-mb1.modern-country",
+   "slot": "shelf-vase-left",
+   "product": "vase-cj-relief-milk-jug-large",
+   "sku": "CJJT276753701AZ",
+   "verdict": "pass-with-note",
+   "works_as_default": "כן. לעמדה אין ברירת מחדל, וזה המוצר היחיד שצויר בה. אותו מק\"ט כבר ברירת המחדל על השידה (nightstand-vase) ואפשרות במדף הימני: המעצב יכול להחליף בהמשך"
+  }
+ ],
  "cards_to_move": [
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/bath-towels-cj-white-black-stripe-70x140.json",
+   "to": "data/products",
+   "frees": [
+    "bath.nordic fb158-90",
+    "bath-b1.nordic fb158-91",
+    "bath.modern-country fb158-115",
+    "bath-b1.modern-country fb158-116"
+   ]
+  },
   {
    "card": "data/leads/thin-wheels-2026-12-30/cards/cushions-cj-corduroy-windmill-cream-40.json",
    "to": "data/products",
@@ -1442,7 +1800,8 @@
    "to": "data/products",
    "frees": [
     "master-mb1.warm-modern fb158-63",
-    "girl.japandi fb158-148"
+    "girl.japandi fb158-148",
+    "master.warm-modern fb158-61"
    ]
   },
   {
@@ -1470,6 +1829,14 @@
    ]
   },
   {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/wall-hooks-cj-cast-iron-black-5.json",
+   "to": "data/products",
+   "frees": [
+    "entry-hdx.mediterranean fb158-124",
+    "entry-ht.mediterranean fb158-125"
+   ]
+  },
+  {
    "card": "data/leads/thin-wheels-2026-12-30/cards/wall-hooks-cj-rubberwood-l-pegs-4.json",
    "to": "data/products",
    "frees": [
@@ -1483,14 +1850,15 @@
   "להוריד את dining.boho/fb158-104 מ-WAITING ב-tools/lib/mock66.ts יחד עם שני הווילונות.",
   "לא לחבר מניפסט שלם של FB158: רק את האפשרויות שב-options.",
   "אין neighbours ואין hide_with ברשימה הזאת.",
-  "כל האפשרויות נוספות בסוף הגלגל; שום ברירת מחדל לא מתחלפת.",
-  "אם אחת הציפות נוספת לחדר שבו עוד מופיע Dune, Dune יורד לפי הכלל שכבר קיים באתר."
+  "אם אחת הציפות נוספת לחדר שבו עוד מופיע Dune, Dune יורד לפי הכלל שכבר קיים באתר.",
+  "שום ברירת מחדל קיימת לא מתחלפת. shelf-vase-left היא עמדה חדשה ב-master.modern-country וב-master-mb1.modern-country: צריך להוסיף אותה ל-slots של שני הקבצים (סימן, שם, עומק), והקנקן הוא ברירת המחדל."
  ],
  "checks": {
   "duplicate_entries": [],
   "missing_files": [],
   "replaces_without_pointer": [],
-  "already_in_mock66": []
+  "two_defaults": []
  },
- "note": "No site file was changed"
+ "note": "No site file was changed",
+ "updated": "second pass of round 22, 2026-12-30"
 }
