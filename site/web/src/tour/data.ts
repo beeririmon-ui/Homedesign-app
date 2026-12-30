@@ -51,6 +51,14 @@ export type AtlasRef = [number, number, number, number, number];
 /** a product and its shadow on the atlas pages; MOCK44: a pooled frame's pieces are trimmed to what they draw, each
  *  then drawn into its own rectangle (canvas UV), not the slot's (`pr` the product's, `sr` the shadow's) */
 export type PlacedRef = { product: AtlasRef; shadow: AtlasRef; pr?: Box; sr?: Box };
+/**
+ * FB169 (2026-12-30): the whole-room form's option at a width (tools/make-whole-rooms.ts): its object (over), its dark map
+ * (multiply) and its light map (color-dodge, `dodge` passes), each its place on the frame's pages and its own rectangle on
+ * the canvas (UV). The dark and the light map share the `shadow` pages. A piece the option does not have is absent; an
+ * option the plate itself shows (the bed as it was photographed) has none.
+ */
+export type WholeRef = { at: AtlasRef; rect: Box };
+export type WholePiece = { object?: WholeRef; dark?: WholeRef; light?: WholeRef & { dodge: number } };
 export type AtlasPage = { src: string; w: number; h: number; /** MOCK20 (PR1): the internal build's own page */ internal?: true };
 /** a light of a slot's lamp (drawn with it); MOCK5: `slot` null — a lamp outside the frame, its light always on (D2) */
 export type TourLight = {
@@ -176,6 +184,9 @@ export type TourSlot = {
   reveal_with?: string;
   /** MOCK24 (FB54): false: the mark opens no card (M0-MED's pendant: shown, not sold, no card and no photos) */
   open_card?: false;
+  /** FB169: the whole-room form: every option's pieces, per width; drawn dark, light, object, and never one without the
+   *  others (a slot of this form has no `atlas`, `atlas_opts` or files of its own) */
+  whole?: Record<string, WholePiece[]>;
   /** MOCK24 (FB67): a print wheel: every option draws the slot's one frame layer, and its artwork into these quads */
   print?: TourPrint;
 };
@@ -195,6 +206,8 @@ export type TourCamera = {
 };
 export type TourData = {
   room: string;
+  /** FB169: the frame is of the whole-room form (its slots carry `whole`) */
+  form?: 'whole';
   style: string;
   name_he: string;
   source: string;
@@ -521,6 +534,8 @@ export type Draw = {
   /** MOCK4: its place on an atlas page [x, y, w, h], a light (screen), and whether its texture keeps mip levels */
   sub?: [number, number, number, number];
   screen?: boolean;
+  /** FB169: a light map in color-dodge, in this many passes (tour/gl.ts) */
+  dodge?: number;
   mips?: boolean;
   /** MOCK42 (FB128): the texture is this rectangle of the file [x, y, w, h] px (a frame on a sheet), cut out on load */
   crop?: [number, number, number, number];
@@ -570,6 +585,29 @@ export const printDraws = (r: TourData, s: TourSlot, pos: number): Draw[] => {
     { key: `${r.room}:print:${s.id}:${pos}`, ...file(o), rect: s.rect, shadow: false, mips: true },
     { key: `${r.room}:print:${s.id}:shade`, ...file(s.print.shade), rect: s.print.shade.box, shadow: false, mips: false },
   ];
+};
+/** FB169: what an option of the whole-room form draws at a width, in its order: the dark map, the light map, the object */
+export function wholeDraws(r: TourData, s: TourSlot, pos: number, width: number): Draw[] {
+  const p = s.whole?.[String(width)]?.[pos - 1];
+  if (!p) return [];
+  const draw = (kind: 'product' | 'shadow', x: WholeRef): Draw => ({
+    key: `${r.room}:atlas:${kind}:${x.at[0]}`,
+    url: atlasUrl(r, kind, x.at[0], width),
+    rect: x.rect,
+    shadow: false,
+    sub: [x.at[1], x.at[2], x.at[3], x.at[4]],
+    mips: false,
+  });
+  return [
+    ...(p.dark ? [{ ...draw('shadow', p.dark), shadow: true }] : []),
+    ...(p.light ? [{ ...draw('shadow', p.light), dodge: p.light.dodge }] : []),
+    ...(p.object ? [draw('product', p.object)] : []),
+  ];
+}
+/** FB169: whether an option is part of the plate itself (nothing is drawn for it, so the tap mask has none of it) */
+export const inPlate = (s: TourSlot, pos: number): boolean => {
+  const p = Object.values(s.whole ?? {})[0]?.[pos - 1];
+  return !!p && !p.object && !p.dark && !p.light;
 };
 export const atlasUrl = (r: TourData, kind: 'product' | 'shadow', page: number, width: number): string =>
   mediaUrl(r.atlas![String(width)]![kind][page - 1]!.src, width, 'webp');

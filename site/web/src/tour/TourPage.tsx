@@ -92,7 +92,7 @@ import {
 } from './route';
 import { RouteBanner } from './RouteBanner';
 import { leaveTour, selectionBack, takeTicket, tourTicket } from './back';
-import { onServerChoices } from './choices';
+import { awayChoice, keptChoices, memKey, onServerChoices } from './choices';
 import { ProductSheet, sheetState } from './ProductSheet';
 import { AddToCart, BuyLook, lookOf } from './buy';
 import { addressAt, asPlace, heldPlace, keepPlace, placeOf, type Place } from './place';
@@ -265,6 +265,22 @@ export const DOOR_CU = 0.2;
 const optionOf = (s: TourSlot, sel: Record<string, number>): TourOption => s.options[(sel[s.id] ?? 1) - 1] ?? s.options[0]!;
 /** MOCK4: the products of the room the visitor is in (furniture that is not sold has no mark, no tile, no line) */
 const items = (): TourSlot[] => tour.slots.filter((s) => !s.fixed);
+/** FB169: the visitor's choice of a place that only the room's other view has: that option, and the view's name. Null where the
+ *  frame shows the choice; the old form's frames say nothing, as before */
+function choiceAway(s: TourSlot): { o: TourOption; s: TourSlot; frame_he: string } | null {
+  if (tour.form !== 'whole') return null;
+  const v = awayChoice(keptChoices().get(memKey(tour)), s);
+  if (!v) return null;
+  for (const id of framesOf(tour.room as RoomId)) {
+    const there = ROOMS[id].slots.find((x) => x.id === s.id);
+    const o = there?.options.find((x) => x.variant === v);
+    if (there && o) return { o, s: there, frame_he: ROOMS[id].frame_he ?? '' };
+  }
+  return null;
+}
+/** FB169: the same, said to a screen reader after the product's name */
+const awaySays = (a: ReturnType<typeof choiceAway>): string =>
+  a ? `. בחרתם ${nameHe(a.s, a.o)}, שנראה רק בזווית ${a.frame_he}. כאן מוצג מוצר ברירת המחדל` : '';
 /** a mark's place: a point in the window, kept 6 px inside its edges (the dot is drawn whole); `on`: in the window */
 const inWin = (p: { x: number; y: number }, vp: { w: number; h: number }) => ({
   on: p.x > 0 && p.x < vp.w && p.y > 0 && p.y < vp.h,
@@ -4575,6 +4591,7 @@ export function TourPage() {
               {shown.map((s, i) => {
                 const o = optionOf(s, sel);
                 const price = priceHe(s, o);
+                const away = choiceAway(s);
                 return (
                   <button
                     key={s.id}
@@ -4590,7 +4607,7 @@ export function TourPage() {
                     }}
                     style={dz ? { left: 0, top: 0, '--n': String(i) } : { left: 0, top: 0 }}
                     tabIndex={strip ? -1 : undefined}
-                    aria-label={`${s.name_he}: ${nameHe(s, o)}${price ? `, ${price}` : ''}. ${s.options.length > 1 ? `פתיחת ${s.options.length} גרסאות` : s.closeup === false ? 'פרטים' : 'תקריב'}`}
+                    aria-label={`${s.name_he}: ${nameHe(s, o)}${price ? `, ${price}` : ''}. ${s.options.length > 1 ? `פתיחת ${s.options.length} גרסאות` : s.closeup === false ? 'פרטים' : 'תקריב'}${awaySays(away)}`}
                     disabled={busy || !!open}
                     onClick={(ev) => {
                       // MOCK55 (Q54-08): two marks may stand on one another (the tray and the bowl, 19 px apart): a press
@@ -4610,6 +4627,7 @@ export function TourPage() {
                           <bdi class="num">{price}</bdi>
                         </>
                       ) : null}
+                      {away ? <span class="away">{`בחירתכם: ב${away.frame_he}`}</span> : null}
                     </span>
                   </button>
                 );
@@ -4703,6 +4721,7 @@ export function TourPage() {
                 {(roomIn ? shown : []).map((s, i) => {
                   const o = optionOf(s, sel);
                   const price = priceHe(s, o);
+                  const away = choiceAway(s);
                   return (
                     <li key={s.id}>
                       <button
@@ -4714,7 +4733,7 @@ export function TourPage() {
                           if (el) tiles.current.set(s.id, el);
                           else tiles.current.delete(s.id);
                         }}
-                        aria-label={`${s.name_he}: ${nameHe(s, o)}${price ? `, ${price}` : ''}. ${s.options.length > 1 ? `פתיחת ${s.options.length} גרסאות` : s.closeup === false ? 'פרטים' : 'תקריב'}`}
+                        aria-label={`${s.name_he}: ${nameHe(s, o)}${price ? `, ${price}` : ''}. ${s.options.length > 1 ? `פתיחת ${s.options.length} גרסאות` : s.closeup === false ? 'פרטים' : 'תקריב'}${awaySays(away)}`}
                         disabled={busy || !!open}
                         // the touch itself answers in the room: one ring on the product's mark ties the list to the picture
                         onPointerDown={() => {
@@ -4728,6 +4747,8 @@ export function TourPage() {
                         <TilePic s={s} o={o} />
                         {/* MOCK55 (the designer's change 9): two words, whole; the full name is the button's own */}
                         <span class="nm">{shortHe(nameHe(s, o), 2)}</span>
+                        {/* FB169: the choice is in the room's other view only; here is the default, and the tile says so */}
+                        {away ? <span class="away">בזווית אחרת</span> : null}
                       </button>
                     </li>
                   );

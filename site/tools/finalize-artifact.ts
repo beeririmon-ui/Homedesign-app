@@ -159,6 +159,7 @@ type Room = {
     src: string;
     atlas?: unknown;
     atlas_opts?: unknown;
+    whole?: unknown;
     shadows?: number[];
     options: { position: number; card: { src: string }; studio?: { src: string } | null; print?: { src: string; sheet?: { src: string } } }[];
     print?: { shade: { src: string; sheet?: { src: string } } };
@@ -202,7 +203,7 @@ for (const r of [
       if (o.studio) files.add(`${o.studio.src}.webp`);
       if (o.print) files.add(`${(o.print.sheet ?? o.print).src}.webp`);
       // on the atlas pages (MOCK5: the sample's options too, on the sample pages), which are listed above
-      if (s.atlas || s.atlas_opts) continue;
+      if (s.atlas || s.atlas_opts || s.whole) continue;
       files.add(`${s.src}/${o.position}.product.${lo}.webp`);
       files.add(`${s.src}/${s.shadows?.[o.position - 1] ?? o.position}.shadow.${lo}.webp`);
     }

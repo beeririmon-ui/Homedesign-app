@@ -32,6 +32,8 @@ import {
   setRoom,
   tour,
   widthFor,
+  inPlate,
+  wholeDraws,
   widthIn,
   type Draw,
   type HouseId,
@@ -297,6 +299,10 @@ export class TourEngine {
       { key: `${pre}${s.id}:${pos}:p`, url: layerUrl(s, pos, 'product', w), rect: s.rect, shadow: false },
     ];
   }
+  /** the textures an option is drawn from (FB169: up to three in the whole-room form, its maps and its object) */
+  private draws(s: TourSlot, pos: number, r: TourData = tour): Draw[] {
+    return s.whole ? wholeDraws(r, s, pos, widthIn(r, this.gl.width)) : this.keys(s, pos, r);
+  }
   /** MOCK4: the room's lights (screen), on its shadows' atlas pages */
   private lights(r: TourData = tour): (Draw & { slot: string | null; post?: boolean; mul?: boolean; pos?: number; mask?: string[] })[] {
     const w = widthIn(r, this.gl.width);
@@ -327,7 +333,7 @@ export class TourEngine {
     if (!s) return Promise.resolve();
     // MOCK24 (FB67): and a print option's artwork and its frame's light
     return Promise.all([
-      ...this.keys(s, pos).map((k) => this.ensure(k, priority, true)),
+      ...this.draws(s, pos).map((k) => this.ensure(k, priority, true)),
       ...printDraws(tour, s, pos).map((k) => this.ensure(k, priority, k.mips ?? false)),
     ]).then(() => undefined);
   }
@@ -389,7 +395,7 @@ export class TourEngine {
     const draws = [
       baseOf(WM, this.ext, w, r),
       ...(empty ? [empty] : []),
-      ...r.slots.flatMap((s) => [...this.keys(s, pos(s), r), ...printDraws(r, s, pos(s))]),
+      ...r.slots.flatMap((s) => [...this.draws(s, pos(s), r), ...printDraws(r, s, pos(s))]),
       ...this.lights(r),
     ];
     return Promise.all(draws.map((d) => this.ensure(d, priority, d.mips ?? !d.key.endsWith(':base')))).then(() => undefined);
@@ -624,12 +630,32 @@ export class TourEngine {
       if (!ps) return this.visible.has(t.id) && this.selection[t.id] === pos ? 1 : 0;
       return Math.max(0, ...ps.map((p) => ((p.pos ?? this.selection[t.id]) === pos ? (p.a ?? 1) : 0)));
     };
-    for (const s of tour.slots) {
+    // FB169: a whole-room frame says each product's z, and its list keeps the visitor's order; the old form's slots are
+    // written in the order they are drawn
+    for (const s of tour.form === 'whole' ? [...tour.slots].sort((a, b) => a.z - b.z) : tour.slots) {
       // MOCK4: furniture that is not sold is composed like any layer, and is never a product under a finger
       const code = s.fixed ? 0 : Math.round(s.depth_m * MASK_PER_M);
       const poses = everything ? [{}] : (this.poses.get(s.id) ?? (this.visible.has(s.id) ? [{}] : []));
       // MOCK66: an option chosen beside it may take it out of the room, as far as that option is in
       const left = everything ? 1 : 1 - hiddenBy(s, tour.slots, shown);
+      if (s.whole) {
+        // FB169: a finished picture's option is its object and the room's own light on it: the dark map, the light map and
+        // the object take one opacity and one wipe (an effect's later shadow, `s` and `sclip`, is not for them), and none
+        // is drawn until every one of them is on the GPU. The maps of a swap's two options lie under both objects.
+        const sets = poses.map((p) => {
+          const ds = this.draws(s, p.pos ?? this.selection[s.id]!);
+          if (!ds.every((d) => this.gl.has(d.key))) return [];
+          return ds.map((d): LayerDraw => {
+            const l = { ...layer(d.key, d.rect, d.shadow, 0, d.sub), opacity: (p.a ?? 1) * left, clip: p.clip ?? [0, 1] };
+            if (d.shadow) return l;
+            if (d.dodge) return { ...l, dodge: d.dodge };
+            return { ...l, code, lod: p.lod ?? 0, dy: p.dy ?? 0, gain: p.gain ?? 1 };
+          });
+        });
+        const all = sets.flat();
+        out.push(...all.filter((l) => l.shadow), ...all.filter((l) => l.dodge), ...all.filter((l) => !l.shadow && !l.dodge));
+        continue;
+      }
       const made = poses.map((p) => {
         const [sh, pr] = this.keys(s, p.pos ?? this.selection[s.id]!);
         // MOCK47: each piece in its own rectangle (a pooled one is trimmed: in the slot's it was stretched, and its shadow slid)
@@ -711,8 +737,8 @@ export class TourEngine {
     return tour;
   }
   /** MOCK20: the layers of the next composition, by texture key and opacity (the tests: the empty base over the lit one) */
-  debugList(): { key: string; opacity: number }[] {
-    return this.list().map((l) => ({ key: l.key, opacity: l.opacity }));
+  debugList(): { key: string; opacity: number; blend: 'over' | 'multiply' | 'screen' | 'dodge' }[] {
+    return this.list().map((l) => ({ key: l.key, opacity: l.opacity, blend: l.shadow ? 'multiply' : l.dodge ? 'dodge' : l.screen ? 'screen' : 'over' }));
   }
   /** poses a slot's layers for the next frame (an effect); [] hides it */
   pose(slotId: string, poses: Pose[]): void {
@@ -826,7 +852,7 @@ export class TourEngine {
    */
   slotsAt(u: number, v: number): TourSlot[] {
     const code = this.gl.codeAt(u, v);
-    if (!code) return [];
+    if (!code) return this.platesAt(u, v);
     const all = tour.slots.filter((s) => !s.fixed && Math.round(s.depth_m * MASK_PER_M) === code && this.visible.has(s.id));
     if (all.length < 2) return all;
     const box = (s: TourSlot) => (s.options[(this.sel[s.id] ?? 1) - 1] ?? s.options[0]!).box;
@@ -837,6 +863,17 @@ export class TourEngine {
       return u >= b[0] - m && u <= b[1] + m && v >= b[2] - m && v <= b[3] + m;
     });
     return (on.length ? on : all).sort((p, q) => area(box(p)) - area(box(q)));
+  }
+  /** FB169: the products the plate itself shows (no pixels of their own in the mask) at a point no other product is on, by
+   *  their boxes, the smallest first */
+  private platesAt(u: number, v: number): TourSlot[] {
+    const at = tour.slots.flatMap((s) => {
+      const pos = this.sel[s.id] ?? 1;
+      const b = s.options[pos - 1]?.box;
+      if (!s.whole || s.fixed || !b || !this.visible.has(s.id) || !inPlate(s, pos)) return [];
+      return u >= b[0] && u <= b[1] && v >= b[2] && v <= b[3] ? [{ s, a: (b[1] - b[0]) * (b[3] - b[2]) }] : [];
+    });
+    return at.sort((p, q) => p.a - q.a).map((x) => x.s);
   }
   private rect(s: { rect: Box }): Px {
     const { width: w, height: h } = this.gl;

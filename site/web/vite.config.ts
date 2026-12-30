@@ -183,7 +183,7 @@ function previewPhoneOff(): Plugin {
     base?: { widths?: number[] };
     empty?: { widths?: number[] };
     atlas?: Keyed;
-    slots?: { atlas?: Keyed; atlas_opts?: Keyed }[];
+    slots?: { atlas?: Keyed; atlas_opts?: Keyed; whole?: Keyed }[];
     lights?: { atlas?: Keyed; atlas_int?: Keyed }[];
   };
   const frame = (f: Frame): void => {
@@ -194,7 +194,7 @@ function previewPhoneOff(): Plugin {
       if (k && typeof k === 'object' && !Array.isArray(k)) delete k[String(w)];
     };
     off(f.atlas);
-    for (const s of f.slots ?? []) (off(s.atlas), off(s.atlas_opts));
+    for (const s of f.slots ?? []) (off(s.atlas), off(s.atlas_opts), off(s.whole));
     for (const l of f.lights ?? []) (off(l.atlas), off(l.atlas_int));
   };
   const walk = (x: unknown): void => {

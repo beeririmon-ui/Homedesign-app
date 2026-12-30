@@ -76,6 +76,7 @@ export type ZoomPlate = {
 };
 type Frame = {
   room: string;
+  form?: 'whole';
   style: string;
   widths: { lo: number; hi: number; phone?: number };
   camera: { frame: Box };
@@ -337,6 +338,8 @@ function truthOf(name: string, d: Frame): string | null {
 }
 
 export async function plateOf(name: string, d: Frame): Promise<{ plate: ZoomPlate | null; report: Record<string, unknown> }> {
+  // FB169: a frame of the whole-room form comes with its plate: the finished picture itself (tools/make-whole-rooms.ts)
+  if (d.form === 'whole') return { plate: d.zoom_plate ?? null, report: { skipped: 'the whole-room form: its own picture' } };
   const hi = d.widths.hi;
   const lo = d.widths.lo;
   if (!d.atlas?.[String(hi)] || !existsSync(mediaFile(d.base.src, hi))) return { plate: null, report: { skipped: `no ${hi} layers` } };
@@ -481,6 +484,8 @@ if (process.argv[1] && /make-zoom-plates\.ts$/.test(process.argv[1])) {
   if (existsSync(idx)) {
     const s = JSON.parse(readFileSync(idx, 'utf8')) as { frames: Record<string, Frame> };
     for (const d of Object.values(s.frames)) {
+      // FB169: a whole-room frame's plate came with it (its old form's file may still be here, without one)
+      if (d.form === 'whole') continue;
       const p = plates.get(d.room);
       if (p) d.zoom_plate = p;
       else if (p === null) delete d.zoom_plate;

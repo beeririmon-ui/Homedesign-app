@@ -106,7 +106,7 @@ type TourEngineT = {
   /** MOCK20: the frame on the canvas (its style, its slots); MOCK22: its frame (camera) id */
   room: { room: string; style: string; frame?: string; slots: { id: string; options: unknown[] }[] };
   /** MOCK20: the layers of the next composition, by texture key (the tests: the empty base over the lit one) */
-  debugList(): { key: string; opacity: number }[];
+  debugList(): { key: string; opacity: number; blend: 'over' | 'multiply' | 'screen' | 'dodge' }[];
   camFor(box: TourBox, reserve: number): TourCamT;
   moveCam(label: string, to: TourCamT, ms: number, also?: (e: number, t: number) => void): Promise<void>;
   wait(ms: number): Promise<void>;

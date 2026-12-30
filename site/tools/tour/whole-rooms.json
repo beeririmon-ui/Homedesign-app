@@ -1,0 +1,17 @@
+{
+  "note": "FB167-FB169 (2026-12-30): the rooms of the whole-room form (one finished picture, taken apart: per option its object, a dark map in multiply and a light map in color-dodge; tools/make-whole-rooms.ts). `enabled`: the rooms whose frames take the place of the old form's; empty: nothing changes. HD_WHOLE_ROOMS=<id,…> (or none) answers for one build. A room whose QA file says a frame is not ready stops the build, and an option QA marked must-fix is left out; HD_WHOLE_UNCHECKED=1 is for a local look only.",
+  "enabled": [],
+  "rooms": {
+    "boho-master": {
+      "manifest": "assets/renders/room-whole-boho-master-2026-12-30/manifest.json",
+      "qa": "docs/qa/room-whole-boho-master-qa-2026-12-30.json",
+      "style": "boho",
+      "frames": { "mb0": "master--boho", "mb1": "master-mb1--boho" },
+      "cards": { "magazine-holder": "magazine-holder-aliexpress-macrame-x-frame-rack-547915" },
+      "in_plate": {
+        "mb0": { "floor-lamp": [2213, 380, 266, 942] },
+        "mb1": { "floor-lamp": [2036, 400, 256, 886] }
+      }
+    }
+  }
+}

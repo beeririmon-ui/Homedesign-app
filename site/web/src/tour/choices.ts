@@ -25,6 +25,15 @@ export function openWith(mem: Choices | undefined, slots: readonly ChoiceSlot[])
   );
 }
 
+/**
+ * FB169: the room's remembered option of a slot that this frame does not have (it is in the room's other view only): the
+ * frame shows its default there, and says so; null where the frame shows the choice, or there is none.
+ */
+export function awayChoice(mem: Choices | undefined, slot: ChoiceSlot): string | null {
+  const v = mem?.get(slot.id);
+  return v && !slot.options.some((o) => o.variant === v) ? v : null;
+}
+
 /** what the visitor chose in the frame they leave (`touched`: the slots they changed in it) into the room's memory */
 export function remember(mem: Choices, slots: readonly ChoiceSlot[], selection: Record<string, number>, touched: ReadonlySet<string>): Choices {
   for (const s of slots) {

@@ -344,8 +344,10 @@ export async function swap(e: TourEngine, ui: Ui, s: TourSlot, to: number, dir: 
     );
   } else {
     // S1, the scan wipe: a thin line of light crosses the product in the drag's direction; behind it the new one
-    const u0 = Math.min(a[0], b[0]) - 0.004;
-    const u1 = Math.max(a[1], b[1]) + 0.004;
+    // FB169: in the whole-room form the line crosses the maps with the object (one wipe for the three), so it runs over
+    // the slot's whole rectangle
+    const u0 = s.whole ? s.rect[0] : Math.min(a[0], b[0]) - 0.004;
+    const u1 = s.whole ? s.rect[1] : Math.max(a[1], b[1]) + 0.004;
     const LAG = 40;
     const cut = (lo: number, hi: number, k: number): [[number, number], [number, number]] => {
       const x = dir > 0 ? lo + (hi - lo) * k : hi - (hi - lo) * k;

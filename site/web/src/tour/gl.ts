@@ -48,6 +48,9 @@ export type LayerDraw = {
   /** MOCK53: the products taken out of a light before it is added (`screen`), as they are drawn now: the light never
    *  falls on what stands in it, whichever option that is */
   mask?: LayerDraw[];
+  /** FB169 (the whole-room form): a light map in color-dodge, out = below / (1 − light), in this many passes: a pass can at
+   *  most double what is under it (the blend unit's factors end at 1), so a map that lifts by g takes ⌈log2 g⌉ */
+  dodge?: number;
   /** MOCK8 (FB16): drawn over the graded frame (a glow), after the grade */
   post?: boolean;
   /** MOCK24 (FB67): a print's artwork warped into its frame: `key` is the artwork's texture, `panel` its place there
@@ -186,7 +189,8 @@ uniform float uLod;
 uniform float uGain;
 uniform float uCode;
 uniform vec2 uClip;
-uniform int uMode; // 0 product, 1 shadow (multiply), 2 mask, 3 light (screen)
+uniform int uMode; // 0 product, 1 shadow (multiply), 2 mask, 3 light (screen), 4 light (color-dodge)
+uniform float uPass; // mode 4: which pass of the dodge this is
 uniform ivec3 uOrg; // exact: 1 (2: a texture of the target's own size), the rect's left, the rect's top row from the target's bottom
 uniform ivec4 uSub; // MOCK4: the layer's place in its texture (an atlas page): x, y, w, h in texels
 out vec4 o;
@@ -203,6 +207,12 @@ void main() {
     : textureLod(uTex, (vec2(uSub.xy) + vTex * vec2(uSub.zw)) / vec2(textureSize(uTex, 0)), uLod);
   if (uMode == 1) o = vec4(mix(vec3(1.0), t.rgb, uOpacity), 1.0);
   else if (uMode == 3) o = vec4(t.rgb * uOpacity, 1.0);
+  else if (uMode == 4) {
+    // color-dodge: the gain 1 / (1 - light), as much of it as the layer is in (1 at none), split over the passes; the
+    // blend adds this times what is under it, so a pass multiplies by 1 to 2
+    vec3 g = 1.0 + uOpacity * (1.0 / max(1.0 - t.rgb, vec3(0.002)) - 1.0);
+    o = vec4(clamp(g / exp2(uPass), 1.0, 2.0) - 1.0, 1.0);
+  }
   else if (uMode == 2) {
     ${
       LOOK.marker === 'smooth'
@@ -617,7 +627,7 @@ export class TourGL {
     this.height = Math.round(width / (16 / 9));
     this.layerProg = this.program(LAYER_VS, LAYER_FS);
     this.edgeProg = this.program(DISPLAY_VS, EDGE_FS);
-    for (const n of ['uRect', 'uDy', 'uTex', 'uOpacity', 'uLod', 'uGain', 'uCode', 'uClip', 'uMode', 'uOrg', 'uSub'])
+    for (const n of ['uRect', 'uDy', 'uTex', 'uOpacity', 'uLod', 'uGain', 'uCode', 'uClip', 'uMode', 'uOrg', 'uSub', 'uPass'])
       this.loc[`l.${n}`] = gl.getUniformLocation(this.layerProg, n);
     this.warpProg = this.program(LAYER_VS, WARP_FS);
     for (const n of ['uRect', 'uDy', 'uTex', 'uShade', 'uH', 'uPanel', 'uBox', 'uOpacity', 'uSheen', 'uClip'])
@@ -917,6 +927,8 @@ export class TourGL {
         if (l.shadow) gl.blendFuncSeparate(gl.DST_COLOR, gl.ZERO, gl.ZERO, gl.ONE);
         // MOCK4: a light, in screen: out = L + below × (1 − L) = 1 − (1 − below)(1 − L)
         else if (l.screen) gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_COLOR, gl.ZERO, gl.ONE);
+        // FB169: a light map, in color-dodge: out = below + below × (gain − 1)
+        else if (l.dodge) gl.blendFuncSeparate(gl.DST_COLOR, gl.ONE, gl.ZERO, gl.ONE);
         else gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       }
       const x0 = Math.round(l.rect[0] * w);
@@ -937,10 +949,13 @@ export class TourGL {
       gl.uniform1f(this.loc['l.uGain']!, l.gain);
       gl.uniform1f(this.loc['l.uCode']!, l.code / 255);
       gl.uniform2f(this.loc['l.uClip']!, l.clip[0], l.clip[1]);
-      gl.uniform1i(this.loc['l.uMode']!, mode === 'mask' ? 2 : l.shadow ? 1 : l.screen ? 3 : 0);
+      gl.uniform1i(this.loc['l.uMode']!, mode === 'mask' ? 2 : l.shadow ? 1 : l.screen ? 3 : l.dodge ? 4 : 0);
       gl.uniform3i(this.loc['l.uOrg']!, exact ? 1 : 0, x0, h - 1 - y0);
       gl.uniform4i(this.loc['l.uSub']!, sub[0], sub[1], sub[2], sub[3]);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      for (let pass = 0; pass < (l.dodge ?? 1); pass++) {
+        if (l.dodge) gl.uniform1f(this.loc['l.uPass']!, pass);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
     }
     gl.disable(gl.BLEND);
   }

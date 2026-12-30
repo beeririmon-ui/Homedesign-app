@@ -168,7 +168,8 @@ let shared = 0;
 for (const n of names) {
   const f = join(GENERATED, n);
   const d = read<Frame>(f);
-  if (d.pool) continue;
+  // FB169: a whole-room frame comes packed (tools/make-whole-rooms.ts)
+  if (d.pool || (d as { form?: string }).form === 'whole') continue;
   const both = [d, ...(idx.frames[d.room]?.style === d.style ? [idx.frames[d.room]!] : [])];
   let changed = false;
   const before = d.atlas?.[String(d.widths.lo)]?.shadow.length ?? 0;

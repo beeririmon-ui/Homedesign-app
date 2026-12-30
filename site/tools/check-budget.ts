@@ -162,6 +162,7 @@ if (existsSync(tourPage) && existsSync(tourData)) {
       fixed?: boolean;
       shadows?: number[];
       atlas_opts?: unknown;
+      whole?: unknown;
       options: { card: { src: string }; studio?: { src: string } | null; cut?: string }[];
     }[];
   };
@@ -170,7 +171,7 @@ if (existsSync(tourPage) && existsSync(tourData)) {
   const frameMedia = (r: typeof t, w: number) => {
     // MOCK12: every wheel of many options (a patch each: the first, at rest), and the strip's pictures — each default
     // product's studio sheet, else its sheet of cards (a product the room cuts is named: no picture)
-    const lazy = r.slots.filter((x) => x.options.length > 1 && !x.atlas_opts);
+    const lazy = r.slots.filter((x) => x.options.length > 1 && !x.atlas_opts && !x.whole);
     const sheets = new Set(
       r.slots.flatMap((x) => {
         const o = x.fixed ? null : x.options[0];

@@ -1121,6 +1121,25 @@ section.stage.tour {
 .tour-spot .tag .num {
   font-weight: 400;
 }
+/* FB169: the visitor's choice is in the room's other view only: this one shows its default, and says so */
+.tour-spot .tag .away {
+  display: block;
+  font-weight: 400;
+}
+.tour-tile:has(.away) {
+  position: relative;
+}
+.tour-tile .away {
+  position: absolute;
+  inset-inline: 2px;
+  bottom: 38px;
+  padding: 1px 2px;
+  border-radius: var(--r-control);
+  background: rgba(20, 17, 14, 0.86);
+  color: #fff;
+  font: 600 11px / 15px var(--f-text);
+  text-align: center;
+}
 @media (max-width: 700px), (max-height: 500px) {
   /* the phone, upright or on its side: no labels in the reveal, only the marks (the designer); the strip and the wheel
      name the product. The mark is a dot of 8 with a 1 px hairline (MOCK44: no halo). It stays still (studio rule ו.4: no pulsing dot). */
