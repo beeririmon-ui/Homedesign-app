@@ -1,20 +1,20 @@
-# MOCK62b: חיתוכים ל"עצב את החדר שלך", כיסוי לפי סגנון ואיור (2026-12-30, סבב 2)
+# MOCK62b: חיתוכים ל"עצב את החדר שלך", כיסוי לפי סגנון ואיור (2026-12-30, סבב 3)
 
-- **היום מוצעים 28 מוצרים בסלון** (היו 23). 5 נכנסו בסבב הזה: `basket-cotton-rope-white-oz7y4`, `floor-lamp-pleated-walnut-stem-p2hz3`, `throw-muslin-layer-lake-blue-4vq1t`, `throw-waffle-blanket-turmeric-9ah41`, `vase-white-textured-jar-vpnj4`.
-- **14 עברו QA ומחכים לרישום הצילום שלהם.** 9 מסכות תוקנו ומחכות ל-QA, 7 מוחזקים, 8 צריכים צילום חדש.
-- **תאים עם 2 מוצרים ומעלה, מתוך 48:** לפני הסבב 17, היום 20, אחרי הרישום וה-QA 26, עם המוחזקים 30. תאים ריקים: היום 19, אחרי 14, עם המוחזקים 7.
+- **היום מוצעים 33 מוצרים בסלון** (היו 23). 10 נכנסו מאז MOCK62b: `basket-cotton-rope-white-oz7y4`, `cushions-cream-cotton-tassel-h9jkv`, `cushions-loop-tufted-half-arch-rust-pq7se`, `floor-lamp-pleated-walnut-stem-p2hz3`, `throw-cotton-linen-light-green-4xhfp`, `throw-muslin-layer-lake-blue-4vq1t`, `throw-waffle-blanket-beige-ldnx8`, `throw-waffle-blanket-turmeric-9ah41`, `vase-white-plum-hand-thrown-karts`, `vase-white-textured-jar-vpnj4`.
+- **16 עברו QA ומחכים לרישום הצילום שלהם.** 2 מסכות תוקנו ומחכות ל-QA, 7 מוחזקים, 8 צריכים צילום חדש.
+- **תאים עם 2 מוצרים ומעלה, מתוך 48:** לפני MOCK62b 17, היום 20, אחרי הרישום וה-QA 26, עם המוחזקים 30. תאים ריקים: היום 19, אחרי 14, עם המוחזקים 7.
 - הספירה מחושבת מהקבצים. "היום" זהה לפלט של `make-room-design.ts --report`. עלות: $0.
 
 בכל תא: היום → אחרי (בסוגריים: עם המוחזקים, כשזה שונה).
 
 | סגנון | תמונות קיר | מנורה | כריות | שמיכה | סל | אגרטל | קערה | פמוטים |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| נורדי | **0 → 0** | **0 → 1** | 1 → 7 | 3 → 4 (6) | 5 → 6 | 2 → 5 | **0 → 0 (1)** | **0 → 0** |
-| מודרני חם | **0 → 0 (1)** | 2 → 2 | 1 → 6 | **1 → 1 (3)** | **1 → 1** | 2 → 5 | **0 → 0 (1)** | **0 → 0** |
-| יפני | **0 → 0** | 1 → 2 | 1 → 4 | 4 → 5 (6) | 3 → 4 | 3 → 6 | **1 → 1 (3)** | **0 → 1** |
-| כפרי | **0 → 1** | 3 → 3 | 1 → 6 | 2 → 5 (6) | 3 → 3 | **1 → 1** | 0 → 2 (4) | **0 → 0 (1)** |
-| בוהו | 2 → 4 (5) | **0 → 0** | 2 → 6 | 4 → 6 (8) | 4 → 5 | 2 → 3 | **0 → 0 (2)** | **0 → 0 (1)** |
-| ים-תיכוני | **0 → 1** | **0 → 0** | 2 → 7 | 2 → 3 (4) | 5 → 6 | 2 → 4 | **0 → 0 (2)** | **0 → 0** |
+| נורדי | **0 → 0** | **0 → 1** | 1 → 7 | 4 → 4 (6) | 5 → 6 | 3 → 5 | **0 → 0 (1)** | **0 → 0** |
+| מודרני חם | **0 → 0 (1)** | 2 → 2 | 1 → 6 | **1 → 1 (3)** | **1 → 1** | 3 → 5 | **0 → 0 (1)** | **0 → 0** |
+| יפני | **0 → 0** | 1 → 2 | 1 → 4 | 4 → 5 (6) | 3 → 4 | 4 → 6 | **1 → 1 (3)** | **0 → 1** |
+| כפרי | **0 → 1** | 3 → 3 | 1 → 6 | 4 → 5 (6) | 3 → 3 | **1 → 1** | 0 → 2 (4) | **0 → 0 (1)** |
+| בוהו | 2 → 4 (5) | **0 → 0** | 4 → 6 | 5 → 6 (8) | 4 → 5 | 2 → 3 | **0 → 0 (2)** | **0 → 0 (1)** |
+| ים-תיכוני | **0 → 1** | **0 → 0** | 2 → 7 | 2 → 3 (4) | 5 → 6 | 3 → 4 | **0 → 0 (2)** | **0 → 0** |
 
 ## בוהו, מוצר אחרי מוצר
 
@@ -26,8 +26,8 @@
 | --- | --- | --- |
 | `wall-decor-corn-husk-round-8aouz` קישוט קיר עגול מקליעת תירס ויקינטון מים | בדף | — |
 | `wall-decor-water-hyacinth-round-n8pwx` עיטור קיר עגול מיקינטון מים 38 ס"מ | בדף | — |
-| `wall-decor-braided-corn-husk-round-a3h96` עיטור קיר עגול מקליפות תירס קלועות 40 ס"מ | תוקן, ל-QA | repaired: a smooth edge along the braid; seen a little from the side, 36.7 wide at 40 high; גם הרישום של הצילום חסר |
-| `wall-decor-macrame-dowel-4hx2b` קישוט קיר מקרמה כותנה על מוט עץ, טבעי | תוקן, ל-QA | repaired: the gaps between the swags and the triangle are open, the scrap under the rod is gone; the hanging cord is left out on purpose; גם הרישום של הצילום חסר |
+| `wall-decor-braided-corn-husk-round-a3h96` עיטור קיר עגול מקליפות תירס קלועות 40 ס"מ | עבר QA, מחכה לרישום הצילום | the still is not the product's in the registry and on the site: the still the site shows is not a live or ready still of the registry |
+| `wall-decor-macrame-dowel-4hx2b` קישוט קיר מקרמה כותנה על מוט עץ, טבעי | תוקן, ל-QA | repaired again: the cut goes up to the rod in both right-hand gaps and the scrap under the right knot is gone; the gaps between the swags and the triangle are open, the scrap under the rod is gone; the hanging cord is left out on purpose; גם הרישום של הצילום חסר |
 | `framed-art-frameless-minimalist-wall-art-lv30f` הדפס מופשט, חום ושמנת | מוחזק | the page hangs up to three prints of it (prints 1, 2 and 3 in the cart) and pastes one mask for all: it needs a mask for every print; this one is print 1, the SKU that is sold by default |
 | `wall-decor-woven-seagrass-leaf-a7m19` עיטור קיר קלוע מקש ים בצורת עלה 33×50 ס"מ | צריך צילום חדש | new still: the leaf is 16% narrower than the card (docs/qa/dyr-cutouts-mock62b-2026-12-30.json) |
 | `framed-art-3qwhe` הדפס קשתות בקווים, קשת פחם על שמנת | לא נחתך | no studio still of ours: the still that shows the print is missing |
@@ -39,27 +39,27 @@
 
 **מנורה:** 0 היום, 0 אחרי. אין שום מנורה עומדת למכירה בבוהו.
 
-**כריות:** 2 היום, 6 אחרי.
+**כריות:** 4 היום, 6 אחרי.
 
 | מוצר | מצב | הערה |
 | --- | --- | --- |
 | `armchair-cushion-solid-sofa-cushion-cover-prz6o` ציפית כרית במראה פשתן, חום-כתום | בדף | — |
+| `cushions-cream-cotton-tassel-h9jkv` ציפית כרית כותנה עם גדילים, שמנת | בדף | — |
+| `cushions-loop-tufted-half-arch-rust-pq7se` ציפית כרית בדוגמת קשת בולטת עם גדילים, חלודה | בדף | — |
 | `cushions-washed-cotton-frayed-ws8a6` ציפית כרית כותנה רחוצה עם שוליים פרומים, חלודה | בדף | — |
-| `cushions-french-flax-linen-lumbar-cover-lqcd8` כריות ושמיכה פשתן | עבר QA, מחכה לרישום הצילום | the still is not the product's in the registry and on the site: the still the site shows is not a live or ready still of the registry |
+| `cushions-french-flax-linen-lumbar-cover-lqcd8` ציפית מותן אחת | עבר QA, מחכה לרישום הצילום | the still is not the product's in the registry and on the site: the still the site shows is not a live or ready still of the registry |
 | `cushions-sandstone-chenille-flange-nubfy` ציפית כרית שניל עם שוליים שטוחים, זית | עבר QA, מחכה לרישום הצילום | the still is not the product's in the registry and on the site: no studio still of ours |
-| `cushions-cream-cotton-tassel-h9jkv` ציפית כרית כותנה עם גדילים, שמנת | תוקן, ל-QA | repaired: the upper right corner, 13 gaps between the tassels open; the two top tassels are cream on cream and stay closed |
-| `cushions-loop-tufted-half-arch-rust-pq7se` ציפית כרית בדוגמת קשת בולטת עם גדילים, חלודה | תוקן, ל-QA | repaired: the upper left tassel whole and free of the cushion, the lower left corner |
 
-**שמיכה:** 4 היום, 6 אחרי.
+**שמיכה:** 5 היום, 6 אחרי.
 
 | מוצר | מצב | הערה |
 | --- | --- | --- |
 | `throw-cotton-linen-brown-udlcb` שמיכת כותנה ופשתן 200×230 ס"מ, חום קרמל | בדף | — |
 | `throw-muslin-layer-beige-vcrkn` שמיכת מוסלין שש שכבות 200×230 ס"מ, בז' | בדף | — |
 | `throw-muslin-layer-matcha-green-8yc6r` שמיכת מוסלין שש שכבות 200×230 ס"מ, ירוק מאצ'ה | בדף | — |
+| `throw-waffle-blanket-beige-ldnx8` שמיכת וופל 200×230 ס"מ, בז' | בדף | — |
 | `throw-waffle-blanket-turmeric-9ah41` שמיכת וופל 200×230 ס"מ, כורכום | בדף | — |
-| `throw-cotton-gauze-fringe-linen-hrckt` שמיכת מוסלין עם פרנזים 200×230 ס"מ, גוון פשתן | תוקן, ל-QA | repaired: the pale fold at the upper left, two paper dots out of the fringe; the thinnest fringe ends are simplified; גם הרישום של הצילום חסר |
-| `throw-waffle-blanket-beige-ldnx8` שמיכת וופל 200×230 ס"מ, בז' | תוקן, ל-QA | repaired: the right rim and the pale fold at the left |
+| `throw-cotton-gauze-fringe-linen-hrckt` שמיכת מוסלין עם פרנזים 200×230 ס"מ, גוון פשתן | עבר QA, מחכה לרישום הצילום | the still is not the product's in the registry and on the site: the still the site shows is not a live or ready still of the registry |
 | `sofa-cover-cotton-muslin-fringe-0iz5d` שמיכת מוסלין כותנה עם פרנזים, לבן שנהב | מוחזק | the option sold by default is pecan (150x200+pecan); the still is ivory; the still is not the product's in the registry and on the site: another still is there |
 | `sofa-cover-washed-hemp-throw-g8qc5` שמיכת קנבוס רחוצה, ירוק תה | מוחזק | the server refuses its shape (see over_plan): the plan draws a folded throw 20 cm thick at the most, this one is folded higher; the still is not the product's in the registry and on the site: no studio still of ours |
 | `bench-throw-waffle-blanket-turmeric-ufty4` שמיכת וופל 200×230 ס"מ, כורכום | צריך צילום חדש | החיתוך נקי, אבל הצבע כתום-חום; אצל הספק ובכרטיס צהוב כורכום. תיקון גוון בסטיל |
@@ -118,34 +118,26 @@
 | `candle-holders-clay-low-pillar-dze0l` | יפני | the product is not in the catalog yet (MOCK66) |
 | `cushions-boucle-teddy-d7wrb` | נורדי, מודרני חם | another still is there |
 | `cushions-farmhouse-floral-pillow-covers-mgrj1` | כפרי, ים-תיכוני | the still the site shows is not a live or ready still of the registry |
-| `cushions-french-flax-linen-lumbar-cover-lqcd8` | נורדי, יפני, כפרי, בוהו, ים-תיכוני | the still the site shows is not a live or ready still of the registry; the last reading (docs/qa/cutouts-2026-12-26.json) is a pass of this same mask, only its name had failed; the index still says fails: QA has to give a row with mask_sha |
+| `cushions-french-flax-linen-lumbar-cover-lqcd8` | נורדי, יפני, כפרי, בוהו, ים-תיכוני | the still the site shows is not a live or ready still of the registry |
 | `cushions-knitted-chenille-bean-green-4z66l` | נורדי, מודרני חם, כפרי | no studio still of ours |
 | `cushions-linen-look-charcoal-j7xyk` | נורדי, מודרני חם, יפני, ים-תיכוני | the still the site shows is not a live or ready still of the registry |
 | `cushions-linen-look-ivory-1zkyw` | נורדי, מודרני חם, יפני, כפרי, ים-תיכוני | the still the site shows is not a live or ready still of the registry |
 | `cushions-sandstone-chenille-flange-nubfy` | נורדי, כפרי, בוהו, ים-תיכוני | no studio still of ours |
 | `cushions-wide-stripe-corduroy-light-green-narue` | מודרני חם | no studio still of ours |
 | `floor-lamp-wabi-sabi-japan-floor-prza0` | נורדי, יפני | another still is there |
+| `throw-cotton-gauze-fringe-linen-hrckt` | יפני, כפרי, בוהו, ים-תיכוני | the still the site shows is not a live or ready still of the registry |
 | `vase-coarse-sand-white-tall-hye4v` | נורדי, מודרני חם, יפני, בוהו, ים-תיכוני | the still the site shows is not a live or ready still of the registry |
 | `vase-matte-moon-jar-white-rf544` | נורדי, מודרני חם, יפני | no studio still of ours |
+| `wall-decor-braided-corn-husk-round-a3h96` | כפרי, בוהו, ים-תיכוני | the still the site shows is not a live or ready still of the registry |
 
 ## מסכות שתוקנו, ל-QA
 
-הגיליונות: `/tmp/claude-0/s/413234451779/scratchpad/dyr62b/sheets2/`.
+הגיליונות: `/tmp/claude-0/s/413234451779/scratchpad/dyr62b/sheets3/`.
 
 | מוצר | mask_sha | מה תוקן ומה לבדוק |
 | --- | --- | --- |
-| `bowl-light-wood-x274j` | `738fa07a20775704` | repaired: the back rim whole |
-| `bowl-speckled-ivory-wide-bowl-1491s` (מוחזק) | `82b0209754541bb0` | repaired: the left side is drawn as the mirror of the right one, because the still shows no edge there |
-| `bowl-speckled-stoneware-rattan-handle-bowl-8bkvi` (מוחזק) | `cf870cb7e2201e3e` | repaired: the pale rim at the back and at the left, and the steps |
-| `cushions-cream-cotton-tassel-h9jkv` | `2b5ee1581becc613` | repaired: the upper right corner, 13 gaps between the tassels open; the two top tassels are cream on cream and stay closed |
-| `cushions-loop-tufted-half-arch-rust-pq7se` | `a4ba02fae01e67df` | repaired: the upper left tassel whole and free of the cushion, the lower left corner |
-| `sofa-cover-washed-hemp-throw-g8qc5` (מוחזק) | `5828aab1bef7ea6e` | repaired: both ends of the upper fold and its right corner |
-| `throw-cotton-gauze-fringe-linen-hrckt` | `097e82dee80d684b` | repaired: the pale fold at the upper left, two paper dots out of the fringe; the thinnest fringe ends are simplified |
-| `throw-cotton-linen-light-green-4xhfp` | `dad99e3428cec258` | repaired: the pale layer between the two folds; its outer edge has almost the colour of the paper and was drawn by hand |
-| `throw-waffle-blanket-beige-ldnx8` | `65a2244f94379177` | repaired: the right rim and the pale fold at the left |
-| `vase-white-plum-hand-thrown-karts` | `28f642e1a35f811a` | repaired: the back lip of the mouth |
-| `wall-decor-braided-corn-husk-round-a3h96` | `7e7478ae2cc03bbd` | repaired: a smooth edge along the braid; seen a little from the side, 36.7 wide at 40 high |
-| `wall-decor-macrame-dowel-4hx2b` | `1612f0d148236ec5` | repaired: the gaps between the swags and the triangle are open, the scrap under the rod is gone; the hanging cord is left out on purpose |
+| `bowl-light-wood-x274j` | `90d02545bd61d985` | repaired again: the line of the back left rim is 2 to 3 px further in |
+| `wall-decor-macrame-dowel-4hx2b` | `c6e72ca93ff43b77` | repaired again: the cut goes up to the rod in both right-hand gaps and the scrap under the right knot is gone; the gaps between the swags and the triangle are open, the scrap under the rod is gone; the hanging cord is left out on purpose |
 
 ## צריך צילום חדש
 
