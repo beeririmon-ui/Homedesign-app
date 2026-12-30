@@ -19,7 +19,7 @@ import { OptionPicker } from '../components/OptionPicker';
 import { Waitlist } from '../components/Waitlist';
 import { defaultVariantId, variantPackPrice, variantView } from '../variants';
 import { knownValues, visibleNotes } from './productNotes';
-import { fitKind, piecesPerUnit, skuSize } from '../pdp/axes';
+import { curtainSize, fitKind, piecesPerUnit, skuSize } from '../pdp/axes';
 import { pickerOptionsOf, productHref, variantFromKey } from '../pdp/options';
 import { formatIls } from '@hd/shared/money';
 import { SizeGuide } from '../pdp/SizeGuide';
@@ -118,6 +118,10 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
   const sku = po?.skus.find((s) => s.variant_id === v.variant_id) ?? null;
   const size = po && sku ? skuSize(po, sku) : null;
   const kind = fitKind(p);
+  // MOCK65 (FB154): a curtain's drop, plainly; a curtain sold in one size says the card's
+  const only = !po && p.dimensions_cm.width && p.dimensions_cm.height ? { text: '', w: p.dimensions_cm.width, h: p.dimensions_cm.height, one: null } : null;
+  const roomSku = po?.skus.find((s) => s.in_room) ?? null;
+  const drop = curtainSize(p, size ?? only, po && roomSku ? skuSize(po, roomSku) : only);
   const pieces = piecesPerUnit(po, sku, p.name_he);
   const held = holdOfReason(p.availability.reason);
   const buyable = !SHARE && p.availability.status === 'available' && v.available;
@@ -262,6 +266,20 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
             {held ? null : <span class="small muted">כולל מע״מ</span>}
           </div>
           <p class="lede">{p.description_he}</p>
+          {drop ? (
+            <div class="pdp-drop" data-drop={drop.h}>
+              <p class="pdp-drop-size" aria-live="polite">
+                רוחב <b class="num">{drop.w}</b> × אורך <b class="num">{drop.h}</b> ס״מ
+                {pieces === 2 ? ' לכל יריעה' : ''}
+              </p>
+              {drop.room_h ? <p class="small muted">מוצג בחדר באורך {drop.room_h} ס״מ</p> : null}
+              {drop.note_he ? (
+                <p class="small" data-hem="">
+                  {drop.note_he}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
           {/* MOCK35: a set of different pieces (the plate wall): "סט של 7" and what is in it */}
           {p.set_parts ? (
             <div class="pdp-set" data-set-pieces={setPieces(p.set_parts)}>
@@ -276,6 +294,18 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
             </div>
           ) : null}
           <OptionPicker p={p} value={v.variant_id} onChange={setVariantId} id={`opt-${p.id}`} imageOf={swatchOf(p)} />
+          {p.kin?.length ? (
+            // MOCK65 (FB154): a colour of the same curtain that is a product of its own opens its page
+            <nav class="pdp-kin" aria-label="צבעים נוספים של אותו דגם">
+              <span class="opt-legend">באותו דגם:</span>
+              {p.kin.map((k) => (
+                <a key={k.id} href={productHref(k.id)}>
+                  {k.hex ? <span class="opt-swatch" style={{ background: k.hex }} aria-hidden="true" /> : null}
+                  {k.label_he}
+                </a>
+              ))}
+            </nav>
+          ) : null}
           <PackPicker
             p={p}
             value={pack}

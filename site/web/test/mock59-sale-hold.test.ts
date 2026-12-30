@@ -44,6 +44,12 @@ describe('MOCK59: the shop follows the tour’s safety rule', () => {
         for (const o of s.options) {
           const p = byCard.get(o.card_id!);
           if (!p) continue;
+          // MOCK65 (FB155): the short pair without a cord, in the blind's place, is a curtain and is sold
+          if (o.for_sale) {
+            expect(o.card_id).toMatch(/^curtains-cj-short-linen-sheer-pair-/);
+            expect(p.availability.status, o.card_id!).toBe('available');
+            continue;
+          }
           expect(p.availability, `${r.room} ${s.id} ${o.card_id}`).toEqual({ status: 'unavailable', reason: hold.reason });
           n++;
         }

@@ -174,7 +174,7 @@ describe.skipIf(!shop)('MOCK6: make-tour-room on a wheel of many options (a fixt
  * copies were hidden ("no price") before; built here into .generated/catalog.vitest-mock6.*.json.
  */
 describe('MOCK6: mirror_of to a pool original (the CJ-L2 copies)', () => {
-  it('the bath’s and the work room’s travertine tray and the dining floor vase are priced as their pool originals', { timeout: 60_000 }, () => {
+  it('the bath’s and the work room’s travertine tray are priced as their pool originals; the dining floor vase is held', { timeout: 60_000 }, () => {
     const COPIES = {
       'vanity-tray-cj-travertine-organic-tray-24': 'pool-cj-travertine-organic-tray-24',
       'desk-tray-cj-travertine-organic-tray-24': 'pool-cj-travertine-organic-tray-24',
@@ -196,7 +196,11 @@ describe('MOCK6: mirror_of to a pool original (the CJ-L2 copies)', () => {
     };
     const econ = (JSON.parse(readFileSync(sitePath('../data/economics/products.json'), 'utf8')) as { products: Record<string, { retail_ils?: number }> })
       .products;
-    for (const [copy, pool] of Object.entries(COPIES)) {
+    // MOCK65 (2026-12-30): CJ took the floor vase off its shelves: the tour holds it, so it is not a product at all
+    const held = 'floor-vase-cj-wabi-sabi-floor-vase-white';
+    expect(full.hidden.find((h) => h.id === held)?.reason).toContain('held by the tour');
+    expect(full.products.some((x) => x.card_id === held)).toBe(false);
+    for (const [copy, pool] of Object.entries(COPIES).filter(([c]) => c !== held)) {
       expect(full.hidden.find((h) => h.id === copy)).toBeUndefined();
       const p = full.products.find((x) => x.card_id === copy)!;
       expect(p, copy).toBeTruthy();

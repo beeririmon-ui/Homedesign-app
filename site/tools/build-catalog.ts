@@ -366,6 +366,40 @@ const noLossOf = (landed: number) => ilsToAgorot(noLossRetailIls(landed / 100, s
  * No option is sold under its own no-loss price (SITE1): a derived price is floored there; a price the studio set by
  * hand (sku_retail_ils) is never raised, it is reported.
  */
+/**
+ * MOCK65 (FB154): a curtain is chosen by its width, its drop and its colour, and only what the supplier was asked about is
+ * sold. A size whose stock was never read (`stock: null` on a card that has others read) is not offered; a colour of the
+ * same CJ listing that has a card of its own opens that card (`kin`), so one curtain is never sold twice at two prices.
+ */
+const isCurtain = (slot: string | undefined): boolean => /curtain/.test(slot ?? '');
+const cjListing = (c: ProductCard): string | null =>
+  c.supplier.name.startsWith('CJ') ? (/-p-([0-9A-Za-z-]+)\.html/.exec(c.supplier.product_url ?? '')?.[1] ?? null) : null;
+/** every card this run is asked to build beside the rooms' own (the manifests of --products) */
+const asked = new Set<string>();
+{
+  const collect = (x: unknown): void => {
+    if (Array.isArray(x)) x.forEach(collect);
+    else if (x && typeof x === 'object') {
+      if (typeof (x as { product?: unknown }).product === 'string') asked.add((x as { product: string }).product);
+      Object.values(x).forEach(collect);
+    }
+  };
+  for (const m of (EXTRA_PRODUCTS ?? '').split(',').filter(Boolean)) collect(readJson(sitePath(m)));
+}
+/** the other cards of a curtain's listing: the colour of this card's options each one is, by that colour's value */
+function kinOf(card: ProductCard): Map<string, string> {
+  const out = new Map<string, string>();
+  const o = card.options;
+  const pid = isCurtain(card.slot) ? cjListing(card) : null;
+  if (!pid || !o?.axes.some((a) => a.id === 'color')) return out;
+  const own = o.skus.find((s) => s.id === o.default_sku)?.values.color;
+  for (const { card: c } of cards) {
+    if (c.id === card.id || !asked.has(c.id) || cjListing(c) !== pid || tourHolds[c.id]) continue;
+    const v = o.skus.find((s) => s.id === (c.options?.default_sku ?? c.supplier.sku))?.values.color;
+    if (v && v !== own && !out.has(v)) out.set(v, c.id);
+  }
+  return out;
+}
 function buildOptions(
   card: ProductCard,
   o: CardOptions,
@@ -396,6 +430,9 @@ function buildOptions(
   const set = lineData.sets[card.id] ?? null;
   const setValue = set ? ((dflt.values as Record<string, string>)[set.axis] ?? null) : null;
 
+  // MOCK65 (FB154): the colours that open their own card, and whether this curtain's stock was read size by size
+  const kin = kinOf(card);
+  const readStock = isCurtain(card.slot) && o.skus.some((k) => typeof k.stock === 'number');
   const full: FullVariant[] = [];
   const rows: {
     s: CardOptions['skus'][number];
@@ -503,6 +540,11 @@ function buildOptions(
     const available = isDefault || s.stock === undefined || s.stock === null || s.stock > 0;
     // the manager's decisions: an excluded value is not offered; a print of a triptych other than the set's is part of it
     const sale = saleOf(lineData, card.id, s.values, setValue);
+    if (!isDefault && !sale.excluded) {
+      const colour = (s.values as Record<string, string>).color;
+      if (colour && kin.has(colour)) sale.excluded = `its own card (${kin.get(colour)})`;
+      else if (readStock && typeof s.stock !== 'number') sale.excluded = 'stock not read at the supplier (FB154)';
+    }
     if (sale.excluded && isDefault) throw new Error(`${card.id}: the room's SKU ${s.id} is excluded from sale (data/catalog/sale-exclusions.json)`);
     if (sale.excluded) excludedVariants++;
     if (sale.set_part) setParts++;
@@ -800,6 +842,11 @@ function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slo
   }
   const variantsFull = opts?.public ? opts.full : [defaultVariant];
   // MOCK35: the room's option as a set of different pieces, for the product page ("סט של 7" and its parts)
+  const kinAxis = card.options?.axes.find((a) => a.id === 'color');
+  const kin = [...kinOf(card)].map(([v, id]) => {
+    const x = kinAxis!.values.find((y) => y.id === v)!;
+    return { id, label_he: optionLabel(lineData, card.id, 'color', v, x.label_he), hex: x.hex ?? null };
+  });
   const roomParts = (variantsFull.find((v) => v.in_room) ?? variantsFull[0])?.set_parts ?? null;
   // NL2 (2026-11-03): the no-loss price more than twice the highest Israeli comparable, or express only: not sold,
   // shown "המלאי אינו זמין כעת" with the waiting list (PRE1); the stored price stays. A slot on hold (AU2, R6Q2) too.
@@ -841,6 +888,8 @@ function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slo
     pack,
     safety,
     options: opts?.public ?? null,
+    // MOCK65 (FB154): the listing's colours that are products of their own; checked against what was built, below
+    ...(kin.length ? { kin } : {}),
     ...(roomParts && roomParts.length > 1 ? { set_parts: roomParts.map((x, i) => ({ label_he: x.label_he ?? `חלק ${i + 1}`, qty: x.qty })) } : {}),
     availability,
     variants_full: variantsFull,
@@ -1087,7 +1136,10 @@ const styles = [
 // slug) is the product's id and the prefix of its variants' ids, in both catalogs, the rooms' options and the seed.
 // The full catalog keeps the card id in `card_id` (the supplier side); `hidden` stays in card ids (never public).
 slugIndex(fullProducts.map((p) => p.id));
+const builtIds = new Set(fullProducts.map((p) => p.id));
 for (const p of fullProducts) {
+  // MOCK65: a link only to a product that is here
+  if (p.kin) p.kin = p.kin.filter((k) => builtIds.has(k.id)).map((k) => ({ ...k, id: publicId(k.id) }));
   const card = p.id;
   p.card_id = card;
   p.id = publicId(card);
@@ -1119,6 +1171,7 @@ const publicProducts = fullProducts.map((p) => ({
   safety: p.safety,
   options: p.options,
   ...(p.set_parts ? { set_parts: p.set_parts } : {}),
+  ...(p.kin?.length ? { kin: p.kin } : {}),
   availability: p.availability,
 }));
 

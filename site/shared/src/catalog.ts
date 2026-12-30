@@ -64,6 +64,8 @@ export const PublicProductSchema = z.object({
    * the product is sold as one SKU. Each option is a variant (optionVariantId); `variants` then holds the room's only.
    */
   options: PublicOptionsSchema.nullable(),
+  /** MOCK65 (FB154): the other colours of the same listing that are products of their own: the page links to them */
+  kin: z.array(z.object({ id: z.string(), label_he: z.string(), hex: z.string().nullable() })).optional(),
   /**
    * MOCK35: the room's option is a set of different pieces (the plate wall: 25 cm ×1, 22 cm ×2, 18 cm ×4): the product
    * page says "סט של 7" with its parts. Absent for anything else.

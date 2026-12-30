@@ -13,12 +13,17 @@ import { repoPath, sitePath } from './paths';
 
 export type TourFrameCfg = {
   manifest?: string;
+  /** the folder the wheels' own manifests are read from (MOCK65: tools/make-tour-room.ts reads them the same way) */
+  layers?: string;
+  wheel_manifests?: string[];
   wheels?: string[];
   hide?: string[];
   variant_cards?: Record<string, string>;
-  slots?: Record<string, { card?: string | null; sale?: string }>;
+  slots?: Record<string, { card?: string | null; sale?: string; sale_free?: string[] }>;
 };
-export type FramePlace = { slot: string; sale: string | null; cards: string[] };
+type OwnWheel = { sets?: Record<string, { products?: { card_id?: string }[] }> };
+/** `free`: the cards of a held slot that are sold all the same (MOCK65, FB155: a pair of curtains in a blind's place) */
+export type FramePlace = { slot: string; sale: string | null; cards: string[]; free?: string[] };
 
 /** each slot of a frame with every card it shows: the default and its wheel's options */
 export function placesOf(cfg: TourFrameCfg, wheels: Record<string, { order?: string[] }> = {}): FramePlace[] {
@@ -27,6 +32,7 @@ export function placesOf(cfg: TourFrameCfg, wheels: Record<string, { order?: str
     .map(([slot, s]) => ({
       slot,
       sale: s.sale ?? null,
+      ...(s.sale_free?.length ? { free: s.sale_free } : {}),
       cards: [...new Set([...(s.card ? [s.card] : []), ...(wheels[slot]?.order ?? []).flatMap((k) => cfg.variant_cards?.[k] ?? [])])],
     }));
 }
@@ -37,6 +43,10 @@ export function safetyHolds(places: readonly FramePlace[], ceOf: (card: string) 
   const lamps = new Map<string, SafetyHold>();
   for (const p of places)
     for (const card of p.cards) {
+      if (p.free?.includes(card)) {
+        sold.add(card);
+        continue;
+      }
       const fixed = slotHold(p.slot);
       if (fixed) holds.set(card, fixed);
       else if (!p.sale) sold.add(card);
@@ -61,6 +71,16 @@ export function readTourPlaces(dir = sitePath('tools/tour')): FramePlace[] {
       const cfg = read<TourFrameCfg>(join(dir, n));
       const m = cfg.wheels?.length && cfg.manifest ? repoPath(cfg.manifest) : null;
       const wheels = m && existsSync(m) ? (read<{ wheels?: Record<string, { order?: string[] }> }>(m).wheels ?? {}) : {};
-      return placesOf(cfg, wheels);
+      const places = placesOf(cfg, wheels);
+      // MOCK65: a frame whose wheels stand in manifests of their own (the warm-modern living room): their products are
+      // shown there too, so a lamp it sells (FB77) is not taken off the shop by another frame that holds it
+      for (const w of cfg.wheel_manifests ?? []) {
+        const f = [repoPath(cfg.layers ?? '', w), repoPath(w)].find((x) => existsSync(x));
+        const own = f ? (read<{ wheels?: Record<string, OwnWheel> }>(f).wheels ?? {}) : {};
+        for (const p of places)
+          for (const s of Object.values(own[p.slot]?.sets ?? {}))
+            for (const { card_id } of s.products ?? []) if (card_id && !p.cards.includes(card_id)) p.cards.push(card_id);
+      }
+      return places;
     });
 }

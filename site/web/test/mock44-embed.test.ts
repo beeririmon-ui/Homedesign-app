@@ -111,6 +111,26 @@ const DRAFT = [
   'vanity-tray-cj-walnut-oval-23x18',
   'toothbrush-cup-aliexpress-black-ceramic-7-8x10-5',
   'pool-cj-carbonized-wood-pedestal-candlestick',
+  // FB65: held (tools/tour/holds.json), an option of the country bedroom's lamps since MOCK65
+  'bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696',
+  // MOCK65: new with the Mediterranean and the boho kitchens and bedrooms and the wheels' options: a draft card (its colours
+  // and visual weight unfilled), a pool card without a page, a price in shekels, or no price or shipping line yet
+  'basket-aliexpress-seaweed-wicker-basket-rattan-977022',
+  'bedding-aliexpress-boho-3d-tufted-cut-500672',
+  'bookends-aliexpress-beech-l-arch-17x12',
+  'candle-holders-cj-clay-low-pillar-9-5x7',
+  'condiment-set-ikea-intressant-acacia-mill-27',
+  'curtains-aliexpress-beige-linen-sheer-curtains-554205',
+  'desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819',
+  'desk-organizer-aliexpress-rattan-pen-cup-8x9',
+  'paper-towel-holder-aliexpress-1pc-bamboo-paper-towel-316063',
+  'pool-cj-linen-look-tassel-curtain',
+  'pool-cj-travertine-organic-tray-24',
+  'pendant-aliexpress-rustic-woven-pendant-light-200914-kids',
+  'soap-dispenser-aliexpress-beige-travertine-bathroom-accessorie-528496',
+  'table-runner-aliexpress-boho-macrame-table-runners-263532-dining',
+  'tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525',
+  'waste-basket-aliexpress-hyacinth-taper-19x28',
 ];
 const cfgs = readdirSync(url('../../tools/tour/'))
   .filter((n) => /^[a-z0-9-]+\.[a-z0-9-]+\.json$/.test(n))
@@ -143,7 +163,7 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
     // MOCK57 (FB148): the twelve new frames share a pool of their own; MOCK58: and the halls' and the work rooms' twelve
     // MOCK63: and the country and boho bathrooms' four
     // MOCK64: and the Japandi bathroom's and bedroom's four
-    expect(cfgs.filter((x) => x.c.pool === 'm57')).toHaveLength(32);
+    expect(cfgs.filter((x) => x.c.pool === 'm57')).toHaveLength(40);
     for (const { c } of cfgs) expect(['m44', 'm57']).toContain(c.pool);
   });
   for (const { n, c } of cfgs)
@@ -214,17 +234,17 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
     );
     expect(counts).toEqual({
       'bath--nordic': 13,
-      // MOCK64 (FB157): less the ledge candles and the desk tray the perspective audit took out, and the bedroom's lamps
-      'bath-b1--nordic': 13,
+      // MOCK65: the ledge candles, the desk tray and the bedroom's lamps are back, drawn again at the right angle (FB157)
+      'bath-b1--nordic': 14,
       'boy--nordic': 9,
       'entry-c0--nordic': 1,
       'entry-h0--nordic': 8,
       'girl--nordic': 9,
-      'master--modern-country': 13,
+      'master--modern-country': 15,
       'master--nordic': 12,
-      'master-mb1--modern-country': 11,
+      'master-mb1--modern-country': 13,
       'master-mb1--nordic': 14,
-      'work--nordic': 9,
+      'work--nordic': 10,
     });
   });
 });

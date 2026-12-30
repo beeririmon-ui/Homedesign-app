@@ -186,7 +186,8 @@ describe('MOCK43 EMPTY-1: the style menu counts every room of the tour', () => {
     expect(S.styleRooms(nordic)).toEqual({ all: 8, furnished: 8 });
     expect(S.styleStatusHe(nordic)).toBe('8 חדרים בסיור');
     const boho = S.STYLES.find((s) => s.id === 'boho')!;
-    expect(S.styleStatusHe(boho)).toMatch(/^8 חדרים בסיור · 6 עם מוצרים$/);
+    // MOCK65: and its kitchen and its bedroom: the whole house
+    expect(S.styleStatusHe(boho)).toBe('8 חדרים בסיור');
     expect(S.styleStatusHe(S.STYLES[0]!)).toBe('הסיור המלא');
   });
 });

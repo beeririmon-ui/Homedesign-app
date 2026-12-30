@@ -60,8 +60,9 @@ test.describe('MOCK57: the FB148 rooms', () => {
   test.describe.configure({ timeout: 300_000 });
   // MOCK58 (2026-12-26): and the halls' and the work rooms' twelve; MOCK63 (2026-12-29): the Nordic house whole, the
   // modern-country bedroom and the country and boho bathrooms
-  // MOCK64 (2026-12-29): the Japandi bathroom and bedroom, two frames each
-  test('all forty-two frames are in the tour', () => expect(FRAMES).toHaveLength(42));
+  // MOCK64 (2026-12-29): the Japandi bathroom and bedroom, two frames each; MOCK65: the Mediterranean and the boho
+  // kitchens and bedrooms
+  test('all fifty frames are in the tour', () => expect(FRAMES).toHaveLength(50));
 
   for (const f of FRAMES)
     test(`${f.room}: its products, a wheel, the cart`, async ({ browser }) => {

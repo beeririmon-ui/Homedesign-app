@@ -1,26 +1,60 @@
 {
   "note": "MOCK22 (2026-12-09, FB59): the products the tour shows and does not sell now, by card, in every frame and style that shows them. Read by tools/make-tour-room.ts: `unsold` reads \"עוד לא במכירה\" (no price, no product page, FB56's one state); `soon` is FB43's placeholder (\"בקרוב, ממבחר החנויות השותפות\", no price, no cart, its /soon/ page), on that option only. The shop's record of a held card is not read, so a price row added later does not put it on sale by itself: a line comes back by deleting it (the coordinator, when the owner's condition is met). A line no frame shows stops the build (tools/make-tour-rooms.ts). MOCK23 (QA SB3): tools/build-catalog.ts reads it too: a held card is sold nowhere, no product page in any build. Prices are data/economics/products.json's and are not changed here. MOCK24 (2026-12-10): the M0-MED pot (FB57) and the M0-MC wall sconce pair (FB65). MOCK25 (2026-12-11): the Nordic kitchen (D1-N, D2-N) and the boho living room (M0-B) show the FB72 lamps: their `pending_room` is removed (the pleated pendant's country kitchen waits too; the pendant is shown in D1-N). MOCK26 (2026-12-12, FB77: the owner puts the lamps without a declared CE on sale now, which ends FB72): the four FB72 holds are removed (dining-pendant-aliexpress-pleated-cone-shade-41, bedside-sconces-cj-linen-wave-flush, wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640, pendant-aliexpress-dense-woven-rattan-dome-pendant); each has its data/economics/products.json row, so none stays held. The modern-country kitchen's flower sconce has its row too (the `-on` card) and is not held.",
   "cards": {
-    "ledge-planter-aliexpress-ribbed-stoneware-pot-13x11-302453": {
+    "bedding-cj-muslin-cotton-duvet-dune": {
       "state": "soon",
-      "decision": "MOCK64 (the coordinator, 2026-12-29)",
-      "why": "the Japandi bathroom's ledge pot, B1's second option: the card says the supplier gives no shipping to Israel; \"כמו בחדר, בקרוב\" until a freight line is confirmed",
-      "pending_room": "FB157: the perspective audit took its layer out of the bathroom until it is drawn again; the hold keeps the card off the shop"
+      "decision": "MOCK65 (the coordinator, 2026-12-30)",
+      "why": "CJ took the SKU CJCS281437509IR off its shelves (data/leads/cj-stock-audit-2026-12-30.json): \"כמו בחדר, בקרוב\" wherever it is shown, until another SKU replaces it"
     },
-    "pendant-cj-scalloped-pleated-bell": {
+    "bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696": {
       "state": "unsold",
-      "decision": "FB59",
-      "why": "the pleated pendant (the warm-modern D1 pendant wheel and the M0-W pendant wheel): ₪519 at 40% is above the market and the listing declares no CE (S2B); the owner: find another with CE at the market price, else lower ₪519 a little. Not for sale until then"
+      "decision": "FB65",
+      "why": "the modern-country living room's wall sconce pair (M0-MC): at the FB55 rule P25 is ₪699, 12% over the market top (₪480–624), so it is not lowered; \"עוד לא במכירה\" until an alternative with CE is found"
+    },
+    "bedspread-cj-muslin-blanket-beige-150x200": {
+      "state": "soon",
+      "decision": "MOCK65 (the coordinator, 2026-12-30)",
+      "why": "CJ took the SKU CJCS235508402BY off its shelves (data/leads/cj-stock-mock66-2026-12-30.json): \"כמו בחדר, בקרוב\" wherever it is shown, until another SKU replaces it"
+    },
+    "bookends-cj-black-walnut-l-bookend-pair": {
+      "state": "soon",
+      "decision": "MOCK65 (the coordinator, 2026-12-30)",
+      "why": "CJ took the SKU CJJT153259701AZ off its shelves (data/leads/cj-stock-audit-2026-12-30.json): \"כמו בחדר, בקרוב\" wherever it is shown, until another SKU replaces it"
+    },
+    "bookends-cj-black-walnut-l-bookend-pair-kids": {
+      "state": "soon",
+      "decision": "MOCK65 (the coordinator, 2026-12-30)",
+      "why": "CJ took the SKU CJJT153259701AZ off its shelves (data/leads/cj-stock-audit-2026-12-30.json): \"כמו בחדר, בקרוב\" wherever it is shown, until another SKU replaces it"
     },
     "coffee-table-idana-javorina-olia-natural": {
       "state": "unsold",
       "decision": "FB59 (FB12-T)",
       "why": "an Israeli retailer's product (IDANA), M0-W: \"Replace them with our products\"; not for sale until our own replaces it"
     },
+    "floor-vase-cj-wabi-sabi-floor-vase-white": {
+      "state": "soon",
+      "decision": "MOCK65 (the coordinator, 2026-12-30)",
+      "why": "CJ took the SKU CJYD219411603CX off its shelves (data/leads/cj-stock-audit-2026-12-30.json): \"כמו בחדר, בקרוב\" wherever it is shown, until another SKU replaces it"
+    },
+    "ledge-planter-aliexpress-ribbed-stoneware-pot-13x11-302453": {
+      "state": "soon",
+      "decision": "MOCK64 (the coordinator, 2026-12-29)",
+      "why": "the Japandi bathroom's ledge pot, B1's second option: the card says the supplier gives no shipping to Israel; \"כמו בחדר, בקרוב\" until a freight line is confirmed"
+    },
     "nightstand-objects-foxhome-hiba-ceramic-candle-500g-cream": {
       "state": "unsold",
       "decision": "FB59",
       "why": "an Israeli retailer's product (Fox Home), W0's desk candle: \"Replace them with our products\"; not for sale until our own replaces it"
+    },
+    "pendant-cj-scalloped-pleated-bell": {
+      "state": "unsold",
+      "decision": "FB59",
+      "why": "the pleated pendant (the warm-modern D1 pendant wheel and the M0-W pendant wheel): ₪519 at 40% is above the market and the listing declares no CE (S2B); the owner: find another with CE at the market price, else lower ₪519 a little. Not for sale until then"
+    },
+    "planter-mashtelaadhabait-wide-lip-42": {
+      "state": "unsold",
+      "decision": "FB57 (QA docs/qa/qa-m0med-fix23-2026-12-09.json)",
+      "why": "the Mediterranean living room's pot (M0-MED): \"Find another pot\": Mashtela sells it itself at ₪130, so it gives no margin; \"עוד לא במכירה\" until a terracotta pot at 40% with shipping to Israel is found"
     },
     "rug-cj-braided-wool-natural": {
       "state": "soon",
@@ -37,38 +71,16 @@
       "decision": "FB59 (FB43)",
       "why": "an Israeli retailer's rug (IKEA TIDTABELL), W0's rug wheel: the rugs are FB43's placeholders (\"בקרוב\"), as in the other rooms"
     },
-    "planter-mashtelaadhabait-wide-lip-42": {
-      "state": "unsold",
-      "decision": "FB57 (QA docs/qa/qa-m0med-fix23-2026-12-09.json)",
-      "why": "the Mediterranean living room's pot (M0-MED): \"Find another pot\": Mashtela sells it itself at ₪130, so it gives no margin; \"עוד לא במכירה\" until a terracotta pot at 40% with shipping to Israel is found"
-    },
-    "bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696": {
-      "state": "unsold",
-      "decision": "FB65",
-      "why": "the modern-country living room's wall sconce pair (M0-MC): at the FB55 rule P25 is ₪699, 12% over the market top (₪480–624), so it is not lowered; \"עוד לא במכירה\" until an alternative with CE is found"
-    },
-    "rug-standin-japandi-stone-flatweave-230x220": {
+    "rug-placeholder-dn-fog-grey-kitchen-runner": {
       "state": "soon",
       "decision": "FB43",
-      "why": "the Japandi dining rug (D1-J and D2-J): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
+      "why": "the Nordic kitchen runner (D2-N): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
       "pending_room": "the frame shows this rug slot without a card id (FB43 placeholder); the hold keeps the card off the shop"
     },
-    "rug-standin-japandi-stone-flatweave-50x280": {
+    "rug-placeholder-dn-oat-flat-weave": {
       "state": "soon",
       "decision": "FB43",
-      "why": "the Japandi kitchen runner (D1-J and D2-J): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
-      "pending_room": "the frame shows this rug slot without a card id (FB43 placeholder); the hold keeps the card off the shop"
-    },
-    "rug-standin-japandi-stone-flatweave-240x340": {
-      "state": "soon",
-      "decision": "FB43",
-      "why": "the Japandi living-room rug (M0-J): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
-      "pending_room": "the frame shows this rug slot without a card id (FB43 placeholder); the hold keeps the card off the shop"
-    },
-    "rug-standin-mediterranean-jute-flatweave-240x340": {
-      "state": "soon",
-      "decision": "FB43",
-      "why": "the Mediterranean living-room rug (M0-MED): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
+      "why": "the Nordic dining rug (D1-N): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
       "pending_room": "the frame shows this rug slot without a card id (FB43 placeholder); the hold keeps the card off the shop"
     },
     "rug-placeholder-m0b-kilim-terracotta": {
@@ -83,16 +95,28 @@
       "why": "the modern-country living-room rug (M0-MC): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
       "pending_room": "the frame shows this rug slot without a card id (FB43 placeholder); the hold keeps the card off the shop"
     },
-    "rug-placeholder-dn-oat-flat-weave": {
+    "rug-standin-japandi-stone-flatweave-230x220": {
       "state": "soon",
       "decision": "FB43",
-      "why": "the Nordic dining rug (D1-N): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
+      "why": "the Japandi dining rug (D1-J and D2-J): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
       "pending_room": "the frame shows this rug slot without a card id (FB43 placeholder); the hold keeps the card off the shop"
     },
-    "rug-placeholder-dn-fog-grey-kitchen-runner": {
+    "rug-standin-japandi-stone-flatweave-240x340": {
       "state": "soon",
       "decision": "FB43",
-      "why": "the Nordic kitchen runner (D2-N): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
+      "why": "the Japandi living-room rug (M0-J): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
+      "pending_room": "the frame shows this rug slot without a card id (FB43 placeholder); the hold keeps the card off the shop"
+    },
+    "rug-standin-japandi-stone-flatweave-50x280": {
+      "state": "soon",
+      "decision": "FB43",
+      "why": "the Japandi kitchen runner (D1-J and D2-J): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
+      "pending_room": "the frame shows this rug slot without a card id (FB43 placeholder); the hold keeps the card off the shop"
+    },
+    "rug-standin-mediterranean-jute-flatweave-240x340": {
+      "state": "soon",
+      "decision": "FB43",
+      "why": "the Mediterranean living-room rug (M0-MED): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
       "pending_room": "the frame shows this rug slot without a card id (FB43 placeholder); the hold keeps the card off the shop"
     }
   }

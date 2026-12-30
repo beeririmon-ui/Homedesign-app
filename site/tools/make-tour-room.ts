@@ -94,6 +94,12 @@ type SlotCfg = {
   /** MOCK6: the short line the visitor reads in place of a price ("לא במכירה"), and why, in a sentence */
   sale_he?: string;
   sale_why_he?: string;
+  /** MOCK65 (FB155): the cards of this held slot that are sold all the same: a pair of panel curtains without a cord in the
+   *  place of a Roman blind (its rule, EN 13120, is about the blind's cord) */
+  sale_free?: string[];
+  /** MOCK65 (FB155): the option of its wheel the slot opens with, where that is not the manifest's own row (the children's
+   *  short pair, in place of the Roman blind): the gate still checks the folder's frame, and the page starts on this one */
+  opens?: string;
   /** MOCK20 (PR1): false: the layer, its shadow and its mark are the internal build's only (HD_PUBLIC=0); the preview and
    *  share builds drop them (M0-J's frames over the sofa). A manifest row's own `public: false` says the same */
   public?: false;
@@ -427,7 +433,8 @@ const order = [...pieces.keys()];
  *  wrote it on their frames over the sofa under PR1: M0-J, M0-MED, M0-MC) is no longer read, and a print slot never takes it */
 const pubOff = new Set(order.filter((id) => c.slots[id]!.public === false));
 for (const id of pubOff)
-  if (/^(framed-art|framed-prints|gallery-art|picture-lights)(-\d+)?$/.test(c.slots[id]!.of ?? id)) fail(`slot ${id}: public: false on a print (FB67: prints are public)`);
+  if (/^(framed-art|framed-prints|gallery-art|picture-lights)(-\d+)?$/.test(c.slots[id]!.of ?? id))
+    fail(`slot ${id}: public: false on a print (FB67: prints are public)`);
 // MOCK20 (M0J-L12): a slot that enters with another enters with one that is in the frame and enters on its own
 for (const id of order) {
   const w = c.slots[id]!.reveal_with;
@@ -456,7 +463,12 @@ const raw = async (f: string, ch: 1 | 3 | 4): Promise<Buffer> => {
   if (v && v.ch === ch) b = v.data;
   else if (c.plate_upscale && f === PLATE) {
     // MOCK44: the approved 1920 frame at the canvas's size, as the render tools cut the layers on it
-    const { data, info } = await sharp(join(dir, f)).removeAlpha().resize(W, H, { kernel: 'lanczos3' }).toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
+    const { data, info } = await sharp(join(dir, f))
+      .removeAlpha()
+      .resize(W, H, { kernel: 'lanczos3' })
+      .toColourspace('srgb')
+      .raw()
+      .toBuffer({ resolveWithObject: true });
     if (ch !== 3 || info.channels !== 3) fail(`the plate is read as RGB only`);
     b = data;
   } else {
@@ -752,8 +764,9 @@ for (const id of WHEELS) {
 const wheelOpts = new Map(WHEELS.map((id) => [id, optsOf.get(id)!]));
 for (const id of WHEELS) if (pubOff.has(id)) fail(`the wheel ${id} is public: false: a wheel of the internal build only is not supported`);
 const isWheel = (id: string) => wheelOpts.has(id);
-/** MOCK6: a wheel of many options (4–12): a patch file each, loaded only when chosen; two or three sit on the atlas */
-const many = (id: string) => wheelOpts.get(id)!.length > 3;
+/** MOCK6: a wheel of many options: a patch file each, loaded only when chosen; the others sit on the atlas. MOCK65: from six
+ *  (it was four): the curtains' wheels have four and five, and a file each, twice, was 40 files of the Artifact's 500 */
+const many = (id: string) => wheelOpts.get(id)!.length > 5;
 // options a config's own `wheels` leaves out (a wheel not wanted yet) are said and never composed
 const leftOut = [...optsOf.keys()].filter((id) => !isWheel(id));
 if (leftOut.length) console.log(`make-tour-room ${CFG}: options left out of the wheels: ${leftOut.join(', ')}`);
@@ -761,6 +774,21 @@ if (leftOut.length) console.log(`make-tour-room ${CFG}: options left out of the 
 if (keptEarlier.length) console.log(`make-tour-room ${CFG}: a later wheel manifest lists again with other files (the earlier kept): ${keptEarlier.join(', ')}`);
 if (otherFrames.length) console.log(`make-tour-room ${CFG}: wheels of another frame, not ${FRAME}'s: ${otherFrames.join(', ')}`);
 for (const g of glowEntries) if (g.slot && isWheel(g.slot)) g.pos = 1;
+// MOCK65 (FB155): a slot that opens with another option: that one is the frame's row from here on (the lights are masked by
+// it, the count and the first picture are its), and a glow stays with the product it was drawn for
+for (const [id, s] of Object.entries(c.slots)) {
+  if (!s.opens) continue;
+  const opts = wheelOpts.get(id) ?? fail(`slot ${id}: opens with ${s.opens}, and has no wheel`);
+  const i = opts.findIndex((o) => o.product === s.opens);
+  if (i < 1 || opts[i]!.rows.length > 1 || pieces.get(id)!.length > 1) fail(`slot ${id}: opens with ${s.opens}, which is not a one-layer option of its wheel`);
+  const o = opts[i]!;
+  opts.splice(i, 1);
+  opts.unshift(o);
+  const row = pieces.get(id)![0]!;
+  Object.assign(row, { product: o.product, layer: o.layer, shadow: o.shadow });
+  s.card = o.card;
+  for (const g of glowEntries) if (g.slot === id) g.pos = 2; // the folder's own row is the second one now
+}
 
 // ---------- the gate: the source layers in this order give the approved composite, to the pixel ----------
 /** numpy's rint: half to even (the render tools' compose_one and light_one round with it) */
@@ -865,7 +893,14 @@ let gateNote = '';
         ...(c.manifest_frame ? ['--frame', c.manifest_frame] : []),
         // MOCK25: a split manifest's frame (its rows' `frame`) and the default rows of `wheel_rows`
         ...(splitFormat && c.frame_id ? ['--frame-id', c.frame_id] : []),
-        ...(c.wheel_rows ? ['--rows', Object.entries(c.wheel_rows).map(([s, p]) => `${s}=${p}`).join(',')] : []),
+        ...(c.wheel_rows
+          ? [
+              '--rows',
+              Object.entries(c.wheel_rows)
+                .map(([s, p]) => `${s}=${p}`)
+                .join(','),
+            ]
+          : []),
       ];
       const out = execFileSync('python3.12', ['-I', '-B', ...args, ...(skip.length ? ['--skip', skip.join(',')] : [])], { encoding: 'utf8' });
       const g = JSON.parse(out) as { max: number; differing: number; size: [number, number]; swapped: string[] };
@@ -972,8 +1007,7 @@ if (aAll && WHEELS.length) {
       const [ad, ao] = [await raw(def.layer, 4), await raw(o.layer, 4)];
       // the pixels where the option covers more or less than the default, and some light falls
       const at: number[] = [];
-      for (let i = 0; i < W * H; i++)
-        if (ad[i * 4 + 3] !== ao[i * 4 + 3] && Ls.some((L) => L[i * 3]! || L[i * 3 + 1]! || L[i * 3 + 2]!)) at.push(i);
+      for (let i = 0; i < W * H; i++) if (ad[i * 4 + 3] !== ao[i * 4 + 3] && Ls.some((L) => L[i * 3]! || L[i * 3 + 1]! || L[i * 3 + 2]!)) at.push(i);
       if (!at.length) continue;
       // the room with the option there, before the light, and how much of the light its products leave
       const st = new Float64Array(at.length * 3);
@@ -1116,7 +1150,12 @@ const shell = plan.style_shells_1_3_1?.[c.style]?.[shellKey];
 const shellCam = shell?.cameras?.[c.camera] as Camera | undefined;
 // MOCK24: M0-MC's manifest names its camera's place `position` and its lens `lens_mm` (the clay's names)
 // MOCK25: a split manifest without a camera (M0-B, the Nordic kitchen): the brief's camera, in the config (`camera_def`)
-const mc0 = c.camera_from_manifest ? ((m.camera ?? c.camera_def ?? fail(`${c.manifest} has no camera`)) as NonNullable<Manifest['camera']> & { position?: [number, number, number]; lens_mm?: number }) : null;
+const mc0 = c.camera_from_manifest
+  ? ((m.camera ?? c.camera_def ?? fail(`${c.manifest} has no camera`)) as NonNullable<Manifest['camera']> & {
+      position?: [number, number, number];
+      lens_mm?: number;
+    })
+  : null;
 const mc = mc0 ? { ...mc0, loc: mc0.loc ?? mc0.position ?? fail(`${c.manifest}: a camera without a place`), lens: mc0.lens ?? mc0.lens_mm } : null;
 const cam: Camera = mc
   ? { id: c.camera, loc: mc.loc, yaw_deg_left: mc.yaw, u0: mc.u0, v0: mc.v0 }
@@ -1408,7 +1447,15 @@ const studioRowsOf = (f: string): StudioRow[] => {
   return Object.entries(j.stills ?? {}).flatMap(([product, x]) => {
     const l = layers.find((y) => y.product === product);
     if (x.pass !== true || !l) return [];
-    return [{ variant: product, room: GROUP, slot: l.slot, webp: relative(REPO, join(f, '..', x.file)), products: [{ card_id: c.slots[tourSlotOf(l)]?.card ?? product, sku: null }] }];
+    return [
+      {
+        variant: product,
+        room: GROUP,
+        slot: l.slot,
+        webp: relative(REPO, join(f, '..', x.file)),
+        products: [{ card_id: c.slots[tourSlotOf(l)]?.card ?? product, sku: null }],
+      },
+    ];
   });
 };
 /** MOCK29: a style's rounds QA passed, beside its manifest.json (tools/studio-rounds.json: FB82's planter grey); a line
@@ -1444,7 +1491,9 @@ const studioRows = studioAll.filter((r) => !excluded.has(stillKey(r)) && !exclud
  *  still stays out */
 const STILLS_ROWS = join(GENERATED, 'stills.rows.json');
 const stillRows: StudioRow[] =
-  !process.env.HD_WHEEL_STUDIO && !process.env.HD_TOUR_GENERATED && existsSync(STILLS_ROWS) ? read<{ rows: StudioRow[] }>(STILLS_ROWS).rows.filter((r) => !excluded.has(stillKey(r))) : [];
+  !process.env.HD_WHEEL_STUDIO && !process.env.HD_TOUR_GENERATED && existsSync(STILLS_ROWS)
+    ? read<{ rows: StudioRow[] }>(STILLS_ROWS).rows.filter((r) => !excluded.has(stillKey(r)))
+    : [];
 const studioFile = (r: StudioRow) => (isAbsolute(r.webp) ? r.webp : repoPath(r.webp));
 /** MOCK12: every picture a product of this frame is shown by outside the room (the strip, the wheel, the card): one for
  *  a product that does not change, one an option for a wheel */
@@ -1774,7 +1823,9 @@ else {
       const s = await sheet(prods, pa, pg, 4);
       const meta = await s.metadata();
       pages.product.push([meta.width!, meta.height!]);
-      await s.webp(c.pool ? { lossless: true, effort: 2 } : { nearLossless: true, quality: 60, effort: 5 }).toFile(join(OUT, `atlas.product.${pg + 1}.${Wt}.webp`));
+      await s
+        .webp(c.pool ? { lossless: true, effort: 2 } : { nearLossless: true, quality: 60, effort: 5 })
+        .toFile(join(OUT, `atlas.product.${pg + 1}.${Wt}.webp`));
     }
     for (let pg = 0; pg <= Math.max(...sa.map((a) => a.page)); pg++) {
       const s = await sheet(shads, sa, pg, 3);
@@ -1899,7 +1950,9 @@ else {
   for (const Wt of new Set(Object.values(WIDTHS))) {
     const b = sharp(join(dir, PLATE)).removeAlpha();
     // the house's own base setting (tools/make-house.ts BASE_WEBP_Q: lossy q90 shows on plaster at 1:1)
-    await (Wt === W && !c.plate_upscale ? b : b.resize({ width: Wt, kernel: 'lanczos3' })).webp({ quality: 95, effort: 5 }).toFile(join(OUT, `base.${Wt}.webp`));
+    await (Wt === W && !c.plate_upscale ? b : b.resize({ width: Wt, kernel: 'lanczos3' }))
+      .webp({ quality: 95, effort: 5 })
+      .toFile(join(OUT, `base.${Wt}.webp`));
     // MOCK20: the empty room's base (the unlit plate), the same way. MOCK26b (FB77): a room whose empty plate is its own
     // plate (the stage-1 or clean plate the stack is gated on) reads the base's file: no second copy to fetch
     if (c.empty_plate && c.empty_plate !== PLATE) {
@@ -1955,7 +2008,9 @@ else {
     const cs = await sheet(cardPieces, ca, pg, 4);
     const meta = await cs.metadata();
     cardSheets.push([meta.width!, meta.height!]);
-    await cs.webp(c.pool ? { lossless: true, effort: 2 } : { quality: 88, alphaQuality: 100, effort: 5 }).toFile(join(OUT, `${pageName('cards', pg + 1)}.${CARD}.webp`));
+    await cs
+      .webp(c.pool ? { lossless: true, effort: 2 } : { quality: 88, alphaQuality: 100, effort: 5 })
+      .toFile(join(OUT, `${pageName('cards', pg + 1)}.${CARD}.webp`));
   }
   // MOCK8 (FB20), MOCK12: the studio pictures, every product's that has one, on sheets (the Artifact's file limit). MOCK63:
   // a sheet of up to 8 × 8 cells, so a frame's pictures are one file, not two or three: the strip under the room reads
@@ -2061,7 +2116,16 @@ const namedSku = (p: Shop | undefined, product: string, card: string | null): No
  * same path as any option's: tools/build-catalog.ts through data/economics/products.json). A part the shop cannot price
  * leaves the set without a price (never a guess), and the build says which.
  */
-type SetPart = { product_id: string; card_id: string; sku: string | null; variant_id: string | null; name_he: string; price_agorot: number; price_provisional: boolean; available: boolean };
+type SetPart = {
+  product_id: string;
+  card_id: string;
+  sku: string | null;
+  variant_id: string | null;
+  name_he: string;
+  price_agorot: number;
+  price_provisional: boolean;
+  available: boolean;
+};
 const setSaid: string[] = [];
 const selectionOf = (() => {
   const f = repoPath(`data/selections/${c.room}.${c.style}.json`);
@@ -2137,7 +2201,8 @@ const option = (slot: string, n: number, product: string, card: string | null) =
   const p = card && !hold ? shop.get(card) : undefined;
   const sku = namedSku(p, product, card);
   // MOCK6, the safety rule: a product shown and not sold here (or waiting for its standard) has no price and no cart
-  const held = !!c.slots[slot]!.sale || !!hold;
+  const free = !!card && !!c.slots[slot]!.sale && !!c.slots[slot]!.sale_free?.includes(card);
+  const held = (!!c.slots[slot]!.sale && !free) || !!hold;
   const key = `${slot}:${n}`;
   // MOCK27 (FB78): a set of the room's is the sum of its parts, every part priced, or no price at all
   const set = !card ? setParts(slot, product) : null;
@@ -2164,6 +2229,7 @@ const option = (slot: string, n: number, product: string, card: string | null) =
     ...(setOk ? { parts: set!.parts } : {}),
     // MOCK22 (FB59, FB43): a card held as the studio's placeholder ("בקרוב"): this option's own line, its /soon/ page
     ...(hold?.state === 'soon' ? { sale: SOON } : {}),
+    ...(free ? { for_sale: true as const } : {}),
     dims_he: p ? dimsHe(p.dimensions_cm, c.slots[slot]!.kind) : null,
     // MOCK13.2: a candle cup sold empty, a diffuser sold without reeds or oil: the close-up says it beside the price
     ...(p && card && contentsHe[card] ? { contents_he: contentsHe[card] } : {}),
@@ -2246,15 +2312,16 @@ const slots = await Promise.all(
       // MOCK24 (FB54): the mark opens no card (shown, not sold, no card and no photos of its listing)
       ...(cfg.open_card === false ? { open_card: false as const } : {}),
       // MOCK6, the safety rule: shown and not sold here, or waiting for its standard (the line the visitor reads, and why)
-      sale: cfg.sale === 'soon'
-        ? SOON
-        : cfg.sale
-        ? {
-            state: cfg.sale,
-            label_he: cfg.sale_he ?? fail(`slot ${id}: sale without sale_he`),
-            why_he: cfg.sale_why_he ?? fail(`slot ${id}: sale without sale_why_he`),
-          }
-        : undefined,
+      sale:
+        cfg.sale === 'soon'
+          ? SOON
+          : cfg.sale
+            ? {
+                state: cfg.sale,
+                label_he: cfg.sale_he ?? fail(`slot ${id}: sale without sale_he`),
+                why_he: cfg.sale_why_he ?? fail(`slot ${id}: sale without sale_why_he`),
+              }
+            : undefined,
       // a fixed piece of furniture is composed like any layer and has no option to show: one, with no card
       options: cfg.fixed
         ? [
@@ -2289,8 +2356,12 @@ const slots = await Promise.all(
  *  page maps a point of the frame (canvas uv) to the print's own uv with the inverse */
 const squareTo = (q: [number, number][]): number[] => {
   const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q as [[number, number], [number, number], [number, number], [number, number]];
-  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
-  const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  const dx1 = x1 - x2,
+    dx2 = x3 - x2,
+    dx3 = x0 - x1 + x2 - x3;
+  const dy1 = y1 - y2,
+    dy2 = y3 - y2,
+    dy3 = y0 - y1 + y2 - y3;
   const den = dx1 * dy2 - dx2 * dy1;
   const g = (dx3 * dy2 - dx2 * dy3) / den;
   const h = (dx1 * dy3 - dx3 * dy1) / den;
@@ -2298,7 +2369,9 @@ const squareTo = (q: [number, number][]): number[] => {
 };
 const inv3 = (m: number[]): number[] => {
   const [a, b, c3, d, e, f, g, h, i] = m as [number, number, number, number, number, number, number, number, number];
-  const A = e * i - f * h, B = -(d * i - f * g), C = d * h - e * g;
+  const A = e * i - f * h,
+    B = -(d * i - f * g),
+    C = d * h - e * g;
   const det = a * A + b * B + c3 * C;
   const r = [A, -(b * i - c3 * h), b * f - c3 * e, B, a * i - c3 * g, -(a * f - c3 * d), C, -(a * h - b * g), a * e - b * d].map((x) => x / det);
   return r.map((x) => x / r[8]!);
@@ -2326,9 +2399,23 @@ if (c.print_wheel) {
   if (layer0.startsWith('virtual/')) fail(`print_wheel: ${pw.slot} is a merge of rows: not supported`);
   writeFileSync(join(tmp, 'quads.json'), JSON.stringify(pw.quads));
   const sh = JSON.parse(
-    execFileSync('python3.12', ['-I', '-B', sitePath('tools/tour/print_quads.py'), 'shade', join(dir, layer0), join(tmp, 'quads.json'), join(tmp, 'shade.png'), '--ref', pw.ref ?? 'self'], {
-      encoding: 'utf8',
-    }),
+    execFileSync(
+      'python3.12',
+      [
+        '-I',
+        '-B',
+        sitePath('tools/tour/print_quads.py'),
+        'shade',
+        join(dir, layer0),
+        join(tmp, 'quads.json'),
+        join(tmp, 'shade.png'),
+        '--ref',
+        pw.ref ?? 'self',
+      ],
+      {
+        encoding: 'utf8',
+      },
+    ),
   ) as { box: [number, number, number, number]; gain: number[]; hidden_px: number; clean: number[] };
   // a print area that is not blank (a rendered print) is listed, never drawn over (FB67, MOCK24's brief)
   const dirty = sh.clean.map((v, i) => [i + 1, v] as const).filter(([, v]) => v > 4);
@@ -2347,7 +2434,10 @@ if (c.print_wheel) {
   const aspect = sw / sh2;
   const art = read<{ drop: Record<string, string> }>(sitePath('tools/tour/print-art.json'));
   const CACHE = sitePath('.cache/supplier-images');
-  type PCard = { id: string; options?: { axes?: { id: string; values: { id: string; label_he?: string }[] }[]; skus?: { id: string; values: Record<string, string>; image?: string }[] } };
+  type PCard = {
+    id: string;
+    options?: { axes?: { id: string; values: { id: string; label_he?: string }[] }[]; skus?: { id: string; values: Record<string, string>; image?: string }[] };
+  };
   const options: Record<string, unknown>[] = [];
   const tpl = s0.options[0]! as Record<string, unknown>;
   for (const o of pw.options) {
@@ -2369,7 +2459,15 @@ if (c.print_wheel) {
       return { d, sku, v, file, drop: art.drop[`${o.card}:${d}`], label_he: axis?.values.find((x) => x.id === d)?.label_he ?? d };
     });
     const why = parts.flatMap((x) =>
-      !x.sku ? [`${x.d}: no SKU at ${pw.size}`] : x.drop ? [`${x.d}: dropped (${x.drop})`] : !x.v || x.v.retail_agorot == null ? [`${x.d}: no price`] : !x.file || !existsSync(x.file) ? [`${x.d}: no picture in the cache`] : [],
+      !x.sku
+        ? [`${x.d}: no SKU at ${pw.size}`]
+        : x.drop
+          ? [`${x.d}: dropped (${x.drop})`]
+          : !x.v || x.v.retail_agorot == null
+            ? [`${x.d}: no price`]
+            : !x.file || !existsSync(x.file)
+              ? [`${x.d}: no picture in the cache`]
+              : [],
     );
     if (why.length) {
       printSaid.push(`${label}: ${why.join('; ')}`);
@@ -2377,11 +2475,28 @@ if (c.print_wheel) {
     }
     const n = options.length + 1;
     const strip = JSON.parse(
-      execFileSync('python3.12', ['-I', '-B', sitePath('tools/tour/print_quads.py'), 'strip', join(tmp, `print-${n}.png`), '--aspect', String(aspect), '--h', '560', ...parts.map((x) => x.file!)], {
-        encoding: 'utf8',
-      }),
+      execFileSync(
+        'python3.12',
+        [
+          '-I',
+          '-B',
+          sitePath('tools/tour/print_quads.py'),
+          'strip',
+          join(tmp, `print-${n}.png`),
+          '--aspect',
+          String(aspect),
+          '--h',
+          '560',
+          ...parts.map((x) => x.file!),
+        ],
+        {
+          encoding: 'utf8',
+        },
+      ),
     ) as { w: number; h: number; panels: [number, number, number, number][] };
-    await sharp(join(tmp, `print-${n}.png`)).webp({ quality: 84, effort: 6 }).toFile(join(OUT, `print-${n}.webp`));
+    await sharp(join(tmp, `print-${n}.png`))
+      .webp({ quality: 84, effort: 6 })
+      .toFile(join(OUT, `print-${n}.webp`));
     const price = parts.reduce((a, x) => a + x.v!.retail_agorot!, 0);
     const base = p.name_he.split(/,| · | — /)[0]!.trim();
     const src = `${REL}/print-${n}`;

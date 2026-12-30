@@ -41,6 +41,8 @@ const LIT = [living, ...['master', 'master-mb1', 'bath', 'bath-b1', 'dining', 'd
 );
 /** what the room builder lets pass (tools/make-tour-room.ts LIGHT_MASK): a difference nobody sees, or a few px of it */
 const [LEVEL, PX] = [8, 60];
+/** the product's own pixels: opaque. MOCK65: a sheer curtain is never quite 255 (its default has 20 such px, 1,055 at 240) */
+const OPAQUE = 240;
 const TRUTH_C = join(SITE, '../assets/renders/living-room/warm-modern/fb13-2026-11-25/default-frame-m0w-wheel-C.png');
 
 const ready = (page: Page) => page.waitForFunction(() => window.__hdTour?.ready === true, undefined, { timeout: 90_000 });
@@ -172,7 +174,7 @@ test.describe('MOCK53: a lamp’s light by the option that is shown', () => {
           let over = 0;
           for (let y = 0; y < info.height; y++)
             for (let x = 0; x < info.width; x++) {
-              if (data[(y * info.width + x) * 4 + 3] !== 255) continue;
+              if (data[(y * info.width + x) * 4 + 3]! < OPAQUE) continue;
               const [tx, ty] = [x0 + x, y0 + y];
               if (tx < 0 || ty < 0 || tx >= lit.w || ty >= lit.h) continue;
               const i = (ty * lit.w + tx) * 4;

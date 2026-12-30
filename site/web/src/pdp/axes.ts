@@ -30,6 +30,8 @@ export function fitKind(p: Named & { description_he?: string }): FitKind | null 
   return null;
 }
 
+export const isShowerCurtain = (p: Pick<Named, 'slot'>): boolean => p.slot.replace(/-\d+$/, '') === 'shower-curtain';
+
 type Axis = ExpandedOptions['axes'][number];
 type Value = Axis['values'][number];
 export type PickerOptions = ExpandedOptions & {
@@ -83,8 +85,9 @@ const slug = (s: string, i: number): string => `x${i}-${s.replace(/[^\p{L}\p{N}]
 export function pickerOptions(p: Named, o: ExpandedOptions): PickerOptions {
   const same: PickerOptions = { ...o, split: null };
   // FB45: panel curtains and roll-up blinds (a blind's 45 sizes are 9 widths and 5 drops)
-  const kind = fitKind(p);
-  if (kind !== 'curtain' && kind !== 'blind') return same;
+  // MOCK65 (FB154): and a shower curtain, chosen by width and drop too (it has no window guide)
+  const kind = isShowerCurtain(p) ? 'shower' : fitKind(p);
+  if (kind !== 'curtain' && kind !== 'blind' && kind !== 'shower') return same;
   const ids = new Set(o.axes.map((a) => a.id));
   if (ids.has('width') || ids.has('length')) return same;
   const src = o.axes.find((a) => a.values.length > 1 && a.values.every((v) => curtainParts(v.label_he)));
@@ -123,7 +126,7 @@ export function pickerOptions(p: Named, o: ExpandedOptions): PickerOptions {
       : []),
     axisOf(
       'width',
-      kind === 'blind' ? 'רוחב' : 'רוחב יריעה',
+      kind === 'curtain' ? 'רוחב יריעה' : 'רוחב',
       all.map((x) => ({ id: `w${fmt(x.w)}`, label_he: `${fmt(x.w)} ס"מ`, sort: x.w })),
     ),
     axisOf(
@@ -192,6 +195,24 @@ export function skuSize(o: PickerOptions, sku: OptionSku): SkuSize | null {
     if (a.id === 'length' || a.id === 'width') return { text: `${a.name_he} ${s.text}`, w: null, h: null, one: s.one };
   }
   return null;
+}
+
+/**
+ * MOCK65 (FB154: "שיהיה כתוב האורך בברור"): what a curtain's page says about its drop: the size of the option chosen, the
+ * drop of the one the room shows, and a line where the drop needs a hem (the drops sold longer than most rooms' rails, and
+ * the children's short pair) or, on a 200 cm shower curtain, the rod's height.
+ */
+export const HEM_DROPS = new Set([213, 260, 274, 300]);
+export type CurtainSize = { w: number; h: number; room_h: number | null; note_he: string | null };
+export function curtainSize(p: Named & { description_he?: string }, size: SkuSize | null, room: SkuSize | null): CurtainSize | null {
+  const shower = isShowerCurtain(p);
+  if ((!shower && fitKind(p) !== 'curtain') || !size?.w || !size.h) return null;
+  const note_he = HEM_DROPS.has(size.h)
+    ? `באורך ${fmt(size.h)} ס"מ צריך בדרך כלל מכפלת. לפני ההזמנה מודדים מהמסילה עד הגובה הרצוי.`
+    : shower && size.h <= 200
+      ? `לאורך ${fmt(size.h)} ס"מ מתאים מוט בגובה של עד כ-2 מטר. למוט גבוה יותר צריך ווי הארכה.`
+      : null;
+  return { w: size.w, h: size.h, room_h: room?.h ?? null, note_he };
 }
 
 /** how many pieces one sale unit of the SKU is: a pair is two (by its pair axis, or the product's name) */

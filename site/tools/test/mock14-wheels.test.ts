@@ -313,10 +313,10 @@ describe.skipIf(!shop)('MOCK14: round 2 of the wheels on the site (make-tour-roo
     expect(b.log).toMatch(/wheels of another frame, not M0-W's: manifest-wheels-r2-fixture\.json candle-holders \(D2\)/);
     expect(b.frame.wheels).toEqual(['cushions', 'accent-sconces', 'vase', 'bowl', 'pendant']);
     const slot = (id: string) => b.frame.slots.find((s) => s.id === id)!;
-    // r1's options first in r1's order, the round's new one after them; four options: a patch each, loaded when chosen
+    // r1's options first in r1's order, the round's new one after them; four options on the atlas (MOCK65: a patch each from six)
     expect(slot('vase').options.map((o) => o.variant)).toEqual([...w1.vase!.order, 'fx-vase-4']);
-    expect(slot('vase').lazy).toBe(true);
-    for (const n of [1, 2, 3, 4]) for (const w of [1920, 2720]) expect(existsSync(join(b.media, `${slot('vase').src}/${n}.product.${w}.webp`))).toBe(true);
+    expect(slot('vase').lazy).toBeUndefined();
+    for (const w of [1920, 2720]) expect(slot('vase').atlas_opts?.[String(w)]).toHaveLength(4);
     expect(slot('pendant').options.map((o) => o.variant)).toEqual(w1.pendant!.order);
     expect(slot('bowl').options.map((o) => o.variant)).toEqual([bowl.product, 'fx-bowl-2', 'fx-bowl-3']);
     expect(slot('candle-holders').options).toHaveLength(1);

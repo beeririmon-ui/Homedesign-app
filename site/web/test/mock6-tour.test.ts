@@ -146,7 +146,7 @@ describe('MOCK6: the kids’ rooms as built (tools/make-tour-room.ts)', () => {
       expect(d.roomSold(g), g).toBe(sold.size);
       expect(d.roomSold(g), g).toBeLessThanOrEqual(d.roomCount(g).total);
     }
-    expect(d.roomSold('boy')).toBeLessThanOrEqual(13 - 4);
+    expect(d.roomSold('boy')).toBeLessThanOrEqual(13 - 3);
     // the line, the menu's button and what is announced read it, and nothing else
     const page = readFileSync(fileURLToPath(new URL('../src/tour/TourPage.tsx', import.meta.url)), 'utf8');
     expect(page).toContain('{soldN} מוצרים למכירה בחדר');
@@ -172,10 +172,15 @@ describe('MOCK6: the kids’ rooms as built (tools/make-tour-room.ts)', () => {
       const r = d.ROOMS[room];
       const held = Object.fromEntries(r.slots.filter((s) => s.sale).map((s) => [s.id, [s.sale!.state, s.sale!.label_he]]));
       expect(held).toEqual(want[room]);
-      expect(d.roomHeld(room)).toBe(Object.keys(want[room]!).length);
+      // MOCK65 (FB155): the room opens with the short curtain pair, which is sold; the blind beside it on the wheel is held
+      expect(d.roomHeld(room)).toBe(Object.keys(want[room]!).length - 1);
       for (const s of r.slots.filter((x) => x.sale)) {
         expect(s.sale!.why_he.length).toBeGreaterThan(10);
         for (const o of s.options) {
+          if (o.for_sale) {
+            expect(o.price_agorot).toBe(21900);
+            continue;
+          }
           expect(o.price_agorot).toBeNull();
           expect(o.available).toBe(false);
         }

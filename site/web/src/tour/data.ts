@@ -100,6 +100,8 @@ export type TourOption = {
   /** MOCK22 (FB59, tools/tour/holds.json): this option alone is the studio's placeholder (W0's Israeli retailers' rugs,
    *  "בקרוב" as FB43's), where its slot's other options are not; the slot's own `sale` holds every option */
   sale?: SaleHold;
+  /** MOCK65 (FB155): sold, though its slot is held: a pair of panel curtains without a cord in the place of a Roman blind */
+  for_sale?: true;
   /** MOCK24 (FB67): an option of a print wheel: its artwork, one panel a print side by side in one file (`src`, w × h),
    *  each panel's place [x, y, w, h] px, and the SKU of each print. The room draws each panel into its quad (the slot's
    *  `print`); the wheel shows the file itself (`studio`) */
@@ -472,7 +474,7 @@ export function roomSold(group: GroupId, style: string = TOUR_STYLE_ID): number 
 }
 /** MOCK22 (FB59): what holds an option: its own placeholder line (`o.sale`), else its slot's (MOCK6's safety rule, FB43's
  *  placeholder); without an option, the slot's at rest (its first option's) */
-export const saleOf = (s: TourSlot, o: TourOption | undefined = s.options[0]): SaleHold | null => o?.sale ?? s.sale ?? null;
+export const saleOf = (s: TourSlot, o: TourOption | undefined = s.options[0]): SaleHold | null => o?.sale ?? (o?.for_sale ? null : s.sale) ?? null;
 /** MOCK6: what the visitor reads in a product's price place: the safety rule's line first, else the price's */
 export const saleLine = (s: TourSlot, o?: TourOption): string | null => saleOf(s, o)?.label_he ?? null;
 /**

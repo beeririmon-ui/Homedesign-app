@@ -134,12 +134,16 @@ describe('MOCK42 (FB128): the styles’ empty rooms', () => {
     }
     // MOCK64 (MOCK63-L2; the coordinator, 2026-12-29: intended): four frames name the SKU their picture already shows, so the
     // cart takes that colour. Only their `variants` line: no layer, plate, camera or slot
-    const skuOnly = ['bath-b1', 'master', 'master-mb1', 'work'].map((r) => `site/tools/tour/${r}.warm-modern.json`);
+    // MOCK65 (QA round 17, FB155): the new curtains' wheel manifests, and the children's rooms opening with the short pair
+    const skuOnly = ['bath-b1', 'bath', 'boy', 'girl', 'dining', 'master', 'master-mb1', 'work'].map((r) => `site/tools/tour/${r}.warm-modern.json`);
     const wm = (changed ?? []).filter((f) => /warm-modern|frames\.json$|route\.json$/.test(f));
     expect(wm.filter((f) => !skuOnly.includes(f))).toEqual([]);
     const cwd = url('../../../').pathname;
     for (const f of wm) {
-      const bare = (text: string) => ({ ...(JSON.parse(text) as Record<string, unknown>), variants: null });
+      const bare = (text: string) => {
+        const x = JSON.parse(text) as { slots: Record<string, unknown> };
+        return { ...x, variants: null, wheel_manifests: null, slots: { ...x.slots, 'roman-blind': null } };
+      };
       expect(bare(readFileSync(`${cwd}${f}`, 'utf8')), f).toEqual(bare(execFileSync('git', ['show', `HEAD:${f}`], { cwd, encoding: 'utf8' })));
     }
   });
