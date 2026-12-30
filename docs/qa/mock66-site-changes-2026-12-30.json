@@ -4,28 +4,36 @@
  "final": true,
  "after": "MOCK65",
  "supersedes": [
-  "the first version of this file (round 18, first pass)"
+  "the first and second versions of this file (round 18, first and second pass)"
  ],
  "counts": {
-  "entries": 125,
-  "apply_now": 97,
-  "on_hold": 28,
+  "entries": 175,
+  "apply_now": 165,
+  "on_hold": 10,
   "by_action": {
-   "replace": 18,
-   "set_sale": 13,
-   "add": 94
+   "replace": 31,
+   "replace_product": 10,
+   "set_default": 3,
+   "set_variant": 4,
+   "remove_option": 1,
+   "set_sale": 31,
+   "add": 95
   },
   "apply_now_by_action": {
-   "replace": 18,
-   "set_sale": 13,
-   "add": 66
+   "replace": 31,
+   "replace_product": 1,
+   "set_default": 3,
+   "set_variant": 4,
+   "remove_option": 1,
+   "set_sale": 31,
+   "add": 94
   },
   "hold_reasons": {
-   "stock": 22,
-   "combination": 6
+   "card in data/leads": 9,
+   "combination": 1
   }
  },
- "fields": "default: is this layer the default of its slot after the release. z: order in the render manifest (the site renumbers). option null = the card variant is named by step and sku. old_layer and json_pointers were read from the site manifests on disk. apply after MOCK65: old_layer and json_pointers were read from the MOCK65 working copy, not from the repo. set_sale: the picture stays, sale = soon",
+ "fields": "default: is this layer the default of its slot after the release. z: order in the render manifest (the site renumbers). option null = the card variant is named by step and sku. old_layer and json_pointers were read from the site manifests on disk. apply after MOCK65: old_layer and json_pointers were read from the MOCK65 working copy, not from the repo. set_sale: the picture stays, sale = soon. replace_product: another product takes the same place (product, sku, layer and shadow change together). set_default: the option at the pointer becomes the default . set_variant: same picture, another colour of the card is sold. remove_option: the option leaves the wheel",
  "sets": {
   "set:<room>.bed": "ההחלפות של אותו חדר קודם, או יחד עם האפשרויות החדשות",
   "set:work.boho.window": "הסל הנקי יחד עם הווילון",
@@ -35,6 +43,29 @@
   "set:muslin-soon": "אחרי MOCK65 כבר מוגדר ב-site/tools/tour/holds.json לפי הכרטיס; לוודא שהוא חל בכל המקומות האלה"
  },
  "entries": [
+  {
+   "frame": "boy.japandi",
+   "slot": "bedding",
+   "step": "o2-bedding",
+   "option": null,
+   "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-boy/shadows/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown--fix18b.png",
+   "light": null,
+   "z": 70,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-boy/layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-stripe-cotton-single-set-light-brown"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
+   "set": "set:boy.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": null
+  },
   {
    "frame": "boy.japandi",
    "slot": "bedspread",
@@ -107,6 +138,55 @@
   },
   {
    "frame": "boy.modern-country",
+   "slot": "bedspread",
+   "step": "o2-bedspread",
+   "option": {
+    "size": "150x200",
+    "other": "04-beige-khaki"
+   },
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "sku": "CJYD278625005EV",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-boy/shadows/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--fix18b.png",
+   "light": null,
+   "z": 100,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/wheel-color-2026-12-29/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt-v2.png",
+   "json_pointers": [
+    "/wheels/bedspread/sets/bedspread-cj-six-layer-gauze-quilt-04-beige-khaki"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.modern-country.manifest.json",
+   "set": "set:boy.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": null
+  },
+  {
+   "frame": "boy.modern-country",
+   "slot": "pillowcase",
+   "step": "o2-pillowcase",
+   "option": null,
+   "product": "pillowcases-cj-linen-pair-coconut-button",
+   "sku": "CJYD2803805",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/pillowcase/pillowcases-cj-linen-pair-coconut-button--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-boy/shadows/K-boy/pillowcase/pillowcases-cj-linen-pair-coconut-button--fix18b.png",
+   "light": null,
+   "z": 90,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/pillowcase/pillowcases-cj-linen-pair-coconut-button.png",
+   "json_pointers": [
+    "/wheels/pillowcase/sets/pillowcases-cj-linen-pair-coconut-button"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.modern-country.manifest.json",
+   "set": "set:boy.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": null
+  },
+  {
+   "frame": "boy.modern-country",
    "slot": "soft-toy",
    "step": "d-soft-toy",
    "option": null,
@@ -153,6 +233,29 @@
    "note": "הקובץ הנקי מסבב 18; האתר עוד מציג את הישן"
   },
   {
+   "frame": "boy.nordic",
+   "slot": "pillowcase",
+   "step": "o2-pillowcase",
+   "option": null,
+   "product": "pillowcase-cj-washed-linen-envelope-pair-48x74-half-white",
+   "sku": "CJYD223749804DW",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-boy/layers/K-boy/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-boy/shadows/K-boy/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--fix18b.png",
+   "light": null,
+   "z": 20,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/nordic-boy/layers/K-boy/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white.png",
+   "json_pointers": [
+    "/wheels/pillowcase/sets/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.nordic.manifest.json",
+   "set": "set:boy.nordic.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": null
+  },
+  {
    "frame": "entry-ht.japandi",
    "slot": "bench-cushion",
    "step": "o2-bench-cushion",
@@ -173,6 +276,29 @@
    "set": "set:entry-ht.japandi.bench",
    "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
+   "note": null
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "bedding",
+   "step": "o2-bedding",
+   "option": null,
+   "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown--fix18b.png",
+   "light": null,
+   "z": 70,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-stripe-cotton-single-set-light-brown"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
+   "set": "set:girl.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
    "note": null
   },
   {
@@ -203,6 +329,57 @@
   },
   {
    "frame": "girl.japandi",
+   "slot": "cushions",
+   "step": "d-cushions",
+   "option": {
+    "color": "dusty pink"
+   },
+   "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/shadows/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--fix18b.png",
+   "light": null,
+   "z": 100,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+   "json_pointers": [
+    "/layers/9",
+    "/wheels/cushions/sets/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-dusty-pink-1pcs"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
+   "set": "set:girl.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": null
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "cushions",
+   "step": "o2-cushions",
+   "option": {
+    "color": "ivory-white"
+   },
+   "product": "cushions-cj-linen-look-ivory",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/cushions/cushions-cj-linen-look-ivory--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/shadows/K-girl/cushions/cushions-cj-linen-look-ivory--fix18b.png",
+   "light": null,
+   "z": 100,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/cushions/cushions-cj-linen-look-ivory.png",
+   "json_pointers": [
+    "/wheels/cushions/sets/cushions-cj-linen-look-ivory-ivory-white"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
+   "set": "set:girl.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": null
+  },
+  {
+   "frame": "girl.japandi",
    "slot": "pillowcase",
    "step": "o2-pillowcase",
    "option": null,
@@ -225,14 +402,37 @@
    "note": null
   },
   {
+   "frame": "girl.japandi",
+   "slot": "toy-basket",
+   "step": "d-toy-basket",
+   "option": null,
+   "product": "toy-basket-cj-jute-rope-cylinder",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/shadows/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder--fix18b.png",
+   "light": null,
+   "z": 110,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/toy-basket/toy-basket-cj-jute-rope-cylinder.png",
+   "json_pointers": [
+    "/layers/10"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
+   "set": "set:girl.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": null
+  },
+  {
    "frame": "girl.modern-country",
    "slot": "bedding",
    "step": "o2-bedding",
    "option": null,
    "product": "bedding-cj-ruffle-floral-cotton-single-set",
    "sku": "CJCS234088706FU",
-   "layer": "assets/renders/fb148-2026-12-25/modern-country-girl/layers/K-girl/bedding/bedding-cj-ruffle-floral-cotton-single-set--fix18.png",
-   "shadow": "assets/renders/fb148-2026-12-25/modern-country-girl/shadows/K-girl/bedding/bedding-cj-ruffle-floral-cotton-single-set--fix18.png",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-girl/layers/K-girl/bedding/bedding-cj-ruffle-floral-cotton-single-set--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-girl/shadows/K-girl/bedding/bedding-cj-ruffle-floral-cotton-single-set--fix18b.png",
    "light": null,
    "z": 80,
    "default": false,
@@ -244,7 +444,7 @@
    "manifest": "site/tools/tour/fb148/girl.modern-country.manifest.json",
    "set": "set:girl.modern-country.bed",
    "hold": null,
-   "verdict_from": "fb150-round18-2026-12-30, second pass",
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
    "note": null
   },
   {
@@ -292,6 +492,29 @@
    "set": "set:girl.modern-country.bed",
    "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
+   "note": "הקובץ נקי מהישן, אבל הגוון שגוי בשניהם: הצבע לא תואם: בציור זית-חאקי כהה (L 51), ובמק\"ט CJYD278625005EV בז חם בהיר (L 84); נראה ב-×1. לצבוע את הבד בגוון המק\"ט, כמו שנעשה בילד. אז הוא נעשה ברירת המחדל"
+  },
+  {
+   "frame": "girl.modern-country",
+   "slot": "cushions",
+   "step": "o2-cushions",
+   "option": null,
+   "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+   "sku": "12000048653852325",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-girl/layers/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-girl/shadows/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master--fix18b.png",
+   "light": null,
+   "z": 110,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/modern-country-girl/layers/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+   "json_pointers": [
+    "/wheels/cushions/sets/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.modern-country.manifest.json",
+   "set": "set:girl.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
    "note": null
   },
   {
@@ -316,6 +539,29 @@
    "set": "set:girl.modern-country.bed",
    "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
+   "note": null
+  },
+  {
+   "frame": "girl.modern-country",
+   "slot": "pillowcase",
+   "step": "o2-pillowcase",
+   "option": null,
+   "product": "pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green",
+   "sku": "CJYD301974206FU",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-girl/layers/K-girl/pillowcase/pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-girl/shadows/K-girl/pillowcase/pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green--fix18b.png",
+   "light": null,
+   "z": 90,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/modern-country-girl/layers/K-girl/pillowcase/pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green.png",
+   "json_pointers": [
+    "/wheels/pillowcase/sets/pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.modern-country.manifest.json",
+   "set": "set:girl.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
    "note": null
   },
   {
@@ -370,6 +616,32 @@
   {
    "frame": "girl.nordic",
    "slot": "bedspread",
+   "step": "d-bedspread",
+   "option": {
+    "other": "room"
+   },
+   "product": "bedspread-cj-six-layer-gauze-150x200-light-gray",
+   "sku": "CJYD278625011KP",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-150x200-light-gray--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/shadows/K-girl/bedspread/bedspread-cj-six-layer-gauze-150x200-light-gray--fix18b.png",
+   "light": null,
+   "z": 30,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-150x200-light-gray.png",
+   "json_pointers": [
+    "/layers/4",
+    "/wheels/bedspread/sets/bedspread-cj-six-layer-gauze-150x200-light-gray-room"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "set": "set:girl.nordic.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": null
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "bedspread",
    "step": "o2-bedspread",
    "option": {
     "color": "Beige Khaki"
@@ -390,6 +662,55 @@
    "set": "set:girl.nordic.bed",
    "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
+   "note": null
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "cushions",
+   "step": "o2-cushions",
+   "option": {
+    "color": "white",
+    "size": "45x45"
+   },
+   "product": "cushions-cj-boucle-teddy",
+   "sku": "CJZT228600103CX",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/cushions/cushions-cj-boucle-teddy--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/shadows/K-girl/cushions/cushions-cj-boucle-teddy--fix18b.png",
+   "light": null,
+   "z": 40,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/cushions/cushions-cj-boucle-teddy.png",
+   "json_pointers": [
+    "/wheels/cushions/sets/cushions-cj-boucle-teddy-white-45x45"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "set": "set:girl.nordic.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": null
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "pillowcase",
+   "step": "o2-pillowcase",
+   "option": null,
+   "product": "pillowcase-cj-washed-linen-envelope-pair-48x74-half-white",
+   "sku": "CJYD223749804DW",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--fix18b.png",
+   "light": null,
+   "z": 20,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/pillowcase/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white--fix15.png",
+   "json_pointers": [
+    "/wheels/pillowcase/sets/pillowcase-cj-washed-linen-envelope-pair-48x74-half-white"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "set": "set:girl.nordic.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
    "note": null
   },
   {
@@ -467,6 +788,505 @@
   {
    "frame": "boy.japandi",
    "slot": "bedspread",
+   "step": "o4-bedspread",
+   "option": null,
+   "product": "bedspread-cj-gauze-khaki-150x200",
+   "sku": "CJZW309263414NM",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/layers/K-boy/bedspread/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-boy/shadows/K-boy/bedspread/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "light": null,
+   "z": 90,
+   "default": false,
+   "action": "replace_product",
+   "old_product": "bedspread-cj-muslin-blanket-beige-150x200",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-boy/layers/K-boy/bedspread/bedspread-cj-muslin-blanket-beige-150x200.png",
+   "json_pointers": [
+    "/wheels/bedspread/sets/bedspread-cj-muslin-blanket-beige-150x200"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
+   "set": "set:boy.japandi.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedspread-cj-gauze-khaki-150x200.json אל data/products",
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מוצר אחר באותו מקום: מוצר, מק\"ט, שכבה וצל מתחלפים יחד. שורת \"בקרוב\" של המוסלין באותה עמדה יורדת ברגע שזו נכנסת"
+  },
+  {
+   "frame": "boy.mediterranean",
+   "slot": "bedspread",
+   "step": "o4-bedspread",
+   "option": null,
+   "product": "bedspread-cj-gauze-khaki-150x200",
+   "sku": "CJZW309263414NM",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-boy/layers/K-boy/bedspread/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-boy/shadows/K-boy/bedspread/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "light": null,
+   "z": 90,
+   "default": true,
+   "action": "replace_product",
+   "old_product": "bedspread-cj-muslin-blanket-beige-150x200",
+   "old_layer": "assets/renders/fb148-2026-12-25/mediterranean-boy/layers/K-boy/bedspread/bedspread-cj-muslin-blanket-beige-150x200--f14.png",
+   "json_pointers": [
+    "/layers/9",
+    "/wheels/bedspread/sets/bedspread-cj-muslin-blanket-beige-150x200"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.mediterranean.manifest.json",
+   "set": "set:boy.mediterranean.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedspread-cj-gauze-khaki-150x200.json אל data/products",
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מוצר אחר באותו מקום: מוצר, מק\"ט, שכבה וצל מתחלפים יחד. שורת \"בקרוב\" של המוסלין באותה עמדה יורדת ברגע שזו נכנסת"
+  },
+  {
+   "frame": "boy.nordic",
+   "slot": "bedspread",
+   "step": "o3-bedspread",
+   "option": {
+    "size": "150x200",
+    "other": "04-beige-khaki"
+   },
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "sku": "CJYD278625005EV",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt-04-beige-khaki--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-boy/shadows/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt-04-beige-khaki--fix18b.png",
+   "light": null,
+   "z": 30,
+   "default": true,
+   "action": "replace_product",
+   "old_product": "bedspread-cj-muslin-blanket-beige-150x200",
+   "old_layer": "assets/renders/fb148-2026-12-25/nordic-boy/layers/K-boy/bedspread/bedspread-cj-muslin-blanket-beige-150x200.png",
+   "json_pointers": [
+    "/layers/2",
+    "/wheels/bedspread/sets/bedspread-cj-muslin-blanket-beige-150x200"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.nordic.manifest.json",
+   "set": "set:boy.nordic.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מוצר אחר באותו מקום: מוצר, מק\"ט, שכבה וצל מתחלפים יחד. שורת \"בקרוב\" של המוסלין באותה עמדה יורדת ברגע שזו נכנסת"
+  },
+  {
+   "frame": "entry-hdx.mediterranean",
+   "slot": "bench-throw",
+   "step": "o4-bench-throw",
+   "option": null,
+   "product": "bedspread-cj-gauze-khaki-150x200",
+   "sku": "CJZW309263414NM",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-hall/layers/HDx/bench-throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-hall/shadows/HDx/bench-throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "light": null,
+   "z": 30,
+   "default": false,
+   "action": "replace_product",
+   "old_product": "bedspread-cj-muslin-blanket-beige-150x200",
+   "old_layer": "assets/renders/fb148-2026-12-25/mediterranean-hall/layers/HDx/bench-throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+   "json_pointers": [
+    "/wheels/bench-throw/sets/bedspread-cj-muslin-blanket-beige-150x200"
+   ],
+   "manifest": "site/tools/tour/fb148/entry-hdx.mediterranean.manifest.json",
+   "set": null,
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedspread-cj-gauze-khaki-150x200.json אל data/products",
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מוצר אחר באותו מקום: מוצר, מק\"ט, שכבה וצל מתחלפים יחד. שורת \"בקרוב\" של המוסלין באותה עמדה יורדת ברגע שזו נכנסת"
+  },
+  {
+   "frame": "entry-ht.japandi",
+   "slot": "bench-throw",
+   "step": "o4-bench-throw",
+   "option": null,
+   "product": "bedspread-cj-gauze-khaki-150x200",
+   "sku": "CJZW309263414NM",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-hall/layers/HT/bench-throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-hall/shadows/HT/bench-throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "light": null,
+   "z": 40,
+   "default": true,
+   "action": "replace_product",
+   "old_product": "bedspread-cj-muslin-blanket-beige-150x200",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-hall/layers/HT/bench-throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+   "json_pointers": [
+    "/layers/3",
+    "/wheels/bench-throw/sets/bedspread-cj-muslin-blanket-beige-150x200"
+   ],
+   "manifest": "site/tools/tour/fb148/entry-ht.japandi.manifest.json",
+   "set": null,
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedspread-cj-gauze-khaki-150x200.json אל data/products",
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מוצר אחר באותו מקום: מוצר, מק\"ט, שכבה וצל מתחלפים יחד. שורת \"בקרוב\" של המוסלין באותה עמדה יורדת ברגע שזו נכנסת"
+  },
+  {
+   "frame": "entry-ht.mediterranean",
+   "slot": "bench-throw",
+   "step": "o4-bench-throw",
+   "option": null,
+   "product": "bedspread-cj-gauze-khaki-150x200",
+   "sku": "CJZW309263414NM",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-hall/layers/HT/bench-throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-hall/shadows/HT/bench-throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "light": null,
+   "z": 20,
+   "default": false,
+   "action": "replace_product",
+   "old_product": "bedspread-cj-muslin-blanket-beige-150x200",
+   "old_layer": "assets/renders/fb148-2026-12-25/mediterranean-hall/layers/HT/bench-throw/bedspread-cj-muslin-blanket-beige-150x200--f14.png",
+   "json_pointers": [
+    "/wheels/bench-throw/sets/bedspread-cj-muslin-blanket-beige-150x200"
+   ],
+   "manifest": "site/tools/tour/fb148/entry-ht.mediterranean.manifest.json",
+   "set": null,
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedspread-cj-gauze-khaki-150x200.json אל data/products",
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מוצר אחר באותו מקום: מוצר, מק\"ט, שכבה וצל מתחלפים יחד. שורת \"בקרוב\" של המוסלין באותה עמדה יורדת ברגע שזו נכנסת"
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "bedspread",
+   "step": "o4-bedspread",
+   "option": null,
+   "product": "bedspread-cj-gauze-khaki-150x200",
+   "sku": "CJZW309263414NM",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/bedspread/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/shadows/K-girl/bedspread/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "light": null,
+   "z": 90,
+   "default": false,
+   "action": "replace_product",
+   "old_product": "bedspread-cj-muslin-blanket-beige-150x200",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/bedspread/bedspread-cj-muslin-blanket-beige-150x200.png",
+   "json_pointers": [
+    "/wheels/bedspread/sets/bedspread-cj-muslin-blanket-beige-150x200"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
+   "set": "set:girl.japandi.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedspread-cj-gauze-khaki-150x200.json אל data/products",
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מוצר אחר באותו מקום: מוצר, מק\"ט, שכבה וצל מתחלפים יחד. שורת \"בקרוב\" של המוסלין באותה עמדה יורדת ברגע שזו נכנסת"
+  },
+  {
+   "frame": "master-mb1.japandi",
+   "slot": "throw",
+   "step": "o4-throw",
+   "option": null,
+   "product": "bedspread-cj-gauze-khaki-150x200",
+   "sku": "CJZW309263414NM",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB1/throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "light": null,
+   "z": 120,
+   "default": false,
+   "action": "replace_product",
+   "old_product": "bedspread-cj-muslin-blanket-beige-150x200",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/throw/bedspread-cj-muslin-blanket-beige-150x200--v2.png",
+   "json_pointers": [
+    "/wheels/throw/sets/bedspread-cj-muslin-blanket-beige-150x200"
+   ],
+   "manifest": "site/tools/tour/fb148/master-mb1.japandi.manifest.json",
+   "set": null,
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedspread-cj-gauze-khaki-150x200.json אל data/products",
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מוצר אחר באותו מקום: מוצר, מק\"ט, שכבה וצל מתחלפים יחד. שורת \"בקרוב\" של המוסלין באותה עמדה יורדת ברגע שזו נכנסת"
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "throw",
+   "step": "o4-throw",
+   "option": null,
+   "product": "bedspread-cj-gauze-khaki-150x200",
+   "sku": "CJZW309263414NM",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "light": null,
+   "z": 120,
+   "default": false,
+   "action": "replace_product",
+   "old_product": "bedspread-cj-muslin-blanket-beige-150x200",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+   "json_pointers": [
+    "/wheels/throw/sets/bedspread-cj-muslin-blanket-beige-150x200"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": null,
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedspread-cj-gauze-khaki-150x200.json אל data/products",
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מוצר אחר באותו מקום: מוצר, מק\"ט, שכבה וצל מתחלפים יחד. שורת \"בקרוב\" של המוסלין באותה עמדה יורדת ברגע שזו נכנסת"
+  },
+  {
+   "frame": "work.mediterranean",
+   "slot": "chair-throw",
+   "step": "o2-chair-throw",
+   "option": null,
+   "product": "bedspread-cj-gauze-khaki-150x200",
+   "sku": "CJZW309263414NM",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-work/layers/W0/chair-throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-work/shadows/W0/chair-throw/bedspread-cj-gauze-khaki-150x200--fix18b.png",
+   "light": null,
+   "z": 100,
+   "default": true,
+   "action": "replace_product",
+   "old_product": "bedspread-cj-muslin-blanket-beige-150x200",
+   "old_layer": "assets/renders/fb148-2026-12-25/mediterranean-work/layers/W0/chair-throw/bedspread-cj-muslin-blanket-beige-150x200.png",
+   "json_pointers": [
+    "/layers/9"
+   ],
+   "manifest": "site/tools/tour/fb148/work.mediterranean.manifest.json",
+   "set": null,
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedspread-cj-gauze-khaki-150x200.json אל data/products",
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מוצר אחר באותו מקום: מוצר, מק\"ט, שכבה וצל מתחלפים יחד. שורת \"בקרוב\" של המוסלין באותה עמדה יורדת ברגע שזו נכנסת"
+  },
+  {
+   "frame": "girl.boho",
+   "slot": "bedding",
+   "step": "o3-bedding",
+   "option": null,
+   "product": "bedding-cj-washed-linen-natural-set",
+   "sku": "CJCS278387611KP",
+   "layer": "assets/renders/fb148-2026-12-25/boho-girl/layers/K-girl/bedding/bedding-cj-washed-linen-natural-set--f14b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-girl/shadows/K-girl/bedding/bedding-cj-washed-linen-natural-set--f14.png",
+   "light": null,
+   "z": 70,
+   "default": true,
+   "action": "set_default",
+   "old_layer": null,
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-washed-linen-natural-set",
+    "/layers/6",
+    "/wheels/bedding/default"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.boho.manifest.json",
+   "set": "set:girl.boho.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "ברירת מחדל זמנית לפי המעצב, במקום Dune. נבדק עם שני כיסויים ושתי כריות: נקי"
+  },
+  {
+   "frame": "girl.mediterranean",
+   "slot": "bedding",
+   "step": "o3-bedding",
+   "option": null,
+   "product": "bedding-cj-washed-linen-natural-set",
+   "sku": "CJCS278387611KP",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-girl/layers/K-girl/bedding/bedding-cj-washed-linen-natural-set--f14.png",
+   "shadow": "assets/renders/fb148-2026-12-25/mediterranean-girl/shadows/K-girl/bedding/bedding-cj-washed-linen-natural-set--f14.png",
+   "light": null,
+   "z": 70,
+   "default": true,
+   "action": "set_default",
+   "old_layer": null,
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-washed-linen-natural-set",
+    "/layers/6",
+    "/wheels/bedding/default"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.mediterranean.manifest.json",
+   "set": "set:girl.mediterranean.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "ברירת מחדל זמנית לפי המעצב, במקום Dune. נבדק עם שני כיסויים ושתי כריות: נקי"
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "bedding",
+   "step": "o2-bedding",
+   "option": null,
+   "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+   "sku": null,
+   "layer": "assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3-h1.png",
+   "shadow": "assets/renders/girl/nordic/fb130-2026-12-20/shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png",
+   "light": null,
+   "z": 30,
+   "default": true,
+   "action": "set_default",
+   "old_layer": null,
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-stripe-cotton-single-set-light-brown",
+    "/layers/2",
+    "/wheels/bedding/default"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "set": "set:girl.nordic.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "ברירת מחדל זמנית לפי המעצב, במקום Dune. נבדק עם שני כיסויים ושתי כריות: נקי"
+  },
+  {
+   "frame": "boy.boho",
+   "slot": "bedspread",
+   "step": "o3-bedspread",
+   "option": {
+    "size": "150x200",
+    "other": "16-matcha-green"
+   },
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "sku": "CJYD278625023WD",
+   "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--f14b.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_variant",
+   "old_layer": null,
+   "json_pointers": [
+    "/wheels/bedspread/sets/bedspread-cj-six-layer-gauze-quilt-04-beige-khaki"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.boho.manifest.json",
+   "set": null,
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מצויר ירוק מאצ׳ה ונמכר כ-04-beige-khaki: הלקוח רואה ירוק ומזמין בז. נוצר ב-MOCK65 מברירת המחדל של הווריאנט ב-site/tools/make-fb148-rooms.ts. להחליף את הווריאנט; התמונה נכונה"
+  },
+  {
+   "frame": "entry-hdx.mediterranean",
+   "slot": "bench-throw",
+   "step": "o3-bench-throw",
+   "option": {
+    "size": "150x200",
+    "other": "16-matcha-green"
+   },
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "sku": "CJYD278625023WD",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-hall/layers/HDx/bench-throw/bedspread-cj-six-layer-gauze-quilt.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_variant",
+   "old_layer": null,
+   "json_pointers": [
+    "/wheels/bench-throw/sets/bedspread-cj-six-layer-gauze-quilt-04-beige-khaki"
+   ],
+   "manifest": "site/tools/tour/fb148/entry-hdx.mediterranean.manifest.json",
+   "set": null,
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מצויר ירוק מאצ׳ה ונמכר כ-04-beige-khaki: הלקוח רואה ירוק ומזמין בז. נוצר ב-MOCK65 מברירת המחדל של הווריאנט ב-site/tools/make-fb148-rooms.ts. להחליף את הווריאנט; התמונה נכונה"
+  },
+  {
+   "frame": "entry-ht.mediterranean",
+   "slot": "bench-throw",
+   "step": "o3-bench-throw",
+   "option": {
+    "size": "150x200",
+    "other": "16-matcha-green"
+   },
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "sku": "CJYD278625023WD",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-hall/layers/HT/bench-throw/bedspread-cj-six-layer-gauze-quilt--f14.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_variant",
+   "old_layer": null,
+   "json_pointers": [
+    "/wheels/bench-throw/sets/bedspread-cj-six-layer-gauze-quilt-04-beige-khaki"
+   ],
+   "manifest": "site/tools/tour/fb148/entry-ht.mediterranean.manifest.json",
+   "set": null,
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מצויר ירוק מאצ׳ה ונמכר כ-04-beige-khaki: הלקוח רואה ירוק ומזמין בז. נוצר ב-MOCK65 מברירת המחדל של הווריאנט ב-site/tools/make-fb148-rooms.ts. להחליף את הווריאנט; התמונה נכונה"
+  },
+  {
+   "frame": "girl.boho",
+   "slot": "bedspread",
+   "step": "o3-bedspread",
+   "option": {
+    "size": "150x200",
+    "other": "16-matcha-green"
+   },
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "sku": "CJYD278625023WD",
+   "layer": "assets/renders/fb148-2026-12-25/boho-girl/layers/K-girl/bedspread/bedspread-cj-six-layer-gauze-quilt--f14.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_variant",
+   "old_layer": null,
+   "json_pointers": [
+    "/wheels/bedspread/sets/bedspread-cj-six-layer-gauze-quilt-04-beige-khaki"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.boho.manifest.json",
+   "set": null,
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "מצויר ירוק מאצ׳ה ונמכר כ-04-beige-khaki: הלקוח רואה ירוק ומזמין בז. נוצר ב-MOCK65 מברירת המחדל של הווריאנט ב-site/tools/make-fb148-rooms.ts. להחליף את הווריאנט; התמונה נכונה"
+  },
+  {
+   "frame": "boy.modern-country",
+   "slot": "bedding",
+   "step": "o2-bedding",
+   "option": null,
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": "CJCS281437509IR",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "remove_option",
+   "old_layer": null,
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.modern-country.manifest.json",
+   "set": "set:boy.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "שבור עם כיסוי 2 החדש, המוצר ירד מהמדף, וכך גם פסק המעצב. חייב לרדת יחד עם כניסת כיסוי 2"
+  },
+  {
+   "frame": "boy.boho",
+   "slot": "bedding",
+   "step": null,
+   "option": null,
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": "CJCS281437509IR",
+   "layer": "assets/renders/fb148-2026-12-25/boho-boy/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune--f14b.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.boho.manifest.json",
+   "set": "set:dune-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. המעצב קבע להוריד את האפשרות מהגלגל; עד אז \"בקרוב\"",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "bedding",
+   "step": null,
+   "option": null,
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": "CJCS281437509IR",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/layers/6",
+    "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
+   "set": "set:dune-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. ברירת המחדל עוברת לאפשרות אחרת; Dune נשאר אפשרות \"בקרוב\"",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "bedspread",
    "step": null,
    "option": null,
    "product": "bedspread-cj-muslin-blanket-beige-150x200",
@@ -487,7 +1307,58 @@
    "set": "set:muslin-soon",
    "hold": null,
    "verdict_from": "cj-stock-mock66-2026-12-30",
-   "note": "המוצר ירד מהמדף ב-CJ. התמונה נשארת, בלי מחיר ובלי קנייה"
+   "note": "המוצר ירד מהמדף ב-CJ. עד ששמיכת החאקי נכנסת במקומו"
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "bookends",
+   "step": null,
+   "option": null,
+   "product": "bookends-cj-black-walnut-l-bookend-pair-kids",
+   "sku": "CJJT153259701AZ",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/layers/K-boy/bookends/bookends-cj-black-walnut-l-bookend-pair-kids.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": true,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/layers/3",
+    "/wheels/bookends/sets/bookends-cj-black-walnut-l-bookend-pair-kids"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
+   "set": "set:bookends-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. המחליף אושר (bookends-cj-walnut-stripe-block-pair-15) ועוד לא צויר",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
+  },
+  {
+   "frame": "boy.mediterranean",
+   "slot": "bedding",
+   "step": null,
+   "option": null,
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": "CJCS281437509IR",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-boy/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune--f14b.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "manifest": "site/tools/tour/fb148/boy.mediterranean.manifest.json",
+   "set": "set:dune-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. המעצב קבע להוריד את האפשרות מהגלגל; עד אז \"בקרוב\"",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
   },
   {
    "frame": "boy.mediterranean",
@@ -513,33 +1384,107 @@
    "set": "set:muslin-soon",
    "hold": null,
    "verdict_from": "cj-stock-mock66-2026-12-30",
-   "note": "המוצר ירד מהמדף ב-CJ. התמונה נשארת, בלי מחיר ובלי קנייה; ברירת המחדל בעמדה"
+   "note": "המוצר ירד מהמדף ב-CJ. עד ששמיכת החאקי נכנסת במקומו"
   },
   {
    "frame": "boy.nordic",
-   "slot": "bedspread",
+   "slot": "bedding",
    "step": null,
    "option": null,
-   "product": "bedspread-cj-muslin-blanket-beige-150x200",
-   "sku": "CJCS235508402BY",
-   "layer": "assets/renders/fb148-2026-12-25/nordic-boy/layers/K-boy/bedspread/bedspread-cj-muslin-blanket-beige-150x200.png",
-   "shadow": "assets/renders/fb148-2026-12-25/nordic-boy/shadows/K-boy/bedspread/bedspread-cj-muslin-blanket-beige-150x200.png",
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": "CJCS281437509IR",
+   "layer": "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2-h1.png",
+   "shadow": null,
    "light": null,
-   "z": 30,
-   "default": true,
+   "z": null,
+   "default": false,
    "action": "set_sale",
-   "sale": "soon",
-   "sale_he": "כמו בחדר, בקרוב",
    "old_layer": null,
    "json_pointers": [
-    "/layers/2",
-    "/wheels/bedspread/sets/bedspread-cj-muslin-blanket-beige-150x200"
+    "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
    ],
    "manifest": "site/tools/tour/fb148/boy.nordic.manifest.json",
-   "set": "set:muslin-soon",
+   "set": "set:dune-soon",
    "hold": null,
-   "verdict_from": "cj-stock-mock66-2026-12-30",
-   "note": "המוצר ירד מהמדף ב-CJ. התמונה נשארת, בלי מחיר ובלי קנייה; ברירת המחדל בעמדה"
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. המעצב קבע להוריד את האפשרות מהגלגל; עד אז \"בקרוב\"",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "bookends",
+   "step": null,
+   "option": null,
+   "product": "bookends-cj-black-walnut-l-bookend-pair-kids",
+   "sku": "CJJT153259701AZ",
+   "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/layers/bookends/bookends-cj-black-walnut-l-bookend-pair.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": true,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/layers/3"
+   ],
+   "manifest": "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-fb16-fb94c.json",
+   "set": "set:bookends-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. המחליף אושר (bookends-cj-walnut-stripe-block-pair-15) ועוד לא צויר",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
+  },
+  {
+   "frame": "dining-d2.warm-modern",
+   "slot": "floor-vase",
+   "step": null,
+   "option": null,
+   "product": "floor-vase-cj-wabi-sabi-floor-vase-white",
+   "sku": "CJYD219411603CX",
+   "layer": "assets/renders/dining/warm-modern/stage1-2026-11-20/layers/D2/floor-vase/pool-cj-wabi-sabi-floor-vase-white.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": true,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/layers/39"
+   ],
+   "manifest": "assets/renders/dining/warm-modern/stage1-2026-11-20/manifest-fb16-fb94.json",
+   "set": "set:vase-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. אין מחליף, צריך חיפוש",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
+  },
+  {
+   "frame": "dining.warm-modern",
+   "slot": "floor-vase",
+   "step": null,
+   "option": null,
+   "product": "floor-vase-cj-wabi-sabi-floor-vase-white",
+   "sku": "CJYD219411603CX",
+   "layer": "assets/renders/dining/warm-modern/stage1-2026-11-20/layers/D1/floor-vase/pool-cj-wabi-sabi-floor-vase-white.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": true,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/layers/15"
+   ],
+   "manifest": "assets/renders/dining/warm-modern/stage1-2026-11-20/manifest-fb16.json",
+   "set": "set:vase-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. אין מחליף, צריך חיפוש",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
   },
   {
    "frame": "entry-hdx.mediterranean",
@@ -564,7 +1509,7 @@
    "set": "set:muslin-soon",
    "hold": null,
    "verdict_from": "cj-stock-mock66-2026-12-30",
-   "note": "המוצר ירד מהמדף ב-CJ. התמונה נשארת, בלי מחיר ובלי קנייה"
+   "note": "המוצר ירד מהמדף ב-CJ. עד ששמיכת החאקי נכנסת במקומו"
   },
   {
    "frame": "entry-ht.japandi",
@@ -590,7 +1535,7 @@
    "set": "set:muslin-soon",
    "hold": null,
    "verdict_from": "cj-stock-mock66-2026-12-30",
-   "note": "המוצר ירד מהמדף ב-CJ. התמונה נשארת, בלי מחיר ובלי קנייה; ברירת המחדל בעמדה"
+   "note": "המוצר ירד מהמדף ב-CJ. עד ששמיכת החאקי נכנסת במקומו"
   },
   {
    "frame": "entry-ht.mediterranean",
@@ -615,7 +1560,59 @@
    "set": "set:muslin-soon",
    "hold": null,
    "verdict_from": "cj-stock-mock66-2026-12-30",
-   "note": "המוצר ירד מהמדף ב-CJ. התמונה נשארת, בלי מחיר ובלי קנייה"
+   "note": "המוצר ירד מהמדף ב-CJ. עד ששמיכת החאקי נכנסת במקומו"
+  },
+  {
+   "frame": "girl.boho",
+   "slot": "bedding",
+   "step": null,
+   "option": null,
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": "CJCS281437509IR",
+   "layer": "assets/renders/fb148-2026-12-25/boho-girl/layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune--fix15.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/layers/6",
+    "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.boho.manifest.json",
+   "set": "set:dune-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. ברירת המחדל עוברת לאפשרות אחרת; Dune נשאר אפשרות \"בקרוב\"",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "bedding",
+   "step": null,
+   "option": null,
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": "CJCS281437509IR",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/layers/6",
+    "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
+   "set": "set:dune-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. ברירת המחדל עוברת לאפשרות אחרת; Dune נשאר אפשרות \"בקרוב\"",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
   },
   {
    "frame": "girl.japandi",
@@ -640,7 +1637,59 @@
    "set": "set:muslin-soon",
    "hold": null,
    "verdict_from": "cj-stock-mock66-2026-12-30",
-   "note": "המוצר ירד מהמדף ב-CJ. התמונה נשארת, בלי מחיר ובלי קנייה"
+   "note": "המוצר ירד מהמדף ב-CJ. עד ששמיכת החאקי נכנסת במקומו"
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "bookends",
+   "step": null,
+   "option": null,
+   "product": "bookends-cj-black-walnut-l-bookend-pair-kids",
+   "sku": "CJJT153259701AZ",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/bookends/bookends-cj-black-walnut-l-bookend-pair-kids.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": true,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/layers/4",
+    "/wheels/bookends/sets/bookends-cj-black-walnut-l-bookend-pair-kids"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
+   "set": "set:bookends-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. המחליף אושר (bookends-cj-walnut-stripe-block-pair-15) ועוד לא צויר",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
+  },
+  {
+   "frame": "girl.mediterranean",
+   "slot": "bedding",
+   "step": null,
+   "option": null,
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": "CJCS281437509IR",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-girl/layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/layers/6",
+    "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.mediterranean.manifest.json",
+   "set": "set:dune-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. ברירת המחדל עוברת לאפשרות אחרת; Dune נשאר אפשרות \"בקרוב\"",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
   },
   {
    "frame": "girl.modern-country",
@@ -666,7 +1715,133 @@
    "set": "set:muslin-soon",
    "hold": null,
    "verdict_from": "cj-stock-mock66-2026-12-30",
-   "note": "המוצר ירד מהמדף ב-CJ. התמונה נשארת, בלי מחיר ובלי קנייה; ברירת המחדל בעמדה"
+   "note": "המוצר ירד מהמדף ב-CJ. נשאר ברירת המחדל, \"בקרוב\", עד שגוון o2-bedspread מתוקן; אז הבז' מחליף אותו כברירת מחדל"
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "bedding",
+   "step": null,
+   "option": null,
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": "CJCS281437509IR",
+   "layer": "assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3-h1.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/layers/2",
+    "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
+   "set": "set:dune-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. ברירת המחדל עוברת לאפשרות אחרת; Dune נשאר אפשרות \"בקרוב\"",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bedding",
+   "step": null,
+   "option": null,
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": "CJCS281437509IR",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/bedding/bedding-cj-muslin-cotton-duvet-dune-229x173-fb77.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": true,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/layers/5"
+   ],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2-fb94.json",
+   "set": "set:dune-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. האפשרות היחידה; המחליף (ציפת כותנה) עוד לא צויר",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bookends",
+   "step": null,
+   "option": null,
+   "product": "bookends-cj-black-walnut-l-bookend-pair-kids",
+   "sku": "CJJT153259701AZ",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/bookends/bookends-cj-black-walnut-l-bookend-pair.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": true,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/layers/3"
+   ],
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2-fb94.json",
+   "set": "set:bookends-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. המחליף אושר (bookends-cj-walnut-stripe-block-pair-15) ועוד לא צויר",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
+  },
+  {
+   "frame": "living-room.mediterranean",
+   "slot": "cushions",
+   "step": null,
+   "option": null,
+   "product": "bedspread-cj-muslin-blanket-beige-150x200",
+   "sku": "CJCS235508402BY",
+   "layer": null,
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/wheels/cushions/sets/set-B/products/2"
+   ],
+   "manifest": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/manifest-wheels-fix6-fb94c.json",
+   "set": "set:muslin-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "המוסלין הוא מוצר אחד בתוך סט הכריות B: רק הוא \"בקרוב\", שאר הסט נמכר",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
+  },
+  {
+   "frame": "master-mb1.japandi",
+   "slot": "bedding",
+   "step": null,
+   "option": null,
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": "CJCS281437509IR",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune--v2.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "manifest": "site/tools/tour/fb148/master-mb1.japandi.manifest.json",
+   "set": "set:dune-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. המעצב קבע להוריד את האפשרות מהגלגל; עד אז \"בקרוב\"",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
   },
   {
    "frame": "master-mb1.japandi",
@@ -691,7 +1866,7 @@
    "set": "set:muslin-soon",
    "hold": null,
    "verdict_from": "cj-stock-mock66-2026-12-30",
-   "note": "המוצר ירד מהמדף ב-CJ. התמונה נשארת, בלי מחיר ובלי קנייה"
+   "note": "המוצר ירד מהמדף ב-CJ. עד ששמיכת החאקי נכנסת במקומו"
   },
   {
    "frame": "master-mb1.modern-country",
@@ -716,7 +1891,32 @@
    "set": "set:muslin-soon",
    "hold": null,
    "verdict_from": "cj-stock-mock66-2026-12-30",
-   "note": "המוצר ירד מהמדף ב-CJ. התמונה נשארת, בלי מחיר ובלי קנייה"
+   "note": "המוצר ירד מהמדף ב-CJ. לפי המעצב יורד מהגלגל, בלי מחליף"
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "bedding",
+   "step": null,
+   "option": null,
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": "CJCS281437509IR",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": false,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:dune-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. המעצב קבע להוריד את האפשרות מהגלגל; עד אז \"בקרוב\"",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
   },
   {
    "frame": "master.japandi",
@@ -741,7 +1941,7 @@
    "set": "set:muslin-soon",
    "hold": null,
    "verdict_from": "cj-stock-mock66-2026-12-30",
-   "note": "המוצר ירד מהמדף ב-CJ. התמונה נשארת, בלי מחיר ובלי קנייה"
+   "note": "המוצר ירד מהמדף ב-CJ. עד ששמיכת החאקי נכנסת במקומו"
   },
   {
    "frame": "master.modern-country",
@@ -766,7 +1966,32 @@
    "set": "set:muslin-soon",
    "hold": null,
    "verdict_from": "cj-stock-mock66-2026-12-30",
-   "note": "המוצר ירד מהמדף ב-CJ. התמונה נשארת, בלי מחיר ובלי קנייה"
+   "note": "המוצר ירד מהמדף ב-CJ. לפי המעצב יורד מהגלגל, בלי מחליף"
+  },
+  {
+   "frame": "work.japandi",
+   "slot": "bookends",
+   "step": null,
+   "option": null,
+   "product": "bookends-cj-black-walnut-l-bookend-pair",
+   "sku": "CJJT153259701AZ",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-work/layers/W0/bookends/bookends-cj-black-walnut-l-bookend-pair--fix15.png",
+   "shadow": null,
+   "light": null,
+   "z": null,
+   "default": true,
+   "action": "set_sale",
+   "old_layer": null,
+   "json_pointers": [
+    "/layers/10"
+   ],
+   "manifest": "site/tools/tour/fb148/work.japandi.manifest.json",
+   "set": "set:bookends-soon",
+   "hold": null,
+   "verdict_from": "cj-stock-audit-2026-12-30",
+   "note": "ירד מהמדף ב-CJ. המחליף אושר (bookends-cj-walnut-stripe-block-pair-15) ועוד לא צויר",
+   "sale": "soon",
+   "sale_he": "כמו בחדר, בקרוב"
   },
   {
    "frame": "work.mediterranean",
@@ -791,7 +2016,7 @@
    "set": "set:muslin-soon",
    "hold": null,
    "verdict_from": "cj-stock-mock66-2026-12-30",
-   "note": "המוצר ירד מהמדף ב-CJ. התמונה נשארת, בלי מחיר ובלי קנייה; ברירת המחדל בעמדה"
+   "note": "המוצר ירד מהמדף ב-CJ. עד ששמיכת החאקי נכנסת במקומו"
   },
   {
    "frame": "bath-b1.boho",
@@ -831,7 +2056,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/bath-b1.boho.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": "עמדה חדשה באתר: להוסיף אותה לקובץ החדר"
   },
@@ -873,7 +2098,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/bath-b1.boho.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": null
   },
@@ -1020,7 +2245,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/bath.boho.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": null
   },
@@ -1182,15 +2407,15 @@
    "shadow": "assets/renders/fb148-2026-12-25/japandi-boy/shadows/K-boy/bedding/bedding-cj-washed-linen-natural-set--fix18.png",
    "light": null,
    "z": 70,
-   "default": false,
+   "default": true,
    "action": "add",
    "old_layer": null,
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
    "set": "set:boy.japandi.bed",
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
-   "note": "מספר האב הוחלף במק\"ט שבכרטיס. הוא 1.8 מ'; למיטת ילד צריך להציע גם 1.2 מ' (CJCS278387613MN)"
+   "note": "מספר האב הוחלף במק\"ט שבכרטיס. הוא 1.8 מ'; למיטת ילד צריך להציע גם 1.2 מ' (CJCS278387613MN); ברירת מחדל זמנית לפי המעצב, במקום Dune"
   },
   {
    "frame": "boy.japandi",
@@ -1209,9 +2434,9 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
    "set": "set:boy.japandi.bed",
-   "hold": "שילוב: לנקות קודם את o2-bedding שבאתר, או להוריד אותו מהגלגל (פס כחול בוהק מתחת לקצה הכיסוי, ב-×1)",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
-   "note": null
+   "note": "רק יחד עם o2-bedding --fix18b"
   },
   {
    "frame": "boy.japandi",
@@ -1255,9 +2480,30 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": "עמדה חדשה באתר: להוסיף אותה לקובץ החדר"
+  },
+  {
+   "frame": "boy.modern-country",
+   "slot": "bedding",
+   "step": "o3-bedding",
+   "option": null,
+   "product": "bedding-cj-washed-linen-natural-set",
+   "sku": "CJCS278387611KP",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/bedding/bedding-cj-washed-linen-natural-set--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-boy/shadows/K-boy/bedding/bedding-cj-washed-linen-natural-set--fix18b.png",
+   "light": null,
+   "z": 80,
+   "default": false,
+   "action": "add",
+   "old_layer": null,
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/boy.modern-country.manifest.json",
+   "set": "set:boy.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "הכרטיס מציג 1.8 מ'; למיטת ילד להציע גם 1.2 מ' (CJCS278387613MN)"
   },
   {
    "frame": "boy.modern-country",
@@ -1342,7 +2588,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/boy.modern-country.manifest.json",
    "set": "set:boy.modern-country.bed",
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": null
   },
@@ -1363,7 +2609,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/boy.nordic.manifest.json",
    "set": "set:boy.nordic.bed",
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": "מספר האב הוחלף במק\"ט שבכרטיס. הוא 1.8 מ'; למיטת ילד צריך להציע גם 1.2 מ' (CJCS278387613MN)"
   },
@@ -1408,9 +2654,9 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/boy.nordic.manifest.json",
    "set": "set:boy.nordic.bed",
-   "hold": "שילוב: לנקות קודם את o2-pillowcase שבאתר, או להוריד אותו מהגלגל (שארית של הכרית החומה ופסים על הקיר, ב-×1)",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30",
-   "note": null
+   "note": "רק יחד עם o2-pillowcase --fix18b"
   },
   {
    "frame": "boy.nordic",
@@ -1492,7 +2738,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/entry-h0.modern-country.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": null
   },
@@ -1534,7 +2780,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/entry-h0.modern-country.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": "מספר האב הוחלף במק\"ט Wood Medium; נמכר ביחידות, 4 להזמנה"
   },
@@ -1663,7 +2909,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/entry-hdx.boho.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": null
   },
@@ -1726,7 +2972,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/entry-ht.boho.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": null
   },
@@ -1810,7 +3056,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/entry-ht.japandi.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": "מספר האב הוחלף במק\"ט של 15×15"
   },
@@ -1846,15 +3092,15 @@
    "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/shadows/K-girl/bedding/bedding-cj-washed-linen-natural-set.png",
    "light": null,
    "z": 70,
-   "default": false,
+   "default": true,
    "action": "add",
    "old_layer": null,
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
    "set": "set:girl.japandi.bed",
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
-   "note": "מספר האב הוחלף במק\"ט שבכרטיס. הוא 1.8 מ'; למיטת ילד צריך להציע גם 1.2 מ' (CJCS278387613MN)"
+   "note": "מספר האב הוחלף במק\"ט שבכרטיס. הוא 1.8 מ'; למיטת ילד צריך להציע גם 1.2 מ' (CJCS278387613MN); ברירת מחדל זמנית לפי המעצב, במקום Dune"
   },
   {
    "frame": "girl.japandi",
@@ -1863,8 +3109,8 @@
    "option": null,
    "product": "bedspread-aliexpress-muslin-6-layer-beige-150x200-556353",
    "sku": "12000058941431805",
-   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-beige-150x200-556353.png",
-   "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/shadows/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-beige-150x200-556353.png",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/layers/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-beige-150x200-556353--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/shadows/K-girl/bedspread/bedspread-aliexpress-muslin-6-layer-beige-150x200-556353--fix18b.png",
    "light": null,
    "z": 90,
    "default": false,
@@ -1873,9 +3119,9 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
    "set": "set:girl.japandi.bed",
-   "hold": "שילוב: לנקות קודם את o2-bedding שבאתר, או להוריד אותו מהגלגל (פס כחול בוהק מתחת לקצה הכיסוי, ב-×1)",
-   "verdict_from": "fb150-round18-2026-12-30",
-   "note": null
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": "רק יחד עם o2-bedding --fix18b"
   },
   {
    "frame": "girl.japandi",
@@ -1898,7 +3144,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
    "set": "set:girl.japandi.bed",
-   "hold": "שילוב: לנקות קודם את o2-bedspread שבאתר, או להוריד אותו מהגלגל (חור אפור סביב הכרית, ב-×1)",
+   "hold": "שילוב: כיסוי 2 (המוסלין שירד) עדיין בגלגל, וסביב הכרית נחשף חור אפור, ב-×1. משתחרר כשהכיסוי יורד או מוחלף בשמיכת החאקי",
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": null
   },
@@ -1919,30 +3165,9 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": "עמדה חדשה באתר: להוסיף אותה לקובץ החדר"
-  },
-  {
-   "frame": "girl.modern-country",
-   "slot": "bedding",
-   "step": "o3-bedding",
-   "option": null,
-   "product": "bedding-cj-muslin-cotton-duvet-dune",
-   "sku": "CJCS281437509IR",
-   "layer": "assets/renders/fb148-2026-12-25/modern-country-girl/layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune--fix18.png",
-   "shadow": "assets/renders/fb148-2026-12-25/modern-country-girl/shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune--fix18.png",
-   "light": null,
-   "z": 80,
-   "default": false,
-   "action": "add",
-   "old_layer": null,
-   "json_pointers": [],
-   "manifest": "site/tools/tour/fb148/girl.modern-country.manifest.json",
-   "set": "set:girl.modern-country.bed",
-   "hold": "CJ: stock not verified",
-   "verdict_from": "fb150-round18-2026-12-30, second pass",
-   "note": "מספר האב הוחלף במק\"ט של dune, ‏229×173"
   },
   {
    "frame": "girl.modern-country",
@@ -1982,9 +3207,9 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/girl.modern-country.manifest.json",
    "set": "set:girl.modern-country.bed",
-   "hold": "שילוב: לנקות קודם את o2-bedding שבאתר, או להוריד אותו מהגלגל (חסר בד: הקיר נראה דרך המיטה וגזיר פרחוני תלוי באוויר, ב-×1)",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30",
-   "note": null
+   "note": "רק יחד עם o2-bedding --fix18b"
   },
   {
    "frame": "girl.modern-country",
@@ -2024,7 +3249,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
    "set": "set:girl.nordic.bed",
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": "מספר האב הוחלף במק\"ט שבכרטיס. הוא 1.8 מ'; למיטת ילד צריך להציע גם 1.2 מ' (CJCS278387613MN)"
   },
@@ -2069,9 +3294,9 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/girl.nordic.manifest.json",
    "set": "set:girl.nordic.bed",
-   "hold": "שילוב: לנקות קודם את o2-pillowcase שבאתר, או להוריד אותו מהגלגל (כתם אפור על הקיר במקום שבו שכבה כרית ברירת המחדל, ב-×1)",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30",
-   "note": null
+   "note": "רק יחד עם o2-pillowcase --fix18b"
   },
   {
    "frame": "girl.nordic",
@@ -2337,7 +3562,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/work.boho.manifest.json",
    "set": "set:work.boho.window",
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": null
   },
@@ -2379,7 +3604,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/work.boho.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": null
   },
@@ -2508,7 +3733,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/work.japandi.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": null
   },
@@ -2594,7 +3819,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/work.mediterranean.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": null
   },
@@ -2624,6 +3849,27 @@
   },
   {
    "frame": "work.modern-country",
+   "slot": "desk-organizer",
+   "step": "o3-desk-organizer",
+   "option": null,
+   "product": "desk-organizer-aliexpress-rattan-pen-cup-8x10-763231",
+   "sku": "12000061142763231",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-work/layers/W0/desk-organizer/desk-organizer-aliexpress-rattan-pen-cup-8x10-763231--fix18b.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-work/shadows/W0/desk-organizer/desk-organizer-aliexpress-rattan-pen-cup-8x10-763231--fix18b.png",
+   "light": null,
+   "z": 60,
+   "default": false,
+   "action": "add",
+   "old_layer": null,
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/work.modern-country.manifest.json",
+   "set": null,
+   "hold": null,
+   "verdict_from": "fb150-round18-2026-12-30, third pass",
+   "note": null
+  },
+  {
+   "frame": "work.modern-country",
    "slot": "desk-vase",
    "step": "o2-desk-vase",
    "option": null,
@@ -2639,7 +3885,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/work.modern-country.manifest.json",
    "set": "set:work.modern-country.desk-vase",
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": "עמדה חדשה באתר: להוסיף אותה לקובץ החדר"
   },
@@ -2706,7 +3952,7 @@
    "json_pointers": [],
    "manifest": "site/tools/tour/fb148/work.modern-country.manifest.json",
    "set": null,
-   "hold": "CJ: stock not verified",
+   "hold": null,
    "verdict_from": "fb150-round18-2026-12-30, second pass",
    "note": "עמדה חדשה באתר: להוסיף אותה לקובץ החדר"
   },
@@ -2823,30 +4069,6 @@
  ],
  "not_to_add": [
   {
-   "frame": "boy.modern-country",
-   "slot": "bedding",
-   "step": "o3-bedding",
-   "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/bedding/bedding-cj-washed-linen-natural-set--fix18.png",
-   "why": "בין הכיסוי לעמוד הימני יש משטח אפור חלק בלי מרקם, ועל קורת המיטה שאריות לבנות קרועות; נראה ב-×1–×2 עם כל הכיסויים. בין עמודי הדופן תוקן",
-   "fix": "code"
-  },
-  {
-   "frame": "boy.modern-country",
-   "slot": "bedspread",
-   "step": "o2-bedspread",
-   "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--fix18.png",
-   "why": "גרוע מהקיים: מאחורי הסל נשארו חורים בצורת הידיות, והמצעים הלבנים נראים דרכם; עם סל 2 נראה ב-×1. באתר יש קובץ חדש יותר (wheel-color v2) בלי החורים: להשאיר אותו",
-   "fix": "code"
-  },
-  {
-   "frame": "work.modern-country",
-   "slot": "desk-organizer",
-   "step": "o3-desk-organizer",
-   "layer": "assets/renders/fb148-2026-12-25/modern-country-work/layers/W0/desk-organizer/desk-organizer-aliexpress-rattan-pen-cup-8x10-763231--fix18.png",
-   "why": "נראה כמו קופסה עם מכסה: אין פתח, ובמקומו טבעת כהה שטוחה ורחבה מהגוף. נראה ב-×1–×2. גם הקליעה עדיין כתמים. לקחת את הכוס של העבודה הבוהו, כמו שהומלץ",
-   "fix": "code"
-  },
-  {
    "frame": "entry-hdx.boho",
    "slot": "bench-throw",
    "step": "o3-bench-throw",
@@ -2869,6 +4091,22 @@
    "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/bedspread/bedspread-cj-muslin-blanket-beige-150x200.png",
    "why": "המוצר ירד מהמדף ב-CJ (CJCS235508402BY)",
    "fix": "sourcing"
+  },
+  {
+   "frame": "boy.modern-country",
+   "slot": "bedding",
+   "step": "o2-bedding",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-boy/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune--fix18b.png",
+   "why": "הקו הלבן על הקיר נעלם, אבל עם כיסוי 2 החדש נשארת שפה לבנה בוהקת ומשוננת מתחת לקשת הדופן; נראה ב-×1. לא לתקן: המוצר (Dune) ירד מהמדף, והמעצב קבע להוריד את האפשרות מהגלגל",
+   "fix": "drop"
+  },
+  {
+   "frame": "girl.modern-country",
+   "slot": "bedding",
+   "step": "o3-bedding",
+   "layer": null,
+   "why": "Dune (CJCS281437509IR) ירד מהמדף; המעצב ביטל את האפשרות",
+   "fix": "drop"
   }
  ],
  "default_decisions": [
@@ -2990,93 +4228,197 @@
    "product": "pendant-cj-silk-pumpkin-lantern-30",
    "others": [],
    "why": "האפשרות היחידה בעמדה"
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "bedding",
+   "default_chosen": "o3-bedding",
+   "product": "bedding-cj-washed-linen-natural-set",
+   "others": [
+    "d-bedding (Dune, בקרוב)",
+    "o2-bedding"
+   ],
+   "why": "זמני, לפי המעצב, עד ציפת הכותנה החלקה"
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "bedding",
+   "default_chosen": "o3-bedding",
+   "product": "bedding-cj-washed-linen-natural-set",
+   "others": [
+    "d-bedding (Dune, בקרוב)",
+    "o2-bedding"
+   ],
+   "why": "זמני, לפי המעצב, עד ציפת הכותנה החלקה"
+  },
+  {
+   "frame": "girl.mediterranean",
+   "slot": "bedding",
+   "default_chosen": "o3-bedding",
+   "product": "bedding-cj-washed-linen-natural-set",
+   "others": [
+    "Dune, בקרוב"
+   ],
+   "why": "זמני, לפי המעצב, עד ציפת הכותנה החלקה"
+  },
+  {
+   "frame": "girl.boho",
+   "slot": "bedding",
+   "default_chosen": "o3-bedding",
+   "product": "bedding-cj-washed-linen-natural-set",
+   "others": [
+    "Dune, בקרוב"
+   ],
+   "why": "זמני, לפי המעצב, עד ציפת הכותנה החלקה"
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "bedding",
+   "default_chosen": "o2-bedding",
+   "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+   "others": [
+    "Dune, בקרוב"
+   ],
+   "why": "זמני, לפי המעצב, עד ציפת הכותנה החלקה"
+  },
+  {
+   "frame": "boy.nordic",
+   "slot": "bedspread",
+   "default_chosen": "o3-bedspread",
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "others": [
+    "o2-bedspread"
+   ],
+   "why": "rulings-2: במקום המוסלין, ונכנס מיד"
   }
  ],
  "site_layers_to_clean": [
   {
-   "frame": "boy.nordic",
-   "slot": "pillowcase",
-   "step": "o2-pillowcase",
-   "why": "שארית של הכרית החומה ופסים על הקיר, ב-×1",
-   "blocks": "boy.nordic o4-cushions"
-  },
-  {
-   "frame": "girl.nordic",
-   "slot": "pillowcase",
-   "step": "o2-pillowcase",
-   "why": "כתם אפור על הקיר במקום שבו שכבה כרית ברירת המחדל, ב-×1",
-   "blocks": "girl.nordic o4-cushions"
-  },
-  {
    "frame": "girl.japandi",
    "slot": "bedspread",
    "step": "o2-bedspread",
-   "why": "חור אפור סביב הכרית, ב-×1",
+   "why": "לא לנקות: המוצר ירד. להוריד או להחליף",
    "blocks": "girl.japandi o3-cushions"
-  },
-  {
-   "frame": "boy.japandi",
-   "slot": "bedding",
-   "step": "o2-bedding",
-   "why": "פס כחול בוהק מתחת לקצה הכיסוי, ב-×1",
-   "blocks": "boy.japandi o3-bedspread"
-  },
-  {
-   "frame": "girl.japandi",
-   "slot": "bedding",
-   "step": "o2-bedding",
-   "why": "פס כחול בוהק מתחת לקצה הכיסוי, ב-×1",
-   "blocks": "girl.japandi o3-bedspread"
-  },
-  {
-   "frame": "girl.modern-country",
-   "slot": "bedding",
-   "step": "o2-bedding",
-   "why": "חסר בד: הקיר נראה דרך המיטה וגזיר פרחוני תלוי באוויר, ב-×1",
-   "blocks": "girl.modern-country o3-cushions"
   }
  ],
  "other_live_faults": [
   {
-   "frame": "boy.japandi",
-   "slot": "bedding",
-   "step": "o2-bedding",
-   "why": "קרעים אפורים ליד הכריות וגזיר מתחת לשוליים עם כל כיסוי, ב-×1"
+   "frame": "boy.boho",
+   "slot": "bedspread",
+   "step": "o3-bedspread",
+   "why": "מצויר ירוק מאצ׳ה ונמכר כ-04-beige-khaki: הלקוח רואה ירוק ומזמין בז. נוצר ב-MOCK65 מברירת המחדל של הווריאנט ב-site/tools/make-fb148-rooms.ts"
   },
   {
-   "frame": "girl.japandi",
-   "slot": "cushions",
-   "step": "o2-cushions",
-   "why": "הכרית הלבנה קרועה באמצע עם כל כיסוי, ב-×1–×2"
+   "frame": "girl.boho",
+   "slot": "bedspread",
+   "step": "o3-bedspread",
+   "why": "מצויר ירוק מאצ׳ה ונמכר כ-04-beige-khaki: הלקוח רואה ירוק ומזמין בז. נוצר ב-MOCK65 מברירת המחדל של הווריאנט ב-site/tools/make-fb148-rooms.ts"
   },
   {
-   "frame": "girl.nordic",
-   "slot": "cushions",
-   "step": "o2-cushions",
-   "why": "פיסת מצעים בז' צרובה מתחת לכרית הלבנה, ב-×1"
+   "frame": "entry-hdx.mediterranean",
+   "slot": "bench-throw",
+   "step": "o3-bench-throw",
+   "why": "מצויר ירוק מאצ׳ה ונמכר כ-04-beige-khaki: הלקוח רואה ירוק ומזמין בז. נוצר ב-MOCK65 מברירת המחדל של הווריאנט ב-site/tools/make-fb148-rooms.ts"
   },
   {
-   "frame": "boy.modern-country",
-   "slot": "bedding",
-   "step": "o2-bedding",
-   "why": "קו לבן תלוי על הקיר מאחורי כיסוי 2, ב-×1–×2"
+   "frame": "entry-ht.mediterranean",
+   "slot": "bench-throw",
+   "step": "o3-bench-throw",
+   "why": "מצויר ירוק מאצ׳ה ונמכר כ-04-beige-khaki: הלקוח רואה ירוק ומזמין בז. נוצר ב-MOCK65 מברירת המחדל של הווריאנט ב-site/tools/make-fb148-rooms.ts"
   },
   {
    "frame": "girl.modern-country",
-   "slot": "pillowcase",
-   "step": "o2-pillowcase",
-   "why": "חור קטן בין הכריות עם הדובי, ב-×2"
+   "slot": "bedspread",
+   "step": "o2-bedspread",
+   "why": "הצבע לא תואם: בציור זית-חאקי כהה (L 51), ובמק\"ט CJYD278625005EV בז חם בהיר (L 84); נראה ב-×1. לצבוע את הבד בגוון המק\"ט, כמו שנעשה בילד. אז הוא נעשה ברירת המחדל"
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "pillowcases, bedding",
+   "step": "o2 ו-o3",
+   "why": "חור ושפה לבנה סביב כרית 2 או 3, במקום שבו שכבה כרית ברירת המחדל; אימתתי ב-×1 ב-MB0. קיים כבר היום"
   }
  ],
  "missing_paths": [],
  "checks": {
   "duplicate_entries": 0,
-  "new_slots_without_one_default": [],
-  "default_on_occupied_slot": [],
+  "pointers_not_found": [],
   "replaces_without_pointer": [],
   "missing_files": [],
-  "parent_skus_left": [],
-  "add_already_on_site": []
+  "slots_with_more_than_one_or_no_default": [],
+  "products_without_a_card_in_data_products": [
+   "bedspread-cj-gauze-khaki-150x200"
+  ],
+  "discontinued_skus_still_for_sale": []
  },
- "note": "No site file was changed. If one of site_layers_to_clean is taken out of its wheel instead of cleaned, its combination hold is lifted too"
+ "note": "No site file was changed. If one of site_layers_to_clean is taken out of its wheel instead of cleaned, its combination hold is lifted too",
+ "revision": "third pass",
+ "combination_holds": [
+  {
+   "frame": "boy.nordic",
+   "step": "o4-cushions",
+   "state": "lifted",
+   "with_": "o2-pillowcase --fix18b"
+  },
+  {
+   "frame": "girl.nordic",
+   "step": "o4-cushions",
+   "state": "lifted",
+   "with_": "o2-pillowcase --fix18b"
+  },
+  {
+   "frame": "boy.japandi",
+   "step": "o3-bedspread",
+   "state": "lifted",
+   "with_": "o2-bedding --fix18b"
+  },
+  {
+   "frame": "girl.japandi",
+   "step": "o3-bedspread",
+   "state": "lifted",
+   "with_": "o2-bedding --fix18b"
+  },
+  {
+   "frame": "girl.modern-country",
+   "step": "o3-cushions",
+   "state": "lifted",
+   "with_": "o2-bedding --fix18b"
+  },
+  {
+   "frame": "girl.japandi",
+   "step": "o3-cushions",
+   "state": "still on hold",
+   "with_": "o2-bedspread (המוסלין) יורד מהגלגל, או מוחלף ב-o4-bedspread"
+  }
+ ],
+ "cards_to_move": [
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/bedspread-cj-gauze-khaki-150x200.json",
+   "to": "data/products",
+   "frees": [
+    "boy.japandi",
+    "boy.mediterranean",
+    "entry-hdx.mediterranean",
+    "entry-ht.japandi",
+    "entry-ht.mediterranean",
+    "girl.japandi",
+    "master-mb1.japandi",
+    "master.japandi",
+    "work.mediterranean"
+   ]
+  }
+ ],
+ "holds_json_cards_to_add": [
+  "bedding-cj-muslin-cotton-duvet-dune",
+  "bookends-cj-black-walnut-l-bookend-pair",
+  "bookends-cj-black-walnut-l-bookend-pair-kids",
+  "floor-vase-cj-wabi-sabi-floor-vase-white"
+ ],
+ "audit_places_not_found": [
+  {
+   "frame": "work.warm-modern",
+   "slot": "bookends",
+   "why": "הביקורת רושמת שם את תומכי האגוז, אבל אין להם שכבה או מצביע בעותק MOCK65; שורת כרטיס ב-holds.json תכסה אם יופיע"
+  }
+ ]
 }
