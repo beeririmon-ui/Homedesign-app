@@ -142,7 +142,9 @@ describe('MOCK42 (FB128): the styles’ empty rooms', () => {
     for (const f of wm) {
       const bare = (text: string) => {
         const x = JSON.parse(text) as { slots: Record<string, unknown> };
-        return { ...x, variants: null, wheel_manifests: null, slots: { ...x.slots, 'roman-blind': null } };
+        // MOCK66 (QA rounds 19-21): the girl's room draws the plate cleaned for its new bedding; its gate reads the old one
+        const plate = f.includes('/girl.warm-modern') ? { site_plate: null, empty_plate: null } : {};
+        return { ...x, ...plate, variants: null, wheel_manifests: null, slots: { ...x.slots, 'roman-blind': null } };
       };
       expect(bare(readFileSync(`${cwd}${f}`, 'utf8')), f).toEqual(bare(execFileSync('git', ['show', `HEAD:${f}`], { cwd, encoding: 'utf8' })));
     }

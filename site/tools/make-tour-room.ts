@@ -73,6 +73,7 @@ import { GENERATED, MEDIA_OUT, REPO, repoPath, sitePath } from './lib/paths';
 import { nearness, type DepthCfg } from './lib/depth';
 import { CUT, hardenRim, mainPiece, rimCut } from './lib/cards';
 import { fixOf } from './lib/layer-gate';
+import { GONE, openIn, productOf } from './lib/mock66';
 
 type Box = [number, number, number, number];
 type SlotCfg = {
@@ -199,6 +200,10 @@ type Cfg = {
    *  merge by slot: a later round adds wheels and options and never replaces an earlier one's (an option it lists again
    *  with other files is said and left out). A frame that shares its folder (D1 and D2) names its own file */
   wheel_manifests?: string[];
+  /** the FB148 render manifest a frame is written from (tools/make-fb148-rooms.ts) */
+  fb148?: string;
+  /** MOCK66: the plate the site draws, where it is a cleaner copy of the gate's */
+  site_plate?: string;
   avoid?: string | null;
   /** MOCK5: the prints of the frame: each one's card is read for its rights (×1 only unless "confirmed") */
   prints?: string[];
@@ -383,7 +388,10 @@ for (const id of c.hide ?? []) {
   m.light = (Array.isArray(m.light) ? m.light : [m.light]).filter((l) => l.slot !== id);
 }
 const [W, H] = m.canvas;
-const PLATE = c.plate ?? 'plate.png';
+/** MOCK66: `site_plate`, the plate the site draws where QA passed a cleaner one after the approved frame; the gate keeps the
+ *  frame's own */
+const GATE_PLATE = c.plate ?? 'plate.png';
+const PLATE = c.site_plate ?? GATE_PLATE;
 const GROUP = c.group ?? c.room;
 const sha = (f: string) => createHash('sha256').update(readFileSync(f)).digest('hex');
 /** MOCK20 (FB53): the style whose house has the whole tour (tools/tour/frames.json); a frame of another style is that
@@ -712,9 +720,32 @@ const drawn = (id: string, n: number, rows: Row[]): Row =>
  *  wheel manifests in round order, merged by slot (an option is new by its rows and by its product: a later round adds,
  *  never replaces) */
 const optsOf = new Map<string, Opt[]>();
+/** MOCK66: QA's lists of rounds 18 to 20 and the owner's colours, for a room that is not of FB148 (those frames have them in
+ *  the manifest tools/make-fb148-rooms.ts writes): its new options, each named by its card and its SKU's own words */
+const FID66 = `${c.room}.${c.style}`;
+const own66 = c.fb148 ? [] : openIn(FID66).filter((e) => e.action === 'add');
+/** a list names a slot by the tour's id, or by the manifest's where the two differ */
+function at66(slot: string, id: string): boolean {
+  return slot === id || (!c.slots[slot] && slot === c.slots[id]!.of);
+}
+function adds66(id: string): Extra[] {
+  return own66
+    .filter((e) => at66(e.slot, id))
+    .map((e) => ({
+      product: productOf(e.product, e.sku),
+      card: e.product,
+      rows: [{ layer: relative(dir, repoPath(e.layer)), shadow: relative(dir, repoPath(e.shadow ?? fail(`MOCK66 ${e.step}: no shadow`))) }],
+    }));
+}
+for (const e of own66) {
+  // a colour named by its SKU takes a studio picture of that SKU only
+  const p = productOf(e.product, e.sku);
+  if (p !== e.product) c.variants = { ...c.variants, [p]: p };
+}
+for (const e of own66) if (!Object.keys(c.slots).some((id) => at66(e.slot, id))) fail(`MOCK66 ${e.step}: ${FID66} has no slot ${e.slot}`);
 for (const [id, ps] of pieces) {
   const ms = c.slots[id]!.of ?? id;
-  const more = [extras(m, ms, id, ps, c.manifest), ...wms.map((w) => extras(w.mm, ms, id, ps, w.file))].flat();
+  const more = [extras(m, ms, id, ps, c.manifest), ...wms.map((w) => extras(w.mm, ms, id, ps, w.file)), adds66(id)].flat();
   const def: Extra = { product: ps[0]!.product, rows: ps.map((l) => ({ layer: l.layer, shadow: l.shadow })), card: c.slots[id]!.card };
   // an option two manifests list is one option (the same rows); the same product with other rows is the earlier one's
   const seenRows = new Set([rowsKey(def.rows)]);
@@ -753,7 +784,10 @@ const strayVariants = Object.entries(c.variants ?? {}).filter(
 if (strayVariants.length) fail(`variants names no product of the frame: ${strayVariants.map(([k]) => k).join(', ')}`);
 /** the frame's wheels in order: the config's, else the sample first and then every slot with options */
 function wheelIds(): string[] {
-  return c.wheels ?? [...new Set([...(c.sample ? [c.sample] : []), ...optsOf.keys()])];
+  if (!c.wheels) return [...new Set([...(c.sample ? [c.sample] : []), ...optsOf.keys()])];
+  // MOCK66: a slot that got its first new option is a wheel now
+  const more = Object.keys(c.slots).flatMap((id) => (own66.some((e) => at66(e.slot, id)) && optsOf.has(id) ? [id] : []));
+  return [...new Set([...c.wheels, ...more])];
 }
 const WHEELS = wheelIds();
 for (const id of WHEELS) {
@@ -765,8 +799,11 @@ const wheelOpts = new Map(WHEELS.map((id) => [id, optsOf.get(id)!]));
 for (const id of WHEELS) if (pubOff.has(id)) fail(`the wheel ${id} is public: false: a wheel of the internal build only is not supported`);
 const isWheel = (id: string) => wheelOpts.has(id);
 /** MOCK6: a wheel of many options: a patch file each, loaded only when chosen; the others sit on the atlas. MOCK65: from six
- *  (it was four): the curtains' wheels have four and five, and a file each, twice, was 40 files of the Artifact's 500 */
-const many = (id: string) => wheelOpts.get(id)!.length > 5;
+ *  (it was four): the curtains' wheels have four and five, and a file each, twice, was 40 files of the Artifact's 500.
+ *  MOCK66: over twelve, the most a wheel holds: every wheel's options are on the frame's pages (the boho runner's six were
+ *  eleven files), so an option costs pixels on a page and never files */
+const MANY = 12;
+const many = (id: string) => wheelOpts.get(id)!.length > MANY;
 // options a config's own `wheels` leaves out (a wheel not wanted yet) are said and never composed
 const leftOut = [...optsOf.keys()].filter((id) => !isWheel(id));
 if (leftOut.length) console.log(`make-tour-room ${CFG}: options left out of the wheels: ${leftOut.join(', ')}`);
@@ -777,6 +814,9 @@ for (const g of glowEntries) if (g.slot && isWheel(g.slot)) g.pos = 1;
 // MOCK65 (FB155): a slot that opens with another option: that one is the frame's row from here on (the lights are masked by
 // it, the count and the first picture are its), and a glow stays with the product it was drawn for
 for (const [id, s] of Object.entries(c.slots)) {
+  // MOCK66: a new option QA passed as the default leads its wheel
+  const lead = own66.find((e) => e.default && at66(e.slot, id));
+  if (lead) s.opens = productOf(lead.product, lead.sku);
   if (!s.opens) continue;
   const opts = wheelOpts.get(id) ?? fail(`slot ${id}: opens with ${s.opens}, and has no wheel`);
   const i = opts.findIndex((o) => o.product === s.opens);
@@ -788,6 +828,19 @@ for (const [id, s] of Object.entries(c.slots)) {
   Object.assign(row, { product: o.product, layer: o.layer, shadow: o.shadow });
   s.card = o.card;
   for (const g of glowEntries) if (g.slot === id) g.pos = 2; // the folder's own row is the second one now
+  // MOCK66: an option off its supplier's shelves leaves a wheel that has another
+  for (let n = opts.length - 1; n > 0; n--) if (GONE.has(opts[n]!.card ?? '') && !glowEntries.some((g) => g.slot === id)) opts.splice(n, 1);
+}
+// ---------- MOCK66: an option that takes a fixed piece out of the room (`hide_with`: a bowl's fruit) ----------
+/** by the tour's slot and option number: the slots that leave while it is chosen */
+const hidesWith = new Map<string, string[]>();
+for (const e of own66) {
+  if (!e.hide_with?.length) continue;
+  const idOf = (ms: string): string => Object.keys(c.slots).find((id) => at66(ms, id)) ?? fail(`MOCK66 ${e.step}: no slot ${ms} beside ${e.slot}`);
+  const id = idOf(e.slot);
+  const n = (wheelOpts.get(id) ?? []).findIndex((o) => o.product === productOf(e.product, e.sku)) + 1;
+  if (!n) fail(`MOCK66 ${e.step}: its option is not in the wheel ${id}`);
+  hidesWith.set(`${id}:${n}`, e.hide_with.map(idOf));
 }
 
 // ---------- the gate: the source layers in this order give the approved composite, to the pixel ----------
@@ -865,7 +918,7 @@ let gateNote = '';
       repoPath('assets/renders/tools/finish'),
       repoPath('assets/renders/tools/fb16'),
     ];
-    const opts = ['--frame', FB16_FRAME, '--plate', PLATE, ...(c.gate.frame_box_from ? ['--box', c.gate.frame_box_from] : [])];
+    const opts = ['--frame', FB16_FRAME, '--plate', GATE_PLATE, ...(c.gate.frame_box_from ? ['--box', c.gate.frame_box_from] : [])];
     const out = execFileSync('python3.12', ['-I', ...args, ...opts], { encoding: 'utf8' });
     const g = JSON.parse(out) as { max: number; mean: number; p99: number; over8: number; size: [number, number] };
     if (g.mean > FB16_GATE.mean || g.p99 > FB16_GATE.p99 || g.over8 > FB16_GATE.over8)
@@ -888,7 +941,7 @@ let gateNote = '';
         '--func',
         c.gate!.func ?? 'compose',
         '--plate',
-        PLATE,
+        GATE_PLATE,
         // MOCK22: one frame of a manifest that nests its frames
         ...(c.manifest_frame ? ['--frame', c.manifest_frame] : []),
         // MOCK25: a split manifest's frame (its rows' `frame`) and the default rows of `wheel_rows`
@@ -923,7 +976,7 @@ let gateNote = '';
   } else if (c.gate?.kind === 'finish') {
     // MOCK7: the folder's own finish (its compose, its frame view), read only, against the folder's default frame
     const args = [sitePath('tools/tour/gate_finish.py'), dir, c.manifest, c.truth, repoPath('assets/renders/tools/finish')];
-    const opts = [...(c.frame_id ? ['--frame', c.frame_id] : []), '--plate', PLATE, ...(c.gate.frame_box_from ? ['--box', c.gate.frame_box_from] : [])];
+    const opts = [...(c.frame_id ? ['--frame', c.frame_id] : []), '--plate', GATE_PLATE, ...(c.gate.frame_box_from ? ['--box', c.gate.frame_box_from] : [])];
     const out = execFileSync('python3.12', ['-I', ...args, ...opts], { encoding: 'utf8' });
     const g = JSON.parse(out) as { max: number; differing: number; size: [number, number]; swapped: string[] };
     if (g.max > (c.gate.max ?? 0)) fail(`the layers, as the finish composes them, miss ${c.truth} on ${g.differing} channel values (max ${g.max})`);
@@ -1081,6 +1134,74 @@ if (lightMask.size) {
   );
 }
 
+// ---------- MOCK66: a lamp's option brings its own light ----------
+/** the manifest's `option_lights` (tools/make-fb148-rooms.ts): each shines with its option only, and then so does the first
+ *  lamp's own light; an option without a light of its own keeps the first one's, as before. By the light's index */
+const lightPos = new Map<number, number>();
+const lightNames = new Map<number, string>();
+/** their files in the folder (the build's stamp) */
+const optionLightFiles: string[] = [];
+{
+  const extra = (m as unknown as { option_lights?: { file: string; slot: string; product: string }[] }).option_lights ?? [];
+  for (const id of new Set(extra.map((x) => x.slot))) {
+    const opts = wheelOpts.get(id) ?? fail(`option_lights: ${id} has no wheel`);
+    const lit = new Map(extra.filter((x) => x.slot === id).map((x) => [opts.findIndex((o) => o.product === x.product) + 1, x.file] as const));
+    if (lit.has(0) || lit.has(1)) fail(`option_lights: ${id} names an option its wheel does not have`);
+    const first = lightEntries.flatMap((e, i) => (e.slot === id ? [i] : []));
+    for (const i of first) {
+      lightPos.set(i, 1);
+      for (let n = 2; n <= opts.length; n++) if (!lit.has(n)) addLight(lights[i]!, id, n, lightMask.get(i));
+    }
+    for (const [n, f] of lit) {
+      const m1 = MASK_LIGHT ? await maskedFor(lightFile(f), id, wheelOpts.get(id)![n - 1]!) : { file: lightFile(f), ids: [] };
+      addLight(m1.file, id, n, m1.ids);
+    }
+  }
+}
+/** an option's light under what stands in the room with it: the option itself, and every other product; a wheel whose options
+ *  differ in it by more than LIGHT_MASK is named instead, and the page takes the option shown out (MOCK53's rule) */
+async function maskedFor(f: string, id: string, o: Opt): Promise<{ file: string; ids: string[] }> {
+  const L = await raw(f, 3);
+  const rest = new Float64Array(W * H).fill(1);
+  const under = (p: Buffer) => {
+    for (let i = 0; i < W * H; i++) if (p[i * 4 + 3]) rest[i] = rest[i]! * (1 - p[i * 4 + 3]! / 255);
+  };
+  under(await raw(o.layer, 4));
+  const ids: string[] = [];
+  for (const w of order) {
+    if (w === id) continue;
+    const def = slotPiece.get(w)!;
+    const ad = await raw(def.layer, 4);
+    let over = 0;
+    for (const x of isWheel(w) ? wheelOpts.get(w)!.slice(1) : []) {
+      const ao = await raw(x.layer, 4);
+      let px = 0;
+      for (let i = 0; i < W * H; i++)
+        if (
+          ad[i * 4 + 3] !== ao[i * 4 + 3] &&
+          (Math.max(L[i * 3]!, L[i * 3 + 1]!, L[i * 3 + 2]!) * Math.abs(ad[i * 4 + 3]! - ao[i * 4 + 3]!)) / 255 > LIGHT_MASK.level
+        )
+          px++;
+      over = Math.max(over, px);
+    }
+    if (over >= LIGHT_MASK.px) ids.push(w);
+    else under(ad);
+  }
+  const out = Buffer.alloc(L.length);
+  for (let i = 0; i < W * H; i++) for (let k = 0; k < 3; k++) out[i * 3 + k] = rint(L[i * 3 + k]! * rest[i]!);
+  const file = `virtual/option-light-${id}-${basename(f, '.png')}.png`;
+  virt.set(file, { data: out, ch: 3 });
+  cache.set(`${file}:3`, out);
+  optionLightFiles.push(f);
+  return { file, ids };
+}
+function addLight(f: string, slot: string, pos: number, ids?: string[]): void {
+  lightEntries.push({ file: f, slot });
+  lightPos.set(lights.push(f) - 1, pos);
+  if (ids?.length) lightMask.set(lights.length - 1, ids);
+  lightNames.set(lights.length - 1, `${basename(f, '.png')}-${pos}`);
+}
+
 // ---------- the regions: a product's alpha and its shadow; a light where it adds ----------
 type Px = { x0: number; y0: number; x1: number; y1: number };
 const empty = (): Px => ({ x0: W, y0: H, x1: -1, y1: -1 });
@@ -1098,6 +1219,20 @@ async function alphaBox(f: string): Promise<Px> {
   for (let i = 0; i < W * H; i++) if (p[i * 4 + 3]! > 0) grow(b, i % W, (i / W) | 0);
   if (b.x1 < 0) fail(`${f} is empty`);
   return b;
+}
+/** MOCK66: the things a layer draws side by side: its alpha split where at least a fifth of its box's columns are empty */
+async function clusters(f: string, box: Px): Promise<Px[]> {
+  const p = await raw(f, 4);
+  const gap = Math.max(12, (box.x1 - box.x0) * 0.2);
+  const out: Px[] = [];
+  for (let x = box.x0; x <= box.x1; x++)
+    for (let y = box.y0; y <= box.y1; y++) {
+      if (p[(y * W + x) * 4 + 3]! < 64) continue;
+      const last = out[out.length - 1];
+      if (last && x - last.x1 <= gap) grow(last, x, y);
+      else out.push({ x0: x, y0: y, x1: x, y1: y });
+    }
+  return out;
 }
 async function alphaArea(f: string): Promise<number> {
   const p = await raw(f, 4);
@@ -1651,7 +1786,9 @@ const lightSources = (Array.isArray(m.light) ? m.light : [m.light]).filter(inFra
 const sources = [
   ...new Set([
     PLATE,
+    GATE_PLATE,
     c.truth,
+    ...optionLightFiles,
     // MOCK20: the empty room's base, the room's picture, the public default frame (the PR1 gate's)
     ...(c.empty_plate ? [c.empty_plate] : []),
     ...(c.still ? [c.still] : []),
@@ -2234,6 +2371,8 @@ const option = (slot: string, n: number, product: string, card: string | null) =
     // MOCK13.2: a candle cup sold empty, a diffuser sold without reeds or oil: the close-up says it beside the price
     ...(p && card && contentsHe[card] ? { contents_he: contentsHe[card] } : {}),
     set: setOk,
+    // MOCK66: the fixed pieces that leave the room with this option
+    ...(hidesWith.has(key) ? { hide_with: hidesWith.get(key)! } : {}),
     // MOCK8 (FB20): the option's studio picture (the product as sold), on the room's studio sheets; MOCK12 (FB29): every
     // product's, not the wheel's only. A print whose rights are not confirmed keeps its close-up in the preview (PR1)
     ...(st
@@ -2267,6 +2406,17 @@ const slots = await Promise.all(
       for (const l of ps) {
         const b = await alphaBox(l.layer);
         anchors.push([+(((b.x0 + b.x1) / 2 - a0.x0) / (a0.x1 - a0.x0)).toFixed(3), +(((b.y0 + b.y1) / 2 - a0.y0) / (a0.y1 - a0.y0)).toFixed(3)]);
+      }
+    }
+    // MOCK66 (MOCK65-L1): a pair of lamps drawn as one layer (by the bed, by the mirror) has a mark on each, the one
+    // nearest the frame's middle first: a phone's close-up cannot hold both, and it went to the empty wall between them
+    if (!anchors && /(sconces?|picture-lights|ceiling-lights)$/.test(id)) {
+      const cs = await clusters(pc.layer, a0);
+      if (cs.length === 2) {
+        const mid = (b: Px) => Math.abs((b.x0 + b.x1) / 2 / W - 0.5);
+        anchors = cs
+          .sort((a, b) => mid(a) - mid(b))
+          .map((b) => [+(((b.x0 + b.x1) / 2 - a0.x0) / (a0.x1 - a0.x0)).toFixed(3), +(((b.y0 + b.y1) / 2 - a0.y0) / (a0.y1 - a0.y0)).toFixed(3)]);
       }
     }
     return {
@@ -2578,7 +2728,8 @@ const data = {
   ),
   lights: [
     ...lights.map((f, i) => ({
-      id: basename(lightSources[i] ?? f, '.png'),
+      id: lightNames.get(i) ?? basename(lightSources[i] ?? f, '.png'),
+      ...(lightPos.has(i) ? { pos: lightPos.get(i)! } : {}),
       slot: lightEntries[i]!.slot,
       rect: uv(built.lights[i]!),
       atlas: Object.fromEntries(Object.values(WIDTHS).map((Wt) => [Wt, at(Wt).light[i]!])),

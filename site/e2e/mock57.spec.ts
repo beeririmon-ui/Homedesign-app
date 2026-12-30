@@ -47,7 +47,7 @@ async function room(browser: Browser, id: string, phone = false): Promise<Page> 
   return page;
 }
 async function openSlot(page: Page, slot: string): Promise<void> {
-  await page.locator(`.tour-spot[data-slot="${slot}"]`).focus();
+  await page.locator(`.tour-spot[data-slot="${slot}"]`).first().focus();
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => !!window.__hdTourState?.open, undefined, { timeout: 60_000 });
   await expect(page.locator('.picker[data-in]')).toBeVisible();
@@ -70,7 +70,9 @@ test.describe('MOCK57: the FB148 rooms', () => {
       expect(await page.evaluate(() => window.__hdTourState!.room)).toBe(f.room);
       // a mark for every product of the room, and none without a name
       const marks = page.locator('.tour-spot');
-      await expect(marks).toHaveCount(f.slots.reduce((n, s) => n + ((s as Slot & { anchors?: unknown[] }).anchors?.length ?? 1), 0));
+      await expect(marks).toHaveCount(f.slots.length);
+      // MOCK66: a pair of lamps is one mark for the hand, and a ring on each lamp for the eye
+      await expect(page.locator('.tour-ring')).toHaveCount(f.slots.reduce((n, s) => n + ((s as Slot & { anchors?: unknown[] }).anchors?.length ?? 1), 0));
       for (const s of f.slots) expect(s.name_he.trim(), s.id).not.toBe('');
       // no empty label over the picture: a product without a size has none
       expect((await page.locator('.tour-dim').allTextContents()).filter((t) => !t.trim())).toEqual([]);

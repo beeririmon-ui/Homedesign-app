@@ -58,7 +58,7 @@ const marksSeen = (page: Page) =>
         .length,
   );
 async function openSlot(page: Page, slot: string): Promise<void> {
-  await page.locator(`.tour-spot[data-slot="${slot}"]`).focus();
+  await page.locator(`.tour-spot[data-slot="${slot}"]`).first().focus();
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => !!window.__hdTourState?.open, undefined, { timeout: 60_000 });
   await expect(page.locator('.picker[data-in]')).toBeVisible();

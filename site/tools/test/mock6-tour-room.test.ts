@@ -124,34 +124,36 @@ type Built = {
 };
 
 describe.skipIf(!shop)('MOCK6: make-tour-room on a wheel of many options (a fixture of ten)', () => {
-  it('ten options: the gate holds, a patch file each, one shared shadow, `lazy`, nothing of the wheel on the atlas', { timeout: 60_000 }, async () => {
-    const r = build(await fixture(10));
-    expect(r.ok, r.log).toBe(true);
-    expect(r.log).toContain('the order gives truth.png to the pixel');
-    const d = JSON.parse(readFileSync(join(out.gen, 'tour.fixture-wheel10.warm-modern.json'), 'utf8')) as Built;
-    const art = d.slots.find((s) => s.id === 'art')!;
-    expect(art.options).toHaveLength(10);
-    expect(art.lazy).toBe(true);
-    expect(art.atlas_opts).toBeUndefined();
-    expect(art.shadows).toEqual(Array(10).fill(1));
-    const at = join(out.media, 'tour/fixture-wheel10/warm-modern');
-    for (const w of [1920, W]) {
-      for (let k = 1; k <= 10; k++) expect(existsSync(join(at, 'slots/art', `${k}.product.${w}.webp`)), `${k} at ${w}`).toBe(true);
-      expect(existsSync(join(at, 'slots/art', `1.shadow.${w}.webp`))).toBe(true);
-      for (let k = 2; k <= 10; k++) expect(existsSync(join(at, 'slots/art', `${k}.shadow.${w}.webp`))).toBe(false);
-      // the lamp alone on the atlas pages
-      expect(d.atlas[String(w)]!.product).toHaveLength(1);
-    }
-    // a patch is the option's own pixels (the tenth's colour at the square's middle)
-    const { data, info } = await sharp(join(at, 'slots/art', `10.product.${W}.webp`))
-      .raw()
-      .toBuffer({ resolveWithObject: true });
-    const mid = ((info.height >> 1) * info.width + (info.width >> 1)) * info.channels;
-    expect(Math.abs(data[mid]! - (20 + 9 * 20))).toBeLessThanOrEqual(3);
-    expect(data[mid + 3]).toBe(255);
-    // the phone's first load: the chosen option's patch, not the ten
-    expect(r.log).toMatch(/a phone's first load \d+ KB in 6 files/);
-  });
+  it(
+    'ten options: the gate holds, every option a place on the frame’s own pages, one shared shadow (MOCK66: no file an option)',
+    { timeout: 60_000 },
+    async () => {
+      const r = build(await fixture(10));
+      expect(r.ok, r.log).toBe(true);
+      expect(r.log).toContain('the order gives truth.png to the pixel');
+      const d = JSON.parse(readFileSync(join(out.gen, 'tour.fixture-wheel10.warm-modern.json'), 'utf8')) as Built;
+      const art = d.slots.find((s) => s.id === 'art')!;
+      expect(art.options).toHaveLength(10);
+      expect(art.lazy).toBeUndefined();
+      expect(art.shadows).toEqual(Array(10).fill(1));
+      expect(existsSync(join(out.media, 'tour/fixture-wheel10/warm-modern/slots'))).toBe(false);
+      type Place = { product: [number, number, number, number, number]; shadow: number[] };
+      const places = (w: number) => (art.atlas_opts as Record<string, Place[]>)[String(w)]!;
+      for (const w of [1920, W]) {
+        expect(places(w)).toHaveLength(10);
+        expect(new Set(places(w).map((p) => p.product.join())).size).toBe(10);
+        expect(new Set(places(w).map((p) => p.shadow.join())).size).toBe(1);
+      }
+      // an option's place is its own pixels (the tenth's colour at the square's middle)
+      const [page, x, y, w, h] = places(W)[9]!.product;
+      const { data, info } = await sharp(join(out.media, `${d.atlas[String(W)]!.product[page - 1]!.src}.${W}.webp`))
+        .extract({ left: x + (w >> 1), top: y + (h >> 1), width: 1, height: 1 })
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      expect(Math.abs(data[0]! - (20 + 9 * 20))).toBeLessThanOrEqual(3);
+      expect(data[info.channels - 1]).toBe(255);
+    },
+  );
 
   it('three options stay on the frame’s own atlas pages (no pages of their own); thirteen are refused', { timeout: 60_000 }, async () => {
     const r3 = build(await fixture(3));

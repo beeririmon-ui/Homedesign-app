@@ -60,7 +60,13 @@ async function open(page: Page, id: string) {
   await atRest(page);
 }
 const checked = (page: Page) => page.getByRole('dialog').locator('.arc.ring .arc-card[aria-checked="true"]').getAttribute('aria-label');
-const printKeys = (page: Page) => page.evaluate(() => window.__hdTour!.debugList().map((l) => l.key).filter((k) => k.includes(':print:') && !k.endsWith(':shade')));
+const printKeys = (page: Page) =>
+  page.evaluate(() =>
+    window
+      .__hdTour!.debugList()
+      .map((l) => l.key)
+      .filter((k) => k.includes(':print:') && !k.endsWith(':shade')),
+  );
 
 test.describe('MOCK24: three living rooms in their styles, and the print wheel (FB67)', () => {
   test.describe.configure({ timeout: 420_000 });
@@ -71,7 +77,10 @@ test.describe('MOCK24: three living rooms in their styles, and the print wheel (
       expect(f, style).toBeTruthy();
       expect(f.style).toBe(style);
       // FB56: nothing without the shop's price is sold; FB67: the frames are a public slot with a print wheel
-      for (const s of f.slots) for (const o of s.options) if ((!o.price_agorot || !o.product_id) && !(o as { parts?: unknown[] }).parts?.length) expect(o.available, `${style} ${s.id} ${o.position}`).toBe(false);
+      for (const s of f.slots)
+        for (const o of s.options)
+          if ((!o.price_agorot || !o.product_id) && !(o as { parts?: unknown[] }).parts?.length)
+            expect(o.available, `${style} ${s.id} ${o.position}`).toBe(false);
       const art = slot(f, 'framed-art');
       expect(art.print!.quads).toHaveLength(3);
       expect(art.options.length, `${style} print options`).toBe(ROOMS[style]);
@@ -124,8 +133,8 @@ test.describe('MOCK24: three living rooms in their styles, and the print wheel (
     await open(page, 'framed-art');
     const dialog = page.getByRole('dialog');
     await expect(dialog.locator('.arc.ring .arc-card')).toHaveCount(opts.length);
-    // each card is the option's artwork, the prints side by side (its own file: no sheet)
-    await expect(dialog.locator('.arc.ring .arc-card > img')).toHaveCount(opts.length);
+    // each card is the option's artwork, the prints side by side: its place on the frame's one print sheet (MOCK66)
+    await expect(dialog.locator('.arc.ring .arc-card > svg image[href*="tour/prints/living-room--nordic"]')).toHaveCount(opts.length);
     await expect(dialog.locator('.tour-info')).toContainText(ils(opts[0]!.price_agorot!));
     await page.keyboard.press('ArrowLeft');
     await expect.poll(() => checked(page)).toMatch(new RegExp(`^2 מתוך ${opts.length}`));
@@ -134,7 +143,11 @@ test.describe('MOCK24: three living rooms in their styles, and the print wheel (
     await expect(dialog).toBeHidden();
     await atRest(page);
     expect(await page.evaluate(() => window.__hdTour!.selection['framed-art'])).toBe(2);
-    expect(await printKeys(page)).toEqual(['living-room--nordic:print:framed-art:2', 'living-room--nordic:print:framed-art:2', 'living-room--nordic:print:framed-art:2']);
+    expect(await printKeys(page)).toEqual([
+      'living-room--nordic:print:framed-art:2',
+      'living-room--nordic:print:framed-art:2',
+      'living-room--nordic:print:framed-art:2',
+    ]);
     const after = await page.locator('canvas').first().screenshot();
     expect(after.equals(before), 'the room draws other prints').toBe(false);
     await page.context().close();

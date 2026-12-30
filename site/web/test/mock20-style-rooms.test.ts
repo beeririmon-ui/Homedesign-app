@@ -59,8 +59,8 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
     // MOCK22 (FB59): and the Japandi kitchen (D1-J, D2-J)
     // MOCK42 (FB128): and every other room of it, empty
     expect(D.liveRooms('japandi')).toEqual(['living-room', 'dining', 'bath', 'master', 'boy', 'girl', 'work']);
+    // MOCK25: a room of two frames (the Nordic kitchen's D1-N and D2-N) is one live room, in the house's order
     for (const s of ['nordic', 'modern-country', 'boho', 'mediterranean'])
-      // MOCK25: a room of two frames (the Nordic kitchen's D1-N and D2-N) is one live room, in the house's order
       expect(D.liveRooms(s)).toEqual(D.GROUP_IDS.filter((g) => files.some((f) => f.style === s && f.group === g) || emptyIn(s, g).length > 0));
   });
 
@@ -84,20 +84,25 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
     // M0J-F5: the clay vase 589009 is hidden by its option line: the vase is the black jar alone, no wheel
     expect(exclude.some((x) => x.option === 'japandi:living-room/vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l')).toBe(true);
     const vase = r.slots.find((s) => s.id === 'vase')!;
-    expect(vase.options).toHaveLength(1);
-    expect(r.wheels ?? []).not.toContain('vase');
+    // MOCK66: the wheel has a second one now, and it is not the clay vase (below)
+    expect(vase.options.map((o) => o.card_id)).toEqual([expect.stringMatching(/black/), 'vase-cj-ikebana-black-pebble-15']);
     for (const s of r.slots) for (const o of s.options) expect(`${o.variant ?? ''}${o.card_id ?? ''}`).not.toMatch(/589009/);
     // FB43: an option without the shop's price is never offered for sale (the page says "עוד לא במכירה")
     // MOCK27 (FB78): a cushion set is sold by its parts (each its own product): it has no product of its own
     for (const s of r.slots)
       for (const o of s.options) {
         const parts = (o as { parts?: { product_id: string; price_agorot: number }[] }).parts;
-        if (parts?.length) expect([o.available, o.price_agorot, parts.every((x) => !!x.product_id)], `${s.id} ${o.position}`).toEqual([true, parts.reduce((a, x) => a + x.price_agorot, 0), true]);
+        if (parts?.length)
+          expect([o.available, o.price_agorot, parts.every((x) => !!x.product_id)], `${s.id} ${o.position}`).toEqual([
+            true,
+            parts.reduce((a, x) => a + x.price_agorot, 0),
+            true,
+          ]);
         else if (!o.price_agorot || !o.product_id) expect(o.available, `${s.id} ${o.position}`).toBe(false);
       }
   });
 
-  it('FB67 (MOCK24): the frames over the sofa are public, with their print wheel; no slot is the internal build\'s only', () => {
+  it("FB67 (MOCK24): the frames over the sofa are public, with their print wheel; no slot is the internal build's only", () => {
     const raw = read<{ frames: Record<string, import('../src/tour/data').TourData> }>('../../.generated/tour.styles.json').frames['living-room--japandi']!;
     expect(raw.slots.filter((s) => s.public === false)).toEqual([]);
     const pub = D.forBuild(raw, true);
@@ -122,7 +127,12 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
         const w = m[6]! * u + m[7]! * v + m[8]!;
         return [(m[0]! * u + m[1]! * v + m[2]!) / w, (m[3]! * u + m[4]! * v + m[5]!) / w];
       };
-      const want = [[0, 0], [1, 0], [1, 1], [0, 1]];
+      const want = [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [0, 1],
+      ];
       q.forEach((p, k) => map(p).forEach((x, j) => expect(x).toBeCloseTo(want[k]![j]!, 3)));
     }
   });
@@ -144,8 +154,11 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
   it('MOCK22 (FB59): the Japandi kitchen, D1-J then D2-J; the branch and the pears go with their vase and bowl; the rugs "soon"', () => {
     expect(D.framesIn('japandi', 'dining')).toEqual(['dining--japandi', 'dining-d2--japandi']);
     const [d1, d2] = D.framesIn('japandi', 'dining').map((id) => D.ROOMS[id]);
-    expect(d1).toMatchObject({ style: 'japandi', group: 'dining', frame: 'D1-J', frame_he: 'פינת האוכל', wheels: ['centerpiece-vase'] });
-    expect(d2).toMatchObject({ style: 'japandi', group: 'dining', frame: 'D2-J', frame_he: 'המטבח', wheels: [] });
+    expect(d1).toMatchObject({ style: 'japandi', group: 'dining', frame: 'D1-J', frame_he: 'פינת האוכל' });
+    expect(d1!.wheels).toContain('centerpiece-vase');
+    // MOCK66: the black bowl has its own pears: the fixed ones leave with it
+    for (const r of [d1!, d2!]) expect(r.slots.find((s) => s.id === 'bowl')!.options.map((o) => o.hide_with ?? null)).toEqual([null, ['bowl-pears']]);
+    expect(d2).toMatchObject({ style: 'japandi', group: 'dining', frame: 'D2-J', frame_he: 'המטבח' });
     for (const r of [d1!, d2!]) {
       expect(r.empty?.src).toMatch(/\/empty$/);
       const lead = (id: string) => D.revealLead(r.slots.find((s) => s.id === id)!, r.slots).id;

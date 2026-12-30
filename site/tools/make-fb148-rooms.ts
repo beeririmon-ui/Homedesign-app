@@ -26,6 +26,8 @@
  *    repaired layers rendered in another folder replace the frame's own together or not at all (`REPAIRED`);
  *  - MOCK64, FB157: a layer the perspective audit fails, or the coordinator withdrew, is out, an earlier manifest's too
  *    (tools/lib/layer-gate.ts `shut`), after QA's code fixes took their files' places (`changeOf`);
+ *  - MOCK66 (2026-12-30): then QA's lists of rounds 18 to 20 and the owner's colours, as they are (tools/lib/mock66.ts): the
+ *    files that take another's place, the new options, variants and defaults; a lamp's option brings its own light;
  *  - the layers fixed in place of FB128 / FB130 ones (fixes/index.json) are swapped by tools/make-tour-room.ts, under the
  *    same gate (tools/lib/layer-gate.ts).
  */
@@ -34,9 +36,12 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { safetyHold } from '@hd/shared/sale-hold';
 import { REPO, repoPath, sitePath } from './lib/paths';
+import { GONE, openIn, productOf, replaced66 } from './lib/mock66';
 import { changeOf, fixes, judged, passed, shut, defaultOf, placeOf, waits } from './lib/layer-gate';
 
 const SRC = 'assets/renders/fb148-2026-12-25';
+/** the commit MOCK65 was built from */
+const SRC_COMMIT = '879aaf98c';
 const CHECK = process.argv.includes('--check');
 const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
 const stale: string[] = [];
@@ -74,6 +79,9 @@ type Src = {
 };
 type Item = { slot: string; product: string; card: string | null; layer: string; shadow: string; light: string | null; bbox: Row['bbox_px'] };
 type Out = { slot: string; items: Item[] };
+const fail66 = (e: { frame: string; step: string | null; slot: string }, why: string): never => {
+  throw new Error(`MOCK66 ${e.frame} ${e.slot} ${e.step ?? ''}: ${why}`);
+};
 type Prev = { layers: Row[]; light?: { file: string; slot?: string; product?: string }[] | null } & Record<string, unknown>;
 type Cam = { loc: [number, number, number]; yaw_deg_left: number; u0: number; v0: number; room: { x: [number, number]; y: [number, number] } };
 type SlotCfg = Record<string, unknown> & { card: string | null; kind: string; depth_m?: number };
@@ -204,6 +212,7 @@ const KIND: Record<string, [kind: 'floor' | 'wall' | 'surface' | 'hang', height:
 const KIDS = new Set(['boy', 'girl']);
 /** MOCK65 (FB155): the short panel pair without a cord; a roll-up blind of the curtains' cards keeps the blinds' hold */
 const CORDLESS = /^curtains-cj-short-linen-sheer-pair-/;
+const LAMP_WHY = /CE/;
 /** MOCK64: a slot's name where KIND's is another room's (a child's single bedding; one lumbar cushion on the bed) */
 const NAME: Record<string, string> = { 'master/bedding': 'מצעים', 'master--japandi/cushions': 'כרית נוי', 'master-mb1--japandi/cushions': 'כרית נוי' };
 /** MOCK64: layers repaired outside the FB148 folder, by the frame's own layer; the shadows stay the frame's. the
@@ -372,7 +381,9 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
         .filter((n) => n.startsWith('manifest-wheels-fb148-'))
         .sort()
     : []) {
-    const m = read<Src>(repoPath(SRC, folder, mf));
+    // MOCK66: the render manifest as MOCK65 read it: a render run writes it again while QA works, and what changed since is in
+    // QA's own lists, by file (tools/lib/mock66.ts)
+    const m = JSON.parse(execFileSync('git', ['show', `${SRC_COMMIT}:${SRC}/${folder}/${mf}`], { cwd: REPO, encoding: 'utf8', maxBuffer: 1 << 26 })) as Src;
     const base = `${SRC}/${folder}`;
     if (!judged(base, m.frame)) {
       said.push(`${folder} ${m.frame}: not in the QA list yet, left out`);
@@ -464,6 +475,58 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
       const i = s.items.findIndex((x) => x.layer === d);
       if (i > 0) s.items = [s.items[i]!, ...s.items.filter((_, j) => j !== i)];
     }
+    const seen = Object.values(m.wheels).flat();
+    const boxOf = (e: { slot: string; layer: string; product: string }): Row['bbox_px'] =>
+      (seen.find((r) => `${base}/${r.layer}` === e.layer) ?? seen.find((r) => r.slot === e.slot && r.product === e.product))?.bbox_px;
+    for (const e of openIn(`${key}.${m.style}`)) {
+      const s = slots.get(e.slot);
+      const lead = (x: Item) => {
+        s!.items = [x, ...s!.items.filter((y) => y !== x)];
+      };
+      if (e.action === 'add' || e.action === 'replace_product') {
+        const shadow = e.shadow ?? fail66(e, 'no shadow');
+        const x: Item = {
+          slot: e.slot,
+          product: productOf(e.product, e.sku),
+          card: e.product,
+          layer: e.layer,
+          shadow,
+          light: e.light,
+          bbox: boxOf(e) ?? s?.items[0]!.bbox,
+        };
+        // the shop has no page for a card of the shared pool: it waits while the slot has another option
+        if (EXCLUDED.has(x.product) || (s && NO_PAGE.has(e.product))) continue;
+        if (!s) {
+          slots.set(e.slot, { slot: e.slot, items: [x] });
+          if (e.z === null) fail66(e, 'a new slot without a place');
+          placed.push({ slot: e.slot, z: e.z! });
+          continue;
+        }
+        const same = s.items.findIndex((y) => (e.action === 'replace_product' ? y.card === e.old_product : y.product === x.product || y.layer === x.layer));
+        if (same >= 0) {
+          said.push(`${key}.${m.style} ${e.slot}: ${s.items[same]!.product} → ${x.product}`);
+          s.items[same] = x;
+        } else if (e.action === 'replace_product') fail66(e, `no ${e.old_product} in the wheel`);
+        else s.items.push(x);
+        if (e.default) lead(x);
+      } else if (e.action === 'set_default' || e.action === 'set_variant' || e.action === 'remove_option') {
+        const x = s?.items.find((y) => y.layer === e.layer) ?? s?.items.find((y) => y.card === e.product);
+        if (!s || !x) {
+          if (e.action === 'remove_option') continue;
+          fail66(e, 'its option is not in the wheel');
+        }
+        if (e.action === 'set_default') lead(x!);
+        else if (e.action === 'set_variant') x!.product = productOf(e.product, e.sku);
+        else if (s!.items.length > 1) s!.items = s!.items.filter((y) => y !== x);
+      }
+    }
+    for (const s of slots.values())
+      for (const x of s.items) {
+        const now = replaced66(x.layer);
+        if (now) Object.assign(x, { layer: now.layer, shadow: now.shadow ?? x.shadow, light: now.light ?? x.light });
+      }
+    // off the shelves and replaced: out of a wheel that has another option (the designer, data/leads/discontinued-replacements-2026-12-30)
+    for (const s of slots.values()) if (s.items.some((x) => !GONE.has(x.card ?? ''))) s.items = s.items.filter((x) => !GONE.has(x.card ?? ''));
     const seq = placed.sort((a, b) => a.z - b.z).map((r) => r.slot);
     for (const [i, s] of prevSeq.entries()) if (!seq.includes(s)) seq.splice(i ? seq.indexOf(prevSeq[i - 1]!) + 1 : 0, 0, s);
     const list = seq.filter((s, i) => seq.indexOf(s) === i && slots.has(s)).map((s) => slots.get(s)!);
@@ -489,6 +552,10 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
         default: true,
       })),
       light: list.flatMap((s) => (s.items[0]!.light ? [{ file: s.items[0]!.light, blend: 'screen', slot: s.slot }] : [])),
+      // MOCK66: the light of a lamp that is not the first of its wheel: it shines with that option only
+      ...((ls) => (ls.length ? { option_lights: ls } : {}))(
+        list.flatMap((s) => s.items.slice(1).flatMap((x) => (x.light ? [{ file: x.light, slot: s.slot, product: x.product }] : []))),
+      ),
       wheels: Object.fromEntries(
         wheels.map((s) => [
           s.slot,
@@ -510,13 +577,19 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
      *  place is a curtain's, not a "וילון רומאי" */
     const slotCfg = (s: Out): SlotCfg => {
       const { sale_free: _, ...v } = slotCfg0(s);
-      const free = s.slot === 'roman-blind' ? s.items.flatMap((x) => (x.card && CORDLESS.test(x.card) ? [x.card] : [])) : [];
-      return free.length ? { ...v, name_he: 'וילון', sale_free: free } : v;
+      if (s.slot === 'roman-blind') {
+        const free = s.items.flatMap((x) => (x.card && CORDLESS.test(x.card) ? [x.card] : []));
+        return free.length ? { ...v, name_he: 'וילון', sale_free: free } : v;
+      }
+      // MOCK66: in a child's room a lamp whose card states CE is sold beside one that does not
+      const ce =
+        v.sale && LAMP_WHY.test(String(v.sale_why_he ?? '')) ? s.items.flatMap((x) => (x.card && cardOf(x.card).safety?.ce === true ? [x.card] : [])) : [];
+      return ce.length ? { ...v, sale_free: ce } : v;
     };
     const slotCfg0 = (s: Out): SlotCfg => {
       const old = was?.slots[s.slot];
       const card = s.items[0]!.card;
-      if (old && old.card === card && m.previous && prevSeq.includes(s.slot)) return old;
+      if (old && old.card === card && m.previous && prevSeq.includes(s.slot) && !LAMP_WHY.test(String(old.sale_why_he ?? ''))) return old;
       const [kind, , kindName] =
         KIND[s.slot] ??
         (() => {

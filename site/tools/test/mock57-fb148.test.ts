@@ -10,6 +10,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, normalize } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { repoPath, sitePath } from '../lib/paths';
+import { changes66, GONE, isOpen, openIn, replaced66 } from '../lib/mock66';
 import { AUDIT, changeOf, CODEFIX, entries, fixes, GATE, LIST, passed, waits as held, WITHDRAWN, type Finals } from '../lib/layer-gate';
 
 const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
@@ -26,6 +27,14 @@ type GateRow = {
 type M = { layers: { slot: string; product: string; layer: string }[]; wheels: Record<string, { sets: Record<string, { layer: string }> }> };
 const dir = sitePath('tools/tour/fb148');
 const all = readdirSync(dir).map((n) => ({ n, m: read<M>(join(dir, n)) }));
+/** MOCK66: the files QA's lists after round 17 bring in, and the ones they take out (tools/lib/mock66.ts) */
+const in66 = new Set(changes66().flatMap((e) => (isOpen(e) && /^(add|replace|replace_product)$/.test(e.action) ? [e.layer] : [])));
+const gone66 = (f: string) =>
+  !!replaced66(f) ||
+  [...GONE].some((c) => f.includes(`/${c}`)) ||
+  changes66().some(
+    (e) => isOpen(e) && /^(replace_product|remove_option)$/.test(e.action) && (e.old_layer === f || (e.action === 'remove_option' && e.layer === f)),
+  );
 const files = (m: M) => [...m.layers.map((l) => l.layer), ...Object.values(m.wheels).flatMap((w) => Object.values(w.sets).map((s) => s.layer))];
 const gate = read<{ rows: GateRow[] }>(repoPath(GATE)).rows;
 type Opt = { for_sale?: true; variant: string; card_id: string | null; contents_he?: string; price_agorot: number | null };
@@ -40,7 +49,7 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
   it('fifty frames, every FB148 layer passed, every passed layer is in', () => {
     expect(all).toHaveLength(50);
     const used = new Set(all.flatMap((x) => files(x.m)));
-    for (const f of used) if (f.includes('/fb148-2026-12-25/')) expect(passed(f), f).toBe(true);
+    for (const f of used) if (f.includes('/fb148-2026-12-25/')) expect(passed(f) || in66.has(f), f).toBe(true);
     // a layer whose card is still in the pool waits for a page (make-fb148-rooms NO_PAGE);
     // the recoloured options wait for the owner (status/wheel-color-*.json); an earlier take gave way to its later one
     // (`…--v2.png`), in its folder or repaired beside it
@@ -55,11 +64,13 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
       }),
     );
     const waits = (f: string) =>
+      gone66(f) ||
       (f.startsWith('assets/renders/fb148-2026-12-25/') && !listed.has(f)) ||
       !!changeOf(f) ||
       held(f) ||
       /-v\d+\.png$/.test(later.get(`${/\/([a-z-]+)\/layers\//.exec(f)?.[1]}/${stem(f)}`) ?? '');
-    for (const f of used) expect(f, 'a recoloured option is in').not.toMatch(/--wc-/);
+    // MOCK66 (FB159): the owner approved the recoloured options; only the ones on the list are in
+    for (const f of used) if (/--wc-/.test(f)) expect(in66.has(f), f).toBe(true);
     for (const r of gate)
       if (r.scope !== 'still' && !r.replaces && !waits(r.layer) && passed(r.layer) && !/\/pool-(aliexpress-satin-gold|cj-acacia-notched)-/.test(r.layer))
         expect(used.has(r.layer), `${r.layer} passed and is not in`).toBe(true);
@@ -118,7 +129,7 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
     // the rug of no product is shown, never sold
     expect(slot('master-mb1--nordic', 'rug')).toMatchObject({ sale: { state: 'soon' }, options: [{ card_id: null }] });
   });
-  it('MOCK65: the fifty frames hold exactly the wheels QA closed (final_wheels), each opening on its default', () => {
+  it('the fifty frames hold the wheels QA closed for MOCK65 (final_wheels) with MOCK66’s lists over them, each opening on its default', () => {
     const final = read<{ final_wheels: Finals }>(repoPath(LIST)).final_wheels;
     expect(Object.keys(final)).toHaveLength(50);
     for (const [f, ws] of Object.entries(final)) {
@@ -131,22 +142,35 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
           return stay.length ? [[s, new Set(stay)]] : [];
         }),
       );
+      // MOCK66: the lists over them, file by file
+      const open = openIn(f);
+      for (const [s, set] of Object.entries(want)) want[s] = new Set([...set].filter((x) => !gone66(x) || replaced66(x)).map((x) => replaced66(x)?.layer ?? x));
+      for (const e of open) if (/^(add|replace_product)$/.test(e.action)) (want[e.slot] ??= new Set()).add(replaced66(e.layer)?.layer ?? e.layer);
+      const old = (s: string, x: string) => open.some((e) => e.action === 'replace_product' && e.slot === s && x.includes(`/${e.old_product}`));
+      for (const [s, set] of Object.entries(want))
+        want[s] = new Set([...set].filter((x) => !/\/pool-cj-acacia-notched-/.test(x) && !old(s, x) && ![...GONE].some((c) => x.includes(`/${c}`))));
       expect(got, f).toEqual(want);
       for (const l of m.layers) {
+        const lead = open
+          .filter((e) => e.slot === l.slot && (e.action === 'set_default' || ((e.action === 'add' || e.action === 'replace_product') && e.default)))
+          .pop();
+        if (lead) expect(l.layer, `${f} ${l.slot}`).toBe(replaced66(lead.layer)?.layer ?? lead.layer);
+        if (lead || [...GONE].some((c) => ws[l.slot]?.some((o) => o.default && o.layer.includes(`/${c}`)))) continue;
         const d = ws[l.slot]!.find((o) => o.default);
         // the coordinator's five after the list are read below
-        if (d && !(/\.boho$/.test(f) && /^(candle-holders|sill-vase)$/.test(l.slot))) expect(l.layer, `${f} ${l.slot}`).toBe(d.layer);
+        if (d && !(/\.boho$/.test(f) && /^(candle-holders|sill-vase)$/.test(l.slot)))
+          expect(l.layer, `${f} ${l.slot}`).toBe(replaced66(d.layer)?.layer ?? d.layer);
       }
     }
     // the coordinator, 2026-12-29: the boho bedroom and kitchen open with the swan chambersticks, the bedroom with the tall vase
     for (const f of ['dining--boho', 'master--boho', 'master-mb1--boho']) expect(slot(f, 'candle-holders')!.options[0]!.card_id, f).toMatch(/swan/);
     for (const f of ['master--boho', 'master-mb1--boho']) expect(slot(f, 'sill-vase')!.options[0]!.card_id, f).toMatch(/tall/);
   });
-  it('MOCK65: what waits is out: the recoloured options, the cushion with two in stock', () => {
+  it('MOCK65: what waited is out unless MOCK66’s list brings it, at the right SKU', () => {
     const used = new Set(all.flatMap((x) => files(x.m)));
     const out = entries().filter((e) => held(e.layer));
     expect(out).toHaveLength(7);
-    for (const e of out) expect(used.has(e.layer), e.layer).toBe(false);
+    for (const e of out) expect(used.has(e.layer), e.layer).toBe(in66.has(e.layer));
   });
   it('MOCK65 (FB155): the short pair in a Roman blind’s place is a curtain, and is sold; the blinds beside it are not', () => {
     for (const f of ['boy--boho', 'girl--nordic']) {
@@ -162,13 +186,15 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
     const order = all.find((x) => x.n === 'bath-b1.japandi.manifest.json')!.m.layers.map((l) => l.slot);
     expect(order.indexOf('bath-towels')).toBeLessThan(order.indexOf('shower-curtain'));
   });
-  it('MOCK64: the country boy’s baskets and khaki bedspread are the repaired ones, together; no light-yellow bedspread', () => {
+  it('MOCK64: the country boy’s baskets are the repaired ones, together', () => {
     const m = all.find((x) => x.n === 'boy.modern-country.manifest.json')!.m;
     const of = (s: string) => Object.values(m.wheels[s]!.sets).map((x) => x.layer.replace(/^.*\//, ''));
     expect(of('toy-basket')).toEqual(['toy-basket-cj-jute-rope-cylinder--f14.png', 'toy-basket-cj-rattan-lined-34x34x35--v2.png']);
-    expect(of('bedspread')).toEqual(['bedspread-cj-muslin-grid-gauze-sage-160x220.png', 'bedspread-cj-six-layer-gauze-quilt-v2.png']);
+    // MOCK66: and what QA's later lists put there, by their own names
+    expect(of('bedspread')[0]).toMatch(/^bedspread-cj-muslin-grid-gauze-sage-160x220/);
+    expect(of('bedspread').length).toBeGreaterThanOrEqual(2);
   });
-  it('MOCK64: the pair by the Japandi bed waits for its CE', () => {
+  it('FB157: what the perspective audit fails is in no frame; the pair by the Japandi bed is sold (MOCK66)', () => {
     // FB157: what the perspective audit fails and what is withdrawn is in no frame; a slot with nothing left has no mark
     const audit = read<{ objects: { layer: string; verdict: string }[] }>(repoPath(AUDIT)).objects.filter((o) => o.verdict === 'fail');
     expect(audit.length).toBeGreaterThan(80);
@@ -199,8 +225,12 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
     const changes = read<{ site_changes: { new_layer: string; frame_on_site: boolean }[] }>(repoPath(CODEFIX)).site_changes.filter((c) => c.frame_on_site);
     expect(changes.length).toBeGreaterThan(15);
     // MOCK65: some gave way to a later take since
-    for (const c of changes) expect(used.has(c.new_layer), c.new_layer).toBe(!/--wc-/.test(c.new_layer) && passed(c.new_layer) && !changeOf(c.new_layer));
-    for (const f of ['master--japandi', 'master-mb1--japandi']) expect(slot(f, 'bedside-sconces')!.sale?.state, f).toBe('blocked');
+    for (const c of changes)
+      expect(used.has(c.new_layer), c.new_layer).toBe(
+        in66.has(c.new_layer) || (!/--wc-/.test(c.new_layer) && passed(c.new_layer) && !changeOf(c.new_layer) && !gone66(c.new_layer)),
+      );
+    // MOCK66 (FB77 in every room but a child's): the pair by the Japandi bed is sold
+    for (const f of ['master--japandi', 'master-mb1--japandi']) expect(slot(f, 'bedside-sconces')!.sale, f).toBeUndefined();
   });
   it('MOCK58: a still QA failed is nowhere; one it passed is the picture of a product that had none', () => {
     const stills = gate.filter((r) => r.scope === 'still');
@@ -209,7 +239,7 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
     for (const r of stills) if (r.still && r.verdict !== 'pass') expect(shown.has(`FB148-${r.still}`), r.still).toBe(false);
     expect(rows.filter((r) => r.job?.startsWith('FB148-')).length).toBeGreaterThan(30);
   });
-  it('what is not sold says why: placeholders, toys, blinds, lamps without CE', () => {
+  it('what is not sold says why: placeholders, toys, blinds, a child’s lamps without CE', () => {
     for (const [id, f] of Object.entries(frames))
       if (all.some((x) => x.n === `${id.replace('--', '.')}.manifest.json`))
         for (const s of f.slots) {
@@ -217,7 +247,8 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
           if (/^(toy-cars|soft-toy|doll|toys)$/.test(s.id)) expect(s.sale?.state, `${id} ${s.id}`).toBe('notify');
           if (s.id === 'roman-blind') expect(s.sale?.state, `${id} ${s.id}`).toBe('blocked');
         }
-    expect(slot('entry-h0--nordic', 'wall-sconce')!.sale?.state).toBe('blocked');
+    // MOCK66: a lamp without a declared CE is held in a child's room and nowhere else
+    expect(slot('entry-h0--nordic', 'wall-sconce')!.sale).toBeUndefined();
     expect(slot('boy--modern-country', 'pendant')!.sale?.state).toBe('blocked');
   });
   it('sold as a pair where one is drawn', () => {

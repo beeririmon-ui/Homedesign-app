@@ -38,6 +38,18 @@ describe('FB20: the ring', () => {
       }
   });
 
+  it('MOCK66: one or two options make a ring of a real size too (one was 10^17 px wide: the browser froze)', () => {
+    for (const n of [1, 2])
+      for (const [w, h] of [
+        [390, 230],
+        [1440, 678],
+        [1440, 0],
+      ] as const) {
+        const g = ringGeom(n, w, h);
+        expect(g.r, `${n} in ${w} × ${h}`).toBeLessThan(400);
+        expect(Math.abs(g.cy)).toBeLessThan(1000);
+      }
+  });
   it('places a card in front larger, sharper and brighter than one behind; only the front half takes a tap', () => {
     const g = ringGeom(8, 400, 300);
     const f = cardPose(0, 0, g);

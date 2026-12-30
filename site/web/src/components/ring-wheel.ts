@@ -77,7 +77,8 @@ export function ringGeom(n: number, w: number, h: number, maxCw = 168): RingGeom
   const count = Math.max(1, n);
   const step = 360 / count;
   const tilt = h < 230 ? RING.tiltShort : RING.tilt;
-  const k = Math.max(RING.minRadius, RING.air / (2 * Math.sin(rad(step / 2))));
+  // MOCK66: one option has no neighbour: its chord is sin 180° = 0, and the ring was 10^17 px wide (the browser froze)
+  const k = count < 2 ? RING.minRadius : Math.max(RING.minRadius, RING.air / (2 * Math.sin(rad(step / 2))));
   // the height for a card of width 1: the back card's top to the front card's bottom
   const f = at(0, k, tilt);
   const b = at(180, k, tilt);

@@ -286,7 +286,10 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
     await atRest(page);
     expect(await state(page)).toMatchObject({ style: 'japandi', room: 'living-room--japandi' });
     // the vase: the black jar alone (the clay 589009 is hidden, M0J-F5)
-    expect(await page.evaluate(() => window.__hdTour!.room.slots.find((s) => s.id === 'vase')!.options.length)).toBe(1);
+    // MOCK66: the ikebana dish beside it now
+    expect(
+      await page.evaluate(() => window.__hdTour!.room.slots.find((s) => s.id === 'vase')!.options.map((o) => /589009/.test(`${o.variant}${o.card_id}`))),
+    ).toEqual([false, false]);
     // the reveal starts from the unlit plate: the room empty draws the empty base over the lit one, fully
     const empty = await page.evaluate(async () => {
       const e = window.__hdTour!;
@@ -312,12 +315,14 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
     expect(walk(join(share, 'media')).filter((f) => /\/internal\./.test(f))).toEqual([]);
     // the Japandi room itself is there: its pages, its empty base, its picture and the print wheel's light and prints
     expect(html).toContain('tour/living-room/japandi/atlas.product.1');
-    expect(html).toContain('tour/living-room/japandi/print-shade');
+    // MOCK66: the wheel's prints and its light are one sheet (tools/make-lean-files.ts)
+    expect(html).toContain('tour/prints/living-room--japandi');
+    expect(readdirSync(join(share, 'media/tour/prints'))).toContain('living-room--japandi.webp');
     expect(
       walk(join(share, 'media/tour/living-room/japandi'))
         .map((f) => f.split('/').pop())
         .sort(),
-    ).toEqual(expect.arrayContaining(['atlas.product.1.1920.webp', 'base.1920.webp', 'empty.1920.webp', 'still.1920.webp', 'print-shade.webp', 'print-1.webp', 'print-2.webp']));
+    ).toEqual(expect.arrayContaining(['atlas.product.1.1920.webp', 'base.1920.webp', 'empty.1920.webp', 'still.1920.webp']));
   });
 
   for (const vp of [

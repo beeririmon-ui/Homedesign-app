@@ -325,7 +325,8 @@ function CardPic({ s, o, cls, size, pic, round }: { s: TourSlot; o: TourOption; 
   if (c.sprite && c.sheet) {
     const [x, y, w, h] = c.sprite;
     // MOCK10: a studio picture is marked; MOCK12: it fills its round or its tile (slice), a card sits in it (meet)
-    const studio = p.kind === 'studio';
+    // MOCK66: only a square one: a set of prints is a wide picture (three prints side by side), and it is shown whole
+    const studio = p.kind === 'studio' && w === h;
     return (
       <svg
         class={`sprite${studio ? ' studio' : ' cut'}${cls ? ` ${cls}` : ''}`}

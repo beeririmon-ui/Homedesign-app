@@ -37,7 +37,8 @@ describe('MOCK50 (REG1): shown in the room, not sold from it', () => {
         const s = frame.slots.find((x) => x.id === id)!;
         expect(s.sale).toMatchObject({ state: 'blocked', label_he: 'עוד לא במכירה', why_he: 'התמונה של המוצר בחדר הזה עוד מתעדכנת.' });
         expect(s.options.length).toBeGreaterThan(0);
-        for (const o of s.options) {
+        // MOCK66: a new option of the slot has a picture of its own in the room, and is sold
+        for (const o of s.options.filter((x) => !x.for_sale)) {
           expect(o).toMatchObject({ price_agorot: null, available: false });
           expect(B.buyLine(room, s, o)).toMatchObject({ skip: 'עוד לא במכירה' });
           // the room alone: the product itself is still the shop's

@@ -25,10 +25,12 @@ beforeAll(async () => {
 });
 
 describe('MOCK59: the shop follows the tour’s safety rule', () => {
-  it('the rule: toys, Roman blinds, lamps without CE; nothing else', () => {
+  it('the rule: toys, Roman blinds, a child’s lamps without CE; nothing else', () => {
     expect(safetyHold('toy-cars', true)?.reason).toBe('safety-toy');
     expect(safetyHold('roman-blind', true)?.reason).toBe('safety-blind');
-    expect(safetyHold('pendant', false)?.reason).toBe('safety-ce');
+    // MOCK66 (FB77 in every room but a child's): a lamp without a declared CE is held in a child's room only
+    expect(safetyHold('pendant', false, true)?.reason).toBe('safety-ce');
+    expect(safetyHold('pendant', false)).toBeNull();
     expect(safetyHold('pendant', true)).toBeNull();
     expect(safetyHold('curtains', false)).toBeNull();
     expect(slotHold('toy-basket')).toBeNull();
@@ -59,7 +61,8 @@ describe('MOCK59: the shop follows the tour’s safety rule', () => {
   it('a lamp held in every frame that shows it is unavailable; one the tour sells elsewhere (FB77/FB83) is not caught', () => {
     const { holds, mixed } = safetyHolds(readTourPlaces(), (c) => byCard.get(c)?.safety?.ce === true);
     const lamps = [...holds].filter(([, x]) => x.reason === 'safety-ce').map(([c]) => c);
-    expect(lamps.length).toBeGreaterThan(0);
+    // MOCK66 (FB77, FB160): held in a child's room only, and every such lamp is sold in another room now
+    expect(lamps.length + mixed.length).toBeGreaterThan(0);
     // (a card the shop has no record of is sold nowhere)
     for (const c of lamps.filter((x) => byCard.has(x))) expect(byCard.get(c)?.availability, c).toEqual({ status: 'unavailable', reason: 'safety-ce' });
     for (const c of mixed) expect(byCard.get(c)?.availability.reason, c).toBeNull();

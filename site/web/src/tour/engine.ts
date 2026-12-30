@@ -16,6 +16,7 @@ import { metrics, type EffectStat } from './metrics';
 import { pushGeometry } from './push';
 import { changedInVisit, keepChoices, keptChoices, lateChoices, markChanged, memKey, openWith, remember as rememberChoices, type Choices } from './choices';
 import {
+  hiddenBy,
   NORDIC,
   ROOMS,
   ROOM_IDS,
@@ -617,16 +618,31 @@ export class TourEngine {
     if (empty && u > 0.001 && this.gl.has(empty.key)) out.push({ ...layer(empty.key, [0, 1, 0, 1], false), opacity: Math.min(1, u) });
     /** MOCK53: the products drawn, by slot (a light is cut by the ones its data names) */
     const drawn = new Map<string, LayerDraw[]>();
+    // MOCK66: how much of an option is in the room now: its pose's opacity in a swap, else all of the one chosen
+    const shown = (t: TourSlot, pos: number): number => {
+      const ps = this.poses.get(t.id);
+      if (!ps) return this.visible.has(t.id) && this.selection[t.id] === pos ? 1 : 0;
+      return Math.max(0, ...ps.map((p) => ((p.pos ?? this.selection[t.id]) === pos ? (p.a ?? 1) : 0)));
+    };
     for (const s of tour.slots) {
       // MOCK4: furniture that is not sold is composed like any layer, and is never a product under a finger
       const code = s.fixed ? 0 : Math.round(s.depth_m * MASK_PER_M);
       const poses = everything ? [{}] : (this.poses.get(s.id) ?? (this.visible.has(s.id) ? [{}] : []));
+      // MOCK66: an option chosen beside it may take it out of the room, as far as that option is in
+      const left = everything ? 1 : 1 - hiddenBy(s, tour.slots, shown);
       const made = poses.map((p) => {
         const [sh, pr] = this.keys(s, p.pos ?? this.selection[s.id]!);
         // MOCK47: each piece in its own rectangle (a pooled one is trimmed: in the slot's it was stretched, and its shadow slid)
         return [
-          { ...layer(sh.key, sh.rect, true, 0, sh.sub), opacity: p.s ?? p.a ?? 1, lod: p.slod ?? 0, clip: p.sclip ?? p.clip ?? [0, 1] },
-          { ...layer(pr.key, pr.rect, false, code, pr.sub), opacity: p.a ?? 1, lod: p.lod ?? 0, dy: p.dy ?? 0, gain: p.gain ?? 1, clip: p.clip ?? [0, 1] },
+          { ...layer(sh.key, sh.rect, true, 0, sh.sub), opacity: (p.s ?? p.a ?? 1) * left, lod: p.slod ?? 0, clip: p.sclip ?? p.clip ?? [0, 1] },
+          {
+            ...layer(pr.key, pr.rect, false, code, pr.sub),
+            opacity: (p.a ?? 1) * left,
+            lod: p.lod ?? 0,
+            dy: p.dy ?? 0,
+            gain: p.gain ?? 1,
+            clip: p.clip ?? [0, 1],
+          },
         ] as [LayerDraw, LayerDraw];
       });
       // every shadow of the slot under every product of it (a swap draws two of each)
@@ -749,7 +765,12 @@ export class TourEngine {
     if (tour.empty && this.unlitNow() > 0) return null;
     const holes: Box[] = [...z.holes];
     for (const s of tour.slots) {
-      const same = z.slots[s.id] !== undefined && z.slots[s.id] === this.selection[s.id] && !this.poses.has(s.id) && this.visible.has(s.id);
+      const same =
+        z.slots[s.id] !== undefined &&
+        z.slots[s.id] === this.selection[s.id] &&
+        !this.poses.has(s.id) &&
+        this.visible.has(s.id) &&
+        !hiddenBy(s, tour.slots, (t, pos) => (this.selection[t.id] === pos ? 1 : 0));
       if (same) continue;
       holes.push(s.rect);
       for (const l of tour.lights ?? []) if (l.slot === s.id) holes.push(l.rect);

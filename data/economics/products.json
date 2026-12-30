@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "note": "מחיר התחלתי לפי שווי בישראל (חוקי הסטודיו ה.10–13). נבנה מ-data/economics/pricing/*-2026-10-11.json. retail_ils הוא המחיר לצרכן לכל המכירה; עריכה בסטודיו גוברת עליו. flag: ok ≥40%, below-floor 0–40%, loss = מפסיד, לא למכירה. 2026-10-18 (תיקון תמחור): 15 שורות לכרטיסים שהמכירה שלהם אינה N × העלות שבכרטיס (סטים, זוגות, אהיל + סט תלייה): sale_cost_usd ו-sale_shipping_usd הם העלות והמשלוח של המכירה כולה; הסטודיו והאתר קוראים את sale_cost_usd כעלות המכירה, ו-shipping_cost_usd הוא משלוח בלבד (2026-10-18: shipping_includes_usd הוסר מ-9 שורות: 7 אהילים, הקנקן והצנצנת ושלישיית הבקבוק). 2026-10-20 (אין מוצר מפסיד, ה.13 בתיקון 2026-10-20, מדיניות ההחלה): 91 מחירים הועלו למחיר הנמוך שבו המק\"ט שבחדר, ביחידות המכירה, בשיטת ברירת המחדל, לא מפסיד (retail_src initial-no-loss-2026-10-20; המחיר הקודם ב-retail_before_no_loss_ils). flag: ok ≥40%, below-floor 0–40%, above-market = מעל ההשוואה הגבוהה, express-only = רק אקספרס (לא למכירה עד NL2), cannot-compute; flags מוסיף variant-loses-on-site (SITE1) ו-owner-set; no_loss = תרחיש הכותרת, נקודת האיזון, הוריאנטים שמפסידים באתר והיחס להשוואה (data/economics/no-loss-changes-2026-10-20.json). 2026-11-03 (NL1, ישיבת ההחלטות): כרית הוואבי-סאבי ₪69 → ₪89 (retail_before_nl1_ils), המחיר שלא מפסיד בכל המידות; retail_src נשאר studio (החלטת המשתמש). 2026-11-25 (M6-L2, briefs/economics-kids-b1-2026-11-25.md): 10 שורות חדשות לחדרי הילדים ול-B1 (retail_src initial-2026-11-25, עם retail_sku): המחיר מהרשומה של הליקוט האחרון או מ-profit-fix 2026-10-11, והמשלוח רק ממה שכבר בריפו (shipping_il בכרטיס, מטמון הספק, או מק\"ט אח באותו ליסטינג ובאותו משקל, מסומן freight_from_sibling ב-freight-cj.json). כולן עוברות את scripts/economics/no_loss.py. ארבע מהן שורות של המקור שעותק mirror_of קורא (תומכי הספרים, הציפיות עם הסלסול, מנורת המשי 30 והכד השחור). הפירוט: data/leads/economics-kids-b1-2026-11-25.md. 2026-11-28 (גישת ה-API של CJ חזרה, briefs/economics-cj-reactivated-2026-11-28.md): 17 שורות חדשות למוצרי CJ שהסיור המודרני החם הציג 'עוד לא במכירה' (retail_src initial-2026-11-28, או initial-no-loss-2026-11-28 כשמחיר הרשומה הועלה למחיר שלא מפסיד, עם retail_sku). המק\"ט, העלות והמשלוח נבדקו מול ה-API של CJ דרך scripts/cj.py ב-2026-11-28; העלות לא השתנתה באף מוצר. המשלוח בשורה חדשה או מעודכנת ב-freight-cj.json (הצעת CJPacket Eub של היום; לסטים גם sale_quote). המחיר מהרשומה של הליקוט, מ-profit-fix 2026-10-11, או מהקטלוג המודרני החם של המעצב כשאין רשומה. הווילון הפשתני ומנורת קוביית הטרוורטין נבדקו ולא קיבלו שורה: עם מחיר הם נכנסים לקטלוג החנות, ותוויות האפשרויות שלהם באותיות לטיניות עוצרות את הבנייה (ת12). כולן עוברות את scripts/economics/no_loss.py. הפירוט: data/leads/economics-cj-2026-11-28.md. 2026-11-28 (המשך, briefs/cj-followup-labels-rebuild-2026-11-28.md): הווילון הפשתני (curtains-cj-linen-yarn-sheer-tab, ₪229) ומנורת קוביית הטרוורטין (wall-sconce-cj-travertine-cube-updown-12, ₪299) קיבלו שורה (retail_src initial-2026-11-28) אחרי שתוויות האפשרויות שלהם נכתבו בעברית ב-data/catalog/option-labels-he.json; המספרים מהיומן, ושורות המשלוח שלהם כבר היו ב-freight-cj.json. שמיכת המוסלין (sofa-cover-cj-cotton-muslin-fringe) ₪129 → ₪139, המחיר הנמוך שלא מפסיד במק\"ט שבחדר (retail_src initial-no-loss-2026-11-28; המחיר הקודם ב-retail_before_no_loss_ils). שלושתן עברו את refresh_rows של scripts/economics/no_loss.py. 2026-12-04 (FB48, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): 6 שורות חדשות למוצרי AliExpress, עם retail_sku, sell_qty ו-price_for_qty. ארבע לפי FB48 (retail_src owner-fb48-2026-12-04): זוג וילוני הקנים של הבוהו ושלושת וילונות הגלגלים (קרמל, חום-טאן וחול-שיבולת), לזוג, במחיר הנמוך שמסתיים ב-9 ומשאיר 40%; החול-שיבולת ב-₪299 ופאנל אחד ב-₪169 (unit_retail_ils). שתיים מחיר התחלתי (retail_src initial-2026-12-04): מתקן הסבון מחרס (סט 3, מלאי 4 במק\"ט A) והפמוטים של הכפרי המודרני (זוג). המשלוח מהמק\"ט שבחדר בכרטיס (הצעת AliExpress של 2026-12-04), בלי שורה בקובצי המשלוח. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על השורות האלה. 2026-12-04 (FB49, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): וילון החום-טאן (curtains-aliexpress-japanese-tan-linen-sheer-200x260) נמכר כפאנל בודד ב-₪349 (sell_qty 1, retail_src owner-fb49-2026-12-04); קודם זוג ב-₪679 (retail_before_fb49_ils). המרווח 40.1%. 2026-12-05 (סבב התמחור של הסלון היפני M0-J, FB43 ו-FB52): 8 שורות חדשות למוצרים 'לתמחור' בבריף (פרק 5), במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה, או במחיר שכבר הופיע בסטודיו כשהוא גבוה ממנו (לא מורידים); retail_src initial-2026-12-05 (data/economics/prices-m0j-2026-12-05.md). 2026-12-08 (סבב התמחור של המטבח ופינת האוכל היפניים D1-J/D2-J, FB43; data/economics/prices-dj-2026-12-08.md): 2 שורות חדשות, במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה: זוג קרשי האגוז (₪349, עם sale_cost_usd לשני המק\"טים B ו-F) והאגרטל המט המתרחב (₪199 ל-White L שבכרטיס; Black L, האפשרות שבחדר, ב-₪209 באתר); retail_src initial-2026-12-08. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על שתי השורות. חמישה מוצרים לא קיבלו שורה: ב-40% מחירם גבוה בבירור מהשוק בישראל, והם נשארים לבעלים (פמוטי הלבה, כרית הספסל, הקערה הגלית, מנורת האבן ומגבות המטבח). 2026-12-08 (FB55, החלטת הבעלים על חמשת המוצרים שנעצרו בסבב D1-J/D2-J; data/economics/prices-dj-2026-12-08.md): 5 שורות חדשות (retail_src owner-fb55-2026-12-08), לפי כלל המתאם: המחיר של 25% אם הוא עד הקצה העליון של השוק, אחרת המחיר של 40%. בכל החמישה המחיר של 25% מעל השוק, ולכן כולם במחיר של 40% ('יקר'): פמוטי הלבה ₪459, כרית הספסל ₪389, הקערה הגלית ₪199, מנורת האבן ₪559 וסט המגבות ₪159. בכרית, בקערה ובמגבות אין הצעה למק\"ט שבכרטיס (AE חסום), ולכן המשלוח של מק\"ט אח באותו ליסטינג נרשם ב-shipping_cost_usd, עם ship_estimated. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows, רק על חמש השורות. 2026-12-08 (FB55, התיקון של המתאם: המחיר של 25% נרשם עד 10% מעל הקצה העליון של השוק): שלוש מהשורות של FB55 ירדו למחיר של 25% כחריג FB55 (הרצפה 25%): כרית הספסל ₪389 → ₪299, הקערה הגלית ₪199 → ₪149, מנורת האבן ₪559 → ₪429. פמוטי הלבה (₪459) וסט המגבות (₪159) נשארו במחיר של 40%. refresh_rows רק על שלוש השורות. 2026-12-09 (סבב התמחור של המוצרים שמוצגים באתר בלי מחיר, FB56, FB43; data/economics/prices-site-unpriced-2026-12-09.md): 7 שורות חדשות, במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה: מנורת הקיר מבמבוק ₪169 (המחיר שהסטודיו כבר הציג), זוג מגבות חלת הדבש ₪149 (מגבת אחת ₪99), טבעת המגבת ₪99, האגרטל המט המתרחב ₪199 (תאום של vase-cj-matte-frosted-tapered-28; Black L ב-₪209 באתר), זוג קרשי החיתוך ₪249 (\"M L\", עם sale_cost_usd; קרש L אחד ₪169), אגרטל הוואבי-סאבי ₪269 (משלוח של מק\"ט אח ב-shipping_cost_usd, עם ship_estimated) וההדפס המופשט ₪69 (השלישייה TL2356-3pcs ב-₪129 באתר); retail_src initial-2026-12-09. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על שבע השורות. תשעה כרטיסים לא קיבלו שורה ונשארים לבעלים או למנהל: ב-40% יקרים בבירור מהשוק (העציץ במדף הרחצה, התלויה בקפלים, סל החבל D30), מוצרים של קמעונאים ישראליים (שולחן IDANA, הנר והשטיח של Fox Home, השטיח של IKEA), שלישיית ההדפסים הים-תיכונית (הסט לא הוגדר, PR1), והצנצנות, שיש להן שורה בשם הכרטיס (canisters-zendrop-matte-ceramic-bamboo-lid-sml) והסיור מפנה לשם הקובץ. 2026-12-09 (FB59 וסלון הכפרי המודרני M0-MC; data/economics/prices-site-unpriced-2026-12-09.md): הסל הדו-גוני (₪89, ‏35%) מסומן חריג FB59 (retail_src owner-fb59-2026-12-09), המחיר לא שונה. בשלוש כריות שברירת המחדל שלהן עברה למק\"ט של M0-MC נרשם retail_sku: הפרחונית …795, הקורדרוי CJZT225803414NM והמשבצת CJZT242978820TG; המחירים לא שונו. הראנר והמוסלין נשארו על ברירת המחדל של המודרני החם (קרמל, פקאן), והמק\"טים של M0-MC נרשמו בכרטיס כ-room_variants. שמיכת הוופל הלבנה (CJZW275832201AZ) לא קיבלה שורה: ב-40% ₪239, מעל השוק. refresh_rows רק על ארבע השורות. 2026-12-09 (המוסלין ב-Flax): sku_retail_ils ‏CJYD205807538LO ₪199 (40.4%), בתוך השוק; refresh_rows רק על השורה. 2026-12-09 (FB60): שמיכת הוופל הלבנה של סט B ב-M0-MC ב-₪199 (31.6%), חריג באישור הבעלים; השורה מעוגנת לחאקי שבכרטיס, והלבן נעול ב-sku_retail_ils. refresh_rows רק על השורה. 2026-12-09 (סלון הכפרי המודרני M0-MC, QA M0MC-F10; data/economics/prices-m0mc-2026-12-09.md): 4 שורות חדשות, retail_src initial-2026-12-09, עם retail_sku: הקליעה ₪89 (המחיר שכבר הוצג; ב-40% ₪79), הכד ₪279, פמוטי הצלחת, זוג ₪229, ומנורת הרצפה ₪1,259 (המשלוח הערכה, ship_estimated). זוג מנורות הקיר (₪909) והמגש (₪159) נעצרו: ב-40% מחירם גבוה בבירור מהשוק בישראל. refresh_rows רק על ארבע השורות. 2026-12-09 (FB65, data/economics/prices-m0mc-2026-12-09.md): שורה אחת, המגש ₪119 (P25, חריג FB65, retail_src owner-fb65-2026-12-09). זוג מנורות הקיר לא נרשם (P25 ₪699, 12% מעל ₪624). refresh_rows רק על השורה. 2026-12-10 (FB67, data/economics/prices-fb67-prints-2026-12-10.md): 13 שורות חדשות להדפסים ללא מסגרת (11 כרטיסי framed-art ו-3 כרטיסי ילדים של FB67), בכל שורה המק\"ט שבכרטיס ו-sku_retail_ils למידות ולעיצובים האחרים שנבחרו. refresh_rows רק על השורות החדשות. 2026-12-14 (MOCK32, FB43/FB55/FB90; status/fb90-audit-2026-12-14.md): 2 prices raised to the 40% price, both within the market: מגש הטרוורטין (pool-cj-travertine-organic-tray-24, read by the bath and work copies) ₪169 → ₪299, מנורת הקיר 'פרח' ב-D2-MC ₪539 → ₪609 (המחיר הקודם ב-retail_before_mock32_ils). שורה חדשה: סל החבל D30 (basket-cj-jute-cotton-rope-cylinder-30-work): ₪139 לשמנת שבכרטיס, ו-sku_retail_ils ‏₪159 ליוטה D30 (CJYD195774305EV) שבגלגלי W0 ו-MB1; שניהם 40% לפי FB55 ('יקר'). refresh_rows רק על שלוש השורות.",
  "sources": [
   "data/economics/pricing/living-room-2026-10-11.json",
@@ -18503,7 +18503,7 @@
    "flag": "ok",
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "₪199: מחיר העמדה בליקוט (cj-zendrop-kids.json, kids/bedspread), 40.3%. עלות $13.93 + CJPacket Eub $10.91 (המק\"ט שבחדר, shipping_il בכרטיס; 0.57 ק\"ג) = נחיתה ₪82.0. אין בריפו השוואות ישראליות לשמיכה הזו.",
+   "price_note": "₪199: מחיר העמדה בליקוט (cj-zendrop-kids.json, kids/bedspread), 40.3%. עלות $13.93 + CJPacket Eub $10.91 (המק\"ט שבחדר, shipping_il בכרטיס; 0.57 ק\"ג) = נחיתה ₪82.0. אין בריפו השוואות ישראליות לשמיכה הזו. MOCK66: CJZW264585003CX ב-₪169 (40%, נחיתה ₪68.9, data/leads/thin-wheels-2026-12-30/proposals.json).",
    "source": {
     "record": "data/leads/final-2026-10-13/results/cj-zendrop-kids.json",
     "card": "data/products/kids/bedspread/bedspread-cj-waffle-gauze-fringe-150x200.json",
@@ -18535,7 +18535,10 @@
    },
    "flags": [
     "ok"
-   ]
+   ],
+   "sku_retail_ils": {
+    "CJZW264585003CX": 169
+   }
   },
   "ceiling-lights-cj-silk-pumpkin-lantern-30": {
    "retail_ils": 219,
@@ -36208,6 +36211,1908 @@
     }
    },
    "updated_at": "2026-12-29T00:00:00Z"
+  },
+  "bath-towels-cj-white-black-stripe-70x140": {
+   "retail_ils": 109,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 138,
+   "margin_pct": 40.5,
+   "contribution_ils": 37.4,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪109. FB43 40%. נחיתה ₪44.2 (עלות $4.36, משלוח $9.02, 12-50 יום), תרומה ₪37.4, 40.5% לפני CAC. מלאי 26474, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 9.02,
+   "retail_sku": "CJJJJFMJ00034-White-140x70-CM",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJJJFMJ00034-White-140x70-CM",
+     "vid": "7FD4549A-0C13-4A8B-82AD-8152F4EA2E4E",
+     "cost_usd": 4.36,
+     "freight_usd": 9.02,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "bedding-cj-cotton-duvet-cover-milk-tea-150x200": {
+   "retail_ils": 279,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 308,
+   "margin_pct": 41.2,
+   "contribution_ils": 97.45,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": true,
+   "price_note": "MOCK66 (2026-12-30): ₪279. FB43 40%. נחיתה ₪113.3 (עלות $16.49, משלוח $17.85, 12-50 יום), תרומה ₪97.45, 41.2% לפני CAC. מלאי 7490, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 17.85,
+   "retail_sku": "CJYD314896240NM",
+   "sku_retail_ils": {
+    "CJYD314896218RI": 359,
+    "CJYD314896233GT": 359,
+    "CJYD314896231EV": 279,
+    "CJYD314896249WD": 279,
+    "CJYD314896216PK": 279,
+    "CJYD314896270RI": 279,
+    "CJYD314896228BY": 279,
+    "CJYD314896251YB": 359,
+    "CJYD314896237KP": 279,
+    "CJYD314896261IR": 279,
+    "CJYD314896225YB": 279,
+    "CJYD314896263KP": 359,
+    "CJYD314896272TG": 359,
+    "CJYD314896210JQ": 279,
+    "CJYD314896212LO": 359,
+    "CJYD314896227AZ": 359,
+    "CJYD314896230DW": 359,
+    "CJYD314896239MN": 359,
+    "CJYD314896242PK": 359
+   },
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYD314896240NM",
+     "vid": "2609090848021622139",
+     "cost_usd": 16.49,
+     "freight_usd": 17.85,
+     "freight_basis": "CJ weight rate 3.72 + 0.012612 x 1120 g; a quote to Israel exists for another SKU of this listing (2026-12-30)"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "bedspread-cj-gauze-khaki-150x200": {
+   "retail_ils": 169,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 198,
+   "margin_pct": 41.3,
+   "contribution_ils": 59.08,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪169. FB43 40%. נחיתה ₪68.1 (עלות $8.85, משלוח $11.79, 12-50 יום), תרומה ₪59.08, 41.3% לפני CAC. מלאי 9905, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 11.79,
+   "retail_sku": "CJZW309263414NM",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJZW309263414NM",
+     "vid": "2608250119401635913",
+     "cost_usd": 8.85,
+     "freight_usd": 11.79,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "bookends-cj-walnut-stripe-block-pair-15": {
+   "retail_ils": 129,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 158,
+   "margin_pct": 41.3,
+   "contribution_ils": 45.2,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪129. FB43 40%. נחיתה ₪51.6 (עלות $3.44, משלוח $8.76, 12-50 יום), תרומה ₪45.2, 41.3% לפני CAC. מלאי 13414, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 8.76,
+   "retail_sku": "CJYD202832601AZ",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYD202832601AZ",
+     "vid": "1787328989162381312",
+     "cost_usd": 3.44,
+     "freight_usd": 8.76,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "bowl-cj-acacia-wood-20": {
+   "retail_ils": 119,
+   "retail_src": "mock66-2026-12-30 (FB55 25%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 148,
+   "margin_pct": 29.2,
+   "contribution_ils": 29.4,
+   "flag": "below-floor",
+   "flags": [
+    "below-floor"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪119. FB55 25% (מוזכר בשמו ב-rulings-2.json). נחיתה ₪59.8 (עלות $7.83, משלוח $10.3, 12-50 יום), תרומה ₪29.4, 29.2% לפני CAC. מלאי 40000, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 10.3,
+   "retail_sku": "CJJJCFCJ01965-Brown-20X7.5cm",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJJCFCJ01965-Brown-20X7.5cm",
+     "vid": "1376875252713394176",
+     "cost_usd": 7.83,
+     "freight_usd": 10.3,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "bowl-cj-black-rust-cone-23": {
+   "retail_ils": 109,
+   "retail_src": "mock66-2026-12-30 (FB55 25%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 138,
+   "margin_pct": 26.6,
+   "contribution_ils": 24.6,
+   "flag": "below-floor",
+   "flags": [
+    "below-floor"
+   ],
+   "ship_estimated": true,
+   "price_note": "MOCK66 (2026-12-30): ₪109. FB55 25% (מוזכר בשמו ב-rulings-2.json). נחיתה ₪57.0 (עלות $4.66, משלוח $12.61, 12-50 יום), תרומה ₪24.6, 26.6% לפני CAC. מלאי 13105, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 12.61,
+   "retail_sku": "CJCJ182168903CX",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJCJ182168903CX",
+     "vid": "1690916058116403200",
+     "cost_usd": 4.66,
+     "freight_usd": 12.61,
+     "freight_basis": "CJ weight rate 3.72 + 0.012612 x 705 g; a quote to Israel exists for another SKU of this listing (2026-12-08)"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "bowl-cj-cream-footed-relief-23": {
+   "retail_ils": 109,
+   "retail_src": "mock66-2026-12-30 (FB55 25%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 138,
+   "margin_pct": 27.8,
+   "contribution_ils": 25.7,
+   "flag": "below-floor",
+   "flags": [
+    "below-floor"
+   ],
+   "ship_estimated": true,
+   "price_note": "MOCK66 (2026-12-30): ₪109. FB55 25% (מוזכר בשמו ב-rulings-2.json). נחיתה ₪55.9 (עלות $2.37, משלוח $14.57, 12-50 יום), תרומה ₪25.7, 27.8% לפני CAC. מלאי 7467, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 14.57,
+   "retail_sku": "CJYD257831106FU",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYD257831106FU",
+     "vid": "2511020920411633500",
+     "cost_usd": 2.37,
+     "freight_usd": 14.57,
+     "freight_basis": "CJ weight rate 3.72 + 0.012612 x 860 g; a quote to Israel exists for another SKU of this listing (2026-12-17)"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "bowl-cj-light-wood-20": {
+   "retail_ils": 119,
+   "retail_src": "mock66-2026-12-30 (FB55 25%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 148,
+   "margin_pct": 26.4,
+   "contribution_ils": 26.6,
+   "flag": "below-floor",
+   "flags": [
+    "below-floor"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪119. FB55 25% (מוזכר בשמו ב-rulings-2.json). נחיתה ₪62.6 (עלות $8.71, משלוח $10.27, 12-50 יום), תרומה ₪26.6, 26.4% לפני CAC. מלאי 33807, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 10.27,
+   "retail_sku": "CJJT141416101AZ",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT141416101AZ",
+     "vid": "1492390469748002816",
+     "cost_usd": 8.71,
+     "freight_usd": 10.27,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "candle-holders-cj-black-spiral-disc-12": {
+   "retail_ils": 69,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 98,
+   "margin_pct": 43.5,
+   "contribution_ils": 25.42,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪69. FB43 40%. נחיתה ₪25.8 (עלות $2.21, משלוח $5.62, 12-50 יום), תרומה ₪25.42, 43.5% לפני CAC. מלאי 10999, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 5.62,
+   "retail_sku": "CJJT166409404DW",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT166409404DW",
+     "vid": "1614846356126969856",
+     "cost_usd": 2.21,
+     "freight_usd": 5.62,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "candle-holders-cj-cream-ring-chamberstick": {
+   "retail_ils": 79,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 108,
+   "margin_pct": 40.8,
+   "contribution_ils": 27.31,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪79. FB43 40%. נחיתה ₪31.5 (עלות $1.8, משלוח $7.76, 12-50 יום), תרומה ₪27.31, 40.8% לפני CAC. מלאי 14296, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 7.76,
+   "retail_sku": "CJJT166885902BY",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT166885902BY",
+     "vid": "1618826262020108288",
+     "cost_usd": 1.8,
+     "freight_usd": 7.76,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "candle-holders-cj-terracotta-spiral-disc-12": {
+   "retail_ils": 69,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 98,
+   "margin_pct": 43.5,
+   "contribution_ils": 25.42,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": true,
+   "price_note": "MOCK66 (2026-12-30): ₪69. FB43 40%. נחיתה ₪25.8 (עלות $2.21, משלוח $5.62, 12-50 יום), תרומה ₪25.42, 43.5% לפני CAC. מלאי 10205, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 5.62,
+   "retail_sku": "CJJT166409402BY",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT166409402BY",
+     "vid": "1614846356122775552",
+     "cost_usd": 2.21,
+     "freight_usd": 5.62,
+     "freight_basis": "CJ weight rate 3.72 + 0.012612 x 150 g; a quote to Israel exists for another SKU of this listing (2026-12-30)"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "centerpiece-vase-cj-wavy-cream-21": {
+   "retail_ils": 149,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 178,
+   "margin_pct": 43.3,
+   "contribution_ils": 54.69,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪149. FB43 40%. נחיתה ₪57.3 (עלות $4.19, משלוח $13.18, 12-50 יום), תרומה ₪54.69, 43.3% לפני CAC. מלאי 6883, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 13.18,
+   "retail_sku": "CJJT297720901AZ",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT297720901AZ",
+     "vid": "2607091006121610100",
+     "cost_usd": 4.19,
+     "freight_usd": 13.18,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "centerpiece-vase-cj-whitewash-ovoid-20": {
+   "retail_ils": 159,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 188,
+   "margin_pct": 42.1,
+   "contribution_ils": 56.79,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪159. FB43 40%. נחיתה ₪62.8 (עלות $4.86, משלוח $14.18, 12-50 יום), תרומה ₪56.79, 42.1% לפני CAC. מלאי 5710, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 14.18,
+   "retail_sku": "CJJT228174201AZ",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT228174201AZ",
+     "vid": "2501310520321609000",
+     "cost_usd": 4.86,
+     "freight_usd": 14.18,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "cushions-cj-wabi-melange-lumbar-30x50": {
+   "retail_ils": 89,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 118,
+   "margin_pct": 44.2,
+   "contribution_ils": 33.31,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪89. FB43 40%. נחיתה ₪33.1 (עלות $3.15, משלוח $6.87, 12-50 יום), תרומה ₪33.31, 44.2% לפני CAC. מלאי 7186, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 6.87,
+   "retail_sku": "CJZT281515407GT",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJZT281515407GT",
+     "vid": "2604010950111622200",
+     "cost_usd": 3.15,
+     "freight_usd": 6.87,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "cushions-cj-woven-jute-band-45": {
+   "retail_ils": 69,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 98,
+   "margin_pct": 44.0,
+   "contribution_ils": 25.72,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪69. FB43 40%. נחיתה ₪25.5 (עלות $1.76, משלוח $5.98, 12-50 יום), תרומה ₪25.72, 44.0% לפני CAC. מלאי 14178, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 5.98,
+   "retail_sku": "CJYD218860301AZ",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYD218860301AZ",
+     "vid": "2411090614201601400",
+     "cost_usd": 1.76,
+     "freight_usd": 5.98,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "cutting-boards-cj-acacia-scalloped-40x25": {
+   "retail_ils": 139,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 168,
+   "margin_pct": 42.9,
+   "contribution_ils": 50.59,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪139. FB43 40%. נחיתה ₪53.8 (עלות $2.85, משלוח $13.44, 12-50 יום), תרומה ₪50.59, 42.9% לפני CAC. מלאי 5327, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 13.44,
+   "retail_sku": "CJCJ315989905EV",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJCJ315989905EV",
+     "vid": "2609130855031628601",
+     "cost_usd": 2.85,
+     "freight_usd": 13.44,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "desk-organizer-cj-walnut-faceted-cup-8x10": {
+   "retail_ils": 109,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 138,
+   "margin_pct": 42.8,
+   "contribution_ils": 39.5,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪109. FB43 40%. נחיתה ₪42.1 (עלות $5.88, משלוח $6.87, 12-50 יום), תרומה ₪39.5, 42.8% לפני CAC. מלאי 29206, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 6.87,
+   "retail_sku": "CJCC114686901AZ",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJCC114686901AZ",
+     "vid": "1397839669164642304",
+     "cost_usd": 5.88,
+     "freight_usd": 6.87,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "nightstand-vase-cj-arch-bottle-cream-24": {
+   "retail_ils": 89,
+   "retail_src": "mock66-2026-12-30 (FB55 25%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 118,
+   "margin_pct": 28.7,
+   "contribution_ils": 21.61,
+   "flag": "below-floor",
+   "flags": [
+    "below-floor"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪89. FB55 25% (מוזכר בשמו ב-rulings-2.json). נחיתה ₪44.8 (עלות $4.8, משלוח $8.77, 12-50 יום), תרומה ₪21.61, 28.7% לפני CAC. מלאי 10030, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 8.77,
+   "retail_sku": "CJJJJTCC01054-Arch",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJJJTCC01054-Arch",
+     "vid": "51231368-BE32-4E96-9A87-7C7D18056179",
+     "cost_usd": 4.8,
+     "freight_usd": 8.77,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "nightstand-vase-cj-matte-white-bottle-22": {
+   "retail_ils": 89,
+   "retail_src": "mock66-2026-12-30 (FB55 25%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 118,
+   "margin_pct": 30.9,
+   "contribution_ils": 23.31,
+   "flag": "below-floor",
+   "flags": [
+    "below-floor"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪89. FB55 25% (מוזכר בשמו ב-rulings-2.json). נחיתה ₪43.1 (עלות $1.77, משלוח $11.29, 12-50 יום), תרומה ₪23.31, 30.9% לפני CAC. מלאי 10570, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 11.29,
+   "retail_sku": "CJJJJTJT21188-White-L",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJJJTJT21188-White-L",
+     "vid": "E91869BE-C08B-44A4-B23C-310424B94077",
+     "cost_usd": 1.77,
+     "freight_usd": 11.29,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "open-shelf-ceramics-cj-black-bead-handle-jug-18": {
+   "retail_ils": 189,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 218,
+   "margin_pct": 40.1,
+   "contribution_ils": 64.28,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪189. FB43 40%. נחיתה ₪78.1 (עלות $7.96, משלוח $15.7, 12-50 יום), תרומה ₪64.28, 40.1% לפני CAC. מלאי 6872, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 15.7,
+   "retail_sku": "CJJT276987201AZ",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT276987201AZ",
+     "vid": "2602271454181637200",
+     "cost_usd": 7.96,
+     "freight_usd": 15.7,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "open-shelf-ceramics-cj-ring-vase-23": {
+   "retail_ils": 169,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 198,
+   "margin_pct": 41.0,
+   "contribution_ils": 58.68,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪169. FB43 40%. נחיתה ₪68.5 (עלות $4.17, משלוח $16.59, 12-50 יום), תרומה ₪58.68, 41.0% לפני CAC. מלאי 11757, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 16.59,
+   "retail_sku": "CJJT155142001AZ",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT155142001AZ",
+     "vid": "1563730450642907136",
+     "cost_usd": 4.17,
+     "freight_usd": 16.59,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "open-shelf-ceramics-cj-two-ear-cream-19": {
+   "retail_ils": 229,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 258,
+   "margin_pct": 41.0,
+   "contribution_ils": 79.66,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": true,
+   "price_note": "MOCK66 (2026-12-30): ₪229. FB43 40%. נחיתה ₪93.1 (עלות $5.96, משלוח $22.26, 12-50 יום), תרומה ₪79.66, 41.0% לפני CAC. מלאי 14104, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 22.26,
+   "retail_sku": "CJJJJTCC01054-Binaural",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJJJTCC01054-Binaural",
+     "vid": "B3026E02-981C-48E1-88E9-F5D9D2359199",
+     "cost_usd": 5.96,
+     "freight_usd": 22.26,
+     "freight_basis": "CJ weight rate 3.72 + 0.012612 x 1470 g; a quote to Israel exists for another SKU of this listing (2026-12-30)"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "paper-towel-holder-cj-light-wood-post": {
+   "retail_ils": 79,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 108,
+   "margin_pct": 43.2,
+   "contribution_ils": 28.91,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪79. FB43 40%. נחיתה ₪29.9 (עלות $1.55, משלוח $7.5, 12-50 יום), תרומה ₪28.91, 43.2% לפני CAC. מלאי 29600, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 7.5,
+   "retail_sku": "CJJT121302901AZ",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT121302901AZ",
+     "vid": "1415144615551569920",
+     "cost_usd": 1.55,
+     "freight_usd": 7.5,
+     "freight_basis": "quote for this SKU, 2026-10-13"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "serving-boards-cj-dark-wood-ring-32x17": {
+   "retail_ils": 149,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 178,
+   "margin_pct": 40.6,
+   "contribution_ils": 51.29,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪149. FB43 40%. נחיתה ₪60.7 (עלות $4.02, משלוח $14.37, 12-50 יום), תרומה ₪51.29, 40.6% לפני CAC. מלאי 29750, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 14.37,
+   "retail_sku": "CJJT122685502BY",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT122685502BY",
+     "vid": "1419179005927624704",
+     "cost_usd": 4.02,
+     "freight_usd": 14.37,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "shelf-boxes-cj-black-cane-crate-30x20x14-pair": {
+   "retail_ils": 299,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 299,
+   "margin_pct": 40.2,
+   "contribution_ils": 101.84,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪299. FB43 40%. נחיתה ₪124.1 (עלות $5.73, משלוח $26.16, 12-50 יום), תרומה ₪101.84, 40.2% לפני CAC. מלאי 6200, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 26.16,
+   "retail_sku": "CJYD315125101AZ",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYD315125101AZ",
+     "vid": "2609100641211608300",
+     "cost_usd": 5.73,
+     "freight_usd": 26.16,
+     "freight_basis": "quote for this SKU, 2026-10-19"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "shelf-vase-cj-folded-cream-23": {
+   "retail_ils": 179,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 208,
+   "margin_pct": 41.6,
+   "contribution_ils": 63.08,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪179. FB43 40%. נחיתה ₪71.7 (עלות $3.5, משלוח $18.22, 12-50 יום), תרומה ₪63.08, 41.6% לפני CAC. מלאי 5823, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 18.22,
+   "retail_sku": "CJJT231579404DW",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT231579404DW",
+     "vid": "2503050224481610000",
+     "cost_usd": 3.5,
+     "freight_usd": 18.22,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "shelf-vase-cj-matte-black-tall-34": {
+   "retail_ils": 189,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 218,
+   "margin_pct": 40.1,
+   "contribution_ils": 64.18,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": true,
+   "price_note": "MOCK66 (2026-12-30): ₪189. FB43 40%. נחיתה ₪78.2 (עלות $4.2, משלוח $19.49, 12-50 יום), תרומה ₪64.18, 40.1% לפני CAC. מלאי 9345, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 19.49,
+   "retail_sku": "CJJT381125905EV",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT381125905EV",
+     "vid": "2612110847261613503",
+     "cost_usd": 4.2,
+     "freight_usd": 19.49,
+     "freight_basis": "CJ weight rate 3.72 + 0.012612 x 1250 g; a quote to Israel exists for another SKU of this listing (2026-12-30)"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "sill-vase-cj-matte-black-bottle-22": {
+   "retail_ils": 89,
+   "retail_src": "mock66-2026-12-30 (FB55 25%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 118,
+   "margin_pct": 30.9,
+   "contribution_ils": 23.31,
+   "flag": "below-floor",
+   "flags": [
+    "below-floor"
+   ],
+   "ship_estimated": true,
+   "price_note": "MOCK66 (2026-12-30): ₪89. FB55 25% (מוזכר בשמו ב-rulings-2.json). נחיתה ₪43.1 (עלות $1.77, משלוח $11.29, 12-50 יום), תרומה ₪23.31, 30.9% לפני CAC. מלאי 12798, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 11.29,
+   "retail_sku": "CJJJJTJT21188-Black-L",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJJJTJT21188-Black-L",
+     "vid": "9CC29F05-95DB-41F1-A0A9-2B138B593A51",
+     "cost_usd": 1.77,
+     "freight_usd": 11.29,
+     "freight_basis": "CJ weight rate 3.72 + 0.012612 x 600 g; a quote to Israel exists for another SKU of this listing (2026-12-30)"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "soap-dispenser-cj-black-round-ceramic-14": {
+   "retail_ils": 109,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 138,
+   "margin_pct": 44.4,
+   "contribution_ils": 41.0,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": true,
+   "price_note": "MOCK66 (2026-12-30): ₪109. FB43 40%. נחיתה ₪40.6 (עלות $3.02, משלוח $9.27, 12-50 יום), תרומה ₪41.0, 44.4% לפני CAC. מלאי 9318, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 9.27,
+   "retail_sku": "CJYD290037604DW",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYD290037604DW",
+     "vid": "2605220839011606300",
+     "cost_usd": 3.02,
+     "freight_usd": 9.27,
+     "freight_basis": "CJ weight rate 3.72 + 0.012612 x 440 g; a quote to Israel exists for another SKU of this listing (2026-12-30)"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "soap-dispenser-cj-greige-round-ceramic-14": {
+   "retail_ils": 109,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 138,
+   "margin_pct": 43.8,
+   "contribution_ils": 40.5,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪109. FB43 40%. נחיתה ₪41.1 (עלות $3.19, משלוח $9.27, 12-50 יום), תרומה ₪40.5, 43.8% לפני CAC. מלאי 5358, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 9.27,
+   "retail_sku": "CJYD290037608HS",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYD290037608HS",
+     "vid": "2605220839011607900",
+     "cost_usd": 3.19,
+     "freight_usd": 9.27,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "storage-basket-cj-chunky-rope-cream-34x28": {
+   "retail_ils": 159,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 188,
+   "margin_pct": 42.5,
+   "contribution_ils": 57.29,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪159. FB43 40%. נחיתה ₪62.3 (עלות $5.3, משלוח $13.59, 12-50 יום), תרומה ₪57.29, 42.5% לפני CAC. מלאי 12680, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 13.59,
+   "retail_sku": "CJJJJTFZ00160-White L",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJJJTFZ00160-White L",
+     "vid": "2A3012C5-F6B6-492A-86C0-085FFB491B6B",
+     "cost_usd": 5.3,
+     "freight_usd": 13.59,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "tea-towel-cj-linen-cotton-charcoal-45x60": {
+   "retail_ils": 79,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 108,
+   "margin_pct": 42.9,
+   "contribution_ils": 28.71,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪79. FB43 40%. נחיתה ₪30.1 (עלות $3.87, משלוח $5.24, 12-50 יום), תרומה ₪28.71, 42.9% לפני CAC. מלאי 26228, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 5.24,
+   "retail_sku": "CJCF114079904DW",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJCF114079904DW",
+     "vid": "1396647706507743232",
+     "cost_usd": 3.87,
+     "freight_usd": 5.24,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "toilet-brush-cj-black-steel-cylinder-40": {
+   "retail_ils": 139,
+   "retail_src": "mock66-2026-12-30 (FB55 25%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 168,
+   "margin_pct": 27.6,
+   "contribution_ils": 32.49,
+   "flag": "below-floor",
+   "flags": [
+    "below-floor"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪139. FB55 25% (מוזכר בשמו ב-rulings-2.json). נחיתה ₪71.9 (עלות $6.41, משלוח $15.39, 12-50 יום), תרומה ₪32.49, 27.6% לפני CAC. מלאי 14549, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 15.39,
+   "retail_sku": "CJYS173905602BY",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYS173905602BY",
+     "vid": "1648861799128764416",
+     "cost_usd": 6.41,
+     "freight_usd": 15.39,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "toothbrush-cup-cj-diatomite-beige": {
+   "retail_ils": 99,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 128,
+   "margin_pct": 42.7,
+   "contribution_ils": 35.81,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪99. FB43 40%. נחיתה ₪38.2 (עלות $3.81, משלוח $7.76, 12-50 יום), תרומה ₪35.81, 42.7% לפני CAC. מלאי 14889, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 7.76,
+   "retail_sku": "CJYS163559004DW",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYS163559004DW",
+     "vid": "1602115977897062400",
+     "cost_usd": 3.81,
+     "freight_usd": 7.76,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "toy-basket-cj-jute-cloth-box-38x27": {
+   "retail_ils": 109,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 138,
+   "margin_pct": 44.5,
+   "contribution_ils": 41.1,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪109. FB43 40%. נחיתה ₪40.5 (עלות $3.25, משלוח $9.02, 12-50 יום), תרומה ₪41.1, 44.5% לפני CAC. מלאי 28778, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 9.02,
+   "retail_sku": "CJCC115082905EV",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJCC115082905EV",
+     "vid": "1398832563551866880",
+     "cost_usd": 3.25,
+     "freight_usd": 9.02,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "tray-cj-acacia-octagon-25": {
+   "retail_ils": 159,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 188,
+   "margin_pct": 41.3,
+   "contribution_ils": 55.59,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": true,
+   "price_note": "MOCK66 (2026-12-30): ₪159. FB43 40%. נחיתה ₪64.0 (עלות $10.26, משלוח $9.14, 12-50 יום), תרומה ₪55.59, 41.3% לפני CAC. מלאי 10000, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 9.14,
+   "retail_sku": "CJJJJTJT22692-MTP1017 35",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJJJTJT22692-MTP1017 35",
+     "vid": "FA98AF66-1A27-4CCC-9435-FEE361043E3C",
+     "cost_usd": 10.26,
+     "freight_usd": 9.14,
+     "freight_basis": "CJ weight rate 3.72 + 0.012612 x 430 g; a quote to Israel exists for another SKU of this listing (2026-12-23)"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "tray-cj-dark-wood-footed-30x20": {
+   "retail_ils": 79,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 108,
+   "margin_pct": 41.1,
+   "contribution_ils": 27.51,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪79. FB43 40%. נחיתה ₪31.3 (עלות $2.37, משלוח $7.12, 12-50 יום), תרומה ₪27.51, 41.1% לפני CAC. מלאי 8253, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 7.12,
+   "retail_sku": "CJYD298589002BY",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYD298589002BY",
+     "vid": "2607150736111612700",
+     "cost_usd": 2.37,
+     "freight_usd": 7.12,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "trinket-dish-cj-dark-wood-footed-13": {
+   "retail_ils": 79,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 108,
+   "margin_pct": 41.8,
+   "contribution_ils": 28.01,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪79. FB43 40%. נחיתה ₪30.8 (עלות $3.18, משלוח $6.16, 12-50 יום), תרומה ₪28.01, 41.8% לפני CAC. מלאי 6377, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 6.16,
+   "retail_sku": "CJYD232941403CX",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYD232941403CX",
+     "vid": "2503170344341624300",
+     "cost_usd": 3.18,
+     "freight_usd": 6.16,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "vase-cj-ikebana-black-pebble-15": {
+   "retail_ils": 209,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 238,
+   "margin_pct": 41.5,
+   "contribution_ils": 73.57,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪209. FB43 40%. נחיתה ₪84.0 (עלות $8.48, משלוח $16.97, 12-50 יום), תרומה ₪73.57, 41.5% לפני CAC. מלאי 39410, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 16.97,
+   "retail_sku": "CJJT150712704DW",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT150712704DW",
+     "vid": "1539158941207375872",
+     "cost_usd": 8.48,
+     "freight_usd": 16.97,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "vase-cj-matte-ivory-tall-34": {
+   "retail_ils": 189,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 218,
+   "margin_pct": 40.4,
+   "contribution_ils": 64.78,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": true,
+   "price_note": "MOCK66 (2026-12-30): ₪189. FB43 40%. נחיתה ₪77.6 (עלות $4.04, משלוח $19.49, 12-50 יום), תרומה ₪64.78, 40.4% לפני CAC. מלאי 5341, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 19.49,
+   "retail_sku": "CJJT381125903CX",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT381125903CX",
+     "vid": "2612110847261613501",
+     "cost_usd": 4.04,
+     "freight_usd": 19.49,
+     "freight_basis": "CJ weight rate 3.72 + 0.012612 x 1250 g; a quote to Israel exists for another SKU of this listing (2026-12-30)"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "wall-decor-cj-wood-chip-basket-pair": {
+   "retail_ils": 139,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 168,
+   "margin_pct": 40.4,
+   "contribution_ils": 47.59,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": true,
+   "price_note": "MOCK66 (2026-12-30): ₪139. FB43 40%. נחיתה ₪56.8 (עלות $5.68, משלוח $11.54, 12-50 יום), תרומה ₪47.59, 40.4% לפני CAC. מלאי 36796, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 11.54,
+   "retail_sku": "CJCF141319409IR",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJCF141319409IR",
+     "vid": "1492094642001416193",
+     "cost_usd": 5.68,
+     "freight_usd": 11.54,
+     "freight_basis": "CJ weight rate 3.72 + 0.012612 x 620 g; a quote to Israel exists for another SKU of this listing (2026-12-14)"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "wall-hooks-cj-cast-iron-black-5": {
+   "retail_ils": 119,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 148,
+   "margin_pct": 40.6,
+   "contribution_ils": 40.9,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪119. FB43 40%. נחיתה ₪48.3 (עלות $3.93, משלוח $10.72, 12-50 יום), תרומה ₪40.9, 40.6% לפני CAC. מלאי 39576, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 10.72,
+   "retail_sku": "CJJT129112302BY",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT129112302BY",
+     "vid": "1439062170850693120",
+     "cost_usd": 3.93,
+     "freight_usd": 10.72,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "wall-hooks-cj-rubberwood-l-pegs-4": {
+   "retail_ils": 109,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 138,
+   "margin_pct": 43.6,
+   "contribution_ils": 40.3,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪109. FB43 40%. נחיתה ₪41.3 (עלות $6.53, משלוח $5.98, 12-50 יום), תרומה ₪40.3, 43.6% לפני CAC. מלאי 14085, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 5.98,
+   "retail_sku": "CJJT156555002BY",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT156555002BY",
+     "vid": "1570715081250451456",
+     "cost_usd": 6.53,
+     "freight_usd": 5.98,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "window-sill-vase-cj-black-ribbed-24": {
+   "retail_ils": 99,
+   "retail_src": "mock66-2026-12-30 (FB55 25%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 128,
+   "margin_pct": 27.1,
+   "contribution_ils": 22.71,
+   "flag": "below-floor",
+   "flags": [
+    "below-floor"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪99. FB55 25% (מוזכר בשמו ב-rulings-2.json). נחיתה ₪51.3 (עלות $2.38, משלוח $13.18, 12-50 יום), תרומה ₪22.71, 27.1% לפני CAC. מלאי 7422, נקרא 2026-12-30. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 13.18,
+   "retail_sku": "CJJT381125904DW",
+   "sku_retail_ils": {},
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJJT381125904DW",
+     "vid": "2612110847261613502",
+     "cost_usd": 2.38,
+     "freight_usd": 13.18,
+     "freight_basis": "quote for this SKU, 2026-12-30"
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "cushions-cj-corduroy-windmill-patchwork-pink-40": {
+   "retail_ils": 69,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 98,
+   "margin_pct": 45.5,
+   "contribution_ils": 26.62,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": true,
+   "price_note": "MOCK66 (2026-12-30): ₪69. FB43 40%. העלות והמשלוח נקראו למק\"ט CJZT283939007GT ($1.72 + $5.74); הגוון של ברירת המחדל באותה עלות. מקור: data/leads/thin-wheels-2026-12-30/proposals.json. MOCK66: CJZT283939007GT ב-₪69 (40%, נחיתה ₪24.6, data/leads/thin-wheels-2026-12-30/proposals.json).",
+   "shipping_cost_usd": 5.74,
+   "retail_sku": "CJZT283939001AZ",
+   "updated_at": "2026-12-30T00:00:00Z",
+   "sku_retail_ils": {
+    "CJZT283939007GT": 69
+   }
+  },
+  "bin-aliexpress-wood-veneer-round-bin-23x30": {
+   "retail_ils": 279,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 308,
+   "margin_pct": 41.0,
+   "contribution_ils": 97.03,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪279. FB43 40%, בתוך טווח השוק (עד ₪300). נחיתה ₪113.72 (עלות $28.84, משלוח $5.62, 11-19 יום). מלאי בקריאה השמורה: 99. מקור: data/products/bath/bin/bin-aliexpress-wood-veneer-round-bin-23x30.json.",
+   "shipping_cost_usd": 5.62,
+   "retail_sku": "12000029448444424",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/bath/bin/bin-aliexpress-wood-veneer-round-bin-23x30.json",
+     "sku": "12000029448444424",
+     "cost_usd": 28.84,
+     "freight_usd": 5.62
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "candle-holders-cj-clay-low-pillar-9-5x7": {
+   "retail_ils": 89,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 118,
+   "margin_pct": 43.7,
+   "contribution_ils": 32.95,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪89. FB43 40%, בתוך טווח השוק (עד ₪219). נחיתה ₪33.46 (עלות $2.76, משלוח $7.38, 12-50 יום). מלאי בקריאה השמורה: 7607. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 7.38,
+   "retail_sku": "CJYD386306802BY",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYD386306802BY",
+     "cost_usd": 2.76,
+     "freight_usd": 7.38
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "counter-vessel-cj-white-textured-jar": {
+   "retail_ils": 179,
+   "retail_src": "initial-no-loss-2026-10-20",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 208,
+   "margin_pct": 2.2,
+   "contribution_ils": 3.31,
+   "flag": "below-floor",
+   "flags": [
+    "below-floor"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪319. FB43 40%, בתוך טווח השוק (עד ₪655). נחיתה ₪131.47 (עלות $6.6, משלוח $33.24, 12-50 יום). מלאי בקריאה השמורה: 14365. מקור: data/products/dining/counter-vessel/counter-vessel-cj-white-textured-jar.json. אותו מק\"ט כבר נמכר ב-₪179 (vase-cj-white-textured-jar), ולכן זה המחיר.",
+   "shipping_cost_usd": 33.24,
+   "retail_sku": "CJYD219407502BY",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/dining/counter-vessel/counter-vessel-cj-white-textured-jar.json",
+     "sku": "CJYD219407502BY",
+     "cost_usd": 6.6,
+     "freight_usd": 33.24
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "curtains-aliexpress-1pc-japanese-folk-wabi-212463": {
+   "retail_ils": 269,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 298,
+   "margin_pct": 40.4,
+   "contribution_ils": 92.2,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪269. FB43 40%, בתוך טווח השוק (עד ₪395). נחיתה ₪110.95 (עלות $31.63, משלוח $1.99, 6-15 יום). מלאי בקריאה השמורה: 982. מקור: data/products/work/curtains/curtains-aliexpress-1pc-japanese-folk-wabi-212463.json.",
+   "shipping_cost_usd": 1.99,
+   "retail_sku": "12000038314226143",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/work/curtains/curtains-aliexpress-1pc-japanese-folk-wabi-212463.json",
+     "sku": "12000038314226143",
+     "cost_usd": 31.63,
+     "freight_usd": 1.99
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "desk-tray-cj-walnut-oval-27x18": {
+   "retail_ils": 89,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 118,
+   "margin_pct": 45.5,
+   "contribution_ils": 34.3,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪89. FB43 40%, בתוך טווח השוק (עד ₪399). נחיתה ₪32.11 (עלות $3.86, משלוח $5.87, 12-50 יום). מלאי בקריאה השמורה: 7700. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 5.87,
+   "retail_sku": "CJYD375218902BY",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYD375218902BY",
+     "cost_usd": 3.86,
+     "freight_usd": 5.87
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "desk-vase-cj-faceted-cream": {
+   "retail_ils": 219,
+   "retail_src": "initial-no-loss-2026-10-20",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 248,
+   "margin_pct": 0.6,
+   "contribution_ils": 1.16,
+   "flag": "below-floor",
+   "flags": [
+    "below-floor",
+    "variant-loses-on-site"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪399. FB43 40%, בתוך טווח השוק (עד ₪655). נחיתה ₪164.01 (עלות $17.41, משלוח $32.29, 12-50 יום). מלאי בקריאה השמורה: 7492. מקור: data/products/work/desk-vase/desk-vase-cj-faceted-cream.json. אותו מק\"ט כבר נמכר ב-₪219 (vase-cj-faceted-cream), ולכן זה המחיר.",
+   "shipping_cost_usd": 32.29,
+   "retail_sku": "CJYD282318303CX",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/work/desk-vase/desk-vase-cj-faceted-cream.json",
+     "sku": "CJYD282318303CX",
+     "cost_usd": 17.41,
+     "freight_usd": 32.29
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "floor-vase-cj-indonesian-rattan-floor-vase-60": {
+   "retail_ils": 329,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 329,
+   "margin_pct": 41.4,
+   "contribution_ils": 115.41,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪329. FB43 40%, בתוך טווח השוק (עד ₪655). נחיתה ₪133.32 (עלות $19.27, משלוח $21.13, 12-50 יום). מלאי בקריאה השמורה: 37413. מקור: data/products/dining/floor-vase/floor-vase-cj-indonesian-rattan-floor-vase-60.json.",
+   "shipping_cost_usd": 21.13,
+   "retail_sku": "CJJT153136704DW",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/dining/floor-vase/floor-vase-cj-indonesian-rattan-floor-vase-60.json",
+     "sku": "CJJT153136704DW",
+     "cost_usd": 19.27,
+     "freight_usd": 21.13
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685": {
+   "retail_ils": 269,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 298,
+   "margin_pct": 40.5,
+   "contribution_ils": 92.4,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪269. FB43 40%, בתוך טווח השוק (עד ₪299). נחיתה ₪110.75 (עלות $31.57, משלוח $1.99, 6-15 יום). מלאי בקריאה השמורה: 18. מקור: data/products/dining/kitchen-sconce/kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685.json.",
+   "shipping_cost_usd": 1.99,
+   "retail_sku": "12000050955819144",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/dining/kitchen-sconce/kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685.json",
+     "sku": "12000050955819144",
+     "cost_usd": 31.57,
+     "freight_usd": 1.99
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "shelf-boxes-aliexpress-hyacinth-lidded-28x21x14": {
+   "retail_ils": 199,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 228,
+   "margin_pct": 41.9,
+   "contribution_ils": 70.7,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪199. FB43 40%, בתוך טווח השוק (עד ₪300). נחיתה ₪79.27 (עלות $19.95, משלוח $4.07, 10-18 יום). מלאי בקריאה השמורה: 9996. מקור: data/products/work/shelf-boxes/shelf-boxes-aliexpress-hyacinth-lidded-28x21x14.json.",
+   "shipping_cost_usd": 4.07,
+   "retail_sku": "12000059760419210",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/work/shelf-boxes/shelf-boxes-aliexpress-hyacinth-lidded-28x21x14.json",
+     "sku": "12000059760419210",
+     "cost_usd": 19.95,
+     "freight_usd": 4.07
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "shelf-boxes-aliexpress-wood-crate-29x20x13": {
+   "retail_ils": 149,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 178,
+   "margin_pct": 40.6,
+   "contribution_ils": 51.24,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪149. FB43 40%, בתוך טווח השוק (עד ₪300). נחיתה ₪60.75 (עלות $7.39, משלוח $11.02, 10-18 יום). מלאי בקריאה השמורה: 4999. מקור: data/products/work/shelf-boxes/shelf-boxes-aliexpress-wood-crate-29x20x13.json.",
+   "shipping_cost_usd": 11.02,
+   "retail_sku": "12000061049664284",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/work/shelf-boxes/shelf-boxes-aliexpress-wood-crate-29x20x13.json",
+     "sku": "12000061049664284",
+     "cost_usd": 7.39,
+     "freight_usd": 11.02
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "shelf-vase-left-cj-charcoal-carved": {
+   "retail_ils": 219,
+   "retail_src": "initial-no-loss-2026-10-20",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 248,
+   "margin_pct": 3.8,
+   "contribution_ils": 7.06,
+   "flag": "below-floor",
+   "flags": [
+    "below-floor"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪379. FB43 40%, בתוך טווח השוק (עד ₪655). נחיתה ₪158.1 (עלות $26.53, משלוח $21.38, 12-50 יום). מלאי בקריאה השמורה: 6568. מקור: data/products/master/shelf-vase-left/shelf-vase-left-cj-charcoal-carved.json. אותו מק\"ט כבר נמכר ב-₪219 (vase-cj-charcoal-carved), ולכן זה המחיר.",
+   "shipping_cost_usd": 21.38,
+   "retail_sku": "CJJT276474102BY",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/master/shelf-vase-left/shelf-vase-left-cj-charcoal-carved.json",
+     "sku": "CJJT276474102BY",
+     "cost_usd": 26.53,
+     "freight_usd": 21.38
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "shelf-vase-right-cj-white-plum-hand-thrown": {
+   "retail_ils": 429,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 429,
+   "margin_pct": 40.6,
+   "contribution_ils": 147.74,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪429. FB43 40%, בתוך טווח השוק (עד ₪655). נחיתה ₪176.95 (עלות $24.05, משלוח $29.57, 12-50 יום). מלאי בקריאה השמורה: 7673. מקור: data/products/master/shelf-vase-right/shelf-vase-right-cj-white-plum-hand-thrown.json.",
+   "shipping_cost_usd": 29.57,
+   "retail_sku": "CJJT281811802BY",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/master/shelf-vase-right/shelf-vase-right-cj-white-plum-hand-thrown.json",
+     "sku": "CJJT281811802BY",
+     "cost_usd": 24.05,
+     "freight_usd": 29.57
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "soap-dispenser-cj-bamboo-square-black-pump": {
+   "retail_ils": 109,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 138,
+   "margin_pct": 40.2,
+   "contribution_ils": 37.15,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪109. FB43 40%, בתוך טווח השוק (עד ₪153). נחיתה ₪44.45 (עלות $3.3, משלוח $10.17, 12-50 יום). מלאי בקריאה השמורה: 8353. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 10.17,
+   "retail_sku": "CJYD317706501AZ",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJYD317706501AZ",
+     "cost_usd": 3.3,
+     "freight_usd": 10.17
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "toothbrush-cup-aliexpress-black-ceramic-7-8x10-5": {
+   "retail_ils": 99,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 128,
+   "margin_pct": 40.7,
+   "contribution_ils": 34.11,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪99. FB43 40%, בתוך טווח השוק (עד ₪153). נחיתה ₪39.9 (עלות $8.17, משלוח $3.92, 9-18 יום). מלאי בקריאה השמורה: 99. מקור: data/products/bath/toothbrush-cup/toothbrush-cup-aliexpress-black-ceramic-7-8x10-5.json.",
+   "shipping_cost_usd": 3.92,
+   "retail_sku": "12000049493256983",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/bath/toothbrush-cup/toothbrush-cup-aliexpress-black-ceramic-7-8x10-5.json",
+     "sku": "12000049493256983",
+     "cost_usd": 8.17,
+     "freight_usd": 3.92
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "toothbrush-cup-aliexpress-cream-shell-relief-8x10": {
+   "retail_ils": 149,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 178,
+   "margin_pct": 41.4,
+   "contribution_ils": 52.33,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪149. FB43 40%, בתוך טווח השוק (עד ₪153). נחיתה ₪59.66 (עלות $13.59, משלוח $4.49, 9-18 יום). מלאי בקריאה השמורה: 192. מקור: data/products/bath/toothbrush-cup/toothbrush-cup-aliexpress-cream-shell-relief-8x10.json.",
+   "shipping_cost_usd": 4.49,
+   "retail_sku": "12000061148440648",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/bath/toothbrush-cup/toothbrush-cup-aliexpress-cream-shell-relief-8x10.json",
+     "sku": "12000061148440648",
+     "cost_usd": 13.59,
+     "freight_usd": 4.49
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "toothbrush-cup-aliexpress-plain-white-ceramic-7-7x10-5": {
+   "retail_ils": 119,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 148,
+   "margin_pct": 40.1,
+   "contribution_ils": 40.49,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪119. FB43 40%, בתוך טווח השוק (עד ₪153). נחיתה ₪48.71 (עלות $12.77, משלוח $1.99, 8-15 יום). מלאי בקריאה השמורה: 9980. מקור: data/products/bath/toothbrush-cup/toothbrush-cup-aliexpress-plain-white-ceramic-7-7x10-5.json.",
+   "shipping_cost_usd": 1.99,
+   "retail_sku": "12000028459131679",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/bath/toothbrush-cup/toothbrush-cup-aliexpress-plain-white-ceramic-7-7x10-5.json",
+     "sku": "12000028459131679",
+     "cost_usd": 12.77,
+     "freight_usd": 1.99
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "towel-ring-aliexpress-walnut-black-ring-14-5": {
+   "retail_ils": 119,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 148,
+   "margin_pct": 40.2,
+   "contribution_ils": 40.56,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪119. FB43 40%, בתוך טווח השוק (עד ₪153). נחיתה ₪48.64 (עלות $12.75, משלוח $1.99, 8-15 יום). מלאי בקריאה השמורה: 98. מקור: data/products/bath/towel-ring/towel-ring-aliexpress-walnut-black-ring-14-5.json.",
+   "shipping_cost_usd": 1.99,
+   "retail_sku": "12000060217458894",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/bath/towel-ring/towel-ring-aliexpress-walnut-black-ring-14-5.json",
+     "sku": "12000060217458894",
+     "cost_usd": 12.75,
+     "freight_usd": 1.99
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "trinket-dish-cj-reactive-glaze-oval-dish-9": {
+   "retail_ils": 59,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 88,
+   "margin_pct": 41.0,
+   "contribution_ils": 20.52,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪59. FB43 40%, בתוך טווח השוק (עד ₪399). נחיתה ₪23.1 (עלות $1.51, משלוח $5.49, 12-50 יום). מלאי בקריאה השמורה: 10844. מקור: data/leads/thin-wheels-2026-12-30/proposals.json.",
+   "shipping_cost_usd": 5.49,
+   "retail_sku": "CJCF172881704DW",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/leads/thin-wheels-2026-12-30/proposals.json",
+     "sku": "CJCF172881704DW",
+     "cost_usd": 1.51,
+     "freight_usd": 5.49
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "vanity-tray-aliexpress-black-walnut-25x17": {
+   "retail_ils": 149,
+   "retail_src": "mock66-2026-12-30 (FB43 40%)",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 178,
+   "margin_pct": 42.5,
+   "contribution_ils": 53.65,
+   "flag": "ok",
+   "flags": [
+    "ok"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪149. FB43 40%, בתוך טווח השוק (עד ₪399). נחיתה ₪58.34 (עלות $15.69, משלוח $1.99, 8-15 יום). מלאי בקריאה השמורה: 500. מקור: data/products/bath/vanity-tray/vanity-tray-aliexpress-black-walnut-25x17.json.",
+   "shipping_cost_usd": 1.99,
+   "retail_sku": "12000061541676212",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/bath/vanity-tray/vanity-tray-aliexpress-black-walnut-25x17.json",
+     "sku": "12000061541676212",
+     "cost_usd": 15.69,
+     "freight_usd": 1.99
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
+  },
+  "window-sill-vase-cj-black-matte-stoneware-jar-30": {
+   "retail_ils": 199,
+   "retail_src": "initial-2026-11-25",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "customer_total_ils": 228,
+   "margin_pct": 29.6,
+   "contribution_ils": 49.95,
+   "flag": "below-floor",
+   "flags": [
+    "below-floor"
+   ],
+   "ship_estimated": false,
+   "price_note": "MOCK66 (2026-12-30): ₪249. FB43 40%, בתוך טווח השוק (עד ₪655). נחיתה ₪100.02 (עלות $13.34, משלוח $16.97, 12-50 יום). מלאי בקריאה השמורה: 11388. מקור: data/products/bath/window-sill-vase/window-sill-vase-cj-black-matte-stoneware-jar-30.json. אותו מק\"ט כבר נמכר ב-₪199 (vase-cj-black-matte-stoneware-jar-30), ולכן זה המחיר.",
+   "shipping_cost_usd": 16.97,
+   "retail_sku": "CJJT198137605EV",
+   "source": {
+    "mock66": {
+     "date": "2026-12-30",
+     "file": "data/products/bath/window-sill-vase/window-sill-vase-cj-black-matte-stoneware-jar-30.json",
+     "sku": "CJJT198137605EV",
+     "cost_usd": 13.34,
+     "freight_usd": 16.97
+    }
+   },
+   "updated_at": "2026-12-30T00:00:00Z"
   }
  }
 }

@@ -168,10 +168,8 @@ test.describe('MOCK34: MOCK33 on a phone, in every frame', () => {
       }
       if (!paged) bad.push(`${frame}: no product with its page`);
     }
-    // MOCK58: the Japandi corridor's one product, the stool, has no price in data/economics yet: no look to buy and no page.
-    // These two lines and no other; when the stool is priced they go (this then fails)
-    const unpriced = ['entry-hc--japandi: no "קנה את כל המראה"', 'entry-hc--japandi: no product with its page'];
-    expect(bad, 'MOCK33 features that did not work on a phone').toEqual(unpriced);
+    // MOCK66: the Japandi corridor sells its paper lanterns now: no frame is left out
+    expect(bad, 'MOCK33 features that did not work on a phone').toEqual([]);
     await page.context().close();
   });
 

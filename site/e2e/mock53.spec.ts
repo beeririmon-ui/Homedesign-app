@@ -139,9 +139,13 @@ test.describe('MOCK53: a lamp’s light by the option that is shown', () => {
     await page.context().close();
   });
 
-  test('every wheel in a lamp’s light: no light on the product that is shown, at every option', async ({ browser }) => {
+  test('the rooms with a wheel in a lamp’s light include the living room', () => {
     expect(LIT.map((d) => d.room)).toContain('living-room');
-    for (const d of LIT) {
+  });
+
+  // a test for each frame: one test for all of them no longer fits its time (MOCK66: more options and more lit frames)
+  for (const d of LIT)
+    test(`${d.room}: no light on the product that is shown, at every option of a wheel in a lamp’s light`, async ({ browser }) => {
       const page = await at(browser, d.room);
       const ids = [...new Set((d.lights ?? []).flatMap((l) => l.mask ?? []))];
       for (const id of ids) {
@@ -192,6 +196,5 @@ test.describe('MOCK53: a lamp’s light by the option that is shown', () => {
         }, id);
       }
       await page.context().close();
-    }
-  });
+    });
 });

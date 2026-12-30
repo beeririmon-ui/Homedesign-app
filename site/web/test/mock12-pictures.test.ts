@@ -73,7 +73,10 @@ describe.skipIf(!built)('MOCK12: the frames the build wrote', () => {
           if (o.studio) {
             expect(o.studio.source).toBe('studio');
             expect(o.studio.src, id).toMatch(
-              new RegExp(`^tour/${id === 'living-room' ? 'living-room/warm-modern/M0-W' : `${id}/warm-modern`}/studio(-prints)?(-\\d+)?\\.512$`),
+              // MOCK66: the older frames' stills share their sheets (tools/make-lean-files.ts); a print's keep the frame's own
+              new RegExp(
+                `^tour/(studio/sheet-\\d+|${id === 'living-room' ? 'living-room/warm-modern/M0-W' : `${id}/warm-modern`}/studio-prints(-\\d+)?)\\.512$`,
+              ),
             );
             expect(o.studio.sprite).toHaveLength(4);
             // MOCK13.1 (PR1): a print's on the sheets of prints (the share build leaves them out), every other on the rest

@@ -33,6 +33,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { CARD } from './lib/mock66';
 import { GENERATED, MEDIA_OUT, REPO, repoPath } from './lib/paths';
 
 export const QA_FILE = process.env.HD_STILLS_QA ?? repoPath('qa/qa-fb122-stills-2026-12-18.json');
@@ -250,7 +251,7 @@ export type StudioRow = {
 const GROUP_OF: Record<string, string> = { kitchen: 'dining', hall: 'entrance' };
 
 export const FB148_QA = process.env.HD_STILLS_FB148_QA ?? repoPath('docs/qa/fb148-2026-12-25.json');
-type Fb148Row = { scope?: string; still?: string; card_id: string; verdict: string; on_site_allowed?: boolean; layer: string };
+type Fb148Row = { scope?: string; still?: string; card_id: string; sku?: string | null; verdict: string; on_site_allowed?: boolean; layer: string };
 /** MOCK58: the stills of another SKU than their card's own (the prompt's option, checked by eye against the room's layer) */
 const FB148_SKU: Record<string, Record<string, string>> = {
   'still-boho-hall-studio-still-bench-throw-2': { color: 'beige' },
@@ -269,6 +270,9 @@ const FB148_SKU: Record<string, Record<string, string>> = {
   'still-f150-cream-frame-mat': { color: 'return-frame-beige' },
   'still-f150-black-bowl': { color: 'black' },
   'still-f150-ribbed-candle': { other: 'grey' },
+  // MOCK66: two passed with a note, by eye: the dark brush and the dark grey cover, never their cards' own light and green
+  'still-f150-charcoal-brush': { other: 'dark' },
+  'still-f150-grey-lumbar': { color: 'dark-grey-1pcs' },
   'still-new-studio-still-cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-color-dark-grey-1pcs-size-30x50': { color: 'dark-grey-1pcs' },
   'still-new-studio-still-cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-color-linen-1pcs-size-30x50': { color: 'linen-1pcs' },
 };
@@ -643,12 +647,20 @@ async function rowsPhase(): Promise<void> {
   for (const r of fb148) {
     const job = `FB148-${r.still}`;
     const skip = (reason: string) => report.skipped.push({ job, reason, card_id: r.card_id, qa: relative(REPO, FB148_QA) });
+    // MOCK66: a card the shop holds as a variant of another (tools/lib/mock66.ts), and `pass-with-note` where QA allows the site
+    r.card_id = CARD[r.card_id] ?? r.card_id;
     const card = cardFile(r.card_id);
-    if (r.verdict !== 'pass' || r.on_site_allowed === false) skip(`QA: ${r.verdict}`);
+    if (!/^pass(-with-note)?$/.test(r.verdict) || r.on_site_allowed !== true) skip(`QA: ${r.verdict}`);
     else if (!card) skip('its card is in the shared pool only');
     else {
       const skus = card.options?.skus ?? [];
-      const want = FB148_SKU[r.still];
+      // MOCK66: a row that names its SKU is that SKU's picture (`docs/qa/stills30-*`), else the table's
+      const bySku = r.sku ? skus.find((k) => k.id === r.sku) : undefined;
+      const want = FB148_SKU[r.still] ?? (bySku && !bySku.in_room ? bySku.values : undefined);
+      if (r.sku && skus.length && !bySku) {
+        skip(`its SKU ${r.sku} is not the card's`);
+        continue;
+      }
       const own = skus.find((k) => (want ? Object.entries(want).every(([a, v]) => k.values?.[a] === v) : k.in_room));
       if (want && !own) throw new Error(`stills: ${r.card_id} has no SKU ${JSON.stringify(want)}`);
       const { size, set: _, ...choice } = own?.values ?? {};

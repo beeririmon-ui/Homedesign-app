@@ -9,23 +9,33 @@
  *                        LIGHT_EXTRA, else it stays the file it is. A page nothing points at goes
  *   the prints           one print's picture shown in several rooms is one file: the first room's (the same bytes)
  *
+ * MOCK66 (2026-12-30), for the new options' pages, the same way:
+ *   the shadows' pages   up to 4096 px high (every GPU that runs the tour holds 4096), so a full-frame light joins them
+ *   a print wheel        its artworks and its light on one sheet of the frame (tour/prints/<frame>.webp): the engine cuts
+ *                        the picture it draws out of the sheet (web/src/tour/data.ts printDraws, as the empty rooms' sheets)
+ *   the studio pictures  of the frames outside the pools, a frame's whole on one sheet, small frames together
+ *                        (tour/studio/sheet-<n>.512.webp), as the pools' are
+ *
  * The frame's data is rewritten in .generated/tour.<frame>.<style>.json and in its copy in .generated/tour.styles.json.
  * A second run finds the pages packed already and changes nothing; the builder's own pages are left as they are.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { GENERATED, MEDIA_OUT } from './lib/paths';
 import { pack } from './lib/pack';
 
 const MAX = 2048;
+const MAX_H = 4096;
 /** what a lossy light page may add to the lossless page it joins (bytes): a phone reads the 1280 page, a desktop this one */
-const LIGHT_EXTRA = 64 * 1024;
+const LIGHT_EXTRA = 110 * 1024;
 
 type Ref = [number, number, number, number, number];
 type Page = { src: string; w: number; h: number; internal?: true };
-type Print = { src: string };
+type OnSheet = { src: string; rect: [number, number, number, number]; w: number; h: number };
+type Print = { src: string; w: number; h: number; sheet?: OnSheet };
+type Pic = { src: string; w: number; h: number; sprite?: [number, number, number, number]; sheet?: [number, number] };
 type Frame = {
   room: string;
   style: string;
@@ -35,7 +45,8 @@ type Frame = {
   slots: {
     atlas?: Record<string, { shadow: Ref }>;
     atlas_opts?: Record<string, { shadow: Ref }[]>;
-    options: { studio?: { src: string } | null; print?: Print }[];
+    options: { studio?: Pic | null; print?: Print }[];
+    print?: { shade: { src: string; sheet?: OnSheet } };
   }[];
   lights?: { atlas: Record<string, Ref>; atlas_int?: Record<string, Ref> }[];
 };
@@ -57,6 +68,7 @@ async function drawn(list: Piece[]): Promise<{ data: Buffer; w: number; h: numbe
   const places = pack(
     ord.map((x) => ({ w: x.p.w, h: x.p.h })),
     MAX,
+    MAX_H,
   );
   if (places.some((p) => p.page > 0)) return null;
   const at: { x: number; y: number }[] = [];
@@ -185,5 +197,124 @@ for (const n of names) {
     }
   if (changed) writeFileSync(f, JSON.stringify(d));
 }
+
+// ---------- MOCK66: the print wheels' sheets and the studio pictures' ----------
+const loose = names
+  .map((n) => ({ f: join(GENERATED, n), d: read<Frame>(join(GENERATED, n)) }))
+  .filter((x) => !x.d.pool && !/^fixture/.test(x.d.room))
+  .map((x) => ({ ...x, both: [x.d, ...(idx.frames[x.d.room]?.style === x.d.style ? [idx.frames[x.d.room]!] : [])] }));
+type Put = { file: string; at?: [number, number, number, number]; w: number; h: number };
+/** pictures on one sheet, `cols` of the biggest a row, 8 px apart on the studio's cream; their places and its size */
+async function sheet(out: string, list: Put[], width: number, quality: number): Promise<{ at: [number, number, number, number][]; size: [number, number] }> {
+  const at: [number, number, number, number][] = [];
+  let x = 0;
+  let y = 0;
+  let row = 0;
+  for (const p of list) {
+    if (x && x + p.w > width) {
+      x = 0;
+      y += row + 8;
+      row = 0;
+    }
+    at.push([x, y, p.w, p.h]);
+    x += p.w + 8;
+    row = Math.max(row, p.h);
+  }
+  const size: [number, number] = [Math.max(...at.map((a) => a[0] + a[2])), y + row];
+  const comps = await Promise.all(
+    list.map(async (p, i) => {
+      const img = p.at ? sharp(p.file).extract({ left: p.at[0], top: p.at[1], width: p.at[2], height: p.at[3] }) : sharp(p.file);
+      return { input: await img.removeAlpha().png().toBuffer(), left: at[i]![0], top: at[i]![1] };
+    }),
+  );
+  await sharp({ create: { width: size[0], height: size[1], channels: 3, background: { r: 239, g: 233, b: 224 } } })
+    .composite(comps)
+    .webp({ quality, effort: 5 })
+    .toFile(join(MEDIA_OUT, `${out}.webp`));
+  return { at, size };
+}
+const PRINTS = 'tour/prints';
+const STUDIO = 'tour/studio';
+for (const d of [PRINTS, STUDIO]) {
+  rmSync(join(MEDIA_OUT, d), { recursive: true, force: true });
+  mkdirSync(join(MEDIA_OUT, d), { recursive: true });
+}
+let printSheets = 0;
+for (const { d, both, f } of loose) {
+  for (const [si, s] of d.slots.entries()) {
+    const opts = s.options.filter((o) => o.print);
+    if (!s.print || !opts.length) continue;
+    // the pictures as the room builder drew them (.generated/print: before their own files' encoding), else the files
+    const drawn = (src: string): string => {
+      const m = /^tour\/([a-z0-9-]+)\/([a-z0-9-]+)\/(print-(?:\d+|shade))$/.exec(src);
+      const png = m ? join(GENERATED, 'print', `${m[1]}--${m[2]}`, `${m[3]!.replace('print-shade', 'shade')}.png`) : '';
+      return existsSync(png) ? png : join(MEDIA_OUT, `${src}.webp`);
+    };
+    const shadeFile = drawn(s.print.shade.src);
+    const shade = await sharp(shadeFile).metadata();
+    const list: Put[] = [
+      ...opts.map((o) => ({ file: drawn(o.print!.src), w: o.print!.w, h: o.print!.h })),
+      { file: shadeFile, w: shade.width!, h: shade.height! },
+    ];
+    for (const p of list) {
+      const m = await sharp(p.file).metadata();
+      if (m.width !== p.w || m.height !== p.h) throw new Error(`${d.room}: ${p.file} is ${m.width}×${m.height}, the data says ${p.w}×${p.h}`);
+    }
+    const src = `${PRINTS}/${d.room}`;
+    const r = await sheet(src, list, 1232 * 2 + 8, 86);
+    const on = (i: number): OnSheet => ({ src, rect: r.at[i]!, w: r.size[0], h: r.size[1] });
+    for (const y of both) {
+      const t = y.slots[si]!;
+      t.print!.shade.sheet = on(opts.length);
+      t.options
+        .filter((o) => o.print)
+        .forEach((o, i) => {
+          if (o.studio?.src === o.print!.src) o.studio = { ...o.studio, src, sprite: r.at[i]!, sheet: r.size };
+          o.print!.sheet = on(i);
+        });
+    }
+    printSheets++;
+  }
+  writeFileSync(f, JSON.stringify(d));
+}
+// the studio pictures: a frame's whole on one sheet (a room reads one), the biggest frames first
+const CELL = 512;
+const SHEET_OF = 30;
+type Mine = { x: (typeof loose)[number]; keys: string[]; pics: Map<string, Put> };
+const mine: Mine[] = loose.map((x) => {
+  const pics = new Map<string, Put>();
+  for (const o of x.d.slots.flatMap((s) => s.options))
+    if (o.studio?.sprite && !o.print && /\/studio(-\d+)?\.512$/.test(o.studio.src))
+      pics.set(`${o.studio.src}|${o.studio.sprite.join(',')}`, {
+        file: join(MEDIA_OUT, `${o.studio.src}.webp`),
+        at: o.studio.sprite,
+        w: o.studio.sprite[2],
+        h: o.studio.sprite[3],
+      });
+  return { x, keys: [...pics.keys()], pics };
+});
+const sheets: Mine[][] = [];
+for (const m of mine.filter((q) => q.keys.length).sort((a, b) => b.keys.length - a.keys.length)) {
+  const into = sheets.find((g) => g.reduce((n, q) => n + q.keys.length, 0) + m.keys.length <= SHEET_OF);
+  if (into) into.push(m);
+  else sheets.push([m]);
+}
+for (const [n, g] of sheets.entries()) {
+  const src = `${STUDIO}/sheet-${n + 1}.${CELL}`;
+  const list = g.flatMap((m) => m.keys.map((k) => m.pics.get(k)!));
+  const r = await sheet(src, list, CELL * 5 + 8 * 4, 88);
+  let i = 0;
+  for (const m of g) {
+    const at = new Map(m.keys.map((k) => [k, r.at[i++]!]));
+    for (const y of m.x.both)
+      for (const o of y.slots.flatMap((s) => s.options)) {
+        const p = o.studio?.sprite ? at.get(`${o.studio.src}|${o.studio.sprite.join(',')}`) : undefined;
+        if (p && !o.print) o.studio = { ...o.studio!, src, sprite: p, sheet: r.size };
+      }
+    writeFileSync(m.x.f, JSON.stringify(m.x.d));
+  }
+}
 if (names.length) writeFileSync(idxFile, JSON.stringify(idx));
-console.log(`lean files (MOCK65): ${gone} shadow and light pages fewer, ${shared} print pictures shared between rooms`);
+console.log(
+  `lean files (MOCK65): ${gone} shadow and light pages fewer, ${shared} print pictures shared between rooms, ${printSheets} print sheets, ${sheets.length} studio sheets for ${mine.length} frames`,
+);

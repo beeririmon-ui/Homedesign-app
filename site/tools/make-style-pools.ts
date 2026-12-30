@@ -42,16 +42,19 @@ type Frame = {
   empty?: { src: string; widths: number[] };
   atlas: Record<string, { product: Page[]; shadow: Page[] }>;
   slots: Slot[];
-  lights?: { rect: Box; atlas: Record<string, Ref>; atlas_int?: unknown }[];
+  lights?: { rect: Box; pos?: number; slot?: string | null; mask?: string[]; atlas: Record<string, Ref>; atlas_int?: unknown }[];
   zoom_plate?: unknown;
 };
 
-const VERSION = 'mock63-2';
+const VERSION = 'mock66-1';
 const W = 1920;
 const STUDIO = 512;
 /** MOCK63: the studio pictures' sheets, 5 × 5 of them: another room's strip may show one picture of a pool (a product whose
  *  own frame has no still of it), and a phone then read a whole sheet of 64 (0.8 MB: the kids' rooms passed 3 MB) */
 const STUDIO_SHEET = STUDIO * 5 + 8;
+/** MOCK66: and six high: 30 of them */
+const STUDIO_HIGH = STUDIO * 6 + 10;
+const STUDIO_OF = 30;
 /** a pool's page: the GPU's safe texture size on every card that runs the tour */
 const PAGE = 2048;
 const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
@@ -178,6 +181,8 @@ type Piece = {
   sw: number;
   sh: number;
   f: number;
+  /** MOCK66: what its room opens with (a default option's, or a light that is on at the start) */
+  first?: boolean;
 };
 /** a lamp's light is a smooth glow: on the page at half its size (the GPU's filter draws it back to its rectangle) */
 const LIGHT_SCALE = 0.5;
@@ -276,7 +281,10 @@ for (const pool of pools) {
     for (const s of d.slots) {
       const a = s.atlas?.[String(W)];
       const opts = [];
-      for (const o of s.atlas_opts?.[String(W)] ?? []) opts.push({ product: await of('product', o.product), shadow: await of('shadow', o.shadow) });
+      for (const [n, o] of (s.atlas_opts?.[String(W)] ?? []).entries()) {
+        opts.push({ product: await of('product', o.product), shadow: await of('shadow', o.shadow) });
+        if (!n) for (const i of Object.values(opts[0]!)) pieces[i]!.first = true;
+      }
       const studio: (number | null)[] = [];
       for (const o of s.options)
         studio.push(
@@ -284,9 +292,14 @@ for (const pool of pools) {
             ? await add('studio', join(MEDIA_OUT, `${o.studio.src}.webp`), o.studio.sprite[0], o.studio.sprite[1], o.studio.sprite[2], o.studio.sprite[3], 3)
             : null,
         );
-      p.slots.push({ atlas: a ? { product: await of('product', a.product), shadow: await of('shadow', a.shadow) } : null, opts, studio });
+      const own = a ? { product: await of('product', a.product), shadow: await of('shadow', a.shadow) } : null;
+      if (own) for (const i of Object.values(own)) pieces[i]!.first = true;
+      p.slots.push({ atlas: own, opts, studio });
     }
-    for (const l of d.lights ?? []) p.lights.push(await of('shadow', l.atlas[String(W)]!, true));
+    for (const l of d.lights ?? []) {
+      p.lights.push(await of('shadow', l.atlas[String(W)]!, true));
+      if (!l.pos || l.pos === 1) pieces[p.lights[p.lights.length - 1]!]!.first = true;
+    }
     plan.push(p);
   }
   // the pool's pages, each kind on its own
@@ -297,7 +310,10 @@ for (const pool of pools) {
     .digest('hex');
   const OUT = join(MEDIA_OUT, 'tour/pool', pool);
   const kinds: Kind[] = ['product', 'shadow', 'light', 'studio'];
-  type Out = Record<Kind, { pages: [number, number][]; at: Record<number, { page: number; x: number; y: number }> }>;
+  type At = { page: number; x: number; y: number };
+  /** MOCK66: `own`: a room's first stills stand together on one sheet, a copy of each, by the room (its frames share it) */
+  type Out = Record<Kind, { pages: [number, number][]; at: Record<number, At>; own?: Record<string, Record<number, At>> }>;
+  const roomOf = (d: Frame) => `${d.style}/${(d as { group?: string }).group ?? d.room}`;
   let out = stamp[pool]?.key === key ? (stamp[pool]!.out as Out) : null;
   const names = (k: Kind, n: number) => (k === 'studio' ? `studio.${n}.${STUDIO}.webp` : `${k}.${n}.${W}.webp`);
   if (out && !kinds.every((k) => out!.pages && out![k].pages.every((_, i) => existsSync(join(OUT, names(k, i + 1)))))) out = null;
@@ -312,12 +328,63 @@ for (const pool of pools) {
         .filter((x) => pageKind(x.p.kind) === k)
         .sort((a, b) => a.p.f - b.p.f || b.p.sw * b.p.sh - a.p.sw * a.p.sh || a.i - b.i);
       const sizes = mine.map((x) => ({ w: x.p.sw + 2 * padOf(x.p.kind), h: x.p.sh + 2 * padOf(x.p.kind), f: x.p.f }));
-      const at = k === 'studio' ? pack(sizes, STUDIO_SHEET) : packFrames(sizes, PAGE, k === 'shadow' ? SHADOW_FILL : SHARE_FILL);
       const pages: [number, number][] = [];
-      const byPage = new Map<number, { p: Piece; at: { page: number; x: number; y: number } }[]>();
-      mine.forEach((x, j) => byPage.set(at[j]!.page, [...(byPage.get(at[j]!.page) ?? []), { p: x.p, at: at[j]! }]));
+      const byPage = new Map<number, { p: Piece; at: At }[]>();
+      const put = (p: Piece, a: At) => byPage.set(a.page, [...(byPage.get(a.page) ?? []), { p, at: a }]);
       out[k] = { pages, at: {} };
-      mine.forEach((x, j) => (out![k].at[x.i] = at[j]!));
+      if (k === 'studio') {
+        // MOCK66: the strip under a room shows its products' first stills, and a phone read a whole sheet for each one that
+        // stood elsewhere (up to twelve sheets). A room's first stills are on one sheet now, small rooms together, a copy
+        // where two rooms share one; the wheels' other stills follow, once each
+        const rooms = new Map<string, number[]>();
+        frames.forEach((d, fi) => {
+          const set = rooms.get(roomOf(d)) ?? [];
+          for (const s of plan[fi]!.slots) if (s.studio[0] !== null && s.studio[0] !== undefined && !set.includes(s.studio[0])) set.push(s.studio[0]);
+          rooms.set(roomOf(d), set);
+        });
+        const groups: { room: string; ix: number[] }[][] = [];
+        for (const [room, ix] of [...rooms].filter((x) => x[1].length).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))) {
+          const into = groups.find((g) => g.reduce((n, x) => n + x.ix.length, 0) + ix.length <= STUDIO_OF);
+          if (into) into.push({ room, ix });
+          else groups.push([{ room, ix }]);
+        }
+        const firsts = new Set([...rooms.values()].flat());
+        const rest = mine.filter((x) => !firsts.has(x.i)).map((x) => x.i);
+        // the last sheet of firsts takes what of the rest it has room for
+        const sheets: { room: string | null; ix: number[] }[][] = [...groups];
+        for (const g of sheets) {
+          const room = STUDIO_OF - g.reduce((n, x) => n + x.ix.length, 0);
+          if (room > 0 && rest.length) g.push({ room: null, ix: rest.splice(0, room) });
+        }
+        while (rest.length) sheets.push([{ room: null, ix: rest.splice(0, STUDIO_OF) }]);
+        const own: Record<string, Record<number, At>> = {};
+        let base = 0;
+        for (const g of sheets) {
+          const flat = g.flatMap((x) => x.ix.map((i) => ({ i, room: x.room })));
+          const got = pack(
+            flat.map((x) => ({ w: pieces[x.i]!.sw, h: pieces[x.i]!.sh })),
+            STUDIO_SHEET,
+            STUDIO_HIGH,
+          );
+          flat.forEach((x, j) => {
+            const a = { ...got[j]!, page: got[j]!.page + base };
+            put(pieces[x.i]!, a);
+            out!.studio.at[x.i] ??= a;
+            if (x.room) (own[x.room] ??= {})[x.i] = a;
+          });
+          base += Math.max(...got.map((x) => x.page)) + 1;
+        }
+        out.studio.own = own;
+      } else {
+        // MOCK66: a frame that needs more than a page: what it opens with on one, its wheels' other options on the next, so a
+        // phone's first load is the first alone (web/src/tour/engine.ts loads the options behind the room at rest)
+        const fill = k === 'shadow' ? SHADOW_FILL : SHARE_FILL;
+        const area = new Map<number, number>();
+        for (const z of sizes) area.set(z.f, (area.get(z.f) ?? 0) + z.w * z.h);
+        const split = sizes.map((z, j) => ({ ...z, f: z.f * 2 + (area.get(z.f)! > fill * PAGE * PAGE && !mine[j]!.p.first ? 1 : 0) }));
+        const at = packFrames(split, PAGE, fill);
+        mine.forEach((x, j) => put(x.p, (out![k].at[x.i] = at[j]!)));
+      }
       for (const [pg, list] of [...byPage.entries()].sort((a, b) => a[0] - b[0])) {
         const pw = Math.max(...list.map((e) => e.at.x + e.p.sw + 2 * padOf(e.p.kind)));
         const ph = Math.max(...list.map((e) => e.at.y + e.p.sh + 2 * padOf(e.p.kind)));
@@ -400,12 +467,15 @@ for (const pool of pools) {
       s.options.forEach((o, oi) => {
         const st = p.studio[oi];
         if (st === null || st === undefined || !o.studio) return;
-        const a = out!.studio.at[st]!;
+        const a = out!.studio.own?.[roomOf(d)]?.[st] ?? out!.studio.at[st]!;
         const pc = pieces[st]!;
         o.studio = { ...o.studio, src: `${rel}/studio.${a.page + 1}.${STUDIO}`, sprite: [a.x, a.y, pc.w, pc.h], sheet: out!.studio.pages[a.page]! };
       });
     });
     (d.lights ?? []).forEach((l, li) => {
+      // MOCK66: an option's light has its lamp cut out of it already, but at half size the cut is soft at the lamp's rim
+      // (a thin tripod had light on its legs): the page takes the option shown out of it too, at full size
+      if (l.pos && l.pos > 1 && l.slot && !l.mask?.includes(l.slot)) l.mask = [...(l.mask ?? []), l.slot];
       l.rect = sub(l.rect, pl.lights[li]!);
       l.atlas = { [String(W)]: ref(pl.lights[li]!) };
     });

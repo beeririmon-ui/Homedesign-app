@@ -10,7 +10,19 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { GENERATED } from '../lib/paths';
-import { COLOUR_FIX_MAX_DE00, FB123_POST, R2_POST, FB123_QA, RAW_EDGE_MAX, colourOnly, fb123Ok, passed, verdictsOf, type Fb123Rec, type StudioRow } from '../make-stills';
+import {
+  COLOUR_FIX_MAX_DE00,
+  FB123_POST,
+  R2_POST,
+  FB123_QA,
+  RAW_EDGE_MAX,
+  colourOnly,
+  fb123Ok,
+  passed,
+  verdictsOf,
+  type Fb123Rec,
+  type StudioRow,
+} from '../make-stills';
 
 const read = <T>(f: string): T => JSON.parse(readFileSync(f, 'utf8')) as T;
 const rec = (o: Partial<Fb123Rec> = {}): Fb123Rec => ({
@@ -90,8 +102,7 @@ describe.skipIf(!built)('MOCK40: the FB123 and re-masked stills on the built sit
       expect(r.webp).toBe(join(FB123_POST, f.webp!));
       if (f.set === 'fb123') {
         const v = qa.get(r.job!);
-        const fixed =
-          !!f.colour_fix && f.colour_fix.de00_after <= COLOUR_FIX_MAX_DE00 && /^borderline\b/.test(String(v?.verdict)) && colourOnly(v?.reasons);
+        const fixed = !!f.colour_fix && f.colour_fix.de00_after <= COLOUR_FIX_MAX_DE00 && /^borderline\b/.test(String(v?.verdict)) && colourOnly(v?.reasons);
         expect(passed(v) || fixed, r.job).toBe(true);
         expect(r.products[0]!.card_id, r.job).toBe(v!.card_id);
         if (!passed(v)) expect(r.colour_fix?.de00_after, r.job).toBeLessThanOrEqual(COLOUR_FIX_MAX_DE00);
@@ -121,9 +132,11 @@ describe.skipIf(!built)('MOCK40: the FB123 and re-masked stills on the built sit
   });
 
   it('no QA id is on the site twice, and an id already published was not replaced', () => {
-    const jobs = rows.map((r) => r.job);
+    // MOCK66: one still may be the picture of two cards of the same SKU (docs/qa/stills30-*): once a card
+    const jobs = rows.map((r) => (r.job?.startsWith('FB148-') ? `${r.job} ${r.products[0]!.card_id}` : r.job));
     expect(new Set(jobs).size).toBe(jobs.length);
-    for (const [job, f] of Object.entries(items)) if (f.decision === 'kept') expect(rows.find((r) => r.job === job)?.webp.startsWith(FB123_POST), job).not.toBe(true);
+    for (const [job, f] of Object.entries(items))
+      if (f.decision === 'kept') expect(rows.find((r) => r.job === job)?.webp.startsWith(FB123_POST), job).not.toBe(true);
   });
 
   it('a re-masked still that is not clean is off the site; one that is comes from this folder', () => {

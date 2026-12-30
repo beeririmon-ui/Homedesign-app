@@ -15,7 +15,7 @@ test('a held product: its page says why, without a price or a cart button, and t
   for (const [slot, why] of [
     ['toy-cars', 'EN 71'],
     ['roman-blind', 'EN 13120'],
-    ['pendant', 'CE'],
+    // MOCK66 (FB77, FB160): no lamp is held in the shop now: the ones without CE wait in a child's room only
   ] as const) {
     const p = products.find((x) => x.slot === slot && x.availability.reason?.startsWith('safety-'))!;
     await page.goto(`/p/${p.id}/`);

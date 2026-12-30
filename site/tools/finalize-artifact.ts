@@ -160,8 +160,8 @@ type Room = {
     atlas?: unknown;
     atlas_opts?: unknown;
     shadows?: number[];
-    options: { position: number; card: { src: string }; studio?: { src: string } | null; print?: { src: string } }[];
-    print?: { shade: { src: string } };
+    options: { position: number; card: { src: string }; studio?: { src: string } | null; print?: { src: string; sheet?: { src: string } } }[];
+    print?: { shade: { src: string; sheet?: { src: string } } };
   }[];
 };
 // MOCK5: every frame of every room built from a render folder (tools/tour/frames.json)
@@ -193,14 +193,14 @@ for (const r of [
     // MOCK20 (PR1): a slot of the internal build only ships nothing here (web/vite.config.ts drops it from the data)
     if (s.public === false) continue;
     // MOCK24 (FB67): a print wheel's light on its frames
-    if (s.print) files.add(`${s.print.shade.src}.webp`);
+    if (s.print) files.add(`${(s.print.shade.sheet ?? s.print.shade).src}.webp`); // MOCK66: on the frame's print sheet
     for (const o of s.options) {
       // MOCK13 (FB32): the cards (a layer trimmed out of the room) are shown nowhere any more: not shipped
       // MOCK8 (FB20): the option's studio picture (the room's studio sheet); MOCK13.1 (PR1): never a print's in the share
       // build (its sheets, `studio-prints`, stay out; the page's data has no reference to them there, web/vite.config.ts)
       // MOCK24 (FB67): a print's studio sheet ships in the share build too; a print wheel's option is its artwork's file
       if (o.studio) files.add(`${o.studio.src}.webp`);
-      if (o.print) files.add(`${o.print.src}.webp`);
+      if (o.print) files.add(`${(o.print.sheet ?? o.print).src}.webp`);
       // on the atlas pages (MOCK5: the sample's options too, on the sample pages), which are listed above
       if (s.atlas || s.atlas_opts) continue;
       files.add(`${s.src}/${o.position}.product.${lo}.webp`);

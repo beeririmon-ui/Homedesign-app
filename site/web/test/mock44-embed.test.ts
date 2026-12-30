@@ -75,6 +75,14 @@ type Cfg = {
 const shown = (c: Cfg) => Object.keys(c.slots).filter((id) => !c.hide?.includes(id));
 /** the cards the shop holds back as drafts (data/products: DS API colours and visual weight unfilled) */
 const DRAFT = [
+  'ceiling-light-aliexpress-semi-circular-natural-handmade-958145',
+  // MOCK66: draft cards (colours unfilled), or no stock or shipping on record: the sourcing agent's list
+  'curtains-aliexpress-beige-linen-sheer-curtains-554205-work',
+  'wall-sconce-cj-linen-cone-black',
+  'ceiling-lights-aliexpress-retro-led-bamboo-woven-086617',
+  'wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943',
+  'console-vessel-aliexpress-ceramic-wabi-sabi-vase-906575',
+  'pendant-aliexpress-rustic-woven-pendant-light-200914',
   'curtains-aliexpress-cotton-linen-curtain-look-902882',
   'desk-lamp-aliexpress-solid-wood-table-lamp-045552',
   // MOCK57 (FB148): no price in data/economics yet
@@ -236,10 +244,11 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
       'bath--nordic': 13,
       // MOCK65: the ledge candles, the desk tray and the bedroom's lamps are back, drawn again at the right angle (FB157)
       'bath-b1--nordic': 14,
-      'boy--nordic': 9,
+      // MOCK66: a sconce in each child's room, and the console's vessel
+      'boy--nordic': 10,
       'entry-c0--nordic': 1,
-      'entry-h0--nordic': 8,
-      'girl--nordic': 9,
+      'entry-h0--nordic': 9,
+      'girl--nordic': 10,
       'master--modern-country': 15,
       'master--nordic': 12,
       'master-mb1--modern-country': 13,

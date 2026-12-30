@@ -51,7 +51,8 @@ export function safetyHolds(places: readonly FramePlace[], ceOf: (card: string) 
       if (fixed) holds.set(card, fixed);
       else if (!p.sale) sold.add(card);
       else if (p.sale === 'blocked') {
-        const h = safetyHold(p.slot, ceOf(card));
+        // MOCK66: only a child's room holds a lamp for its CE
+        const h = safetyHold(p.slot, ceOf(card), true);
         if (h) lamps.set(card, h);
       }
     }
@@ -62,7 +63,12 @@ export function safetyHolds(places: readonly FramePlace[], ceOf: (card: string) 
   return { holds, mixed: mixed.sort() };
 }
 
+/** MOCK66: the lamps without a declared CE that the owner sells in a child's room too (tools/tour/holds.json) */
+export const kidsLampsOnSale = (): string[] =>
+  (JSON.parse(readFileSync(sitePath('tools/tour/holds.json'), 'utf8')) as { kids_lamps_on_sale?: string[] }).kids_lamps_on_sale ?? [];
+
 export function readTourPlaces(dir = sitePath('tools/tour')): FramePlace[] {
+  const onSale = kidsLampsOnSale();
   const read = <T>(f: string): T => JSON.parse(readFileSync(f, 'utf8')) as T;
   return readdirSync(dir)
     .filter((n) => /^[a-z0-9-]+\.[a-z0-9-]+\.json$/.test(n))
@@ -81,6 +87,9 @@ export function readTourPlaces(dir = sitePath('tools/tour')): FramePlace[] {
           for (const s of Object.values(own[p.slot]?.sets ?? {}))
             for (const { card_id } of s.products ?? []) if (card_id && !p.cards.includes(card_id)) p.cards.push(card_id);
       }
+      // MOCK66: the switch holds in the lamps' places only (never a toy's or a blind's)
+      if (onSale.length)
+        for (const p of places) if (p.sale === 'blocked' && !slotHold(p.slot)) p.free = [...(p.free ?? []), ...p.cards.filter((k) => onSale.includes(k))];
       return places;
     });
 }

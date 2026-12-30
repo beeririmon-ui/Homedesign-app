@@ -102,10 +102,12 @@ export type TourOption = {
   sale?: SaleHold;
   /** MOCK65 (FB155): sold, though its slot is held: a pair of panel curtains without a cord in the place of a Roman blind */
   for_sale?: true;
+  /** MOCK66: the fixed pieces that leave the room while it is chosen (a bowl's fruit) */
+  hide_with?: string[];
   /** MOCK24 (FB67): an option of a print wheel: its artwork, one panel a print side by side in one file (`src`, w × h),
    *  each panel's place [x, y, w, h] px, and the SKU of each print. The room draws each panel into its quad (the slot's
    *  `print`); the wheel shows the file itself (`studio`) */
-  print?: { src: string; w: number; h: number; panels: [number, number, number, number][]; skus: string[] };
+  print?: { src: string; w: number; h: number; panels: [number, number, number, number][]; skus: string[]; sheet?: PrintSheet };
   /** MOCK27 (FB78): a set of the room's (cushions and a throw): its parts, each its own product at its own SKU's price;
    *  the option's price is their sum (tools/make-tour-room.ts setParts) */
   parts?: {
@@ -119,13 +121,15 @@ export type TourOption = {
     available: boolean;
   }[];
 };
+/** MOCK66: a print's artwork or light on its frame's one sheet (tools/make-lean-files.ts): its place [x, y, w, h] on a sheet w × h */
+export type PrintSheet = { src: string; rect: [number, number, number, number]; w: number; h: number };
 /** MOCK24 (FB67): a print wheel's geometry and light (tools/make-tour-room.ts `print_wheel`): per panel its quad (canvas
  *  uv: TL, TR, BR, BL) and the inverse homography (row-major 3×3) from canvas uv to the print's own uv, and the light on
  *  the blank print areas (a file over `box`, canvas uv [u0, u1, v0, v1]) that the artwork is multiplied by */
 export type TourPrint = {
   quads: [number, number][][];
   h: number[][];
-  shade: { src: string; box: Box };
+  shade: { src: string; box: Box; sheet?: PrintSheet };
   size: string;
 };
 export type TourSlot = {
@@ -475,6 +479,16 @@ export function roomSold(group: GroupId, style: string = TOUR_STYLE_ID): number 
 /** MOCK22 (FB59): what holds an option: its own placeholder line (`o.sale`), else its slot's (MOCK6's safety rule, FB43's
  *  placeholder); without an option, the slot's at rest (its first option's) */
 export const saleOf = (s: TourSlot, o: TourOption | undefined = s.options[0]): SaleHold | null => o?.sale ?? (o?.for_sale ? null : s.sale) ?? null;
+/**
+ * MOCK66: how much of slot `s` has left the room (0 to 1) with an option chosen beside it (`hide_with`: a bowl drawn with its
+ * own fruit takes the fixed one out). `shown` says how much of an option of a slot is in the room (1 at rest; in a swap, its
+ * pose's opacity), so the piece goes and comes back with the option.
+ */
+export const hiddenBy = (s: TourSlot, slots: readonly TourSlot[], shown: (slot: TourSlot, pos: number) => number): number =>
+  Math.min(
+    1,
+    slots.flatMap((t) => t.options.flatMap((o) => (o.hide_with?.includes(s.id) ? [Math.max(0, shown(t, o.position))] : []))).reduce((a, b) => a + b, 0),
+  );
 /** MOCK6: what the visitor reads in a product's price place: the safety rule's line first, else the price's */
 export const saleLine = (s: TourSlot, o?: TourOption): string | null => saleOf(s, o)?.label_he ?? null;
 /**
@@ -550,9 +564,11 @@ export const cardFileUrl = (c: TourCard): string => mediaUrl(c.src);
 export const printDraws = (r: TourData, s: TourSlot, pos: number): Draw[] => {
   const o = s.print ? s.options.find((x) => x.position === pos)?.print : undefined;
   if (!s.print || !o) return [];
+  // MOCK66: cut out of the frame's print sheet (a texture of its own, as before)
+  const file = (x: { src: string; sheet?: PrintSheet }) => (x.sheet ? { url: mediaUrl(x.sheet.src), crop: x.sheet.rect } : { url: mediaUrl(x.src) });
   return [
-    { key: `${r.room}:print:${s.id}:${pos}`, url: mediaUrl(o.src), rect: s.rect, shadow: false, mips: true },
-    { key: `${r.room}:print:${s.id}:shade`, url: mediaUrl(s.print.shade.src), rect: s.print.shade.box, shadow: false, mips: false },
+    { key: `${r.room}:print:${s.id}:${pos}`, ...file(o), rect: s.rect, shadow: false, mips: true },
+    { key: `${r.room}:print:${s.id}:shade`, ...file(s.print.shade), rect: s.print.shade.box, shadow: false, mips: false },
   ];
 };
 export const atlasUrl = (r: TourData, kind: 'product' | 'shadow', page: number, width: number): string =>

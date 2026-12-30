@@ -49,7 +49,12 @@ describe('MOCK41: the r2 gate (make-stills r2Ok, sameProduct)', () => {
     const card = (id: string, urls = ['u1', 'u2'], img = 'u1') => ({
       id,
       images: { urls },
-      options: { skus: [{ option: { color: 'gold' }, in_room: true, image: img }, { option: { color: 'black' }, image: 'u2' }] },
+      options: {
+        skus: [
+          { option: { color: 'gold' }, in_room: true, image: img },
+          { option: { color: 'black' }, image: 'u2' },
+        ],
+      },
     });
     expect(sameProduct(card('a'), card('b'))).toBe(true);
     expect(sameProduct(card('a'), card('a'))).toBe(false);
@@ -60,7 +65,15 @@ describe('MOCK41: the r2 gate (make-stills r2Ok, sameProduct)', () => {
 });
 
 type Item = R2Rec & {
-  check2: { raw_edge: { dL_max: number } | null; backdrop_lab: number[]; halo_by_side: Record<string, { dL_p99: number }>; product_rmax: number; shadow_rmax_p999: number; fill: number; centre: number[] };
+  check2: {
+    raw_edge: { dL_max: number } | null;
+    backdrop_lab: number[];
+    halo_by_side: Record<string, { dL_p99: number }>;
+    product_rmax: number;
+    shadow_rmax_p999: number;
+    fill: number;
+    centre: number[];
+  };
 };
 const built = existsSync(join(GENERATED, 'stills.rows.json')) && existsSync(join(R2_POST, 'index.json'));
 
@@ -86,7 +99,8 @@ describe.skipIf(!built)('MOCK41: the FB123 retake and post-retake stills on the 
       const c = base.check2;
       const lamp = /pendant|sconce|lamp|light/.test(r.job!);
       for (const i of [0, 1, 2]) expect(Math.abs(c.backdrop_lab[i]! - [92, 1, 7][i]!), r.job).toBeLessThanOrEqual(1);
-      for (const side of ['up', 'left']) if (c.halo_by_side[side]) expect(c.halo_by_side[side]!.dL_p99, `${r.job} ${side}`).toBeLessThanOrEqual(lamp ? 1.5 : 1.0);
+      for (const side of ['up', 'left'])
+        if (c.halo_by_side[side]) expect(c.halo_by_side[side]!.dL_p99, `${r.job} ${side}`).toBeLessThanOrEqual(lamp ? 1.5 : 1.0);
       expect(c.product_rmax, r.job).toBeLessThanOrEqual(0.46);
       expect(c.shadow_rmax_p999, r.job).toBeLessThanOrEqual(0.48);
       expect(c.fill >= 0.68 && c.fill <= 0.76, r.job).toBe(true);
@@ -95,8 +109,18 @@ describe.skipIf(!built)('MOCK41: the FB123 retake and post-retake stills on the 
   });
 
   it('a QA borderline or fail of these files is not on the site from this folder, and an "out" record is off it', () => {
-    for (const [job, v] of qa) if (!strictPass(v)) expect(rows.find((r) => r.job === job && r.webp.startsWith(`${R2_POST}/`) && items[job]?.set !== 'alias'), job).toBeUndefined();
-    for (const [job, f] of Object.entries(items)) if (f.use === 'none') expect(rows.find((r) => r.job === job), job).toBeUndefined();
+    for (const [job, v] of qa)
+      if (!strictPass(v))
+        expect(
+          rows.find((r) => r.job === job && r.webp.startsWith(`${R2_POST}/`) && items[job]?.set !== 'alias'),
+          job,
+        ).toBeUndefined();
+    for (const [job, f] of Object.entries(items))
+      if (f.use === 'none')
+        expect(
+          rows.find((r) => r.job === job),
+          job,
+        ).toBeUndefined();
   });
 
   it('the superseded FB101 take of the boy wall sconce never shows, and no QA id is on the site twice', () => {
@@ -104,7 +128,8 @@ describe.skipIf(!built)('MOCK41: the FB123 retake and post-retake stills on the 
     const shown = rows.filter((r) => r.job === job);
     if (items[job]?.use === 'fade') expect(shown.map((r) => r.webp)).toEqual([join(R2_POST, items[job]!.webp!)]);
     for (const r of rows) for (const f of FOLDERS) expect(r.webp.includes(`${f}/${job}`), r.webp).toBe(false);
-    const jobs = rows.map((r) => r.job);
+    // MOCK66: one still may be the picture of two cards of the same SKU (docs/qa/stills30-*): once a card
+    const jobs = rows.map((r) => (r.job?.startsWith('FB148-') ? `${r.job} ${r.products[0]!.card_id}` : r.job));
     expect(new Set(jobs).size).toBe(jobs.length);
   });
 });

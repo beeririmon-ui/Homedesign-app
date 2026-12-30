@@ -103,7 +103,12 @@ describe('MOCK14: the choice persists across the frames of a room', () => {
     // the bedding a half wheel in both frames, the same option ids
     const khaki = 'bedding-cj-washed-cotton-khaki-set-220x240';
     const [A, B] = [slotsOf(mb0), slotsOf(mb1)];
-    expect(variants(A, 'bedding')).toEqual(['bedding-cj-washed-linen-natural-set-natural-linen-1-8m', khaki]);
+    // MOCK66: and the dark grey cotton cover, in both frames
+    expect(variants(A, 'bedding')).toEqual([
+      'bedding-cj-washed-linen-natural-set-natural-linen-1-8m',
+      khaki,
+      expect.stringMatching(/^bedding-cj-cotton-duvet-cover-.*dark-gray/),
+    ]);
     expect(variants(B, 'bedding')).toEqual(variants(A, 'bedding'));
     const mem: Choices = new Map();
     expect(walk(mem, A, { bedding: 2 }, B).bedding, 'the khaki in MB1').toBe(2);

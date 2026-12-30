@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { join, normalize, relative } from 'node:path';
 import { REPO, repoPath } from './paths';
+import { replaced66 } from './mock66';
 
 const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
 type Row = { layer: string; shadow?: string; verdict: string; on_site_allowed?: boolean; replaces?: string };
@@ -144,6 +145,9 @@ export const fixOf = (file: string): { layer: string; shadow: string } | null =>
     ),
   );
   f = neighbours.get(normalize(f?.layer ?? at)) ?? f;
+  // MOCK66: and the layers QA's rounds 18 to 20 clean, the last word (tools/lib/mock66.ts)
+  const n = replaced66(f?.layer ?? at);
+  if (n?.shadow) f = { layer: n.layer, shadow: n.shadow };
   return f ? { layer: join(REPO, f.layer), shadow: join(REPO, f.shadow) } : null;
 };
 /** MOCK63: QA has looked at something of this frame (`base`: its render folder). A folder rendered after the last round is not

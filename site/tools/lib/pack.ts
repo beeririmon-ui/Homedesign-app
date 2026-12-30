@@ -1,7 +1,7 @@
 /** MOCK44's packer (tools/make-style-pools.ts), shared since MOCK65 with tools/make-lean-files.ts */
 /** MaxRects (best short side fit), the pieces in the order given (a frame's pieces together, so a room reads few
- *  pages), 2 px apart, pages of `max` × `max` */
-export function pack(sizes: { w: number; h: number }[], max: number): { page: number; x: number; y: number }[] {
+ *  pages), 2 px apart, pages of `max` × `max` (MOCK66: or `maxH` high) */
+export function pack(sizes: { w: number; h: number }[], max: number, maxH: number = max): { page: number; x: number; y: number }[] {
   type R = { x: number; y: number; w: number; h: number };
   const pages: R[][] = [];
   const at: { page: number; x: number; y: number }[] = [];
@@ -9,7 +9,7 @@ export function pack(sizes: { w: number; h: number }[], max: number): { page: nu
   for (const [i, s0] of sizes.entries()) {
     const w = s0.w + 2;
     const h = s0.h + 2;
-    if (s0.w > max || s0.h > max) throw new Error(`a piece of ${s0.w}×${s0.h} does not fit a pool page of ${max}`);
+    if (s0.w > max || s0.h > maxH) throw new Error(`a piece of ${s0.w}×${s0.h} does not fit a pool page of ${max}×${maxH}`);
     let best: { p: number; f: R; score: number } | null = null;
     for (const [p, free] of pages.entries())
       for (const f of free)
@@ -18,7 +18,7 @@ export function pack(sizes: { w: number; h: number }[], max: number): { page: nu
           if (!best || score < best.score) best = { p, f, score };
         }
     if (!best) {
-      pages.push([{ x: 0, y: 0, w: max + 2, h: max + 2 }]);
+      pages.push([{ x: 0, y: 0, w: max + 2, h: maxH + 2 }]);
       best = { p: pages.length - 1, f: pages[pages.length - 1]![0]!, score: 0 };
     }
     const u: R = { x: best.f.x, y: best.f.y, w, h };
