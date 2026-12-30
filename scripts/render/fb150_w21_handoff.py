@@ -32,11 +32,11 @@ for a in sys.argv[3:]:
 miss = [f for f in files if not os.path.exists(os.path.join(REPO, f))]
 assert not miss, miss
 V = F.verdicts()
-V[key] = dict(note=note, date='2026-12-29', by='render-agent, wheels21', status='waits on QA', rows=rows)
+V[key] = dict(note=note, date=os.environ.get('ROUND_DATE', '2026-12-29'), by=os.environ.get('ROUND_BY', 'render-agent, wheels21'), status='waits on QA', rows=rows)
 t = F.VERDICTS + '.tmp'
 json.dump(V, open(t, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 os.replace(t, F.VERDICTS)
 ex = subprocess.run(['git', '-C', REPO, 'ls-files', '-o', '--exclude-standard', 'scripts/render', 'assets/prompts/fb148-wheels-2026-12-25', 'assets/renders/fb148-2026-12-25/raw', 'assets/renders/fb148-2026-12-25/stills'], capture_output=True, text=True).stdout.split()
-g = [f for f in ex if 'w21' in f or '/raw/' in f or '/stills/' in f or 'assets/prompts' in f]
+g = [f for f in ex if 'w21' in f or 'w22' in f or '/raw/' in f or '/stills/' in f or 'assets/prompts' in f]
 r = subprocess.run(['git', '-C', REPO, 'add', '--', *sorted(set(files + g)), 'status/render-fb148-verdicts.json', 'status/render-ledger.json', 'scripts/render/fb150_sku.json', 'scripts/render/fb148_run.py'], capture_output=True, text=True)
 print(key, len(rows), 'git', r.returncode, r.stderr[:400])

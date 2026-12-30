@@ -19808,5 +19808,358 @@
     "z": 65
    }
   ]
+ },
+ "RL-still-f150-tulip-swan": {
+  "ok": true,
+  "note": "take 2; the outline of the bell set to the SKU in code (fb153_w22_tulip.py); beside the SKU photo: brass plate, knob, U bend, arch, cone and pleats match",
+  "t": "2026-12-30T00:46:00+00:00"
+ },
+ "RL-still-f150-straw-plates4": {
+  "ok": true,
+  "note": "accepted for its MATERIAL only (grass coils); the patterns of the SKU come from the drawing in image 1 (fb150_w21_picks.py)",
+  "t": "2026-12-30T01:00:19+00:00"
+ },
+ "RL-still-f150-slat-mat-long": {
+  "ok": false,
+  "note": "the slats run across the short side, in the SKU lengthwise; only its wood is used, the board is drawn in code",
+  "t": "2026-12-30T00:46:01+00:00"
+ },
+ "FOR-QA-FB153-1": {
+  "note": "Third options for thin wheels (status/fb153-picks-2026-12-30.json). All stills and sizes were compared with the SKU photos before the room edits. Method: room edits from our own stills, cut by hand outline, lamps with their own light layer; code: chambersticks (body and handle as in fb150_fix15), clay vase on the MB1 sill (our MB0 layer at the scale of that window, mouth closed because it stands over the horizon), wood board (3D board through the camera, wood pixels from our still). Boho wall plates: the four patterns were first drawn in code from the SKU and then a room edit made them real grass. Weak points: nordic throws were asked for as 150x200 and came out as wide as the 200x230 blanket, so the row carries that SKU (CJYD278625024XC): its price and shipping are not in the card yet; Mediterranean B1 curtain brings a slim rod that the default does not have, and the end of the shower arm shows as a small dark dot at its right edge; tulip lamp: the outline of the shade was set to the SKU in code before the edit, right lamp is the mirror of the left (the arm turns either way in the SKU photos); amphora shows a flat ellipse of its mouth (it stands under the horizon) and was made whiter in code; the boy cushion was scaled to 86 % for its card size; wood boards are more orange than the grey rooms and B2 is cut by the lower edge of the frame like the default mat; boho plates: sizes 36, 31, 31, 20 cm, the listing gives three diameters for four plates. The modern-country W0 desk vases and wall lamp have no default: z 55 and 12.",
+  "date": "2026-12-30",
+  "by": "render-agent, picks",
+  "status": "waits on QA",
+  "rows": [
+   {
+    "room": "nordic-boy",
+    "frame": "K-boy",
+    "step": "o4-cushions",
+    "slot": "cushions",
+    "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+    "sku": "12000048653852381",
+    "option": {
+     "color": "dark-grey-1pcs",
+     "size": "30x50"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/nordic-boy/layers/K-boy/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+    "shadow": "assets/renders/fb148-2026-12-25/nordic-boy/shadows/K-boy/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-boy-K-boy-o4-cushions.json"
+   },
+   {
+    "room": "nordic-girl",
+    "frame": "K-girl",
+    "step": "o4-cushions",
+    "slot": "cushions",
+    "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+    "sku": "12000048653852341",
+    "option": {
+     "color": "linen-1pcs",
+     "size": "30x50"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/nordic-girl/layers/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+    "shadow": "assets/renders/fb148-2026-12-25/nordic-girl/shadows/K-girl/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-girl-K-girl-o4-cushions.json"
+   },
+   {
+    "room": "nordic-master",
+    "frame": "MB0",
+    "step": "o4-throw",
+    "slot": "throw",
+    "product": "bedspread-cj-six-layer-gauze-quilt",
+    "sku": "CJYD278625024XC",
+    "option": {
+     "size": "200x230",
+     "other": "matcha green"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB0/throw/bedspread-cj-six-layer-gauze-quilt.png",
+    "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB0/throw/bedspread-cj-six-layer-gauze-quilt.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB0-o4-throw.json"
+   },
+   {
+    "room": "nordic-master",
+    "frame": "MB1",
+    "step": "o4-throw",
+    "slot": "throw",
+    "product": "bedspread-cj-six-layer-gauze-quilt",
+    "sku": "CJYD278625024XC",
+    "option": {
+     "size": "200x230",
+     "other": "matcha green"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png",
+    "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/throw/bedspread-cj-six-layer-gauze-quilt.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-nordic-master-MB1-o4-throw.json"
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB0",
+    "step": "o4-candle-holders",
+    "slot": "candle-holders",
+    "product": "candle-holders-cj-ceramic-chamberstick-beige-pair",
+    "sku": "CJJT141541304DW",
+    "option": {
+     "color": "round-dish-beige"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_picks.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB0",
+    "step": "o4-bedside-sconces",
+    "slot": "bedside-sconces",
+    "product": "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on",
+    "sku": "12000056132662162",
+    "option": {
+     "color": "gold"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/bedside-sconces/accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/bedside-sconces/accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-master-MB0-o4-bedside-sconces.json",
+    "light": "assets/renders/fb148-2026-12-25/modern-country-master/light/MB0/bedside-sconces/accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on.png"
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB1",
+    "step": "o4-candle-holders",
+    "slot": "candle-holders",
+    "product": "candle-holders-cj-ceramic-chamberstick-beige-pair",
+    "sku": "CJJT141541304DW",
+    "option": {
+     "color": "round-dish-beige"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_picks.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false
+   },
+   {
+    "room": "modern-country-master",
+    "frame": "MB1",
+    "step": "o3-sill-vase",
+    "slot": "sill-vase",
+    "product": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+    "sku": "12000058464365845",
+    "option": {
+     "size": "l"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB1/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_picks.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false
+   },
+   {
+    "room": "modern-country-work",
+    "frame": "W0",
+    "step": "o4-desk-vase",
+    "slot": "desk-vase",
+    "product": "vase-cj-whitewashed-terracotta-amphora-28",
+    "sku": "CJYL296485811KP",
+    "option": {
+     "style": "12k121-style"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-work/layers/W0/desk-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-work/shadows/W0/desk-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-work-W0-o4-desk-vase.json",
+    "no_default": true,
+    "z": 55
+   },
+   {
+    "room": "modern-country-work",
+    "frame": "W0",
+    "step": "o5-desk-vase",
+    "slot": "desk-vase",
+    "product": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+    "sku": "12000058464365845",
+    "option": {
+     "size": "l"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-work/layers/W0/desk-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-work/shadows/W0/desk-vase/vase-aliexpress-vintage-distressed-clay-vase-589009.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-work-W0-o5-desk-vase.json",
+    "no_default": true,
+    "z": 55
+   },
+   {
+    "room": "modern-country-work",
+    "frame": "W0",
+    "step": "o4-wall-sconce",
+    "slot": "wall-sconce",
+    "product": "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on",
+    "sku": "12000056132662162",
+    "option": {
+     "color": "gold"
+    },
+    "layer": "assets/renders/fb148-2026-12-25/modern-country-work/layers/W0/wall-sconce/accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on.png",
+    "shadow": "assets/renders/fb148-2026-12-25/modern-country-work/shadows/W0/wall-sconce/accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-work-W0-o4-wall-sconce.json",
+    "light": "assets/renders/fb148-2026-12-25/modern-country-work/light/W0/wall-sconce/accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on.png",
+    "no_default": true,
+    "z": 12
+   },
+   {
+    "room": "mediterranean-bath",
+    "frame": "B1",
+    "step": "o2-shower-curtain",
+    "slot": "shower-curtain",
+    "product": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+    "sku": "12000029601125500",
+    "layer": "assets/renders/fb148-2026-12-25/mediterranean-bath/layers/B1/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png",
+    "shadow": "assets/renders/fb148-2026-12-25/mediterranean-bath/shadows/B1/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-mediterranean-bath-B1-o2-shower-curtain.json"
+   },
+   {
+    "room": "boho-master",
+    "frame": "MB0",
+    "step": "o4-framed-art",
+    "slot": "framed-art",
+    "product": "framed-art-cj-straw-woven-wall-plates-set4",
+    "sku": "CJJT156539201AZ",
+    "layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB0/framed-art/framed-art-cj-straw-woven-wall-plates-set4.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-master/shadows/MB0/framed-art/framed-art-cj-straw-woven-wall-plates-set4.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB0-o4-framed-art.json"
+   },
+   {
+    "room": "boho-master",
+    "frame": "MB1",
+    "step": "o4-framed-art",
+    "slot": "framed-art",
+    "product": "framed-art-cj-straw-woven-wall-plates-set4",
+    "sku": "CJJT156539201AZ",
+    "layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB1/framed-art/framed-art-cj-straw-woven-wall-plates-set4.png",
+    "shadow": "assets/renders/fb148-2026-12-25/boho-master/shadows/MB1/framed-art/framed-art-cj-straw-woven-wall-plates-set4.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-master-MB1-o4-framed-art.json"
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B1",
+    "step": "o3-bath-mat",
+    "slot": "bath-mat",
+    "product": "bath-mat-cj-solid-wood-slatted-61x45",
+    "sku": "CJYD220237101AZ",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B1/bath-mat/bath-mat-cj-solid-wood-slatted-61x45.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B1/bath-mat/bath-mat-cj-solid-wood-slatted-61x45.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_picks.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false,
+    "sku_note": "one variant only; the card names the parent CJYD2202371"
+   },
+   {
+    "room": "japandi-bath",
+    "frame": "B2",
+    "step": "o3-bath-mat",
+    "slot": "bath-mat",
+    "product": "bath-mat-cj-solid-wood-slatted-61x45",
+    "sku": "CJYD220237101AZ",
+    "layer": "assets/renders/fb148-2026-12-25/japandi-bath/layers/B2/bath-mat/bath-mat-cj-solid-wood-slatted-61x45.png",
+    "shadow": "assets/renders/fb148-2026-12-25/japandi-bath/shadows/B2/bath-mat/bath-mat-cj-solid-wood-slatted-61x45.png",
+    "edge_ok": true,
+    "rnd2": 0,
+    "made": {
+     "by": "scripts/render/fb150_w21_picks.py",
+     "round": "FB153 picks, 2026-12-30"
+    },
+    "default": false,
+    "sku_note": "one variant only; the card names the parent CJYD2202371"
+   }
+  ]
  }
 }

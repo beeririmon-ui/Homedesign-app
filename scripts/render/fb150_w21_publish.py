@@ -12,7 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fb148_run as F  # noqa: E402
 from fb150_w21_lib import ED, SC, img, man, mpath, rnd2, slot_of, zmap  # noqa: E402
 
-OV = {('modern-country-master', 'o3-pillowcases'): dict(option={'color': 'pea green'}, sku='12000048653852326', why='the card sells no sage: the nearest sold colour, drawn after its own photo'),
+OV = {('japandi-bath', 'o3-bath-mat'): dict(sku='CJYD220237101AZ', why='one variant only; the card names the parent CJYD2202371'),
+      ('modern-country-master', 'o3-pillowcases'): dict(option={'color': 'pea green'}, sku='12000048653852326', why='the card sells no sage: the nearest sold colour, drawn after its own photo'),
       ('modern-country-boy', 'o3-cushions'): dict(option={'color': 'grass green, with core', 'size': '45x45'}, sku='CJZT225803413MN', why='the job said sage, which is not sold; grass green 45x45 is the drawn one'),
       ('nordic-hall', 'o3-bench-throw'): dict(option={'color': 'white', 'size': '150x200'}, sku='CJYD205807526ZA', why='the room SKU of the card is pecan; the drawn colour is white'),
       ('nordic-work', 'o3-chair-throw'): dict(option={'color': 'white', 'size': '150x200'}, sku='CJYD205807526ZA', why='the room SKU of the card is pecan; the drawn colour is white')}
@@ -50,7 +51,7 @@ for s in steps:
         row[a] = rel
     r2 = rnd2(n, s)
     row.update(edge_gates=ED.gates(sl, L, S), alpha_px=int((L[..., 3] > 0).sum()), alpha_255_px=int((L[..., 3] == 255).sum()), shadow_px=int((S < 255).sum()), bbox_px=cut['bbox_px'],
-               made=dict(by='scripts/render/' + cut['by'], round='FB150 wheels, 2026-12-29', **({'still': cut['place']['mat']} if cut.get('place') else {}), **({'recolour_of': cut['recolour']['src']} if cut.get('recolour') else {})),
+               made=dict(by='scripts/render/' + cut['by'], round=os.environ.get('ROUND', 'FB150 wheels, 2026-12-29'), **({'still': cut['place']['mat']} if cut.get('place') else {}), **({'recolour_of': cut['recolour']['src']} if cut.get('recolour') else {})),
                rnd2=dict(changed_outside=r2), default=False)
     if cut['by'] in ('fb150_w21_hand.py', 'fb150_w21_curt.py', 'fb150_w21_diff.py', 'fb150_w21_bed.py'):
         t = max(F.takes(j['id'], json.load(open(F.MAIN))['jobs']))

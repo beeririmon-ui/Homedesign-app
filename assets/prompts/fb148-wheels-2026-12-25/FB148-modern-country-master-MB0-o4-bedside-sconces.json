@@ -1,0 +1,60 @@
+{
+ "id": "FB148-modern-country-master-MB0-o4-bedside-sconces",
+ "run_list_id": "RL-modern-country-master-MB0-o4-bedside-sconces",
+ "take": 1,
+ "style": "modern-country",
+ "room": "master",
+ "frame": "MB0",
+ "kind": "option",
+ "slot": "bedside-sconces",
+ "product": "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on",
+ "option": {
+  "color": "gold"
+ },
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, add ONLY EXACTLY TWO equal small wall lamps, the product in image 2: a round brass wall plate, one thin brass swan-neck tube, and a slim pleated matt white ceramic bell shade that opens downward, the product in image 2. One at each side of the bed on the cream wall, high above the nightstands, both with the brass plate on the LEFT and the shade on the right of it. Left lamp: the plate at x = 13.5 %, the shade at x = 17 % of image 1. Right lamp: the plate at x = 83 %, the shade at x = 86.5 %. For both: the top of the arch at y = 21 % and the rim of the shade at y = 38 % of image 1; so each lamp is only 17.5 % of the height of image 1 tall and stays clear above the green panelling. The lamp is 29 cm tall from the top of the arch to the rim of the shade: narrow and slim. The lamp is on and lays one soft warm light on the wall near it. No cord, no switch. Everything else in the picture stays exactly as it is. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/modern-country-master-MB0/o4-bedside-sconces/crop.png",
+   "sha256": "a310ee2fece45d367794f502e5172a7a3857ce41eb66c34dad76ffb58793b7b8"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-tulip-swan.png",
+   "sha256": "c92b6a0bd04a30aef544405b685d29f7328c6180c815b03e7fc62698103be2c8"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o4-bedside-sconces",
+ "crop_px": [
+  400,
+  150,
+  2320,
+  1230
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 520,
+  "median_residual_px": 0.631,
+  "unchanged_share": 0.5805,
+  "affine": [
+   [
+    0.99999,
+    4e-05,
+    0.00586
+   ],
+   [
+    6e-05,
+    0.99224,
+    4.15644
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/modern-country-master-MB0/o4-bedside-sconces/raw.jpg"
+}
