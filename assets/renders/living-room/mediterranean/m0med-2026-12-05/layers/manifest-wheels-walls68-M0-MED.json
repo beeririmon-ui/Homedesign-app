@@ -1,0 +1,143 @@
+{
+ "id": "mediterranean-living-room-walls68",
+ "frame": "M0-MED",
+ "frames": [
+  "M0-MED"
+ ],
+ "room_file": "living-room.mediterranean",
+ "room": "living-room",
+ "style": "mediterranean",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/living-room/mediterranean/m0med-2026-12-05",
+ "of": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/manifest-fix4-fb94c.json",
+ "note": "Walls of FB92/FB93/FB106 (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its lights, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "wall-plates": {
+   "slot": "wall-plates",
+   "z": 12,
+   "shadow_z": 11,
+   "default": null,
+   "order": [
+    "wall-plates-cj-med-set-a-green-and-painted-19"
+   ],
+   "sets": {
+    "wall-plates-cj-med-set-a-green-and-painted-19": {
+     "products": [
+      {
+       "card_id": "wall-plates-cj-med-set-a-green-and-painted-19",
+       "card": "data/products/wall-plates/wall-plates-cj-med-set-a-green-and-painted-19.json",
+       "sku": "CJCF143663904DW",
+       "option": {
+        "other": "room"
+       },
+       "role": "wall-plates"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/stills-2026-12-30b/stills/still-w68-wall-plates-cj-med-set-a-green-and-painted-19.webp",
+     "layer": "walls68/layers/M0-MED/wall-plates/wall-plates-cj-med-set-a-green-and-painted-19.png",
+     "shadow": "walls68/shadows/M0-MED/wall-plates/wall-plates-cj-med-set-a-green-and-painted-19.png",
+     "alpha_px": 17415,
+     "alpha_255_px": 14909,
+     "shadow_px": 37864,
+     "bbox_px": [
+      1854,
+      687,
+      2036,
+      860
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.919,
+       "rough": 0.576,
+       "ok": true
+      }
+     },
+     "pieces": [
+      {
+       "face": "G",
+       "centre_cm": [
+        47,
+        157
+       ],
+       "size_cm": [
+        21.6,
+        21.6
+       ]
+      },
+      {
+       "face": "P",
+       "centre_cm": [
+        35.5,
+        135.6
+       ],
+       "size_cm": [
+        19,
+        19
+       ]
+      },
+      {
+       "face": "P",
+       "centre_cm": [
+        58.5,
+        135.6
+       ],
+       "size_cm": [
+        19,
+        19
+       ]
+      }
+     ],
+     "method": "faces from our own shots (a drawing in code or text only, no supplier picture), placed on the wall plane with the camera of the frame at the size of the card, lit by the wall of the plate, shadow in code",
+     "perspective": {
+      "wall": "Y = 0, projection of the frame camera; checked on the frames of the default layer to 1 cm",
+      "horizon_y": 963.9,
+      "gate": "G2.8: objects flat on the wall, faces parallel to it; no opening or base is seen"
+     },
+     "prompt_records": [
+      "assets/prompts/walls-stills-2026-12-30/WS30-sheet4.json",
+      "assets/prompts/walls-stills-2026-12-30/WS30-sheet3.json"
+     ],
+     "rnd2": {
+      "changed_outside": 0,
+      "overlap_with_other_slots_px": {}
+     },
+     "supplier_pixels": {
+      "still": {
+       "verdict": "no copy",
+       "photos": 13,
+       "inliers": 8,
+       "ncc": 0.01
+      },
+      "room_x3": {
+       "verdict": "no copy",
+       "photos": 13,
+       "inliers": 4,
+       "ncc": 0.049
+      }
+     },
+     "hide_with": [],
+     "neighbours": [
+      {
+       "slot": "framed-art",
+       "product": "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890",
+       "z": 12,
+       "layer": "assets/renders/living-room/mediterranean/m0med-2026-12-05/walls68/layers/M0-MED/framed-art/framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890--pair-with-wall-plates.png",
+       "shadow": "assets/renders/living-room/mediterranean/m0med-2026-12-05/walls68/shadows/M0-MED/framed-art/framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890--pair-with-wall-plates.png",
+       "old_layer": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/framed-art/framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890-fix1.png",
+       "note": "the first two frames of the default trio, pixel for pixel; the third frame and its shadow are out"
+      }
+     ],
+     "hold": null,
+     "made": "scripts/render/walls68/wall.py",
+     "qa": "waits on QA",
+     "note": "משולש לפי FB106(3): ירוקה 21.6 למעלה, שתי 19 למטה, רווח 4, 12 ס\"מ מימין לזוג המסגרות. עולה רק יחד עם זוג המסגרות (neighbours): המסגרת השלישית יורדת. גלגל ההדפסים צריך לצייר רק בשתי המסגרות הראשונות (print_wheel.quads 0 ו-1) כשהצלחות מוצגות"
+    }
+   }
+  }
+ }
+}
