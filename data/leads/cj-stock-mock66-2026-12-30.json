@@ -1,0 +1,469 @@
+{
+ "id": "cj-stock-mock66-2026-12-30",
+ "date": "2026-12-30",
+ "by": "sourcing-agent",
+ "source": "CJ /product/stock/queryByVid, live 2026-12-30, China Warehouse",
+ "for": "docs/qa/mock66-site-changes-2026-12-30.json, entries on hold",
+ "usage": {
+  "run_id": "mock66-stock-1230",
+  "calls": 15,
+  "points": 150
+ },
+ "counts": {
+  "entries": 25,
+  "skus": 15,
+  "skus_in_stock": 14,
+  "entries_ok": 22,
+  "entries_blocked": 3
+ },
+ "note": "price_in_card is the supplier cost of the drawn SKU in the card; the price was not re-read at CJ today",
+ "rows": [
+  {
+   "sku": "CJYD278625005EV",
+   "vid": "2603130535291630500",
+   "pid": "2603130535281638600",
+   "variant": "04 Beige Khaki-150x200cm",
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "card": "data/products/kids/bedspread/bedspread-cj-six-layer-gauze-quilt.json",
+   "stock": 9518,
+   "price_in_card": 8.46,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": null,
+   "entries": [
+    {
+     "frame": "work.boho",
+     "slot": "chair-throw",
+     "step": "o3-chair-throw"
+    }
+   ]
+  },
+  {
+   "sku": "CJYD205807526ZA",
+   "vid": "2512040550081634900",
+   "pid": "2406110909121605500",
+   "variant": "White-150X200cm",
+   "product": "sofa-cover-cj-cotton-muslin-fringe",
+   "card": "data/products/sofa-cover/sofa-cover-cj-cotton-muslin-fringe.json",
+   "stock": 6543,
+   "price_in_card": 11.64,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": "the card head price 16.25 is for CJYD205807508HS; the drawn SKU costs 11.64",
+   "entries": [
+    {
+     "frame": "work.nordic",
+     "slot": "chair-throw",
+     "step": "o3-chair-throw"
+    },
+    {
+     "frame": "entry-h0.nordic",
+     "slot": "bench-throw",
+     "step": "o3-bench-throw"
+    }
+   ]
+  },
+  {
+   "sku": "CJYD308038203CX",
+   "vid": "2608210531301614302",
+   "pid": "2608210531301613300",
+   "variant": "Optic Linen-200x230cm",
+   "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+   "card": "data/products/master/throw/throw-cj-cotton-gauze-fringe-200x230-linen.json",
+   "stock": 6650,
+   "price_in_card": 19.97,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": null,
+   "entries": [
+    {
+     "frame": "entry-h0.modern-country",
+     "slot": "bench-throw",
+     "step": "o3-bench-throw"
+    },
+    {
+     "frame": "entry-ht.japandi",
+     "slot": "bench-throw",
+     "step": "o3-bench-throw"
+    }
+   ]
+  },
+  {
+   "sku": "CJCS235508402BY",
+   "vid": "2504160702281621500",
+   "pid": "2504160702281620100",
+   "variant": "Beige-200x150CM-1pcs",
+   "product": "bedspread-cj-muslin-blanket-beige-150x200",
+   "card": "data/products/kids/bedspread/bedspread-cj-muslin-blanket-beige-150x200.json",
+   "stock": null,
+   "price_in_card": 11.61,
+   "currency": "USD",
+   "cj_code": 1602003,
+   "cj_message": "Variant has been removed from shelves, vid: 2504160702281621500",
+   "verdict": "removed from shelves at CJ: do not add, replace the SKU",
+   "note": "the same card is already on the site or in MOCK65 in the frames under also_used_in; CJ error 1602003 is for this vid, other sizes and colours of the listing were not read",
+   "entries": [
+    {
+     "frame": "entry-hdx.boho",
+     "slot": "bench-throw",
+     "step": "o3-bench-throw"
+    },
+    {
+     "frame": "entry-ht.boho",
+     "slot": "bench-throw",
+     "step": "o3-bench-throw"
+    },
+    {
+     "frame": "boy.modern-country",
+     "slot": "bedspread",
+     "step": "o3-bedspread"
+    }
+   ],
+   "also_used_in": [
+    {
+     "frame": "boy.japandi",
+     "slot": "bedspread",
+     "state": "on site"
+    },
+    {
+     "frame": "boy.mediterranean",
+     "slot": "bedspread",
+     "state": "replace"
+    },
+    {
+     "frame": "boy.nordic",
+     "slot": "bedspread",
+     "state": "on site"
+    },
+    {
+     "frame": "entry-hdx.mediterranean",
+     "slot": "bench-throw",
+     "state": "on site"
+    },
+    {
+     "frame": "entry-ht.japandi",
+     "slot": "bench-throw",
+     "state": "on site"
+    },
+    {
+     "frame": "entry-ht.mediterranean",
+     "slot": "bench-throw",
+     "state": "replace"
+    },
+    {
+     "frame": "girl.japandi",
+     "slot": "bedspread",
+     "state": "on site"
+    },
+    {
+     "frame": "girl.modern-country",
+     "slot": "bedspread",
+     "state": "on site"
+    },
+    {
+     "frame": "master-mb1.japandi",
+     "slot": "throw",
+     "state": "on site"
+    },
+    {
+     "frame": "master-mb1.modern-country",
+     "slot": "throw",
+     "state": "add"
+    },
+    {
+     "frame": "master.japandi",
+     "slot": "throw",
+     "state": "on site"
+    },
+    {
+     "frame": "master.modern-country",
+     "slot": "throw",
+     "state": "add"
+    },
+    {
+     "frame": "work.mediterranean",
+     "slot": "chair-throw",
+     "state": "on site"
+    }
+   ]
+  },
+  {
+   "sku": "CJJT120250201AZ",
+   "vid": "1411953539705606144",
+   "pid": "1411953538023690240",
+   "variant": "White-401or500ml",
+   "product": "candle-cj-ribbed-matte-ceramic-candle-cup-9",
+   "card": "data/products/bath/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9.json",
+   "stock": 32784,
+   "price_in_card": 1.36,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": null,
+   "entries": [
+    {
+     "frame": "bath-b1.modern-country",
+     "slot": "candle",
+     "step": "o3-candle"
+    }
+   ]
+  },
+  {
+   "sku": "CJYD220237101AZ",
+   "vid": "2411210210561609600",
+   "pid": "2411210210561609300",
+   "variant": "Brown-61X45X3CM",
+   "product": "bath-mat-cj-solid-wood-slatted-61x45",
+   "card": "data/products/bath/bath-mat/bath-mat-cj-solid-wood-slatted-61x45.json",
+   "stock": 14216,
+   "price_in_card": 19.7,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": "the SKU is not in the card options; head price used",
+   "entries": [
+    {
+     "frame": "bath-b1.boho",
+     "slot": "bath-mat",
+     "step": "o3-bath-mat"
+    },
+    {
+     "frame": "bath.boho",
+     "slot": "bath-mat",
+     "step": "o3-bath-mat"
+    },
+    {
+     "frame": "bath-b1.japandi",
+     "slot": "bath-mat",
+     "step": "o3-bath-mat"
+    },
+    {
+     "frame": "bath.japandi",
+     "slot": "bath-mat",
+     "step": "o3-bath-mat"
+    }
+   ]
+  },
+  {
+   "sku": "CJZT189401911KP",
+   "vid": "1723169213843517440",
+   "pid": "1723169213197594624",
+   "variant": "Reindeer Brown-45x45cm",
+   "product": "cushions-cj-corduroy-patchwork-kids",
+   "card": "data/products/kids/cushions/cushions-cj-corduroy-patchwork-kids.json",
+   "stock": 12373,
+   "price_in_card": 1.78,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": null,
+   "entries": [
+    {
+     "frame": "boy.modern-country",
+     "slot": "cushions",
+     "step": "o2-cushions"
+    }
+   ]
+  },
+  {
+   "sku": "CJZT225803413MN",
+   "vid": "2412310851241612300",
+   "pid": "2412310851231619800",
+   "variant": "Grass Green With Core-45×45cm",
+   "product": "cushions-cj-wide-wale-corduroy",
+   "card": "data/products/cushions/cushions-cj-wide-wale-corduroy.json",
+   "stock": 5615,
+   "price_in_card": 3.4,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": "the card head price 1.67 is for CJZT225803414NM; the drawn SKU costs 3.4; variant includes the pillow core: heavier and dearer than the cover only",
+   "entries": [
+    {
+     "frame": "boy.modern-country",
+     "slot": "cushions",
+     "step": "o3-cushions"
+    }
+   ]
+  },
+  {
+   "sku": "CJYD282217009IR",
+   "vid": "2604070817141625000",
+   "pid": "2604070817141621700",
+   "variant": "45X45cm-1 Bean Green",
+   "product": "cushions-cj-knitted-chenille-bean-green",
+   "card": "data/products/cushions/cushions-cj-knitted-chenille-bean-green.json",
+   "stock": 6655,
+   "price_in_card": 1.71,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": null,
+   "entries": [
+    {
+     "frame": "girl.modern-country",
+     "slot": "cushions",
+     "step": "o3-cushions"
+    }
+   ]
+  },
+  {
+   "sku": "CJZT113551665MN",
+   "vid": "1394921394483105792",
+   "pid": "1394921392557920256",
+   "variant": "Dark Grey-Pillow core and pillowcase-40x40cm",
+   "product": "cushions-cj-linen-look-charcoal",
+   "card": "data/products/cushions/cushions-cj-linen-look-charcoal.json",
+   "stock": 40000,
+   "price_in_card": 2.98,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": "the card head price 2.62 is for CJZT113551672TG; the drawn SKU costs 2.98; variant includes the pillow core: heavier and dearer than the cover only",
+   "entries": [
+    {
+     "frame": "boy.japandi",
+     "slot": "cushions",
+     "step": "o3-cushions"
+    }
+   ]
+  },
+  {
+   "sku": "CJYD223337102BY",
+   "vid": "2412050322241626600",
+   "pid": "2412050322241626300",
+   "variant": "Type A-EU",
+   "product": "wall-sconce-cj-black-swing-arm-fabric",
+   "card": "data/products/wall-sconce/wall-sconce-cj-black-swing-arm-fabric.json",
+   "stock": 14662,
+   "price_in_card": 13.76,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": "the SKU is not in the card options; head price used",
+   "entries": [
+    {
+     "frame": "boy.nordic",
+     "slot": "wall-sconce",
+     "step": "o2-wall-sconce"
+    }
+   ]
+  },
+  {
+   "sku": "CJYD278625024XC",
+   "vid": "2603130535291637400",
+   "pid": "2603130535281638600",
+   "variant": "16 Matcha Green-200x230cm",
+   "product": "bedspread-cj-six-layer-gauze-quilt",
+   "card": "data/products/kids/bedspread/bedspread-cj-six-layer-gauze-quilt.json",
+   "stock": 5910,
+   "price_in_card": 13.54,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": "the card head price 8.46 is for CJYD2786250; the drawn SKU costs 13.54",
+   "entries": [
+    {
+     "frame": "master.nordic",
+     "slot": "throw",
+     "step": "o4-throw"
+    },
+    {
+     "frame": "master-mb1.nordic",
+     "slot": "throw",
+     "step": "o4-throw"
+    }
+   ]
+  },
+  {
+   "sku": "CJJT141541304DW",
+   "vid": "1493050959646035968",
+   "pid": "1493050959562149888",
+   "variant": "Round dish beige",
+   "product": "candle-holders-cj-ceramic-chamberstick-beige-pair",
+   "card": "data/products/master/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair.json",
+   "stock": 43054,
+   "price_in_card": 4.37,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": null,
+   "entries": [
+    {
+     "frame": "master.modern-country",
+     "slot": "candle-holders",
+     "step": "o4-candle-holders"
+    },
+    {
+     "frame": "master-mb1.modern-country",
+     "slot": "candle-holders",
+     "step": "o4-candle-holders"
+    }
+   ]
+  },
+  {
+   "sku": "CJYL296485811KP",
+   "vid": "2607030254331621900",
+   "pid": "2607030254321625500",
+   "variant": "12K121 Style",
+   "product": "vase-cj-whitewashed-terracotta-amphora-28",
+   "card": "data/products/vase/vase-cj-whitewashed-terracotta-amphora-28.json",
+   "stock": 5846,
+   "price_in_card": 5.23,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": null,
+   "entries": [
+    {
+     "frame": "work.modern-country",
+     "slot": "desk-vase",
+     "step": "o4-desk-vase"
+    }
+   ]
+  },
+  {
+   "sku": "CJJT156539201AZ",
+   "vid": "1570684523619299328",
+   "pid": "1570684523589939200",
+   "variant": "Fourpiece set",
+   "product": "framed-art-cj-straw-woven-wall-plates-set4",
+   "card": "data/products/framed-art/framed-art-cj-straw-woven-wall-plates-set4.json",
+   "stock": 10447,
+   "price_in_card": 15.58,
+   "currency": "USD",
+   "cj_code": 200,
+   "cj_message": "Success",
+   "verdict": "in stock: hold can be lifted",
+   "note": null,
+   "entries": [
+    {
+     "frame": "master.boho",
+     "slot": "framed-art",
+     "step": "o4-framed-art"
+    },
+    {
+     "frame": "master-mb1.boho",
+     "slot": "framed-art",
+     "step": "o4-framed-art"
+    }
+   ]
+  }
+ ]
+}
