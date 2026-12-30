@@ -577,12 +577,12 @@
    "run_list_id": "RL-modern-country-boy-K-boy-d-soft-toy",
    "step": "d-soft-toy",
    "sku": "12000048350924112",
-   "layer": "layers/K-boy/soft-toy/soft-toy-aliexpress-30cm-lovely-curly-teddy-548628.png",
-   "shadow": "shadows/K-boy/soft-toy/soft-toy-aliexpress-30cm-lovely-curly-teddy-548628.png",
+   "layer": "layers/K-boy/soft-toy/soft-toy-aliexpress-30cm-lovely-curly-teddy-548628--v2.png",
+   "shadow": "shadows/K-boy/soft-toy/soft-toy-aliexpress-30cm-lovely-curly-teddy-548628--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.732,
+     "soft": 0.818,
+     "rough": 0.679,
      "ok": true
     },
     "shadow": {
@@ -593,14 +593,14 @@
     },
     "ok": true
    },
-   "alpha_px": 38061,
-   "alpha_255_px": 33466,
-   "shadow_px": 17823,
+   "alpha_px": 33673,
+   "alpha_255_px": 31236,
+   "shadow_px": 17125,
    "bbox_px": [
-    513,
-    739,
-    687,
-    1031
+    514,
+    740,
+    686,
+    1019
    ],
    "registration": {
     "method": "sift-affine",
@@ -623,7 +623,19 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-d-soft-toy.json",
    "z": 110,
    "shadow_z": 109,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "FB157 and QA rounds, 2026-12-29",
+    "by": "scripts/render/fb150_w21_neigh.py",
+    "how": {
+     "method": "scraps of the old pillows round the toy taken out"
+    },
+    "what": "scraps of the old pillows round the toy taken out",
+    "previous": {
+     "layer": "layers/K-boy/soft-toy/soft-toy-aliexpress-30cm-lovely-curly-teddy-548628.png",
+     "shadow": "shadows/K-boy/soft-toy/soft-toy-aliexpress-30cm-lovely-curly-teddy-548628.png"
+    }
+   }
   },
   {
    "slot": "toy-basket",
@@ -965,6 +977,49 @@
     "z": 30,
     "shadow_z": 29,
     "default": true
+   },
+   {
+    "slot": "bookshelf",
+    "product": "bookshelf-aliexpress-pine-book-ledge-dowel-rail-50-pair-689823",
+    "card": "data/products/kids/bookshelf/bookshelf-aliexpress-pine-book-ledge-dowel-rail-50-pair-689823.json",
+    "option": null,
+    "run_list_id": "RL-modern-country-boy-K-boy-o2-bookshelf",
+    "step": "o2-bookshelf",
+    "sku": "12000040803689823",
+    "layer": "layers/K-boy/bookshelf/bookshelf-aliexpress-pine-book-ledge-dowel-rail-50-pair-689823.png",
+    "shadow": "shadows/K-boy/bookshelf/bookshelf-aliexpress-pine-book-ledge-dowel-rail-50-pair-689823.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.354,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 25221,
+    "alpha_255_px": 15553,
+    "shadow_px": 28517,
+    "bbox_px": [
+     1201,
+     264,
+     1469,
+     487
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-o2-bookshelf.json"
    }
   ],
   "wall-sconce": [
@@ -1449,6 +1504,49 @@
      "changed_outside": 0
     },
     "default": false
+   },
+   {
+    "slot": "bedding",
+    "product": "bedding-cj-washed-linen-natural-set",
+    "card": "data/products/master/bedding/bedding-cj-washed-linen-natural-set.json",
+    "option": null,
+    "run_list_id": "RL-modern-country-boy-K-boy-o3-bedding",
+    "step": "o3-bedding",
+    "sku": "CJCS2783876",
+    "layer": "layers/K-boy/bedding/bedding-cj-washed-linen-natural-set.png",
+    "shadow": "shadows/K-boy/bedding/bedding-cj-washed-linen-natural-set.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.959,
+      "rough": 0.776,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 280655,
+    "alpha_255_px": 261206,
+    "shadow_px": 8243,
+    "bbox_px": [
+     456,
+     925,
+     1651,
+     1513
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_hand.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-o3-bedding.json"
    }
   ],
   "pillowcase": [
@@ -1564,6 +1662,49 @@
      "changed_outside": 0
     },
     "default": false
+   },
+   {
+    "slot": "pillowcase",
+    "product": "pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green",
+    "card": "data/products/kids/pillowcase/pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green.json",
+    "option": null,
+    "run_list_id": "RL-modern-country-boy-K-boy-o3-pillowcase",
+    "step": "o3-pillowcase",
+    "sku": "CJYD301974206FU",
+    "layer": "layers/K-boy/pillowcase/pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green.png",
+    "shadow": "shadows/K-boy/pillowcase/pillowcase-cj-double-gauze-ruffle-pair-48x74-smoke-green.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.588,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 88744,
+    "alpha_255_px": 79122,
+    "shadow_px": 13330,
+    "bbox_px": [
+     447,
+     757,
+     955,
+     1009
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-o3-pillowcase.json"
    }
   ],
   "bedspread": [
@@ -1665,6 +1806,49 @@
       "shadow": "assets/renders/fb148-2026-12-25/modern-country-boy/shadows/K-boy/bedspread/bedspread-cj-six-layer-gauze-quilt--f14.png"
      }
     }
+   },
+   {
+    "slot": "bedspread",
+    "product": "bedspread-cj-muslin-blanket-beige-150x200",
+    "card": "data/products/kids/bedspread/bedspread-cj-muslin-blanket-beige-150x200.json",
+    "option": null,
+    "run_list_id": "RL-modern-country-boy-K-boy-o3-bedspread",
+    "step": "o3-bedspread",
+    "sku": "CJCS2355084",
+    "layer": "layers/K-boy/bedspread/bedspread-cj-muslin-blanket-beige-150x200.png",
+    "shadow": "shadows/K-boy/bedspread/bedspread-cj-muslin-blanket-beige-150x200.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.295,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 20,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 170009,
+    "alpha_255_px": 162247,
+    "shadow_px": 17915,
+    "bbox_px": [
+     767,
+     955,
+     1401,
+     1419
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-o3-bedspread.json"
    }
   ],
   "soft-toy": [
@@ -1676,12 +1860,12 @@
     "run_list_id": "RL-modern-country-boy-K-boy-d-soft-toy",
     "step": "d-soft-toy",
     "sku": "12000048350924112",
-    "layer": "layers/K-boy/soft-toy/soft-toy-aliexpress-30cm-lovely-curly-teddy-548628.png",
-    "shadow": "shadows/K-boy/soft-toy/soft-toy-aliexpress-30cm-lovely-curly-teddy-548628.png",
+    "layer": "layers/K-boy/soft-toy/soft-toy-aliexpress-30cm-lovely-curly-teddy-548628--v2.png",
+    "shadow": "shadows/K-boy/soft-toy/soft-toy-aliexpress-30cm-lovely-curly-teddy-548628--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.732,
+      "soft": 0.818,
+      "rough": 0.679,
       "ok": true
      },
      "shadow": {
@@ -1692,14 +1876,14 @@
      },
      "ok": true
     },
-    "alpha_px": 38061,
-    "alpha_255_px": 33466,
-    "shadow_px": 17823,
+    "alpha_px": 33673,
+    "alpha_255_px": 31236,
+    "shadow_px": 17125,
     "bbox_px": [
-     513,
-     739,
-     687,
-     1031
+     514,
+     740,
+     686,
+     1019
     ],
     "registration": {
      "method": "sift-affine",
@@ -1722,7 +1906,19 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-d-soft-toy.json",
     "z": 110,
     "shadow_z": 109,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "FB157 and QA rounds, 2026-12-29",
+     "by": "scripts/render/fb150_w21_neigh.py",
+     "how": {
+      "method": "scraps of the old pillows round the toy taken out"
+     },
+     "what": "scraps of the old pillows round the toy taken out",
+     "previous": {
+      "layer": "layers/K-boy/soft-toy/soft-toy-aliexpress-30cm-lovely-curly-teddy-548628.png",
+      "shadow": "shadows/K-boy/soft-toy/soft-toy-aliexpress-30cm-lovely-curly-teddy-548628.png"
+     }
+    }
    },
    {
     "slot": "soft-toy",
@@ -1732,12 +1928,12 @@
     "run_list_id": "RL-modern-country-boy-K-boy-o2-soft-toy",
     "step": "o2-soft-toy",
     "sku": "12000046795670253",
-    "layer": "layers/K-boy/soft-toy/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285.png",
-    "shadow": "shadows/K-boy/soft-toy/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285.png",
+    "layer": "layers/K-boy/soft-toy/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285--v2.png",
+    "shadow": "shadows/K-boy/soft-toy/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.999,
+      "soft": 0.789,
+      "rough": 0.687,
       "ok": true
      },
      "shadow": {
@@ -1748,14 +1944,14 @@
      },
      "ok": true
     },
-    "alpha_px": 42584,
-    "alpha_255_px": 35363,
-    "shadow_px": 22206,
+    "alpha_px": 32204,
+    "alpha_255_px": 29193,
+    "shadow_px": 26522,
     "bbox_px": [
-     453,
+     457,
+     681,
      680,
-     703,
-     1053
+     1049
     ],
     "registration": {
      "method": "sift-affine",
@@ -1779,7 +1975,19 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "FB157 and QA rounds, 2026-12-29",
+     "by": "scripts/render/fb150_w21_neigh.py",
+     "how": {
+      "method": "scraps of the old pillows round the toy taken out"
+     },
+     "what": "scraps of the old pillows round the toy taken out",
+     "previous": {
+      "layer": "layers/K-boy/soft-toy/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285.png",
+      "shadow": "shadows/K-boy/soft-toy/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285.png"
+     }
+    }
    }
   ],
   "toy-basket": [
@@ -1983,6 +2191,104 @@
     "shadow_z": 129,
     "default": true
    }
+  ],
+  "cushions": [
+   {
+    "slot": "cushions",
+    "product": "cushions-cj-corduroy-patchwork-kids",
+    "card": "data/products/kids/cushions/cushions-cj-corduroy-patchwork-kids.json",
+    "option": null,
+    "run_list_id": "RL-modern-country-boy-K-boy-o2-cushions",
+    "step": "o2-cushions",
+    "sku": "CJZT189401911KP",
+    "layer": "layers/K-boy/cushions/cushions-cj-corduroy-patchwork-kids.png",
+    "shadow": "shadows/K-boy/cushions/cushions-cj-corduroy-patchwork-kids.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.276,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 58199,
+    "alpha_255_px": 54166,
+    "shadow_px": 12655,
+    "bbox_px": [
+     968,
+     696,
+     1267,
+     965
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-o2-cushions.json",
+    "no_default": true,
+    "z": 95,
+    "shadow_z": 94
+   },
+   {
+    "slot": "cushions",
+    "product": "cushions-cj-wide-wale-corduroy",
+    "card": "data/products/cushions/cushions-cj-wide-wale-corduroy.json",
+    "option": {
+     "color": "grass green, with core",
+     "size": "45x45"
+    },
+    "run_list_id": "RL-modern-country-boy-K-boy-o3-cushions",
+    "step": "o3-cushions",
+    "sku": "CJZT225803413MN",
+    "sku_note": "the job said sage, which is not sold; grass green 45x45 is the drawn one",
+    "layer": "layers/K-boy/cushions/cushions-cj-wide-wale-corduroy.png",
+    "shadow": "shadows/K-boy/cushions/cushions-cj-wide-wale-corduroy.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.287,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 30,
+      "torn": 0,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 40350,
+    "alpha_255_px": 37090,
+    "shadow_px": 11403,
+    "bbox_px": [
+     999,
+     731,
+     1233,
+     963
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-boy-K-boy-o3-cushions.json",
+    "no_default": true,
+    "z": 95,
+    "shadow_z": 94
+   }
   ]
  },
  "missing": [
@@ -1991,42 +2297,6 @@
    "slot": "cushions",
    "kind": "default",
    "why": "RL-modern-country-boy-K-boy-d-cushions waits on RL-still-modern-country-master-studio-still-cushions-3, which waits on the original clay (branch claude/render-gemini-run)"
-  },
-  {
-   "id": "RL-modern-country-boy-K-boy-o2-bookshelf",
-   "slot": "bookshelf",
-   "kind": "option",
-   "why": "RL-modern-country-boy-K-boy-o2-bookshelf waits on the Seedream still RL-still-nordic-boy-studio-still-bookshelf-2"
-  },
-  {
-   "id": "RL-modern-country-boy-K-boy-o2-cushions",
-   "slot": "cushions",
-   "kind": "option",
-   "why": "waits on the default of its slot or on its still"
-  },
-  {
-   "id": "RL-modern-country-boy-K-boy-o3-bedding",
-   "slot": "bedding",
-   "kind": "option",
-   "why": "RL-modern-country-boy-K-boy-o3-bedding needs --approval FB150"
-  },
-  {
-   "id": "RL-modern-country-boy-K-boy-o3-bedspread",
-   "slot": "bedspread",
-   "kind": "option",
-   "why": "RL-modern-country-boy-K-boy-o3-bedspread needs --approval FB150"
-  },
-  {
-   "id": "RL-modern-country-boy-K-boy-o3-cushions",
-   "slot": "cushions",
-   "kind": "option",
-   "why": "RL-modern-country-boy-K-boy-o3-cushions needs --approval FB150"
-  },
-  {
-   "id": "RL-modern-country-boy-K-boy-o3-pillowcase",
-   "slot": "pillowcase",
-   "kind": "option",
-   "why": "RL-modern-country-boy-K-boy-o3-pillowcase needs --approval FB150"
   }
  ],
  "updated": "2026-12-29T22:15:19+00:00"

@@ -1,0 +1,58 @@
+{
+ "id": "FB148-japandi-work-W0-o3-wall-sconce",
+ "run_list_id": "RL-japandi-work-W0-o3-wall-sconce",
+ "take": 1,
+ "style": "japandi",
+ "room": "work",
+ "frame": "W0",
+ "kind": "option",
+ "slot": "wall-sconce",
+ "product": "wall-sconce-cj-travertine-cube-updown-12",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with one wall lamp: a plain cube of beige travertine, 12 x 12 x 12 cm, with natural pits, warm light coming out of its top and its bottom onto the wall, the product in image 2. It is fixed flat on the wall, centred where the wall lamp there now is; two soft fans of warm light on the wall, one up and one down. The old one is gone completely and the surface behind it goes on clean.  True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/japandi-work-W0/o3-wall-sconce/crop.png",
+   "sha256": "eae75691574ddb7168919c23d2424084260d7a4be76a8453854c36fa4c74c2e3"
+  },
+  {
+   "path": "assets/renders/wheel-studio/warm-modern/work/wall-sconce/wall-sconce-cj-travertine-cube-updown-12.png",
+   "sha256": "1a0876ac21013ad457b1ad8e9581d585930bbc0e56cb24a642cfae90a889e084"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-wall-sconce",
+ "crop_px": [
+  316,
+  86,
+  1266,
+  620
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 121,
+  "median_residual_px": 0.325,
+  "unchanged_share": 0.3441,
+  "affine": [
+   [
+    0.99979,
+    0.00012,
+    0.00155
+   ],
+   [
+    0.00042,
+    0.99192,
+    2.03577
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/japandi-work-W0/o3-wall-sconce/raw.jpg"
+}

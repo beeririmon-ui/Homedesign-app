@@ -1187,6 +1187,49 @@
     },
     "default": false,
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-bath-B1-o4-shower-curtain.json"
+   },
+   {
+    "slot": "shower-curtain",
+    "product": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+    "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.json",
+    "option": null,
+    "run_list_id": "RL-modern-country-bath-B1-o3-shower-curtain",
+    "step": "o3-shower-curtain",
+    "sku": "12000029601125500",
+    "layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png",
+    "shadow": "shadows/B1/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.285,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 374285,
+    "alpha_255_px": 359711,
+    "shadow_px": 419528,
+    "bbox_px": [
+     1534,
+     58,
+     1873,
+     1379
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_curt.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-bath-B1-o3-shower-curtain.json"
    }
   ],
   "floor-planter": [
@@ -1496,6 +1539,53 @@
     "z": 90,
     "shadow_z": 89,
     "default": true
+   },
+   {
+    "slot": "bin",
+    "product": "bin-aliexpress-natural-water-hyacinth-waste-basket",
+    "card": "data/products/bath/bin/bin-aliexpress-natural-water-hyacinth-waste-basket.json",
+    "option": null,
+    "run_list_id": "RL-modern-country-bath-B1-o2-bin",
+    "step": "o2-bin",
+    "sku": "12000060218374998",
+    "layer": "layers/B1/bin/bin-aliexpress-natural-water-hyacinth-waste-basket.png",
+    "shadow": "shadows/B1/bin/bin-aliexpress-natural-water-hyacinth-waste-basket.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.406,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.482,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 34,
+      "torn": 0,
+      "note": true,
+      "ok": false
+     },
+     "ok": false
+    },
+    "alpha_px": 27684,
+    "alpha_255_px": 25032,
+    "shadow_px": 3763,
+    "bbox_px": [
+     1095,
+     1219,
+     1232,
+     1429
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-bath-B1-o2-bin.json"
    }
   ],
   "ledge-planter": [
@@ -1774,6 +1864,58 @@
       "shadow": "shadows/B1/candle/candle-cj-matte-footed-ceramic-cup-12.png"
      }
     }
+   },
+   {
+    "slot": "candle",
+    "product": "candle-cj-ribbed-matte-ceramic-candle-cup-9",
+    "card": "data/products/bath/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9.json",
+    "option": null,
+    "run_list_id": "RL-modern-country-bath-B1-o3-candle",
+    "step": "o3-candle",
+    "sku": "CJJT120250201AZ",
+    "layer": "layers/B1/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9--v2.png",
+    "shadow": "shadows/B1/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 0.998,
+      "rough": 0.621,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.498,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 3274,
+    "alpha_255_px": 2536,
+    "shadow_px": 1131,
+    "bbox_px": [
+     675,
+     770,
+     725,
+     835
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-modern-country-bath-B1-o3-candle.json",
+    "not_included": {
+     "item": "wax",
+     "he": "השעווה לא כלולה: הכוס נמכרת ריקה",
+     "note": "card: sold empty, the wax is filler; the product page has to say it"
+    }
    }
   ],
   "toilet-brush": [
@@ -1906,24 +2048,6 @@
    "slot": "toilet-paper-stand",
    "kind": "default",
    "why": "RL-modern-country-bath-B1-d-toilet-paper-stand needs --approval FB150"
-  },
-  {
-   "id": "RL-modern-country-bath-B1-o2-bin",
-   "slot": "bin",
-   "kind": "option",
-   "why": "RL-modern-country-bath-B1-o2-bin needs --approval FB150"
-  },
-  {
-   "id": "RL-modern-country-bath-B1-o3-candle",
-   "slot": "candle",
-   "kind": "option",
-   "why": "RL-modern-country-bath-B1-o3-candle needs --approval FB150"
-  },
-  {
-   "id": "RL-modern-country-bath-B1-o3-shower-curtain",
-   "slot": "shower-curtain",
-   "kind": "option",
-   "why": "RL-modern-country-bath-B1-o3-shower-curtain needs --approval FB150"
   }
  ]
 }

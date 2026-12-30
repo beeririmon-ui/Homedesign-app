@@ -52,7 +52,7 @@ for s in steps:
     row.update(edge_gates=ED.gates(sl, L, S), alpha_px=int((L[..., 3] > 0).sum()), alpha_255_px=int((L[..., 3] == 255).sum()), shadow_px=int((S < 255).sum()), bbox_px=cut['bbox_px'],
                made=dict(by='scripts/render/' + cut['by'], round='FB150 wheels, 2026-12-29', **({'still': cut['place']['mat']} if cut.get('place') else {}), **({'recolour_of': cut['recolour']['src']} if cut.get('recolour') else {})),
                rnd2=dict(changed_outside=r2), default=False)
-    if cut['by'] in ('fb150_w21_hand.py', 'fb150_w21_curt.py'):
+    if cut['by'] in ('fb150_w21_hand.py', 'fb150_w21_curt.py', 'fb150_w21_diff.py', 'fb150_w21_bed.py'):
         t = max(F.takes(j['id'], json.load(open(F.MAIN))['jobs']))
         row['prompt_record'] = f"assets/prompts/fb148-wheels-2026-12-25/{F.lid_of(j['id'], t)}.json"
         assert os.path.exists(os.path.join(F.REPO, row['prompt_record'])), row['prompt_record']

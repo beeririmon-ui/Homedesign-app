@@ -1,0 +1,58 @@
+{
+ "id": "FB148-mediterranean-work-W0-o3-desk-tray",
+ "run_list_id": "RL-mediterranean-work-W0-o3-desk-tray",
+ "take": 1,
+ "style": "mediterranean",
+ "room": "work",
+ "frame": "W0",
+ "kind": "option",
+ "slot": "desk-tray",
+ "product": "key-tray-aliexpress-acacia-oval-tray-590290",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with one small oval tray in warm acacia wood with a raised rim, 19 cm long and 10.5 cm wide, empty, the product in image 2. It lies flat on the desk at the same spot as the tray there now, seen very flat from just over the desk, about two thirds as wide as that tray. The old one is gone completely and the surface behind it goes on clean.  True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/mediterranean-work-W0/o3-desk-tray/crop.png",
+   "sha256": "41e171d583eac9420beca8d85f7ec52c85cf2240a482f05ffb9adfddeed2e10f"
+  },
+  {
+   "path": "assets/renders/fb123-post-2026-12-19/R-nordic-hall-studio-still-key-tray-3.webp",
+   "sha256": "6e4ccf6566ff9eb7c52b9e9338dcd8f58590bce4732b56a418ce47d605259a37"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-desk-tray",
+ "crop_px": [
+  894,
+  692,
+  1614,
+  1097
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 66,
+  "median_residual_px": 0.402,
+  "unchanged_share": 0.9702,
+  "affine": [
+   [
+    0.99991,
+    -0.00332,
+    0.68247
+   ],
+   [
+    -0.00019,
+    0.99362,
+    1.36325
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/mediterranean-work-W0/o3-desk-tray/raw.jpg"
+}

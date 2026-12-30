@@ -34,6 +34,17 @@ for step in steps:
     L, S = cv2.imread(d + '/layer.png', -1), cv2.imread(d + '/shadow.png', -1)
     e.update(edge_gates=ED.gates(r0['slot'], L, S), alpha_px=int((L[..., 3] > 0).sum()), alpha_255_px=int((L[..., 3] == 255).sum()), shadow_px=int((S < 255).sum()), bbox_px=c['bbox_px'],
              fix=dict(round='FB157 and QA rounds, 2026-12-29', by='scripts/render/' + c['by'], how=c.get('solid') or c.get('place') or c.get('recolour'), what=what, previous=dict(layer=r0['layer'], shadow=r0['shadow'])))
+    if os.path.exists(d + '/light.png') and r0.get('light'):
+        v = 2
+        while os.path.exists(os.path.join(out, f"light/{fr}/{r0['slot']}/{r0['product']}--v{v}.png")):
+            v += 1
+        e['light'] = f"light/{fr}/{r0['slot']}/{r0['product']}--v{v}.png"
+        e['fix']['previous']['light'] = r0['light']
+        if not dry:
+            shutil.copy(d + '/light.png', os.path.join(out, e['light']))
+    if c['by'] in ('fb150_w21_diff.py', 'fb150_w21_curt.py') and os.path.exists(d + '/rec.json'):
+        e['prompt_record'] = f"assets/prompts/fb148-wheels-2026-12-25/{json.load(open(d + '/rec.json'))['id']}.json"
+        e['made'] = dict(by='scripts/render/' + c['by'], round='FB150 wheels, 2026-12-30')
     if r0['slot'] == 'paper-towel-holder':
         e['not_included'] = dict(item='paper roll', he='גליל הנייר לא כלול', note='drawn as filling, as in the supplier photos; the product page has to say it (coordinator, 2026-12-29)')
     for r in R:

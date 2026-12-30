@@ -62,6 +62,36 @@ def pillows():
         save(n, s, np.dstack([L[..., :3], L[..., 3] / 255 * m]), S, 'fb150_w21_neigh.py', dict(method='scraps of the old window round the pillows taken out'))
 
 
+def toys():
+    n, z = 'modern-country-boy-K-boy', 2.1375
+    R = [(352,64),(335,90),(337,130),(355,190),(375,235),(383,262),(350,275),(332,310),(328,350),(332,385),(345,405),(335,420),(330,445),(336,470),(318,500),(290,550),(265,600),(240,630),(240,655),(265,665),(275,690),(255,700),(170,740),(145,745),(135,710),(110,680),(75,685),(58,715),(62,760),(90,810),(120,812),(185,785),(185,810),(205,845),(240,853),(262,830),(262,790),(330,765),(400,745),(440,755),(470,752),(490,720),(500,725),(520,738),(533,732),(532,690),(525,600),(508,530),(495,480),(490,445),(470,425),(462,410),(480,370),(484,330),(470,290),(450,272),(455,260),(490,215),(520,150),(527,95),(515,75),(480,85),(450,125),(430,190),(428,245),(412,250),(408,180),(395,115),(375,75)]
+    T = [(1102,215),(1130,193),(1165,200),(1230,192),(1290,198),(1330,193),(1365,215),(1375,250),(1350,290),(1345,340),(1325,385),(1350,405),(1390,455),(1407,520),(1400,580),(1370,605),(1348,600),(1352,660),(1348,728),(1255,790),(1225,770),(1222,730),(1222,640),(1215,700),(1215,740),(1195,765),(1140,775),(1095,755),(1080,715),(1100,680),(1118,660),(1128,610),(1135,560),(1080,570),(1045,560),(1038,520),(1060,470),(1110,425),(1150,400),(1145,380),(1125,340),(1120,290),(1102,255)]
+    for s, P, o in (('o2-soft-toy', R, 0), ('d-soft-toy', T, 859)):
+        L, S = img(n, s).astype(np.float32).copy(), img(n, s, 'shadow').astype(np.float32) / 255
+        P = [((x - o) / z + 430, y / z + 650) for x, y in P]
+        m = cv2.GaussianBlur(cv2.GaussianBlur(poly(P).astype(np.float32), (0, 0), 1.2), (0, 0), .8)
+        m = np.clip((m - .5) * 2 + .5, 0, 1)
+        was = (L[..., 3] > 100) & (m < .3)
+        yy = np.mgrid[0:H, 0:WD][0]
+        S = np.where(was & (yy > 960), np.minimum(S, .72), S)            # what lay under the legs was their shadow on the sheet
+        gone = cv2.dilate((was & (yy <= 960)).astype(np.uint8), np.ones((7, 7), np.uint8))
+        S = np.where(gone > 0, cv2.inpaint((S * 255).astype(np.uint8), gone, 5, cv2.INPAINT_TELEA) / 255., S)
+        S = np.where(cv2.dilate(was.astype(np.uint8), np.ones((15, 15), np.uint8)) > 0, cv2.GaussianBlur(S.astype(np.float32), (0, 0), 4), S)
+        save(n, s, np.dstack([L[..., :3], L[..., 3] / 255 * m]), S, 'fb150_w21_neigh.py', dict(method='scraps of the old pillows round the toy taken out'))
+
+
+def basket():
+    n, s, z = 'boho-work-W0', 'd-planter', 2.1375
+    f = lambda P: [((x - 1717) / z + 400, y / z + 1150) for x, y in P]  # noqa: E731
+    L, S = img(n, s).astype(np.float32).copy(), img(n, s, 'shadow').astype(np.float32) / 255
+    out = poly(f([(1770, 90), (2035, 90), (2035, 186), (1990, 197), (1960, 202), (1900, 225), (1872, 243), (1864, 290), (1846, 380), (1832, 440), (1794, 480), (1782, 525), (1770, 525)])).astype(np.uint8)
+    rope = np.zeros((H * 4, WD * 4), np.uint8)
+    cv2.polylines(rope, [np.int32(np.float32(f([(1868, 236), (1845, 195), (1815, 150), (1812, 135), (1830, 126), (1868, 134), (1905, 158), (1945, 196), (1975, 235), (1992, 280)])) * 4)], False, 255, 34)
+    rope = cv2.resize(rope, (WD, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    k = np.maximum(1 - cv2.GaussianBlur(out.astype(np.float32), (0, 0), .8), rope)
+    save(n, s, np.dstack([L[..., :3], L[..., 3] / 255 * k]), S, 'fb150_w21_neigh.py', dict(method='the old bamboo blind in and beside the handle taken out'))
+
+
 if __name__ == '__main__':
-    for k in sys.argv[1:] or ('plant', 'pillows'):
+    for k in sys.argv[1:] or ('plant', 'pillows', 'toys', 'basket'):
         globals()[k]()

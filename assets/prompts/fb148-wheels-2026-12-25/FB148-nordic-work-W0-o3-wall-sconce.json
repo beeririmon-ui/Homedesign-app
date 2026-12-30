@@ -1,0 +1,58 @@
+{
+ "id": "FB148-nordic-work-W0-o3-wall-sconce",
+ "run_list_id": "RL-nordic-work-W0-o3-wall-sconce",
+ "take": 1,
+ "style": "nordic",
+ "room": "work",
+ "frame": "W0",
+ "kind": "option",
+ "slot": "wall-sconce",
+ "product": "wall-sconce-aliexpress-led-wall-lamp-wood-262208",
+ "option": null,
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "prompt": "Image 1 is the photograph to edit; keep its exact framing and camera: do not zoom, crop, widen or re-frame it. Image 2 is our own studio photo of the product, a shape and colour reference only. In image 1, replace ONLY the product in that spot with one wall lamp: a round dark walnut wall plate, 11 cm, with a slim curved brass arm that carries a small pleated cream cone shade, about 18 cm wide, open downward, switched on, warm; no cable, no plug, the product in image 2. It is fixed where the plate of the black lamp is now; the black lamp with its fabric shade, its arm and its long cable down the wall are gone completely, and the panelled wall behind goes on clean, with its mouldings. True to its size in centimetres against the furniture. Real materials, crisp natural edges, a soft contact shadow where it touches. Lit only by the light already in image 1 (soft daylight from the window on the left); its shadow falls to the right and slightly toward the camera, soft edges, no hard black shadow. No glow, light rim or pale outline around the product, no rectangular patch, box edge or seam anywhere. No lettering, logo or brand name. Add nothing else. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the floor, the bench, the console, the colours and the light.",
+ "usd": 0.1026,
+ "refs": [
+  {
+   "path": "$HD_SCRATCH/fb148/nordic-work-W0/o3-wall-sconce/crop.png",
+   "sha256": "97634022e403c5289e6b93bf9d35c4e6ebe51f7d59f310c084464211bd23e905"
+  },
+  {
+   "path": "$HD_SCRATCH/fb148/stills/still-f150-pleat-walnut.png",
+   "sha256": "4c63e9b6e5486be3d0f6419d529aec44e40adcc81a12386a3f4311bf58683486"
+  }
+ ],
+ "ledger": "status/render-ledger.json",
+ "approval": "FB150",
+ "flat": true,
+ "note": "refs are our own plate composite and our own studio stills only (no SKU photo)",
+ "step": "o3-wall-sconce",
+ "crop_px": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "register": {
+  "method": "sift-affine",
+  "inliers": 448,
+  "median_residual_px": 0.722,
+  "unchanged_share": 0.7576,
+  "affine": [
+   [
+    0.99922,
+    -5e-05,
+    0.03278
+   ],
+   [
+    -7e-05,
+    0.99088,
+    5.98995
+   ]
+  ]
+ },
+ "output": "$HD_SCRATCH/fb148/nordic-work-W0/o3-wall-sconce/raw.jpg"
+}

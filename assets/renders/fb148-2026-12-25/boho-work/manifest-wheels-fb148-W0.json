@@ -135,12 +135,12 @@
    "run_list_id": "RL-boho-work-W0-d-planter",
    "step": "d-planter",
    "sku": "12000060799827737",
-   "layer": "layers/W0/planter/planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737.png",
-   "shadow": "shadows/W0/planter/planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737.png",
+   "layer": "layers/W0/planter/planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737--v2.png",
+   "shadow": "shadows/W0/planter/planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737--v2.png",
    "edge_gates": {
     "jag": {
-     "soft": 1.0,
-     "rough": 0.483,
+     "soft": 0.915,
+     "rough": 0.43,
      "ok": true
     },
     "contact": {
@@ -155,14 +155,14 @@
     },
     "ok": true
    },
-   "alpha_px": 96082,
-   "alpha_255_px": 86310,
-   "shadow_px": 56571,
+   "alpha_px": 91119,
+   "alpha_255_px": 82019,
+   "shadow_px": 48734,
    "bbox_px": [
-    428,
+    439,
     1175,
-    1082,
-    1515
+    1083,
+    1516
    ],
    "registration": {
     "method": "sift-affine",
@@ -185,7 +185,19 @@
    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-work-W0-d-planter-t2.json",
    "z": 30,
    "shadow_z": 29,
-   "default": true
+   "default": true,
+   "fix": {
+    "round": "FB157 and QA rounds, 2026-12-29",
+    "by": "scripts/render/fb150_w21_neigh.py",
+    "how": {
+     "method": "the old bamboo blind in and beside the handle taken out"
+    },
+    "what": "the old bamboo blind in and beside the handle taken out",
+    "previous": {
+     "layer": "layers/W0/planter/planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737.png",
+     "shadow": "shadows/W0/planter/planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737.png"
+    }
+   }
   },
   {
    "slot": "magazine-holder",
@@ -931,6 +943,49 @@
      "changed_outside": 0
     },
     "default": false
+   },
+   {
+    "slot": "curtains",
+    "product": "pool-cj-linen-look-tassel-curtain",
+    "card": "data/products/pool/curtains/pool-cj-linen-look-tassel-curtain.json",
+    "option": null,
+    "run_list_id": "RL-boho-work-W0-o3-curtains",
+    "step": "o3-curtains",
+    "sku": "CJYD241248707GT",
+    "layer": "layers/W0/curtains/pool-cj-linen-look-tassel-curtain.png",
+    "shadow": "shadows/W0/curtains/pool-cj-linen-look-tassel-curtain.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.706,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 379710,
+    "alpha_255_px": 347494,
+    "shadow_px": 434395,
+    "bbox_px": [
+     318,
+     0,
+     605,
+     1440
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_curt.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-work-W0-o3-curtains.json"
    }
   ],
   "wall-sconce": [
@@ -1047,6 +1102,50 @@
      "changed_outside": 0
     },
     "default": false
+   },
+   {
+    "slot": "wall-sconce",
+    "product": "wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943",
+    "card": "data/products/work/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.json",
+    "option": null,
+    "run_list_id": "RL-boho-work-W0-o3-wall-sconce",
+    "step": "o3-wall-sconce",
+    "sku": "12000051390790003",
+    "layer": "layers/W0/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
+    "shadow": "shadows/W0/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
+    "light": "light/W0/wall-sconce/wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.63,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 11975,
+    "alpha_255_px": 10317,
+    "shadow_px": 10869,
+    "bbox_px": [
+     605,
+     255,
+     722,
+     391
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-work-W0-o3-wall-sconce.json"
    }
   ],
   "planter": [
@@ -1060,12 +1159,12 @@
     "run_list_id": "RL-boho-work-W0-d-planter",
     "step": "d-planter",
     "sku": "12000060799827737",
-    "layer": "layers/W0/planter/planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737.png",
-    "shadow": "shadows/W0/planter/planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737.png",
+    "layer": "layers/W0/planter/planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737--v2.png",
+    "shadow": "shadows/W0/planter/planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737--v2.png",
     "edge_gates": {
      "jag": {
-      "soft": 1.0,
-      "rough": 0.483,
+      "soft": 0.915,
+      "rough": 0.43,
       "ok": true
      },
      "contact": {
@@ -1080,14 +1179,14 @@
      },
      "ok": true
     },
-    "alpha_px": 96082,
-    "alpha_255_px": 86310,
-    "shadow_px": 56571,
+    "alpha_px": 91119,
+    "alpha_255_px": 82019,
+    "shadow_px": 48734,
     "bbox_px": [
-     428,
+     439,
      1175,
-     1082,
-     1515
+     1083,
+     1516
     ],
     "registration": {
      "method": "sift-affine",
@@ -1110,7 +1209,19 @@
     "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-work-W0-d-planter-t2.json",
     "z": 30,
     "shadow_z": 29,
-    "default": true
+    "default": true,
+    "fix": {
+     "round": "FB157 and QA rounds, 2026-12-29",
+     "by": "scripts/render/fb150_w21_neigh.py",
+     "how": {
+      "method": "the old bamboo blind in and beside the handle taken out"
+     },
+     "what": "the old bamboo blind in and beside the handle taken out",
+     "previous": {
+      "layer": "layers/W0/planter/planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737.png",
+      "shadow": "shadows/W0/planter/planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737.png"
+     }
+    }
    },
    {
     "slot": "planter",
@@ -1831,6 +1942,53 @@
      "changed_outside": 0
     },
     "default": false
+   },
+   {
+    "slot": "desk-organizer",
+    "product": "desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819",
+    "card": "data/products/work/desk-organizer/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.json",
+    "option": null,
+    "run_list_id": "RL-boho-work-W0-o3-desk-organizer",
+    "step": "o3-desk-organizer",
+    "sku": "12000057861869086",
+    "layer": "layers/W0/desk-organizer/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png",
+    "shadow": "shadows/W0/desk-organizer/desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.723,
+      "ok": true
+     },
+     "contact": {
+      "dark": 0.267,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 2540,
+    "alpha_255_px": 1827,
+    "shadow_px": 1467,
+    "bbox_px": [
+     1121,
+     852,
+     1161,
+     910
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-work-W0-o3-desk-organizer.json"
    }
   ],
   "desk-dish": [
@@ -2008,6 +2166,51 @@
      "changed_outside": 0
     },
     "default": false
+   },
+   {
+    "slot": "chair-throw",
+    "product": "bedspread-cj-six-layer-gauze-quilt",
+    "card": "data/products/kids/bedspread/bedspread-cj-six-layer-gauze-quilt.json",
+    "option": {
+     "color": "Beige Khaki"
+    },
+    "run_list_id": "RL-boho-work-W0-o3-chair-throw",
+    "step": "o3-chair-throw",
+    "sku": "CJYD278625005EV",
+    "layer": "layers/W0/chair-throw/bedspread-cj-six-layer-gauze-quilt.png",
+    "shadow": "shadows/W0/chair-throw/bedspread-cj-six-layer-gauze-quilt.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.441,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 189,
+      "torn": 0,
+      "note": true,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 154339,
+    "alpha_255_px": 145885,
+    "shadow_px": 21291,
+    "bbox_px": [
+     1146,
+     881,
+     1495,
+     1513
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-work-W0-o3-chair-throw.json"
    }
   ],
   "bookends": [
@@ -2186,6 +2389,55 @@
     },
     "default": false
    }
+  ],
+  "pendant": [
+   {
+    "slot": "pendant",
+    "product": "pendant-aliexpress-rustic-woven-pendant-light-200914",
+    "card": "data/products/work/pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.json",
+    "option": null,
+    "run_list_id": "RL-boho-work-W0-o2-pendant",
+    "step": "o2-pendant",
+    "sku": "12000048965034927",
+    "layer": "layers/W0/pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.png",
+    "shadow": "shadows/W0/pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.png",
+    "light": "light/W0/pendant/pendant-aliexpress-rustic-woven-pendant-light-200914.png",
+    "edge_gates": {
+     "jag": {
+      "soft": 1.0,
+      "rough": 0.437,
+      "ok": true
+     },
+     "shadow": {
+      "cut": 0,
+      "torn": 0,
+      "note": false,
+      "ok": true
+     },
+     "ok": true
+    },
+    "alpha_px": 11701,
+    "alpha_255_px": 9234,
+    "shadow_px": 9126,
+    "bbox_px": [
+     1223,
+     0,
+     1337,
+     267
+    ],
+    "made": {
+     "by": "scripts/render/fb150_w21_diff.py",
+     "round": "FB150 wheels, 2026-12-29"
+    },
+    "rnd2": {
+     "changed_outside": 0
+    },
+    "default": false,
+    "prompt_record": "assets/prompts/fb148-wheels-2026-12-25/FB148-boho-work-W0-o2-pendant.json",
+    "no_default": true,
+    "z": 145,
+    "shadow_z": 144
+   }
   ]
  },
  "missing": [
@@ -2196,40 +2448,10 @@
    "why": "RL-boho-work-W0-d-pendant waits on the Seedream still RL-still-boho-boy-studio-still-pendant-3"
   },
   {
-   "id": "RL-boho-work-W0-o2-pendant",
-   "slot": "pendant",
-   "kind": "option",
-   "why": "RL-boho-work-W0-o2-pendant waits on the Seedream still RL-still-boho-master-studio-still-pendant-2"
-  },
-  {
    "id": "RL-boho-work-W0-o2-shelf-vase",
    "slot": "shelf-vase",
    "kind": "option",
    "why": "RL-boho-work-W0-o2-shelf-vase is not drawn: the same coarse sand white vase as the default (two cards of one product): not drawn, the designer picks another"
-  },
-  {
-   "id": "RL-boho-work-W0-o3-chair-throw",
-   "slot": "chair-throw",
-   "kind": "option",
-   "why": "RL-boho-work-W0-o3-chair-throw needs --approval FB150"
-  },
-  {
-   "id": "RL-boho-work-W0-o3-curtains",
-   "slot": "curtains",
-   "kind": "option",
-   "why": "RL-boho-work-W0-o3-curtains needs --approval FB150"
-  },
-  {
-   "id": "RL-boho-work-W0-o3-desk-organizer",
-   "slot": "desk-organizer",
-   "kind": "option",
-   "why": "RL-boho-work-W0-o3-desk-organizer needs --approval FB150"
-  },
-  {
-   "id": "RL-boho-work-W0-o3-wall-sconce",
-   "slot": "wall-sconce",
-   "kind": "option",
-   "why": "RL-boho-work-W0-o3-wall-sconce needs --approval FB150"
   }
  ]
 }
