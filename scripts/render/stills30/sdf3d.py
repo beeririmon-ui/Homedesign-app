@@ -49,3 +49,35 @@ def pumpkin():
     col*=(1+.03*(noise(p,9.,4)-.5)+.02*(noise(p*np.array([1,.25,1]),40.,6)-.5))[:,None]; wd=np.abs(np.arcsin(np.clip(w,0,1)))*2/K*np.maximum(rad(p),.05); ln=np.clip((.0075-wd)/.003,0,1)*(rad(p)>.2); col=col*(1-ln[:,None]*.82)+np.array([.17,.13,.09])*ln[:,None]*.82
     col*=(1-.10*np.clip(1-wd/.05,0,1))[:,None]; ring=(np.abs(rad(p)-.205)<.03)&(p[:,1]<-H*.985); col=np.where(ring[:,None],np.array([.30,.27,.23])*(.5+.6*g[:,None]),col); hol=(rad(p)<.19)&(p[:,1]<-.3); col=np.where(hol[:,None],np.array([1.,.93,.74])*.95,col)
     return m,col
+
+def project(p,el,cen,ext,N=1536,dist=60.):
+    e=np.radians(el); fw=np.array([0,-np.sin(e),-np.cos(e)]); up=np.array([0,np.cos(e),-np.sin(e)]); D=dist*ext/10; q=p-(np.array(cen)-fw*D); z=q@fw; return (q[...,0]/z*D/ext+1)/2*(N-1),(1-(q@up)/z*D/ext)/2*(N-1)
+def pumpkin3():   # 20 ribs, ten in front, a panel in the middle: one dark line of the same width on the picture right to the outline, both sides alike
+    K=20; H=.360; EL=-7; E_=2.7; rib=np.pi/2+(np.arange(K)+.5)*2*np.pi/K; rad=lambda p:np.hypot(p[...,0],p[...,2])
+    def w_(p): return np.abs(np.cos((np.arctan2(p[...,2],p[...,0])-np.pi/2)*K/2))     # 0 on a rib
+    f=lambda w:1-.030*(1-w)**2
+    def d(p):
+        q=((rad(p)/f(w_(p)))**E_+np.abs(p[...,1]/H)**E_+1e-9)**(1/E_); return np.minimum((q-1)*H*.75,np.maximum(np.abs(rad(p)-.205)-.012,np.abs(p[...,1]+H*1.005)-.014))
+    m,p,n,v=march(d,EL,[0,0,0],1.12,k=.8); g=np.clip(-(n*v).sum(-1),0,1); y=p[:,1]/H; w=w_(p)
+    B=.70+.24*g+.05*np.exp(-((y+.1)/.55)**2)-.05*np.clip(y,0,1); c=np.array([1.,.86,.60])*(1-g[:,None])+np.array([1.,.90,.68])*g[:,None]; col=c*B[:,None]*(1-.10*np.clip(1-w/.30,0,1))[:,None]*(1+.03*(noise(p,9.,4)-.5)+.02*(noise(p*np.array([1,.25,1]),40.,6)-.5))[:,None]
+    ring=(np.abs(rad(p)-.205)<.03)&(p[:,1]<-H*.985); col=np.where(ring[:,None],np.array([.30,.27,.23])*(.5+.6*g[:,None]),col); hol=(rad(p)<.19)&(p[:,1]<-.3); col=np.where(hol[:,None],np.array([1.,.93,.74])*.95,col)
+    N=m.shape[0]; ln=np.zeros((N,N),np.uint8); in_m=cv2.erode(m.astype(np.uint8),np.ones((3,3),np.uint8)); t=np.linspace(-np.pi/2+.02,np.pi/2-.02,500); e=np.radians(EL); cam=np.array([0,np.sin(e),np.cos(e)])*6.7
+    for a in rib:
+        ct,st=np.cos(t),np.sin(t); r=f(0.)*np.abs(ct)**(2/E_); yy=H*np.sign(st)*np.abs(st)**(2/E_); P=np.stack([r*np.cos(a),yy,r*np.sin(a)],-1); nn=np.stack([np.abs(r)**(E_-1)*np.cos(a),np.sign(yy)*np.abs(yy/H)**(E_-1)/H,np.abs(r)**(E_-1)*np.sin(a)],-1); vis=((cam-P)*nn).sum(-1)>-.10; vis&=(r>.2); X,Y=project(P,EL,[0,0,0],1.12)
+        for j in range(len(t)-1):
+            if vis[j] and vis[j+1]: cv2.line(ln,(int(X[j]*16),int(Y[j]*16)),(int(X[j+1]*16),int(Y[j+1]*16)),255,5,cv2.LINE_AA,4)
+    l=ln[m].astype(float)/255; l=np.where(ring|hol,0,l)*.86; return m,col*(1-l[:,None])+np.array([.16,.125,.09])*l[:,None]
+def stick3():   # the same body, glazed: soft joints that stay warm, window light on the rims, small round specks
+    src={}; g_=dict(globals()); 
+    def keep(d,*a,**k): src['d']=d; raise StopIteration
+    g_['march']=keep; f=type(stick)(stick.__code__,g_)
+    try: f()
+    except StopIteration: pass
+    d=src['d']; m,p,n,v=march(d,29,[.95,2.1,0],7.6); L=nz(np.array([-.62,.95,.62])); ao=occ(d,p,n,1.4); sh=shade(d,p+n*.03,L,1.); dif=np.clip((n@L+.35)/1.35,0,1)*(.55+.45*sh); amb=.5+.5*n[...,1]; E=.42*(.45+.55*ao)*(.7+.3*amb)+.62*dif*(.7+.3*ao)
+    in_=(np.hypot(p[:,0],p[:,2])<1.23)&(p[:,1]>2.4); E=np.where(in_,E*np.clip((p[:,1]-1.2)/3.7,.45,1),E); fl=.56; E=np.where(E<fl+.12,fl+.12*np.exp((E-fl-.12)/.12),E)
+    dark=np.clip((.86-E)/.32,0,1)[:,None]; alb=np.array([.955,.895,.825])*(1-dark)+np.array([.95,.86,.76])*dark; c0=alb*(1+.03*(noise(p,1.1,3)-.5))[:,None]
+    rg=np.random.default_rng(11); q=p[rg.choice(len(p),150,replace=False)]; 
+    for s_ in q: rr=rg.choice([.035,.045,.06,.075]); h=np.abs(p-s_).max(1)<rr*2; w=np.clip((rr-np.linalg.norm(p[h]-s_,axis=1))/.02+.5,0,1)[:,None]*rg.uniform(.45,.8); c0[h]=c0[h]*(1-w)+np.array([.36,.22,.12])*w
+    R=v-2*(v*n).sum(-1)[:,None]*n; W=nz(np.array([-.55,.75,.45])); U=nz(np.cross(W,[0,1.,0])); V=np.cross(U,W); z=np.clip(R@W,1e-3,None); a,b=(R@U)/z,(R@V)/z; box=lambda a,b,wa,wb,s:np.clip((wa-np.abs(a))/s+.5,0,1)*np.clip((wb-np.abs(b))/s+.5,0,1)
+    sp=box(a,b,.34,.42,.12)*(R@W>0)*sh*.42; W2=nz(np.array([.75,.45,.5])); U2=nz(np.cross(W2,[0,1.,0])); V2=np.cross(U2,W2); z2=np.clip(R@W2,1e-3,None); sp+=box((R@U2)/z2,(R@V2)/z2,.10,.45,.08)*(R@W2>0)*.16*ao; fr=.10*(1-np.clip(-(n*v).sum(-1),0,1))**4*ao
+    return m,c0*E[:,None]*1.03+(sp+fr)[:,None]
