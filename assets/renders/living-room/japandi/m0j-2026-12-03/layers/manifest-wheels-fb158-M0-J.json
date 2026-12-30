@@ -1,0 +1,336 @@
+{
+ "id": "japandi-living-room-wheels-fb158",
+ "frame": "M0-J",
+ "frames": [
+  "M0-J"
+ ],
+ "room_file": "living-room.japandi",
+ "room": "living-room",
+ "style": "japandi",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/living-room/japandi/m0j-2026-12-03",
+ "of": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-fix1-fb94c.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "tray": {
+   "slot": "tray",
+   "z": 63,
+   "shadow_z": 62,
+   "default": "nightstand-tray-cj-black-walnut-rect-tray",
+   "order": [
+    "nightstand-tray-cj-black-walnut-rect-tray",
+    "tray-cj-dark-wood-footed-30x20"
+   ],
+   "sets": {
+    "nightstand-tray-cj-black-walnut-rect-tray": {
+     "default": true,
+     "layer": "layers/tray/nightstand-tray-cj-black-walnut-rect-tray-fix1.png",
+     "shadow": "shadows/tray/nightstand-tray-cj-black-walnut-rect-tray.png",
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "tray-cj-dark-wood-footed-30x20": {
+     "products": [
+      {
+       "card_id": "tray-cj-dark-wood-footed-30x20",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/tray-cj-dark-wood-footed-30x20.json",
+       "sku": "CJYD298589002BY",
+       "option": null,
+       "role": "tray"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/M0-J/tray/tray-cj-dark-wood-footed-30x20.png",
+     "shadow": "fb158/shadows/M0-J/tray/tray-cj-dark-wood-footed-30x20.png",
+     "alpha_px": 10260,
+     "alpha_255_px": 8354,
+     "shadow_px": 11144,
+     "bbox_px": [
+      1129,
+      1241,
+      1355,
+      1291
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.956,
+       "rough": 0.465,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 12,
+     "option_in_wheel": 2,
+     "size_drawn_cm": {
+      "width": 30,
+      "depth": 20,
+      "height": 4
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 1009.8,
+      "foot": [
+       [
+        1243,
+        1281,
+        720,
+        0.06
+       ]
+      ],
+      "body": "footed30"
+     },
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-p1.json",
+     "rnd2": {
+      "changed_outside": 2897
+     },
+     "qa": "waits on QA"
+    }
+   }
+  }
+ },
+ "neighbours": [
+  {
+   "slot": "curtains",
+   "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "z": 10,
+   "layer": "fb158/layers/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502--clean.png",
+   "replaces": {
+    "layer": "layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+    "shadow": "shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+   },
+   "shadow": "fb158/shadows/M0-J/curtains/curtains-aliexpress-linen-blend-s-fold-180502--clean.png",
+   "what": "the whole curtain of fb154 (waits on QA there)",
+   "bbox_px": [
+    627,
+    223,
+    764,
+    1145
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.911,
+     "rough": 0.216,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 13,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "qa": "waits on QA"
+  },
+  {
+   "slot": "vase",
+   "product": "vase-cj-black-matte-stoneware-jar-30-style4",
+   "z": 16,
+   "layer": "fb158/layers/M0-J/vase/vase-cj-black-matte-stoneware-jar-30-style4--clean.png",
+   "replaces": {
+    "layer": "layers/vase/vase-cj-black-matte-stoneware-jar-30-style4-fix1.png",
+    "shadow": "shadows/vase/vase-cj-black-matte-stoneware-jar-30-style4.png"
+   },
+   "shadow": "fb158/shadows/M0-J/vase/vase-cj-black-matte-stoneware-jar-30-style4--clean.png",
+   "what": "the clean twigs of fb154 (waits on QA there)",
+   "bbox_px": [
+    542,
+    832,
+    701,
+    1164
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.386,
+     "rough": 1.325,
+     "ok": false
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 42,
+     "note": false,
+     "ok": true
+    },
+    "ok": false
+   },
+   "qa": "waits on QA"
+  },
+  {
+   "slot": "candle-holders",
+   "product": "candle-holders-aliexpress-matte-black-iron-pillar-set2",
+   "z": 65,
+   "layer": "fb158/layers/M0-J/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2--clean.png",
+   "replaces": {
+    "layer": "layers/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2-fix1.png",
+    "shadow": "shadows/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2.png"
+   },
+   "shadow": "fb158/shadows/M0-J/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2--clean.png",
+   "what": "the candles and their dishes alone, without the pieces of sofa and table their layer carried",
+   "bbox_px": [
+    1166,
+    1170,
+    1303,
+    1263
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.926,
+     "rough": 1.165,
+     "ok": false
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": false
+   },
+   "qa": "waits on QA"
+  },
+  {
+   "slot": "cushions",
+   "product": "set-A",
+   "z": 55,
+   "layer": "fb158/layers/M0-J/cushions/set-A--clean.png",
+   "replaces": {
+    "layer": "layers/cushions/set-A-fix1.png",
+    "shadow": "shadows/cushions/set-A.png"
+   },
+   "shadow": "fb158/shadows/M0-J/cushions/set-A--clean.png",
+   "what": "a whole clean surface where the old pieces had left holes and marks",
+   "bbox_px": [
+    968,
+    1006,
+    1875,
+    1290
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.867,
+     "rough": 0.369,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 9,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "qa": "waits on QA"
+  },
+  {
+   "slot": "sofa-cover",
+   "product": "sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230",
+   "z": 50,
+   "layer": "fb158/layers/M0-J/sofa-cover/sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230--clean.png",
+   "replaces": {
+    "layer": "layers/sofa-cover/sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230.png",
+    "shadow": "shadows/sofa-cover/sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230.png"
+   },
+   "shadow": "fb158/shadows/M0-J/sofa-cover/sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230--clean.png",
+   "what": "a whole clean surface where the old pieces had left holes and marks",
+   "bbox_px": [
+    879,
+    1048,
+    1475,
+    1248
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.731,
+     "rough": 0.417,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "qa": "waits on QA"
+  },
+  {
+   "slot": "fixed-furniture",
+   "product": "fixed-furniture-m0j-sofa-table",
+   "z": 40,
+   "layer": "fb158/layers/M0-J/fixed-furniture/fixed-furniture-m0j-sofa-table--clean.png",
+   "replaces": {
+    "layer": "layers/fixed-furniture/fixed-furniture-m0j-sofa-table.png",
+    "shadow": "shadows/fixed-furniture/fixed-furniture-m0j-sofa-table.png"
+   },
+   "shadow": "fb158/shadows/M0-J/fixed-furniture/fixed-furniture-m0j-sofa-table--clean.png",
+   "what": "a whole clean surface where the old pieces had left holes and marks",
+   "bbox_px": [
+    650,
+    1047,
+    1846,
+    1530
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 0.89,
+     "rough": 0.446,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 56,
+     "torn": 190,
+     "note": true,
+     "ok": true
+    },
+    "ok": true
+   },
+   "qa": "waits on QA"
+  },
+  {
+   "slot": "tray",
+   "product": "nightstand-tray-cj-black-walnut-rect-tray",
+   "z": 63,
+   "layer": "fb158/layers/M0-J/tray/nightstand-tray-cj-black-walnut-rect-tray--clean.png",
+   "replaces": {
+    "layer": "layers/tray/nightstand-tray-cj-black-walnut-rect-tray-fix1.png",
+    "shadow": "shadows/tray/nightstand-tray-cj-black-walnut-rect-tray.png"
+   },
+   "shadow": "fb158/shadows/M0-J/tray/nightstand-tray-cj-black-walnut-rect-tray--clean.png",
+   "what": "a whole clean surface where the old pieces had left holes and marks",
+   "bbox_px": [
+    1147,
+    1248,
+    1336,
+    1281
+   ],
+   "edge_gates": {
+    "jag": {
+     "soft": 1.0,
+     "rough": 0.331,
+     "ok": true
+    },
+    "shadow": {
+     "cut": 0,
+     "torn": 0,
+     "note": false,
+     "ok": true
+    },
+    "ok": true
+   },
+   "qa": "waits on QA"
+  }
+ ],
+ "neighbours_note": "on together with the options of this file (on the default picture they change nothing that is seen, or take off a fault named in \"what\")"
+}

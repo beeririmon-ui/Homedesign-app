@@ -1,0 +1,121 @@
+{
+ "id": "FB158-c4",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "prompt": "This image is a contact sheet of 4 separate photographs of finished rooms, divided by plain grey lines. Keep the sheet exactly: the same grid, the same grey lines, every photograph in its own cell with the same framing, camera, perspective, light and colours. Do not move, zoom, crop, mix or re-frame anything. In each photograph change ONLY what is written for it; every other thing stays exactly the same, pixel for pixel.\nTOP LEFT: the head of a bed: two caramel cotton pillows leaning on a dark walnut headboard above a cream folded duvet edge. The middle was cut out. Repair it so that the surface is whole and empty: the two caramel pillows are complete, soft and full, they meet in the middle with a narrow gap that shows a little of the walnut headboard, and both stand behind the straight upper edge of the cream duvet. Nothing lies in front of them.\nTOP RIGHT: the head of a bed: two caramel cotton pillows leaning on a walnut headboard above a cream duvet. The middle was cut out. Repair it so that the surface is whole and empty: the pale outline and the wood-coloured hole are gone; the two caramel pillows are complete, soft and full, and overlap or meet in the middle; both stand behind the upper edge of the cream duvet. Nothing lies in front of them.\nBOTTOM LEFT: a light oak wall shelf with a framed picture in a black frame on the left. Repair it so that the surface is whole and empty: the grey vase-shaped cut-out and the white and black torn spots beside the frame are gone; the plain pale plaster wall continues evenly with the soft glow of the lamp, the right side of the black frame is one straight clean bar, and the shelf edge is one clean line.\nBOTTOM RIGHT: a pale stone kitchen counter with a low stone upstand and a pale plaster wall. Repair it so that the surface is whole and empty: the bottle-shaped grey outline and the grey blocks round it are gone; wall, upstand and counter continue evenly.\nReal photograph quality: true material, fine natural texture, the light and the shadows of that room. No lettering, logo, label or number anywhere. No glow, halo or pale outline around an object. Add nothing else.",
+ "inputs": "one contact sheet of our own room pictures (no supplier image)",
+ "sheet_sha256": "253ce2a6ec9d59c3263b36500d6f6c9ac22fc5c2abd5bc4c8ea061aa5f3687dd",
+ "raw": "assets/renders/fb158-2026-12-30/raw/c4.webp",
+ "tiles": [
+  {
+   "id": "wm0-pillow",
+   "box_px": [
+    1110,
+    720,
+    1610,
+    1001
+   ],
+   "register": {
+    "method": "ecc-affine",
+    "inliers": 12,
+    "median_residual_px": 0.799,
+    "unchanged_share": 0.0282,
+    "affine": [
+     [
+      1.0056,
+      0.0055,
+      -4.3201
+     ],
+     [
+      0.0012,
+      1.0008,
+      -0.2761
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wm1-pillow",
+   "box_px": [
+    1090,
+    610,
+    1590,
+    891
+   ],
+   "register": {
+    "method": "sift-affine",
+    "inliers": 94,
+    "median_residual_px": 0.647,
+    "unchanged_share": 0.086,
+    "affine": [
+     [
+      1.0,
+      -0.0003,
+      -0.0197
+     ],
+     [
+      -0.0003,
+      1.0001,
+      0.0293
+     ]
+    ]
+   }
+  },
+  {
+   "id": "nd2-shelf",
+   "box_px": [
+    260,
+    300,
+    580,
+    480
+   ],
+   "register": {
+    "method": "ecc-affine",
+    "inliers": 0,
+    "median_residual_px": null,
+    "unchanged_share": 0.0292,
+    "affine": [
+     [
+      1.0005,
+      -0.0028,
+      0.2882
+     ],
+     [
+      0.0102,
+      1.016,
+      -12.3549
+     ]
+    ]
+   }
+  },
+  {
+   "id": "nd2-sink",
+   "box_px": [
+    380,
+    600,
+    680,
+    769
+   ],
+   "register": {
+    "method": "ecc-affine",
+    "inliers": 0,
+    "median_residual_px": null,
+    "unchanged_share": 0.365,
+    "affine": [
+     [
+      1.0,
+      0.0219,
+      -11.5338
+     ],
+     [
+      -0.0003,
+      0.9964,
+      3.3684
+     ]
+    ]
+   }
+  }
+ ],
+ "usd": 0.102,
+ "ledger": "status/render-ledger.json"
+}

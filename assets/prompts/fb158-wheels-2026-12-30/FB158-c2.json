@@ -1,0 +1,121 @@
+{
+ "id": "FB158-c2",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "prompt": "This image is a contact sheet of 4 separate photographs of finished rooms, divided by plain grey lines. Keep the sheet exactly: the same grid, the same grey lines, every photograph in its own cell with the same framing, camera, perspective, light and colours. Do not move, zoom, crop, mix or re-frame anything. In each photograph change ONLY what is written for it; every other thing stays exactly the same, pixel for pixel.\nTOP LEFT: on the dark weathered wood table stands an oval brown wood tray with the blurred remains of a bowl in it. Take the remains of the bowl away: the tray is whole and EMPTY, at exactly the same place, size, outline and flat angle, its flat wood inside with fine grain visible, a low even rim all round.\nTOP RIGHT: the left end of an oak coffee table in front of a grey-beige sofa. Repair it so that the surface is whole and empty: the pale cut-out shapes on the arm of the sofa and on the table are gone; the arm of the sofa goes down in one piece in the same woven fabric behind the table, and the oak table top is whole with even grain up to its back edge.\nBOTTOM LEFT: a rustic brown wood coffee table in front of a white plastered bench. Repair it so that the surface is whole and empty: the pieces of a tray and the dark and pale cut-out shapes on it are gone; the same old planks and gaps run through to the back edge, which is one clean line.\nBOTTOM RIGHT: on a rustic brown wood table stands a small oval brown wood tray, with two cream pillar candles on black iron dishes on it. Parts of the tray and of the right dish are missing. Make them whole: the tray is one complete long oval of brown wood with a low rim under both candles, and the right iron dish is complete, just like the left one. No bowl. The rest of the table is whole planks.\nReal photograph quality: true material, fine natural texture, the light and the shadows of that room. No lettering, logo, label or number anywhere. No glow, halo or pale outline around an object. Add nothing else.",
+ "inputs": "one contact sheet of our own room pictures (no supplier image)",
+ "sheet_sha256": "59e13eabd552bbc596c45a38101065d25342e3b34e77cd0237fc3c1e01c06ba2",
+ "raw": "assets/renders/fb158-2026-12-30/raw/c2.webp",
+ "tiles": [
+  {
+   "id": "boho-tray",
+   "box_px": [
+    1560,
+    1140,
+    1920,
+    1342
+   ],
+   "register": {
+    "method": "sift-affine",
+    "inliers": 335,
+    "median_residual_px": 0.908,
+    "unchanged_share": 0.6762,
+    "affine": [
+     [
+      0.9998,
+      -0.0001,
+      0.3252
+     ],
+     [
+      -0.0003,
+      1.0001,
+      0.1383
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ja-bowl",
+   "box_px": [
+    680,
+    1080,
+    1080,
+    1305
+   ],
+   "register": {
+    "method": "ecc-affine",
+    "inliers": 35,
+    "median_residual_px": 0.651,
+    "unchanged_share": 0.5935,
+    "affine": [
+     [
+      1.0003,
+      -0.0046,
+      0.4217
+     ],
+     [
+      -0.0004,
+      0.9998,
+      0.4396
+     ]
+    ]
+   }
+  },
+  {
+   "id": "med-table",
+   "box_px": [
+    1480,
+    1180,
+    1880,
+    1405
+   ],
+   "register": {
+    "method": "sift-affine",
+    "inliers": 192,
+    "median_residual_px": 0.722,
+    "unchanged_share": 0.8343,
+    "affine": [
+     [
+      1.0002,
+      -0.0004,
+      0.0832
+     ],
+     [
+      -0.0002,
+      0.9999,
+      0.1392
+     ]
+    ]
+   }
+  },
+  {
+   "id": "med-tray",
+   "box_px": [
+    1480,
+    1180,
+    1880,
+    1405
+   ],
+   "register": {
+    "method": "sift-affine",
+    "inliers": 178,
+    "median_residual_px": 0.825,
+    "unchanged_share": 0.5364,
+    "affine": [
+     [
+      1.0003,
+      0.0002,
+      -0.3255
+     ],
+     [
+      0.0001,
+      0.9994,
+      0.2916
+     ]
+    ]
+   }
+  }
+ ],
+ "usd": 0.102,
+ "ledger": "status/render-ledger.json"
+}

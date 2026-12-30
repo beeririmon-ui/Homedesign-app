@@ -1,0 +1,104 @@
+{
+ "id": "nordic-dining-d2-wheels-fb158",
+ "frame": "D2N",
+ "frames": [
+  "D2N"
+ ],
+ "room_file": "dining-d2.nordic",
+ "room": "dining-d2",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "paths_from": "assets/renders/dining/nordic/dn-2026-12-09",
+ "of": "assets/renders/dining/nordic/dn-2026-12-09/layers/manifest-fb94b-D2N.json",
+ "note": "FB158 thin wheels (2026-12-30): options only, wait on QA. Paths resolve from paths_from. The layers are in the space of the frame before its grade, like every layer of the room",
+ "layers": [],
+ "wheels": {
+  "paper-towel-holder": {
+   "slot": "paper-towel-holder",
+   "z": 60,
+   "shadow_z": 60,
+   "default": "paper-towel-holder-cj-beech-upright-31",
+   "order": [
+    "paper-towel-holder-cj-beech-upright-31",
+    "paper-towel-holder-cj-light-wood-post"
+   ],
+   "sets": {
+    "paper-towel-holder-cj-beech-upright-31": {
+     "default": true,
+     "layer": "layers/paper-towel-holder/paper-towel-holder-cj-beech-upright-31-fix3.png",
+     "shadow": null,
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "paper-towel-holder-cj-light-wood-post": {
+     "products": [
+      {
+       "card_id": "paper-towel-holder-cj-light-wood-post",
+       "card": "data/leads/thin-wheels-2026-12-30/cards/paper-towel-holder-cj-light-wood-post.json",
+       "sku": "CJJT121302901AZ",
+       "option": null,
+       "role": "paper-towel-holder"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb158/layers/D2N/paper-towel-holder/paper-towel-holder-cj-light-wood-post.png",
+     "shadow": "fb158/shadows/D2N/paper-towel-holder/paper-towel-holder-cj-light-wood-post.png",
+     "alpha_px": 8884,
+     "alpha_255_px": 7798,
+     "shadow_px": 4827,
+     "bbox_px": [
+      1449,
+      571,
+      1525,
+      743
+     ],
+     "edge_gates": {
+      "jag": {
+       "soft": 0.933,
+       "rough": 0.691,
+       "ok": true
+      },
+      "shadow": {
+       "cut": 0,
+       "torn": 0,
+       "note": false,
+       "ok": true
+      },
+      "ok": true
+     },
+     "order_row": 201,
+     "option_in_wheel": 2,
+     "proposed_default": true,
+     "size_drawn_cm": {
+      "width": 14,
+      "depth": 14,
+      "height": 32
+     },
+     "method": "3D body at the size of the SKU in the camera of the frame, then one edit to the real material",
+     "perspective": {
+      "horizon_y": 640.9,
+      "foot": [
+       [
+        1487,
+        741,
+        530,
+        0.0
+       ]
+      ],
+      "body": "postroll"
+     },
+     "backdrop": "the layer carries the repaired surface round the piece: the plate has a mark of the old one there",
+     "made": "scripts/render/fb158_opt.py",
+     "prompt_record": "assets/prompts/fb158-wheels-2026-12-30/FB158-r2.json",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "qa": "waits on QA"
+    }
+   }
+  }
+ }
+}
