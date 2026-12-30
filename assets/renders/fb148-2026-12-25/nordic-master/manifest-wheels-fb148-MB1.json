@@ -958,8 +958,8 @@
     "run_list_id": "RL-nordic-master-MB1-o3-pillowcases",
     "step": "o3-pillowcases",
     "sku": "CJYD223749804DW",
-    "layer": "layers/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png",
-    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png",
+    "layer": "layers/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white--fix18c.png",
+    "shadow": "shadows/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white--fix18c.png",
     "edge_gates": {
      "jag": {
       "soft": 0.962,
@@ -991,7 +991,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "master sweep, 2026-12-30",
+     "by": "scripts/render/fb150_fix18c_masters.py",
+     "what": "the headboard and the mattress beside the pillows keep their own colour: only the cloth is half white",
+     "previous": {
+      "layer": "layers/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png",
+      "shadow": "shadows/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png"
+     }
+    }
    }
   ],
   "throw": [

@@ -967,12 +967,12 @@
     "run_list_id": "RL-modern-country-master-MB1-o2-throw",
     "step": "o2-throw",
     "sku": "CJYD308038203CX",
-    "layer": "layers/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2.png",
-    "shadow": "shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2.png",
+    "layer": "layers/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2--fix18c.png",
+    "shadow": "shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2--fix18c.png",
     "edge_gates": {
      "jag": {
       "soft": 1.0,
-      "rough": 0.791,
+      "rough": 0.664,
       "ok": true
      },
      "shadow": {
@@ -1014,7 +1014,16 @@
     "rnd2": {
      "changed_outside": 0
     },
-    "default": false
+    "default": false,
+    "fix": {
+     "round": "master sweep, 2026-12-30",
+     "by": "scripts/render/fb150_fix18c_masters.py",
+     "what": "the torn side of the throw closed with its own weave",
+     "previous": {
+      "layer": "layers/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2.png",
+      "shadow": "shadows/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2.png"
+     }
+    }
    },
    {
     "slot": "throw",
