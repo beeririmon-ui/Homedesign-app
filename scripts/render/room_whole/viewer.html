@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>חדר שינה בוהו, כל הגלגלים</title>
+<meta name="claude:search" content="Interactive boho bedroom in Hebrew with every product wheel. The person picks a camera view, picks a product place such as curtain, lamp, blanket or cushion, and swaps the product in the photo, with its own light and shadow. Dark page with a full photo on top and controls below.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;background:#14110f;color:#f3ebe0;font:16px/1.4 "Heebo",Arial,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#s{flex:1;overflow:auto;direction:ltr;background:#000;min-height:0}
+#r{position:relative;isolation:isolate;margin:auto;overflow:hidden}
+#r img{position:absolute;display:block;-webkit-user-select:none;user-select:none}
+#r .f{inset:0;width:100%;height:100%}
+footer{padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:grid;gap:10px;width:100%;max-width:760px;margin:auto}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+button{min-height:44px;border:1px solid #5a4d40;border-radius:22px;background:none;color:inherit;font:inherit;font-size:15px;padding:0 14px;cursor:pointer;flex:none}
+#v button{flex:1}
+button[aria-pressed=true]{background:#dcb883;border-color:#dcb883;color:#1d1712;font-weight:700}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#o{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#o button{border-radius:14px;padding:4px 4px 7px;font-size:13px;line-height:1.2;white-space:normal;overflow:hidden;min-height:112px;display:flex;flex-direction:column;gap:5px}
+#o img{display:block;width:100%;height:62px;object-fit:contain;border-radius:10px;background:#efe6da;padding:3px}
+</style></head><body>
+<div id="s" tabindex="0" aria-label="תמונת החדר, אפשר לגרור"><div id="r"><p dir="rtl" style="padding:24px">טוען את החדר…</p></div></div>
+<footer>
+<div class="row" id="v"><button data-f="mb0" aria-pressed="true">מול המיטה</button><button data-f="mb1" aria-pressed="false">מהצד</button><button id="z" aria-pressed="false">תקריב</button></div>
+<div class="row" id="t"></div><div id="o"></div>
+</footer>
+<script>{
+const $=i=>document.getElementById(i),W=2720,H=1530;let D,P={},f='mb0',slot='cushions',z=0;const pick={mb0:{},mb1:{}};
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const cur=()=>D[f].find(s=>s.s==slot)||D[f][0];
+const box=s=>{const o=s.o.map(x=>x.l.at(-1)).filter(Boolean),x0=Math.min(...o.map(l=>l[1])),x1=Math.max(...o.map(l=>l[1]+l[3])),y0=Math.min(...o.map(l=>l[2])),y1=Math.max(...o.map(l=>l[2]+l[4]));let cx=(x0+x1)/2,cy=(y0+y1)/2;if(s.s=='bedside-sconces')cx=x1-120;return[cx/W,cy/H]};
+const size=(c)=>{const s=$('s'),w0=s.clientWidth,h0=s.clientHeight,r=$('r'),px=(s.scrollLeft+w0/2)/(r.offsetWidth||1),py=(s.scrollTop+h0/2)/(r.offsetHeight||1),h=Math.max(h0,w0*H/W)*(z?2.2:1),w=h*W/H;r.style.width=w+'px';r.style.height=h+'px';s.scrollLeft=(c?c[0]:px)*w-w0/2;s.scrollTop=(c?c[1]:py)*h-h0/2};
+const room=()=>{$('r').innerHTML=`<img class="f" src="${P[`a/${f}.webp`]}" alt="חדר השינה בסגנון בוהו">`+D[f].map(s=>(s.o[pick[f][s.s]||0].l).map(l=>`<img alt="" src="${P[l[0]]}" style="left:${l[1]/W*100}%;top:${l[2]/H*100}%;width:${l[3]/W*100}%;height:${l[4]/H*100}%;mix-blend-mode:${l[5]}">`).join('')).join('')};
+const ui=()=>{const c=cur();slot=c.s;document.querySelectorAll('#v [data-f]').forEach(b=>b.ariaPressed=b.dataset.f==f);$('z').ariaPressed=!!z;
+$('t').innerHTML=D[f].filter(s=>s.o.length>1).map(s=>`<button data-s="${s.s}" aria-pressed="${s.s==slot}">${s.t}</button>`).join('');
+$('o').innerHTML=c.o.map((o,i)=>`<button data-i="${i}" aria-pressed="${i==(pick[f][c.s]||0)}">${o.l.length?`<img alt="" ${c.s=='bedside-sconces'?'style="object-fit:cover;object-position:right"':''} src="${P[o.l.at(-1)[0]]}">`:`<img alt="" src="${P['a/bed.webp']}">`}${esc(o.n)}</button>`).join('')};
+$('v').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='z'){z=1-z;ui();size(box(cur()));return}f=b.dataset.f;room();ui();size(box(cur()))};
+$('t').onclick=e=>{const b=e.target.closest('button');if(!b)return;slot=b.dataset.s;const x=$('t').scrollLeft;ui();$('t').scrollLeft=x;size(box(cur()))};
+$('o').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick[f][slot]=+b.dataset.i;const o=D[f=='mb0'?'mb1':'mb0'].find(s=>s.s==slot),n=cur().o[+b.dataset.i].n,j=o?o.o.findIndex(x=>x.n==n):-1;if(j>=0)pick[f=='mb0'?'mb1':'mb0'][slot]=j;room();ui()};
+const get=u=>fetch(u).then(r=>r.json());Promise.all([get('room.json'),get('pictures.json')]).then(([d,p])=>{D=d;for(const [k,b] of p)P[k]=URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt())],{type:'image/webp'}));room();ui();size(box(cur()));const ro=new ResizeObserver(()=>size());ro.observe($('s'))});
+}</script></body></html>
