@@ -1,0 +1,1203 @@
+{
+ "date": "2026-12-30",
+ "release": "MOCK66",
+ "final": false,
+ "after": "docs/qa/mock66-site-changes-2026-12-30.json",
+ "counts": {
+  "entries": 31,
+  "apply_now": 25,
+  "on_hold": 6,
+  "by_action": {
+   "add": 7,
+   "replace": 24
+  }
+ },
+ "fields": "default: is this layer the default of its slot after the release. z: order in the render manifest (the site renumbers). option null = the card variant is named by step and sku. old_layer and json_pointers were read from the site manifests on disk. apply after MOCK65: old_layer and json_pointers were read from the MOCK65 working copy, not from the repo. set_sale: the picture stays, sale = soon. replace_product: another product takes the same place (product, sku, layer and shadow change together). set_default: the option at the pointer becomes the default . set_variant: same picture, another colour of the card is sold. remove_option: the option leaves the wheel",
+ "sets": {
+  "set:master.japandi.bed": "שבעת הקבצים יחד; אחד לבד עדיין מראה שאריות של האחרים",
+  "set:living-room.boho.table": "חמשת השכנים קודם או יחד עם המגש",
+  "set:living-room.japandi.table": "השכנים קודם או יחד עם המגש",
+  "set:<children room>.bed": "אחרי שורות המיטה של MOCK66 לאותו חדר",
+  "set:<master frame>.bed": "החלפות עצמאיות, אפשר מיד"
+ },
+ "entries": [
+  {
+   "frame": "boy.japandi",
+   "slot": "bedding",
+   "step": "fb158-C03",
+   "option": {
+    "color": "light gray",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896249WD",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/layers/K-boy/bedding/bedding-cj-cotton-duvet-cover-light-gray-150x200.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/shadows/K-boy/bedding/bedding-cj-cotton-duvet-cover-light-gray-150x200.png",
+   "light": null,
+   "z": 70,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
+   "set": "set:boy.japandi.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "ברירת המחדל החדשה: ברירת המחדל הקיימת נעשית אפשרות. יחד עם שורות MOCK66 של המיטה. אין כרטיס נפרד לגוון: זהו וריאנט CJYD314896249WD בכרטיס milk-tea. מלאי של הגוון לא נקרא: לבדוק ב-CJ"
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "bedding",
+   "step": "fb158-C04",
+   "option": {
+    "color": "silver gray",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896270RI",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/layers/K-boy/bedding/bedding-cj-cotton-duvet-cover-silver-gray-150x200.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/shadows/K-boy/bedding/bedding-cj-cotton-duvet-cover-silver-gray-150x200.png",
+   "light": null,
+   "z": 70,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/boy.japandi.manifest.json",
+   "set": "set:boy.japandi.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "אין כרטיס נפרד לגוון: זהו וריאנט CJYD314896270RI בכרטיס milk-tea. מלאי של הגוון לא נקרא: לבדוק ב-CJ"
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "bedding",
+   "step": "fb158-C05",
+   "option": {
+    "color": "light gray",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896249WD",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-light-gray-150x200.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-light-gray-150x200.png",
+   "light": null,
+   "z": 70,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/girl.japandi.manifest.json",
+   "set": "set:girl.japandi.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products; וגם שילוב: לנקות קודם את o2-pillowcase",
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "ברירת המחדל החדשה אחרי שני החסמים; עד אז נשארת הקיימת. אין כרטיס נפרד לגוון: זהו וריאנט CJYD314896249WD בכרטיס milk-tea. מלאי של הגוון לא נקרא: לבדוק ב-CJ"
+  },
+  {
+   "frame": "girl.boho",
+   "slot": "bedding",
+   "step": "fb158-C09",
+   "option": {
+    "color": "milk tea",
+    "size": "150x200"
+   },
+   "product": "bedding-cj-cotton-duvet-cover-milk-tea-150x200",
+   "sku": "CJYD314896240NM",
+   "layer": "assets/renders/fb148-2026-12-25/boho-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-milk-tea-150x200.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-girl/fb158/shadows/K-girl/bedding/bedding-cj-cotton-duvet-cover-milk-tea-150x200.png",
+   "light": null,
+   "z": 70,
+   "default": true,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "site/tools/tour/fb148/girl.boho.manifest.json",
+   "set": "set:girl.boho.bed",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json אל data/products",
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "ברירת המחדל החדשה: הקיימת (Dune) ירדה מהמדף"
+  },
+  {
+   "frame": "living-room.boho",
+   "slot": "tray",
+   "step": "fb158-2",
+   "option": null,
+   "product": "tray-cj-acacia-octagon-25",
+   "sku": "CJJJJTJT22692-MTP1017 35",
+   "layer": "assets/renders/living-room/boho/m0b-2026-12-09/fb158/layers/M0-B/tray/tray-cj-acacia-octagon-25.png",
+   "shadow": "assets/renders/living-room/boho/m0b-2026-12-09/fb158/shadows/M0-B/tray/tray-cj-acacia-octagon-25.png",
+   "light": null,
+   "z": 63,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/living-room/boho/m0b-2026-12-09/manifest-m0b-split-fix2.json",
+   "set": "set:living-room.boho.table",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/tray-cj-acacia-octagon-25.json אל data/products",
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "יחד עם השכנים של אותו set"
+  },
+  {
+   "frame": "living-room.modern-country",
+   "slot": "vase",
+   "step": "fb158-9",
+   "option": null,
+   "product": "vase-cj-white-milk-jug-28",
+   "sku": "CJYD276395101AZ",
+   "layer": "assets/renders/living-room/modern-country/m0mc-2026-12-05/fb158/layers/M0-MC/vase/vase-cj-white-milk-jug-28.png",
+   "shadow": "assets/renders/living-room/modern-country/m0mc-2026-12-05/fb158/shadows/M0-MC/vase/vase-cj-white-milk-jug-28.png",
+   "light": null,
+   "z": 16,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/manifest-fb94c.json",
+   "set": "set:living-room.modern-country.vase",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "בלי השכבות השכנות שבמניפסט: הן לא נוגעות באדן"
+  },
+  {
+   "frame": "living-room.japandi",
+   "slot": "tray",
+   "step": "fb158-12",
+   "option": null,
+   "product": "tray-cj-dark-wood-footed-30x20",
+   "sku": "CJYD298589002BY",
+   "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb158/layers/M0-J/tray/tray-cj-dark-wood-footed-30x20.png",
+   "shadow": "assets/renders/living-room/japandi/m0j-2026-12-03/fb158/shadows/M0-J/tray/tray-cj-dark-wood-footed-30x20.png",
+   "light": null,
+   "z": 63,
+   "default": false,
+   "action": "add",
+   "json_pointers": [],
+   "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-fix1-fb94c.json",
+   "set": "set:living-room.japandi.table",
+   "hold": "הכרטיס רק ב-data/leads: להעביר את data/leads/thin-wheels-2026-12-30/cards/tray-cj-dark-wood-footed-30x20.json אל data/products",
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "יחד עם השכנים של אותו set"
+  },
+  {
+   "frame": "living-room.boho",
+   "slot": "bowl",
+   "step": null,
+   "option": null,
+   "product": "bowl-aliexpress-carved-paulownia-dough-bowl-25-223208",
+   "sku": null,
+   "layer": "assets/renders/living-room/boho/m0b-2026-12-09/fb158/layers/M0-B/bowl/bowl-aliexpress-carved-paulownia-dough-bowl-25-223208--clean.png",
+   "shadow": "assets/renders/living-room/boho/m0b-2026-12-09/fb158/shadows/M0-B/bowl/bowl-aliexpress-carved-paulownia-dough-bowl-25-223208--clean.png",
+   "light": null,
+   "z": 65,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/living-room/boho/m0b-2026-12-09/layers/bowl/bowl-aliexpress-carved-paulownia-dough-bowl-25-223208.png",
+   "json_pointers": [
+    "/layers/15"
+   ],
+   "manifest": "assets/renders/living-room/boho/m0b-2026-12-09/manifest-m0b-split-fix2.json",
+   "set": "set:living-room.boho.table",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "שכבה נקייה; משפרת גם את ברירת המחדל של היום. אפשר בלי לחכות לכרטיס"
+  },
+  {
+   "frame": "living-room.boho",
+   "slot": "candle-holders",
+   "step": null,
+   "option": null,
+   "product": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+   "sku": null,
+   "layer": "assets/renders/living-room/boho/m0b-2026-12-09/fb158/layers/M0-B/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--clean.png",
+   "shadow": "assets/renders/living-room/boho/m0b-2026-12-09/fb158/shadows/M0-B/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze--clean.png",
+   "light": null,
+   "z": 65,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/living-room/boho/m0b-2026-12-09/layers/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze-fix1.png",
+   "json_pointers": [
+    "/layers/14"
+   ],
+   "manifest": "assets/renders/living-room/boho/m0b-2026-12-09/manifest-m0b-split-fix2.json",
+   "set": "set:living-room.boho.table",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "שכבה נקייה; משפרת גם את ברירת המחדל של היום. אפשר בלי לחכות לכרטיס"
+  },
+  {
+   "frame": "living-room.boho",
+   "slot": "cushions",
+   "step": null,
+   "option": null,
+   "product": "set-A",
+   "sku": null,
+   "layer": "assets/renders/living-room/boho/m0b-2026-12-09/fb158/layers/M0-B/cushions/set-A--clean.png",
+   "shadow": "assets/renders/living-room/boho/m0b-2026-12-09/fb158/shadows/M0-B/cushions/set-A--clean.png",
+   "light": null,
+   "z": 55,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/living-room/boho/m0b-2026-12-09/layers/cushions/set-A.png",
+   "json_pointers": [
+    "/layers/8"
+   ],
+   "manifest": "assets/renders/living-room/boho/m0b-2026-12-09/manifest-m0b-split-fix2.json",
+   "set": "set:living-room.boho.table",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "שכבה נקייה; משפרת גם את ברירת המחדל של היום. אפשר בלי לחכות לכרטיס"
+  },
+  {
+   "frame": "living-room.boho",
+   "slot": "sofa-cover",
+   "step": null,
+   "option": null,
+   "product": "bedspread-cj-waffle-gauze-fringe-150x200",
+   "sku": null,
+   "layer": "assets/renders/living-room/boho/m0b-2026-12-09/fb158/layers/M0-B/sofa-cover/bedspread-cj-waffle-gauze-fringe-150x200--clean.png",
+   "shadow": "assets/renders/living-room/boho/m0b-2026-12-09/fb158/shadows/M0-B/sofa-cover/bedspread-cj-waffle-gauze-fringe-150x200--clean.png",
+   "light": null,
+   "z": 50,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/living-room/boho/m0b-2026-12-09/layers/sofa-cover/bedspread-cj-waffle-gauze-fringe-150x200-fix1.png",
+   "json_pointers": [
+    "/layers/7"
+   ],
+   "manifest": "assets/renders/living-room/boho/m0b-2026-12-09/manifest-m0b-split-fix2.json",
+   "set": "set:living-room.boho.table",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "שכבה נקייה; משפרת גם את ברירת המחדל של היום. אפשר בלי לחכות לכרטיס"
+  },
+  {
+   "frame": "living-room.boho",
+   "slot": "fixed-furniture",
+   "step": null,
+   "option": null,
+   "product": "fixed-furniture-m0b-sofa-table",
+   "sku": null,
+   "layer": "assets/renders/living-room/boho/m0b-2026-12-09/fb158/layers/M0-B/fixed-furniture/fixed-furniture-m0b-sofa-table--clean.png",
+   "shadow": "assets/renders/living-room/boho/m0b-2026-12-09/fb158/shadows/M0-B/fixed-furniture/fixed-furniture-m0b-sofa-table--clean.png",
+   "light": null,
+   "z": 40,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/living-room/boho/m0b-2026-12-09/layers/fixed-furniture/fixed-furniture-m0b-sofa-table-fix1.png",
+   "json_pointers": [
+    "/layers/6"
+   ],
+   "manifest": "assets/renders/living-room/boho/m0b-2026-12-09/manifest-m0b-split-fix2.json",
+   "set": "set:living-room.boho.table",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "שכבה נקייה; משפרת גם את ברירת המחדל של היום. אפשר בלי לחכות לכרטיס"
+  },
+  {
+   "frame": "living-room.japandi",
+   "slot": "candle-holders",
+   "step": null,
+   "option": null,
+   "product": "candle-holders-aliexpress-matte-black-iron-pillar-set2",
+   "sku": null,
+   "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb158/layers/M0-J/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2--clean.png",
+   "shadow": "assets/renders/living-room/japandi/m0j-2026-12-03/fb158/shadows/M0-J/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2--clean.png",
+   "light": null,
+   "z": 65,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2-fix1.png",
+   "json_pointers": [
+    "/layers/12"
+   ],
+   "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-fix1-fb94c.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-r1-fix1-fb94c.json",
+     "json_pointers": [
+      "/layers/12"
+     ]
+    }
+   ],
+   "set": "set:living-room.japandi.table",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "שכבה נקייה; משפרת גם את ברירת המחדל של היום. אפשר בלי לחכות לכרטיס"
+  },
+  {
+   "frame": "living-room.japandi",
+   "slot": "cushions",
+   "step": null,
+   "option": null,
+   "product": "set-A",
+   "sku": null,
+   "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb158/layers/M0-J/cushions/set-A--clean.png",
+   "shadow": "assets/renders/living-room/japandi/m0j-2026-12-03/fb158/shadows/M0-J/cushions/set-A--clean.png",
+   "light": null,
+   "z": 55,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/cushions/set-A-fix1.png",
+   "json_pointers": [
+    "/layers/9"
+   ],
+   "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-fix1-fb94c.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-r1-fix1-fb94c.json",
+     "json_pointers": [
+      "/layers/9"
+     ]
+    }
+   ],
+   "set": "set:living-room.japandi.table",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "שכבה נקייה; משפרת גם את ברירת המחדל של היום. אפשר בלי לחכות לכרטיס"
+  },
+  {
+   "frame": "living-room.japandi",
+   "slot": "sofa-cover",
+   "step": null,
+   "option": null,
+   "product": "sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230",
+   "sku": null,
+   "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb158/layers/M0-J/sofa-cover/sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230--clean.png",
+   "shadow": "assets/renders/living-room/japandi/m0j-2026-12-03/fb158/shadows/M0-J/sofa-cover/sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230--clean.png",
+   "light": null,
+   "z": 50,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/sofa-cover/sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230.png",
+   "json_pointers": [
+    "/layers/8"
+   ],
+   "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-fix1-fb94c.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-r1-fix1-fb94c.json",
+     "json_pointers": [
+      "/layers/8"
+     ]
+    }
+   ],
+   "set": "set:living-room.japandi.table",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "שכבה נקייה; משפרת גם את ברירת המחדל של היום. אפשר בלי לחכות לכרטיס"
+  },
+  {
+   "frame": "living-room.japandi",
+   "slot": "fixed-furniture",
+   "step": null,
+   "option": null,
+   "product": "fixed-furniture-m0j-sofa-table",
+   "sku": null,
+   "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb158/layers/M0-J/fixed-furniture/fixed-furniture-m0j-sofa-table--clean.png",
+   "shadow": "assets/renders/living-room/japandi/m0j-2026-12-03/fb158/shadows/M0-J/fixed-furniture/fixed-furniture-m0j-sofa-table--clean.png",
+   "light": null,
+   "z": 40,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/fixed-furniture/fixed-furniture-m0j-sofa-table.png",
+   "json_pointers": [
+    "/layers/7"
+   ],
+   "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-fix1-fb94c.json",
+   "also_in": [
+    {
+     "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-r1-fix1-fb94c.json",
+     "json_pointers": [
+      "/layers/7"
+     ]
+    }
+   ],
+   "set": "set:living-room.japandi.table",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30",
+   "note": "שכבה נקייה; משפרת גם את ברירת המחדל של היום. אפשר בלי לחכות לכרטיס"
+  },
+  {
+   "frame": "master-mb1.boho",
+   "slot": "pillowcases",
+   "step": "o3-pillowcases",
+   "option": null,
+   "product": "pillowcases-cj-linen-pair-coconut-button",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/boho-master/shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2--fix18c.png",
+   "light": null,
+   "z": 110,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/boho-master/layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--v2.png",
+   "json_pointers": [
+    "/wheels/pillowcases/sets/pillowcases-cj-linen-pair-coconut-button"
+   ],
+   "manifest": "site/tools/tour/fb148/master-mb1.boho.manifest.json",
+   "set": "set:master-mb1.boho.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  },
+  {
+   "frame": "master.modern-country",
+   "slot": "pillowcases",
+   "step": "o3-pillowcases",
+   "option": null,
+   "product": "pillowcases-aliexpress-french-flax-linen-envelope-50x70-pea-green-1pcs",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--fix18c.png",
+   "light": null,
+   "z": 20,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+   "json_pointers": [
+    "/wheels/pillowcases/sets/pillowcases-aliexpress-french-flax-linen-envelope-50x70-pea-green-1pcs"
+   ],
+   "manifest": "site/tools/tour/fb148/master.modern-country.manifest.json",
+   "set": "set:master.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  },
+  {
+   "frame": "master.modern-country",
+   "slot": "throw",
+   "step": "o2-throw",
+   "option": null,
+   "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/throw/throw-cj-cotton-gauze-fringe-200x230-linen--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/modern-country-master/shadows/MB0/throw/throw-cj-cotton-gauze-fringe-200x230-linen--fix18c.png",
+   "light": null,
+   "z": 30,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB0/throw/throw-cj-cotton-gauze-fringe-200x230-linen.png",
+   "json_pointers": [
+    "/wheels/throw/sets/throw-cj-cotton-gauze-fringe-200x230-linen"
+   ],
+   "manifest": "site/tools/tour/fb148/master.modern-country.manifest.json",
+   "set": "set:master.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  },
+  {
+   "frame": "master-mb1.modern-country",
+   "slot": "bedding",
+   "step": null,
+   "option": null,
+   "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+   "sku": null,
+   "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1--fix18c.png",
+   "shadow": "assets/renders/master/modern-country/fb130-2026-12-20/shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1--fix18c.png",
+   "light": null,
+   "z": 10,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png",
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-cotton-linen-gauze-cover-natural-220x240"
+   ],
+   "manifest": "site/tools/tour/fb148/master-mb1.modern-country.manifest.json",
+   "set": "set:master-mb1.modern-country.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "bedding",
+   "step": "d-bedding",
+   "option": null,
+   "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240--fix18c.png",
+   "light": null,
+   "z": 100,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+   "json_pointers": [
+    "/layers/9",
+    "/wheels/bedding/sets/bedding-cj-cotton-linen-gauze-cover-natural-220x240"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "bedding",
+   "step": "o2-bedding",
+   "option": null,
+   "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280--fix18c.png",
+   "light": null,
+   "z": 100,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.png",
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "bedding",
+   "step": "o3-bedding",
+   "option": null,
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/bedding/bedding-cj-muslin-cotton-duvet-dune--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/bedding/bedding-cj-muslin-cotton-duvet-dune--fix18c.png",
+   "light": null,
+   "z": 100,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "json_pointers": [
+    "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": "Dune ירד מהמדף: עד שיוחלף נשאר בקרוב, אבל הקובץ נכנס עם הסט"
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "cushions",
+   "step": "o2-cushions",
+   "option": null,
+   "product": "cushions-cj-linen-look-charcoal",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/cushions/cushions-cj-linen-look-charcoal--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/cushions/cushions-cj-linen-look-charcoal--fix18c.png",
+   "light": null,
+   "z": 110,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/cushions/cushions-cj-linen-look-charcoal.png",
+   "json_pointers": [
+    "/wheels/cushions/sets/cushions-cj-linen-look-charcoal"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "cushions",
+   "step": "o3-cushions",
+   "option": null,
+   "product": "cushions-cj-washed-cotton-frayed-ultimate-dark-gray",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/cushions/cushions-cj-washed-cotton-frayed--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/cushions/cushions-cj-washed-cotton-frayed--fix18c.png",
+   "light": null,
+   "z": 110,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/cushions/cushions-cj-washed-cotton-frayed.png",
+   "json_pointers": [
+    "/wheels/cushions/sets/cushions-cj-washed-cotton-frayed-ultimate-dark-gray"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "pillowcases",
+   "step": "o2-pillowcases",
+   "option": null,
+   "product": "pillowcases-aliexpress-french-flax-linen-envelope-50x70-dark-grey-1pcs",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70--fix18c.png",
+   "light": null,
+   "z": 90,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/pillowcases/pillowcases-aliexpress-french-flax-linen-envelope-50x70.png",
+   "json_pointers": [
+    "/wheels/pillowcases/sets/pillowcases-aliexpress-french-flax-linen-envelope-50x70-dark-grey-1pcs"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  },
+  {
+   "frame": "master.japandi",
+   "slot": "pillowcases",
+   "step": "o3-pillowcases",
+   "option": null,
+   "product": "pillowcases-cj-pure-linen-envelope-pair-48x74-a-pair-of-rain-and-dew-hemp",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/japandi-master/shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74--fix18c.png",
+   "light": null,
+   "z": 90,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+   "json_pointers": [
+    "/wheels/pillowcases/sets/pillowcases-cj-pure-linen-envelope-pair-48x74-a-pair-of-rain-and-dew-hemp"
+   ],
+   "manifest": "site/tools/tour/fb148/master.japandi.manifest.json",
+   "set": "set:master.japandi.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  },
+  {
+   "frame": "master-mb1.nordic",
+   "slot": "pillowcases",
+   "step": "o3-pillowcases",
+   "option": null,
+   "product": "pillowcases-cj-washed-linen-envelope-pair-48x74-half-white",
+   "sku": null,
+   "layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white--fix18c.png",
+   "shadow": "assets/renders/fb148-2026-12-25/nordic-master/shadows/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white--fix18c.png",
+   "light": null,
+   "z": 40,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/fb148-2026-12-25/nordic-master/layers/MB1/pillowcases/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white.png",
+   "json_pointers": [
+    "/wheels/pillowcases/sets/pillowcases-cj-washed-linen-envelope-pair-48x74-half-white"
+   ],
+   "manifest": "site/tools/tour/fb148/master-mb1.nordic.manifest.json",
+   "set": "set:master-mb1.nordic.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "pillowcases",
+   "step": null,
+   "option": null,
+   "product": "pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs",
+   "sku": null,
+   "layer": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs-fb77--fix18c.png",
+   "shadow": "assets/renders/master/warm-modern/stage1-2026-11-17/shadows/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs--fix18c.png",
+   "light": null,
+   "z": 50,
+   "default": true,
+   "action": "replace",
+   "old_layer": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs-fb77.png",
+   "json_pointers": [
+    "/layers/16"
+   ],
+   "manifest": "assets/renders/master/warm-modern/stage1-2026-11-17/layers/manifest-fb16-fb94c.json",
+   "set": "set:master.warm-modern.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "throw",
+   "step": null,
+   "option": null,
+   "product": "sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200",
+   "sku": null,
+   "layer": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200--fix18c.png",
+   "shadow": "assets/renders/master/warm-modern/mb1-2026-11-19/shadows/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200--fix18c.png",
+   "light": null,
+   "z": 58,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200.png",
+   "json_pointers": [
+    "/wheels/throw/sets/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200"
+   ],
+   "manifest": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-r2-nodisc-fb94c.json",
+   "set": "set:master-mb1.warm-modern.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "throw",
+   "step": null,
+   "option": null,
+   "product": "sofa-cover-cj-cotton-muslin-fringe-clay-150x200",
+   "sku": null,
+   "layer": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200--fix18c.png",
+   "shadow": "assets/renders/master/warm-modern/mb1-2026-11-19/shadows/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200--fix18c.png",
+   "light": null,
+   "z": 58,
+   "default": false,
+   "action": "replace",
+   "old_layer": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200.png",
+   "json_pointers": [
+    "/wheels/throw/sets/sofa-cover-cj-cotton-muslin-fringe-clay-150x200"
+   ],
+   "manifest": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-r2-nodisc-fb94c.json",
+   "set": "set:master-mb1.warm-modern.bed",
+   "hold": null,
+   "verdict_from": "fb158-round19-2026-12-30, fix18c",
+   "note": null
+  }
+ ],
+ "manifests_to_wire": [
+  {
+   "site_config": "site/tools/tour/boy.japandi.json",
+   "manifest": "assets/renders/fb148-2026-12-25/japandi-boy/manifest-wheels-fb158-K-boy.json",
+   "options": [
+    "bedding-cj-cotton-duvet-cover-light-gray-150x200",
+    "bedding-cj-cotton-duvet-cover-silver-gray-150x200"
+   ],
+   "leave_out": [
+    "bookends-cj-walnut-stripe-block-pair-15"
+   ],
+   "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/girl.japandi.json",
+   "manifest": "assets/renders/fb148-2026-12-25/japandi-girl/manifest-wheels-fb158-K-girl.json",
+   "options": [
+    "bedding-cj-cotton-duvet-cover-light-gray-150x200"
+   ],
+   "leave_out": [
+    "bookends-cj-walnut-stripe-block-pair-15",
+    "bedding-cj-cotton-duvet-cover-dark-green-150x200"
+   ],
+   "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/girl.boho.json",
+   "manifest": "assets/renders/fb148-2026-12-25/boho-girl/manifest-wheels-fb158-K-girl.json",
+   "options": [
+    "bedding-cj-cotton-duvet-cover-milk-tea-150x200"
+   ],
+   "leave_out": [
+    "bedding-cj-cotton-duvet-cover-yellow-150x200"
+   ],
+   "how": "rows go into the fb148 manifest of the room"
+  },
+  {
+   "site_config": "site/tools/tour/living-room.boho.json",
+   "manifest": "assets/renders/living-room/boho/m0b-2026-12-09/manifest-wheels-fb158-M0-B.json",
+   "options": [
+    "tray-cj-acacia-octagon-25"
+   ],
+   "leave_out": [],
+   "how": "wheel_manifests"
+  },
+  {
+   "site_config": "site/tools/tour/living-room.modern-country.json",
+   "manifest": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/manifest-wheels-fb158-M0-MC.json",
+   "options": [
+    "vase-cj-white-milk-jug-28"
+   ],
+   "leave_out": [
+    "bowl-cj-cream-footed-relief-23"
+   ],
+   "how": "wheel_manifests"
+  },
+  {
+   "site_config": "site/tools/tour/living-room.japandi.json",
+   "manifest": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-fb158-M0-J.json",
+   "options": [
+    "tray-cj-dark-wood-footed-30x20"
+   ],
+   "leave_out": [],
+   "how": "wheel_manifests"
+  }
+ ],
+ "not_to_add": [
+  {
+   "frame": "work.japandi",
+   "slot": "bookends",
+   "step": "fb158-132",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-work/fb158/layers/W0/bookends/bookends-cj-walnut-stripe-block-pair-15.png",
+   "why": "עובי הלוח: במק\"ט 0.9 ס\"מ (כתוב בצילום הראשי, Plate thickness 0.9CM), ובציור כ-1.5–2.3 ס\"מ (הגוף התלת-ממדי נבנה ב-2.0). נראה ב-×1–×2 כבלוק ולא כלוח דק. הפס, הגוון, הזוג, הגובה והפרספקטיבה תקינים: בלי פנים עליונות, על קצה המדף",
+   "fix": "code"
+  },
+  {
+   "frame": "work.warm-modern",
+   "slot": "bookends",
+   "step": "fb158-141",
+   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/fb158/layers/W0/bookends/bookends-cj-walnut-stripe-block-pair-15.png",
+   "why": "עובי הלוח: במק\"ט 0.9 ס\"מ (כתוב בצילום הראשי, Plate thickness 0.9CM), ובציור כ-1.5–2.3 ס\"מ (הגוף התלת-ממדי נבנה ב-2.0). נראה ב-×1–×2 כבלוק ולא כלוח דק. בנוסף: שאריות חומות של התומך הישן בין הספר הנשען לתומך הימני ובצד הספר השמאלי, ב-×2",
+   "fix": "code"
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "bookends",
+   "step": "fb158-152",
+   "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb158/layers/K-boy/bookends/bookends-cj-walnut-stripe-block-pair-15.png",
+   "why": "עובי הלוח: במק\"ט 0.9 ס\"מ (כתוב בצילום הראשי, Plate thickness 0.9CM), ובציור כ-1.5–2.3 ס\"מ (הגוף התלת-ממדי נבנה ב-2.0). נראה ב-×1–×2 כבלוק ולא כלוח דק. בנוסף: חור בצד הספר הלבן ליד התומך הימני, והקיר הירוק נראה דרכו; ולוח המתכת מצויר חצי-שקוף ומשונן מעל תחתית הספרים. שניהם ב-×2",
+   "fix": "code"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bookends",
+   "step": "fb158-153",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/bookends/bookends-cj-walnut-stripe-block-pair-15.png",
+   "why": "עובי הלוח: במק\"ט 0.9 ס\"מ (כתוב בצילום הראשי, Plate thickness 0.9CM), ובציור כ-1.5–2.3 ס\"מ (הגוף התלת-ממדי נבנה ב-2.0). נראה ב-×1–×2 כבלוק ולא כלוח דק. בנוסף: אותו חור בצד הספר הלבן, כאן כפס ורוד בהיר שנראה ב-×1–×2; ואותו לוח חצי-שקוף מעל תחתית הספרים",
+   "fix": "code"
+  },
+  {
+   "frame": "boy.japandi",
+   "slot": "bookends",
+   "step": "fb158-154",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-boy/fb158/layers/K-boy/bookends/bookends-cj-walnut-stripe-block-pair-15.png",
+   "why": "עובי הלוח: במק\"ט 0.9 ס\"מ (כתוב בצילום הראשי, Plate thickness 0.9CM), ובציור כ-1.5–2.3 ס\"מ (הגוף התלת-ממדי נבנה ב-2.0). נראה ב-×1–×2 כבלוק ולא כלוח דק. השפה הקדמית של לוח המתכת מעט משוננת ב-×2. הצל והמגע תקינים",
+   "fix": "code"
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "bookends",
+   "step": "fb158-155",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/layers/K-girl/bookends/bookends-cj-walnut-stripe-block-pair-15.png",
+   "why": "עובי הלוח: במק\"ט 0.9 ס\"מ (כתוב בצילום הראשי, Plate thickness 0.9CM), ובציור כ-1.5–2.3 ס\"מ (הגוף התלת-ממדי נבנה ב-2.0). נראה ב-×1–×2 כבלוק ולא כלוח דק. הצל והמגע תקינים",
+   "fix": "code"
+  },
+  {
+   "frame": "dining-d2.nordic",
+   "slot": "paper-towel-holder",
+   "step": "fb158-201",
+   "layer": "assets/renders/dining/nordic/dn-2026-12-09/fb158/layers/D2N/paper-towel-holder/paper-towel-holder-cj-light-wood-post.png",
+   "why": "המתקן עצמו תואם (חריץ בראש העמוד, בסיס עגול, 32 ס\"מ, אורן בהיר). הצל נכשל: פס אפור מרחף באוויר על הקיר מימין לדלפק, הרחק מהמתקן, נראה ב-×1–×2; ומתחת לבסיס כתם אפרפר ושבב חום בקצה הימני. לחתוך את הצל בקצה הדלפק ולנקות את הבסיס",
+   "fix": "code"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bedding",
+   "step": "fb158-C01",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-milk-tea-150x200.png",
+   "why": "הציפה, הגוון והקפלים תקינים, ועם שמיכת ברירת המחדל המיטה נקייה. עם שמיכה 2 (חום ערמון) ו-3 (ורוד) נשארות שאריות קרם של המצעים הישנים מתחת לפרנזים, לאורך השוליים ובצד ימין, ב-×1. רק שמיכת ברירת המחדל נוקתה: לנקות גם את שתי האחרות",
+   "fix": "code"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bedding",
+   "step": "fb158-C02",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-light-gray-150x200.png",
+   "why": "אותו כשל שכנים כמו ב-C01 (שמיכות 2 ו-3). הגוון עצמו נכון: אפור-אבן חם, לא סגול",
+   "fix": "code"
+  },
+  {
+   "frame": "girl.japandi",
+   "slot": "bedding",
+   "step": "fb158-C06",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-dark-green-150x200.png",
+   "why": "הגוון תואם. שתי פיסות ירוקות כהות מבצבצות דרך הפינה הרחוקה של כיסוי ברירת המחדל וכיסוי 2, מול קיר בהיר, ב-×1; ועם ציפית 2 הטלאי הבז' על הירוק בולט ב-×1. לחתוך את הציפה אל תוך קו הכיסוי",
+   "fix": "code"
+  },
+  {
+   "frame": "girl.mediterranean",
+   "slot": "bedding",
+   "step": "fb158-C07",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-khaki-150x200.png",
+   "why": "עם כיסוי ברירת המחדל וכיסוי 3 הציפה כמעט לא נראית: רואים מזרן לבן, ורק רצועה בתחתית. הרצועה גולשת בקו גלי על עמוד המיטה, ב-×1–×2. עם שמיכת הוואפל (כיסוי 2) נראית היטב ונקייה. לחתוך בקו העמוד, ולקפל את הכיסויים נמוך יותר",
+   "fix": "code"
+  },
+  {
+   "frame": "girl.mediterranean",
+   "slot": "bedding",
+   "step": "fb158-C08",
+   "layer": "assets/renders/fb148-2026-12-25/mediterranean-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-bean-green-150x200.png",
+   "why": "כמו C07, ובולט יותר: רצועה ירוקה על עמוד המיטה וקו ירוק דק לאורך כיסוי 3, ב-×1",
+   "fix": "code"
+  },
+  {
+   "frame": "girl.boho",
+   "slot": "bedding",
+   "step": "fb158-C10",
+   "layer": "assets/renders/fb148-2026-12-25/boho-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-yellow-150x200.png",
+   "why": "האוכרה תואמת לצילום. ליד עמוד הרגליים הציפה יושבת על העמוד בקו מעוגל, ובצהוב זה נראה ב-×1. לחתוך בקו העמוד",
+   "fix": "code"
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "bedding",
+   "step": "fb158-C11",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-silver-gray-150x200.png",
+   "why": "הציור נקי והגוון ניטרלי (S 2%), אבל שני הכיסויים של החדר מכסים את הציפה כולה: הלקוח מחליף אפשרות ולא רואה את מה שנמכר, וההבדל היחיד הוא מזרן שהלבין. צריך כיסוי מקופל בקצה המיטה",
+   "fix": "re-edit"
+  },
+  {
+   "frame": "girl.nordic",
+   "slot": "bedding",
+   "step": "fb158-C12",
+   "layer": "assets/renders/fb148-2026-12-25/nordic-girl/fb158/layers/K-girl/bedding/bedding-cj-cotton-duvet-cover-khaki-150x200.png",
+   "why": "כמו C11: אי אפשר להבדיל בחדר בין C11 ל-C12",
+   "fix": "re-edit"
+  },
+  {
+   "frame": "living-room.modern-country",
+   "slot": "bowl",
+   "step": "fb158-3",
+   "layer": "assets/renders/living-room/modern-country/m0mc-2026-12-05/fb158/layers/M0-MC/bowl/bowl-cj-cream-footed-relief-23.png",
+   "why": "המק\"ט הוא קערה עם שפת תחרה רחבה ותבליט, ורגל עם שפת פנינים. בציור שפה דקה עם 8 גלים גדולים ורגל חלקה, והקערה עמוקה יותר. ההבדל נראה ב-×2, וזה מה שמזהה את המוצר. הגודל, האופק והמגע תקינים",
+   "fix": "re-edit"
+  },
+  {
+   "frame": "living-room.nordic",
+   "slot": "wall-decor",
+   "step": "fb158-7",
+   "layer": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb158/layers/M0-N/wall-decor/wall-decor-cj-wood-chip-basket-pair.png",
+   "why": "במק\"ט רצועות רחבות דמויות עור בחום כהה עם תפר, ותחתית מעוגלת. בציור חוט דק בגוון העץ במקום רצועה, התחתית חתוכה בקו ישר, והעץ כתום מדי. נראה ב-×1–×2. הזוג, הגודל והפרספקטיבה (מעל האופק, בלי פתח) תקינים",
+   "fix": "re-edit"
+  },
+  {
+   "frame": "living-room.nordic",
+   "slot": "vase",
+   "step": "fb158-17",
+   "layer": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/fb158/layers/M0-N/vase/vase-cj-matte-ivory-tall-34.png",
+   "why": "הצורה, הצלעות והגובה (30 לפי הצילום) תואמים, והאופק תקין. הצל נכשל: פס אפור-כחול אופקי חוצה את הקיר ואת הווילון ונחתך בקפל, ב-×1. לחתוך את הצל. האגרטל אפור מעט ליד הלבן החם של המק\"ט",
+   "fix": "code"
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "_plate",
+   "step": null,
+   "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/fb158/plate/K-boy/plate-clean.png",
+   "why": "עם השכנים הידית השמאלית של הסל נקטעת, ב-×1. שורה 152 לא צריכה את השכנים בכלל: לא להעלות",
+   "fix": "code"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bedding",
+   "step": null,
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/fb158/layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-229x173--clean.png",
+   "why": "עם המצעים הישנים מופיע ריבוע לבן מתחת לפרנזים ליד הסל, ב-×1. לא להעלות; המצעים האלה יורדים כשהכותנה נכנסת",
+   "fix": "code"
+  },
+  {
+   "frame": "living-room.boho",
+   "slot": "tray",
+   "step": null,
+   "layer": "assets/renders/living-room/boho/m0b-2026-12-09/fb158/layers/M0-B/tray/desk-tray-cj-acacia-organic-tray-30x20--clean.png",
+   "why": "מגש ברירת המחדל עם הילה אליפטית שקופה סביבו, כמו זכוכית, ב-×1–×2. לא להעלות; שכבת המגש שבאתר עובדת עם שאר השכנים",
+   "fix": "code"
+  },
+  {
+   "frame": "living-room.modern-country",
+   "slot": "tray",
+   "step": null,
+   "layer": "assets/renders/living-room/modern-country/m0mc-2026-12-05/fb158/layers/M0-MC/tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge--clean.png",
+   "why": "המגש גדל פי שניים, וקערת ברירת המחדל נשארה במקומה: היא מרחפת מעל החלק האחורי שלו, ב-×1. להזיז את הקערה, או לקשור את המגש לשורה 3 בלבד",
+   "fix": "code"
+  },
+  {
+   "frame": "living-room.japandi",
+   "slot": "tray",
+   "step": null,
+   "layer": "assets/renders/living-room/japandi/m0j-2026-12-03/fb158/layers/M0-J/tray/nightstand-tray-cj-black-walnut-rect-tray--clean.png",
+   "why": "מתחת למגש ברירת המחדל נשאר פס משונן של שולחן, ב-×1–×2. לא להעלות; המגש שבאתר עובד",
+   "fix": "code"
+  },
+  {
+   "frame": "master-mb1.modern-country",
+   "slot": "pillowcases",
+   "step": null,
+   "layer": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button--fix18c.png",
+   "why": "השארית הירוקה של הקיר ליד הכרית השמאלית עדיין שם, גם בתמונת ברירת המחדל, ב-×1–×2: רק השוליים שלה נחתכו (293 פיקסלים). השארית נמצאת בשכבת הכרית עצמה: להוריד את כולה, ואת המשולש הבהיר שלידה",
+   "fix": "code",
+   "site_pointers": [
+    {
+     "manifest": "site/tools/tour/fb148/master-mb1.modern-country.manifest.json",
+     "json_pointers": [
+      "/layers/1",
+      "/wheels/pillowcases/sets/pillowcases-cj-linen-pair-coconut-button"
+     ]
+    }
+   ]
+  },
+  {
+   "frame": "master-mb1.modern-country",
+   "slot": "throw",
+   "step": "o2-throw",
+   "layer": "assets/renders/fb148-2026-12-25/modern-country-master/layers/MB1/throw/throw-cj-cotton-gauze-fringe-200x230-linen--v2--fix18c.png",
+   "why": "הקרע נסגר, אבל התיקון הוסיף סביב כל השמיכה שוליים מרוחים: פס חום כתמי על עמוד המיטה, ושוליים בז' על הקיר ולאורך הקצה, ב-×1–×2. להשאיר את הסגירה ולהחזיר את קו המתאר הישן בכל מקום אחר",
+   "fix": "code",
+   "site_pointers": [
+    {
+     "manifest": "site/tools/tour/fb148/master-mb1.modern-country.manifest.json",
+     "json_pointers": [
+      "/wheels/throw/sets/throw-cj-cotton-gauze-fringe-200x230-linen"
+     ]
+    }
+   ]
+  },
+  {
+   "frame": "master-mb1.japandi",
+   "slot": "bedding",
+   "step": "o3-bedding",
+   "layer": "assets/renders/fb148-2026-12-25/japandi-master/layers/MB1/bedding/bedding-cj-muslin-cotton-duvet-dune--v2--fix18c.png",
+   "why": "השפה הבהירה נעלמה, אבל תחתית הציפה בין השמיכה לקיפול נחתכה בקו אופקי ישר, עם מדרגה, בזמן שהכול שם נוטה; נראה ב-×1. המוצר (Dune) ירד מהמדף: עדיף להוריד את האפשרות מאשר לתקן",
+   "fix": "drop",
+   "site_pointers": [
+    {
+     "manifest": "site/tools/tour/fb148/master-mb1.japandi.manifest.json",
+     "json_pointers": [
+      "/wheels/bedding/sets/bedding-cj-muslin-cotton-duvet-dune"
+     ]
+    }
+   ]
+  }
+ ],
+ "default_decisions": [
+  {
+   "order_row": 132,
+   "frame": "work.japandi",
+   "slot": "bookends",
+   "verdict": "fail",
+   "works_as_default": "כן, אחרי תיקון העובי"
+  },
+  {
+   "order_row": 152,
+   "frame": "boy.warm-modern",
+   "slot": "bookends",
+   "verdict": "fail",
+   "works_as_default": "כן, אחרי התיקון"
+  },
+  {
+   "order_row": 153,
+   "frame": "girl.warm-modern",
+   "slot": "bookends",
+   "verdict": "fail",
+   "works_as_default": "כן, אחרי התיקון"
+  },
+  {
+   "order_row": 154,
+   "frame": "boy.japandi",
+   "slot": "bookends",
+   "verdict": "fail",
+   "works_as_default": "כן, אחרי תיקון העובי"
+  },
+  {
+   "order_row": 155,
+   "frame": "girl.japandi",
+   "slot": "bookends",
+   "verdict": "fail",
+   "works_as_default": "כן, אחרי תיקון העובי"
+  },
+  {
+   "order_row": 201,
+   "frame": "dining-d2.nordic",
+   "slot": "paper-towel-holder",
+   "verdict": "fail",
+   "works_as_default": "כן, אחרי תיקון הצל"
+  },
+  {
+   "order_row": "C01",
+   "frame": "girl.warm-modern",
+   "slot": "bedding",
+   "verdict": "fail",
+   "works_as_default": "כן, אחרי ניקוי שתי השמיכות"
+  },
+  {
+   "order_row": "C03",
+   "frame": "boy.japandi",
+   "slot": "bedding",
+   "verdict": "pass-with-note",
+   "works_as_default": "כן"
+  },
+  {
+   "order_row": "C05",
+   "frame": "girl.japandi",
+   "slot": "bedding",
+   "verdict": "pass-with-note",
+   "works_as_default": "כן, אחרי ניקוי ציפית 2"
+  },
+  {
+   "order_row": "C07",
+   "frame": "girl.mediterranean",
+   "slot": "bedding",
+   "verdict": "fail",
+   "works_as_default": "לא. רק אם שמיכת הוואפל (אפשרות 2) נעשית ברירת המחדל, או שהכיסוי מצויר מקופל"
+  },
+  {
+   "order_row": "C09",
+   "frame": "girl.boho",
+   "slot": "bedding",
+   "verdict": "pass-with-note",
+   "works_as_default": "כן"
+  },
+  {
+   "order_row": "C11",
+   "frame": "girl.nordic",
+   "slot": "bedding",
+   "verdict": "fail",
+   "works_as_default": "לא"
+  }
+ ],
+ "cards_to_move": [
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/bedding-cj-cotton-duvet-cover-milk-tea-150x200.json",
+   "to": "data/products",
+   "frees": [
+    "boy.japandi fb158-C03",
+    "boy.japandi fb158-C04",
+    "girl.japandi fb158-C05",
+    "girl.boho fb158-C09"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/tray-cj-acacia-octagon-25.json",
+   "to": "data/products",
+   "frees": [
+    "living-room.boho fb158-2"
+   ]
+  },
+  {
+   "card": "data/leads/thin-wheels-2026-12-30/cards/tray-cj-dark-wood-footed-30x20.json",
+   "to": "data/products",
+   "frees": [
+    "living-room.japandi fb158-12"
+   ]
+  }
+ ],
+ "site_layers_to_clean": [
+  {
+   "frame": "girl.japandi",
+   "slot": "pillowcase",
+   "step": "o2-pillowcase",
+   "why": "טלאי בז' משונן על קיפול המצעים; נבלע במצעים של היום ובולט על כל ציפה חדשה",
+   "blocks": "girl.japandi fb158-C05, fb158-C06"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bedspread",
+   "step": "שמיכות 2 ו-3",
+   "why": "שאריות של המצעים הישנים",
+   "blocks": "girl.warm-modern fb158-C01, fb158-C02"
+  }
+ ],
+ "site_wiring": [
+  "המניפסטים של FB158 מכילים גם אפשרויות שנכשלו או מוחזקות: לא לחבר מניפסט שלם, רק את האפשרויות שב-options.",
+  "אחרי החלפת שכבות בסלון הבוהו והיפני לכתוב מחדש את קובצי ה-pin.",
+  "להחליף לפי קובץ בכל מקום שהוא מופיע (json_pointers וגם also_in)."
+ ],
+ "missing_paths": [],
+ "checks": {
+  "duplicate_entries": 0,
+  "replaces_without_pointer": [],
+  "missing_files": []
+ },
+ "note": "No site file was changed. old_layer and json_pointers were read from the MOCK65 working copy. Later FB158 batches are appended here"
+}
