@@ -1,0 +1,369 @@
+{
+ "id": "room-whole-fix1-2026-12-30",
+ "by": "render-agent, own eye at x1 and x2; not an independent QA",
+ "approval": "FB169, FB153",
+ "model": "gemini-3.1-flash-image (1K for crops up to 480 px, 2K for the throw)",
+ "calls": 47,
+ "cost_usd": 3.256,
+ "target_usd": 3,
+ "hard_stop_usd": 4.5,
+ "size_method": "scale taken from the QA of room-whole-qa1 (its percentage and the v1 pixel size give px per cm), widths measured on the v2 crop; about +-8%",
+ "code_after_the_model": [
+  "6 rows top and bottom: plate rows, tone matched; where rod, cord, rug, mat, bed linen or pot cross the edge the object's own lines are continued",
+  "mediterranean MB1 floor: light of the last 16 rows evened with the rows above",
+  "empty plate laid back under a product before it was redrawn, tone matched",
+  "a crop is registered as a whole (under 5 px, else not at all) and blended with a soft seam",
+  "colour only: duvet in MB1 and wall plate in the living room, no drawing",
+  "a rest of the grey input patch beside the right living-room lamp filled with plaster",
+  "no product moved, scaled or turned; no shadow painted"
+ ],
+ "prints": {
+  "status": "left blank on purpose, the site draws the prints",
+  "quads_2720x1530": [
+   [
+    [
+     1374,
+     581
+    ],
+    [
+     1528.5,
+     576
+    ],
+    [
+     1531,
+     820
+    ],
+    [
+     1376.5,
+     822.5
+    ]
+   ],
+   [
+    [
+     1578.5,
+     572.5
+    ],
+    [
+     1746.5,
+     567
+    ],
+    [
+     1749,
+     819
+    ],
+    [
+     1581.5,
+     820
+    ]
+   ],
+   [
+    [
+     1801.5,
+     561
+    ],
+    [
+     1976.5,
+     554
+    ],
+    [
+     1978.5,
+     816
+    ],
+    [
+     1804,
+     818
+    ]
+   ]
+  ],
+  "note": "quads unchanged from room-whole-b1; largest pixel change inside them in v2: 1"
+ },
+ "stills": {
+  "chamberstick-scroll": {
+   "file": "assets/renders/room-whole-fix1-2026-12-30/stills/still-fix1-chamberstick-scroll.png",
+   "card": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+   "source": "RWF1-still-chamberstick-t1",
+   "pixcheck": {
+    "verdict": "no copy",
+    "max_inliers": 5,
+    "ncc_hf": 0.045
+   },
+   "note": "product mask of the gate comes from code (no matte model here), so hw and rmax include a little shadow",
+   "bg": [
+    91.9,
+    1.0,
+    6.9
+   ],
+   "fill": 0.721,
+   "centre": [
+    0.5,
+    0.5
+   ],
+   "rmax": 0.425,
+   "lighter_ring": -0.03,
+   "shadow_R_L": [
+    300606,
+    149751
+   ],
+   "lab": [
+    42.7,
+    5.3,
+    18.6
+   ],
+   "lab_listing": [
+    52,
+    4.5,
+    18
+   ],
+   "de00_lightness_matched": 0.8
+  },
+  "rope-basket-sconce": {
+   "file": "assets/renders/room-whole-fix1-2026-12-30/stills/still-fix1-rope-basket-sconce.png",
+   "card": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+   "source": "RWF1-still-lamp-t2 (text only), then RWF1-still-lamp-t3 edit of that own still",
+   "pixcheck": {
+    "verdict": "no copy",
+    "max_inliers": 4,
+    "ncc_hf": 0.002
+   },
+   "note": "product mask of the gate comes from code (no matte model here), so hw and rmax include a little shadow",
+   "bg": [
+    91.9,
+    1.0,
+    6.9
+   ],
+   "fill": 0.721,
+   "centre": [
+    0.5,
+    0.5
+   ],
+   "rmax": 0.389,
+   "lighter_ring": 0.18,
+   "shadow_R_L": [
+    779766,
+    39376
+   ],
+   "lab": [
+    59.1,
+    12.8,
+    35.5
+   ],
+   "lab_listing": [
+    61,
+    10.8,
+    35.8
+   ],
+   "de00_lightness_matched": 1.5
+  },
+  "ribbed-taper-pumps": {
+   "file": "assets/renders/room-whole-fix1-2026-12-30/stills/still-fix1-ribbed-taper-pumps.png",
+   "card": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3",
+   "source": "RWF1-still-ribbed-t2",
+   "pixcheck": {
+    "verdict": "no copy",
+    "max_inliers": 6,
+    "ncc_hf": 0.025
+   },
+   "note": "product mask of the gate comes from code (no matte model here), so hw and rmax include a little shadow",
+   "bg": [
+    91.9,
+    1.0,
+    6.9
+   ],
+   "fill": 0.721,
+   "centre": [
+    0.5,
+    0.5
+   ],
+   "rmax": 0.445,
+   "lighter_ring": 0.53,
+   "shadow_R_L": [
+    127239,
+    86949
+   ],
+   "lab": [
+    48.2,
+    15.9,
+    22.5
+   ],
+   "lab_listing": [
+    43.6,
+    14.7,
+    20.8
+   ],
+   "de00_lightness_matched": 1.0
+  }
+ },
+ "pictures": {
+  "boho-living-room": {
+   "candle-holders": {
+    "status": "fixed",
+    "size_vs_card": "about -5% (12.4 of 13 cm with handle)",
+    "note": "ribbed dish, fluted cup, scroll handle, antique bronze"
+   },
+   "accent-sconces": {
+    "status": "fixed",
+    "size_vs_card": "left +8%, right -5%",
+    "note": "laced basket, cord in turns round the peg; the right shadow shows a pale teardrop"
+   },
+   "wall-decor": {
+    "status": "colour fixed, size unchanged",
+    "size_vs_card": "+10-13%",
+    "note": "recoloured in code to honey straw; plaits stay finer than on the listing; 3 model takes gave the right plait but 47-50 cm, rejected"
+   },
+   "tray": {
+    "status": "fixed",
+    "size_vs_card": "-3%",
+    "note": "corners tighter than the listing"
+   },
+   "bowl": {
+    "status": "fixed",
+    "size_vs_card": "-5%",
+    "note": "flat level rim, straight sides"
+   },
+   "table-runner": {
+    "status": "fixed",
+    "size_vs_card": "width as before",
+    "note": "brown about 29% of the width, woven sides, narrow openwork lines, short cream fringe; cloth smoother than the listing"
+   },
+   "three print frames": {
+    "status": "blank as ordered",
+    "size_vs_card": "-",
+    "note": ""
+   },
+   "edge rows": {
+    "status": "fixed",
+    "size_vs_card": "-",
+    "note": ""
+   }
+  },
+  "mediterranean-master": {
+   "edge rows": {
+    "status": "fixed",
+    "size_vs_card": "-",
+    "note": ""
+   },
+   "right sconce patch and shadow": {
+    "status": "fixed",
+    "size_vs_card": "-",
+    "note": "no bright patch, soft haze instead of a copy; the peg still throws a faint soft line"
+   },
+   "bedside-sconces": {
+    "status": "fixed",
+    "size_vs_card": "left +3%, right -9%",
+    "note": "left is about 13% wider than right; lacing of the right shade is a little different"
+   },
+   "candle-holders": {
+    "status": "fixed",
+    "size_vs_card": "-4%, +2%",
+    "note": ""
+   },
+   "nightstand-tray": {
+    "status": "fixed",
+    "size_vs_card": "+5%",
+    "note": ""
+   },
+   "trinket-dish (nice)": {
+    "status": "improved",
+    "size_vs_card": "+13%",
+    "note": ""
+   }
+  },
+  "mediterranean-master-mb1": {
+   "throw": {
+    "status": "fixed",
+    "size_vs_card": "within 15%",
+    "note": "one stripe direction, parallel to the fringe"
+   },
+   "bedside-sconces": {
+    "status": "improved, open",
+    "size_vs_card": "left +16% (was +36), right -6%",
+    "note": "shade is right on both; left size stays open after 3 takes (+22, +16, -25%)"
+   },
+   "bedside-carafe": {
+    "status": "fixed",
+    "size_vs_card": "pitcher -1%, jar -7%",
+    "note": "slim, mint-grey wash; paler and rosier than the set in MB0"
+   },
+   "trinket-dish": {
+    "status": "fixed",
+    "size_vs_card": "about -7%, 1-1.5 cm thick",
+    "note": ""
+   },
+   "candle-holders": {
+    "status": "fixed",
+    "size_vs_card": "+1%, +5%",
+    "note": ""
+   },
+   "bedding": {
+    "status": "fixed",
+    "size_vs_card": "no size on card",
+    "note": "same hue as MB0 (b* 8-12), recoloured in code"
+   },
+   "edge rows": {
+    "status": "fixed",
+    "size_vs_card": "-",
+    "note": ""
+   },
+   "nightstand-vase (nice)": {
+    "status": "fixed",
+    "size_vs_card": "about 0 to +5%",
+    "note": "opaque clay, no glow"
+   }
+  },
+  "mediterranean-bath": {
+   "hand-towel": {
+    "status": "fixed",
+    "size_vs_card": "about 26 cm hanging, 27.5 possible",
+    "note": ""
+   },
+   "soap-dispenser": {
+    "status": "fixed",
+    "size_vs_card": "-3%",
+    "note": "sand yellow, straight sides"
+   },
+   "shower-dispensers": {
+    "status": "fixed",
+    "size_vs_card": "0% high, +6% wide",
+    "note": "clear taper"
+   },
+   "edge rows": {
+    "status": "fixed",
+    "size_vs_card": "-",
+    "note": ""
+   }
+  },
+  "mediterranean-bath-b1": {
+   "bin": {
+    "status": "fixed",
+    "size_vs_card": "width +2%, height 0%",
+    "note": "large slanted leaves in columns; lighter than in the dim recess before"
+   },
+   "candle": {
+    "status": "fixed",
+    "size_vs_card": "0 to +3%",
+    "note": ""
+   },
+   "vanity-sconces": {
+    "status": "fixed",
+    "size_vs_card": "height 0%, width -8%",
+    "note": "free of the ladder now; the reflection in the mirror still shows the old, larger lamp"
+   },
+   "shower-dispensers": {
+    "status": "fixed",
+    "size_vs_card": "+1% high",
+    "note": "clear taper; a little brighter than the dark corner round them"
+   },
+   "edge rows": {
+    "status": "fixed",
+    "size_vs_card": "-",
+    "note": ""
+   }
+  }
+ },
+ "open": [
+  "mediterranean MB1 left lamp +16%",
+  "living wall plate +10-13% and finer plaits than the listing",
+  "B1 mirror still reflects the old lamp",
+  "lamp pair in MB0 differs by about 13%"
+ ]
+}
