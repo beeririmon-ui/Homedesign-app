@@ -4,8 +4,8 @@
  "scope": "stills-2026-12-31: six studio stills of the boho master bedroom wheels",
  "spend_usd": 0,
  "checked": 6,
- "passed": 5,
- "failed": 1,
+ "passed": 6,
+ "failed": 0,
  "method": "seller photos of the exact SKU downloaded from the card urls to scratch (deleted after); by eye at full size and x2 side by side, contrast-stretched backdrop, plate axes measured; room look composed from manifest--v3.json in both frames; neighbours in stills-2026-12-30b. Maker claims read after the eye check.",
  "rows": [
   {
@@ -128,18 +128,18 @@
    },
    "card_id": "framed-art-cj-straw-woven-wall-plates-set4",
    "sku": "CJJT156539201AZ",
-   "still": "still-s31-framed-art-cj-straw-woven-wall-plates-set4-room",
-   "layer": "assets/renders/stills-2026-12-31/stills/still-s31-framed-art-cj-straw-woven-wall-plates-set4-room.webp",
+   "still": "still-s31-framed-art-cj-straw-woven-wall-plates-set4-room--v2",
+   "layer": "assets/renders/stills-2026-12-31/stills/still-s31-framed-art-cj-straw-woven-wall-plates-set4-room--v2.webp",
    "scope": "still",
    "key": "FOR-QA-STILLS-31",
-   "verdict": "fail",
-   "on_site_allowed": false,
-   "reason": "הצלחות נראות אליפסות (רוחב/גובה 0.69–0.76), והמוצר עגול. נראה ב-×1; על רקע חלק אין רמז לזווית, וכל צילומי הקיר השכנים חזיתיים",
-   "fix": "redraw-or-code",
-   "fix_note": "צילום חזיתי, כמו תמונת הספק הראשית וכמו שאר צילומי הקיר. אפשר לנסות קודם בקוד: למתוח כל צלחת לעיגול לפי הצירים שלה, ולבנות מחדש את הצל; אם השפה הימנית נראית עבה, ציור חדש",
+   "verdict": "pass",
+   "on_site_allowed": true,
+   "reason": "עגולות, חזיתיות, והדוגמאות והגדלים תואמים. הגוש השחור הימני בצלחת הגדולה צר בערך בחצי מהשמאלי, ובמק\"ט הם כמעט שווים",
+   "fix": "none",
    "round": "stills31",
-   "finding": "Four plates, right patterns, right order and right sizes (36/31/31/20 holds within 5%). But every plate is an oval: minor/major axis 0.76 left, 0.69 top, 0.74 right, 0.73 bottom. The seller hangs round plates seen from the front, and so does the room at mb0. A shopper reads this as a set of oval plates.",
-   "severity": "must-fix"
+   "with_note": true,
+   "severity": "minor",
+   "finding": "Redo passes. Minor/major axis 0.996-0.999 on all four plates; diameters over the left plate 1.16 and 0.65 (card 1.161, 0.645). Coils are continuous and evenly wrapped, rims closed, no cut edges or halo at x2. Largest plate: the right black block is about 53 px wide against 117 px on the left at mid height (x2 crop); nearly equal in the seller photo. It reads as the far wall of a shallow bowl, with the same span, place and black, so the product is still plainly the same. The right rims are also thicker than the left, same cause."
   }
  ],
  "common": {
@@ -179,5 +179,31 @@
  "data_notes": [
   "Card 159685 carries a note of 2026-12-17: NOT FOR SALE, all SKUs unsaleable at the supplier; the price row of 2026-12-30 uses a saved stock reading (18). Needs a live check before sale; not a picture fault.",
   "The two product cards do not state single or pair themselves; that lives only in products.json."
- ]
+ ],
+ "superseded": [
+  {
+   "room": null,
+   "frame": null,
+   "slot": "framed-art",
+   "role": "still",
+   "option": {
+    "other": "room"
+   },
+   "card_id": "framed-art-cj-straw-woven-wall-plates-set4",
+   "sku": "CJJT156539201AZ",
+   "still": "still-s31-framed-art-cj-straw-woven-wall-plates-set4-room",
+   "layer": "assets/renders/stills-2026-12-31/stills/still-s31-framed-art-cj-straw-woven-wall-plates-set4-room.webp",
+   "scope": "still",
+   "key": "FOR-QA-STILLS-31",
+   "verdict": "fail",
+   "on_site_allowed": false,
+   "reason": "הצלחות נראות אליפסות (רוחב/גובה 0.69–0.76), והמוצר עגול. נראה ב-×1; על רקע חלק אין רמז לזווית, וכל צילומי הקיר השכנים חזיתיים",
+   "fix": "redraw-or-code",
+   "fix_note": "צילום חזיתי, כמו תמונת הספק הראשית וכמו שאר צילומי הקיר. אפשר לנסות קודם בקוד: למתוח כל צלחת לעיגול לפי הצירים שלה, ולבנות מחדש את הצל; אם השפה הימנית נראית עבה, ציור חדש",
+   "round": "stills31",
+   "finding": "Four plates, right patterns, right order and right sizes (36/31/31/20 holds within 5%). But every plate is an oval: minor/major axis 0.76 left, 0.69 top, 0.74 right, 0.73 bottom. The seller hangs round plates seen from the front, and so does the room at mb0. A shopper reads this as a set of oval plates.",
+   "severity": "must-fix"
+  }
+ ],
+ "recheck": "2026-12-31: only the straw plates --v2, same method"
 }
