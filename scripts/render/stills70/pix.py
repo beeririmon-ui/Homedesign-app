@@ -1,5 +1,5 @@
 import cv2,glob,os,sys,subprocess,json
-W='/tmp/claude-0/s/413234451779/scratchpad/stills70/';M={'avocado-lumbar':'av','jute-band':'ju','globe-lamp':'gl','beam-lamp':'be','clay-low':'cl','straw-plates':'pl'}
+W=''+__import__('os').environ.get('W70','/tmp/claude-0/s/413234451779/scratchpad/stills70/')+'';M={'avocado-lumbar':'av','jute-band':'ju','globe-lamp':'gl','beam-lamp':'be','clay-low':'cl','straw-plates':'pl'}
 for k,p in M.items():
     d=W+f'hd/stills/sup/{k}/'
     if not os.path.isdir(d):

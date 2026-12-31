@@ -6,8 +6,8 @@
  "note": "Studio stills of the six options of the boho master bedroom wheel that had none. The seller photos of the SKU went into the calls as reference (FB170); no seller file is in the repo.",
  "room_manifest": "assets/renders/room-real-boho-master-2026-12-31/manifest--v3.json",
  "model": "gemini-3.1-flash-image",
- "images": 9,
- "spend_usd": 0.6161,
+ "images": 11,
+ "spend_usd": 0.7538,
  "qa": "docs/qa/stills-2026-12-31.json",
  "site_use": "the site build reads stills only from docs/qa/fb148-2026-12-25.json: after QA, add site_rows there with verdict and on_site_allowed filled",
  "site_rows": [
@@ -109,8 +109,8 @@
    },
    "card_id": "framed-art-cj-straw-woven-wall-plates-set4",
    "sku": "CJJT156539201AZ",
-   "still": "still-s31-framed-art-cj-straw-woven-wall-plates-set4-room",
-   "layer": "assets/renders/stills-2026-12-31/stills/still-s31-framed-art-cj-straw-woven-wall-plates-set4-room.webp",
+   "still": "still-s31-framed-art-cj-straw-woven-wall-plates-set4-room--v2",
+   "layer": "assets/renders/stills-2026-12-31/stills/still-s31-framed-art-cj-straw-woven-wall-plates-set4-room--v2.webp",
    "scope": "still",
    "key": "FOR-QA-STILLS-31",
    "verdict": null,
@@ -645,11 +645,11 @@
    "status": "pass by render-agent; waits on QA"
   },
   {
-   "still": "still-s31-framed-art-cj-straw-woven-wall-plates-set4-room",
-   "layer": "assets/renders/stills-2026-12-31/stills/still-s31-framed-art-cj-straw-woven-wall-plates-set4-room.webp",
-   "sha256": "3a85166688501ec0f95ad4b94a762d3f7822b943ed7760c9b84eeae58b306e03",
+   "still": "still-s31-framed-art-cj-straw-woven-wall-plates-set4-room--v2",
+   "layer": "assets/renders/stills-2026-12-31/stills/still-s31-framed-art-cj-straw-woven-wall-plates-set4-room--v2.webp",
+   "sha256": "1fbcaecc7fb8b178277997a84b35d87903d173a7b61e4be00147b8be79ff6c70",
    "batch": "boho-master",
-   "version": 1,
+   "version": 2,
    "plan": "new",
    "products": [
     {
@@ -672,16 +672,18 @@
    "source": "seller photos of the SKU as reference (FB170), our own studio view",
    "prompt_records": [
     "assets/prompts/stills-2026-12-31/ST70-straw-plates-1.json",
-    "assets/prompts/stills-2026-12-31/ST70-straw-plates-2.json"
+    "assets/prompts/stills-2026-12-31/ST70-straw-plates-2.json",
+    "assets/prompts/stills-2026-12-31/ST70-straw-plates-3.json",
+    "assets/prompts/stills-2026-12-31/ST70-straw-plates-4.json"
    ],
-   "used_take": "assets/prompts/stills-2026-12-31/ST70-straw-plates-2.json",
-   "cost_usd": 0.1377,
+   "used_take": "assets/prompts/stills-2026-12-31/ST70-straw-plates-4.json",
+   "cost_usd": 0.2754,
    "check": {
     "size_ratio": {
-     "card": "plates of 36, 31 and 20 cm: 36/31 = 1.161, 20/31 = 0.645",
-     "still": "1.157 and 0.675",
-     "against": "plate heights over the left plate",
-     "off_pct": 4.7
+     "card": "plates of 36, 31, 31 and 20 cm, all round",
+     "still": "width over height 1.00, 1.00, 1.01, 1.00; over the left plate 1.165 and 0.648 (card 1.161 and 0.645)",
+     "against": "plate boxes on the still",
+     "off_pct": 1.1
     },
     "colour": {
      "straw": {
@@ -692,12 +694,12 @@
        19.8
       ],
       "still_lab": [
-       78.7,
-       7.4,
-       25.3
+       78.0,
+       9.1,
+       27.6
       ],
-      "de00": 12.84,
-      "de00_exposure_matched": 0.63
+      "de00": 12.76,
+      "de00_exposure_matched": 2.06
      },
      "black": {
       "photo": "pl-0",
@@ -707,26 +709,26 @@
        -4.8
       ],
       "still_lab": [
-       11.3,
-       0.3,
+       14.7,
+       0.1,
        3.0
       ],
-      "de00": 9.4,
-      "de00_exposure_matched": 6.17
+      "de00": 8.31,
+      "de00_exposure_matched": 6.51
      }
     },
     "supplier_pixels": {
      "as_published": {
       "verdict": "no copy",
       "photos": 5,
-      "inliers": 9,
-      "ncc": 0.003
+      "inliers": 31,
+      "ncc": 0.034
      },
      "mirrored": {
       "verdict": "no copy",
       "photos": 5,
       "inliers": 5,
-      "ncc": 0.015
+      "ncc": 0.026
      }
     },
     "backdrop_lab": [
@@ -734,24 +736,24 @@
      1.0,
      6.9
     ],
-    "fill": 0.76,
+    "fill": 0.737,
     "centre": [
      0.5,
      0.5
-    ],
-    "rmax": 0.407,
-    "lighter_ring_dL": -0.12,
-    "shadow_right_left": [
-     432161,
-     204431
     ]
    },
    "post": {
-    "tool": "scripts/render/stills70/post.py",
-    "did": "smallest plate x0.83 and largest x1.05 in code; black lifted; wall shadow in code"
+    "tool": "scripts/render/stills70/plates_round.py",
+    "did": "take 4: a front redraw of our own rectified take 2, with side photos of the seller for the material; scripts/render/stills70/plates_round.py sets exact circles and sizes and one soft wall shadow"
    },
-   "note": "seen from the side, so the plates are ellipses; brighter than the dim seller photo, same hue; the black is a neutral black, bluish in the photo",
-   "status": "pass-with-note by render-agent; waits on QA"
+   "note": "seen from the front. The right wall of the largest plate is seen a little steeper than the left, so its right black block is narrower (x2). Brighter than the dim seller photo, same hue; the black is neutral, bluish in the photo",
+   "status": "pass-with-note by render-agent; waits on QA",
+   "replaces": {
+    "layer": "assets/renders/stills-2026-12-31/stills/still-s31-framed-art-cj-straw-woven-wall-plates-set4-room.webp",
+    "sha256": "3a85166688501ec0f95ad4b94a762d3f7822b943ed7760c9b84eeae58b306e03",
+    "why_failed": "seen from the side: each plate 0.69-0.76 as wide as high",
+    "qa": "docs/qa/stills-2026-12-31-qa.md"
+   }
   }
  ]
 }

@@ -3,7 +3,7 @@
  "by": "render-agent (self check, not an independent QA)",
  "scope": "options of assets/renders/room-real-boho-master-2026-12-31/manifest--v3.json with no studio still in the site build",
  "checked": 6,
- "spend_usd": 0.6161,
+ "spend_usd": 0.7538,
  "failed": [],
  "no_product": [
   "placeholder-floor-lamp (not in the room manifest; no product to sell)"
@@ -324,16 +324,16 @@
    "product": "framed-art-cj-straw-woven-wall-plates-set4-room",
    "card_id": "framed-art-cj-straw-woven-wall-plates-set4",
    "sku": "CJJT156539201AZ",
-   "still": "still-s31-framed-art-cj-straw-woven-wall-plates-set4-room",
-   "layer": "assets/renders/stills-2026-12-31/stills/still-s31-framed-art-cj-straw-woven-wall-plates-set4-room.webp",
-   "takes": 2,
-   "cost_usd": 0.1377,
+   "still": "still-s31-framed-art-cj-straw-woven-wall-plates-set4-room--v2",
+   "layer": "assets/renders/stills-2026-12-31/stills/still-s31-framed-art-cj-straw-woven-wall-plates-set4-room--v2.webp",
+   "takes": 4,
+   "cost_usd": 0.2754,
    "unit": "the set of four",
    "size_ratio": {
-    "card": "plates of 36, 31 and 20 cm: 36/31 = 1.161, 20/31 = 0.645",
-    "still": "1.157 and 0.675",
-    "against": "plate heights over the left plate",
-    "off_pct": 4.7
+    "card": "plates of 36, 31, 31 and 20 cm, all round",
+    "still": "width over height 1.00, 1.00, 1.01, 1.00; over the left plate 1.165 and 0.648 (card 1.161 and 0.645)",
+    "against": "plate boxes on the still",
+    "off_pct": 1.1
    },
    "colour_vs_sku_photo": {
     "straw": {
@@ -344,12 +344,12 @@
       19.8
      ],
      "still_lab": [
-      78.7,
-      7.4,
-      25.3
+      78.0,
+      9.1,
+      27.6
      ],
-     "de00": 12.84,
-     "de00_exposure_matched": 0.63
+     "de00": 12.76,
+     "de00_exposure_matched": 2.06
     },
     "black": {
      "photo": "pl-0",
@@ -359,31 +359,39 @@
       -4.8
      ],
      "still_lab": [
-      11.3,
-      0.3,
+      14.7,
+      0.1,
       3.0
      ],
-     "de00": 9.4,
-     "de00_exposure_matched": 6.17
+     "de00": 8.31,
+     "de00_exposure_matched": 6.51
     }
    },
    "supplier_pixels": {
     "as_published": {
      "verdict": "no copy",
      "photos": 5,
-     "inliers": 9,
-     "ncc": 0.003
+     "inliers": 31,
+     "ncc": 0.034
     },
     "mirrored": {
      "verdict": "no copy",
      "photos": 5,
      "inliers": 5,
-     "ncc": 0.015
+     "ncc": 0.026
     }
    },
    "looked_at": "full size and x2, beside the SKU photo: shape, colour, texture and count",
    "verdict": "pass-with-note",
-   "note": "seen from the side, so the plates are ellipses; brighter than the dim seller photo, same hue; the black is a neutral black, bluish in the photo"
+   "note": "seen from the front. The right wall of the largest plate is seen a little steeper than the left, so its right black block is narrower (x2). Brighter than the dim seller photo, same hue; the black is neutral, bluish in the photo",
+   "previous": {
+    "layer": "assets/renders/stills-2026-12-31/stills/still-s31-framed-art-cj-straw-woven-wall-plates-set4-room.webp",
+    "verdict": "fail (QA): plates read as oval"
+   },
+   "rejected": [
+    "code only (v1 rectified): right rims and coils stretched at x2",
+    "take 3: round, but a tracing of the seller photo (105 matching points)"
+   ]
   }
  ]
 }
