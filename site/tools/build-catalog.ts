@@ -71,7 +71,7 @@ import { composedNameHe, materialsHe, textureClaimSources } from './lib/hebrew';
 import { loadLeadRecords } from './lib/leads';
 import { cachedFreight } from './lib/freight-cache';
 import { latinLabels, hasLatin, latinSafety, lineName, lineOf, loadLineData, optionLabel, saleOf, setComposition } from './lib/lines';
-import { lineBaseFor } from '@hd/shared/lines';
+import { lineBaseFor, nameFor } from '@hd/shared/lines';
 import { latinPublicText, publicDescription, unknownPublicText } from './lib/public-text';
 import { cjProductOf, singleSku, supplierSkuIssues } from './lib/supplier-skus';
 import { ladderInversions, skuAnchorIssue, type PriceAnchor } from './lib/price-checks';
@@ -751,7 +751,14 @@ function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slo
   const base = lineData.base[card.id] ?? lineData.base[econId] ?? null;
   // S15: the slot as the site names it (tools/display-he.json), never a catalog tag such as "(סט)"
   const slotName = slotNamesHe[`${roomId}/${slot.id}`] ?? slot.name_he;
-  const name_he = named ?? (base ? lineName(base, dfltLabel) : composedNameHe(slotName, materials, dfltColor));
+  // MOCK69: a designer's name that says the colour of another SKU than the room's now says the room's
+  const roomAxes = (card.options?.axes ?? []).flatMap((a) => {
+    const room = (dfltSku?.values as Record<string, string> | undefined)?.[a.id];
+    const read = (v: { id: string; label_he?: string | null }) => optionLabel(lineData, card.id, a.id, v.id, v.label_he ?? v.id);
+    const mine = a.values.find((v) => v.id === room);
+    return mine ? [{ id: a.id, labels: a.values.map(read), room: read(mine), chosen: read(mine) }] : [];
+  });
+  const name_he = (named ? nameFor(named, roomAxes) : null) ?? (base ? lineName(base, dfltLabel) : composedNameHe(slotName, materials, dfltColor));
   const d = card.dimensions_cm ?? {};
   const dims = [d.width, d.depth, d.height].filter((x): x is number => typeof x === 'number');
   // S14, QA ת33: the card's data only (its texture when that is a public sentence, materials, dimensions), never its notes

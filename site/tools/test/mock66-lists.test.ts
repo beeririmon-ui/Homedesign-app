@@ -130,6 +130,14 @@ describe('MOCK66: the lists', () => {
   });
 });
 
+describe('MOCK69 (FB163): the lamps whose mains voltage nobody confirmed', () => {
+  it('the travertine dome is "בקרוב" by its card, so in every frame and in the shop; the fabric cubes are off sale', () => {
+    const cards = read<{ cards: Record<string, { state: string }> }>(sitePath('tools/tour/holds.json')).cards;
+    expect(cards['wall-sconce-cj-travertine-dome-15-alt']?.state).toBe('soon');
+    for (const c of ['wall-sconce-cj-white-fabric-cube-15-hall', 'bedside-sconces-cj-white-fabric-cube-15']) expect(cards[c]?.state, c).toBe('unsold');
+  });
+});
+
 describe('FB160: the silk pumpkin lantern in the children’s rooms', () => {
   it('is sold there at the shop’s price, and it alone: every other lamp without CE stays held', () => {
     let sold = 0;

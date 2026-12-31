@@ -125,6 +125,7 @@ const DRAFT = [
   // and no CE anywhere, 36V at most in its listing
   'wall-sconce-cj-white-fabric-cube-15-hall',
   'bedside-sconces-cj-white-fabric-cube-15',
+  'wall-sconce-cj-travertine-dome-15-alt',
   // FB65: held (tools/tour/holds.json), an option of the country bedroom's lamps since MOCK65
   'bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696',
   // MOCK65: new with the Mediterranean and the boho kitchens and bedrooms and the wheels' options: a draft card (its colours

@@ -6,7 +6,7 @@
  * Tiny and data-free: the product page imports it, never the tour's data.
  */
 import type { PublicProduct } from '@hd/shared';
-import { lineBaseFor } from '@hd/shared/lines';
+import { nameFor } from '@hd/shared/lines';
 
 /** a slot of prints or wall art (the rule of tools/make-tour-room.ts `isPrint` and web/src/catalog.ts PRINT_SLOT) */
 const PRINT_SLOT = /^(framed-art|framed-prints|gallery-art)(-\d+)?$/;
@@ -62,7 +62,7 @@ export function withoutFrames(p: PublicProduct): PublicProduct {
 /**
  * M3 (QA): the page's title for the SKU chosen. The shop's name carries the room's option ("שמיכת מוסלין …, לבן שנהב");
  * where it says a value of the room's SKU that the chosen SKU has another of, the chosen one's is said in its place.
- * MOCK56 (Q54-15): where the name says the room's colour in other words than the option's label, that colour is left out.
+ * MOCK69: and where the name says a colour in other words, the chosen one's takes its place (shared/src/lines.ts nameFor).
  */
 export function titleFor(p: PublicProduct, name: string, variantId: string): string {
   const o = p.options;
@@ -70,12 +70,12 @@ export function titleFor(p: PublicProduct, name: string, variantId: string): str
   const chosen = variantId.slice(variantId.indexOf(':') + 1).split('+');
   const room = o.v[o.room];
   if (!room || chosen.length !== o.axes.length) return name;
-  let out = name;
-  o.axes.forEach((a, j) => {
-    const was = a.values[room[j]!]?.[1];
-    const now = a.values.find(([id]) => id === chosen[j])?.[1];
-    if (!was || !now || was === now) return;
-    out = out.includes(was) ? out.replace(was, now) : lineBaseFor(out, now);
-  });
-  return out;
+  return nameFor(
+    name,
+    o.axes.flatMap((a, j) => {
+      const was = a.values[room[j]!]?.[1];
+      const now = a.values.find(([id]) => id === chosen[j])?.[1];
+      return was && now ? [{ id: a.id, labels: a.values.map((v) => v[1]), room: was, chosen: now }] : [];
+    }),
+  );
 }

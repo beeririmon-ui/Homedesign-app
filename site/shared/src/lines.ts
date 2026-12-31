@@ -8,7 +8,7 @@ export const lineName = (base: string, label: string | null | undefined): string
 
 /** a colour as the names and the option labels write it (a wood's or a cloth's own shade too) */
 const COLOR_HE =
-  "(?:לבנ(?:ה|ים|ות)|לבן|שחור(?:ה|ים|ות)?|אפור(?:ה|ים|ות)?|חו(?:ם|מה|מים)|כחול(?:ה|ים)?|ירוק(?:ה|ים)?|אדום|אדומה|ורוד(?:ה|ים)?|צהוב(?:ה|ים)?|כתום|כתומה|סגול(?:ה)?|תכלת|בז['׳]|שמנת|קרם|שנהב|חול|חאקי|זית|מרווה|פחם|טבעי(?:ת|ים)?|שיבולת|טרקוטה|חמרה|חלודה|חרדל|דבש|קאמל|קרמל|קפה|מוקה|פקאן|אגוז|אלון|בוק|פשתן|בורדו|זהב|זהוב(?:ה)?|פליז|כסף|כסוף|טאופ|נייבי)";
+  "(?:לבנ(?:ה|ים|ות)|לבן|שחור(?:ה|ים|ות)?|אפור(?:ה|ים|ות)?|חו(?:ם|מה|מים)|כחול(?:ה|ים)?|ירוק(?:ה|ים)?|אדום|אדומה|ורוד(?:ה|ים)?|צהוב(?:ה|ים)?|כתום|כתומה|סגול(?:ה)?|תכלת|בז['׳]|שמנת|קרם|שנהב|חול|חאקי|זית|מרווה|פחם|טבעי(?:ת|ים)?|שיבולת|טרקוטה|חמרה|חלודה|חרדל|דבש|קאמל|קרמל|קפה|מוקה|פקאן|אגוז|אלון|בוק|פשתן|בורדו|חימר|קארי|ערמון|קוניאק|חמאה|כורכום|משמש|ענבר|טורקיז|זהב|זהוב(?:ה)?|פליז|כסף|כסוף|טאופ|נייבי)";
 const COLOR_TAIL = new RegExp(`, (?:בגוון |בצבע )?${COLOR_HE}(?=[\\s-]|$)[^,]*$`);
 const COLOR_WORD = new RegExp(`(?:^|[^\\u0590-\\u05FF])${COLOR_HE}(?![\\u0590-\\u05FF])`);
 /** the light of a lamp is not its colour ("אור לבן", "לבן חם 3500K") */
@@ -21,6 +21,61 @@ const LIGHT = /אור (?:לבן|חם|קר|טבעי|צהוב|ניטרלי)(?: (?:
  */
 export function lineBaseFor(name: string, label: string | null | undefined): string {
   return label && COLOR_WORD.test(label.replace(LIGHT, '')) ? name.replace(COLOR_TAIL, '') : name;
+}
+
+/** the parts of an option's label that say a colour ("זוג, חאקי בהיר" → "חאקי בהיר"); the whole label where none does */
+const colourOf = (label: string): string => {
+  const parts = label
+    .replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '')
+    .split(/, /)
+    .filter((x) => COLOR_WORD.test(x.replace(LIGHT, '')));
+  return parts.length ? parts.join(', ') : label;
+};
+const bare = (x: string): string =>
+  x
+    .replace(/[()\u200e\u200f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+const LETTER = '[\\u0590-\\u05FF\\w]';
+/** a wood is said with its "מ" ("יתדות מאגוז"); a cloth's "מפשתן" is what the thing is made of, whatever its colour */
+const WOOD = /^(?:אגוז|אלון|בוק|מייפל|מהגוני)/;
+/** the last place a label is said in a name, as whole words ("ואדום" says it too) */
+function saidAt(name: string, label: string): number {
+  const esc = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const m = [...name.matchAll(new RegExp(`(?<!${LETTER})(${WOOD.test(label) ? '[ומ]' : 'ו'}?)${esc}(?!${LETTER})`, 'g'))].at(-1);
+  return m ? m.index + m[1]!.length : -1;
+}
+/** a choice of the product: its values as they read, the one of the room's SKU and the one asked for */
+export type NameAxis = { id: string; labels: readonly string[]; room: string; chosen: string };
+/**
+ * MOCK69: a product's name for the SKU asked for. A name written with a colour ("…, לבן שנהב") says that SKU's own:
+ *  - the room's value, where the name says it, gives its place to the chosen one;
+ *  - a colour at the name's end gives its place to the chosen colour, whatever words it was in;
+ *  - and for the room's own SKU, where that end is another value's label (the room's SKU was changed after the name was
+ *    written), it gives its place to the room's. Any other wording of the room's own colour stays as it was written.
+ * A lamp's light ("לבן חם") is no colour of the lamp, and a size is no colour.
+ */
+export function nameFor(name: string, axes: readonly NameAxis[]): string {
+  let out = name;
+  let coloured = false;
+  for (const a of axes) {
+    const at = saidAt(out, a.room);
+    if (at >= 0) {
+      if (a.chosen !== a.room) out = out.slice(0, at) + a.chosen + out.slice(at + a.room.length);
+      coloured ||= COLOR_WORD.test(a.room.replace(LIGHT, ''));
+      continue;
+    }
+    if (coloured || a.id === 'size' || a.labels.every((l) => /(?:אור|לבן) (?:לבן|חם|קר|טבעי|צהוב|ניטרלי)|^RGB/.test(l))) continue;
+    const tail = COLOR_TAIL.exec(out)?.[0];
+    if (!tail) continue;
+    const own = bare(tail.slice(2));
+    const another = a.labels.some((l) => l !== a.room && bare(l) === own);
+    const same = bare(a.room) === own || bare(colourOf(a.room)) === own;
+    if (a.chosen === a.room ? !another || same : !another && !COLOR_WORD.test(a.chosen.replace(LIGHT, ''))) continue;
+    out = `${out.slice(0, out.length - tail.length)}, ${colourOf(a.chosen)}`;
+    coloured = true;
+  }
+  return out;
 }
 
 /**
