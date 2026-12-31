@@ -287,6 +287,8 @@ const DRAWN: Record<string, string> = {
   'chair-throw-cj-cotton-linen-light-gray-200x230': 'light-gray',
   'pillowcases-cj-pure-linen-envelope-pair-48x74': 'a-pair-of-rain-and-dew-hemp',
   'bookends-aliexpress-solid-beech-arch-bookends-with-black-steel': '7',
+  // 2026-12-31: the girl's print is the listing's rainbow (T4019); the card's own SKU is the pink cloud
+  'framed-prints-cj-fb67-5872': 'd1',
   // MOCK65: the tab-top sheers are the cream ones; "linen" in the card's own name is not their colour
   'curtains-cj-linen-yarn-sheer-tab': 'cream-white',
   // MOCK64: the speckled cream dish (QA rounds 10-11: Style B is drawn), the card's own SKU is the caramel Style A

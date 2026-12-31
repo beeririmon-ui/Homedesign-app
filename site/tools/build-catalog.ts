@@ -544,6 +544,7 @@ function buildOptions(
       if (colour && kin.has(colour)) sale.excluded = `its own card (${kin.get(colour)})`;
       else if (readStock && typeof s.stock !== 'number') sale.excluded = 'stock not read at the supplier (FB154)';
     }
+    if (!sale.excluded && skuHolds[s.id]) sale.excluded = `held by the tour (${skuHolds[s.id]!.decision})`;
     if (sale.excluded && isDefault) throw new Error(`${card.id}: the room's SKU ${s.id} is excluded from sale (data/catalog/sale-exclusions.json)`);
     if (sale.excluded) excludedVariants++;
     if (sale.set_part) setParts++;
@@ -671,7 +672,13 @@ const mirrorOf = (card: ProductCard): string | null => {
  */
 /** MOCK59: the tour's safety rule (a toy, a Roman blind, a lamp without CE it holds): the product keeps its page and is not sold */
 const tourSafety = safetyHolds(readTourPlaces(), (id) => cards.find((c) => c.card.id === id)?.card.safety?.ce === true);
-const tourHolds = (readJson(sitePath('tools/tour/holds.json')) as { cards: Record<string, { state: string; decision: string }> }).cards;
+const tourHoldsFile = readJson(sitePath('tools/tour/holds.json')) as {
+  cards: Record<string, { state: string; decision: string }>;
+  options?: Record<string, { card: string; decision: string }>;
+};
+const tourHolds = tourHoldsFile.cards;
+/** 2026-12-31: one SKU held, its card's others sold (a size whose shipping loses) */
+const skuHolds = tourHoldsFile.options ?? {};
 function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slot, fillerNames: string[]): FullProduct | HiddenProduct {
   const held = tourHolds[card.id] ?? (mirrorOf(card) ? tourHolds[mirrorOf(card)!] : undefined);
   if (held)

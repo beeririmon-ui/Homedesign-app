@@ -6,7 +6,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { FullCatalog } from '@hd/shared';
 import { setPieces } from '@hd/shared/set-parts';
@@ -20,7 +20,7 @@ type Card = {
   id: string;
   price: { cost: number };
   supplier: { sku?: string | null };
-  options?: { axes: { id: string; values: { id: string }[] }[]; skus: Sku[]; default_sku: string };
+  options?: { axes: { id: string; values: { id: string; label_he?: string; label_src?: string }[] }[]; skus: Sku[]; default_sku: string };
 };
 const cards = new Map<string, Card>();
 const walk = (d: string): void => {
@@ -44,19 +44,63 @@ const SETS: Record<string, Record<string, number>> = {
 };
 /** known and open: the price counts more than the order sends. A line leaves when it is fixed (the test says so) */
 const OPEN: Record<string, string> = {
-  'wall-hooks-cj-raw-wood-cylinder-peg-set-of-4': 'named and costed as four pegs, the order sends one: needs a price for a single peg (the owner)',
-  'wall-hooks-cj-walnut-block-peg-set-of-4': 'the same',
-  'bookends-cj-walnut-bear': 'two are sent, as sold; the cost is counted twice',
+  'bookends-cj-walnut-bear': 'two are sent, as sold; the cost is counted twice (correcting it moves its other option’s price)',
 };
+/** one SKU that is the whole set, where its own words do not say so: how many pieces, and where the listing says it */
+const ONE_SKU: Record<string, [pieces: number, why: string]> = {
+  'curtains-cj-japanese-linen-half-shade': [2, 'packing list: Curtain x2pcs'],
+  'curtains-cj-japanese-linen-light-gray-150x260': [2, 'the same listing'],
+  'curtains-cj-japanese-linen-half-shade-200x260-brown': [2, 'the same listing'],
+  'framed-art-cj-morandi-triptych-sage': [3, 'Three-piece Painting'],
+  'framed-prints-cj-charcoal-flower-silhouette-set3-30x40-boy': [3, 'a set of 3 framed prints a type'],
+  'framed-prints-cj-flower-cutout-set-30x40': [3, 'the same listing'],
+  'pillowcases-cj-linen-pair-coconut-button': [2, 'the price is for 2 pieces'],
+  'condiment-set-cj-rubberwood-mill-pair-6in': [2, 'packing list: Grinder*2PCS'],
+  'canisters-zendrop-matte-ceramic-bamboo-lid-sml': [3, 'S + M + L'],
+  'candle-holders-aliexpress-black-lava-stone-candle-holders': [2, 'a pair, 11 and 7 cm'],
+  'cushions-aliexpress-farmhouse-floral-pillow-covers-166217': [2, 'Pillow Covers Set of 2'],
+  'waste-basket-aliexpress-water-hyacinth-bin-19x28-pair-057684': [2, '2 PACK, Number of Pieces = 2'],
+  'wall-decor-cj-wood-chip-basket-pair': [2, 'I: leather handle, large, 2 pieces'],
+  'cutting-boards-aliexpress-acacia-wood-mini-cutting-130696': [3, '3-Piece Set'],
+};
+/** how many pieces a name says: a number, `set` (some, not how many), or null */
+const COUNT: [RegExp, number | null][] = [
+  [/(\d+) חלקים/, null],
+  [/\((?:סט של )?(\d+)\)/, null],
+  [/(?<![א-ת])סט (?:שלושה|שלוש)(?![א-ת])|(?<![א-ת])שלישיי/, 3],
+  [/(?<![א-ת])סט (?:ארבעה|ארבע)(?![א-ת])|^(?:ארבעה|ארבע) /, 4],
+  [/(?<![א-ת])זוג(?![א-ת])|\(שני /, 2],
+];
+function piecesSaid(name: string): number | 'set' | null {
+  for (const [re, n] of COUNT) {
+    const m = re.exec(name);
+    if (m) return n ?? Number(m[1]);
+  }
+  // a set of bedding is one SKU of its parts (a cover, a sheet, the pillowcases), and its page lists them
+  return /(?<![א-ת])סט(?![א-ת])/.test(name) && !/סט מצעי/.test(name) ? 'set' : null;
+}
+/** the count the room's SKU says in the supplier's words ("Caramel Pairs", "2pcs", "Set of 2"), else 1 */
+function wordsCount(c: Card): number {
+  const s = roomSku(c);
+  const said = (c.options?.axes ?? [])
+    .flatMap((a) => a.values.filter((v) => v.id === s?.values[a.id]).map((v) => `${v.label_src ?? ''} ${v.label_he ?? ''}`))
+    .join(' ');
+  const n = /(\d+) ?p(?:cs?|ieces?)\b/i.exec(said)?.[1] ?? /\bset of (\d+)/i.exec(said)?.[1] ?? /(\d+) יח/.exec(said)?.[1];
+  return n ? Number(n) : /\bpairs?\b|זוג/i.test(said) ? 2 : 1;
+}
+const piecesOfSku = (c: Card): number => ONE_SKU[c.id]?.[0] ?? wordsCount(c);
 /** a lampshade with a certified suspension kit bought in Israel: the second part is no SKU of this supplier */
 const localKit = (id: string) => /ממלאי בישראל/.test(econ[id]?.sale_contains ?? '');
 
 describe('a sale of several pieces', () => {
   let cat: FullCatalog;
   beforeAll(() => {
+    // the rooms', the story's and (after a build) the stills' products: all the shop sells
+    const stills = '.generated/mock37.products.json';
+    const products = ['tools/tour/rooms.products.json', '../data/story/story.json', ...(existsSync(sitePath(stills)) ? [stills] : [])];
     execFileSync(
       sitePath('node_modules/.bin/tsx'),
-      [sitePath('tools/build-catalog.ts'), '--rooms=living-room', '--products=tools/tour/rooms.products.json', '--out=test-sold-as-shown', '--lenient'],
+      [sitePath('tools/build-catalog.ts'), '--rooms=living-room', `--products=${products.join(',')}`, '--out=test-sold-as-shown', '--lenient'],
       { cwd: sitePath(), stdio: 'pipe', maxBuffer: 1 << 26 },
     );
     cat = read<FullCatalog>(join(GENERATED, 'catalog.test-sold-as-shown.full.json'));
@@ -77,15 +121,49 @@ describe('a sale of several pieces', () => {
     expect(found.sort()).toEqual(Object.keys(OPEN).sort());
   });
 
-  it('a name that counts its pieces has as many in the order', () => {
+  it('a name that says a pair, a set or a number of pieces has as many in the order', () => {
+    const wrong: string[] = [];
     let n = 0;
     for (const p of cat.products) {
-      const said = /(\d+) חלקים/.exec(p.name_he)?.[1];
-      if (!said) continue;
+      const c = cards.get(p.card_id!);
+      const said = piecesSaid(p.name_he);
+      if (!said || !c) continue;
       n++;
-      expect(p.set_parts ? setPieces(p.set_parts) : p.sell_qty, p.name_he).toBe(Number(said));
+      const sent = p.set_parts?.length ? setPieces(p.set_parts) : p.sell_qty * piecesOfSku(c);
+      if (said === 'set' ? sent < 2 : sent !== said) wrong.push(`${c.id}: "${p.name_he}", the order sends ${sent}`);
     }
-    expect(n).toBeGreaterThan(0);
+    expect(n).toBeGreaterThan(50);
+    expect(wrong).toEqual([]);
+  });
+
+  it('a name read for its count', () => {
+    expect(
+      ['זוג פמוטים', 'קרשי חיתוך (זוג) עץ', 'שלישיית הדפסים', 'ספלים (3)', 'מכוניות עץ (סט של 3)', 'סט ארבע יתדות', 'סט כלים, 6 חלקים'].map(piecesSaid),
+    ).toEqual([2, 2, 3, 3, 3, 4, 6]);
+    expect(piecesSaid('סט כד וצנצנת')).toBe('set');
+    expect(['ספל אבנית', 'וילון 150×200 ס"מ', 'צלחת עם שתי ידיות', 'סטודיו'].map(piecesSaid)).toEqual([null, null, null, null]);
+  });
+
+  it('what one SKU holds is on a list only while its words do not say it', () => {
+    const spare = Object.entries(ONE_SKU).filter(([id, [pieces]]) => !cards.has(id) || wordsCount(cards.get(id)!) === pieces);
+    expect(spare.map(([id]) => id)).toEqual([]);
+  });
+
+  it('what the supplier no longer has, or loses on its shipping, is not sold', () => {
+    const h = read<{ cards: Record<string, unknown>; options: Record<string, { card: string }> }>(sitePath('tools/tour/holds.json'));
+    for (const id of Object.keys(h.cards))
+      expect(
+        cat.products.some((p) => p.card_id === id),
+        id,
+      ).toBe(false);
+    for (const [sku, { card }] of Object.entries(h.options)) {
+      const p = cat.products.find((x) => x.card_id === card)!;
+      expect(p.variants_full!.find((v) => v.supplier_sku === sku)?.active, sku).toBe(false);
+      expect(
+        p.variants_full!.some((v) => v.active),
+        card,
+      ).toBe(true);
+    }
   });
 
   it.each(Object.entries(SETS))('%s: the order sends every part, and no part is sold at the price of the set', (id, parts) => {
@@ -137,6 +215,7 @@ describe('the colour and the size shown are the SKU sold', () => {
     ['dining.modern-country', 'framed-art', PRINT, '12000038963447956', '08 in 40×60'],
     ['work.warm-modern', 'framed-art', `${PRINT}-08-30x40`, '12000038963447938', '08 in 30×40'],
     ['master.warm-modern', 'framed-art-2', undefined, '12000038963447935', '05 in 30×40'],
+    ['girl.modern-country', 'framed-prints', 'framed-prints-cj-fb67-5872-d1', 'CJZS161808111KP', 'the rainbow, never the card’s pink cloud'],
   ])('%s %s %s: %s (%s)', (frame, slot, layer, sku) => {
     expect(soldIn(frame, slot, layer)).toBe(sku);
   });

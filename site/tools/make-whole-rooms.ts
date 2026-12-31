@@ -299,12 +299,12 @@ async function build(roomId: string): Promise<void> {
         ),
       );
       if (!cardFiles.size) walk(repoPath('data/products'));
-      const holds = read<{ cards: Record<string, { state: string }> }>(sitePath('tools/tour/holds.json')).cards;
-      const hold = holds[card];
       const n = names();
       if (!shop.has(card)) missing.add(card);
       const f = cardFiles.get(card);
       const sku = f ? itemSku(read<{ options?: ItemCardOptions }>(f).options, o.product, card) : null;
+      const holds = read<{ cards: Record<string, { state: string }>; options?: Record<string, { state: string }> }>(sitePath('tools/tour/holds.json'));
+      const hold = holds.cards[card] ?? holds.options?.[sku ?? ''];
       const still = stillOf(card, skuOf(card, o.product));
       const made = shopOption(o, card, {
         shop: hold ? undefined : shop.get(card),

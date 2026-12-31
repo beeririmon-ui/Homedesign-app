@@ -1457,8 +1457,11 @@ const SOON = { state: 'soon' as const, label_he: 'כמו בחדר, בקרוב', 
  * (tools/make-tour-rooms.ts).
  */
 type Hold = { state: 'unsold' | 'soon'; decision: string; why: string };
-const holds = read<{ cards: Record<string, Hold> }>(sitePath('tools/tour/holds.json')).cards;
-for (const [k, h] of Object.entries(holds))
+const holdsFile = read<{ cards: Record<string, Hold>; options?: Record<string, Hold & { card: string }> }>(sitePath('tools/tour/holds.json'));
+const holds = holdsFile.cards;
+/** 2026-12-31: one SKU held, by the option that draws it (its card's others are sold) */
+const skuHolds = holdsFile.options ?? {};
+for (const [k, h] of [...Object.entries(holds), ...Object.entries(skuHolds)])
   if (h.state !== 'unsold' && h.state !== 'soon') fail(`tools/tour/holds.json ${k}: state ${String(h.state)}, not unsold or soon`);
 const holdsApplied = new Set<string>();
 /** MOCK13.2 (faithfulness): what the sale holds where the room shows more (data/catalog/names-he.json contents_he) */
@@ -2342,8 +2345,9 @@ const setParts = (slot: string, product: string): { parts: SetPart[]; missing: s
 };
 const option = (slot: string, n: number, product: string, card: string | null) => {
   // MOCK22 (FB59): a card the tour holds (tools/tour/holds.json) is shown and not sold: the shop's record is not read
-  const hold = card ? (holds[card] ?? holds[rootOf(card)]) : undefined;
-  if (hold) holdsApplied.add(holds[card!] ? card! : rootOf(card!));
+  const cardHold = card ? (holds[card] ?? holds[rootOf(card)]) : undefined;
+  const hold = cardHold ?? (card ? skuHolds[itemOf(card, product)?.sku ?? ''] : undefined);
+  if (cardHold) holdsApplied.add(holds[card!] ? card! : rootOf(card!));
   const p = card && !hold ? shop.get(card) : undefined;
   const sku = namedSku(p, product, card);
   // MOCK6, the safety rule: a product shown and not sold here (or waiting for its standard) has no price and no cart

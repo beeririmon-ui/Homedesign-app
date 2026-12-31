@@ -24,9 +24,11 @@ let single: Singly | null = null;
 export const singly = (): Singly => (single ??= read<Singly>(sitePath('tools/sold-singly.json')));
 export const soldSingly = (card: string | null | undefined): boolean =>
   !!card && (singly().shown_as_two.includes(card) || singly().in_a_pair_place.includes(card));
-/** a place's name without its pair: "זוג מנורות קיר ליד המיטה" → "מנורות קיר ליד המיטה", "פמוטים (זוג, פחם)" → "פמוטים" */
+/** a place's name without its pair or its count: "זוג מנורות קיר ליד המיטה" → "מנורות קיר ליד המיטה", "פמוטים (זוג, פחם)" →
+ *  "פמוטים", "ספלים (3)" → "ספלים", "מכוניות עץ (סט של 3)" → "מכוניות עץ" */
 export const withoutPair = (name: string): string =>
   name
     .replace(/\s*\([^)]*זוג[^)]*\)/g, '')
+    .replace(/\s*\((?:סט של )?\d+\)/g, '')
     .replace(/^זוג\s+/, '')
     .trim();
