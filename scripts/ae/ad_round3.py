@@ -266,7 +266,7 @@ def do_sheet(room):
             if not os.path.exists(fp) and c.get("image"):
                 for url in (c["image"] + "_220x220.jpg", c["image"]):
                     try:
-                        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
+                        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "image-fetch/1.0"}), timeout=20) as r:
                             data = r.read()
                         open(fp, "wb").write(data)
                         break

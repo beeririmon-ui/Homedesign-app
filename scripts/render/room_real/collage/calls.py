@@ -1,4 +1,4 @@
-"""The exact ordered calls of one room ($0: writes inputs and prompts, sends nothing). python3.12 -I calls.py med|living
+"""The exact ordered calls of one room ($0: writes inputs and prompts, sends nothing). python3.12 -I calls.py med|living|nordic-master|med-bath (the last two: words and order in calls_more.py)
 -> $HD_C71/calls/<room>/<id>.png (image 1: the crop or the sheet) and <id>-board.jpg (image 2: the products on plain grey), scratch only;
 -> assets/prompts/collage-2026-12-31/<room>.json (order, prompt, base, crop, references, cost, stops), no seller pixels.
 After a stop is passed: HD_BASE_<view>=<painted picture> python3.12 -I run.py <room>, then this script again: the same ids, now cut from the painted pictures.
@@ -45,7 +45,8 @@ def crop(bs, least=640):
     x = min(max(0, (x0 + x1 - w) / 2), W - w); y = min(max(0, (y0 + y1 - h) / 2), H - h); return [round(v) for v in (x, y, x + w, y + h)]
 
 
-LIGHT = {'med': 'late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows', 'living': 'October afternoon: warm sun through the balcony doors at the left, reed stripes and leaf shadows on the wall and the cushions; the lamps are on, low'}[room]
+if room not in ('med', 'living'): import calls_more as M2; WORD.update(M2.WORD); CL.update(M2.CL)
+LIGHT = M2.LIGHT[room] if room not in ('med', 'living') else {'med': 'late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows', 'living': 'October afternoon: warm sun through the balcony doors at the left, reed stripes and leaf shadows on the wall and the cushions; the lamps are on, low'}[room]
 SAME = 'Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.'
 BOARD = 'Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground.'
 rows = []
@@ -102,6 +103,7 @@ if room == 'med':
     sheet('W4-bed', soft('MB1', PB1), 2, 2); sheet('W5-bed', soft('MB0-A', PB0), 2, 2)
     sheet('W6-throw', [('MB1', 'throw', 2, 'gauze', ''), ('MB1', 'throw', 3, 'blue', ''), ('MB0-A', 'throw', 2, 'gauze', ''), ('MB0-A', 'throw', 3, 'blue', '')], 2, 2); sheet('W7-curtain', [('MB1', 'curtains', 2, 'curt2', ''), ('MB0-A', 'curtains', 2, 'curt2', 'The table in front of it stays.')], 2, 1)
     note = dict(TV1='A (no beams in MB0) is the planned base. B (one beam parallel to the bed wall, at the top edge) is ready as med/base-MB0-B.png: if the owner says no to TV1, use it for MB0-join, MB0-window and MB0-union and replace "no beam" by "one dark beam along the top edge, parallel to the wall, as pasted". Same number of calls.', not_sent={'accent-sconces-cj-travertine-block-updown-8x16': 'no CE stated: collage ready, opt-*-bedside-sconces-2', 'wall-sconce-cj-travertine-dome-15-alt': 'voltage not confirmed: collage ready, opt-*-bedside-sconces-3', 'candle-holders-aliexpress-matte-black-iron-pillar-set2': '5 sets left, replaced as default: collage ready, opt-*-candle-holders-3', 'curtains-aliexpress-natural-linen-s-fold-613202': '10 panels left and no photo of a whole curtain: no collage'})
+elif room in ('nordic-master', 'med-bath'): note = M2.PLAN[room](item, whole, stop, empties, sheet, rows)
 else:
     v = 'M0-B'
     item('M0B-blinds', v, ['curtains'], ['blind'], 'They hang outside the open doors, seen through the glass of the left door leaf too. The doors, the sky and the balcony stay.', box=[0, 0, 1180, 664]); item('M0B-plants', v, ['planter', 'basket'], ['pl1', 'bk1'], 'Both stand on the tiled floor by the corner; the plant grows out of the rear one; its leaves are whole, its shadow on the wall follows them.', box=[330, 540, 1730, 1327])
@@ -117,4 +119,4 @@ else:
     note = dict(planned='only the runners are options on the site today. The others are ready picks of data/selections/living-room.boho.json. The two curtains need a place from master-designer first: the collage hangs them on the line of the blind', not_sent={'candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze': 'no stock: replaced by the ceramic pair (Q2)', 'table-runner-aliexpress-french-linen-stonewash-40x140 moss green': '4 left: olive green instead', 'framed-art': 'drawn by code', 'rug': 'not a product yet'})
 c = [r for r in rows if r['kind'] != 'stop']; bs = [r for r in c if r['stage'] != 'wheels']; w = [r for r in c if r['stage'] == 'wheels']; f = 1.35 * 1.25; s_ = lambda q: sum(r['usd'] for r in q)
 tot = dict(base_calls=len(bs), base_first_usd=round(s_(bs), 2), base_expected_usd=round(s_(bs) * f, 2), wheel_calls=len(w), wheel_first_usd=round(s_(w), 2), wheel_expected_usd=round(s_(w) * f, 2), first_pass_usd=round(s_(c), 2), expected_usd=round(s_(c) * f, 2), rule='expected = first pass x 1.35 retakes x 1.25 for the QA round (boho master ledger)')
-P = R + 'assets/prompts/collage-2026-12-31/'; os.makedirs(P, exist_ok=True); json.dump(dict(room=room, date='2026-12-31', spent_usd=0, approval='PENDING: nothing may be sent', model='gemini-3.1-flash-image (nano-banana-2)', scratch='$HD_C71 = /tmp/claude-0/s/413234451779/scratchpad/collage71', totals=tot, notes=note, calls=rows), open(P + room + '.json', 'w'), indent=1, ensure_ascii=False); print(json.dumps(tot))
+P = R + 'assets/prompts/collage-2026-12-31/'; os.makedirs(P, exist_ok=True); json.dump(dict(room=room, date='2026-12-31', spent_usd=0, approval='PENDING: nothing may be sent', model='gemini-3.1-flash-image (nano-banana-2)', scratch='$HD_C71 = /tmp/claude-0/s/413234451779/scratchpad/' + ('collage71' if room in ('med', 'living') else 'collage72'), totals=tot, notes=note, calls=rows), open(P + room + '.json', 'w'), indent=1, ensure_ascii=False); print(json.dumps(tot))

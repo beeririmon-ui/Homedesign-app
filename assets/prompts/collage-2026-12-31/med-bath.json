@@ -1,0 +1,713 @@
+{
+ "room": "med-bath",
+ "date": "2026-12-31",
+ "spent_usd": 0,
+ "approval": "PENDING: nothing may be sent",
+ "model": "gemini-3.1-flash-image (nano-banana-2)",
+ "scratch": "$HD_C71 = /tmp/claude-0/s/413234451779/scratchpad/collage72",
+ "totals": {
+  "base_calls": 13,
+  "base_first_usd": 1.33,
+  "base_expected_usd": 2.25,
+  "wheel_calls": 7,
+  "wheel_first_usd": 0.87,
+  "wheel_expected_usd": 1.46,
+  "first_pass_usd": 2.2,
+  "expected_usd": 3.71,
+  "rule": "expected = first pass x 1.35 retakes x 1.25 for the QA round (boho master ledger)"
+ },
+ "notes": {
+  "first_view": "B2",
+  "computed": "options of the niche bottles, the ladder towel and the shower curtain are painted once, in B2, and turned into B1 by code: no call",
+  "in_base_needs_decision": {
+   "vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334": "6 lamps = 3 pairs left",
+   "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468": "9 left",
+   "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with (black)": "8 left",
+   "ledge-planter-aliexpress-terracotta-rim-pot-4pk-14x12": "in stock, no price row",
+   "waste-basket-aliexpress-hyacinth-taper-19x28": "in stock, no price row"
+  },
+  "moved": {
+   "candle": "[4.15,9.85] -> [3.86,9.86]: a pot stood in front of it",
+   "toilet-brush": "[4.70,10.30] -> [4.565,10.34] and bin -> [4.73,10.14]: the brush hid the bin",
+   "shower-dispensers": "6 cm to the right, as B2 has them: at the listed X the first one passes the edge of the niche"
+  }
+ },
+ "calls": [
+  {
+   "n": 1,
+   "id": "B2-join",
+   "stage": "base B2",
+   "kind": "join",
+   "base": "med-bath/base-B2.png",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": "calls/med-bath/B2-join.png",
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Image 1 is a photograph of a room put together from parts. Return the same picture, same camera, same framing, every object in the same place and size, as one real photograph. The left wall is one plain plaster wall without a window; it meets the sand-coloured shower wall in one straight upright edge. One smooth plaster vault, no track, no spots. The mirror shows only blank plaster. The shower floor is flat and runs without any kerb or step to the terracotta tiles. The curtain rod is one thin straight rod. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": 2,
+   "id": "B2-niche",
+   "stage": "base B2",
+   "kind": "item",
+   "base": "med-bath/base-B2.png",
+   "crop": [
+    219,
+    624,
+    859,
+    984
+   ],
+   "input": "calls/med-bath/B2-niche.png",
+   "refs": [
+    "calls/med-bath/B2-niche-board.jpg"
+   ],
+   "products": [
+    "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) three pump bottles of terracotta-brown ceramic with dense vertical ribs and darker grooves, slightly wider at the foot, matt black pump, 18 cm high, 7.8 wide; NO smooth orange clay. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. They stand side by side on the floor of the arched niche. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 3,
+   "id": "B2-curtain-towel",
+   "stage": "base B2",
+   "kind": "item",
+   "base": "med-bath/base-B2.png",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": "calls/med-bath/B2-curtain-towel.png",
+   "refs": [
+    "calls/med-bath/B2-curtain-towel-board.jpg"
+   ],
+   "products": [
+    "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+    "bath-towels-cj-striped-peshtemal-cotton-90x180-red"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) one light linen-blend panel used as a shower curtain, off-white with fine slubs, soft folds on simple rings, straight hem just over the floor; (2) one thin cotton towel folded to 30 cm, even narrow red and cream stripes across it, a red stripe every 3 cm, a twisted cream fringe at the lower end. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. The curtain hangs from its rings, its hem 2 cm above the floor. The towel hangs over the upper rung of the wooden ladder, 70 cm down in front; the wash stand hides its lower right corner. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 4,
+   "id": "B2-vanity",
+   "stage": "base B2",
+   "kind": "item",
+   "base": "med-bath/base-B2.png",
+   "crop": [
+    1740,
+    679,
+    2380,
+    1039
+   ],
+   "input": "calls/med-bath/B2-vanity.png",
+   "refs": [
+    "calls/med-bath/B2-vanity-board.jpg"
+   ],
+   "products": [
+    "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+    "toothbrush-cup-cj-silver-travertine-cup",
+    "vanity-vase-cj-wood-fired-stoneware-bud-vase-12"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) one pump bottle of sand-yellow ceramic with vertical ribs, black pump, 16.5 cm high, 7.5 wide; (2) one straight round cup of grey-beige travertine with dark cloudy veins, 11 cm high, 8 wide, empty; (3) a small flat brown stoneware vase like a rock, two soft horns at the top, one pale glaze spot at the left, 11.6 cm high. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. All three stand on the stone top beside the basin, clear of each other. The black tap stays. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 5,
+   "id": "B2-hand-towel",
+   "stage": "base B2",
+   "kind": "item",
+   "base": "med-bath/base-B2.png",
+   "crop": [
+    1913,
+    786,
+    2720,
+    1240
+   ],
+   "input": "calls/med-bath/B2-hand-towel.png",
+   "refs": [
+    "calls/med-bath/B2-hand-towel-board.jpg"
+   ],
+   "products": [
+    "hand-towel-aliexpress-pure-linen-towel-38x55-caramel"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) one small washed linen towel 38 x 55 cm in caramel brown, drawn through the brass ring, soft folds. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. The brass ring stays. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 6,
+   "id": "B2-lamps",
+   "stage": "base B2",
+   "kind": "item",
+   "base": "med-bath/base-B2.png",
+   "crop": [
+    1180,
+    0,
+    2640,
+    821
+   ],
+   "input": "calls/med-bath/B2-lamps.png",
+   "refs": [
+    "calls/med-bath/B2-lamps-board.jpg"
+   ],
+   "products": [
+    "vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) two wall lamps: each a flat upright slab of beige travertine 8 cm wide, 22 high, 2 thick, held 4 cm off the wall by a small black bracket, a warm beam up and a warm beam down. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. One lamp at each side of the mirror. The shell frame and the mirror stay. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 7,
+   "id": "B2-union",
+   "stage": "base B2",
+   "kind": "union",
+   "base": "med-bath/base-B2.png",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": "calls/med-bath/B2-union.png",
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Return exactly the same picture, same camera, same framing, every object in the same place, size, shape and colour, as one real photograph where everything stood in the room when it was taken: one light on every object, soft shadows, dark only at the contact line. No kerb, no spots, no second window. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": "STOP",
+   "id": "S1",
+   "stage": "stop",
+   "kind": "stop",
+   "text": "B2 done. Independent QA (another agent) against the listing photos and the sizes, before B1 is touched. Then HD_BASE_B2=<painted B2> run.py med-bath + calls.py med-bath: the shared half of B1 (shower, curtain, ladder, towel, left mirror lamp) is the painted B2, turned.",
+   "usd": 0
+  },
+  {
+   "n": 9,
+   "id": "B1-join",
+   "stage": "base B1",
+   "kind": "join",
+   "base": "med-bath/base-B1.png",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": "calls/med-bath/B1-join.png",
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Image 1 is a photograph of a room put together from parts. Return the same picture, same camera, same framing, every object in the same place and size, as one real photograph. The right part with the shower, the curtain, the ladder and the wash stand came from the other view and is final: do not change it. The left part belongs to the same room: one plain end wall of the same warm plaster runs from the left corner to the sand-coloured shower wall, no pier, no crossing vaults, no second basin, no wooden post; one floor of the same terracotta tiles; the shower floor is flat, without a kerb. The curtain rod ends at one thin hanger from the vault. No blue cast on the left wall. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": 10,
+   "id": "B1-ledge",
+   "stage": "base B1",
+   "kind": "item",
+   "base": "med-bath/base-B1.png",
+   "crop": [
+    136,
+    462,
+    1282,
+    1107
+   ],
+   "input": "calls/med-bath/B1-ledge.png",
+   "refs": [
+    "calls/med-bath/B1-ledge-board.jpg"
+   ],
+   "products": [
+    "ledge-planter-aliexpress-terracotta-rim-pot-4pk-14x12",
+    "candle-cj-ribbed-matte-ceramic-candle-cup-9"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) four plain terracotta pots with a wide rim, 13.7 cm wide, 12 high, empty; (2) one white matt ceramic candle cup with fine vertical ribs and a small tapered foot, 9 cm wide, 9.8 high, empty. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. The pots stand on the plaster ledge under the window, two at each side; the cup stands on the window sill between them. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 11,
+   "id": "B1-lamp",
+   "stage": "base B1",
+   "kind": "item",
+   "base": "med-bath/base-B1.png",
+   "crop": [
+    894,
+    222,
+    1534,
+    582
+   ],
+   "input": "calls/med-bath/B1-lamp.png",
+   "refs": [
+    "calls/med-bath/B1-lamp-board.jpg"
+   ],
+   "products": [
+    "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) one wall lamp: an upright block of pale yellow travertine with small pits, 8 x 8 cm, 16 high, a warm beam up and down, low. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 12,
+   "id": "B1-floor",
+   "stage": "base B1",
+   "kind": "item",
+   "base": "med-bath/base-B1.png",
+   "crop": [
+    720,
+    800,
+    1880,
+    1453
+   ],
+   "input": "calls/med-bath/B1-floor.png",
+   "refs": [
+    "calls/med-bath/B1-floor-board.jpg"
+   ],
+   "products": [
+    "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with-black",
+    "toilet-brush-cj-fluted-ceramic-holder-black-handle",
+    "waste-basket-aliexpress-hyacinth-taper-19x28"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a free-standing toilet paper stand of thin matt black metal: a flat round foot 17 cm wide, one upright 60 cm high, one short arm to the right at the top; one white roll on the arm; (2) a toilet brush in a round holder of terracotta-brown ceramic with dense vertical ribs, a thin black handle, 40 cm in all, 11 wide; (3) a round waste basket of plaited water hyacinth, honey-coloured, a little wider at the top, 19 cm wide, 28 high, empty. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. All three stand on the terracotta tiles between the toilet and the plant, clear of the wall. The plant and its pot stay whole. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 13,
+   "id": "B1-mat",
+   "stage": "base B1",
+   "kind": "item",
+   "base": "med-bath/base-B1.png",
+   "crop": [
+    1100,
+    1080,
+    1900,
+    1530
+   ],
+   "input": "calls/med-bath/B1-mat.png",
+   "refs": [
+    "calls/med-bath/B1-mat-board.jpg"
+   ],
+   "products": [
+    "bath-mat-cj-tufted-cotton-frame-beige-40x60-return-frame-khaki"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) one tufted cotton bath mat in khaki beige with a raised frame line inside the edge, 60 x 40 cm, no fringe. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. It lies flat on the tiles, its long side along the open side of the shower; its near corner is cut by the lower edge of the picture. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 14,
+   "id": "B1-union",
+   "stage": "base B1",
+   "kind": "union",
+   "base": "med-bath/base-B1.png",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": "calls/med-bath/B1-union.png",
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Return exactly the same picture, same camera, same framing, every object in the same place, size, shape and colour, as one real photograph where everything stood in the room when it was taken: one light on every object, soft shadows, dark only at the contact line. The right part does not change. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": "STOP",
+   "id": "S2",
+   "stage": "stop",
+   "kind": "stop",
+   "text": "After B1-union the computed right part goes back over it by code (pan_H, soft seam). Both views side by side first, then independent QA of B1 and of the pair. Owner sees the room. No wheel call before both pass.",
+   "usd": 0
+  },
+  {
+   "n": 16,
+   "id": "B2-empty-1",
+   "stage": "wheels",
+   "kind": "empty",
+   "base": "the painted B2",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": null,
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Edit image 1, a photograph of a room. Take these things away and show what is behind them: the three bottles in the niche, the striped towel, everything on the wash stand and the small brown towel in the ring. Their shadows and dents go too. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": 17,
+   "id": "B2-empty-2",
+   "stage": "wheels",
+   "kind": "empty",
+   "base": "the painted B2 from empty-1",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": null,
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Edit image 1, a photograph of a room. Take these things away and show what is behind them: the shower curtain and the two lamps beside the mirror; the rod, the ladder and the brass ring stay. Their shadows and dents go too. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": 18,
+   "id": "B1-empty-1",
+   "stage": "wheels",
+   "kind": "empty",
+   "base": "the painted B1",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": null,
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Edit image 1, a photograph of a room. Take these things away and show what is behind them: the four pots, the white cup, the paper stand, the toilet brush, the basket and the bath mat. Their shadows and dents go too. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": 19,
+   "id": "B1-empty-2",
+   "stage": "wheels",
+   "kind": "empty",
+   "base": "the painted B1 from empty-1",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": null,
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Edit image 1, a photograph of a room. Take these things away and show what is behind them: the stone wall lamp in the middle; the plant stays. Their shadows and dents go too. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": 20,
+   "id": "W1-small",
+   "stage": "wheels",
+   "kind": "sheet",
+   "base": "option collages on the painted room (run.py with HD_BASE_*)",
+   "grid": [
+    4,
+    2
+   ],
+   "cells": [
+    {
+     "view": "B2",
+     "slot": "shower-dispensers",
+     "option": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+     "key": "soap3",
+     "box": [
+      389,
+      636,
+      689,
+      970
+     ],
+     "hold": false
+    },
+    {
+     "view": "B2",
+     "slot": "soap-dispenser",
+     "option": "soap-dispenser-cj-matte-ceramic-cream-black-pump",
+     "key": "soapC",
+     "box": [
+      1796,
+      686,
+      2096,
+      1020
+     ],
+     "hold": false
+    },
+    {
+     "view": "B2",
+     "slot": "soap-dispenser",
+     "option": "soap-dispenser-aliexpress-beige-travertine-bathroom-accessorie-528496",
+     "key": "soapT",
+     "box": [
+      1795,
+      682,
+      2095,
+      1016
+     ],
+     "hold": false
+    },
+    {
+     "view": "B2",
+     "slot": "vanity-vase",
+     "option": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+     "key": "g3",
+     "box": [
+      2017,
+      709,
+      2317,
+      1043
+     ],
+     "hold": false
+    },
+    {
+     "view": "B2",
+     "slot": "vanity-vase",
+     "option": "vanity-vase-cj-textured-white-glaze-bud-vase-10",
+     "key": "glaze",
+     "box": [
+      2017,
+      715,
+      2317,
+      1049
+     ],
+     "hold": false
+    },
+    {
+     "view": "B2",
+     "slot": "hand-towel",
+     "option": "hand-towel-aliexpress-pure-linen-towel-38x55-moss-green",
+     "key": "hmoss",
+     "box": [
+      2276,
+      836,
+      2593,
+      1190
+     ],
+     "hold": false
+    },
+    {
+     "view": "B1",
+     "slot": "candle",
+     "option": "candle-cj-matte-footed-ceramic-cup-12",
+     "key": "foot",
+     "box": [
+      569,
+      595,
+      869,
+      929
+     ],
+     "hold": false
+    },
+    {
+     "view": "B1",
+     "slot": "ledge-planter",
+     "option": "herb-pots-cj-fern-print-terracotta-pot-11-pair",
+     "key": "fern",
+     "box": [
+      176,
+      200,
+      1240,
+      1386
+     ],
+     "hold": false
+    }
+   ],
+   "input": "calls/med-bath/W1-small.png",
+   "refs": [
+    "calls/med-bath/W1-small-board.jpg"
+   ],
+   "products": [
+    "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+    "soap-dispenser-cj-matte-ceramic-cream-black-pump",
+    "soap-dispenser-aliexpress-beige-travertine-bathroom-accessorie-528496",
+    "vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+    "vanity-vase-cj-textured-white-glaze-bud-vase-10",
+    "hand-towel-aliexpress-pure-linen-towel-38x55-moss-green",
+    "candle-cj-matte-footed-ceramic-cup-12",
+    "herb-pots-cj-fern-print-terracotta-pot-11-pair"
+   ],
+   "size": "4K",
+   "aspect": "16:9",
+   "usd": 0.1526,
+   "prompt": "Image 1 is a contact sheet of 8 separate photographs of the same sunlit room, in a 4 x 2 grid with thin white gutters. Image 2 is a board that shows what each product looks like, in the same order. Return image 1 as exactly the same sheet: same grid, same gutters, in each photograph the same camera and framing, the same room, walls, furniture, neighbours and light. The product named in each photograph was cut out and roughly pasted in: photograph it again for real in this room, at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow away from the window. Cloth lies with weight: soft folds, a dent where it presses, uneven corners. The photographs are different places: never copy one into another. No cut edges, no halo, nothing floating, nothing extra, no text. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Photograph 1 (top left): three pump bottles of sand-yellow ceramic with vertical ribs, black pump, 16.5 cm high, 7.5 wide. They stand in the niche. Photograph 2 (top second): one short egg-shaped soap dispenser, matt cream-beige ceramic with a wide black pump head, 12.5 cm high, 9.6 wide. Cup and vase stay. Photograph 3 (top third): one straight cylinder soap dispenser of beige travertine with small pits and a chrome pump, 17.5 cm high, 7.5 wide. Cup and vase stay. Photograph 4 (top right): a small sand-beige speckled ceramic vase, straight body, round shoulder, short flared neck, 12.8 cm high, 7.6 wide, empty. The cup stays. Photograph 5 (bottom left): a small ceramic vase: a wide white glazed bell with a relief of small beige strokes, a tall raw sand-coloured neck, 10 cm high, 7.9 wide, empty. The cup stays. Photograph 6 (bottom second): one small washed linen towel 38 x 55 cm in moss green, drawn through the brass ring, soft folds. The brass ring stays. Photograph 7 (bottom third): one low beige matt ceramic bowl cup on a small foot, 11.7 cm wide, 7.4 high, filled with white wax, NOT lit. It stands on the window sill. The pots stay. Photograph 8 (bottom right): two small ochre terracotta pots with a dark fern-leaf print all round, 11 cm wide, 10.5 high, empty. Two pots on the ledge, one at each side; the cup stays.",
+   "check": "room_whole/build.py check: correlation under 0.85 = a new picture, throw it away"
+  },
+  {
+   "n": 21,
+   "id": "W2-cloth",
+   "stage": "wheels",
+   "kind": "sheet",
+   "base": "option collages on the painted room (run.py with HD_BASE_*)",
+   "grid": [
+    2,
+    2
+   ],
+   "cells": [
+    {
+     "view": "B2",
+     "slot": "bath-towels",
+     "option": "bath-towels-cj-striped-peshtemal-cotton-90x180-green",
+     "key": "tgreen",
+     "box": [
+      646,
+      617,
+      1920,
+      1321
+     ],
+     "hold": false
+    },
+    {
+     "view": "B2",
+     "slot": "bath-towels",
+     "option": "bath-towels-cj-diamond-peshtemal-cotton-90x180",
+     "key": "tdia",
+     "box": [
+      645,
+      617,
+      1919,
+      1321
+     ],
+     "hold": false
+    },
+    {
+     "view": "B2",
+     "slot": "shower-curtain",
+     "option": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+     "key": "shc2",
+     "box": [
+      0,
+      27,
+      2720,
+      1529
+     ],
+     "hold": false
+    },
+    {
+     "view": "B1",
+     "slot": "bath-mat",
+     "option": "bath-mat-cj-solid-wood-slatted-61x45",
+     "key": "matw",
+     "box": [
+      1138,
+      1125,
+      1870,
+      1530
+     ],
+     "hold": false
+    }
+   ],
+   "input": "calls/med-bath/W2-cloth.png",
+   "refs": [
+    "calls/med-bath/W2-cloth-board.jpg"
+   ],
+   "products": [
+    "bath-towels-cj-striped-peshtemal-cotton-90x180-green",
+    "bath-towels-cj-diamond-peshtemal-cotton-90x180",
+    "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+    "bath-mat-cj-solid-wood-slatted-61x45"
+   ],
+   "size": "4K",
+   "aspect": "16:9",
+   "usd": 0.1526,
+   "prompt": "Image 1 is a contact sheet of 4 separate photographs of the same sunlit room, in a 2 x 2 grid with thin white gutters. Image 2 is a board that shows what each product looks like, in the same order. Return image 1 as exactly the same sheet: same grid, same gutters, in each photograph the same camera and framing, the same room, walls, furniture, neighbours and light. The product named in each photograph was cut out and roughly pasted in: photograph it again for real in this room, at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow away from the window. Cloth lies with weight: soft folds, a dent where it presses, uneven corners. The photographs are different places: never copy one into another. No cut edges, no halo, nothing floating, nothing extra, no text. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Photograph 1 (top left): the same thin cotton towel folded to 30 cm with green and cream stripes across it, a green stripe every 3 cm, a twisted cream fringe at the lower end. It hangs over the rung of the ladder. Photograph 2 (top right): one thin cotton towel folded to 30 cm with a small orange-pink and white diamond pattern, one plain white band across the middle, a white twisted fringe at the lower end. It hangs over the rung of the ladder. Photograph 3 (bottom left): one sheer beige-white linen-look panel with fine dark slub lines, used as a shower curtain, soft folds on simple rings, straight hem just over the floor. Same folds, same rod and rings. Photograph 4 (bottom right): one low mat of reddish-brown wooden slats in a frame, slats along its long side, 61 x 45 cm, 3 high.",
+   "check": "room_whole/build.py check: correlation under 0.85 = a new picture, throw it away"
+  },
+  {
+   "n": 22,
+   "id": "W3-decision",
+   "stage": "wheels",
+   "kind": "sheet",
+   "base": "option collages on the painted room (run.py with HD_BASE_*)",
+   "grid": [
+    2,
+    1
+   ],
+   "cells": [
+    {
+     "view": "B2",
+     "slot": "shower-dispensers",
+     "option": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+     "key": "sandp",
+     "box": [
+      219,
+      447,
+      859,
+      1160
+     ],
+     "hold": false
+    },
+    {
+     "view": "B1",
+     "slot": "toilet-brush",
+     "option": "toilet-brush-aliexpress-striped-ceramic-holder-165620-stripes-cream-sand",
+     "key": "brushS",
+     "box": [
+      871,
+      817,
+      1511,
+      1530
+     ],
+     "hold": false
+    }
+   ],
+   "input": "calls/med-bath/W3-decision.png",
+   "refs": [
+    "calls/med-bath/W3-decision-board.jpg"
+   ],
+   "products": [
+    "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+    "toilet-brush-aliexpress-striped-ceramic-holder-165620-stripes-cream-sand"
+   ],
+   "size": "4K",
+   "aspect": "16:9",
+   "usd": 0.1526,
+   "prompt": "Image 1 is a contact sheet of 2 separate photographs of the same sunlit room, in a 2 x 1 grid with thin white gutters. Image 2 is a board that shows what each product looks like, in the same order. Return image 1 as exactly the same sheet: same grid, same gutters, in each photograph the same camera and framing, the same room, walls, furniture, neighbours and light. The product named in each photograph was cut out and roughly pasted in: photograph it again for real in this room, at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow away from the window. Cloth lies with weight: soft folds, a dent where it presses, uneven corners. The photographs are different places: never copy one into another. No cut edges, no halo, nothing floating, nothing extra, no text. Light: late June, no direct sun: cool soft sky light from the window at the left; the wall lamps are on, low and warm; one warm white balance, no blue cast. Photograph 1 (top left): three straight pump bottles of sand-brown grainy pottery with a rounded foot, smooth without ribs, black pump, 17 cm high, 7.3 wide. They stand in the niche. Photograph 2 (top right): a toilet brush in a barrel-shaped glazed holder with cream, sand and white stripes, a steel handle, 37 cm in all, 11 wide. The basket behind it stays.",
+   "check": "room_whole/build.py check: correlation under 0.85 = a new picture, throw it away",
+   "send": "only after a decision: the sand bottles have 9 bottles (3 sets) left, the striped brush 7 (closest in stock: the carved-brown one of the same card, 13 left, option 3, collage ready)"
+  }
+ ]
+}

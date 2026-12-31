@@ -139,7 +139,7 @@ def run(room, img=True):
                 url = byid[iid]["image"]
                 ok = False
                 for u in (url + "_480x480.jpg", url):
-                    rc = subprocess.run(["curl", "-sS", "-L", "--max-time", "30", "-A", "Mozilla/5.0", "-o", fp, u]).returncode
+                    rc = subprocess.run(["curl", "-sS", "-L", "--max-time", "30", "-A", "image-fetch/1.0", "-o", fp, u]).returncode
                     if rc == 0 and os.path.exists(fp) and os.path.getsize(fp) > 1000:
                         ok = True
                         break

@@ -58,7 +58,7 @@ def get():
             if u in seen or os.path.exists(p) or not u.startswith('https://'): seen.add(u); continue
             seen.add(u)
             try:
-                b = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=15).read(8_000_000); open(p, 'wb').write(b); n += 1
+                b = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'image-fetch/1.0'}), timeout=15).read(8_000_000); open(p, 'wb').write(b); n += 1
             except Exception as e: print('no', i, name, type(e).__name__, flush=True)
             time.sleep(1)
     print('done', n, round(time.time() - t0), 's')

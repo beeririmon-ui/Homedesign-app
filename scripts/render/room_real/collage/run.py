@@ -1,4 +1,4 @@
-"""Builds every collage ($0). python3.12 -I run.py med|living [slot ...] -> $HD_C71/<room>/: base-<view>.png (all defaults), opt-<view>-<slot>-<n>.jpg (full frame, one option changed),
+"""Builds every collage ($0). python3.12 -I run.py med|living|nordic-master|med-bath [slot ...] -> $HD_C71/<room>/: base-<view>.png (all defaults), opt-<view>-<slot>-<n>.jpg (full frame, one option changed),
 pixel boxes in <room>/boxes.json. Options are built on the base, in the same depth order, so what stands in front stays in front.
 With a painted base: HD_BASE_<view with _>=<painted picture> puts every option on the painted picture instead: inside the wiped area comes the empty room toned to it."""
 import os, sys, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -30,6 +30,9 @@ def build(empty, A, out, view, only=None, base=None, no_shadow=()):
     return rec
 
 
+OTHER = {'nordic-master': 'nordic', 'med-bath': 'bath'}
+
+
 if __name__ == '__main__':
     room, only = sys.argv[1], sys.argv[2:]; out = S + room; R_ = {}
     env = lambda v: os.environ.get('HD_BASE_' + v.replace('-', '_'))
@@ -38,6 +41,9 @@ if __name__ == '__main__':
         for v in ('MB1', 'MB0-A', 'MB0-B'):
             f = v[:3]; F = cv2.imread(med.F0 + '-mb1--v2.png') if f == 'MB1' else cv2.imread(med.F0 + '--v2.png'); E = cv2.imread(S + f'empty/{v}.png'); A = med.items(f, F, cl)
             R_[v] = build(E, A if v != 'MB0-B' else {s: dict(list(o.items())[:1]) for s, o in A.items()}, out, v, only, env(v), ('pillowcases', 'cushions', 'bedside-sconces', 'curtains'))
+    elif room in OTHER:   # one module a room: VIEWS, NOSH, scene(view) -> (empty picture, items)
+        m = __import__(OTHER[room])
+        for v in m.VIEWS: E, A = m.scene(v); R_[v] = build(E, A, out, v, only, env(v), m.NOSH)
     else:
         import living; E, A = living.scene(); R_['M0-B'] = build(E, A, out, 'M0-B', only, env('M0-B'), living.NOSH)
     p = f'{out}/boxes.json'; old = json.load(open(p)) if only and os.path.exists(p) else {}

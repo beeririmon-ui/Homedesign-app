@@ -105,7 +105,7 @@ def fetch(url: str, dest_dir: str) -> str:
     h = hashlib.sha256(url.encode()).hexdigest()[:16]
     p = os.path.join(dest_dir, h + os.path.splitext(url.split('?')[0])[1][:5])
     if not os.path.exists(p):
-        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        req = urllib.request.Request(url, headers={'User-Agent': 'image-fetch/1.0'})
         with urllib.request.urlopen(req, timeout=60) as r, open(p + '.part', 'wb') as f:
             f.write(r.read())
         os.replace(p + '.part', p)

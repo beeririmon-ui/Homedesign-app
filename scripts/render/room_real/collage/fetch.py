@@ -40,7 +40,7 @@ def main():
             p = f'{d}/{nm}.jpg'; seen[a] = nm
             if os.path.exists(p): continue
             try:
-                b = urllib.request.urlopen(urllib.request.Request(a, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20).read(8_000_000); open(p, 'wb').write(b); n += 1
+                b = urllib.request.urlopen(urllib.request.Request(a, headers={'User-Agent': 'image-fetch/1.0'}), timeout=20).read(8_000_000); open(p, 'wb').write(b); n += 1
             except Exception as e: print('  no', card, nm, type(e).__name__, flush=True)
             time.sleep(1)
         out[card] = dict(dims=c.get('dimensions_cm'), photos={v: k for k, v in seen.items()})
