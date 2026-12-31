@@ -3,7 +3,7 @@
  "id": "1005003314058742",
  "sections": {
   "product": {
-   "fetched_at": "2026-10-13T21:55:23+00:00",
+   "fetched_at": "2026-12-31T15:23:28+00:00",
    "endpoint": "aliexpress.ds.product.get",
    "params": {
     "ship_to_country": "IL",
@@ -22,7 +22,7 @@
        "currency_code": "USD",
        "sku_price": "9.73",
        "offer_bulk_sale_price": "9.73",
-       "sku_available_stock": 5,
+       "sku_available_stock": 0,
        "id": "14:10#29CM",
        "ae_sku_property_dtos": [
         {
@@ -37,13 +37,13 @@
       },
       {
        "sku_attr": "14:173#32CM",
-       "offer_sale_price": "11.69",
+       "offer_sale_price": "11.59",
        "sku_id": "12000025162756369",
        "price_include_tax": false,
        "currency_code": "USD",
-       "sku_price": "11.69",
-       "offer_bulk_sale_price": "11.69",
-       "sku_available_stock": 73,
+       "sku_price": "11.59",
+       "offer_bulk_sale_price": "11.59",
+       "sku_available_stock": 67,
        "id": "14:173#32CM",
        "ae_sku_property_dtos": [
         {
@@ -64,7 +64,7 @@
        "currency_code": "USD",
        "sku_price": "13.17",
        "offer_bulk_sale_price": "13.17",
-       "sku_available_stock": 8,
+       "sku_available_stock": 1,
        "id": "14:366#38CM",
        "ae_sku_property_dtos": [
         {
@@ -85,7 +85,7 @@
        "currency_code": "USD",
        "sku_price": "16.42",
        "offer_bulk_sale_price": "16.42",
-       "sku_available_stock": 38,
+       "sku_available_stock": 33,
        "id": "14:1052#45CM",
        "ae_sku_property_dtos": [
         {
@@ -106,7 +106,7 @@
        "currency_code": "USD",
        "sku_price": "5.20",
        "offer_bulk_sale_price": "5.20",
-       "sku_available_stock": 6,
+       "sku_available_stock": 3,
        "id": "14:193#16CM",
        "ae_sku_property_dtos": [
         {
@@ -127,7 +127,7 @@
        "currency_code": "USD",
        "sku_price": "3.98",
        "offer_bulk_sale_price": "3.98",
-       "sku_available_stock": 3,
+       "sku_available_stock": 2,
        "id": "14:496#11CM",
        "ae_sku_property_dtos": [
         {
@@ -148,7 +148,7 @@
        "currency_code": "USD",
        "sku_price": "7.67",
        "offer_bulk_sale_price": "7.67",
-       "sku_available_stock": 1,
+       "sku_available_stock": 61,
        "id": "14:175#22CM",
        "ae_sku_property_dtos": [
         {
@@ -184,8 +184,8 @@
      "ae_item_base_info_dto": {
       "mobile_detail": "<removed; use --full>",
       "subject": "Wicker Storage Basket Flower Baskets Laundry Storage Decorative Basket Rattan Flower Pot Garden Planters Household Organizer",
-      "evaluation_count": "25",
-      "sales_count": "155",
+      "evaluation_count": "27",
+      "sales_count": "122",
       "product_status_type": "onSelling",
       "avg_evaluation_rating": "4.6",
       "separated_listing": false,
@@ -222,6 +222,18 @@
        "attr_value": "Eco-Friendly"
       },
       {
+       "attr_name_id": 10,
+       "attr_value_id": 928,
+       "attr_name": "Material",
+       "attr_value": "Wicker"
+      },
+      {
+       "attr_name_id": 6,
+       "attr_value_id": 100014108,
+       "attr_name": "Type",
+       "attr_value": "Storage Baskets"
+      },
+      {
        "attr_name_id": -1,
        "attr_name": "Choice",
        "attr_value": "yes"
@@ -243,12 +255,12 @@
     },
     "rsp_code": 200,
     "rsp_msg": "Call succeeds",
-    "request_id": "2101119a17919285227738498",
-    "_trace_id_": "2140d33617919285227718336e0fee"
+    "request_id": "2140d42a17987306080924637",
+    "_trace_id_": "2140f88817987306080905529e0f46"
    }
   },
   "freight:12000025162756369:IL:1": {
-   "fetched_at": "2026-10-13T21:55:24+00:00",
+   "fetched_at": "2026-12-31T15:26:04+00:00",
    "endpoint": "aliexpress.ds.freight.query",
    "params": {
     "quantity": 1,
@@ -260,14 +272,30 @@
     "currency": "USD"
    },
    "payload": {
-    "options": [],
-    "success": false,
-    "code": 506,
-    "msg": "DELIVERY_SERVICE_EXCEPTION",
+    "options": [
+     {
+      "code": "CAINIAO_FULFILLMENT_STD",
+      "company": "AliExpress Selection Standard",
+      "fee": 1.99,
+      "currency": "USD",
+      "days_min": 8,
+      "days_max": 15,
+      "estimated": "Jan 08 - 15",
+      "tracking": true,
+      "free_shipping": false,
+      "ship_from": "CN",
+      "stock": "67",
+      "guaranteed_days": "60"
+     }
+    ],
+    "success": true,
+    "code": 200,
+    "msg": "Call succeeds",
     "item_id": "1005003314058742",
     "sku_id": "12000025162756369",
     "country": "IL",
-    "qty": 1
+    "qty": 1,
+    "raw": null
    }
   },
   "freight:12000025162756367:IL:1": {

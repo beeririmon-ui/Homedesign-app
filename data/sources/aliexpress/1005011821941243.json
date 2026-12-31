@@ -3,7 +3,7 @@
  "id": "1005011821941243",
  "sections": {
   "product": {
-   "fetched_at": "2026-10-12T11:35:25+00:00",
+   "fetched_at": "2026-12-31T15:22:16+00:00",
    "endpoint": "aliexpress.ds.product.get",
    "params": {
     "ship_to_country": "IL",
@@ -16,12 +16,12 @@
      "ae_item_sku_info_dtos": [
       {
        "sku_attr": "14:771#Remote Control;200000531:193#Tmall Genie;200000795:29#pleated zipper floor",
-       "offer_sale_price": "48.43",
+       "offer_sale_price": "46.79",
        "sku_id": "12000056697638026",
        "price_include_tax": false,
        "currency_code": "USD",
-       "sku_price": "93.13",
-       "offer_bulk_sale_price": "48.43",
+       "sku_price": "93.58",
+       "offer_bulk_sale_price": "46.79",
        "sku_available_stock": 997,
        "id": "14:771#Remote Control;200000531:193#Tmall Genie;200000795:29#pleated zipper floor",
        "ae_sku_property_dtos": [
@@ -73,7 +73,7 @@
       "mobile_detail": "<removed; use --full>",
       "subject": "DurableMedieval Pleated Floor Lamp Living Room High Value Sofa Side High Sense Bedroom Atmosphere Nordic Decorative Table Lamp",
       "evaluation_count": "2",
-      "sales_count": "1",
+      "sales_count": "0",
       "product_status_type": "onSelling",
       "avg_evaluation_rating": "5.0",
       "separated_listing": false,
@@ -119,7 +119,7 @@
        "attr_name_id": 400000603,
        "attr_value_id": 23399591357,
        "attr_name": "High-concerned chemical",
-       "attr_value": "none"
+       "attr_value": "None"
       },
       {
        "attr_name_id": 35,
@@ -142,8 +142,8 @@
      ],
      "ae_store_info": {
       "store_id": 1105359537,
-      "shipping_speed_rating": "4.1",
-      "communication_rating": "4.1",
+      "shipping_speed_rating": "4.2",
+      "communication_rating": "4.2",
       "store_name": "Best Choice Home Store",
       "store_country_code": "CN",
       "item_as_described_rating": "4.1"
@@ -151,12 +151,12 @@
     },
     "rsp_code": 200,
     "rsp_msg": "Call succeeds",
-    "request_id": "2101694617918049249243696",
-    "_trace_id_": "2101611117918049249226353e0f82"
+    "request_id": "212e398317987305362892157",
+    "_trace_id_": "2140f88817987305362875240e10b1"
    }
   },
   "freight:12000056697638026:IL:1": {
-   "fetched_at": "2026-10-12T11:35:27+00:00",
+   "fetched_at": "2026-12-31T15:27:18+00:00",
    "endpoint": "aliexpress.ds.freight.query",
    "params": {
     "quantity": 1,
@@ -168,55 +168,14 @@
     "currency": "USD"
    },
    "payload": {
-    "options": [
-     {
-      "code": "FEDEX_IE",
-      "company": "Fedex IE",
-      "fee": 197.76,
-      "currency": "USD",
-      "days_min": 2,
-      "days_max": 20,
-      "estimated": "Oct. 14 - Nov. 01",
-      "tracking": true,
-      "free_shipping": false,
-      "ship_from": "CN",
-      "stock": null,
-      "guaranteed_days": "35"
-     }
-    ],
-    "success": true,
-    "code": 200,
-    "msg": "Call succeeds",
+    "options": [],
+    "success": false,
+    "code": 508,
+    "msg": "DELIVERY_RATE_LIMIT_FOR_SINGLE_PRODUCT",
     "item_id": "1005011821941243",
     "sku_id": "12000056697638026",
     "country": "IL",
-    "qty": 1,
-    "raw": {
-     "result": {
-      "msg": "Call succeeds",
-      "code": 200,
-      "success": true,
-      "delivery_options": [
-       {
-        "code": "FEDEX_IE",
-        "shipping_fee_currency": "USD",
-        "free_shipping": false,
-        "mayHavePFS": false,
-        "guaranteed_delivery_days": "35",
-        "max_delivery_days": 20,
-        "tracking": true,
-        "shipping_fee_format": "US $197.76",
-        "delivery_date_desc": "Oct. 14 - Nov. 01",
-        "company": "Fedex IE",
-        "ship_from_country": "CN",
-        "min_delivery_days": 2,
-        "shipping_fee_cent": "197.76"
-       }
-      ]
-     },
-     "request_id": "210155f117918049267056159",
-     "_trace_id_": "21013cc017918049267032657e0f60"
-    }
+    "qty": 1
    }
   }
  }
