@@ -1,0 +1,1219 @@
+{
+ "room": "med",
+ "date": "2026-12-31",
+ "spent_usd": 0,
+ "approval": "PENDING: nothing may be sent",
+ "model": "gemini-3.1-flash-image (nano-banana-2)",
+ "scratch": "$HD_C71 = /tmp/claude-0/s/413234451779/scratchpad/collage71",
+ "totals": {
+  "base_calls": 18,
+  "base_first_usd": 1.84,
+  "base_expected_usd": 3.11,
+  "wheel_calls": 11,
+  "wheel_first_usd": 1.48,
+  "wheel_expected_usd": 2.49,
+  "first_pass_usd": 3.32,
+  "expected_usd": 5.6,
+  "rule": "expected = first pass x 1.35 retakes x 1.25 for the QA round (boho master ledger)"
+ },
+ "notes": {
+  "TV1": "A (no beams in MB0) is the planned base. B (one beam parallel to the bed wall, at the top edge) is ready as med/base-MB0-B.png: if the owner says no to TV1, use it for MB0-join, MB0-window and MB0-union and replace \"no beam\" by \"one dark beam along the top edge, parallel to the wall, as pasted\". Same number of calls.",
+  "not_sent": {
+   "accent-sconces-cj-travertine-block-updown-8x16": "no CE stated: collage ready, opt-*-bedside-sconces-2",
+   "wall-sconce-cj-travertine-dome-15-alt": "voltage not confirmed: collage ready, opt-*-bedside-sconces-3",
+   "candle-holders-aliexpress-matte-black-iron-pillar-set2": "5 sets left, replaced as default: collage ready, opt-*-candle-holders-3",
+   "curtains-aliexpress-natural-linen-s-fold-613202": "10 panels left and no photo of a whole curtain: no collage"
+  }
+ },
+ "calls": [
+  {
+   "n": 1,
+   "id": "MB1-bed",
+   "stage": "base MB1",
+   "kind": "item",
+   "base": "med/base-MB1.png",
+   "crop": [
+    150,
+    720,
+    1590,
+    1530
+   ],
+   "input": "calls/med/MB1-bed.png",
+   "refs": [
+    "calls/med/MB1-bed-board.jpg"
+   ],
+   "products": [
+    "bath-towels-cj-striped-peshtemal-cotton-90x180"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) one thin cotton towel 90 x 180 cm, even narrow red and cream stripes that run ACROSS the towel, parallel to its short ends, a twisted cream fringe at both short ends. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. It lies flat across the bed, 90 cm deep, follows the folds of the linen, and its fringe hangs just over both sides of the bed. The bed linen under the towel is one whole washed linen duvet that falls over the wooden base with soft folds and a clean hem; there is no other cloth and no old fringe. The wooden base and the clay tiles round it are whole. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 2,
+   "id": "MB1-pillows",
+   "stage": "base MB1",
+   "kind": "item",
+   "base": "med/base-MB1.png",
+   "crop": [
+    759,
+    471,
+    2031,
+    1187
+   ],
+   "input": "calls/med/MB1-pillows.png",
+   "refs": [
+    "calls/med/MB1-pillows-board.jpg"
+   ],
+   "products": [
+    "pillowcases-cj-pure-linen-envelope-pair-48x74",
+    "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master:avocado-green"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) two pillowcases of washed linen, strong burnt orange, 74 x 48 cm, plain envelope end; (2) one lumbar cushion of washed linen in avocado green, 50 x 30 cm, plain edges. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. They are soft and full: they lean back into the headboard and into each other, sink into the bed, corners uneven; the window sun lies on the left pillow and across the cushion as in the picture. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 3,
+   "id": "MB1-wall-L",
+   "stage": "base MB1",
+   "kind": "item",
+   "base": "med/base-MB1.png",
+   "crop": [
+    880,
+    330,
+    1520,
+    690
+   ],
+   "input": "calls/med/MB1-wall-L.png",
+   "refs": [
+    "calls/med/MB1-wall-L-board.jpg"
+   ],
+   "products": [
+    "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+    "shelf-vase-left-cj-rustic-pottery-20x31"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a small wall lamp: round oak plate on the wall, short round oak rod with a black cord wound round it four times, a black socket, and under it a small open cage shade of honey-coloured twisted paper rope, bulging like a turnip, 16 cm wide, lamp on, low; NO second rod, no plug, no cable on the wall; (2) an old-looking clay jar, broad high shoulder, short wide neck, grey-white crust worn off in brown patches, 29 cm high, 18 wide. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. The vase stands on the white plaster ledge. The lamp throws a small warm glow on the wall. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 4,
+   "id": "MB1-wall-R",
+   "stage": "base MB1",
+   "kind": "item",
+   "base": "med/base-MB1.png",
+   "crop": [
+    1500,
+    300,
+    2204,
+    696
+   ],
+   "input": "calls/med/MB1-wall-R.png",
+   "refs": [
+    "calls/med/MB1-wall-R-board.jpg"
+   ],
+   "products": [
+    "nightstand-vase-cj-unglazed-white-amphora-26",
+    "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a white hand-shaped vase like a small figure: wide flat belly on a cone foot, thin neck with two small ring ears, wavy open mouth, 26 cm high; (2) a small wall lamp: round oak plate on the wall, short round oak rod with a black cord wound round it four times, a black socket, and under it a small open cage shade of honey-coloured twisted paper rope, bulging like a turnip, 16 cm wide, lamp on, low; NO second rod, no plug, no cable on the wall. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. The vase stands on the white plaster ledge. The lamp throws a small warm glow on the wall; the floor lamp beside it stays as it is. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 5,
+   "id": "MB1-window",
+   "stage": "base MB1",
+   "kind": "item",
+   "base": "med/base-MB1.png",
+   "crop": [
+    30,
+    30,
+    1650,
+    941
+   ],
+   "input": "calls/med/MB1-window.png",
+   "refs": [
+    "calls/med/MB1-window-board.jpg"
+   ],
+   "products": [
+    "curtains-aliexpress-beige-linen-sheer-curtains-554205",
+    "vase-cj-whitewashed-terracotta-amphora-28"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) one sheer linen-look curtain panel, natural cream with fine darker slubs, gathered into a stack 25 cm wide, straight hem just over the floor; (2) a smooth white jar with two small round ear handles at the shoulder and scattered tiny rust specks, 28 cm high, 22 wide; NO horizontal ribs. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. The curtain hangs from the iron rod and lets a little light through; the jar stands on the sill at its right end, the bright window behind it: a light rim, its room side in soft shade. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 6,
+   "id": "MB1-left-table",
+   "stage": "base MB1",
+   "kind": "item",
+   "base": "med/base-MB1.png",
+   "crop": [
+    645,
+    611,
+    1285,
+    971
+   ],
+   "input": "calls/med/MB1-left-table.png",
+   "refs": [
+    "calls/med/MB1-left-table-board.jpg"
+   ],
+   "products": [
+    "desk-tray-cj-acacia-organic-tray-30x20",
+    "nightstand-vase-cj-unglazed-white-amphora-26",
+    "trinket-dish-cj-travertine-rough-edge-10x10"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a flat acacia tray 30 x 20 cm, 2 high, a rounded pebble shape, dark wavy grain; (2) a white hand-shaped vase like a small figure: wide flat belly on a cone foot, thin neck with two small ring ears, wavy open mouth, 26 cm high; (3) a flat square tile of beige travertine with rough broken edges, 10 x 10 cm, 1.5 to 2 thick; it is a tile, not a dish. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. Vase and tile stand on the tray, the tray lies on the table. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 7,
+   "id": "MB1-right-table",
+   "stage": "base MB1",
+   "kind": "item",
+   "base": "med/base-MB1.png",
+   "crop": [
+    1529,
+    672,
+    2169,
+    1032
+   ],
+   "input": "calls/med/MB1-right-table.png",
+   "refs": [
+    "calls/med/MB1-right-table-board.jpg"
+   ],
+   "products": [
+    "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+    "candle-holders-cj-black-iron-ball-foot-plate-11"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a pitcher with one thin high handle and a flared lip, matt cream crust over brown clay, 24 cm high; NO stripes, no green; (2) a round jar with a short straight neck, same cream crust over brown clay, 15 cm high; NO stripes; (3) two flat matt black iron candle plates without a rim, each on small ball feet, 11 cm wide, 2.5 high, empty, NO candles. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. Pitcher and jar stand at the back of the table, the two plates in front of them. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 8,
+   "id": "MB1-magazines",
+   "stage": "base MB1",
+   "kind": "item",
+   "base": "med/base-MB1.png",
+   "crop": [
+    1600,
+    870,
+    2720,
+    1500
+   ],
+   "input": "calls/med/MB1-magazines.png",
+   "refs": [
+    "calls/med/MB1-magazines-board.jpg"
+   ],
+   "products": [
+    "magazine-holder-cj-arch-iron-cane"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a black iron magazine holder: two round arches, the rear one clearly taller than the front one, one sling of natural open cane between them, 35 cm wide, 45 high; in it two plain cream booklets without any text. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. It stands with all its feet on the clay tiles between the lamp and the olive pot, neither of them touched. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 9,
+   "id": "MB1-union",
+   "stage": "base MB1",
+   "kind": "union",
+   "base": "med/base-MB1.png",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": "calls/med/MB1-union.png",
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Return exactly the same picture, same camera, same framing, every object in the same place, size, shape and colour, as one real photograph where everything stood in the room when it was taken: one light on every object, soft shadows, dark only at the contact line. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": "STOP",
+   "id": "S1",
+   "stage": "stop",
+   "kind": "stop",
+   "text": "MB1 done. Independent QA (another agent) against the listing photos and the sizes, before MB0 is touched. Then HD_BASE_MB1=<painted MB1> med.py + run.py med + calls.py med: MB0 is computed again from the painted MB1.",
+   "usd": 0
+  },
+  {
+   "n": 11,
+   "id": "MB0-join",
+   "stage": "base MB0",
+   "kind": "join",
+   "base": "med/base-MB0-A.png",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": "calls/med/MB0-join.png",
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Image 1 is a photograph of a room put together from parts. Return the same picture, same camera, same framing, every object in the same place and size, as one real photograph. The plaster wall runs in one piece from the curtain to the right edge and up to the top edge: no ceiling, no beam, no right wall. One straight white plaster ledge runs to the right edge; the headboard is whole under it. Both bedside tables stand on the floor, with a drawer and an open part below. The towel lies flat over the linen duvet, its stripes parallel to its short ends. The bed linen under the towel is one whole washed linen duvet that falls over the wooden base with soft folds and a clean hem; there is no other cloth and no old fringe. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": 12,
+   "id": "MB0-wall-L",
+   "stage": "base MB0",
+   "kind": "item",
+   "base": "med/base-MB0-A.png",
+   "crop": [
+    600,
+    330,
+    1400,
+    780
+   ],
+   "input": "calls/med/MB0-wall-L.png",
+   "refs": [
+    "calls/med/MB0-wall-L-board.jpg"
+   ],
+   "products": [
+    "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+    "shelf-vase-left-cj-rustic-pottery-20x31"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a small wall lamp: round oak plate on the wall, short round oak rod with a black cord wound round it four times, a black socket, and under it a small open cage shade of honey-coloured twisted paper rope, bulging like a turnip, 16 cm wide, lamp on, low; NO second rod, no plug, no cable on the wall; (2) an old-looking clay jar, broad high shoulder, short wide neck, grey-white crust worn off in brown patches, 29 cm high, 18 wide. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. The vase stands on the white plaster ledge. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 13,
+   "id": "MB0-wall-R",
+   "stage": "base MB0",
+   "kind": "item",
+   "base": "med/base-MB0-A.png",
+   "crop": [
+    1540,
+    340,
+    2220,
+    722
+   ],
+   "input": "calls/med/MB0-wall-R.png",
+   "refs": [
+    "calls/med/MB0-wall-R-board.jpg"
+   ],
+   "products": [
+    "nightstand-vase-cj-unglazed-white-amphora-26",
+    "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a white hand-shaped vase like a small figure: wide flat belly on a cone foot, thin neck with two small ring ears, wavy open mouth, 26 cm high; (2) a small wall lamp: round oak plate on the wall, short round oak rod with a black cord wound round it four times, a black socket, and under it a small open cage shade of honey-coloured twisted paper rope, bulging like a turnip, 16 cm wide, lamp on, low; NO second rod, no plug, no cable on the wall. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. The vase stands on the white plaster ledge; here the rod of the lamp points to the right. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 14,
+   "id": "MB0-window",
+   "stage": "base MB0",
+   "kind": "item",
+   "base": "med/base-MB0-A.png",
+   "crop": [
+    0,
+    0,
+    1700,
+    956
+   ],
+   "input": "calls/med/MB0-window.png",
+   "refs": [
+    "calls/med/MB0-window-board.jpg"
+   ],
+   "products": [
+    "curtains-aliexpress-beige-linen-sheer-curtains-554205",
+    "vase-cj-whitewashed-terracotta-amphora-28"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) one sheer linen-look curtain panel, natural cream with fine darker slubs, gathered into a stack 25 cm wide, straight hem just over the floor; (2) a smooth white jar with two small round ear handles at the shoulder and scattered tiny rust specks, 28 cm high, 22 wide; NO horizontal ribs. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. The same curtain as in the other view; the jar stands on the sill beside the open shutter. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 15,
+   "id": "MB0-left-table",
+   "stage": "base MB0",
+   "kind": "item",
+   "base": "med/base-MB0-A.png",
+   "crop": [
+    370,
+    732,
+    1010,
+    1092
+   ],
+   "input": "calls/med/MB0-left-table.png",
+   "refs": [
+    "calls/med/MB0-left-table-board.jpg"
+   ],
+   "products": [
+    "desk-tray-cj-acacia-organic-tray-30x20",
+    "nightstand-vase-cj-unglazed-white-amphora-26",
+    "trinket-dish-cj-travertine-rough-edge-10x10"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a flat acacia tray 30 x 20 cm, 2 high, a rounded pebble shape, dark wavy grain; (2) a white hand-shaped vase like a small figure: wide flat belly on a cone foot, thin neck with two small ring ears, wavy open mouth, 26 cm high; (3) a flat square tile of beige travertine with rough broken edges, 10 x 10 cm, 1.5 to 2 thick; it is a tile, not a dish. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. Vase and tile stand on the tray, the tray lies on the table. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 16,
+   "id": "MB0-right-table",
+   "stage": "base MB0",
+   "kind": "item",
+   "base": "med/base-MB0-A.png",
+   "crop": [
+    1718,
+    744,
+    2358,
+    1104
+   ],
+   "input": "calls/med/MB0-right-table.png",
+   "refs": [
+    "calls/med/MB0-right-table-board.jpg"
+   ],
+   "products": [
+    "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+    "candle-holders-cj-black-iron-ball-foot-plate-11"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a pitcher with one thin high handle and a flared lip, matt cream crust over brown clay, 24 cm high; NO stripes, no green; (2) a round jar with a short straight neck, same cream crust over brown clay, 15 cm high; NO stripes; (3) two flat matt black iron candle plates without a rim, each on small ball feet, 11 cm wide, 2.5 high, empty, NO candles. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. Pitcher and jar at the back, the two plates in front of them. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 17,
+   "id": "MB0-pillows",
+   "stage": "base MB0",
+   "kind": "item",
+   "base": "med/base-MB0-A.png",
+   "crop": [
+    693,
+    502,
+    2029,
+    1254
+   ],
+   "input": "calls/med/MB0-pillows.png",
+   "refs": [
+    "calls/med/MB0-pillows-board.jpg"
+   ],
+   "products": [
+    "pillowcases-cj-pure-linen-envelope-pair-48x74",
+    "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master:avocado-green"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) two pillowcases of washed linen, strong burnt orange, 74 x 48 cm, plain envelope end; (2) one lumbar cushion of washed linen in avocado green, 50 x 30 cm, plain edges. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. They are soft and full: they lean back into the headboard and into each other, sink into the linen, corners uneven; a patch of window sun on the left pillow. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 18,
+   "id": "MB0-corner",
+   "stage": "base MB0",
+   "kind": "item",
+   "base": "med/base-MB0-A.png",
+   "crop": [
+    1960,
+    1000,
+    2720,
+    1428
+   ],
+   "input": "calls/med/MB0-corner.png",
+   "refs": [
+    "calls/med/MB0-corner-board.jpg"
+   ],
+   "products": [
+    "magazine-holder-cj-arch-iron-cane"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a black iron magazine holder: two round arches, the rear one clearly taller than the front one, one sling of natural open cane between them, 35 cm wide, 45 high; in it two plain cream booklets without any text. Image 2 is a board that only shows what the products look like, in the same order; never copy its grey ground. Photograph each one again for real, standing, lying or hanging in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow that follows the light. It stands with all its feet on the clay tiles between the floor lamp and the olive pot. The leaves of the olive tree are whole, the round black foot of the lamp is partly behind the bed. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "after": "back into the picture with patch.back: ECC, tone up to 18%, soft seam"
+  },
+  {
+   "n": 19,
+   "id": "MB0-union",
+   "stage": "base MB0",
+   "kind": "union",
+   "base": "med/base-MB0-A.png",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": "calls/med/MB0-union.png",
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Return exactly the same picture, same camera, same framing, every object in the same place, size, shape and colour, as one real photograph where everything stood in the room when it was taken: one light on every object, soft shadows, dark only at the contact line. The wall runs up to the top edge: no beam. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": "STOP",
+   "id": "S2",
+   "stage": "stop",
+   "kind": "stop",
+   "text": "Both views side by side first, then independent QA of MB0 and of the pair. Owner sees the first mediterranean room. No wheel call before both pass.",
+   "usd": 0
+  },
+  {
+   "n": 21,
+   "id": "MB1-empty-1",
+   "stage": "wheels",
+   "kind": "empty",
+   "base": "the painted MB1",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": null,
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Edit image 1, a photograph of a room. Take these things away and show what is behind them: everything on the two bedside tables, on the wall ledge and on the window sill, the magazine holder, the green cushion and the striped towel. Their shadows and dents go too. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": 22,
+   "id": "MB1-empty-2",
+   "stage": "wheels",
+   "kind": "empty",
+   "base": "the painted MB1 from empty-1",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": null,
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Edit image 1, a photograph of a room. Take these things away and show what is behind them: the two wall lamps, the curtain with its rod left in place, and the two pillows; the bed linen and the headboard are whole. Their shadows and dents go too. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": 23,
+   "id": "MB0-empty-1",
+   "stage": "wheels",
+   "kind": "empty",
+   "base": "the painted MB0",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": null,
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Edit image 1, a photograph of a room. Take these things away and show what is behind them: everything on the two bedside tables, on the wall ledge and on the window sill, the magazine holder, the green cushion and the striped towel. Their shadows and dents go too. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": 24,
+   "id": "MB0-empty-2",
+   "stage": "wheels",
+   "kind": "empty",
+   "base": "the painted MB0 from empty-1",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": null,
+   "refs": [],
+   "products": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Edit image 1, a photograph of a room. Take these things away and show what is behind them: the two wall lamps, the curtain with its rod left in place, and the two pillows; the bed linen and the headboard are whole. Their shadows and dents go too. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."
+  },
+  {
+   "n": 25,
+   "id": "W1-small",
+   "stage": "wheels",
+   "kind": "sheet",
+   "base": "option collages on the painted room (run.py with HD_BASE_*)",
+   "grid": [
+    4,
+    2
+   ],
+   "cells": [
+    {
+     "view": "MB1",
+     "slot": "sill-vase",
+     "option": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+     "key": "clay",
+     "box": [
+      515,
+      529,
+      815,
+      863
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB1",
+     "slot": "sill-vase",
+     "option": "vase-cj-coarse-sand-white-tall",
+     "key": "sand",
+     "box": [
+      515,
+      531,
+      815,
+      865
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB1",
+     "slot": "shelf-vase-right",
+     "option": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+     "key": "clay",
+     "box": [
+      1459,
+      374,
+      1759,
+      708
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB1",
+     "slot": "nightstand-vase",
+     "option": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+     "key": "bud",
+     "box": [
+      796,
+      616,
+      1096,
+      950
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB1",
+     "slot": "nightstand-vase",
+     "option": "vase-cj-white-plum-hand-thrown",
+     "key": "plum",
+     "box": [
+      795,
+      603,
+      1095,
+      937
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB1",
+     "slot": "nightstand-tray",
+     "option": "nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644",
+     "key": "tray2",
+     "box": [
+      815,
+      671,
+      1115,
+      1005
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB1",
+     "slot": "nightstand-tray",
+     "option": "pool-cj-travertine-organic-tray-24",
+     "key": "tray3",
+     "box": [
+      815,
+      671,
+      1115,
+      1005
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB1",
+     "slot": "trinket-dish",
+     "option": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+     "key": "dish2",
+     "box": [
+      823,
+      667,
+      1123,
+      1001
+     ],
+     "hold": false
+    }
+   ],
+   "input": "calls/med/W1-small.png",
+   "refs": [
+    "calls/med/W1-small-board.jpg"
+   ],
+   "products": [
+    "vase-aliexpress-vintage-distressed-clay-vase-589009",
+    "vase-cj-coarse-sand-white-tall",
+    "vase-aliexpress-vintage-distressed-clay-vase-589009",
+    "vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+    "vase-cj-white-plum-hand-thrown",
+    "nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644",
+    "pool-cj-travertine-organic-tray-24",
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+   ],
+   "size": "4K",
+   "aspect": "16:9",
+   "usd": 0.1526,
+   "prompt": "Image 1 is a contact sheet of 8 separate photographs of the same sunlit room, in a 4 x 2 grid with thin white gutters. Image 2 is a board that shows what each product looks like, in the same order. Return image 1 as exactly the same sheet: same grid, same gutters, in each photograph the same camera and framing, the same room, walls, furniture, neighbours and light. The product named in each photograph was cut out and roughly pasted in: photograph it again for real in this room, at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow away from the window. Cloth lies with weight: soft folds, a dent where it presses, uneven corners. The photographs are different places: never copy one into another. No cut edges, no halo, nothing floating, nothing extra, no text. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Photograph 1 (top left): a tall plain clay-beige vase with very fine horizontal brush lines, narrow neckless mouth, 31 cm high, 15 wide. Photograph 2 (top second): a white rough-plaster vase, wide in the middle, with an oval mouth pulled up into two soft points, 30 cm high, 19 wide. Photograph 3 (top third): a tall plain clay-beige vase with very fine horizontal brush lines, narrow neckless mouth, 31 cm high, 15 wide. It stands on the plaster ledge. Photograph 4 (top right): a small flat brown stoneware vase like a rock, two soft horns at the top, one pale glaze spot at the left, 11.6 cm high. It stands on the tray. Photograph 5 (bottom left): a matt white plum vase, very broad round shoulder, tiny neck, tapering to a small foot, 33 cm high. It stands on the tray. Photograph 6 (bottom second): a flat rectangular acacia tray with rounded corners, 30 x 20 cm, 2 high, one pale streak through reddish wood. The vase and the tile on it stay. Photograph 7 (bottom third): a flat travertine tray like a flat pebble with a soft raised rim, beige with small pits, 24 x 17 cm. The vase and the tile on it stay. Photograph 8 (bottom right): a small low round caramel stoneware dish with a straight wall, 8.5 cm wide, 2.5 high, lying flat.",
+   "check": "room_whole/build.py check: correlation under 0.85 = a new picture, throw it away"
+  },
+  {
+   "n": 26,
+   "id": "W2-small",
+   "stage": "wheels",
+   "kind": "sheet",
+   "base": "option collages on the painted room (run.py with HD_BASE_*)",
+   "grid": [
+    4,
+    2
+   ],
+   "cells": [
+    {
+     "view": "MB0-A",
+     "slot": "sill-vase",
+     "option": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+     "key": "clay",
+     "box": [
+      55,
+      634,
+      355,
+      968
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "sill-vase",
+     "option": "vase-cj-coarse-sand-white-tall",
+     "key": "sand",
+     "box": [
+      55,
+      637,
+      355,
+      971
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "shelf-vase-right",
+     "option": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+     "key": "clay",
+     "box": [
+      1557,
+      423,
+      1857,
+      757
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "nightstand-vase",
+     "option": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+     "key": "bud",
+     "box": [
+      504,
+      734,
+      804,
+      1068
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "nightstand-vase",
+     "option": "vase-cj-white-plum-hand-thrown",
+     "key": "plum",
+     "box": [
+      503,
+      714,
+      803,
+      1048
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "nightstand-tray",
+     "option": "nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644",
+     "key": "tray2",
+     "box": [
+      519,
+      790,
+      862,
+      1173
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "nightstand-tray",
+     "option": "pool-cj-travertine-organic-tray-24",
+     "key": "tray3",
+     "box": [
+      531,
+      805,
+      847,
+      1157
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "trinket-dish",
+     "option": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+     "key": "dish2",
+     "box": [
+      582,
+      806,
+      882,
+      1140
+     ],
+     "hold": false
+    }
+   ],
+   "input": "calls/med/W2-small.png",
+   "refs": [
+    "calls/med/W2-small-board.jpg"
+   ],
+   "products": [
+    "vase-aliexpress-vintage-distressed-clay-vase-589009",
+    "vase-cj-coarse-sand-white-tall",
+    "vase-aliexpress-vintage-distressed-clay-vase-589009",
+    "vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+    "vase-cj-white-plum-hand-thrown",
+    "nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644",
+    "pool-cj-travertine-organic-tray-24",
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+   ],
+   "size": "4K",
+   "aspect": "16:9",
+   "usd": 0.1526,
+   "prompt": "Image 1 is a contact sheet of 8 separate photographs of the same sunlit room, in a 4 x 2 grid with thin white gutters. Image 2 is a board that shows what each product looks like, in the same order. Return image 1 as exactly the same sheet: same grid, same gutters, in each photograph the same camera and framing, the same room, walls, furniture, neighbours and light. The product named in each photograph was cut out and roughly pasted in: photograph it again for real in this room, at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow away from the window. Cloth lies with weight: soft folds, a dent where it presses, uneven corners. The photographs are different places: never copy one into another. No cut edges, no halo, nothing floating, nothing extra, no text. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Photograph 1 (top left): a tall plain clay-beige vase with very fine horizontal brush lines, narrow neckless mouth, 31 cm high, 15 wide. Photograph 2 (top second): a white rough-plaster vase, wide in the middle, with an oval mouth pulled up into two soft points, 30 cm high, 19 wide. Photograph 3 (top third): a tall plain clay-beige vase with very fine horizontal brush lines, narrow neckless mouth, 31 cm high, 15 wide. It stands on the plaster ledge. Photograph 4 (top right): a small flat brown stoneware vase like a rock, two soft horns at the top, one pale glaze spot at the left, 11.6 cm high. It stands on the tray. Photograph 5 (bottom left): a matt white plum vase, very broad round shoulder, tiny neck, tapering to a small foot, 33 cm high. It stands on the tray. Photograph 6 (bottom second): a flat rectangular acacia tray with rounded corners, 30 x 20 cm, 2 high, one pale streak through reddish wood. The vase and the tile on it stay. Photograph 7 (bottom third): a flat travertine tray like a flat pebble with a soft raised rim, beige with small pits, 24 x 17 cm. The vase and the tile on it stay. Photograph 8 (bottom right): a small low round caramel stoneware dish with a straight wall, 8.5 cm wide, 2.5 high, lying flat.",
+   "check": "room_whole/build.py check: correlation under 0.85 = a new picture, throw it away"
+  },
+  {
+   "n": 27,
+   "id": "W3-small",
+   "stage": "wheels",
+   "kind": "sheet",
+   "base": "option collages on the painted room (run.py with HD_BASE_*)",
+   "grid": [
+    2,
+    2
+   ],
+   "cells": [
+    {
+     "view": "MB1",
+     "slot": "trinket-dish",
+     "option": "trinket-dish-aliexpress-speckled-clay-rim-dish-9",
+     "key": "dish3",
+     "box": [
+      653,
+      656,
+      1293,
+      1009
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB1",
+     "slot": "candle-holders",
+     "option": "candle-holders-cj-ceramic-chamberstick-beige-pair",
+     "key": "chamber",
+     "box": [
+      1508,
+      731,
+      2148,
+      1084
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "trinket-dish",
+     "option": "trinket-dish-aliexpress-speckled-clay-rim-dish-9",
+     "key": "dish3",
+     "box": [
+      412,
+      795,
+      1052,
+      1148
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "candle-holders",
+     "option": "candle-holders-cj-ceramic-chamberstick-beige-pair",
+     "key": "chamber",
+     "box": [
+      1734,
+      810,
+      2374,
+      1163
+     ],
+     "hold": false
+    }
+   ],
+   "input": "calls/med/W3-small.png",
+   "refs": [
+    "calls/med/W3-small-board.jpg"
+   ],
+   "products": [
+    "trinket-dish-aliexpress-speckled-clay-rim-dish-9",
+    "candle-holders-cj-ceramic-chamberstick-beige-pair",
+    "trinket-dish-aliexpress-speckled-clay-rim-dish-9",
+    "candle-holders-cj-ceramic-chamberstick-beige-pair"
+   ],
+   "size": "4K",
+   "aspect": "16:9",
+   "usd": 0.1526,
+   "prompt": "Image 1 is a contact sheet of 4 separate photographs of the same sunlit room, in a 2 x 2 grid with thin white gutters. Image 2 is a board that shows what each product looks like, in the same order. Return image 1 as exactly the same sheet: same grid, same gutters, in each photograph the same camera and framing, the same room, walls, furniture, neighbours and light. The product named in each photograph was cut out and roughly pasted in: photograph it again for real in this room, at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow away from the window. Cloth lies with weight: soft folds, a dent where it presses, uneven corners. The photographs are different places: never copy one into another. No cut edges, no halo, nothing floating, nothing extra, no text. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Photograph 1 (top left): a small low round dish, grey-white with black specks, thin brown rim, 9 cm wide, 2.8 high, lying flat. Photograph 2 (top right): two low chambersticks of sand-coloured speckled matt ceramic: a saucer 10 cm wide, a short cup in it, one loop handle. Empty, no candles. Pitcher and jar stay. Photograph 3 (bottom left): a small low round dish, grey-white with black specks, thin brown rim, 9 cm wide, 2.8 high, lying flat. Photograph 4 (bottom right): two low chambersticks of sand-coloured speckled matt ceramic: a saucer 10 cm wide, a short cup in it, one loop handle. Empty, no candles. Pitcher and jar stay.",
+   "check": "room_whole/build.py check: correlation under 0.85 = a new picture, throw it away"
+  },
+  {
+   "n": 28,
+   "id": "W4-bed",
+   "stage": "wheels",
+   "kind": "sheet",
+   "base": "option collages on the painted room (run.py with HD_BASE_*)",
+   "grid": [
+    2,
+    2
+   ],
+   "cells": [
+    {
+     "view": "MB1",
+     "slot": "pillowcases",
+     "option": "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+     "key": "rustred",
+     "box": [
+      856,
+      529,
+      1944,
+      1130
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB1",
+     "slot": "pillowcases",
+     "option": "pillowcases-cj-linen-pair-coconut-button",
+     "key": "natural",
+     "box": [
+      856,
+      529,
+      1944,
+      1130
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB1",
+     "slot": "cushions",
+     "option": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master:rust-red",
+     "key": "rustred",
+     "box": [
+      856,
+      529,
+      1944,
+      1130
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB1",
+     "slot": "cushions",
+     "option": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master:orange",
+     "key": "orange",
+     "box": [
+      856,
+      529,
+      1944,
+      1130
+     ],
+     "hold": false
+    }
+   ],
+   "input": "calls/med/W4-bed.png",
+   "refs": [
+    "calls/med/W4-bed-board.jpg"
+   ],
+   "products": [
+    "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+    "pillowcases-cj-linen-pair-coconut-button",
+    "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master:rust-red",
+    "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master:orange"
+   ],
+   "size": "4K",
+   "aspect": "16:9",
+   "usd": 0.1526,
+   "prompt": "Image 1 is a contact sheet of 4 separate photographs of the same sunlit room, in a 2 x 2 grid with thin white gutters. Image 2 is a board that shows what each product looks like, in the same order. Return image 1 as exactly the same sheet: same grid, same gutters, in each photograph the same camera and framing, the same room, walls, furniture, neighbours and light. The product named in each photograph was cut out and roughly pasted in: photograph it again for real in this room, at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow away from the window. Cloth lies with weight: soft folds, a dent where it presses, uneven corners. The photographs are different places: never copy one into another. No cut edges, no halo, nothing floating, nothing extra, no text. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Photograph 1 (top left): washed linen in a clear brick red. Only the two pillowcases change: 70 x 50 cm, same pose. Photograph 2 (top right): two pillowcases of natural pale greige linen, 74 x 48 cm, four small round coconut buttons along the open short end. Only the two pillowcases change, same pose. Photograph 3 (bottom left): washed linen in a clear brick red. Only the lumbar cushion changes, 50 x 30 cm, same pose. Photograph 4 (bottom right): one lumbar cushion of washed linen in orange, 50 x 30 cm. Only the lumbar cushion changes, same pose.",
+   "check": "room_whole/build.py check: correlation under 0.85 = a new picture, throw it away"
+  },
+  {
+   "n": 29,
+   "id": "W5-bed",
+   "stage": "wheels",
+   "kind": "sheet",
+   "base": "option collages on the painted room (run.py with HD_BASE_*)",
+   "grid": [
+    2,
+    2
+   ],
+   "cells": [
+    {
+     "view": "MB0-A",
+     "slot": "pillowcases",
+     "option": "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+     "key": "rustred",
+     "box": [
+      642,
+      470,
+      2087,
+      1268
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "pillowcases",
+     "option": "pillowcases-cj-linen-pair-coconut-button",
+     "key": "natural",
+     "box": [
+      642,
+      470,
+      2087,
+      1268
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "cushions",
+     "option": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master:rust-red",
+     "key": "rustred",
+     "box": [
+      642,
+      470,
+      2087,
+      1268
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "cushions",
+     "option": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master:orange",
+     "key": "orange",
+     "box": [
+      642,
+      470,
+      2087,
+      1268
+     ],
+     "hold": false
+    }
+   ],
+   "input": "calls/med/W5-bed.png",
+   "refs": [
+    "calls/med/W5-bed-board.jpg"
+   ],
+   "products": [
+    "pillowcases-aliexpress-french-flax-linen-envelope-50x70",
+    "pillowcases-cj-linen-pair-coconut-button",
+    "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master:rust-red",
+    "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master:orange"
+   ],
+   "size": "4K",
+   "aspect": "16:9",
+   "usd": 0.1526,
+   "prompt": "Image 1 is a contact sheet of 4 separate photographs of the same sunlit room, in a 2 x 2 grid with thin white gutters. Image 2 is a board that shows what each product looks like, in the same order. Return image 1 as exactly the same sheet: same grid, same gutters, in each photograph the same camera and framing, the same room, walls, furniture, neighbours and light. The product named in each photograph was cut out and roughly pasted in: photograph it again for real in this room, at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow away from the window. Cloth lies with weight: soft folds, a dent where it presses, uneven corners. The photographs are different places: never copy one into another. No cut edges, no halo, nothing floating, nothing extra, no text. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Photograph 1 (top left): washed linen in a clear brick red. Only the two pillowcases change: 70 x 50 cm, same pose. Photograph 2 (top right): two pillowcases of natural pale greige linen, 74 x 48 cm, four small round coconut buttons along the open short end. Only the two pillowcases change, same pose. Photograph 3 (bottom left): washed linen in a clear brick red. Only the lumbar cushion changes, 50 x 30 cm, same pose. Photograph 4 (bottom right): one lumbar cushion of washed linen in orange, 50 x 30 cm. Only the lumbar cushion changes, same pose.",
+   "check": "room_whole/build.py check: correlation under 0.85 = a new picture, throw it away"
+  },
+  {
+   "n": 30,
+   "id": "W6-throw",
+   "stage": "wheels",
+   "kind": "sheet",
+   "base": "option collages on the painted room (run.py with HD_BASE_*)",
+   "grid": [
+    2,
+    2
+   ],
+   "cells": [
+    {
+     "view": "MB1",
+     "slot": "throw",
+     "option": "throw-cj-cotton-gauze-fringe-200x230-linen",
+     "key": "gauze",
+     "box": [
+      17,
+      462,
+      1949,
+      1530
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB1",
+     "slot": "throw",
+     "option": "throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353",
+     "key": "blue",
+     "box": [
+      17,
+      462,
+      1949,
+      1530
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "throw",
+     "option": "throw-cj-cotton-gauze-fringe-200x230-linen",
+     "key": "gauze",
+     "box": [
+      0,
+      27,
+      2720,
+      1529
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "throw",
+     "option": "throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353",
+     "key": "blue",
+     "box": [
+      0,
+      27,
+      2720,
+      1529
+     ],
+     "hold": false
+    }
+   ],
+   "input": "calls/med/W6-throw.png",
+   "refs": [
+    "calls/med/W6-throw-board.jpg"
+   ],
+   "products": [
+    "throw-cj-cotton-gauze-fringe-200x230-linen",
+    "throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353",
+    "throw-cj-cotton-gauze-fringe-200x230-linen",
+    "throw-aliexpress-muslin-6-layer-dark-blue-200x230-556353"
+   ],
+   "size": "4K",
+   "aspect": "16:9",
+   "usd": 0.1526,
+   "prompt": "Image 1 is a contact sheet of 4 separate photographs of the same sunlit room, in a 2 x 2 grid with thin white gutters. Image 2 is a board that shows what each product looks like, in the same order. Return image 1 as exactly the same sheet: same grid, same gutters, in each photograph the same camera and framing, the same room, walls, furniture, neighbours and light. The product named in each photograph was cut out and roughly pasted in: photograph it again for real in this room, at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow away from the window. Cloth lies with weight: soft folds, a dent where it presses, uneven corners. The photographs are different places: never copy one into another. No cut edges, no halo, nothing floating, nothing extra, no text. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Photograph 1 (top left): one cotton gauze blanket, pale cream-yellow, soft crinkled weave, short fringe, folded lengthwise to 77 cm. Photograph 2 (top right): one crinkled six-layer muslin blanket in clear mid blue, no fringe, folded lengthwise to 77 cm. Photograph 3 (bottom left): one cotton gauze blanket, pale cream-yellow, soft crinkled weave, short fringe, folded lengthwise to 77 cm. Photograph 4 (bottom right): one crinkled six-layer muslin blanket in clear mid blue, no fringe, folded lengthwise to 77 cm.",
+   "check": "room_whole/build.py check: correlation under 0.85 = a new picture, throw it away"
+  },
+  {
+   "n": 31,
+   "id": "W7-curtain",
+   "stage": "wheels",
+   "kind": "sheet",
+   "base": "option collages on the painted room (run.py with HD_BASE_*)",
+   "grid": [
+    2,
+    1
+   ],
+   "cells": [
+    {
+     "view": "MB1",
+     "slot": "curtains",
+     "option": "curtains-aliexpress-linen-blend-s-fold-180502",
+     "key": "curt2",
+     "box": [
+      278,
+      0,
+      1368,
+      1214
+     ],
+     "hold": false
+    },
+    {
+     "view": "MB0-A",
+     "slot": "curtains",
+     "option": "curtains-aliexpress-linen-blend-s-fold-180502",
+     "key": "curt2",
+     "box": [
+      0,
+      0,
+      1374,
+      1530
+     ],
+     "hold": false
+    }
+   ],
+   "input": "calls/med/W7-curtain.png",
+   "refs": [
+    "calls/med/W7-curtain-board.jpg"
+   ],
+   "products": [
+    "curtains-aliexpress-linen-blend-s-fold-180502",
+    "curtains-aliexpress-linen-blend-s-fold-180502"
+   ],
+   "size": "4K",
+   "aspect": "16:9",
+   "usd": 0.1526,
+   "prompt": "Image 1 is a contact sheet of 2 separate photographs of the same sunlit room, in a 2 x 1 grid with thin white gutters. Image 2 is a board that shows what each product looks like, in the same order. Return image 1 as exactly the same sheet: same grid, same gutters, in each photograph the same camera and framing, the same room, walls, furniture, neighbours and light. The product named in each photograph was cut out and roughly pasted in: photograph it again for real in this room, at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour, a narrow dark contact line and a soft shadow away from the window. Cloth lies with weight: soft folds, a dent where it presses, uneven corners. The photographs are different places: never copy one into another. No cut edges, no halo, nothing floating, nothing extra, no text. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Photograph 1 (top left): one light linen-blend curtain panel, off-white, soft even folds on a hook tape, a stack 25 cm wide. Photograph 2 (top right): one light linen-blend curtain panel, off-white, soft even folds on a hook tape, a stack 25 cm wide. The table in front of it stays.",
+   "check": "room_whole/build.py check: correlation under 0.85 = a new picture, throw it away"
+  }
+ ]
+}
