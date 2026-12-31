@@ -3,7 +3,7 @@
  "id": "1005010327332886",
  "sections": {
   "product": {
-   "fetched_at": "2026-12-30T17:38:50+00:00",
+   "fetched_at": "2026-12-31T13:03:18+00:00",
    "endpoint": "aliexpress.ds.product.get",
    "params": {
     "ship_to_country": "IL",
@@ -474,8 +474,8 @@
     },
     "rsp_code": 200,
     "rsp_msg": "Call succeeds",
-    "request_id": "212e59e617986523300843348",
-    "_trace_id_": "0b8ded7b17986523300813292e0e5c"
+    "request_id": "212a640e17987221985318642",
+    "_trace_id_": "212a7b8d17987221985292156e0ecd"
    }
   },
   "freight:12000051976080272:IL:1": {
@@ -633,6 +633,112 @@
      "request_id": "212a745617919599748362471",
      "_trace_id_": "2141149b17919599748345182e0cd8"
     }
+   }
+  },
+  "freight:12000051976080270:IL:1": {
+   "fetched_at": "2026-12-31T13:07:38+00:00",
+   "endpoint": "aliexpress.ds.freight.query",
+   "params": {
+    "quantity": 1,
+    "shipToCountry": "IL",
+    "productId": "1005010327332886",
+    "selectedSkuId": "12000051976080270",
+    "language": "en_US",
+    "locale": "en_US",
+    "currency": "USD"
+   },
+   "payload": {
+    "options": [
+     {
+      "code": "CAINIAO_STANDARD_SG",
+      "company": "AliExpress Standard for Special Goods",
+      "fee": 32.05,
+      "currency": "USD",
+      "days_min": 26,
+      "days_max": 35,
+      "estimated": "Jan. 26 - Feb. 04",
+      "tracking": true,
+      "free_shipping": false,
+      "ship_from": "CN",
+      "stock": null,
+      "guaranteed_days": "60"
+     },
+     {
+      "code": "CAINIAO_STANDARD",
+      "company": "AliExpress standard shipping",
+      "fee": 38.98,
+      "currency": "USD",
+      "days_min": 20,
+      "days_max": 29,
+      "estimated": "Jan 20 - 29",
+      "tracking": true,
+      "free_shipping": false,
+      "ship_from": "CN",
+      "stock": null,
+      "guaranteed_days": "60"
+     }
+    ],
+    "success": true,
+    "code": 200,
+    "msg": "Call succeeds",
+    "item_id": "1005010327332886",
+    "sku_id": "12000051976080270",
+    "country": "IL",
+    "qty": 1,
+    "raw": null
+   }
+  },
+  "freight:12000051976080272:IL:2": {
+   "fetched_at": "2026-12-31T13:09:41+00:00",
+   "endpoint": "aliexpress.ds.freight.query",
+   "params": {
+    "quantity": 2,
+    "shipToCountry": "IL",
+    "productId": "1005010327332886",
+    "selectedSkuId": "12000051976080272",
+    "language": "en_US",
+    "locale": "en_US",
+    "currency": "USD"
+   },
+   "payload": {
+    "options": [
+     {
+      "code": "CPAP",
+      "company": "China Post Air Parcel",
+      "fee": 56.6,
+      "currency": "USD",
+      "days_min": 17,
+      "days_max": 54,
+      "estimated": "Jan. 17 - Feb. 23",
+      "tracking": true,
+      "free_shipping": false,
+      "ship_from": "CN",
+      "stock": null,
+      "guaranteed_days": "60"
+     },
+     {
+      "code": "CAINIAO_STANDARD",
+      "company": "AliExpress standard shipping",
+      "fee": 77.05,
+      "currency": "USD",
+      "days_min": 20,
+      "days_max": 29,
+      "estimated": "Jan 20 - 29",
+      "tracking": true,
+      "free_shipping": false,
+      "ship_from": "CN",
+      "stock": null,
+      "guaranteed_days": "60"
+     }
+    ],
+    "success": true,
+    "code": 200,
+    "msg": "Call succeeds",
+    "item_id": "1005010327332886",
+    "sku_id": "12000051976080272",
+    "country": "IL",
+    "qty": 2,
+    "raw": null
    }
   }
  }

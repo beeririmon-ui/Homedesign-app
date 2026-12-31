@@ -3,7 +3,7 @@
  "id": "1005009501613202",
  "sections": {
   "product": {
-   "fetched_at": "2026-12-31T08:58:50+00:00",
+   "fetched_at": "2026-12-31T13:03:31+00:00",
    "endpoint": "aliexpress.ds.product.get",
    "params": {
     "ship_to_country": "IL",
@@ -1641,8 +1641,8 @@
     },
     "rsp_code": 200,
     "rsp_msg": "Call succeeds",
-    "request_id": "2102ece217987075300533502",
-    "_trace_id_": "2102f1cd17987075300523621e103d"
+    "request_id": "2140d6a517987222112297581",
+    "_trace_id_": "2140d36117987222112272549e0e97"
    }
   },
   "freight:12000058695471763:IL:1": {
@@ -1817,7 +1817,7 @@
    }
   },
   "freight:12000049297652626:IL:2": {
-   "fetched_at": "2026-10-12T10:06:15+00:00",
+   "fetched_at": "2026-12-31T13:07:46+00:00",
    "endpoint": "aliexpress.ds.freight.query",
    "params": {
     "quantity": 2,
@@ -1829,14 +1829,30 @@
     "currency": "USD"
    },
    "payload": {
-    "options": [],
-    "success": false,
-    "code": 505,
-    "msg": "DELIVERY_NOT_AVAILABLE_TO_YOUR_ADDRESS",
+    "options": [
+     {
+      "code": "CAINIAO_FULFILLMENT_STD",
+      "company": "AliExpress Selection Standard",
+      "fee": 1.99,
+      "currency": "USD",
+      "days_min": 8,
+      "days_max": 15,
+      "estimated": "Jan 08 - 15",
+      "tracking": true,
+      "free_shipping": false,
+      "ship_from": "CN",
+      "stock": "10",
+      "guaranteed_days": "60"
+     }
+    ],
+    "success": true,
+    "code": 200,
+    "msg": "Call succeeds",
     "item_id": "1005009501613202",
     "sku_id": "12000049297652626",
     "country": "IL",
-    "qty": 2
+    "qty": 2,
+    "raw": null
    }
   }
  }

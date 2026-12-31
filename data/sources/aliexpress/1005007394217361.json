@@ -3,7 +3,7 @@
  "id": "1005007394217361",
  "sections": {
   "product": {
-   "fetched_at": "2026-12-30T17:43:30+00:00",
+   "fetched_at": "2026-12-31T13:00:25+00:00",
    "endpoint": "aliexpress.ds.product.get",
    "params": {
     "ship_to_country": "IL",
@@ -184,6 +184,16 @@
       }
      ],
      "ae_multimedia_info_dto": {
+      "ae_video_dtos": [
+       {
+        "media_status": "approved",
+        "media_type": "video",
+        "poster_url": "https://video.aliexpress-media.com/cover/5000491172274.jpg",
+        "ali_member_id": 252676421,
+        "media_id": 5000491172274,
+        "media_url": "https://video.aliexpress-media.com/play/5000491172274.mp4"
+       }
+      ],
       "image_urls": "https://ae01.alicdn.com/kf/S277efff1ec8e42efb9200ee7c5a4d9f6t.jpg;https://ae01.alicdn.com/kf/S4afdeb2c6b2e4645bd32354a85166ef35.jpg;https://ae01.alicdn.com/kf/Sb32f679790df4d72a95e45b6a842dca8r.jpg;https://ae01.alicdn.com/kf/Sdccc79f18058494c8afcd12900411110s.jpg;https://ae01.alicdn.com/kf/S20a0012be90f4f67adbdcb5d291ccb7fG.jpg;https://ae01.alicdn.com/kf/Secf1871b3dc94f308ba88005bf0f72f7h.jpg"
      },
      "package_info_dto": {
@@ -416,12 +426,12 @@
     },
     "rsp_code": 200,
     "rsp_msg": "Call succeeds",
-    "request_id": "2151e41c17986526096576346",
-    "_trace_id_": "0b8ded7b17986526096567959e0ee0"
+    "request_id": "2151e87717987220250353196",
+    "_trace_id_": "0b8ded7b17987220250335767e0de2"
    }
   },
   "freight:12000040566517689:IL:1": {
-   "fetched_at": "2026-10-13T21:59:10+00:00",
+   "fetched_at": "2026-12-31T13:06:08+00:00",
    "endpoint": "aliexpress.ds.freight.query",
    "params": {
     "quantity": 1,
@@ -435,14 +445,14 @@
    "payload": {
     "options": [
      {
-      "code": "CAINIAO_STANDARD",
-      "company": "AliExpress standard shipping",
+      "code": "Other",
+      "company": "Seller's Shipping Method",
       "fee": 0.0,
       "currency": null,
-      "days_min": 22,
-      "days_max": 33,
-      "estimated": "Nov 05 - 16",
-      "tracking": true,
+      "days_min": 74,
+      "days_max": 74,
+      "estimated": "Mar. 15",
+      "tracking": false,
       "free_shipping": true,
       "ship_from": "CN",
       "stock": null,
@@ -456,29 +466,7 @@
     "sku_id": "12000040566517689",
     "country": "IL",
     "qty": 1,
-    "raw": {
-     "result": {
-      "msg": "Call succeeds",
-      "code": 200,
-      "success": true,
-      "delivery_options": [
-       {
-        "code": "CAINIAO_STANDARD",
-        "free_shipping": true,
-        "mayHavePFS": false,
-        "guaranteed_delivery_days": "60",
-        "max_delivery_days": 33,
-        "tracking": true,
-        "delivery_date_desc": "Nov 05 - 16",
-        "company": "AliExpress standard shipping",
-        "ship_from_country": "CN",
-        "min_delivery_days": 22
-       }
-      ]
-     },
-     "request_id": "0b8deea517919287497264714",
-     "_trace_id_": "2151fd2c17919287497258694e0ed4"
-    }
+    "raw": null
    }
   },
   "freight:12000040566517690:IL:1": {

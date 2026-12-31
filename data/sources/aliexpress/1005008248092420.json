@@ -3,7 +3,7 @@
  "id": "1005008248092420",
  "sections": {
   "product": {
-   "fetched_at": "2026-12-30T17:40:25+00:00",
+   "fetched_at": "2026-12-31T13:04:10+00:00",
    "endpoint": "aliexpress.ds.product.get",
    "params": {
     "ship_to_country": "IL",
@@ -91,7 +91,7 @@
        "sl_related_skuId": 12000060181155974,
        "sku_price": "30.31",
        "offer_bulk_sale_price": "14.55",
-       "sku_available_stock": 51,
+       "sku_available_stock": 41,
        "id": "5:361386#175x90x28mm 12W;180:200002571;200000795:29",
        "ae_sku_property_dtos": [
         {
@@ -568,8 +568,8 @@
     },
     "rsp_code": 200,
     "rsp_msg": "Call succeeds",
-    "request_id": "0bb4a9a517986524254496765",
-    "_trace_id_": "2151fd2c17986524254483122e0e80"
+    "request_id": "0bb4a36417987222504622484",
+    "_trace_id_": "2102f1cd17987222504618260e0d99"
    }
   },
   "freight:12000044371255973:IL:1": {
@@ -639,7 +639,7 @@
    }
   },
   "freight:12000044371255971:IL:1": {
-   "fetched_at": "2026-12-17T16:12:44+00:00",
+   "fetched_at": "2026-12-31T13:08:09+00:00",
    "endpoint": "aliexpress.ds.freight.query",
    "params": {
     "quantity": 1,
@@ -657,13 +657,13 @@
       "company": "AliExpress Selection Standard",
       "fee": 1.99,
       "currency": "USD",
-      "days_min": 6,
-      "days_max": 11,
-      "estimated": "Dec 23 - 28",
+      "days_min": 8,
+      "days_max": 13,
+      "estimated": "Jan 08 - 13",
       "tracking": true,
       "free_shipping": false,
       "ship_from": "CN",
-      "stock": "51",
+      "stock": "41",
       "guaranteed_days": "60"
      }
     ],
@@ -672,6 +672,45 @@
     "msg": "Call succeeds",
     "item_id": "1005008248092420",
     "sku_id": "12000044371255971",
+    "country": "IL",
+    "qty": 1,
+    "raw": null
+   }
+  },
+  "freight:12000044371255975:IL:1": {
+   "fetched_at": "2026-12-31T13:10:06+00:00",
+   "endpoint": "aliexpress.ds.freight.query",
+   "params": {
+    "quantity": 1,
+    "shipToCountry": "IL",
+    "productId": "1005008248092420",
+    "selectedSkuId": "12000044371255975",
+    "language": "en_US",
+    "locale": "en_US",
+    "currency": "USD"
+   },
+   "payload": {
+    "options": [
+     {
+      "code": "CAINIAO_FULFILLMENT_STD",
+      "company": "AliExpress Selection Standard",
+      "fee": 1.99,
+      "currency": "USD",
+      "days_min": 8,
+      "days_max": 13,
+      "estimated": "Jan 08 - 13",
+      "tracking": true,
+      "free_shipping": false,
+      "ship_from": "CN",
+      "stock": "22",
+      "guaranteed_days": "60"
+     }
+    ],
+    "success": true,
+    "code": 200,
+    "msg": "Call succeeds",
+    "item_id": "1005008248092420",
+    "sku_id": "12000044371255975",
     "country": "IL",
     "qty": 1,
     "raw": null

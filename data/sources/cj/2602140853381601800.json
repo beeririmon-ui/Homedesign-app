@@ -3,12 +3,11 @@
  "id": "2602140853381601800",
  "sections": {
   "product": {
-   "fetched_at": "2026-10-02T15:15:00+00:00",
+   "fetched_at": "2026-12-31T13:20:35+00:00",
    "endpoint": "/product/query",
    "params": {
     "pid": "2602140853381601800"
    },
-   "imported": "saved by an earlier cj.py product run (local dump); imported without a call",
    "payload": {
     "pid": "2602140853381601800",
     "productNameEn": "Elegant High-end Home Flower Arrangement With A Vintage Vase Decoration",
@@ -60,6 +59,42 @@
       "inventoryNum": null
      }
     ]
+   }
+  },
+  "freight:2602140853381602200:IL:1": {
+   "fetched_at": "2026-12-31T13:28:19+00:00",
+   "endpoint": "/logistic/freightCalculate",
+   "params": {
+    "vid": "2602140853381602200",
+    "to": "IL",
+    "qty": 1
+   },
+   "payload": {
+    "vid": "2602140853381602200",
+    "to": "IL",
+    "options": [
+     {
+      "name": "CJPacket Eub",
+      "days": "12-50",
+      "usd": 34.16
+     },
+     {
+      "name": "CJPacket Sensitive",
+      "days": "22-27",
+      "usd": 86.4
+     },
+     {
+      "name": "CJPacket To Door",
+      "days": "11-18",
+      "usd": 91.6
+     },
+     {
+      "name": "DHL Official",
+      "days": "3-7",
+      "usd": 281.08
+     }
+    ],
+    "message": "Success"
    }
   }
  }

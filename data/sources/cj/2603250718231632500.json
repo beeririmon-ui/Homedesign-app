@@ -3,7 +3,7 @@
  "id": "2603250718231632500",
  "sections": {
   "product": {
-   "fetched_at": "2026-12-30T02:50:08+00:00",
+   "fetched_at": "2026-12-31T13:17:45+00:00",
    "endpoint": "/product/query",
    "params": {
     "pid": "2603250718231632500"
@@ -115,6 +115,47 @@
       "inventoryNum": null
      }
     ]
+   }
+  },
+  "freight:2603250718231632800:IL:1": {
+   "fetched_at": "2026-12-31T13:24:57+00:00",
+   "endpoint": "/logistic/freightCalculate",
+   "params": {
+    "vid": "2603250718231632800",
+    "to": "IL",
+    "qty": 1
+   },
+   "payload": {
+    "vid": "2603250718231632800",
+    "to": "IL",
+    "options": [
+     {
+      "name": "CJPacket Eub",
+      "days": "12-50",
+      "usd": 9.52
+     },
+     {
+      "name": "CJPacket Liquid Line",
+      "days": "9-23",
+      "usd": 11.38
+     },
+     {
+      "name": "CJPacket Sensitive",
+      "days": "22-27",
+      "usd": 12.07
+     },
+     {
+      "name": "CJPacket To Door",
+      "days": "11-18",
+      "usd": 17.45
+     },
+     {
+      "name": "DHL Official",
+      "days": "3-7",
+      "usd": 138.41
+     }
+    ],
+    "message": "Success"
    }
   }
  }
