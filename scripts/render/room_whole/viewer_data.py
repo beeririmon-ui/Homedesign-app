@@ -1,6 +1,6 @@
 import json,os,re
 from PIL import Image
-R='/home/user/homedesign-app/';D=R+'assets/renders/room-whole-boho-master-2026-12-30/';O='/tmp/claude-0/s/413234451779/scratchpad/pilot/wh/'
+R='/home/user/homedesign-app/';D=R+'assets/renders/room-real-boho-master-2026-12-31/';O='/tmp/claude-0/s/413234451779/scratchpad/pilot/wh/'
 m=json.load(open(D+'manifest.json'));N=json.load(open(R+'data/catalog/names-he.json'));NS=json.dumps(N,ensure_ascii=False)
 def nm(c):
   def f(x):
