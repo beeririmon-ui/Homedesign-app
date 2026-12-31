@@ -96,3 +96,12 @@ export function removedHe(n: number): string {
 export function removedNoteHe(n: number): string {
   return `${removedHe(n)} ${n === 1 ? 'הוא לא ייגבה.' : 'הם לא ייגבו.'}`;
 }
+
+/** MOCK69: what a lamp's page and its panel say where the SKU chosen comes without a bulb */
+export const NO_BULB_HE = 'הנורה אינה כלולה';
+/** whether a variant's own values say there is no bulb ("…:no-bulb+a02", "…:15+no-light-source", "…:wood-no-light-b") */
+export const soldWithoutBulb = (variantId: string | null | undefined): boolean =>
+  (variantId ?? '')
+    .slice((variantId ?? '').indexOf(':') + 1)
+    .split('+')
+    .some((v) => /(?:^|-)(?:no|without)-(?:e\d+-)?(?:bulb|light)(?:-|$)|(?:bulb|light-source)-not-included/.test(v));

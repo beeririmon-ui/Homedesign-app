@@ -23,9 +23,9 @@ import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 import type { SaleHold, TourData, TourOption, WholePiece, WholeRef } from '../web/src/tour/data';
 import { GENERATED, MEDIA_OUT, repoPath, sitePath } from './lib/paths';
-import { contentsHe } from './lib/contents';
+import { contentsHe, soldSingly, withoutPair } from './lib/contents';
 import { wholeCfg, wholeOn } from './lib/whole-on';
-import { itemSku, type ItemCardOptions } from './lib/item-sku';
+import { isStillOf, itemSku, pictureSku, type ItemCardOptions } from './lib/item-sku';
 import {
   KINDS,
   boundsOf,
@@ -187,10 +187,16 @@ const stillOf = (card: string, sku: string | null): TourOption['studio'] | undef
       lines.some((x) => (x.still && x.still === `${r.room}/${r.slot}/${r.variant}`) || (x.file && r.webp.endsWith(`/${x.file.replace(/^.*\//, '')}`)));
     stillRows = (existsSync(f) ? read<{ rows: StillRow[] }>(f).rows : []).filter((r) => !barred(r));
   }
-  const r = sku ? stillRows.find((x) => x.products.length === 1 && x.products[0]!.card_id === card && x.products[0]!.sku === sku) : undefined;
+  const r = stillRows.find((x) => x.products.length === 1 && isStillOf(x.products[0]!, card, sku));
   if (!r) return undefined;
   const file = r.webp.startsWith('/') ? r.webp : repoPath(r.webp);
   return existsSync(file) ? { src: `${FILE}${file}`, w: 512, h: 512, source: 'studio', sprite: [0, 0, 512, 512], sheet: [512, 512] } : undefined;
+};
+/** the SKU a product of the manifest is, for its picture: its option's, or a card of one SKU's own (`supplier.sku`) */
+const skuOf = (card: string, product: string): string | null => {
+  if (!cardFiles.size) walk(repoPath('data/products'));
+  const f = cardFiles.get(card);
+  return f ? pictureSku(read<{ supplier?: { sku?: string | null }; options?: ItemCardOptions }>(f), product, card) : null;
 };
 const SOON: SaleHold = { state: 'soon', label_he: 'כמו בחדר, בקרוב', why_he: '' };
 
@@ -283,7 +289,9 @@ async function build(roomId: string): Promise<void> {
       if (hit) {
         // its place and what the old layer was cut by are the old picture's
         const { cut: _c, hide_with: _h, ...rest } = hit;
-        return rest;
+        if (rest.studio) return rest;
+        const still = stillOf(card, skuOf(card, o.product));
+        return still ? { ...rest, studio: still } : rest;
       }
       shop ??= new Map(
         (existsSync(join(GEN, 'catalog.tour-rooms.full.json')) ? read<{ products: Shop[] }>(join(GEN, 'catalog.tour-rooms.full.json')).products : []).map(
@@ -296,9 +304,8 @@ async function build(roomId: string): Promise<void> {
       const n = names();
       if (!shop.has(card)) missing.add(card);
       const f = cardFiles.get(card);
-      const opts = f ? read<{ options?: ItemCardOptions }>(f).options : undefined;
-      const sku = itemSku(opts, o.product, card);
-      const still = stillOf(card, sku ?? (opts?.skus?.length === 1 ? opts.skus[0]!.id : null));
+      const sku = f ? itemSku(read<{ options?: ItemCardOptions }>(f).options, o.product, card) : null;
+      const still = stillOf(card, skuOf(card, o.product));
       const made = shopOption(o, card, {
         shop: hold ? undefined : shop.get(card),
         sku,
@@ -306,7 +313,7 @@ async function build(roomId: string): Promise<void> {
         held: !!hold || !!own.sale,
         ...(hold?.state === 'soon' ? { hold: SOON } : {}),
         ...(contentsHe()[card] ? { contents: contentsHe()[card] } : {}),
-        slotName: own.name_he,
+        slotName: soldSingly(card) ? withoutPair(own.name_he) : own.name_he,
         kind: own.kind,
         like: own.options[0]!,
       });
@@ -447,7 +454,7 @@ async function build(roomId: string): Promise<void> {
           .webp({ quality: 88, effort: 5 })
           .toBuffer(),
       );
-    const d = frameData({
+    const d0 = frameData({
       old: olds[f]!,
       others: Object.entries(olds).flatMap(([k, o]) => (k === f ? [] : [o])),
       newPlaces: room.new_places?.[f],
@@ -465,6 +472,8 @@ async function build(roomId: string): Promise<void> {
       still,
       source: m.id,
     });
+    // MOCK69: a place that offers one thing sold singly promises no pair
+    const d: TourData = { ...d0, slots: d0.slots.map((s) => (s.options.some((o) => soldSingly(o.card_id)) ? { ...s, name_he: withoutPair(s.name_he) } : s)) };
     ds.push([f, d]);
     const sum = (w: number, fs: string[] = []) => {
       const all = [`${src}/base`, ...made.atlas[w]!.product.map((p) => p.src), ...made.atlas[w]!.shadow.map((p) => p.src)].map((x) => `${x}.${w}.webp`);

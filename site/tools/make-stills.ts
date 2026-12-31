@@ -288,7 +288,7 @@ const STILL_SKU: Record<string, Record<string, string>> = {
 /** MOCK59: the FB148 stills that take the place of an earlier one of the same product (the coordinator, 2026-12-26: the
  *  ribbed terracotta set, whose room layers were drawn to this still) */
 const FB148_REPLACES = new Set(['still-l2-ribbed']);
-type FileCard = { options?: { skus?: { id: string; in_room?: boolean; values?: Record<string, string> }[] } };
+type FileCard = { supplier?: { sku?: string | null }; options?: { skus?: { id: string; in_room?: boolean; values?: Record<string, string> }[] } };
 /** a card under a room and a slot, not the shared pool's (the shop makes that one no page) */
 let cardFiles: Map<string, string> | null = null;
 const cardFile = (id: string): FileCard | undefined => {
@@ -654,6 +654,11 @@ async function rowsPhase(): Promise<void> {
     else if (!card) skip('its card is in the shared pool only');
     else {
       const skus = card.options?.skus ?? [];
+      // MOCK69: a card without options is one SKU, its supplier's: a row of another SKU is not its picture
+      if (r.sku && !skus.length && card.supplier?.sku && r.sku !== card.supplier.sku) {
+        skip(`its SKU ${r.sku} is not the card's`);
+        continue;
+      }
       // MOCK66: a row that names its SKU is that SKU's picture (`docs/qa/stills30-*`), else the table's
       const bySku = r.sku ? skus.find((k) => k.id === r.sku) : undefined;
       const want = FB148_SKU[r.still] ?? (bySku && !bySku.in_room ? bySku.values : undefined);
@@ -689,7 +694,13 @@ async function rowsPhase(): Promise<void> {
         room: m ? (GROUP_OF[m[2]!] ?? m[2]!) : '',
         slot: m?.[3] ?? '',
         webp: repoPath(r.layer),
-        products: [{ card_id: r.card_id, sku: own?.id ?? null, ...(Object.keys(option).length ? { option } : {}) }],
+        products: [
+          {
+            card_id: r.card_id,
+            sku: own?.id ?? (skus.length || r.sku !== card.supplier?.sku ? null : (r.sku ?? null)),
+            ...(Object.keys(option).length ? { option } : {}),
+          },
+        ],
         job,
         style: 'fb148',
         qa: relative(REPO, FB148_QA),

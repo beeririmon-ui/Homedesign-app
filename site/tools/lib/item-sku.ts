@@ -62,3 +62,13 @@ export function itemSku(o: ItemCardOptions | undefined, product: string, cardId?
   }
   return skus.find((k) => Object.entries(k.values).every(([a, v]) => values[a] === v))?.id ?? home?.id ?? null;
 }
+
+/** MOCK69: the SKU of a product's studio picture: the option's, the only one's, or, of a card without options, the card's */
+export function pictureSku(card: { supplier?: { sku?: string | null }; options?: ItemCardOptions }, product: string, id: string): string | null {
+  const skus = card.options?.skus ?? [];
+  if (!skus.length) return card.supplier?.sku ?? null;
+  return skus.length === 1 ? skus[0]!.id : itemSku(card.options, product, id);
+}
+/** whether a still (tools/make-stills.ts --rows) is of this SKU: never of another colour, and never by the card's name alone */
+export const isStillOf = (still: { card_id: string; sku: string | null }, card: string, sku: string | null): boolean =>
+  still.card_id === card && !!sku && still.sku === sku;

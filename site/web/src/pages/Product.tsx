@@ -4,6 +4,7 @@ import { shopPath } from '@hd/shared/product-url';
 import { setPieces } from '@hd/shared/set-parts';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Pack, PublicProduct } from '@hd/shared';
+import { NO_BULB_HE, soldWithoutBulb } from '@hd/shared/lines';
 import { packLabelHe, saleQtyLabelHe } from '@hd/shared/packs';
 import { catalog, product, slotOf, optionImage as optionPhoto, isTourProduct } from '../catalog';
 import { mediaUrl } from '../media';
@@ -112,6 +113,7 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
   // S17 (QA ה5): a field whose value is unknown is not shown; a note about the picture only beside a picture
   const materials = knownValues(p.materials_he);
   const notes = visibleNotes(p.notes_he, images.length > 0);
+  const unitNote = p.notes_he.flatMap((n) => /המחיר (?:ליחידה אחת|לזוג)/.exec(n)?.[0] ?? [])[0];
   const dims = [p.dimensions_cm.width, p.dimensions_cm.depth, p.dimensions_cm.height].filter((x): x is number => typeof x === 'number');
   // FB45: the chosen SKU's own size (its values say it), the size guide of its kind, and the pieces in one sale unit
   const po = pickerOptionsOf(p);
@@ -251,6 +253,12 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
             )}
             {estimated && !held ? <span class="small">מחיר משוער</span> : null}
             {p.pack ? <span class="small">{packLabelHe(pack, p.pack.set_qty)}</span> : null}
+            {/* MOCK69: one of what the room shows two of (tools/sold-singly.json), beside the price it is for */}
+            {unitNote && !p.pack ? (
+              <span class="small" data-unit-note="">
+                {unitNote}
+              </span>
+            ) : null}
             {/* MOCK34 (FB95): a SKU sold in its own units, a pair of the same colour */}
             {v.sale_qty ? (
               <span class="small" data-sale-qty={v.sale_qty}>
@@ -265,6 +273,12 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
             ) : null}
             {held ? null : <span class="small muted">כולל מע״מ</span>}
           </div>
+          {/* MOCK69: a lamp's SKU without a bulb says so beside its price */}
+          {soldWithoutBulb(v.variant_id) ? (
+            <p class="small" data-no-bulb="">
+              {NO_BULB_HE}
+            </p>
+          ) : null}
           <p class="lede">{p.description_he}</p>
           {drop ? (
             <div class="pdp-drop" data-drop={drop.h}>

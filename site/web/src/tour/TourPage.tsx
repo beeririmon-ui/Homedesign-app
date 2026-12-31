@@ -16,6 +16,7 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { CatalogSlot } from '@hd/shared';
+import { NO_BULB_HE, soldWithoutBulb } from '@hd/shared/lines';
 import { formatIls } from '@hd/shared/money';
 import '../styles/tour.css';
 import '../styles/route.css';
@@ -540,6 +541,7 @@ function wheelHouse(s: TourSlot, leave?: Leave, openSheet?: OpenSheet): House {
         <p class="specs tour-info" key={pos}>
           {o.price_agorot && o.available ? <Price agorot={o.price_agorot} provisional={o.price_provisional} /> : <span data-unpriced="">{priceHe(s, o)}</span>}
           {o.contents_he ? <span class="tour-contents">{o.contents_he}</span> : null}
+          {soldWithoutBulb(skuOf(tour.room, s.id, pos)) ? <span class="tour-contents">{NO_BULB_HE}</span> : null}
           {/* MOCK33 (FB97.5): the same "הוספה לסל" in every scene */}
           <AddToCart frame={tour.room} s={s} o={o} />
           {page ? (

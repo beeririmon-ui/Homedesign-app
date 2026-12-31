@@ -65,7 +65,7 @@ import {
 } from '@hd/shared';
 import { SAFETY_REASONS, safetyKind, slotHold } from '@hd/shared/sale-hold';
 import { REPO, GENERATED, repoPath, sitePath } from './lib/paths';
-import { contentsHe } from './lib/contents';
+import { contentsHe, soldSingly, withoutPair } from './lib/contents';
 import { readTourPlaces, safetyHolds } from './lib/tour-safety';
 import { composedNameHe, materialsHe, textureClaimSources } from './lib/hebrew';
 import { loadLeadRecords } from './lib/leads';
@@ -750,7 +750,9 @@ function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slo
   const dfltColor = colorLabel && !hasLatin(colorLabel) ? colorLabel : null;
   const base = lineData.base[card.id] ?? lineData.base[econId] ?? null;
   // S15: the slot as the site names it (tools/display-he.json), never a catalog tag such as "(סט)"
-  const slotName = slotNamesHe[`${roomId}/${slot.id}`] ?? slot.name_he;
+  // (MOCK69: one of a place named for a pair is no pair)
+  const placeName = slotNamesHe[`${roomId}/${slot.id}`] ?? slot.name_he;
+  const slotName = soldSingly(card.id) ? withoutPair(placeName) : placeName;
   // MOCK69: a designer's name that says the colour of another SKU than the room's now says the room's
   const roomAxes = (card.options?.axes ?? []).flatMap((a) => {
     const room = (dfltSku?.values as Record<string, string> | undefined)?.[a.id];

@@ -73,7 +73,7 @@ import { GENERATED, MEDIA_OUT, REPO, repoPath, sitePath } from './lib/paths';
 import { nearness, type DepthCfg } from './lib/depth';
 import { CUT, hardenRim, mainPiece, rimCut } from './lib/cards';
 import { fixOf } from './lib/layer-gate';
-import { contentsHe as contentsOf } from './lib/contents';
+import { contentsHe as contentsOf, soldSingly, withoutPair } from './lib/contents';
 import { GONE, openIn, productOf } from './lib/mock66';
 
 type Box = [number, number, number, number];
@@ -2220,8 +2220,12 @@ const dimsHe = (d: Shop['dimensions_cm'], kind: SlotCfg['kind']): string | null 
 const placeholder = `data:image/webp;base64,${(await sharp(join(dir, PLATE)).removeAlpha().resize({ width: 48 }).webp({ quality: 60, effort: 6 }).toBuffer()).toString('base64')}`;
 /** MOCK23 (QA M10): a binding name's note for the team (a frame's code "(B2)", a place "(שמאל)") is not a visitor's word */
 const TEAM_NOTE = /\s*\((?:[A-Z]{1,2}\d+x?|ערימה על המדף הימני|קו אחד|שמאל|ימין)\)/g;
-const slotName = (id: string) =>
+const placeName = (id: string): string =>
   (c.slots[id]!.name_he ?? slotsFile.slots.find((s) => s.id === (c.slots[id]!.of ?? id))?.name_he ?? fail(`no name for slot ${id}`)).replace(TEAM_NOTE, '');
+/** MOCK69: a place that offers one thing sold singly promises no pair; an option that is a pair keeps the word */
+const offersSingle = (id: string): boolean => [c.slots[id]!.card, ...(wheelOpts.get(id) ?? []).map((o) => o.card)].some(soldSingly);
+const slotName = (id: string): string => (offersSingle(id) ? withoutPair(placeName(id)) : placeName(id));
+const optionPlace = (id: string, card: string | null): string => (soldSingly(card) ? withoutPair(placeName(id)) : placeName(id));
 // the mask's code is a product's depth × 40: two products a code apart are told apart (a nudge of 2.5 cm where they tie)
 const codes = new Set<number>();
 const depth = (id: string): number => {
@@ -2359,7 +2363,8 @@ const option = (slot: string, n: number, product: string, card: string | null) =
     product_id: p?.id ?? null,
     card_id: card,
     name_he:
-      c.option_names_he?.[product] ?? (p ? (c.names === 'slot-when-provisional' && p.name_provisional ? slotName(slot) : shopName(p, product, card!)) : null),
+      c.option_names_he?.[product] ??
+      (p ? (c.names === 'slot-when-provisional' && p.name_provisional ? optionPlace(slot, card) : shopName(p, product, card!)) : null),
     price_agorot: setOk ? set!.parts.reduce((a, x) => a + x.price_agorot, 0) : held ? null : (sku?.retail_agorot ?? p?.price_agorot ?? null),
     price_provisional: setOk ? set!.parts.some((x) => x.price_provisional) : held ? false : (sku?.price_provisional ?? p?.price_provisional ?? false),
     available: setOk ? set!.parts.every((x) => x.available) : !held && !!p && p.availability.status === 'available',
