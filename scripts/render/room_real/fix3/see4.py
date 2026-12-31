@@ -1,0 +1,10 @@
+from see3 import *
+al=np.uint8(a['object'][...,3]>8);al=biggest(cv2.morphologyEx(al,cv2.MORPH_OPEN,EL(3)))
+ys=np.arange(1268,1388,6);R_=[2500-np.argmax(al[y,2330:2500][::-1]) for y in ys];p=np.polyfit(ys,R_,1);print('right',p,(R_-np.polyval(p,ys)).round(1))
+xs=np.arange(2338,2446,6);T_=[1222+np.argmax(al[1222:1300,x]) for x in xs];q=np.polyfit(xs,T_,2);print('top',q,(T_-np.polyval(q,xs)).round(1))
+v=V3['mb1'].copy()
+big=cv2.resize(v[1225:1400,2310:2490].clip(0,255).astype(np.uint8),None,fx=8,fy=8,interpolation=cv2.INTER_CUBIC)
+f_=lambda x,y:(int((x-2310+.5)*8),int((y-1225+.5)*8))
+for x in range(2336,2448,2): cv2.circle(big,f_(x,np.polyval(q,x)),1,(0,0,255),-1)
+for y in range(1266,1390,2): cv2.circle(big,f_(np.polyval(p,y),y),1,(0,0,255),-1)
+wr('q6.jpg',big[200:,900:]);wr('q7.jpg',big[0:420,100:1300])
