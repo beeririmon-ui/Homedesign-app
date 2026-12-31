@@ -1,0 +1,451 @@
+{
+ "date": "2026-12-31",
+ "author": "master-designer",
+ "rule": "FB170: two views = one room. This file is the single source for positions; when a picture disagrees, the picture is repainted",
+ "companion": "docs/briefs/two-view-truth-2026-12-31.md",
+ "status": "proposal; entries with owner=true wait for the owner; house-plan.json was not changed",
+ "accuracy": "tag P = plan / data/slots position; M = read by eye from the source picture and back-projected with the frame camera (about 5-10 cm); S = set here by the designer to resolve a conflict. Hand calculation: run every point through scripts/render/room_real/geo.py (extended to the bath, kitchen and living cameras) before sending",
+ "conventions": {
+  "axes": "house-plan.json metres: X right, Y toward the west, Z up. pos = [X, Y, Z of the base, or of the centre for wall and hanging lamps]",
+  "size_cm": "as on the card (w x h, or w x d x h); null = missing on the card",
+  "columns": ["slot", "card", "pos", "size_cm", "frames", "tag", "note"],
+  "projection": "f=(-sin yaw,-cos yaw), r=(cos yaw,-sin yaw), d=f.(P-C), x=r.(P-C); u=u0+0.6667*x/d; v=v0+1.1852*(Hc-Z)/d"
+ },
+ "cameras": {
+  "MB0": {"loc": [-0.70, 21.05, 1.05], "yaw": 0, "u0": 0.50, "v0": 0.46},
+  "MB1": {"loc": [1.60, 21.20, 1.05], "yaw": 33.7, "u0": 0.50, "v0": 0.418},
+  "B1": {"loc": [3.80, 13.20, 1.15], "yaw": -22, "u0": 0.52, "v0": 0.46},
+  "B2": {"loc": [3.80, 13.20, 1.15], "yaw": -57, "u0": 0.52, "v0": 0.46},
+  "D1": {"loc": [2.80, 3.80, 1.10], "yaw": -56, "u0": 0.52, "v0": 0.43},
+  "D2": {"loc": [2.80, 3.80, 1.10], "yaw_mediterranean_boho": -86, "yaw_modern_country_nordic": -91, "u0": 0.52, "v0": 0.43},
+  "M0-B": {"loc": [0.83, 4.64, 0.90], "yaw": 17, "u0": 0.50, "v0": 0.58}
+ },
+ "ceiling_law": {
+  "why": "with these cameras the top edge of the frame meets the back wall at the height below; anything higher is outside the frame. Beams nearer the camera are higher still in the picture, so they do not enter either",
+  "top_of_frame_on_wall_m": {"MB0": 2.37, "MB1_corner": 2.85, "B1_SE_corner": 2.68, "B2_SE_corner": 2.63, "D1_SE_corner": 3.2, "D1_at_hood": 2.68, "D2": 2.7},
+  "result": "no ceiling, beams or canopy in MB0 or D2: the wall runs to the top edge. D1 shows beams only near the corner, MB1 only a strip at the top. Same as the closed boho master",
+  "owner": true,
+  "owner_why": "follows the plan, but the approved empty frames (FB127, FB128) show beams / canopy in these frames",
+  "recommendation": "yes"
+ },
+ "owner_questions": [
+  {"id": "TV1", "rooms": ["mediterranean-master", "mediterranean-kitchen", "boho-kitchen", "japandi-master"], "q": "beams and canopy leave MB0 and D2 (ceiling_law)", "recommendation": "yes"},
+  {"id": "TV2", "rooms": ["mediterranean-master", "mediterranean-bath", "boho-bath"], "q": "ceilings stay as drawn, lower than the plan: master beams 2.43 (plan 2.82), mediterranean bath vault spring 2.20 (plan 2.70), boho bath 2.22 (plan 2.70)", "recommendation": "yes, as an exception for the frames; rooms and doors in the plan do not change"},
+  {"id": "TV3", "rooms": ["boho-kitchen"], "q": "chimney with side piers down to the counter and a brick arch below (plan: hanging hood), round table d 160 (plan 120)", "recommendation": "yes, as in D1"},
+  {"id": "TV4", "rooms": ["japandi-master", "mediterranean-bath", "modern-country-kitchen"], "q": "register small as-drawn differences: japandi headboard 1.10 and dark smoked oak bed; mediterranean shower niche on the east wall; second kitchen lamp in modern country", "recommendation": "yes"}
+ ],
+ "rooms": {
+  "mediterranean-master": {
+   "order": 1, "frames": ["MB0", "MB1"], "source": "MB1", "source_picture": "assets/renders/room-whole-b1-2026-12-30/mediterranean-master-mb1--v2.png",
+   "computed": "MB0 bed wall (ledge, headboard, shelf vases, sconces, sun) by homography from MB1; furniture and floor products placed from this table and repainted",
+   "rulings": [
+    {"what": "ceiling", "truth": "beams parallel to the bed wall, underside 2.43 in MB1; none in MB0", "owner": true, "q": ["TV1", "TV2"]},
+    {"what": "right wall in MB0", "truth": "delete it: the wall is at X 3.10, outside the frame; the bed wall and the ledge run to the right edge"},
+    {"what": "headboard", "truth": "top 1.02, whole under the ledge (ledge 1.05-1.10), X -1.60..0.20; in MB0 nothing shows above the ledge"},
+    {"what": "sconces", "truth": "both at one height: backplate 1.50, woven shade centre 1.30, bottom about 1.22, above the ledge"},
+    {"what": "floor lamp", "truth": "cone shade as in MB1, height 1.40"},
+    {"what": "sill vase", "truth": "by the bed-side jamb as in MB0; MB1 has it about 0.9 m too near the camera side (not in the audit)"}
+   ],
+   "fixed": [
+    ["bed", null, {"x": [-1.60, 0.20], "y": [17.66, 19.66], "head_top": 1.02}, "180x200", ["MB0", "MB1"], "P", ""],
+    ["nightstands", null, {"x": [[-2.10, -1.65], [0.25, 0.70]], "y": [17.66, 18.06], "top": 0.55}, "45x40x55", ["MB0", "MB1"], "P", ""],
+    ["plaster ledge", null, {"x": [-2.30, 3.10], "y": [17.66, 17.86], "z": [1.05, 1.10]}, "d 20", ["MB0", "MB1"], "P", ""],
+    ["window", null, {"y": [18.10, 19.60], "sill": 0.75, "head": "as MB1"}, null, ["MB0", "MB1"], "P", "two olive shutters open 90 deg"]
+   ],
+   "items": [
+    ["curtains", "curtains-aliexpress-beige-linen-sheer-curtains-554205", [-2.20, 17.95, 0.0], "150x270", ["MB0", "MB1"], "M", "one stack about 25 wide between window and corner"],
+    ["bedside-sconces L", "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640", [-1.875, 17.66, 1.30], "17x16", ["MB0", "MB1"], "S", "Z = shade centre"],
+    ["bedside-sconces R", "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640", [0.475, 17.66, 1.30], "17x16", ["MB0", "MB1"], "S", ""],
+    ["sill-vase", "vase-cj-whitewashed-terracotta-amphora-28", [-2.42, 18.35, 0.75], "?x28", ["MB0", "MB1"], "P", "width missing on the card"],
+    ["shelf-vase-left", "shelf-vase-left-cj-rustic-pottery-20x31", [-0.86, 17.76, 1.10], "20x31", ["MB0", "MB1"], "M", "moves in MB0"],
+    ["shelf-vase-right", "nightstand-vase-cj-unglazed-white-amphora-26", [-0.07, 17.76, 1.10], "12x26", ["MB0", "MB1"], "M", "moves in MB0"],
+    ["nightstand-tray", "desk-tray-cj-acacia-organic-tray-30x20", [-1.88, 17.84, 0.55], "30x20x2", ["MB0", "MB1"], "P", ""],
+    ["nightstand-vase", "nightstand-vase-cj-unglazed-white-amphora-26", [-1.95, 17.84, 0.57], "12x26", ["MB0", "MB1"], "P", ""],
+    ["trinket-dish", "trinket-dish-cj-travertine-rough-edge-10x10", [-1.79, 17.90, 0.57], "10x10x?", ["MB0", "MB1"], "P", "thickness missing"],
+    ["bedside-carafe pitcher", "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar", [0.42, 17.80, 0.55], "15.5x24", ["MB0", "MB1"], "S", ""],
+    ["bedside-carafe jar", "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar", [0.57, 17.82, 0.55], null, ["MB0", "MB1"], "S", "only the pitcher is measured on the card"],
+    ["candle-holders", "candle-holders-aliexpress-matte-black-iron-pillar-set2", [[0.40, 17.98, 0.55], [0.55, 17.98, 0.55]], "10.5x3 each", ["MB0", "MB1"], "S", "no candles lit"],
+    ["pillowcases", "pillowcases-cj-pure-linen-envelope-pair-48x74", [[-1.13, 17.82, 0.55], [-0.27, 17.82, 0.55]], "74x48", ["MB0", "MB1"], "P", "caramel"],
+    ["cushion", "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", [-0.70, 18.15, 0.58], "50x30", ["MB0", "MB1"], "P", "olive"],
+    ["bedding", "bedding-cj-washed-linen-natural-set", [-0.70, 18.70, 0.55], null, ["MB0", "MB1"], "P", "card has no size; the 1.8 m set"],
+    ["throw", "bath-towels-cj-striped-peshtemal-cotton-90x180", {"x": [-1.60, 0.20], "y": [18.70, 19.60]}, "90x180", ["MB0", "MB1"], "S", "covers the bed width only; the fringe barely passes the edges. Drawn too big in both"],
+    ["floor-lamp", "placeholder", [0.90, 17.89, 0.0], "h 140, shade d 40", ["MB0", "MB1"], "M", "no card"],
+    ["magazine-holder", "magazine-holder-cj-arch-iron-cane", [1.22, 18.12, 0.0], "35x45", ["MB0", "MB1"], "M", ""],
+    ["planter (olive)", "placeholder", [1.45, 18.10, 0.0], "pot d 30 h 26, total 145", ["MB0", "MB1"], "M", "cut by the right edge in MB0. no card"]
+   ],
+   "light": {"hour": "17:00, late June", "sun": "from the window, left; 5200 K white, about 35 deg high", "patches": "on the open shutter, the upper left of the headboard, the left caramel pillow, the olive cushion, and the floor right of the bed around (1.0, 18.7)", "lamps": "sconces and floor lamp on, low; no lamp shadow"},
+   "keep": ["the arched window niche with olive shutters and the olive tree view", "limewash wall and full-width plaster ledge", "cotto floor", "caramel + olive + red stripe on natural linen"]
+  },
+  "boho-living": {
+   "order": 2, "frames": ["M0-B"], "source": "M0-B", "source_picture": "assets/renders/room-whole-b1-2026-12-30/boho-living-room--v2.png",
+   "computed": "nothing: one view. The picture fits the plan camera (sconces, prints and wall plate land within about 2 cm)",
+   "rulings": [
+    {"what": "architecture", "truth": "as drawn: double doors to the balcony, reed blinds outside, two dark beams along X, painted tiles"},
+    {"what": "wall plate", "truth": "drawn about 43 cm; the card is 38: shrink by repainting"},
+    {"what": "plants and baskets", "truth": "keep the drawn places, up to 0.25 m from the scene brief"}
+   ],
+   "fixed": [
+    ["sofa", null, {"x": [-0.90, 1.30], "y": [0.03, 0.95], "h": 0.78}, "220x92x78", ["M0-B"], "P", ""],
+    ["coffee table", null, {"x": [-0.40, 0.80], "y": [1.37, 2.07], "h": 0.38}, "120x70x38", ["M0-B"], "P", ""],
+    ["double doors", null, {"x": -2.30, "y": [0.90, 2.70], "z": [0.0, 2.70]}, "180x270", ["M0-B"], "P", "both leaves open inward"],
+    ["beams", null, {"y": [0.35, 1.25, 2.15], "underside": 2.80}, "14x20", ["M0-B"], "P", ""]
+   ],
+   "items": [
+    ["curtains", "curtains-aliexpress-natural-reed-roller-blind", {"x": -2.65, "y": [0.90, 2.70], "bottom": 1.70}, "90x250 x2", ["M0-B"], "P", "outside the doors"],
+    ["framed-art", "framed-art-cj-fb67-0432 (d4, d9, d2)", {"x": [-0.61, 1.01], "z": [1.06, 1.76]}, "3 x 50x70 as drawn", ["M0-B"], "M", "the card selection says 30x40: check the print size before painting"],
+    ["accent-sconces", "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640", [[-0.85, 0.0, 1.58], [1.25, 0.0, 1.58]], "17x16", ["M0-B"], "M", "Z = shade centre; backplate 1.75"],
+    ["wall-decor", "wall-decor-cj-water-hyacinth-round-38", [1.80, 0.02, 1.42], "38x38", ["M0-B"], "P", "Z = centre"],
+    ["rug", "placeholder", {"x": [-1.50, 1.90], "y": [0.72, 3.12]}, "340x240", ["M0-B"], "P", "coming soon"],
+    ["planter", "planter-cj-seagrass-belly", [-1.78, 0.62, 0.0], "35x37", ["M0-B"], "M", "plant (filler) top 1.80"],
+    ["basket", "basket-cj-seagrass-belly-xl", [-1.47, 0.74, 0.0], "38x33", ["M0-B"], "M", ""],
+    ["sofa-cover", "bedspread-cj-waffle-gauze-fringe-150x200", {"x": [-0.76, 0.52]}, "150x200", ["M0-B"], "P", ""],
+    ["cushion rust", "cushions-cj-washed-cotton-frayed", [-0.42, 0.60, 0.44], "50x50", ["M0-B"], "M", ""],
+    ["cushion green", "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", [0.02, 0.72, 0.44], "50x30", ["M0-B"], "M", "must be olive: drawn bottle green"],
+    ["cushion cream", "cushions-cj-cream-cotton-tassel-45", [0.92, 0.60, 0.44], "45x45", ["M0-B"], "P", ""],
+    ["throw", "sofa-cover-cj-cotton-muslin-fringe", [1.22, 0.55, 0.60], "150x200", ["M0-B"], "P", "over the right arm; the option in the wheel is the truth for colour"],
+    ["table-runner", "table-runner-aliexpress-boho-macrame-table-runners-263532", [-0.18, 1.72, 0.38], "30x120", ["M0-B"], "P", "25 drop on each side"],
+    ["tray", "desk-tray-cj-acacia-organic-tray-30x20", [0.60, 1.80, 0.38], "30x20x2", ["M0-B"], "P", ""],
+    ["bowl", "bowl-aliexpress-carved-paulownia-dough-bowl-25-223208", [0.60, 1.80, 0.40], "25x15x5", ["M0-B"], "P", "on the tray"],
+    ["candle-holders", "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze", [[0.13, 1.58, 0.38], [0.26, 1.67, 0.38]], "13x8.5", ["M0-B"], "P", ""],
+    ["pendant", "pendant-aliexpress-dense-woven-rattan-dome-pendant", [0.20, 1.70, 1.90], "40x29", ["M0-B"], "P", "Z = bottom; drawn 1.83, fine"]
+   ],
+   "light": {"hour": "16:00, mid October", "sun": "through the balcony doors, left; 4500 K, 28 deg high", "patches": "wide patch on the rug by the doors; reed stripes and leaf shadows on the wall above the left half of the sofa; stripes on the three cushions", "lamps": "pendant and both sconces on"},
+   "keep": ["the balcony, the harbour view and the reed blinds", "stripes and leaf shadows on the wall", "rust + olive cushion group", "dark beams and dark table"]
+  },
+  "mediterranean-bath": {
+   "order": 3, "frames": ["B1", "B2"], "source": "B2", "source_picture": "assets/renders/room-whole-b1-2026-12-30/mediterranean-bath--v2.png",
+   "computed": "after deleting the extra window: the right half of B1 by the exact camera rotation from B2. B1 keeps its left half (window, WC, ledge); its ceiling is repainted",
+   "rulings": [
+    {"what": "extra window in B2 (X 4.90-5.35)", "truth": "delete; plain limewash. The only window is X 3.45-4.25, in B1"},
+    {"what": "shower", "truth": "open corner as B2: no plaster pier, no enclosing wall, no kerb. X 5.20-6.25, Y 9.95-11.15"},
+    {"what": "niche", "truth": "arched, on the east wall, X 5.50-6.05, Z 0.87-1.75, as B2; plan puts it on the south wall", "owner": true, "q": ["TV4"]},
+    {"what": "second basin in B1", "truth": "delete. One basin, Y 11.75-12.85, out of B1 except its corner"},
+    {"what": "mirror", "truth": "rectangle in a shell frame, as B2; never the shell-shaped one. It reflects a blank wall and no spot track"},
+    {"what": "ceiling", "truth": "one barrel vault along Y, spring 2.20, no crossing vaults, no spot track", "owner": true, "q": ["TV2"]},
+    {"what": "wood post at the right of B1", "truth": "delete"}
+   ],
+   "fixed": [
+    ["window", null, {"x": [3.45, 4.25], "y": 9.95, "z": [1.00, 2.15]}, null, ["B1"], "P", "segmental arch, fluted glass"],
+    ["WC and ledge", null, {"x": [3.30, 4.40], "y": [9.95, 10.15], "top": 0.95, "wc_centre_x": 3.85}, null, ["B1"], "P", ""],
+    ["vanity", null, {"x": [5.77, 6.25], "y": [11.75, 12.85], "top": 0.88}, "110x48x88", ["B2"], "P", "built plaster, arched recess"],
+    ["mirror", null, {"x": 6.25, "y": [11.80, 12.80], "z": [1.15, 1.95]}, "100x80", ["B2"], "P", ""]
+   ],
+   "items": [
+    ["vanity-sconces", "vanity-sconces-aliexpress-travertine-slab-updown-ip65-22-pair-483334", [[6.25, 11.62, 1.65], [6.25, 12.98, 1.65]], "8x22", ["B2"], "P", "the left one cut at the right edge of B1"],
+    ["wall-sconce", "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468", [4.70, 9.95, 1.70], "8x16", ["B1"], "P", ""],
+    ["shower-dispensers", "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3", [[5.63, 10.02, 0.87], [5.78, 10.02, 0.87], [5.92, 10.02, 0.87]], "7.8x18", ["B1", "B2"], "M", "in the arched niche in both views, never on the vanity"],
+    ["shower-curtain", "shower-curtain-aliexpress-linen-blend-slub-panel-200x270", {"x": [5.55, 6.15], "y": 11.15, "rod_z": 1.95}, "200x270", ["B1", "B2"], "M", "gathered at the vanity side, as B2; the panel is shortened to the rod"],
+    ["towel-ladder", "placeholder", {"x": [6.00, 6.25], "y": [11.26, 11.65], "top": 1.35}, "40x135", ["B1", "B2"], "M", "no card"],
+    ["bath-towels", "bath-towels-cj-striped-peshtemal-cotton-90x180", [6.10, 11.45, 0.45], "90x180", ["B1", "B2"], "M", "one towel, narrow stripes as B2"],
+    ["floor-planter", "placeholder", [4.95, 10.20, 0.0], "pot d 28 h 30, total 90", ["B1", "B2"], "P", "both views already agree. no card"],
+    ["bath-mat", "bath-mat-cj-tufted-cotton-frame-beige-40x60", [4.95, 10.75, 0.0], "40x60", ["B1"], "P", "long side along Y; outside B2: delete it there"],
+    ["toilet-paper-stand", "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with-black", [4.50, 10.08, 0.0], "17x60", ["B1"], "P", ""],
+    ["toilet-brush", "toilet-brush-cj-fluted-ceramic-holder-black-handle", [4.70, 10.30, 0.0], "11x40", ["B1"], "P", ""],
+    ["bin", "waste-basket-aliexpress-hyacinth-taper-19x28", [4.66, 10.08, 0.0], "19x28", ["B1"], "P", "not under the vanity"],
+    ["ledge-planter", "ledge-planter-aliexpress-terracotta-rim-pot-4pk-14x12", [[3.45, 10.06, 0.95], [3.60, 10.06, 0.95], [4.12, 10.06, 0.95], [4.28, 10.06, 0.95]], "13.7x12", ["B1"], "M", ""],
+    ["candle", "candle-cj-ribbed-matte-ceramic-candle-cup-9", [4.15, 9.85, 1.00], "9x9.8", ["B1"], "M", "on the window sill"],
+    ["soap-dispenser", "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", [6.07, 12.52, 0.88], "7.5x16.5", ["B2"], "P", ""],
+    ["toothbrush-cup", "toothbrush-cup-cj-silver-travertine-cup", [6.03, 12.64, 0.88], "8x11", ["B2"], "P", ""],
+    ["vanity-vase", "vanity-vase-cj-wood-fired-stoneware-bud-vase-12", [6.10, 12.76, 0.88], "8x11.6", ["B2"], "P", ""],
+    ["hand-towel", "hand-towel-aliexpress-pure-linen-towel-38x55", [6.20, 13.05, 0.50], "38x55", ["B2"], "P", "on the brass ring, ring centre Z 0.92"]
+   ],
+   "light": {"hour": "17:00, late June", "sun": "none in this room: cool sky light from the single window, left", "patches": "none", "lamps": "wall sconce and mirror pair on, soft; B1 is warmed to match B2, no blue cast"},
+   "keep": ["the tall fluted window in its deep niche (B1)", "the sand tadelakt shower with the arched niche", "shell mirror and built vanity with the arch (B2)", "red striped towel"]
+  },
+  "mediterranean-kitchen": {
+   "order": 4, "frames": ["D1", "D2"], "source": "D1", "source_picture": "/tmp/claude-0/s/413234451779/scratchpad/gal/shots/dining--mediterranean.jpg",
+   "computed": "first D1 is corrected at the hood. Then 56% of D2 by exact rotation from D1 (Y 0.4-3.9 of the kitchen wall, table end, bench); the rest of D2 is painted around it",
+   "rulings": [
+    {"what": "hood or oven", "truth": "HOOD over an induction hob, as the plan. Keep the tapering chimney of D1 above Z 1.55; below it open: tiles to the hood, a flat hob at Y 2.30-2.90, a continuous counter at 0.90 and flat fronts. No arched oven and no oven door in the chimney. The arch lives in the coffee niche"},
+    {"what": "window or tall units in D2", "truth": "TALL UNITS Y 4.20-6.20, top 2.40, lime-cream flat fronts, with the round-arched olive niche Y 4.55-5.20, Z 0.90-1.70, lit, and a built-in oven Y 5.30-5.90. No second window and no shutters"},
+    {"what": "counter and shelf heights", "truth": "counter 0.90, shelves 1.55-1.60, in both; hood bottom 1.55"},
+    {"what": "sink", "truth": "missing in both: undermount sink Y 1.00-1.60, black tap"},
+    {"what": "ceiling", "truth": "D1: beams along X and reed mat near the corner; D2: none", "owner": true, "q": ["TV1"]},
+    {"what": "bench", "truth": "solid slab legs, as D1"},
+    {"what": "LED under shelves", "truth": "on in both"}
+   ],
+   "fixed": [
+    ["table", null, {"x": [3.80, 5.40], "y": [1.225, 2.075], "h": 0.75}, "160x85", ["D1", "D2"], "P", "four square legs; D2 shows its end only"],
+    ["bench", null, {"x": [3.90, 5.30], "y": [2.30, 2.65], "h": 0.45}, "140x35", ["D1", "D2"], "P", ""],
+    ["chairs", null, [[4.10, 0.90, 0.0], [4.90, 0.90, 0.0]], null, ["D1"], "P", "rush seats"],
+    ["hood", null, {"y": [2.15, 3.05], "z": [1.55, 3.00], "depth": 0.50}, null, ["D1", "D2"], "P", ""],
+    ["shelves", null, {"y": [[0.75, 2.05], [3.15, 4.20]], "bottom": 1.55, "depth": 0.25}, null, ["D1", "D2"], "P", ""],
+    ["window", null, {"x": [2.95, 4.75], "y": 0.0, "z": [0.75, 2.70]}, null, ["D1"], "P", ""]
+   ],
+   "items": [
+    ["curtains", "curtains-aliexpress-natural-linen-s-fold-613202", {"x": [4.75, 5.15], "y": 0.06}, "132x274", ["D1"], "M", ""],
+    ["dining-pendant", "dining-pendant-cj-woven-straw-dome-50", [4.60, 1.65, 1.50], "50x25", ["D1"], "P", "Z = bottom"],
+    ["table-runner", "table-runner-aliexpress-french-linen-stonewash-40x140", [4.60, 1.65, 0.75], "40x240 (the painted variant; the card says 40x140)", ["D1", "D2"], "P", "40 drop at each end"],
+    ["centerpiece-vase", "nightstand-vase-cj-unglazed-white-amphora-26", [4.60, 1.65, 0.75], "12x26", ["D1"], "P", ""],
+    ["candle-holders", "candle-holders-aliexpress-matte-black-iron-pillar-set2", [[4.10, 1.61, 0.75], [4.34, 1.70, 0.75]], "10.5x3", ["D1"], "P", ""],
+    ["bench-pad", "bench-pad-aliexpress-linen-look-box-cushion-130x35x5", [4.60, 2.475, 0.45], "130x35x5", ["D1", "D2"], "P", "same length in both: 5 cm short of each bench end"],
+    ["kitchen-sconce", "wall-sconce-cj-travertine-dome-15-alt", [7.25, 1.45, 2.25], "15x15", ["D1", "D2"], "M", "as D1"],
+    ["open-shelf-ceramics", "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar", [[7.11, 1.13, 1.60], [7.11, 1.30, 1.60]], "pitcher 15.5x24", ["D1", "D2"], "M", "as D1"],
+    ["sink-set", "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", [7.12, 1.70, 0.90], "7.5x16.5", ["D1", "D2"], "P", "right of the sink"],
+    ["cutting-boards", "cutting-boards-cj-olive-wood-irregular-paddle", [7.20, 1.95, 0.90], "18x36", ["D1", "D2"], "P", "leaning, between soap and hood"],
+    ["condiment-set", "condiment-set-cj-kiln-stoneware-oil-cruet-trio", [[7.10, 3.21, 0.90], [7.10, 3.33, 0.90]], "10x18", ["D1", "D2"], "M", ""],
+    ["bowl", "bowl-cj-glutinous-white-belly-bowl-21", [7.05, 3.55, 0.90], "21.2x6.4", ["D1", "D2"], "P", ""],
+    ["paper-towel-holder", "paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand", [7.12, 4.05, 0.90], "13x31", ["D2"], "P", ""],
+    ["tableware-set", "tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525", [7.12, 3.42, 1.60], "26.7x15", ["D1", "D2"], "M", ""],
+    ["mug-set", "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3", [[7.10, 3.64, 1.60], [7.10, 3.75, 1.60], [7.10, 3.86, 1.60]], "9.8x9", ["D1", "D2"], "M", ""],
+    ["herb-pots", "herb-pots-cj-fern-print-terracotta-pot-11-pair", [[7.11, 4.00, 1.60], [7.11, 4.13, 1.60]], "11x10.5", ["D2"], "P", ""],
+    ["tea-towel", "tea-towel-aliexpress-pure-linen-towel-38x55", [6.58, 5.60, 1.36], "38x55", ["D2"], "P", "Z = top; on the oven bar, not on the counter edge"]
+   ],
+   "light": {"hour": "17:00, late June", "sun": "none: cool sky light from the east window, left", "patches": "none", "lamps": "pendant, wall lamp, shelf LEDs and niche on in both"},
+   "keep": ["the woven pendant with the visible warm bulb (approved, FB152)", "the tapering limewash chimney silhouette", "olive table with the orange runner", "zellige-like cream tiles with warm LED", "the arched olive niche of D2"]
+  },
+  "boho-kitchen": {
+   "order": 5, "frames": ["D1", "D2"], "source": "D1", "source_picture": "/tmp/claude-0/s/413234451779/scratchpad/gal/shots/dining--boho.jpg",
+   "computed": "56% of D2 by exact rotation from D1: chimney, hearth, shelves, tiles, table edge, bench. The tall units and the west run are painted",
+   "rulings": [
+    {"what": "hearth", "truth": "the brick arch of D1, Y 2.32-2.88, for logs, no fire; flat hob on the counter above it"},
+    {"what": "chimney", "truth": "as D1, side piers to the counter, Y 2.15-3.05", "owner": true, "q": ["TV3"]},
+    {"what": "window or tall units in D2", "truth": "TALL UNITS Y 4.20-6.20, top 2.40, sand fronts with grip notches, rounded terracotta coffee niche Y 4.55-5.20, Z 0.90-1.60, and an oven Y 5.30-5.90. No window, no L-shaped counter"},
+    {"what": "tiles", "truth": "terracotta from the counter to the shelf (1.55) on the whole run, as D1; not a low band"},
+    {"what": "fronts", "truth": "doors with grip slots as D1; no drawers in D2"},
+    {"what": "sink", "truth": "missing in both: undermount sink Y 1.00-1.60, black iron tap"},
+    {"what": "table", "truth": "round, d 160, centre (4.50, 1.65), solid pedestal, as D1", "owner": true, "q": ["TV3"]},
+    {"what": "bench", "truth": "solid timber slab, as D1; no woven seat"},
+    {"what": "floor", "truth": "faded painted cement tiles 20x20 at the contrast of D2 softened by half, the same grid in both"},
+    {"what": "ceiling", "truth": "D1 beams near the corner; D2 none", "owner": true, "q": ["TV1"]}
+   ],
+   "fixed": [
+    ["table", null, [4.50, 1.65, 0.75], "d 160", ["D1", "D2"], "M", ""],
+    ["bench", null, {"x": [3.90, 5.30], "y": [2.30, 2.67], "h": 0.45}, "140x37", ["D1", "D2"], "P", ""],
+    ["chairs", null, "three cane chairs as D1: two on the window side (4.10, 0.90) and (4.90, 0.90), one at the kitchen end (5.45, 1.15)", null, ["D1"], "M", ""],
+    ["shelves", null, {"y": [[0.75, 2.05], [3.15, 4.20]], "bottom": 1.55}, null, ["D1", "D2"], "P", ""],
+    ["window", null, {"x": [2.95, 4.75], "y": 0.0, "z": [0.75, 2.70]}, null, ["D1"], "P", ""]
+   ],
+   "items": [
+    ["curtains", "pool-cj-linen-look-tassel-curtain", {"x": [4.75, 5.15], "y": 0.06}, "150x260", ["D1"], "M", ""],
+    ["dining-pendant", "pendant-aliexpress-dense-woven-rattan-dome-pendant", [4.50, 1.65, 1.60], "40x29", ["D1"], "S", "Z = bottom"],
+    ["table-runner", "table-runner-aliexpress-boho-macrame-table-runners-263532-dining", [4.50, 1.65, 0.75], "30x140", ["D1", "D2"], "M", "inside the d 160 top, no drop"],
+    ["centerpiece-vase", "vase-aliexpress-vintage-distressed-clay-vase-589009", [4.60, 1.65, 0.75], null, ["D1"], "P", "NO SIZE on the card (S/M/L)"],
+    ["candle-holders", "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze", [[4.08, 1.61, 0.75], [4.30, 1.72, 0.75]], "13x8.5", ["D1"], "P", ""],
+    ["floor-vase", "floor-vase-cj-indonesian-rattan-floor-vase-60", [6.92, 0.24, 0.0], "?x60", ["D1"], "P", "width missing"],
+    ["kitchen-sconce", "kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381", [7.25, 1.10, 2.25], null, ["D1", "D2"], "M", "NO SIZE on the card"],
+    ["open-shelf-ceramics", "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar", [[7.11, 1.05, 1.60], [7.11, 1.24, 1.60]], "pitcher 15.5x24", ["D1", "D2"], "M", "as D1"],
+    ["sink-set", "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", [7.12, 1.68, 0.90], "7.5x16.5", ["D1", "D2"], "P", "right of the sink"],
+    ["cutting-boards", "cutting-boards-cj-acacia-paddle-pair-43-35", [[7.21, 1.88, 0.90], [7.18, 2.03, 0.90]], "25x43 and h 35", ["D1", "D2"], "P", "leaning, overlapping, clear of the chimney pier"],
+    ["utensil-crock", "desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819", [7.02, 1.79, 0.90], null, ["D1", "D2"], "S", "NO SIZE on the card"],
+    ["condiment-set", "condiment-set-cj-kiln-stoneware-oil-cruet-trio", [[7.10, 3.25, 0.90], [7.10, 3.37, 0.90]], "10x18", ["D1", "D2"], "M", ""],
+    ["bowl", "bowl-cj-speckled-stoneware-rattan-handle-bowl-19", [7.05, 3.60, 0.90], "23x19.5x5", ["D1", "D2"], "M", ""],
+    ["paper-towel-holder", "paper-towel-holder-aliexpress-1pc-bamboo-paper-towel-316063", [7.12, 3.85, 0.90], null, ["D1", "D2"], "M", "NO SIZE on the card"],
+    ["tableware-set", "tableware-set-cj-swirl-coarse-pottery-set-23", [7.12, 3.42, 1.60], "23x14", ["D1", "D2"], "M", ""],
+    ["mug-set", "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3", [[7.10, 3.64, 1.60], [7.10, 3.75, 1.60], [7.10, 3.86, 1.60]], "9.8x9", ["D1", "D2"], "M", ""],
+    ["herb-pots", "herb-pots-cj-fern-print-terracotta-pot-11-pair", [[7.11, 4.00, 1.60], [7.11, 4.13, 1.60]], "11x10.5", ["D2"], "P", ""],
+    ["tea-towel", "tea-towel-cj-herringbone-fringe-cotton-38x60", [6.58, 5.60, 1.36], "38x60", ["D2"], "P", "Z = top; on the oven bar"]
+   ],
+   "light": {"hour": "16:00, mid October", "sun": "Bible: the east front gets warm sky light only. The soft patches of D1 stay as reflected light, very weak", "patches": "the pale patch on the fronts and floor at the right of D1 (Y 2.9-3.9) is computed into D2; no other patch", "lamps": "pendant, wall lamp, shelf LEDs on"},
+   "keep": ["the brick-arch hearth and the plaster chimney", "terracotta tiles glowing under the shelves", "round dark table with cane chairs", "faded painted floor"]
+  },
+  "boho-bath": {
+   "order": 6, "frames": ["B1", "B2"], "source": "B2", "source_picture": "/tmp/claude-0/s/413234451779/scratchpad/gal/shots/bath--boho.jpg",
+   "computed": "after deleting the window: the right half of B1 by rotation from B2. B1 keeps window, WC, wall lamp",
+   "rulings": [
+    {"what": "window inside the shower in B2 (X 5.70-6.05)", "truth": "delete; tadelakt continues"},
+    {"what": "tiles", "truth": "terracotta to 1.05 with a rounded cap on ALL walls, shower and bench included (as B2); tadelakt above. B1's smooth shower wall and bench are wrong"},
+    {"what": "vanity", "truth": "Y 11.75-12.85: outside B1 except its corner; B1's vanity is deleted"},
+    {"what": "ceiling", "truth": "2.22 as both views draw it (plan 2.70)", "owner": true, "q": ["TV2"]},
+    {"what": "mirror", "truth": "reflects a blank wall: delete the plank door"}
+   ],
+   "fixed": [
+    ["shower bench", null, {"x": [5.20, 6.25], "y": [9.95, 10.35], "top": 0.45}, null, ["B1", "B2"], "P", "terracotta tiled"],
+    ["window", null, {"x": [3.45, 4.25], "z": [1.00, 2.15]}, null, ["B1"], "P", ""],
+    ["WC", null, {"centre_x": 3.85}, null, ["B1"], "P", "ledge X 3.30-4.40"],
+    ["vanity", null, {"x": [5.77, 6.25], "y": [11.75, 12.85], "top": 0.88}, "110x48x88", ["B2"], "P", "open mango shelves, sand basin"],
+    ["mirror", null, {"y": [11.80, 12.80], "z": [1.15, 1.95]}, "100x80", ["B2"], "P", "frameless"]
+   ],
+   "items": [
+    ["vanity-sconces", "placeholder", [[6.25, 11.62, 1.65], [6.25, 12.98, 1.65]], "14x24 half cylinder", ["B2"], "P", "left one also at the right edge of B1. no card"],
+    ["wall-sconce", "placeholder", [4.70, 9.95, 1.70], "14x24", ["B1"], "P", "same model. no card"],
+    ["shower-curtain", "shower-curtain-aliexpress-beige-tufted-chevron-shower-curtain-with-tassel", {"x": 5.20, "y": [10.35, 10.85], "rod_z": 2.12}, "180x210", ["B1", "B2"], "M", "both views agree"],
+    ["shower-dispensers", "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3", [[5.80, 10.20, 0.45], [5.94, 10.20, 0.45], [6.08, 10.20, 0.45]], "7.8x18", ["B1", "B2"], "M", "on the bench"],
+    ["shower-stool", "placeholder", [5.85, 11.10, 0.0], "d 32 h 45", ["B1", "B2"], "M", "no card"],
+    ["towel-ladder", "placeholder", {"x": [6.05, 6.25], "y": [11.00, 11.40], "top": 1.45}, "40x145", ["B1", "B2"], "M", "as B2, add to B1. no card"],
+    ["bath-towels", "bath-towels-cj-diamond-peshtemal-cotton-90x180", [[6.12, 11.20, 0.98], [6.08, 11.18, 0.50]], "90x180 each, folded", ["B1", "B2"], "M", "two towels"],
+    ["floor-planter", "placeholder", [5.02, 10.25, 0.0], "pot d 28 h 28, total 55", ["B1", "B2"], "M", "no card"],
+    ["bath-mat", "bath-mat-aliexpress-waffle-bath-mat-rug-487304", [4.95, 10.80, 0.0], "43x61", ["B1"], "P", "delete in B2: this point is below its frame"],
+    ["bin", "bin-aliexpress-wood-veneer-round-bin-23x30", [4.62, 10.12, 0.0], "23.5x30", ["B1"], "P", ""],
+    ["window-sill-vase", "nightstand-vase-cj-unglazed-white-amphora-26", [3.60, 9.85, 1.00], "12x26", ["B1"], "P", "stands on the sill, not on the ledge edge"],
+    ["vanity-tray", "key-tray-aliexpress-acacia-oval-tray-590290", [6.03, 12.55, 0.88], "19x10.5", ["B2"], "P", "drawn too big"],
+    ["toothbrush-cup", "toothbrush-cup-cj-reactive-glaze-tumbler-7", [6.03, 12.55, 0.90], "7x7.2", ["B2"], "P", ""],
+    ["soap-dispenser", "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", [6.10, 12.40, 0.88], "7.5x16.5", ["B2"], "P", ""],
+    ["vanity-vase", "vanity-vase-cj-wood-fired-stoneware-bud-vase-12", [6.07, 12.76, 0.88], "8x11.6", ["B2"], "P", ""],
+    ["towel-ring", "towel-ring-aliexpress-antique-brass-towel-ring", [6.24, 13.02, 0.92], "18.2x23", ["B2"], "P", "Z = ring centre"],
+    ["hand-towel", "hand-towel-aliexpress-pure-linen-towel-38x55", [6.20, 13.02, 0.45], "38x55", ["B2"], "P", ""]
+   ],
+   "light": {"hour": "16:00, mid October", "sun": "none: warm sky light from the single window, left", "patches": "none; no window reflection on the shower wall of B2", "lamps": "wall lamp and mirror pair on; B1 brought down from orange to B2's warmth"},
+   "keep": ["terracotta half-height tiles with the rounded cap", "chevron curtain with tassels", "ladder with two orange towels", "dark open vanity"]
+  },
+  "modern-country-bath": {
+   "order": 7, "frames": ["B1", "B2"], "source": "B1", "source_picture": "assets/renders/room-whole-b2-2026-12-30/modern-country-bath-b1.png",
+   "computed": "the left of B2 (shower, wainscot, ceiling line, curtain) by rotation from B1. A right strip of B1 (lamp, vanity corner) by rotation from B2",
+   "rulings": [
+    {"what": "shower walls: tiles or panels", "truth": "CREAM TILES 7.5x15 to 2.20, as B1 and the plan. No green boards inside the shower"},
+    {"what": "rail height", "truth": "honey rail top 1.20 on every wall (B1 1.24, B2 1.07)"},
+    {"what": "curtain rod", "truth": "one straight rod at X 5.20, Y 9.95-11.15, Z 2.05, as B1; no corner rod, no ceiling post"},
+    {"what": "ceiling", "truth": "plain, above the frame; no cornice frames in B2"},
+    {"what": "niche", "truth": "add the plan niche in cream tile for the three bottles: south wall Y 10.30-10.90, Z 1.05-1.40. They do not stand on the floor"},
+    {"what": "mirror", "truth": "reflects a blank milk wall, no window"},
+    {"what": "vanity lamps", "truth": "the smooth opal bells of B2 on both sides, also at the right edge of B1"},
+    {"what": "wall colour", "truth": "milk #F3ECDF in both: neither B1's pink nor B2's cold white"}
+   ],
+   "fixed": [
+    ["window", null, {"x": [3.45, 4.25], "z": [1.00, 2.15]}, null, ["B1"], "P", "bottom of B1's window comes down to 1.00 if visible at x2"],
+    ["WC and ledge", null, {"x": [3.30, 4.40], "y": [9.95, 10.15], "top": 0.95}, null, ["B1"], "P", "cream tile"],
+    ["washstand", null, {"x": [5.77, 6.25], "y": [11.75, 12.85], "top": 0.88}, "110x48x88", ["B2"], "P", "only its corner in B1"],
+    ["mirror", null, {"y": [11.80, 12.80], "z_centre": 1.57}, "100x85", ["B2"], "P", "antique brass shell crest"]
+   ],
+   "items": [
+    ["vanity-sconces", "placeholder", [[6.25, 11.62, 1.65], [6.25, 12.98, 1.65]], "16x26", ["B2"], "P", "no card"],
+    ["wall-sconce", "placeholder", [4.70, 9.95, 1.70], "14x24", ["B1"], "P", "no card"],
+    ["shower-curtain", "shower-curtain-aliexpress-linen-blend-slub-panel-200x270", {"x": 5.20, "y": [10.55, 11.10], "rod_z": 2.05}, "200x270", ["B1", "B2"], "M", "gathered at the camera end; shortened to the rod"],
+    ["shower-dispensers", "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3", [[6.30, 10.45, 1.05], [6.30, 10.60, 1.05], [6.30, 10.75, 1.05]], "7.8x18", ["B1"], "P", "in B2 the curtain hides them: check with the rotation"],
+    ["towel-ladder", "placeholder", {"x": [5.96, 6.25], "y": [11.15, 11.55], "top": 1.35}, "40x135", ["B1", "B2"], "M", "no card"],
+    ["bath-towels", "bath-towels-cj-waffle-cotton-milky-white-70x140", [6.08, 11.38, 0.40], "70x140", ["B1", "B2"], "M", "one towel, folded once"],
+    ["floor-planter", "placeholder", [4.98, 10.30, 0.0], "pot d 28 h 30, total 65", ["B1", "B2"], "M", "no card"],
+    ["bath-mat", "bath-mat-cj-tufted-cotton-frame-beige-40x60", [4.95, 10.80, 0.0], "40x60", ["B1"], "P", "never under the curtain; delete in B2"],
+    ["bin", "bin-cj-bent-walnut-round-swing-lid", [4.62, 10.14, 0.0], "26x32", ["B1"], "P", ""],
+    ["toilet-brush", "toilet-brush-aliexpress-striped-ceramic-holder-165620", [4.74, 10.32, 0.0], "11x37", ["B1"], "P", ""],
+    ["ledge-planter", "ledge-planter-aliexpress-terracotta-rim-pot-4pk-14x12", [[3.93, 10.06, 0.95], [4.07, 10.06, 0.95], [4.21, 10.06, 0.95], [4.33, 10.06, 0.95]], "13.7x12", ["B1"], "M", "14 cm apart: touching rims"],
+    ["candle", "candle-cj-embossed-floral-cream-jar-8", [3.81, 10.08, 0.95], "8x8", ["B1"], "M", ""],
+    ["vanity-tray", "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge", [6.05, 12.68, 0.88], "23x2", ["B2"], "P", ""],
+    ["soap-dispenser", "soap-dispenser-cj-matte-ceramic-cream-black-pump", [6.02, 12.50, 0.88], "9.6x12.5", ["B2"], "P", ""],
+    ["toothbrush-cup", "toothbrush-cup-cj-reactive-glaze-tumbler-7", [6.03, 12.63, 0.90], "7x7.2", ["B2"], "P", ""],
+    ["vanity-vase", "vanity-vase-cj-textured-white-glaze-bud-vase-10", [6.07, 12.73, 0.90], "7.9x10", ["B2"], "P", ""],
+    ["towel-ring", "towel-ring-aliexpress-antique-brass-towel-ring", [6.24, 13.02, 0.92], "18.2x23", ["B2"], "P", "Z = ring centre"],
+    ["hand-towel", "hand-towel-aliexpress-pure-linen-towel-38x55", [6.20, 13.02, 0.45], "38x55", ["B2"], "P", ""]
+   ],
+   "light": {"hour": "10:00, rainy March morning", "sun": "none, anywhere", "patches": "none", "lamps": "all on, 2700 K; window grey-blue"},
+   "keep": ["sage wainscot with the honey rail", "brass shell mirror", "washstand on turned legs", "wooden ladder with the waffle towel"]
+  },
+  "japandi-master": {
+   "order": 8, "frames": ["MB0", "MB1"], "source": "MB1", "source_picture": "/tmp/claude-0/s/413234451779/scratchpad/gal/shots/master-mb1--japandi.jpg",
+   "computed": "MB0 bed wall by homography from MB1; bed, floor and right corner repainted around it in the same evening light",
+   "rulings": [
+    {"what": "day or night", "truth": "BLUE HOUR in both (Bible 7, JAP1): 17:05 mid January, blue window, lamps are the only light. The grey daylight of MB0 goes"},
+    {"what": "slat canopy", "truth": "underside 2.60, X -1.80..0.30, Y 17.66-20.06: a strip at the top of MB1, outside MB0", "owner": true, "q": ["TV1"]},
+    {"what": "right wall in MB0", "truth": "delete (X 1.04); the wall is at X 3.10, outside the frame"},
+    {"what": "bed", "truth": "smoked oak, dark but readable (L 25-32), deck 15 cm proud, headboard top 1.10, as MB1; the plan says natural oak and 0.70", "owner": true, "q": ["TV4"]},
+    {"what": "sconces", "truth": "centre 1.09 as MB1: the low lamp the Bible asks for"},
+    {"what": "floor lamp", "truth": "128 cm in both; MB1 drew 149"}
+   ],
+   "fixed": [
+    ["bed", null, {"x": [-1.60, 0.20], "y": [17.66, 19.66], "deck": {"x": [-1.75, 0.35], "y_to": 19.81}, "head_top": 1.10}, "180x200", ["MB0", "MB1"], "P", ""],
+    ["nightstands", null, {"x": [[-2.10, -1.65], [0.25, 0.70]], "y": [17.66, 18.06], "top": 0.55}, "45x40x55", ["MB0", "MB1"], "P", "one drawer above an open shelf, as MB1"],
+    ["window", null, {"y": [18.10, 19.60], "z": [0.75, 2.70], "transom": 1.65}, null, ["MB0", "MB1"], "P", "bronze-black"]
+   ],
+   "items": [
+    ["curtains", "curtains-cj-japanese-linen-half-shade", [[-2.20, 17.97, 0.0], [-2.20, 19.80, 0.0]], "200x260", ["MB0", "MB1"], "M", "two stacks"],
+    ["bedside-sconces", "bedside-sconces-cj-white-fabric-cube-15", [[-1.875, 17.66, 1.09], [0.475, 17.66, 1.09]], "15x15", ["MB0", "MB1"], "M", "Z = centre"],
+    ["sill-vase", "vase-cj-coarse-sand-white-tall", [-2.43, 18.32, 0.75], "19x30", ["MB0", "MB1"], "P", ""],
+    ["nightstand-tray", "nightstand-tray-cj-ebony-rounded-rect-25x18", [-1.95, 17.86, 0.55], "25x18x1.5", ["MB0", "MB1"], "P", ""],
+    ["nightstand-vase", "nightstand-vase-cj-wabi-stoneware-flared-23", [-1.95, 17.84, 0.565], "14x23", ["MB0", "MB1"], "P", ""],
+    ["trinket-dish", "trinket-dish-cj-organic-ceramic-tray-black", [-1.74, 17.92, 0.55], "16x11.3x4.1", ["MB0", "MB1"], "P", "beside the tray"],
+    ["candle-holders", "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair", [[0.42, 17.90, 0.55], [0.56, 17.94, 0.55]], "9x2", ["MB0", "MB1"], "M", ""],
+    ["pillowcases", "pillowcases-cj-linen-pair-coconut-button", [[-1.13, 17.85, 0.50], [-0.27, 17.85, 0.50]], "74x48", ["MB0", "MB1"], "P", ""],
+    ["cushion", "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", [-0.70, 18.18, 0.52], "50x30", ["MB0", "MB1"], "P", "dark grey"],
+    ["bedding", "bedding-cj-cotton-linen-gauze-cover-natural-220x240", [-0.70, 18.70, 0.50], "220x240", ["MB0", "MB1"], "P", ""],
+    ["throw", "bedspread-cj-six-layer-gauze-quilt-16", {"x": [-1.70, 0.30], "y": [18.60, 19.35]}, "150x200, folded to 75", ["MB0", "MB1"], "S", "straight fold; 10 cm drop on each side only"],
+    ["floor-lamp", "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361", [1.10, 17.98, 0.0], "29x128", ["MB0", "MB1"], "M", ""],
+    ["planter", "planter-cj-cement-ribbed-belly", [1.50, 17.95, 0.0], "42x35.5", ["MB0", "MB1"], "M", "cut by the right edge in MB0"]
+   ],
+   "light": {"hour": "17:05, mid January, after sunset", "sun": "none", "patches": "warm pools round the sconces and the floor lamp; a thin blue edge from the window on the curtain and floor", "lamps": "both sconces and the floor lamp; lit products at least L 35"},
+   "keep": ["the blue window against warm lamps (approved mood, JAP1)", "the platform bed", "the green gauze throw on oat linen", "the empty grey clay wall"]
+  },
+  "nordic-master": {
+   "order": 9, "frames": ["MB0", "MB1"], "source": "MB0", "source_picture": "assets/renders/room-whole-b2-2026-12-30/nordic-master.png",
+   "computed": "MB1 bed wall (panel frame, wainscot, oak cap, sconces, sun grid) by homography from MB0. The window division stays from MB1. One patch in the right corner of MB0",
+   "rulings": [
+    {"what": "wall panel", "truth": "X -1.80..0.40 (220 wide), Z 1.45-2.45; MB0 does not show its top"},
+    {"what": "extra vertical moulding in MB1", "truth": "delete"},
+    {"what": "wainscot", "truth": "oak cap, top 1.28, and the panel widths of MB0"},
+    {"what": "wall colour", "truth": "warm greige white of MB0 in both"},
+    {"what": "nightstand", "truth": "one drawer with a brass knob above an open shelf (MB0); no door"},
+    {"what": "right corner", "truth": "new order: bag, lamp behind it, basket. At the MB0 places the basket hides the bag in MB1"},
+    {"what": "bench and rug", "truth": "real furniture of the room, seen only in MB1; below the frame in MB0"}
+   ],
+   "fixed": [
+    ["bed", null, {"x": [-1.60, 0.20], "y": [17.66, 19.66], "head_top": 1.15}, "180x200", ["MB0", "MB1"], "P", "two flat panels"],
+    ["nightstands", null, {"x": [[-2.10, -1.65], [0.25, 0.70]], "y": [17.66, 18.06], "top": 0.55}, "45x40x55", ["MB0", "MB1"], "P", ""],
+    ["bench", null, {"x": [-1.15, 0.15], "y": [19.76, 20.14], "h": 0.45}, "130x38x45", ["MB1"], "M", ""],
+    ["window", null, {"y": [18.10, 19.60], "z": [0.75, 2.70], "transom": 2.15}, null, ["MB0", "MB1"], "P", "three lights"]
+   ],
+   "items": [
+    ["curtains", "curtains-aliexpress-linen-blend-s-fold-180502", [-2.20, 17.95, 0.0], "132x270", ["MB0", "MB1"], "P", ""],
+    ["bedside-sconces", "bedside-sconces-cj-linen-half-drum-black-trim", [[-1.875, 17.66, 1.27], [0.475, 17.66, 1.27]], "25x21", ["MB0", "MB1"], "M", "Z = centre; wavy edges as MB0, checked against the seller's picture"],
+    ["nightstand-vase", "vase-cj-white-plum-hand-thrown", [-1.92, 17.84, 0.55], "22.4x33", ["MB0", "MB1"], "P", ""],
+    ["trinket-dish", "trinket-dish-cj-organic-ceramic-tray-black", [-1.74, 17.94, 0.55], "16x11.3x4.1", ["MB0", "MB1"], "P", "black, not beige as in MB1"],
+    ["candle-holders", "candle-holders-cj-travertine-pedestal", [[0.42, 17.92, 0.55], [0.58, 17.84, 0.55]], "7x11", ["MB0", "MB1"], "M", "one height for both; candles unlit"],
+    ["pillowcases", "pillowcases-cj-pure-linen-envelope-pair-48x74", [[-1.13, 17.85, 0.55], [-0.27, 17.85, 0.55]], "74x48", ["MB0", "MB1"], "P", ""],
+    ["cushion", "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", [-0.70, 18.15, 0.58], "50x30", ["MB0", "MB1"], "P", "green"],
+    ["bedding", "bedding-cj-washed-linen-natural-set", [-0.70, 18.70, 0.55], null, ["MB0", "MB1"], "P", "card has no size; the 1.8 m set"],
+    ["throw", "throw-cj-waffle-blanket-200x230-beige", {"x": [-1.85, 0.45], "y": [18.75, 19.25]}, "230x200, folded to 50", ["MB0", "MB1"], "M", "across the bed, 25 drop at each side"],
+    ["magazine-holder", "magazine-holder-cj-felt-log-basket", [0.95, 18.35, 0.0], "45x40", ["MB0", "MB1"], "S", ""],
+    ["floor-lamp", "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361", [1.10, 17.95, 0.0], "29x128", ["MB0", "MB1"], "S", ""],
+    ["planter (basket)", "planter-cj-seagrass-belly", [1.48, 18.05, 0.0], "35x37", ["MB0", "MB1"], "S", "pale seagrass, never orange"],
+    ["rug", "placeholder", {"x": [-2.20, 0.80], "y": [18.90, 20.90]}, "300x200", ["MB1"], "P", "coming soon"],
+    ["bench-throw", "sofa-cover-cj-cotton-muslin-fringe-white", [-0.35, 19.95, 0.45], "150x200", ["MB1"], "M", ""]
+   ],
+   "light": {"hour": "13:00, 15 February", "sun": "from the window, left, low (16 deg), white; snow outside", "patches": "the window grid slides down to the right over the wall at X -1.65..-0.50, Z 1.10-1.90, over the headboard and the left pillow, then a wide patch on the foot of the bed; the same patches in MB1", "lamps": "sconces and floor lamp on, soft"},
+   "keep": ["the sun grid across the headboard and the bed (MB0)", "the panelled wall", "herringbone floor", "green cushion on grey linen"]
+  },
+  "modern-country-kitchen": {
+   "order": 10, "frames": ["D1", "D2"], "source": "D2 for the kitchen wall, D1 for table, bench, rug and the window side", "source_picture": "/tmp/claude-0/s/413234451779/scratchpad/gal/shots/dining-d2--modern-country.jpg",
+   "computed": "kitchen wall of D1 (Y 0.45-3.94) by rotation from D2, except the first 45 cm from the corner, which stay from D1; table end, bench end and rug of D2 by rotation from D1",
+   "rulings": [
+    {"what": "corner", "truth": "the room corner is Y 0.0, as D1. It is left of the D2 frame: delete the corner and the light opening at D2's left edge; wall, tiles and shelf run to the edge"},
+    {"what": "ceiling", "truth": "D2: none (its ceiling line at about 2.36 is wrong); the tall units end at 2.40 with milk wall above. D1: honey joists near the corner"},
+    {"what": "fronts under the hob", "truth": "two drawers, as D2"},
+    {"what": "tap", "truth": "brass bridge tap, as D1 and the Bible"},
+    {"what": "lamps", "truth": "two flower lamps, one each side of the hood, as both views; the plan has one", "owner": true, "q": ["TV4"]},
+    {"what": "table and bench legs", "truth": "turned, as D1"},
+    {"what": "rug", "truth": "thin printed vintage rug, as D1; not the thick pile"},
+    {"what": "runner on the floor", "truth": "woven sage stripes, as D1; not the checkerboard"},
+    {"what": "counter products", "truth": "only the products of D2 (they are the ones sold). Plate, pitcher, jar, board, soap, bottle and jug of D1 go"}
+   ],
+   "fixed": [
+    ["table", null, {"x": [3.80, 5.40], "y": [1.225, 2.075], "h": 0.75}, "160x85", ["D1", "D2"], "P", ""],
+    ["bench", null, {"x": [3.90, 5.30], "y": [2.30, 2.65], "h": 0.45}, "140x35", ["D1", "D2"], "P", ""],
+    ["chairs", null, [[4.10, 0.90, 0.0], [4.90, 0.90, 0.0]], null, ["D1"], "P", "ladder back, rush seat"],
+    ["sink", null, {"y": [0.90, 1.60]}, "farmhouse", ["D1", "D2"], "M", ""],
+    ["hood", null, {"y": [2.15, 3.05], "z": [1.55, 3.00]}, null, ["D1", "D2"], "P", "keep the plain curved hood of both views"],
+    ["shelves", null, {"y": [[0.75, 2.05], [3.15, 4.20]], "bottom": 1.55}, null, ["D1", "D2"], "P", ""],
+    ["tall units", null, {"y": [4.20, 6.20], "top": 2.40, "niche_y": [4.55, 5.20], "oven_y": [5.30, 5.90]}, null, ["D2"], "P", ""]
+   ],
+   "items": [
+    ["curtains", "curtains-aliexpress-linen-blend-s-fold-180502", {"x": [4.70, 5.00], "y": 0.06}, "132x270", ["D1"], "P", ""],
+    ["framed-art", "framed-art-aliexpress-misty-landscape-386242-work", [5.60, 0.0, 1.62], "60x40", ["D1"], "M", "Z = centre; drawn closer to square: repaint to 60x40"],
+    ["dining-pendant", "dining-pendant-aliexpress-pleated-cone-shade-41", [4.60, 1.65, 1.55], "41x?", ["D1"], "P", "height missing; Z = bottom"],
+    ["table-runner", "table-runner-aliexpress-french-linen-stonewash-40x140", [4.60, 1.65, 0.75], "40x180 (the painted variant; the card says 40x140)", ["D1", "D2"], "P", "only 10 drop at each end: both views draw 30"],
+    ["centerpiece-vase", "sill-vase-cj-cream-fluted-column-25", [4.60, 1.65, 0.75], "8.5x24.7", ["D1"], "P", ""],
+    ["candle-holders", "candle-holders-cj-turned-wood-pedestal-15", [[4.22, 1.61, 0.75], [4.38, 1.70, 0.75]], "10.2x15.2", ["D1"], "P", "both the same height; candles lit"],
+    ["bowl", "bowl-cj-speckled-ivory-wide-bowl-21", [4.92, 1.65, 0.75], "21.3x5.2", ["D1"], "M", "with pears"],
+    ["bench-pad", "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3", [4.60, 2.475, 0.45], "130x35x3", ["D1", "D2"], "P", ""],
+    ["dining-rug", "placeholder", {"x": [3.45, 5.75], "y": [0.55, 2.75]}, "230x220", ["D1", "D2"], "P", "coming soon"],
+    ["kitchen-runner", "placeholder", {"x": [6.08, 6.58], "y": [1.00, 3.80]}, "50x280", ["D1", "D2"], "P", "coming soon"],
+    ["kitchen-sconce", "accent-sconces-aliexpress-scalloped-white-ceramic-flower-wall-sconce", [[7.25, 1.80, 2.05], [7.25, 3.45, 2.05]], "18x20", ["D1", "D2"], "M", ""],
+    ["tableware-set plates", "tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525", [7.11, 1.03, 1.60], "26.7x15", ["D1", "D2"], "M", ""],
+    ["tableware-set bowls", "tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525", [[7.11, 1.28, 1.60], [7.11, 1.43, 1.60]], null, ["D1", "D2"], "M", "bowl size not on the card"],
+    ["open-shelf-ceramics", "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar", [[7.11, 1.66, 1.60], [7.11, 1.85, 1.60]], "pitcher 15.5x24", ["D1", "D2"], "M", ""],
+    ["mug-set", "mug-set-cj-speckled-stoneware-mug-raw-rim-set3", [[7.10, 3.46, 1.60], [7.10, 3.62, 1.60], [7.10, 3.78, 1.60]], "11.5x9", ["D1", "D2"], "M", ""],
+    ["sink-set", "soap-dispenser-cj-matte-ceramic-cream-black-pump", [7.10, 1.75, 0.90], "9.6x12.5", ["D1", "D2"], "P", "on its small dish"],
+    ["cutting-boards", "cutting-boards-aliexpress-2pcs-1pc-wooden-cutting-280363", [7.20, 2.02, 0.90], "35x23x2", ["D1", "D2"], "M", "standing: 23 wide, 35 high"],
+    ["condiment-set", "condiment-set-cj-rubberwood-mill-pair-6in", [[7.10, 3.05, 0.90], [7.10, 3.13, 0.90]], "?x15.2", ["D1", "D2"], "M", "width missing. The green bottle next to them has no card: delete"],
+    ["herb-pots", "herb-pots-cj-fern-print-terracotta-pot-11-pair", [[7.10, 3.48, 0.90], [7.10, 3.63, 0.90]], "11x10.5", ["D1", "D2"], "M", ""],
+    ["counter-vessel", "vase-cj-textured-white-stoneware", [7.10, 3.84, 0.90], "16x32", ["D1", "D2"], "M", ""],
+    ["paper-towel-holder", "paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand", [7.12, 4.08, 0.90], "13x31", ["D2"], "P", ""],
+    ["tea-towel", "tea-towel-aliexpress-pure-linen-towel-38x55", [6.58, 5.58, 1.36], "38x55", ["D2"], "P", "Z = top; folded lengthwise on the oven bar"]
+   ],
+   "light": {"hour": "10:00, rainy March morning", "sun": "none, in either view", "patches": "none: only soft lamp pools", "lamps": "pendant, both wall lamps, shelf LEDs, niche; D1's warmth is lowered and D2's daylight dimmed to one level, 4400 K"},
+   "keep": ["sage shaker units with brass knobs", "farmhouse sink", "the pleated pendant and flower lamps", "rain on the window panes", "turned oak table"]
+  }
+ },
+ "missing_size": {
+  "no_size_at_all": ["vase-aliexpress-vintage-distressed-clay-vase-589009 (boho kitchen)", "kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381 (boho kitchen)", "desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819 (boho kitchen)", "paper-towel-holder-aliexpress-1pc-bamboo-paper-towel-316063 (boho kitchen)", "bedding-cj-washed-linen-natural-set (mediterranean and nordic masters)"],
+  "partial": ["vase-cj-whitewashed-terracotta-amphora-28: height only", "floor-vase-cj-indonesian-rattan-floor-vase-60: height only", "dining-pendant-aliexpress-pleated-cone-shade-41: width only", "condiment-set-cj-rubberwood-mill-pair-6in: height only", "trinket-dish-cj-travertine-rough-edge-10x10: no thickness", "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar: no jar size", "tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525: no bowl size"],
+  "size_conflicts": ["table runners: card 40x140, painted variants 40x240 and 40x180", "boho living prints: drawn 50x70, the selection lists 30x40"],
+  "placeholders_sized_here": ["mediterranean master: floor lamp, olive pot", "mediterranean bath: ladder, planter", "boho bath: lamps, stool, ladder, planter", "modern-country bath: lamps, ladder, planter", "nordic master: rug", "modern-country kitchen: two rugs", "boho living: rug"]
+ }
+}
