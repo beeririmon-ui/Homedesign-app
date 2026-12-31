@@ -279,7 +279,7 @@
    }
   },
   "freight:12000051390790003:IL:1": {
-   "fetched_at": "2026-10-11T11:55:09+00:00",
+   "fetched_at": "2026-12-31T10:52:46+00:00",
    "endpoint": "aliexpress.ds.freight.query",
    "params": {
     "quantity": 1,
@@ -295,13 +295,13 @@
      {
       "code": "CAINIAO_STANDARD",
       "company": "AliExpress standard shipping",
-      "fee": 0.0,
-      "currency": null,
+      "fee": 3.0,
+      "currency": "USD",
       "days_min": 8,
-      "days_max": 18,
-      "estimated": "Oct 19 - 29",
+      "days_max": 17,
+      "estimated": "Jan 08 - 17",
       "tracking": true,
-      "free_shipping": true,
+      "free_shipping": false,
       "ship_from": "CN",
       "stock": null,
       "guaranteed_days": "60"
@@ -309,11 +309,11 @@
      {
       "code": "CAINIAO_PREMIUM",
       "company": "AliExpress Premium shipping",
-      "fee": 48.47,
+      "fee": 46.09,
       "currency": "USD",
-      "days_min": 11,
-      "days_max": 13,
-      "estimated": "Oct 22 - 24",
+      "days_min": 6,
+      "days_max": 15,
+      "estimated": "Jan 06 - 15",
       "tracking": true,
       "free_shipping": false,
       "ship_from": "CN",
@@ -328,44 +328,7 @@
     "sku_id": "12000051390790003",
     "country": "IL",
     "qty": 1,
-    "raw": {
-     "result": {
-      "msg": "Call succeeds",
-      "code": 200,
-      "success": true,
-      "delivery_options": [
-       {
-        "code": "CAINIAO_STANDARD",
-        "free_shipping": true,
-        "mayHavePFS": false,
-        "guaranteed_delivery_days": "60",
-        "max_delivery_days": 18,
-        "tracking": true,
-        "delivery_date_desc": "Oct 19 - 29",
-        "company": "AliExpress standard shipping",
-        "ship_from_country": "CN",
-        "min_delivery_days": 8
-       },
-       {
-        "code": "CAINIAO_PREMIUM",
-        "shipping_fee_currency": "USD",
-        "free_shipping": false,
-        "mayHavePFS": false,
-        "guaranteed_delivery_days": "60",
-        "max_delivery_days": 13,
-        "tracking": true,
-        "shipping_fee_format": "US $48.47",
-        "delivery_date_desc": "Oct 22 - 24",
-        "company": "AliExpress Premium shipping",
-        "ship_from_country": "CN",
-        "min_delivery_days": 11,
-        "shipping_fee_cent": "48.47"
-       }
-      ]
-     },
-     "request_id": "2140c5a217917197090691267",
-     "_trace_id_": "2140f89017917197090671588e10bd"
-    }
+    "raw": null
    }
   }
  }

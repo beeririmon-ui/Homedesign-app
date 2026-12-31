@@ -1437,6 +1437,9 @@ type Shop = {
     retail_agorot: number | null;
     price_provisional: boolean;
     active: boolean;
+    in_room?: boolean;
+    line_name_he?: string | null;
+    option_label_he?: string | null;
     set_part?: boolean;
     sale_excluded?: unknown;
   }[];
@@ -2328,7 +2331,8 @@ const setParts = (slot: string, product: string): { parts: SetPart[]; missing: s
       card_id: cardId!,
       sku: sku?.supplier_sku ?? null,
       variant_id: sku?.id ?? null,
-      name_he: p.name_he,
+      // 2026-12-31: a part of another SKU than the card's own says that SKU's colour (the rust cushion was named sage)
+      name_he: sku && !sku.in_room && sku.line_name_he && sku.option_label_he ? `${sku.line_name_he}, ${sku.option_label_he}` : p.name_he,
       price_agorot: sku?.retail_agorot ?? p.price_agorot,
       price_provisional: sku?.price_provisional ?? p.price_provisional,
       available: p.availability.status === 'available',

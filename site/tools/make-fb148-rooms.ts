@@ -263,6 +263,8 @@ const WORDS: Record<string, string> = {
   // MOCK63: the sage lumbar is the listing's pea green (the card's own SKU); the cup white with an olive band, its Flowing Clouds
   'cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master/sage': 'pea-green-1pcs',
   'toothbrush-cup-cj-reactive-glaze-tumbler-7/white with an olive band': 'flowing-clouds',
+  // 2026-12-31: the listing's Olive green is a mustard brown; the green drawn and approved is its Avocado green
+  'cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master/olive green': 'avocado-green-1pcs',
   // MOCK64: the listing's words for the size, the charcoal brush (Dark) and the charcoal cushion (Ultimate dark gray)
   'vanity-sconces-aliexpress-ip65-updown-white-175/175 x 90 x 28': '175x90x28mm-12w',
   'toilet-brush-cj-fluted-ceramic-holder-black-handle/charcoal': 'dark',
