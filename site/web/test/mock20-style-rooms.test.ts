@@ -12,6 +12,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { ROOMS_HELD } from '../../tools/lib/mock66';
 
 const read = <T>(rel: string): T => JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8')) as T;
 const menu = read<{ order: string[]; tour: string }>('../../tools/tour/styles.json');
@@ -84,8 +85,9 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
     // M0J-F5: the clay vase 589009 is hidden by its option line: the vase is the black jar alone, no wheel
     expect(exclude.some((x) => x.option === 'japandi:living-room/vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l')).toBe(true);
     const vase = r.slots.find((s) => s.id === 'vase')!;
-    // MOCK66: the wheel has a second one now, and it is not the clay vase (below)
-    expect(vase.options.map((o) => o.card_id)).toEqual([expect.stringMatching(/black/), 'vase-cj-ikebana-black-pebble-15']);
+    // MOCK66: the wheel has a second one (once the rooms are not held: FB167), and it is not the clay vase (below)
+    expect(vase.options.map((o) => o.card_id)).toEqual([expect.stringMatching(/black/), ...(ROOMS_HELD ? [] : ['vase-cj-ikebana-black-pebble-15'])]);
+    if (ROOMS_HELD) expect(r.wheels ?? []).not.toContain('vase');
     for (const s of r.slots) for (const o of s.options) expect(`${o.variant ?? ''}${o.card_id ?? ''}`).not.toMatch(/589009/);
     // FB43: an option without the shop's price is never offered for sale (the page says "עוד לא במכירה")
     // MOCK27 (FB78): a cushion set is sold by its parts (each its own product): it has no product of its own
@@ -156,8 +158,9 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
     const [d1, d2] = D.framesIn('japandi', 'dining').map((id) => D.ROOMS[id]);
     expect(d1).toMatchObject({ style: 'japandi', group: 'dining', frame: 'D1-J', frame_he: 'פינת האוכל' });
     expect(d1!.wheels).toContain('centerpiece-vase');
-    // MOCK66: the black bowl has its own pears: the fixed ones leave with it
-    for (const r of [d1!, d2!]) expect(r.slots.find((s) => s.id === 'bowl')!.options.map((o) => o.hide_with ?? null)).toEqual([null, ['bowl-pears']]);
+    // MOCK66: the black bowl has its own pears: the fixed ones leave with it (not while the rooms are held: FB167)
+    for (const r of [d1!, d2!])
+      expect(r.slots.find((s) => s.id === 'bowl')!.options.map((o) => o.hide_with ?? null)).toEqual(ROOMS_HELD ? [null] : [null, ['bowl-pears']]);
     expect(d2).toMatchObject({ style: 'japandi', group: 'dining', frame: 'D2-J', frame_he: 'המטבח' });
     for (const r of [d1!, d2!]) {
       expect(r.empty?.src).toMatch(/\/empty$/);
@@ -171,8 +174,11 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
     expect(sprig.fixed).toBe(true);
     expect(D.revealLead(sprig, d1!.slots).id).toBe('centerpiece-vase');
     expect(D.revealDepth(sprig, d1!.slots)).toBe(d1!.slots.find((s) => s.id === 'centerpiece-vase')!.depth_m);
-    // the room counts each product once (its biggest frame), the rugs as "בקרוב"
-    expect(D.roomSoon('dining', 'japandi')).toBe(2);
+    // the room counts each product once (its biggest frame), the rugs as "בקרוב". MOCK69: and the bowl and the paper lanterns,
+    // which left AliExpress (tools/tour/holds.json)
+    const soon = new Set([d1!, d2!].flatMap((r) => r.slots.filter((s) => D.saleOf(s)?.state === 'soon').map((s) => s.id)));
+    expect([...soon].sort()).toEqual(['bowl', 'dining-pendant', 'dining-rug', 'kitchen-runner']);
+    expect(D.roomSoon('dining', 'japandi')).toBe(4);
     expect(D.roomCount('dining', 'japandi').total).toBeGreaterThan(Math.max(d1!.for_sale!, d2!.for_sale!) - 2);
   });
 

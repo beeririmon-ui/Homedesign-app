@@ -286,10 +286,12 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
     await atRest(page);
     expect(await state(page)).toMatchObject({ style: 'japandi', room: 'living-room--japandi' });
     // the vase: the black jar alone (the clay 589009 is hidden, M0J-F5)
-    // MOCK66: the ikebana dish beside it now
+    // MOCK66: the ikebana dish beside it (MOCK69: not while the rooms are held, FB167)
     expect(
-      await page.evaluate(() => window.__hdTour!.room.slots.find((s) => s.id === 'vase')!.options.map((o) => /589009/.test(`${o.variant}${o.card_id}`))),
-    ).toEqual([false, false]);
+      await page.evaluate(
+        () => window.__hdTour!.room.slots.find((s) => s.id === 'vase')!.options.filter((o) => /589009/.test(`${o.variant}${o.card_id}`)).length,
+      ),
+    ).toBe(0);
     // the reveal starts from the unlit plate: the room empty draws the empty base over the lit one, fully
     const empty = await page.evaluate(async () => {
       const e = window.__hdTour!;

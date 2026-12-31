@@ -1,17 +1,28 @@
 {
   "note": "MOCK66 (2026-12-30): `kids_lamps_on_sale` is one switch: a card in it is sold in the children's rooms although it states no CE (FB160, the owner, 2026-12-30: the silk pumpkin lantern, this product only; it answers MOCK59-Q). A card out of the list is held. Changing it needs no room built again: build-catalog, tools/make-sale-switch.ts and the steps after it. MOCK22 (2026-12-09, FB59): the products the tour shows and does not sell now, by card, in every frame and style that shows them. Read by tools/make-tour-room.ts: `unsold` reads \"עוד לא במכירה\" (no price, no product page, FB56's one state); `soon` is FB43's placeholder (\"בקרוב, ממבחר החנויות השותפות\", no price, no cart, its /soon/ page), on that option only. The shop's record of a held card is not read, so a price row added later does not put it on sale by itself: a line comes back by deleting it (the coordinator, when the owner's condition is met). A line no frame shows stops the build (tools/make-tour-rooms.ts). MOCK23 (QA SB3): tools/build-catalog.ts reads it too: a held card is sold nowhere, no product page in any build. Prices are data/economics/products.json's and are not changed here. MOCK24 (2026-12-10): the M0-MED pot (FB57) and the M0-MC wall sconce pair (FB65). MOCK25 (2026-12-11): the Nordic kitchen (D1-N, D2-N) and the boho living room (M0-B) show the FB72 lamps: their `pending_room` is removed (the pleated pendant's country kitchen waits too; the pendant is shown in D1-N). MOCK26 (2026-12-12, FB77: the owner puts the lamps without a declared CE on sale now, which ends FB72): the four FB72 holds are removed (dining-pendant-aliexpress-pleated-cone-shade-41, bedside-sconces-cj-linen-wave-flush, wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640, pendant-aliexpress-dense-woven-rattan-dome-pendant); each has its data/economics/products.json row, so none stays held. The modern-country kitchen's flower sconce has its row too (the `-on` card) and is not held.",
-  "kids_lamps_on_sale": ["pendant-cj-silk-pumpkin-lantern-30"],
+  "kids_lamps_on_sale": [
+    "pendant-cj-silk-pumpkin-lantern-30"
+  ],
   "cards": {
+    "armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000035593254184): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
     "bedding-cj-muslin-cotton-duvet-dune": {
       "state": "soon",
-      "decision": "MOCK66 (the coordinator, 2026-12-30)",
-      "pending_room": "no frame shows it: the cotton and linen covers took its places (tools/lib/mock66.ts GONE)",
-      "why": "CJ took the SKU CJCS281437509IR off its shelves (data/leads/cj-stock-audit-2026-12-30.json): the line keeps the card out of the shop"
+      "decision": "MOCK65 (the coordinator, 2026-12-30)",
+      "why": "CJ took the SKU CJCS281437509IR off its shelves (data/leads/cj-stock-audit-2026-12-30.json): \"כמו בחדר, בקרוב\" wherever it is shown, until another SKU replaces it"
     },
     "bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696": {
       "state": "unsold",
       "decision": "FB65",
       "why": "the modern-country living room's wall sconce pair (M0-MC): at the FB55 rule P25 is ₪699, 12% over the market top (₪480–624), so it is not lowered; \"עוד לא במכירה\" until an alternative with CE is found"
+    },
+    "bedside-sconces-cj-white-fabric-cube-15": {
+      "state": "unsold",
+      "decision": "MOCK69 (docs/qa/fb163-freed-products-2026-12-30.json, no_ce_lamps, site change 5)",
+      "why": "no CE anywhere, and its listing says 36V at most without a mains voltage: it stays off sale, as on air, until CJ confirms 220-240V"
     },
     "bedspread-cj-muslin-blanket-beige-150x200": {
       "state": "soon",
@@ -28,25 +39,100 @@
       "decision": "MOCK65 (the coordinator, 2026-12-30)",
       "why": "CJ took the SKU CJJT153259701AZ off its shelves (data/leads/cj-stock-audit-2026-12-30.json): \"כמו בחדר, בקרוב\" wherever it is shown, until another SKU replaces it"
     },
+    "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000057617920298): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
+    "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "its SKU has no stock (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000036735506414): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
+    "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "its SKU has no stock (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000060196401772): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
+    "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000060627931541): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
+    "ceiling-light-aliexpress-semi-circular-natural-handmade-958145": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000041431324348): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
+    "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000060627931542): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
     "coffee-table-idana-javorina-olia-natural": {
       "state": "unsold",
       "decision": "FB59 (FB12-T)",
       "why": "an Israeli retailer's product (IDANA), M0-W: \"Replace them with our products\"; not for sale until our own replaces it"
+    },
+    "curtains-aliexpress-1pc-japanese-folk-wabi-212463": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000038314226143): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
+    "cutting-boards-aliexpress-2pcs-1pc-wooden-cutting-280363": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "its SKU has no stock (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000059298718531): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
+    "desk-organizer-aliexpress-woven-rattan-pen-cup-8x10": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000060611927309): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
+    "doll-aliexpress-linen-bunny-doll-063285": {
+      "state": "soon",
+      "decision": "MOCK69 (docs/qa/fb163-freed-products-2026-12-30.json, rank a2)",
+      "why": "3 left at the supplier (docs/qa/ae-stock-recheck-2026-12-30.json), under the studio's 10: it stays off sale as before until the stock is read again"
     },
     "floor-vase-cj-wabi-sabi-floor-vase-white": {
       "state": "soon",
       "decision": "MOCK65 (the coordinator, 2026-12-30)",
       "why": "CJ took the SKU CJYD219411603CX off its shelves (data/leads/cj-stock-audit-2026-12-30.json): \"כמו בחדר, בקרוב\" wherever it is shown, until another SKU replaces it"
     },
+    "kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000050955819144): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
+    "ledge-planter-aliexpress-retro-ceramic-flower-vase-228781": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000061187780577): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
     "ledge-planter-aliexpress-ribbed-stoneware-pot-13x11-302453": {
       "state": "soon",
       "decision": "MOCK64 (the coordinator, 2026-12-29)",
       "why": "the Japandi bathroom's ledge pot, B1's second option: the card says the supplier gives no shipping to Israel; \"כמו בחדר, בקרוב\" until a freight line is confirmed"
     },
+    "mug-set-aliexpress-oat-matte-cup-acacia-saucer-573382": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000050905930710): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
     "nightstand-objects-foxhome-hiba-ceramic-candle-500g-cream": {
       "state": "unsold",
       "decision": "FB59",
       "why": "an Israeli retailer's product (Fox Home), W0's desk candle: \"Replace them with our products\"; not for sale until our own replaces it"
+    },
+    "nightstand-tray-aliexpress-acacia-rect-tray-30x20": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000045690655577): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
+    "nightstand-vase-cj-wabi-stoneware-flared-23": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "its SKU ships another vase than the picture shows (status/board.md, 2026-12-31): \"כמו בחדר, בקרוב\" until the SKU is found"
     },
     "pendant-cj-scalloped-pleated-bell": {
       "state": "unsold",
@@ -120,6 +206,36 @@
       "decision": "FB43",
       "why": "the Mediterranean living-room rug (M0-MED): a rendered stand-in with no supplier SKU, FB43's placeholder (\"בקרוב\", no price, no cart), as in the other rooms (FB77: 58 options with no price)",
       "pending_room": "the frame shows this rug slot without a card id (FB43 placeholder); the hold keeps the card off the shop"
+    },
+    "soft-toy-aliexpress-30cm-lovely-curly-teddy-548628": {
+      "state": "unsold",
+      "decision": "MOCK69 (docs/qa/fb163-freed-products-2026-12-30.json, site change 5)",
+      "why": "it looks like a maker's own bear: it stays off sale when the toys' rule goes (FB163)"
+    },
+    "tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000057617920292): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
+    "toy-cars-aliexpress-wooden-toys-beech-wood-138166": {
+      "state": "soon",
+      "decision": "MOCK69 (docs/qa/fb163-freed-products-2026-12-30.json, rank a2)",
+      "why": "9 left at the supplier (docs/qa/ae-stock-recheck-2026-12-30.json), under the studio's 10: it stays off sale as before until the stock is read again"
+    },
+    "vanity-sconces-aliexpress-wabi-sabi-yellow-marble-037853": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000048654610384): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
+    "wall-sconce-aliexpress-wabi-sabi-yellow-marble-037853": {
+      "state": "soon",
+      "decision": "MOCK69 (the coordinator, 2026-12-31)",
+      "why": "AliExpress no longer sells its listing (docs/qa/ae-stock-recheck-2026-12-30.json, SKU 12000048654610384): \"כמו בחדר, בקרוב\" wherever it is shown, until the stock is back or another product replaces it"
+    },
+    "wall-sconce-cj-white-fabric-cube-15-hall": {
+      "state": "unsold",
+      "decision": "MOCK69 (docs/qa/fb163-freed-products-2026-12-30.json, no_ce_lamps, site change 5)",
+      "why": "no CE anywhere, and its listing says 36V at most without a mains voltage: it stays off sale, as on air, until CJ confirms 220-240V"
     }
   }
 }

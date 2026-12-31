@@ -9,7 +9,7 @@
  */
 import type { PublicProduct } from '../catalog';
 import type { Mount, RoomStyle, RoomType, SizeCm } from './types';
-import { slotHold } from '../sale-hold';
+import { slotHold, TOYS } from '../sale-hold';
 import { CEILING_CM, type Kind, type Placed, RULES, type Side, type Spots, artCount, factsOf } from './place';
 
 /** a product of the catalog, with what the site knows beside its card */
@@ -179,7 +179,8 @@ function rowsOf(room: RoomType, style: RoomStyle, candidates: readonly Candidate
       continue;
     }
     // MOCK60: the safety rule (sale-hold.ts) again, by the slot: a catalog file older than the rule offers nothing it holds
-    if (slotHold(c.product.slot)) {
+    // FB163: toys are sold, and are no part of a room's design
+    if (slotHold(c.product.slot) || TOYS.has(c.product.slot)) {
       out('not_sold');
       continue;
     }

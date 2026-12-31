@@ -1,4 +1,5 @@
 /** FB169: the whole-room form on the page: what an option draws, and the choice only the other view has */
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { awayChoice, openWith } from '../src/tour/choices';
 import type { TourData, TourSlot } from '../src/tour/data';
@@ -40,6 +41,15 @@ describe('FB169: an option of the whole-room form', () => {
   it('draws nothing where the plate shows it', () => {
     expect(wholeDraws(frame, slot, 1, 1280)).toEqual([]);
     expect([inPlate(slot, 1), inPlate(slot, 2), inPlate({ id: 'x' } as TourSlot, 1)]).toEqual([true, false, false]);
+  });
+});
+
+describe('MOCK69: a frame drawn at another size than its files (a phone in the preview)', () => {
+  it('no layer is ever read outside its own place on its page, exact or filtered: a light map drew a line round each product', () => {
+    const gl = readFileSync(new URL('../src/tour/gl.ts', import.meta.url), 'utf8');
+    const reads = [...gl.matchAll(/(texelFetch|textureLod)\(uTex, [^\n]*uSub[^\n]*/g)].map((m) => m[0]);
+    expect(reads).toHaveLength(2);
+    for (const r of reads) expect(r).toContain('clamp(');
   });
 });
 

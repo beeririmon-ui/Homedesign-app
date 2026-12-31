@@ -8,6 +8,7 @@
  * order as the first frame (a half wheel: the default and one more). MOCK16 built B1's, MOCK17 MB1's.
  */
 import { describe, expect, it } from 'vitest';
+import { ROOMS_HELD } from '../../tools/lib/mock66';
 import mb0 from '@generated/tour.master.warm-modern.json';
 import mb1 from '@generated/tour.master-mb1.warm-modern.json';
 import b2 from '@generated/tour.bath.warm-modern.json';
@@ -103,11 +104,11 @@ describe('MOCK14: the choice persists across the frames of a room', () => {
     // the bedding a half wheel in both frames, the same option ids
     const khaki = 'bedding-cj-washed-cotton-khaki-set-220x240';
     const [A, B] = [slotsOf(mb0), slotsOf(mb1)];
-    // MOCK66: and the dark grey cotton cover, in both frames
+    // MOCK66: and the dark grey cotton cover, in both frames, once the rooms are not held (tools/lib/mock66.ts, FB167)
     expect(variants(A, 'bedding')).toEqual([
       'bedding-cj-washed-linen-natural-set-natural-linen-1-8m',
       khaki,
-      expect.stringMatching(/^bedding-cj-cotton-duvet-cover-.*dark-gray/),
+      ...(ROOMS_HELD ? [] : [expect.stringMatching(/^bedding-cj-cotton-duvet-cover-.*dark-gray/)]),
     ]);
     expect(variants(B, 'bedding')).toEqual(variants(A, 'bedding'));
     const mem: Choices = new Map();

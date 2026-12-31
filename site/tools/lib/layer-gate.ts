@@ -3,10 +3,11 @@
  * layer is let in by its own path: a `pass` or a `pass-with-note` row (`on_site_allowed`). Two readers: tools/make-fb148-rooms.ts (the new
  * rooms) and tools/make-tour-room.ts (`fixOf`: the layers repaired in place of the published FB128 / FB130 ones).
  */
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join, normalize, relative } from 'node:path';
 import { REPO, repoPath } from './paths';
-import { replaced66 } from './mock66';
+import { replaced66, ROOMS_HELD } from './mock66';
 
 const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
 type Row = { layer: string; shadow?: string; verdict: string; on_site_allowed?: boolean; replaces?: string };
@@ -34,7 +35,14 @@ type Change = { action: string; old_layer: string | null; new_layer: string; new
 const recoloured = (f: string): boolean => /--wc-/.test(f);
 
 let cached: Row[] | null = null;
-const rows = (): Row[] => (cached ??= read<{ rows: Row[] }>(repoPath(GATE)).rows);
+/** MOCK69 (FB167): while the rooms are held (tools/lib/mock66.ts), the list as MOCK65 read it: what QA passed since is not in
+ *  a room yet. The commit of the preview on air */
+const ON_AIR = 'a5b0a27f1';
+const gate = (): string =>
+  ROOMS_HELD ? execFileSync('git', ['show', `${ON_AIR}:${GATE}`], { cwd: REPO, encoding: 'utf8', maxBuffer: 1 << 28 }) : readFileSync(repoPath(GATE), 'utf8');
+/** the gate's rows as the rooms are built from them now (the tests read the same) */
+export const gateRows = (): Row[] => (cached ??= (JSON.parse(gate()) as { rows: Row[] }).rows);
+const rows = gateRows;
 let failed: Set<string> | null = null;
 /** the audit's failed layers and the withdrawn ones */
 export const shut = (layer: string): boolean => {

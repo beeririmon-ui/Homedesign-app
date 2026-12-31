@@ -19,6 +19,8 @@ export const PublicSafetySchema = z.object({
   power: z.enum(POWER_KINDS).nullable(),
   plug_type: z.string().nullable(),
   voltage: z.string().nullable(),
+  /** FB163: a toy or a lamp without a verified document: the row says so first, whatever the card holds */
+  undeclared: z.enum(['toy', 'lamp']).optional(),
   certificates: z.array(
     z.object({
       name: z.string(),
@@ -44,9 +46,10 @@ type CardSafety = {
 
 const clean = (s: string | null | undefined): string | null => (typeof s === 'string' && s.trim() ? s.trim() : null);
 
-/** Card block → public block; null when nothing in it would be shown. */
-export function publicSafety(s: CardSafety | null | undefined): PublicSafety | null {
-  if (!s) return null;
+/** Card block → public block; null when nothing in it would be shown. `kind` (FB163): a toy or a lamp always has a row */
+export function publicSafety(card: CardSafety | null | undefined, kind: 'toy' | 'lamp' | null = null): PublicSafety | null {
+  if (!card && !kind) return null;
+  const s = card ?? {};
   const out: PublicSafety = {
     ce: typeof s.ce === 'boolean' ? s.ce : null,
     ip_rating: clean(s.ip_rating)?.toUpperCase().replace(/\s+/g, '') ?? null,
@@ -63,9 +66,11 @@ export function publicSafety(s: CardSafety | null | undefined): PublicSafety | n
         url: c.verified && c.url ? c.url : null,
         // a certificate without a document is never "verified", whatever the flag says
         verified: c.verified === true && !!c.url,
-        seller_claim: !c.url || c.source === 'seller-claim',
+        // FB163: a link that is only the listing's own proves nothing: what is not verified is the seller's word
+        seller_claim: !(c.verified === true && !!c.url) || c.source === 'seller-claim',
       })),
   };
+  if (kind && !out.certificates.some((c) => c.verified)) out.undeclared = kind;
   return safetyLinesHe(out).length ? out : null;
 }
 

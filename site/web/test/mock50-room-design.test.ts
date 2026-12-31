@@ -40,6 +40,12 @@ describe('MOCK50 (REG1): shown in the room, not sold from it', () => {
         // MOCK66: a new option of the slot has a picture of its own in the room, and is sold
         for (const o of s.options.filter((x) => !x.for_sale)) {
           expect(o).toMatchObject({ price_agorot: null, available: false });
+          // MOCK69: an option whose card is off the shelves (tools/tour/holds.json) is "בקרוב", and the shop has no page of it
+          if (o.sale?.state === 'soon') {
+            expect(B.buyLine(room, s, o)).toHaveProperty('skip');
+            expect(C.product(o.product_id)).toBeUndefined();
+            continue;
+          }
           expect(B.buyLine(room, s, o)).toMatchObject({ skip: 'עוד לא במכירה' });
           // the room alone: the product itself is still the shop's
           expect(C.product(o.product_id)?.availability.status).toBe('available');

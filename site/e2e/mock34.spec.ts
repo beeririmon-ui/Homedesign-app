@@ -17,11 +17,12 @@ const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = <T>(p: string): T => JSON.parse(readFileSync(join(SITE, p), 'utf8')) as T;
 type Slot = { id: string; fixed?: boolean; open_card?: false; options: { position: number }[] };
 const index = read<{ rooms: { frames: string[] }[] }>('tools/tour/frames.json');
-const styleFrames = Object.keys(read<{ frames: Record<string, unknown> }>('.generated/tour.styles.json').frames);
+const styleData = read<{ frames: Record<string, { slots: Slot[] }> }>('.generated/tour.styles.json').frames;
+const styleFrames = Object.keys(styleData);
 const FRAMES = ['living-room', ...index.rooms.flatMap((r) => r.frames), ...styleFrames];
 const slotsOf = (frame: string): Slot[] => {
-  const [room, style] = frame.split('--');
-  return read<{ slots: Slot[] }>(`.generated/tour.${room}.${style ?? 'warm-modern'}.json`).slots;
+  // a style's frame as the page reads it (MOCK69: a whole-room frame is only there)
+  return styleData[frame]?.slots ?? read<{ slots: Slot[] }>(`.generated/tour.${frame}.warm-modern.json`).slots;
 };
 
 const PHONE = { width: 390, height: 844 };
@@ -168,8 +169,10 @@ test.describe('MOCK34: MOCK33 on a phone, in every frame', () => {
       }
       if (!paged) bad.push(`${frame}: no product with its page`);
     }
-    // MOCK66: the Japandi corridor sells its paper lanterns now: no frame is left out
-    expect(bad, 'MOCK33 features that did not work on a phone').toEqual([]);
+    // MOCK69: two corridors have one product each, and it is not sold now (the Japandi stool has no price; the paper lanterns
+    // left AliExpress): these lines and no other; when one is sold again they go (this then fails)
+    const unsold = ['entry-hc--japandi', 'entry-c0--nordic'].flatMap((f) => [`${f}: no "קנה את כל המראה"`, `${f}: no product with its page`]);
+    expect([...bad].sort(), 'MOCK33 features that did not work on a phone').toEqual(unsold.sort());
     await page.context().close();
   });
 

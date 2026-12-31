@@ -1,7 +1,7 @@
 /** MOCK66 (2026-12-30): QA's lists of rounds 18-22 and the owner's colours, in the frames the site draws */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { changes66, isOpen, LEFT_OUT, openIn, productOf, replaced66, WAITING } from '../lib/mock66';
+import { changes66, isOpen, LEFT_OUT, LISTS, openIn, productOf, replaced66, ROOMS_HELD, WAITING, type Change66 } from '../lib/mock66';
 import { repoPath, sitePath } from '../lib/paths';
 
 const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
@@ -35,7 +35,27 @@ describe('MOCK66: the lists', () => {
       if (e.action !== 'set_variant') for (const p of [e.layer, e.shadow!]) expect(existsSync(repoPath(p)), p).toBe(true);
       n++;
     }
-    expect(n).toBeGreaterThan(200);
+    // MOCK69: while the rooms are held (FB167), the four corrected SKUs alone
+    if (ROOMS_HELD) expect(n).toBe(4);
+    else expect(n).toBeGreaterThan(200);
+  });
+  it.runIf(ROOMS_HELD)('MOCK69 (FB167): held, no picture the lists bring is in any frame, and what they replace is still there', () => {
+    const dir = sitePath('tools/tour/fb148');
+    const drawn = readdirSync(dir)
+      .map((n) => readFileSync(`${dir}/${n}`, 'utf8'))
+      .join('\n');
+    const pins = readdirSync(sitePath('tools/tour'))
+      .filter((n) => n.endsWith('.pin.json'))
+      .map((n) => readFileSync(sitePath('tools/tour', n), 'utf8'))
+      .join('\n');
+    const all = LISTS.flatMap((f) => read<{ entries: Change66[] }>(repoPath(f)).entries);
+    let n = 0;
+    for (const e of all) {
+      if (!/^(add|replace|replace_product)$/.test(e.action) || !e.layer || e.layer === e.old_layer) continue;
+      expect(`${drawn}${pins}`.includes(`"${e.layer}"`), `${e.frame} ${e.layer}`).toBe(false);
+      n++;
+    }
+    expect(n).toBeGreaterThan(300);
   });
   it('nothing waits any more; the jug that stands on the nightstand is not on the shelf too', () => {
     expect(Object.keys(WAITING)).toEqual([]);
@@ -54,7 +74,7 @@ describe('MOCK66: the lists', () => {
         e.frame,
       ).toBe(true);
   });
-  it('a new default leads its wheel; the last list wins', () => {
+  it.skipIf(ROOMS_HELD)('a new default leads its wheel; the last list wins', () => {
     const lead = new Map<string, string>();
     for (const e of changes66())
       if (isOpen(e) && e.default && /^(add|set_default|replace_product)$/.test(e.action)) lead.set(`${e.frame}/${e.slot}`, e.product);
@@ -64,7 +84,7 @@ describe('MOCK66: the lists', () => {
   it('a file replaced twice goes to the last one, and never to itself', () => {
     for (const e of changes66()) if (e.action === 'replace' && isOpen(e) && e.old_layer) expect(replaced66(replaced66(e.old_layer)!.layer)).toBeNull();
   });
-  it('two bowls hide the fixed pears, and nothing else is hidden', () => {
+  it.skipIf(ROOMS_HELD)('two bowls hide the fixed pears, and nothing else is hidden', () => {
     const rows = changes66().filter((e) => isOpen(e) && e.hide_with?.length);
     expect(rows.map((e) => e.frame).sort()).toEqual(['dining-d2.japandi', 'dining.japandi']);
     for (const e of rows) {
@@ -73,7 +93,7 @@ describe('MOCK66: the lists', () => {
       expect(slot(e.frame, 'bowl-pears').fixed).toBe(true);
     }
   });
-  it('a lamp’s option shines with its own light, and only while it is chosen', () => {
+  it.skipIf(ROOMS_HELD)('a lamp’s option shines with its own light, and only while it is chosen', () => {
     const lit = changes66().filter((e) => e.light && isOpen(e) && e.action === 'add' && !e.default);
     expect(lit.length).toBeGreaterThan(8);
     for (const e of lit) {
@@ -97,7 +117,8 @@ describe('MOCK66: the lists', () => {
   });
   it('the frames the lists name are the tour’s', () => {
     for (const e of changes66()) expect(existsSync(sitePath('.generated', `tour.${e.frame}.json`)), e.frame).toBe(true);
-    expect(openIn('girl.nordic').length).toBeGreaterThan(3);
+    expect(openIn('girl.boho').length).toBeGreaterThan(0);
+    if (!ROOMS_HELD) expect(openIn('girl.nordic').length).toBeGreaterThan(3);
   });
   it('a pair of lamps has a mark on each', () => {
     for (const [f, s] of [
@@ -124,6 +145,7 @@ describe('FB160: the silk pumpkin lantern in the children’s rooms', () => {
                 sold++;
               }
             }
-    expect(sold).toBeGreaterThanOrEqual(4);
+    // MOCK69: while the rooms are held, the lantern hangs in the two rooms it had
+    expect(sold).toBeGreaterThanOrEqual(ROOMS_HELD ? 2 : 4);
   });
 });

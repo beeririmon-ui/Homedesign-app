@@ -20,15 +20,19 @@ import { fileURLToPath } from 'node:url';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = <T>(p: string): T => JSON.parse(readFileSync(join(SITE, p), 'utf8')) as T;
-type Slot = { id: string; fixed?: boolean; open_card?: false; options: { position: number }[] };
+type Slot = { id: string; fixed?: boolean; open_card?: false; options: { position: number; price_agorot?: number | null; available?: boolean }[] };
 const index = read<{ rooms: { frames: string[] }[] }>('tools/tour/frames.json');
-const styleFrames = Object.keys(read<{ frames: Record<string, unknown> }>('.generated/tour.styles.json').frames);
+const styleData = read<{ frames: Record<string, { slots: Slot[] }> }>('.generated/tour.styles.json').frames;
+const styleFrames = Object.keys(styleData);
 /** every frame of the tour: the tour style's house, and every style's room */
 const FRAMES = ['living-room', ...index.rooms.flatMap((r) => r.frames), ...styleFrames];
 const slotsOf = (frame: string): Slot[] => {
-  const [room, style] = frame.split('--');
-  return read<{ slots: Slot[] }>(`.generated/tour.${room}.${style ?? 'warm-modern'}.json`).slots;
+  // a style's frame as the page reads it (MOCK69: a whole-room frame is only there)
+  return styleData[frame]?.slots ?? read<{ slots: Slot[] }>(`.generated/tour.${frame}.warm-modern.json`).slots;
 };
+
+/** the frames whose only product is not sold today; a third one here is a fault of the data */
+const NOTHING_SOLD = ['entry-hc--japandi', 'entry-c0--nordic'];
 
 const PHONE = { width: 390, height: 844 };
 const SIDE = { width: 844, height: 390 };
@@ -291,8 +295,12 @@ test.describe('MOCK33: the phone first (FB96, FB97)', () => {
         await shut(page);
         if (added) break;
       }
-      // MOCK66: the Japandi corridor sells its paper lanterns now, so every frame has one
-      expect(added, `${frame}: a product with "הוספה לסל"`).toBe(true);
+      // MOCK69: two corridors have one product each, and it is not sold now (the Japandi stool has no price; the paper
+      // lanterns left AliExpress): there, and only there, nothing is added
+      const sells = slotsOf(frame).some((s) => s.options.some((o) => o.price_agorot && o.available));
+      expect(sells, frame).toBe(!NOTHING_SOLD.includes(frame));
+      expect(added, `${frame}: a product with "הוספה לסל"`).toBe(sells);
+      if (!added) continue;
       await bag.tap();
       const drawer = page.locator('.cart-drawer[data-open]');
       await expect(drawer, frame).toBeVisible();

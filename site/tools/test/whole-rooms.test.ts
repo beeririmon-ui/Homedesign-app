@@ -1,5 +1,5 @@
 /**
- * FB169: the whole-room form's importer (tools/make-whole-rooms.ts, tools/lib/whole-rooms.ts): the switch is off and off
+ * FB169: the whole-room form's importer (tools/make-whole-rooms.ts, tools/lib/whole-rooms.ts): off the switch
  * changes nothing, QA's word is kept, and a frame's data keeps the shop's words and takes its places from the manifest.
  */
 import { execFileSync } from 'node:child_process';
@@ -8,7 +8,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { TourData, TourOption, TourSlot } from '../../web/src/tour/data';
-import { sitePath } from '../lib/paths';
+import { repoPath, sitePath } from '../lib/paths';
+import { replacedFrames, wholeCfg } from '../lib/whole-on';
 import {
   boundsOf,
   dodgePasses,
@@ -19,6 +20,7 @@ import {
   pack,
   shopOption,
   type Built,
+  type Qa,
   type WholeFrame,
   type WholeManifest,
 } from '../lib/whole-rooms';
@@ -232,8 +234,32 @@ describe("FB169: a frame's data", () => {
 });
 
 describe('FB169: the switch', () => {
-  it('is off in the repository', () => {
-    expect((JSON.parse(readFileSync(sitePath('tools/tour/whole-rooms.json'), 'utf8')) as { enabled: string[] }).enabled).toEqual([]);
+  it('MOCK69: only the boho bedroom is on, and QA let both its views in with every default', () => {
+    const cfg = wholeCfg();
+    expect(cfg.enabled).toEqual(['boho-master']);
+    for (const id of cfg.enabled) {
+      const r = cfg.rooms[id]!;
+      const m = JSON.parse(readFileSync(repoPath(r.manifest), 'utf8')) as WholeManifest;
+      const qa = JSON.parse(readFileSync(repoPath(r.qa), 'utf8')) as Qa & { manifest: string };
+      expect(qa.manifest, 'QA judged this manifest').toBe(r.manifest);
+      for (const f of Object.keys(r.frames)) expect(judged(f, m.frames[f]!, qa).stop).toEqual([]);
+    }
+  });
+  it('MOCK69: the old pictures of a room that is on are packed nowhere', () => {
+    const gone = replacedFrames();
+    const empty = JSON.parse(readFileSync(sitePath('.generated/tour.empty.json'), 'utf8')) as {
+      bases: Record<string, unknown>;
+      sheets: { frames: string[] }[];
+    };
+    const styles = JSON.parse(readFileSync(sitePath('.generated/tour.styles.json'), 'utf8')) as { frames: Record<string, unknown> };
+    for (const f of gone) {
+      expect(Object.keys(empty.bases), f).not.toContain(f);
+      expect(
+        empty.sheets.flatMap((s) => s.frames),
+        f,
+      ).not.toContain(f);
+      expect(JSON.stringify(styles.frames[f]), f).not.toMatch(/tour\/(pool|empty)\//);
+    }
   });
   it('off: the tour is untouched to the byte, and a frame that was on is its old self again', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'hd-whole-'));

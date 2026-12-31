@@ -19,6 +19,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { pack } from './lib/pack';
+import { replacedFrames } from './lib/whole-on';
 import { GENERATED, MEDIA_OUT, sitePath } from './lib/paths';
 
 type Ref = [number, number, number, number, number];
@@ -61,13 +62,17 @@ const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
 const file = (src: string, w: number) => join(MEDIA_OUT, `${src}.${w}.webp`);
 
 // ---------- the frames of each pool ----------
+const replaced = replacedFrames();
 const cfgs = readdirSync(sitePath('tools/tour'))
   .sort()
   .flatMap((n) => {
     const m = /^([a-z0-9-]+)\.([a-z0-9-]+)\.json$/.exec(n);
     if (!m) return [];
     const c = read<{ room?: string; style?: string; pool?: string }>(sitePath('tools/tour', n));
-    return c.pool ? [{ id: `${c.room}--${c.style}`, gen: join(GENERATED, `tour.${c.room}.${c.style}.json`), pool: c.pool, cfg: n }] : [];
+    // MOCK69: a frame the whole-room form replaced has no place in its pool
+    return c.pool && !replaced.has(`${c.room}--${c.style}`)
+      ? [{ id: `${c.room}--${c.style}`, gen: join(GENERATED, `tour.${c.room}.${c.style}.json`), pool: c.pool, cfg: n }]
+      : [];
   });
 const emptyJson = read<{
   bases?: Record<string, { src: string; width: number; rect: [number, number, number, number]; w: number; h: number; placeholder: string }>;

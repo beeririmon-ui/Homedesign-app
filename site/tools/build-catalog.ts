@@ -63,8 +63,9 @@ import {
   type FullVariant,
   type PublicOptions,
 } from '@hd/shared';
-import { SAFETY_REASONS, slotHold } from '@hd/shared/sale-hold';
+import { SAFETY_REASONS, safetyKind, slotHold } from '@hd/shared/sale-hold';
 import { REPO, GENERATED, repoPath, sitePath } from './lib/paths';
+import { contentsHe } from './lib/contents';
 import { readTourPlaces, safetyHolds } from './lib/tour-safety';
 import { composedNameHe, materialsHe, textureClaimSources } from './lib/hebrew';
 import { loadLeadRecords } from './lib/leads';
@@ -147,9 +148,7 @@ const designerDescriptions: Record<string, string> = existsSync(namesPath)
   : {};
 // MOCK13.2 (QA re-shoot 2026-12-01, faithfulness): what the sale holds where the room's picture shows more (a candle
 // cup's wax, a diffuser's reeds and oil): names-he.json contents_he, the first of the product's notes
-const designerContents: Record<string, string> = existsSync(namesPath)
-  ? ((readJson(namesPath) as { contents_he?: Record<string, string> }).contents_he ?? {})
-  : {};
+const designerContents: Record<string, string> = contentsHe();
 // S15 (§2 row 5, §5): the slot's name as the site shows it, over the binding name in data/slots (which does not change)
 const displayFile = sitePath('tools/display-he.json');
 const slotNamesHe: Record<string, string> = existsSync(displayFile)
@@ -783,7 +782,7 @@ function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slo
     }
   }
   const pack = unitIls === null ? null : { set_qty: sellQty, unit_price_agorot: ilsToAgorot(unitIls), unit_price_estimated: unitEstimated };
-  const safety = publicSafety(card.safety);
+  const safety = publicSafety(card.safety, safetyKind(slot.id));
   const opts = card.options
     ? buildOptions(
         card,

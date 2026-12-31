@@ -29,6 +29,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { GENERATED, MEDIA_OUT, repoPath, sitePath } from './lib/paths';
+import { replacedFrames } from './lib/whole-on';
 
 type Cam = { loc: [number, number, number]; yaw_deg_left: number; u0: number; v0: number; room: { x: [number, number]; y: [number, number]; h: number } };
 type Cfg = {
@@ -125,6 +126,8 @@ for (const k of products) {
     throw new Error(`tools/tour/empty-rooms.json: products names ${k}: no tools/tour/${key}.${style}.json`);
 }
 const live = rows.filter((r) => !cfg.keep.includes(r.id));
+/** MOCK69: a frame of the whole-room form has a plate of its own: its old one is on no sheet */
+const whole = replacedFrames();
 const held = rows.filter((r) => cfg.keep.includes(r.id));
 // and no live empty frame is a frame a tour file already builds
 for (const r of live)
@@ -136,9 +139,10 @@ const byStyle = cfg.styles.map((s) => live.filter((r) => r.style === s).sort((a,
 const sheets: { name: string; rows: Row[] }[] = [];
 const rest: Row[] = [];
 for (const [i, list] of byStyle.entries()) {
-  if (!list.length) continue;
-  sheets.push({ name: cfg.styles[i]!, rows: list.slice(0, cfg.sheet_max) });
-  rest.push(...list.slice(cfg.sheet_max));
+  const mine = list.filter((r) => !whole.has(r.id));
+  if (!mine.length) continue;
+  sheets.push({ name: cfg.styles[i]!, rows: mine.slice(0, cfg.sheet_max) });
+  rest.push(...mine.slice(cfg.sheet_max));
 }
 for (let i = 0; i < rest.length; i += cfg.sheet_max) sheets.push({ name: `x${i / cfg.sheet_max + 1}`, rows: rest.slice(i, i + cfg.sheet_max) });
 
@@ -186,8 +190,9 @@ const bases: Record<string, { src: string; width: number; rect: [number, number,
 const styles: Record<string, { rooms: Record<string, string[]> }> = {};
 for (const list of byStyle)
   for (const r of list) {
-    const p = place.get(r.id)!;
     ((styles[r.style] ??= { rooms: {} }).rooms[r.group] ??= []).push(r.id);
+    if (whole.has(r.id)) continue;
+    const p = place.get(r.id)!;
     if (products.has(r.id)) {
       bases[r.id] = { src: p.sheet, width: W, rect: p.rect, w: p.w, h: p.h, placeholder: await placeholder(r) };
       continue;

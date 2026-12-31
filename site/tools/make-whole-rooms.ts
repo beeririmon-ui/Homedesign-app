@@ -23,6 +23,8 @@ import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 import type { SaleHold, TourData, TourOption, WholePiece, WholeRef } from '../web/src/tour/data';
 import { GENERATED, MEDIA_OUT, repoPath, sitePath } from './lib/paths';
+import { contentsHe } from './lib/contents';
+import { wholeCfg, wholeOn } from './lib/whole-on';
 import { itemSku, type ItemCardOptions } from './lib/item-sku';
 import {
   KINDS,
@@ -38,7 +40,6 @@ import {
   type Kind,
   type Piece,
   type Qa,
-  type RoomCfg,
   type Shop,
   type WholeFrame,
   type WholeManifest,
@@ -46,9 +47,8 @@ import {
 } from './lib/whole-rooms';
 
 const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
-const cfg = read<{ enabled: string[]; rooms: Record<string, RoomCfg> }>(sitePath('tools/tour/whole-rooms.json'));
-const env = process.env.HD_WHOLE_ROOMS;
-const on = env === undefined ? cfg.enabled : env.split(',').filter((x) => x && x !== 'none');
+const cfg = wholeCfg();
+const on = wholeOn(cfg);
 const UNCHECKED = process.env.HD_WHOLE_UNCHECKED === '1' || process.argv.includes('--unchecked');
 const GEN = process.env.HD_TOUR_GENERATED ?? GENERATED;
 const MEDIA = process.env.HD_TOUR_MEDIA ?? MEDIA_OUT;
@@ -173,7 +173,25 @@ const walk = (d: string): void => {
     else if (e.name.endsWith('.json')) cardFiles.set(e.name.slice(0, -5), join(d, e.name));
 };
 let shop: Map<string, Shop> | null = null;
-const names = () => read<{ names_he: Record<string, string>; contents_he?: Record<string, string> }>(repoPath('data/catalog/names-he.json'));
+const names = () => read<{ names_he: Record<string, string> }>(repoPath('data/catalog/names-he.json'));
+/** MOCK69: the studio still of an option new to the tour, by its card and its SKU (tools/make-stills.ts --rows: QA passed
+ *  them; never another colour's, and none tools/studio-exclude.json names). Its file, until `stills()` puts it on the sheet */
+type StillRow = { webp: string; room?: string; slot?: string; variant?: string; products: { card_id: string; sku: string | null }[] };
+const FILE = '@';
+let stillRows: StillRow[] | null = null;
+const stillOf = (card: string, sku: string | null): TourOption['studio'] | undefined => {
+  if (!stillRows) {
+    const f = join(GEN, 'stills.rows.json');
+    const lines = read<{ exclude: { still?: string; file?: string }[] }>(sitePath('tools/studio-exclude.json')).exclude;
+    const barred = (r: StillRow) =>
+      lines.some((x) => (x.still && x.still === `${r.room}/${r.slot}/${r.variant}`) || (x.file && r.webp.endsWith(`/${x.file.replace(/^.*\//, '')}`)));
+    stillRows = (existsSync(f) ? read<{ rows: StillRow[] }>(f).rows : []).filter((r) => !barred(r));
+  }
+  const r = sku ? stillRows.find((x) => x.products.length === 1 && x.products[0]!.card_id === card && x.products[0]!.sku === sku) : undefined;
+  if (!r) return undefined;
+  const file = r.webp.startsWith('/') ? r.webp : repoPath(r.webp);
+  return existsSync(file) ? { src: `${FILE}${file}`, w: 512, h: 512, source: 'studio', sprite: [0, 0, 512, 512], sheet: [512, 512] } : undefined;
+};
 const SOON: SaleHold = { state: 'soon', label_he: 'כמו בחדר, בקרוב', why_he: '' };
 
 /**
@@ -185,7 +203,11 @@ async function stills(ds: TourData[], src: string): Promise<void> {
   type Still = NonNullable<TourOption['studio']>;
   const keyOf = (s: Still) => `${s.src}|${s.sprite!.join()}`;
   const all = ds.flatMap((d) =>
-    d.slots.flatMap((s) => s.options.flatMap((o, i) => (o.studio?.sprite && existsSync(join(MEDIA, `${o.studio.src}.webp`)) ? [{ o, first: i === 0 }] : []))),
+    d.slots.flatMap((s) =>
+      s.options.flatMap((o, i) =>
+        o.studio?.sprite && (o.studio.src.startsWith(FILE) || existsSync(join(MEDIA, `${o.studio.src}.webp`))) ? [{ o, first: i === 0 }] : [],
+      ),
+    ),
   );
   const first = new Set(all.filter((x) => x.first).map((x) => keyOf(x.o.studio!)));
   const uniq = new Map(all.map((x) => [keyOf(x.o.studio!), x.o.studio!]));
@@ -204,11 +226,10 @@ async function stills(ds: TourData[], src: string): Promise<void> {
     const list = await Promise.all(
       part.map(async ([, s], i) => {
         const [x, y, w, h] = s.sprite!;
-        const data = await sharp(join(MEDIA, `${s.src}.webp`))
-          .extract({ left: x, top: y, width: w, height: h })
-          .removeAlpha()
-          .raw()
-          .toBuffer();
+        const img = s.src.startsWith(FILE)
+          ? sharp(s.src.slice(FILE.length)).resize(w, h, { fit: 'contain', background: { r: 240, g: 231, b: 219 } })
+          : sharp(join(MEDIA, `${s.src}.webp`)).extract({ left: x, top: y, width: w, height: h });
+        const data = await img.removeAlpha().raw().toBuffer();
         return { input: data, raw: { width: w, height: h, channels: 3 as const }, left: at[i]!.x, top: at[i]!.y };
       }),
     );
@@ -250,7 +271,10 @@ async function build(roomId: string): Promise<void> {
   const optionFor =
     (frame: string) =>
     (slot: string, o: WholeOption): TourOption => {
-      const own = olds[frame]!.slots.find((s) => s.id === slot)!;
+      const own = (olds[frame]!.slots.find((s) => s.id === slot) ??
+        Object.values(olds)
+          .flatMap((d) => d.slots)
+          .find((s) => s.id === slot))!;
       const card = room.cards?.[o.product] ?? o.card_id;
       const same = (x: TourOption) => x.variant === o.product || (!!room.cards?.[o.product] && x.card_id === card);
       const hit =
@@ -272,17 +296,21 @@ async function build(roomId: string): Promise<void> {
       const n = names();
       if (!shop.has(card)) missing.add(card);
       const f = cardFiles.get(card);
-      return shopOption(o, card, {
+      const opts = f ? read<{ options?: ItemCardOptions }>(f).options : undefined;
+      const sku = itemSku(opts, o.product, card);
+      const still = stillOf(card, sku ?? (opts?.skus?.length === 1 ? opts.skus[0]!.id : null));
+      const made = shopOption(o, card, {
         shop: hold ? undefined : shop.get(card),
-        sku: f ? itemSku(read<{ options?: ItemCardOptions }>(f).options, o.product, card) : null,
+        sku,
         name: n.names_he[card] ?? null,
         held: !!hold || !!own.sale,
         ...(hold?.state === 'soon' ? { hold: SOON } : {}),
-        ...(n.contents_he?.[card] ? { contents: n.contents_he[card] } : {}),
+        ...(contentsHe()[card] ? { contents: contentsHe()[card] } : {}),
         slotName: own.name_he,
         kind: own.kind,
         like: own.options[0]!,
       });
+      return still ? { ...made, studio: still } : made;
     };
 
   const ds: [string, TourData][] = [];
@@ -421,6 +449,9 @@ async function build(roomId: string): Promise<void> {
       );
     const d = frameData({
       old: olds[f]!,
+      others: Object.entries(olds).flatMap(([k, o]) => (k === f ? [] : [o])),
+      newPlaces: room.new_places?.[f],
+      marks: room.marks?.[f],
       frame: fr,
       canvas: m.canvas,
       built: made.built,

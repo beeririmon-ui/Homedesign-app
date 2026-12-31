@@ -1,16 +1,47 @@
 {
-  "note": "FB167-FB169 (2026-12-30): the rooms of the whole-room form (one finished picture, taken apart: per option its object, a dark map in multiply and a light map in color-dodge; tools/make-whole-rooms.ts). `enabled`: the rooms whose frames take the place of the old form's; empty: nothing changes. HD_WHOLE_ROOMS=<id,…> (or none) answers for one build. A room whose QA file says a frame is not ready stops the build, and an option QA marked must-fix is left out; HD_WHOLE_UNCHECKED=1 is for a local look only.",
-  "enabled": [],
+  "note": "FB167-FB169 (2026-12-30): the rooms of the whole-room form (one finished picture, taken apart: per option its object, a dark map in multiply and a light map in color-dodge; tools/make-whole-rooms.ts). `enabled`: the rooms whose frames take the place of the old form's; empty: nothing changes. HD_WHOLE_ROOMS=<id,…> (or none) answers for one build. A room whose QA file says a frame is not ready stops the build, and an option QA marked must-fix is left out; HD_WHOLE_UNCHECKED=1 is for a local look only. MOCK69 (2026-12-31): the boho bedroom is on (QA round 5: both views ready, nothing left out); the owner has not approved the release yet. The old form's pictures of an enabled room are packed nowhere (tools/lib/whole-on.ts).",
+  "enabled": [
+    "boho-master"
+  ],
   "rooms": {
     "boho-master": {
-      "manifest": "assets/renders/room-whole-boho-master-2026-12-30/manifest.json",
-      "qa": "docs/qa/room-whole-boho-master-qa-2026-12-30.json",
+      "manifest": "assets/renders/room-real-boho-master-2026-12-31/manifest--v3.json",
+      "qa": "docs/qa/room-real-boho-master-qa5-2026-12-31.json",
       "style": "boho",
-      "frames": { "mb0": "master--boho", "mb1": "master-mb1--boho" },
-      "cards": { "magazine-holder": "magazine-holder-aliexpress-macrame-x-frame-rack-547915" },
+      "frames": {
+        "mb0": "master--boho",
+        "mb1": "master-mb1--boho"
+      },
+      "cards": {
+        "magazine-holder": "magazine-holder-aliexpress-macrame-x-frame-rack-547915"
+      },
       "in_plate": {
-        "mb0": { "floor-lamp": [2213, 380, 266, 942] },
-        "mb1": { "floor-lamp": [2036, 400, 256, 886] }
+        "mb0": {
+          "floor-lamp": [2214, 380, 266, 872]
+        },
+        "mb1": {
+          "floor-lamp": [2040, 400, 258, 912]
+        }
+      },
+      "new_places": {
+        "mb0": {
+          "pouf": 2.0
+        }
+      },
+      "marks": {
+        "mb0": {
+          "curtains": [0.085, 0.17],
+          "pillowcases": [0.4, 0.555],
+          "bedding": [0.5, 0.92],
+          "throw": [0.42, 0.74]
+        },
+        "mb1": {
+          "curtains": [0.17, 0.15],
+          "pillowcases": [0.577, 0.51],
+          "bedding": [0.56, 0.62],
+          "bench-throw": [0.15, 0.84],
+          "nightstand-tray": [0.342, 0.547]
+        }
       }
     }
   }

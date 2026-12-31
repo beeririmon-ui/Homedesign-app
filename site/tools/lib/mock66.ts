@@ -34,12 +34,20 @@ export type Change66 = {
 };
 const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
 
+/**
+ * MOCK69 (FB167, the owner, 2026-12-30: products that look pasted): the rooms stay as the preview on air (v61, MOCK65) has
+ * them, the same options and the same pictures. Of the lists only `set_variant` goes in: the words and the price of the SKU
+ * already drawn. The cards, the prices and the shop keep all of MOCK66. false: the lists go in as MOCK66 had them (commit
+ * 9c4c630a7; then make-fb148-rooms.ts again, and make-tour-room.ts --write-pin for the earlier rooms).
+ */
+export const ROOMS_HELD = true;
+
 /** what still waits although its card is in data/products: a layer beside it has to be cut again first */
 export const WAITING: Record<string, string> = {};
 /** the coordinator's word over a list: the relief jug already stands on this bedroom's nightstand, so its shelf stays empty */
 export const LEFT_OUT = new Set(['master.modern-country/shelf-vase-left', 'master-mb1.modern-country/shelf-vase-left']);
 /** off CJ's shelves and replaced by QA's new defaults: the designer takes these options out of a wheel that has another */
-export const GONE = new Set(['bedding-cj-muslin-cotton-duvet-dune']);
+export const GONE = new Set(ROOMS_HELD ? [] : ['bedding-cj-muslin-cotton-duvet-dune']);
 
 let cards: Map<string, string> | null = null;
 type Sku = { id: string; values: Record<string, string> };
@@ -72,10 +80,9 @@ export const CARD: Record<string, string> = {
 };
 let all: Change66[] | null = null;
 export const changes66 = (): Change66[] =>
-  (all ??= LISTS.flatMap((f) => (existsSync(repoPath(f)) ? read<{ entries: Change66[] }>(repoPath(f)).entries : [])).map((e) => ({
-    ...e,
-    product: CARD[e.product] ?? e.product,
-  })));
+  (all ??= LISTS.flatMap((f) => (existsSync(repoPath(f)) ? read<{ entries: Change66[] }>(repoPath(f)).entries : []))
+    .filter((e) => !ROOMS_HELD || e.action === 'set_variant')
+    .map((e) => ({ ...e, product: CARD[e.product] ?? e.product })));
 /** the rows of a frame that go in, in the lists' order */
 export const openIn = (frame: string): Change66[] => changes66().filter((e) => e.frame === frame && isOpen(e));
 

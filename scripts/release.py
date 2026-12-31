@@ -96,6 +96,7 @@ E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts", "e2e/pdp.spec.ts",  # FB
              "e2e/mock59.spec.ts",  # MOCK59: what the safety rule holds is never sold (page, server); the measure labels
              "e2e/mock65.spec.ts",  # MOCK65 (FB154): the curtain page: drop and width, a price a size, the hem, the kin colours
              "e2e/mock66.spec.ts",  # MOCK66: a bowl that takes the fixed fruit out; a pair of lamps on a phone
+             "e2e/whole-room.spec.ts",  # MOCK69 (FB169): the whole-room form: the finished picture, an option whole, a choice of one view
              "e2e/mock43.spec.ts"]  # MOCK43 (FB130): the approved D0 first, no veil, cover-fit; every style's arrival lite; a phone's 3 MB
 KNOWN_FLAKES = [  # status/backlog-low.md: a failure here is reported as known, never as a pass or a block
     {"id": "MOCK11-L1", "file": "mock7.spec.ts", "title": re.compile(r"^FB20, the 3D wheel: the throw on a ring"),

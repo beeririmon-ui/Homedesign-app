@@ -27,9 +27,11 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { GENERATED, MEDIA_OUT } from './lib/paths';
+import { replacedFrames } from './lib/whole-on';
 
 export const PHONE = 1280;
 const LO = 1920;
+const replaced = replacedFrames();
 const K = PHONE / LO;
 const MEDIA = process.env.HD_TOUR_MEDIA ?? MEDIA_OUT;
 const CACHE = join(GENERATED, 'phone');
@@ -195,7 +197,8 @@ type Cached = { key: string; pages: { product: Page[]; shadow: Page[] }; map: Re
 /** adds the phone's width to one frame's data (in place); true when it has 1920 pages */
 export async function phoneFrame(d: Frame): Promise<boolean> {
   // FB169: a whole-room frame comes with its phone's width (tools/make-whole-rooms.ts)
-  if ((d as { form?: string }).form === 'whole') return false;
+  // (MOCK69: the old form's frame it replaces ships nowhere)
+  if ((d as { form?: string }).form === 'whole' || replaced.has(d.room)) return false;
   const lo = d.atlas?.[String(LO)];
   if (!lo || d.widths.lo !== LO) return false;
   // MOCK44: a frame of a style's media pool (tools/make-style-pools.ts) reads its 1920 pool pages on a phone too (the

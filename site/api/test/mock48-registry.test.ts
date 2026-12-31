@@ -137,7 +137,9 @@ describe('MOCK48: the admin reads it, and nobody else', () => {
     const all = (await (await get('/api/admin/registry')).json()) as { frames: FrameRow[]; totals: Totals };
     expect(all.frames).toHaveLength(index.d1_seed_rows.frames!);
     expect(all.frames.find((f) => f.id === 'warm-modern/living/M0-W')).toMatchObject({ fill: 'partial', state: 'live', full_slots: 6, partial_slots: 8 });
-    expect(all.frames.find((f) => f.id === 'boho/bath/B1')?.fill).toBe('empty');
+    // MOCK69: the registry is today's: the boho bathroom has its products since MOCK63, its front door has none
+    expect(all.frames.find((f) => f.id === 'boho/bath/B1')?.fill).toBe('partial');
+    expect(all.frames.find((f) => f.id === 'boho/entry/D0')?.fill).toBe('empty');
     expect(all.frames.find((f) => f.id === 'warm-modern/entry/D0')?.fill).toBe('none');
     const some = (await (await get('/api/admin/registry?style=nordic&fill=partial')).json()) as { frames: FrameRow[] };
     expect(some.frames.length).toBeGreaterThan(5);

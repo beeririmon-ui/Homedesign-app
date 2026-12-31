@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { TOYS } from '@hd/shared/sale-hold';
 
 const url = (rel: string) => new URL(rel, import.meta.url);
 const read = <T>(rel: string): T => JSON.parse(readFileSync(url(rel), 'utf8')) as T;
@@ -34,6 +35,8 @@ type Empty = {
   sheets: { src: string; width: number; frames: string[] }[];
   held: { id: string; plate: string }[];
 };
+const wholeRooms = read<{ enabled: string[]; rooms: Record<string, { frames: Record<string, string> }> }>('../../tools/tour/whole-rooms.json');
+const whole = new Set(wholeRooms.enabled.flatMap((r) => Object.values(wholeRooms.rooms[r]!.frames)));
 const empty = read<Empty>('../../.generated/tour.empty.json');
 
 type Data = typeof import('../src/tour/data');
@@ -76,6 +79,17 @@ describe('MOCK42 (FB128): the styles’ empty rooms', () => {
       // MOCK44 (FB-R1): a frame with its products now: its plate is its base, on the sheet that holds it
       if (cfg.products?.includes(id)) {
         const sh = sheets.get(id);
+        // MOCK69 (FB169): a frame of the whole-room form has a finished plate of its own, and the old one is on no sheet
+        if (whole.has(id)) {
+          expect(sh, id).toBeUndefined();
+          expect(room(id).form, id).toBe('whole');
+          expect(room(id).slots.length, id).toBeGreaterThan(0);
+          expect(room(id).empty_room, id).toBeUndefined();
+          expect(room(id).base.sheet, id).toBeUndefined();
+          for (const w of room(id).base.widths) expect(existsSync(url(`../public/media/${room(id).base.src}.${w}.webp`)), `${id} ${w}`).toBe(true);
+          expect(D.framesIn(a.style, D.groupOf(id as never))).toContain(id);
+          continue;
+        }
         expect(sh, id).toBeDefined();
         expect(room(id).slots.length, id).toBeGreaterThan(0);
         expect(room(id).empty_room, id).toBeUndefined();
@@ -136,7 +150,8 @@ describe('MOCK42 (FB128): the styles’ empty rooms', () => {
     // cart takes that colour. Only their `variants` line: no layer, plate, camera or slot
     // MOCK65 (QA round 17, FB155): the new curtains' wheel manifests, and the children's rooms opening with the short pair
     const skuOnly = ['bath-b1', 'bath', 'boy', 'girl', 'dining', 'master', 'master-mb1', 'work'].map((r) => `site/tools/tour/${r}.warm-modern.json`);
-    const wm = (changed ?? []).filter((f) => /warm-modern|frames\.json$|route\.json$/.test(f));
+    // data/registry lists the files, and is read by no room (scripts/assets/registry.py)
+    const wm = (changed ?? []).filter((f) => /warm-modern|frames\.json$|route\.json$/.test(f) && !f.startsWith('data/registry/'));
     expect(wm.filter((f) => !skuOnly.includes(f))).toEqual([]);
     const cwd = url('../../../').pathname;
     for (const f of wm) {
@@ -144,7 +159,15 @@ describe('MOCK42 (FB128): the styles’ empty rooms', () => {
         const x = JSON.parse(text) as { slots: Record<string, unknown> };
         // MOCK66 (QA rounds 19-21): the girl's room draws the plate cleaned for its new bedding; its gate reads the old one
         const plate = f.includes('/girl.warm-modern') ? { site_plate: null, empty_plate: null } : {};
-        return { ...x, ...plate, variants: null, wheel_manifests: null, slots: { ...x.slots, 'roman-blind': null } };
+        // MOCK69 (FB163): the kids' toys lose their hold, and only that
+        const slots = Object.fromEntries(
+          Object.entries(x.slots).map(([id, v]) => {
+            if (!TOYS.has(id)) return [id, v];
+            const { sale: _s, sale_he: _h, sale_why_he: _w, ...rest } = v as Record<string, unknown>;
+            return [id, rest];
+          }),
+        );
+        return { ...x, ...plate, variants: null, wheel_manifests: null, slots: { ...slots, 'roman-blind': null } };
       };
       expect(bare(readFileSync(`${cwd}${f}`, 'utf8')), f).toEqual(bare(execFileSync('git', ['show', `HEAD:${f}`], { cwd, encoding: 'utf8' })));
     }

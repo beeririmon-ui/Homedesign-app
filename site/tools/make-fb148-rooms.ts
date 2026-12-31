@@ -36,7 +36,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { safetyHold } from '@hd/shared/sale-hold';
 import { REPO, repoPath, sitePath } from './lib/paths';
-import { GONE, openIn, productOf, replaced66 } from './lib/mock66';
+import { GONE, openIn, productOf, replaced66, ROOMS_HELD } from './lib/mock66';
 import { changeOf, fixes, judged, passed, shut, defaultOf, placeOf, waits } from './lib/layer-gate';
 
 const SRC = 'assets/renders/fb148-2026-12-25';
@@ -552,8 +552,9 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
         default: true,
       })),
       light: list.flatMap((s) => (s.items[0]!.light ? [{ file: s.items[0]!.light, blend: 'screen', slot: s.slot }] : [])),
-      // MOCK66: the light of a lamp that is not the first of its wheel: it shines with that option only
-      ...((ls) => (ls.length ? { option_lights: ls } : {}))(
+      // MOCK66: the light of a lamp that is not the first of its wheel: it shines with that option only (MOCK69: not while
+      // the rooms are held, it is another picture)
+      ...((ls) => (ls.length && !ROOMS_HELD ? { option_lights: ls } : {}))(
         list.flatMap((s) => s.items.slice(1).flatMap((x) => (x.light ? [{ file: x.light, slot: s.slot, product: x.product }] : []))),
       ),
       wheels: Object.fromEntries(
@@ -589,7 +590,12 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
     const slotCfg0 = (s: Out): SlotCfg => {
       const old = was?.slots[s.slot];
       const card = s.items[0]!.card;
-      if (old && old.card === card && m.previous && prevSeq.includes(s.slot) && !LAMP_WHY.test(String(old.sale_why_he ?? ''))) return old;
+      if (old && old.card === card && m.previous && prevSeq.includes(s.slot) && !LAMP_WHY.test(String(old.sale_why_he ?? ''))) {
+        // FB163: a toy waits for no standard any more
+        if (old.sale !== 'notify') return old;
+        const { sale: _s, sale_he: _h, sale_why_he: _w, ...free } = old;
+        return free as SlotCfg;
+      }
       const [kind, , kindName] =
         KIND[s.slot] ??
         (() => {

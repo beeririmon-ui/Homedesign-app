@@ -1,6 +1,7 @@
 /**
- * MOCK59 (2026-12-26): "shown, not sold" on the server. A toy waiting for EN 71, a Roman blind without EN 13120 and a
- * lamp held for CE are refused at the add, leave a saved cart, and are never ordered. The old Worker sold all three.
+ * MOCK59 (2026-12-26): "shown, not sold" on the server. A Roman blind without EN 13120 and a lamp held for
+ * CE are refused at the add, leave a saved cart, and are never ordered. The old Worker sold them. FB163: a toy waits
+ * for no standard any more, and is sold.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { FullCatalog } from '@hd/shared';
@@ -17,7 +18,7 @@ beforeEach(() => {
     ...catalog,
     products: [
       ...catalog.products,
-      // an older seed: the toy and the blind are written as available
+      // an older seed: the blind is written as available
       product('toy-x', 'toy-cars', 5900, 300),
       product('blind-x', 'roman-blind', 12900, 900),
       { ...lamp, availability: { status: 'unavailable', reason: 'safety-ce' } },
@@ -44,7 +45,6 @@ const newCart = async () => ((await (await send('/api/cart', {})).json()) as { i
 
 describe('MOCK59: the Worker does not sell what the tour shows and does not sell', () => {
   it.each([
-    ['toy-x', /EN 71/],
     ['blind-x', /EN 13120/],
     ['lamp-x', /CE/],
   ])('%s: the add is refused, and says why', async (id, why) => {
@@ -56,16 +56,17 @@ describe('MOCK59: the Worker does not sell what the tour shows and does not sell
   });
   it('the plain cart refuses it too, and the prices say it is not available', async () => {
     const id = await newCart();
-    expect((await send(`/api/cart/${id}/items`, { variant_id: 'toy-x:default', qty: 1 }, 'PUT')).status).toBe(404);
+    expect((await send(`/api/cart/${id}/items`, { variant_id: 'blind-x:default', qty: 1 }, 'PUT')).status).toBe(404);
+    expect((await send(`/api/cart/${id}/items`, { variant_id: 'toy-x:default', qty: 1 }, 'PUT')).status).toBe(200);
     expect((await send(`/api/cart/${id}/items`, { variant_id: 'vase-a:default', qty: 1 }, 'PUT')).status).toBe(200);
-    const p = (await (await app.request('http://localhost/api/catalog/prices?ids=toy-x,vase-a', {}, env)).json()) as {
+    const p = (await (await app.request('http://localhost/api/catalog/prices?ids=toy-x,blind-x,vase-a', {}, env)).json()) as {
       prices: { id: string; available: boolean }[];
     };
-    expect(Object.fromEntries(p.prices.map((x) => [x.id, x.available]))).toEqual({ 'toy-x': false, 'vase-a': true });
+    expect(Object.fromEntries(p.prices.map((x) => [x.id, x.available]))).toEqual({ 'toy-x': true, 'blind-x': false, 'vase-a': true });
   });
   it('a line saved before the rule leaves the cart, and is never ordered', async () => {
     const id = await newCart();
-    await env.DB.prepare("INSERT INTO cart_items (cart_id, variant_id, pack, qty, added_at) VALUES (?, 'toy-x:default', 'set', 1, '2026-12-25T00:00:00Z')")
+    await env.DB.prepare("INSERT INTO cart_items (cart_id, variant_id, pack, qty, added_at) VALUES (?, 'blind-x:default', 'set', 1, '2026-12-25T00:00:00Z')")
       .bind(id)
       .run();
     const order = await send('/api/checkout', {

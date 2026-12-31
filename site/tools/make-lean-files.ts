@@ -25,7 +25,9 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import { GENERATED, MEDIA_OUT } from './lib/paths';
 import { pack } from './lib/pack';
+import { replacedFrames } from './lib/whole-on';
 
+const replaced = replacedFrames();
 const MAX = 2048;
 const MAX_H = 4096;
 /** what a lossy light page may add to the lossless page it joins (bytes): a phone reads the 1280 page, a desktop this one */
@@ -168,8 +170,8 @@ let shared = 0;
 for (const n of names) {
   const f = join(GENERATED, n);
   const d = read<Frame>(f);
-  // FB169: a whole-room frame comes packed (tools/make-whole-rooms.ts)
-  if (d.pool || (d as { form?: string }).form === 'whole') continue;
+  // FB169: a whole-room frame comes packed (tools/make-whole-rooms.ts), and the old form it replaces ships nowhere
+  if (d.pool || replaced.has(d.room) || (d as { form?: string }).form === 'whole') continue;
   const both = [d, ...(idx.frames[d.room]?.style === d.style ? [idx.frames[d.room]!] : [])];
   let changed = false;
   const before = d.atlas?.[String(d.widths.lo)]?.shadow.length ?? 0;
@@ -202,7 +204,7 @@ for (const n of names) {
 // ---------- MOCK66: the print wheels' sheets and the studio pictures' ----------
 const loose = names
   .map((n) => ({ f: join(GENERATED, n), d: read<Frame>(join(GENERATED, n)) }))
-  .filter((x) => !x.d.pool && !/^fixture/.test(x.d.room))
+  .filter((x) => !x.d.pool && !replaced.has(x.d.room) && !/^fixture/.test(x.d.room))
   .map((x) => ({ ...x, both: [x.d, ...(idx.frames[x.d.room]?.style === x.d.style ? [idx.frames[x.d.room]!] : [])] }));
 type Put = { file: string; at?: [number, number, number, number]; w: number; h: number };
 /** pictures on one sheet, `cols` of the biggest a row, 8 px apart on the studio's cream; their places and its size */

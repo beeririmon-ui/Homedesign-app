@@ -1,17 +1,19 @@
 /**
  * MOCK59 (2026-12-26): "shown, not sold", the safety rule, in one place. The tour had it (MOCK6: a slot's `sale` in
- * tools/tour/<frame>.<style>.json) and the shop did not: a toy waiting for EN 71 had a page, a price and a cart button.
+ * tools/tour/<frame>.<style>.json) and the shop did not: a held product had a page, a price and a cart button.
  *
- * The rule itself is the tour's: a toy waits for EN 71, a Roman blind for EN 13120, and (MOCK66, FB77) a lamp whose card
- * states no CE is not sold in a child's room; it is sold in every other. tools/make-fb148-rooms.ts writes the frames by it, and tools/build-catalog.ts writes it on the
+ * The rule itself is the tour's: a Roman blind waits for EN 13120, and (MOCK66, FB77) a lamp whose card states no CE is not
+ * sold in a child's room; it is sold in every other. FB163 (the owner, 2026-12-30): a toy no longer waits for EN 71; its
+ * page says that no standard is declared (./safety) and from what age it is (tools/kids-notes-he.json). tools/make-fb148-rooms.ts writes the frames by it, and tools/build-catalog.ts writes it on the
  * product (`availability`, with one of the reasons below), which is what the product page, the wheel, "קנה את כל המראה",
  * the browser's cart and the Worker (the add, the cart's read, the order) all ask.
  */
-export const SAFETY_REASONS = ['safety-toy', 'safety-blind', 'safety-ce'] as const;
+export const SAFETY_REASONS = ['safety-blind', 'safety-ce'] as const;
 export type SafetyReason = (typeof SAFETY_REASONS)[number];
 export type SafetyHold = { reason: SafetyReason; state: 'blocked' | 'notify'; label_he: string; why_he: string };
 
-const TOYS = new Set(['toy-cars', 'soft-toy', 'doll', 'doll-pram', 'toys']);
+/** the slots of toys (no longer held, FB163: their pages say what is not declared) */
+export const TOYS: ReadonlySet<string> = new Set(['toy-cars', 'soft-toy', 'doll', 'doll-pram', 'toys']);
 const BLINDS = new Set(['roman-blind']);
 // MOCK64: `bedside-sconces` too: the fabric cube the halls hold for its CE is the Japandi bedroom's pair by the bed
 const LAMPS = new Set([
@@ -27,12 +29,6 @@ const LAMPS = new Set([
 ]);
 
 const HOLD: Record<SafetyReason, SafetyHold> = {
-  'safety-toy': {
-    reason: 'safety-toy',
-    state: 'notify',
-    label_he: 'ממתין לתקן EN 71',
-    why_he: 'צעצוע נמכר רק אחרי דוח בדיקה לתקן הבטיחות לצעצועים (EN 71).',
-  },
   'safety-blind': {
     reason: 'safety-blind',
     state: 'blocked',
@@ -42,9 +38,12 @@ const HOLD: Record<SafetyReason, SafetyHold> = {
   'safety-ce': { reason: 'safety-ce', state: 'blocked', label_he: 'לא במכירה', why_he: 'למנורה אין סימון CE מוצהר, ולכן היא לא נמכרת.' },
 };
 
+/** FB163: what a slot's things are for their page's standards row: a toy, a lamp, or neither */
+export const safetyKind = (slot: string): 'toy' | 'lamp' | null =>
+  TOYS.has(slot) ? 'toy' : /(sconces?|lamps?|pendants?|ceiling-lights?|picture-lights?)$/.test(slot) ? 'lamp' : null;
 /** a slot whose things are never sold until their standard is in writing, whatever the card says */
 export function slotHold(slot: string): SafetyHold | null {
-  return TOYS.has(slot) ? HOLD['safety-toy'] : BLINDS.has(slot) ? HOLD['safety-blind'] : null;
+  return BLINDS.has(slot) ? HOLD['safety-blind'] : null;
 }
 /** the rule for a thing in a slot of the tour; `ce`: its card states CE; `kids`: a child's room */
 export function safetyHold(slot: string, ce: boolean, kids = false): SafetyHold | null {

@@ -9,9 +9,13 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, normalize } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { TOYS } from '@hd/shared/sale-hold';
+import type { PublicSafety } from '@hd/shared/safety';
+import { safetyLinesHe } from '@hd/shared/safety-lines';
+import { kidsNotes } from '../lib/contents';
 import { repoPath, sitePath } from '../lib/paths';
 import { changes66, GONE, isOpen, openIn, replaced66 } from '../lib/mock66';
-import { AUDIT, changeOf, CODEFIX, entries, fixes, GATE, LIST, passed, waits as held, WITHDRAWN, type Finals } from '../lib/layer-gate';
+import { AUDIT, changeOf, CODEFIX, entries, fixes, GATE, gateRows, LIST, passed, waits as held, WITHDRAWN, type Finals } from '../lib/layer-gate';
 
 const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
 type GateRow = {
@@ -36,7 +40,9 @@ const gone66 = (f: string) =>
     (e) => isOpen(e) && /^(replace_product|remove_option)$/.test(e.action) && (e.old_layer === f || (e.action === 'remove_option' && e.layer === f)),
   );
 const files = (m: M) => [...m.layers.map((l) => l.layer), ...Object.values(m.wheels).flatMap((w) => Object.values(w.sets).map((s) => s.layer))];
-const gate = read<{ rows: GateRow[] }>(repoPath(GATE)).rows;
+/** MOCK69: the gate the rooms are built from (held: as the preview on air read it); the stills' rows are today's */
+const gate = gateRows() as GateRow[];
+const today = read<{ rows: GateRow[] }>(repoPath(GATE)).rows;
 type Opt = { for_sale?: true; variant: string; card_id: string | null; contents_he?: string; price_agorot: number | null };
 type Frame = { slots: { id: string; sale?: { state: string; label_he: string }; options: Opt[] }[] };
 const frames = read<{ frames: Record<string, Frame> }>(sitePath('.generated/tour.styles.json')).frames;
@@ -233,23 +239,51 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
     for (const f of ['master--japandi', 'master-mb1--japandi']) expect(slot(f, 'bedside-sconces')!.sale, f).toBeUndefined();
   });
   it('MOCK58: a still QA failed is nowhere; one it passed is the picture of a product that had none', () => {
-    const stills = gate.filter((r) => r.scope === 'still');
+    const stills = today.filter((r) => r.scope === 'still');
     const rows = read<{ rows: { job?: string; products: { card_id: string }[] }[] }>(sitePath('.generated/stills.rows.json')).rows;
     const shown = new Set(rows.map((r) => r.job));
     for (const r of stills) if (r.still && r.verdict !== 'pass') expect(shown.has(`FB148-${r.still}`), r.still).toBe(false);
     expect(rows.filter((r) => r.job?.startsWith('FB148-')).length).toBeGreaterThan(30);
   });
-  it('what is not sold says why: placeholders, toys, blinds, a child’s lamps without CE', () => {
+  it('what is not sold says why: placeholders, blinds, a child’s lamps without CE; a toy is held for no standard (FB163)', () => {
     for (const [id, f] of Object.entries(frames))
       if (all.some((x) => x.n === `${id.replace('--', '.')}.manifest.json`))
         for (const s of f.slots) {
           if (s.options[0]!.card_id === null) expect(s.sale, `${id} ${s.id}`).toMatchObject({ state: 'soon', label_he: 'כמו בחדר, בקרוב' });
-          if (/^(toy-cars|soft-toy|doll|toys)$/.test(s.id)) expect(s.sale?.state, `${id} ${s.id}`).toBe('notify');
+          if (/^(toy-cars|soft-toy|doll|toys)$/.test(s.id)) expect(s.sale, `${id} ${s.id}`).toBeUndefined();
           if (s.id === 'roman-blind') expect(s.sale?.state, `${id} ${s.id}`).toBe('blocked');
         }
     // MOCK66: a lamp without a declared CE is held in a child's room and nowhere else
     expect(slot('entry-h0--nordic', 'wall-sconce')!.sale).toBeUndefined();
     expect(slot('boy--modern-country', 'pendant')!.sale?.state).toBe('blocked');
+  });
+  it('FB163: a toy on sale says its age beside the price, and its page that no standard is declared; a soft bear like a maker’s own is off', () => {
+    const notes = kidsNotes();
+    let sold = 0;
+    for (const [id, f] of Object.entries(frames))
+      for (const s of f.slots)
+        if (TOYS.has(s.id))
+          for (const o of s.options) {
+            if (o.card_id?.endsWith('curly-teddy-548628')) expect(o.price_agorot, id).toBeNull();
+            if (!o.price_agorot) continue;
+            sold++;
+            expect(o.contents_he, `${id} ${o.card_id}`).toContain(notes[o.card_id!]!);
+            expect(notes[o.card_id!], o.card_id!).toMatch(/^מגיל \d/);
+          }
+    expect(sold).toBeGreaterThan(5);
+    const shop = read<{ products: { source_path: string; safety: PublicSafety | null; availability: { status: string } }[] }>(
+      sitePath('.generated/catalog.tour-rooms.full.json'),
+    ).products;
+    let pages = 0;
+    for (const p of shop)
+      for (const card of Object.keys(notes))
+        if (p.source_path.endsWith(`/${card}.json`)) {
+          const lines = safetyLinesHe(p.safety).map((l) => l.text);
+          expect(lines[0], card).toBe('אין תקינה מוצהרת');
+          expect(lines.join(' '), card).not.toMatch(/EN ?71|\bCE\b|תקן צעצועים/);
+          pages++;
+        }
+    expect(pages).toBeGreaterThan(3);
   });
   it('sold as a pair where one is drawn', () => {
     for (const [f, s] of [

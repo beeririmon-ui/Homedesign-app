@@ -67,7 +67,9 @@ test.describe('MOCK66: an option and the fixed piece it replaces', () => {
   ] as const)
     test(`${id}: ${slot}`, async ({ browser }) => {
       const f = frames[id]!;
-      const o = f.slots.find((s) => s.id === slot)!.options.find((x) => x.hide_with)!;
+      // MOCK69 (FB167): the bowls that take the pears out wait while the rooms are held (tools/lib/mock66.ts)
+      const o = f.slots.find((s) => s.id === slot)?.options.find((x) => x.hide_with) as Slot['options'][number];
+      test.skip(!o, 'no option of this build hides a fixed piece');
       const other = f.slots.find((s) => s.id === o.hide_with![0])!;
       const page = await room(browser, id);
       // the pages of the width this build draws the room at

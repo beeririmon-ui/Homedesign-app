@@ -25,8 +25,9 @@ beforeAll(async () => {
 });
 
 describe('MOCK59: the shop follows the tour’s safety rule', () => {
-  it('the rule: toys, Roman blinds, a child’s lamps without CE; nothing else', () => {
-    expect(safetyHold('toy-cars', true)?.reason).toBe('safety-toy');
+  it('the rule: Roman blinds,  a child’s lamps without CE; nothing else', () => {
+    // FB163 (the owner, 2026-12-30): a toy waits for no standard; its page says that none is declared
+    expect(safetyHold('toy-cars', false, true)).toBeNull();
     expect(safetyHold('roman-blind', true)?.reason).toBe('safety-blind');
     // MOCK66 (FB77 in every room but a child's): a lamp without a declared CE is held in a child's room only
     expect(safetyHold('pendant', false, true)?.reason).toBe('safety-ce');
@@ -36,7 +37,7 @@ describe('MOCK59: the shop follows the tour’s safety rule', () => {
     expect(slotHold('toy-basket')).toBeNull();
     expect(holdOfReason('slot-on-hold')).toBeNull();
   });
-  it('every toy and blind the tour shows is unavailable in the shop, with its reason', () => {
+  it('every blind the tour shows is unavailable in the shop, with its reason', () => {
     let n = 0;
     for (const r of Object.values(D.ROOMS))
       for (const s of r.slots) {
@@ -56,7 +57,7 @@ describe('MOCK59: the shop follows the tour’s safety rule', () => {
           n++;
         }
       }
-    expect(n).toBeGreaterThan(20);
+    expect(n).toBeGreaterThan(8);
   });
   it('a lamp held in every frame that shows it is unavailable; one the tour sells elsewhere (FB77/FB83) is not caught', () => {
     const { holds, mixed } = safetyHolds(readTourPlaces(), (c) => byCard.get(c)?.safety?.ce === true);
@@ -74,14 +75,14 @@ describe('MOCK59: the shop follows the tour’s safety rule', () => {
 });
 
 describe('MOCK59: the page and the browser’s cart', () => {
-  const toy = () => extra.find((p) => p.slot === 'toy-cars')!;
+  const blind = () => extra.find((p) => p.slot === 'roman-blind' && p.availability.reason === 'safety-blind')!;
   it('the product page: the rule’s line, no price, no button', async () => {
     const { addShopExtra } = await import('../src/catalog');
     addShopExtra(extra);
     const { Product } = (await import('../src/pages/Product')) as unknown as { Product: (p: { p: PublicProduct }) => preact.JSX.Element };
-    const html = renderToString(h(Product, { p: toy() }));
-    expect(html).toContain('ממתין לתקן EN 71');
-    expect(html).toContain('צעצוע נמכר רק אחרי דוח בדיקה');
+    const html = renderToString(h(Product, { p: blind() }));
+    expect(html).toContain('לא במכירה');
+    expect(html).toContain('EN 13120');
     expect(html).not.toContain('הוספה לסל');
     expect(html).not.toMatch(/class="price-big/);
   });
@@ -95,9 +96,9 @@ describe('MOCK59: the page and the browser’s cart', () => {
     vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => ({ products: extra }) }));
     const { mockApi } = await import('../src/api/mock');
     const c = await mockApi.createCart();
-    const v = `${toy().id}:default`;
+    const v = `${blind().id}:default`;
     const good = extra.find((p) => p.availability.status === 'available' && !p.options)!;
-    const variant = toy().variants[0]?.id ?? v;
+    const variant = blind().variants[0]?.id ?? v;
     for (const [k, raw] of store)
       if (raw.includes(c.id)) {
         const j = JSON.parse(raw) as Record<string, unknown>;

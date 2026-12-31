@@ -21,6 +21,12 @@ export type RoomCfg = {
   cards?: Record<string, string>;
   /** a product the plate itself shows and the manifest does not list (a placeholder lamp): its box on the canvas, px */
   in_plate?: Record<string, Record<string, [number, number, number, number]>>;
+  /** a place the frame had no product in before, by the manifest's frame: how far it is from the camera, m; its name, kind
+   *  and hold are read from the room's other view */
+  new_places?: Record<string, Record<string, number>>;
+  /** a mark's place (UV), by the manifest's frame, where the middle of the product lies under another one (a pair of pillows
+   *  behind a cushion): two marks would stand on each other */
+  marks?: Record<string, Record<string, [number, number]>>;
   /** slots of the manifest the frame does not show */
   hide?: string[];
 };
@@ -128,6 +134,10 @@ export type Built = { pieces: Record<string, WholePiece>; box: [number, number, 
 export type FrameIn = {
   /** the frame as the old form has it: its names, holds, camera and places */
   old: TourData;
+  /** the room's other views in the old form, and the places new to this one (`new_places`) */
+  others?: TourData[];
+  newPlaces?: Record<string, number>;
+  marks?: Record<string, [number, number]>;
   frame: WholeFrame;
   canvas: [number, number];
   /** by `<slot>|<product>` */
@@ -161,7 +171,13 @@ export const inOrder = (s: WholeSlot): WholeOption[] => [
 export function frameData(x: FrameIn): TourData {
   const [W, H] = x.canvas;
   const slots: TourSlot[] = [];
-  const say = (id: string) => x.old.slots.find((s) => s.id === id);
+  const say = (id: string): TourSlot | undefined => {
+    const own = x.old.slots.find((s) => s.id === id);
+    const depth = x.newPlaces?.[id];
+    if (own || depth === undefined) return own;
+    const other = (x.others ?? []).flatMap((d) => d.slots).find((s) => s.id === id);
+    return other && { ...other, depth_m: depth };
+  };
   // what stays the shop's and the plan's: the slot's name, depth, kind, hold, count and order
   const keep = (id: string): TourSlot => {
     const s = say(id);
@@ -198,7 +214,10 @@ export function frameData(x: FrameIn): TourData {
       z: m.z,
       rect: union(rects),
       src: x.src,
-      anchors: (made[0]!.pairs ?? [[(first[0] + first[1]) / 2, (first[2] + first[3]) / 2]]).map(([u, v]) => [round(u), round(v)]),
+      anchors: (x.marks?.[id] ? [x.marks[id]!] : (made[0]!.pairs ?? [[(first[0] + first[1]) / 2, (first[2] + first[3]) / 2]])).map(([u, v]) => [
+        round(u),
+        round(v),
+      ]),
       area_px: made[0]!.area || s.area_px,
       options: opts.map((o, i) => ({ ...x.optionOf(id, o), position: i + 1, box: boxOf(made[i]!) })),
       whole: Object.fromEntries(Object.keys(x.atlas).map((w) => [w, made.map((b) => b.pieces[w] ?? {})])),

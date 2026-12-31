@@ -548,7 +548,8 @@ export type Draw = {
  * mean uploading every texture again, in the middle of a tour.
  */
 export const widthFor = (cssWidth: number): number =>
-  phoneScreen() && tour.widths.phone ? tour.widths.phone : __ARTIFACT__ || cssWidth <= 900 ? tour.widths.lo : tour.widths.hi;
+  // MOCK69: the house's own answer, not the opened frame's: a whole-room frame has a phone width where the preview's others have none
+  phoneScreen() && ROOMS['living-room'].widths.phone ? ROOMS['living-room'].widths.phone : __ARTIFACT__ || cssWidth <= 900 ? tour.widths.lo : tour.widths.hi;
 /**
  * MOCK28 (QA debug blocker 1): a phone — a coarse pointer, and a window whose short side is a phone's (500 CSS px or
  * less: 390 upright, 844 × 390 on its side) — composes at the frames' `phone` width (1280), its first load at the door
@@ -562,8 +563,11 @@ export function phoneScreen(): boolean {
   }
 }
 /** MOCK28: the width a frame's files are read at, for a composition at `width`: its own, else (a frame without phone
- *  files) its `lo` — a texture is drawn into its rectangle whatever its size */
-export const widthIn = (r: TourData, width: number): number => (r.atlas && !r.atlas[String(width)] ? r.widths.lo : width);
+ *  files) its `lo` — a texture is drawn into its rectangle whatever its size. MOCK69 (FB169): a whole-room frame on a phone
+ *  is read at its phone width whatever the tour is composed at (the preview, whose other rooms have no such files, composes
+ *  at `lo`): at `lo` the room alone is 4 MB with its options */
+export const widthIn = (r: TourData, width: number): number =>
+  r.form === 'whole' && r.widths.phone && phoneScreen() ? r.widths.phone : r.atlas && !r.atlas[String(width)] ? r.widths.lo : width;
 
 export const layerUrl = (slot: TourSlot, position: number, kind: 'product' | 'shadow', width: number): string =>
   mediaUrl(`${slot.src}/${kind === 'shadow' ? (slot.shadows?.[position - 1] ?? position) : position}.${kind}`, width, 'webp');

@@ -204,7 +204,9 @@ void main() {
     ? texelFetch(uTex, ivec2(gl_FragCoord.xy), 0)
     : uOrg.x == 1
     ? texelFetch(uTex, uSub.xy + clamp(ivec2(int(gl_FragCoord.x) - uOrg.y, uOrg.z - int(gl_FragCoord.y)), ivec2(0), uSub.zw - 1), 0)
-    : textureLod(uTex, (vec2(uSub.xy) + vTex * vec2(uSub.zw)) / vec2(textureSize(uTex, 0)), uLod);
+    // MOCK69: the filter too stays inside the layer's place (half a texel in): at another size its rim read the page's white,
+    // and a light map drew a bright line round every product
+    : textureLod(uTex, (vec2(uSub.xy) + clamp(vTex * vec2(uSub.zw), vec2(0.5), vec2(uSub.zw) - 0.5)) / vec2(textureSize(uTex, 0)), uLod);
   if (uMode == 1) o = vec4(mix(vec3(1.0), t.rgb, uOpacity), 1.0);
   else if (uMode == 3) o = vec4(t.rgb * uOpacity, 1.0);
   else if (uMode == 4) {

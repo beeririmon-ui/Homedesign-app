@@ -1,5 +1,6 @@
 /**
- * MOCK59 (2026-12-26): a toy waiting for EN 71 cannot be bought: not from its page, not from the server. And in the work
+ * MOCK59 (2026-12-26): a blind the safety rule holds cannot be bought: not from its page, not from the server
+ * (FB163: a toy can; its page says from what age, and that no standard is declared). And in the work
  * rooms on a computer no two measure labels cover one another. HD_SHOTS_DIR: a picture of the labels.
  */
 import { test, expect } from '@playwright/test';
@@ -13,7 +14,6 @@ const products = (JSON.parse(readFileSync(join(SITE, '.generated/catalog.extra.p
 
 test('a held product: its page says why, without a price or a cart button, and the server refuses it', async ({ page }) => {
   for (const [slot, why] of [
-    ['toy-cars', 'EN 71'],
     ['roman-blind', 'EN 13120'],
     // MOCK66 (FB77, FB160): no lamp is held in the shop now: the ones without CE wait in a child's room only
   ] as const) {
@@ -29,6 +29,16 @@ test('a held product: its page says why, without a price or a cart button, and t
     }, p.variants[0]!.id);
     expect(r, p.id).toEqual({ status: 409, error: 'not_for_sale' });
   }
+});
+
+test('FB163: a toy is sold, with its age beside the price and "אין תקינה מוצהרת", and no standard is named', async ({ page }) => {
+  const p = products.find((x) => x.slot === 'toy-cars' && !x.availability.reason)!;
+  await page.goto(`/p/${p.id}/`);
+  await expect(page.locator('.price-row .price-big')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'הוספה לסל' }).first()).toBeVisible();
+  await expect(page.locator('main')).toContainText(/מגיל \d/);
+  await expect(page.locator('.safety-list')).toContainText('אין תקינה מוצהרת');
+  await expect(page.locator('main')).not.toContainText(/EN ?71|תקן צעצועים/);
 });
 
 for (const id of ['work--boho', 'work--japandi', 'work--mediterranean', 'work--modern-country'])

@@ -42,6 +42,7 @@ import {
   ORDER_STEPS_HE,
   orderStep,
 } from '../src';
+import { safetyKind } from '../src/sale-hold';
 import { loadLeadRecords } from '../../tools/lib/leads';
 import { existsSync } from 'node:fs';
 import { generate } from '../scripts/gen-product-card-schema';
@@ -468,8 +469,27 @@ describe('standards and safety (D9)', () => {
     expect(JSON.stringify(s)).not.toContain('supplier listing');
     expect(safetyLinesHe(s)).toEqual([
       { text: 'תעודה: CE DoC', href: 'https://example.com/ce.pdf' },
-      { text: 'תעודה: EN 71-3 (לפי הספק, לא אומתה)', href: undefined },
+      // FB163: a link nobody verified is the seller's word, whatever it leads to
+      { text: 'EN 71-3: טענת המוכר, אין מסמך', href: undefined },
     ]);
+  });
+
+  it('FB163: a toy or a lamp without a verified document says so first; a toy never names a standard, a lamp says what its seller writes', () => {
+    const say = (s: Parameters<typeof publicSafety>[0], kind: 'toy' | 'lamp') => safetyLinesHe(publicSafety(s, kind)).map((l) => l.text);
+    expect(say(null, 'toy')).toEqual(['אין תקינה מוצהרת']);
+    expect(say({ ce: true, toy_standard: ['EN71'], certificates: [{ name: 'CE', url: 'https://x.test/item.html', verified: false }] }, 'toy')).toEqual([
+      'אין תקינה מוצהרת',
+    ]);
+    expect(say({ ce: false, power: 'wired' }, 'lamp')).toEqual(['אין תקינה מוצהרת', 'דורשת התקנה על ידי חשמלאי']);
+    expect(say({ ce: true, certificates: [{ name: 'CE', verified: false, source: 'seller-claim' }] }, 'lamp')).toEqual([
+      'אין תקינה מוצהרת',
+      'המוכר כותב CE, אין מסמך',
+    ]);
+    // a verified document says what it is
+    expect(say({ ce: true, certificates: [{ name: 'CE DoC', url: 'https://x.test/ce.pdf', verified: true }] }, 'lamp')).toEqual(['CE', 'תעודה: CE DoC']);
+    // every other product as before
+    expect(publicSafety(null)).toBeNull();
+    expect(['toy-cars', 'pendant', 'bedside-sconces', 'floor-lamp', 'vase'].map(safetyKind)).toEqual(['toy', 'lamp', 'lamp', 'lamp', null]);
   });
 
   it("a certificate without a document (schema 1.2, source: seller-claim) is the seller's claim, never verified (SCH1)", () => {

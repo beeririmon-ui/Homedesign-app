@@ -73,6 +73,7 @@ import { GENERATED, MEDIA_OUT, REPO, repoPath, sitePath } from './lib/paths';
 import { nearness, type DepthCfg } from './lib/depth';
 import { CUT, hardenRim, mainPiece, rimCut } from './lib/cards';
 import { fixOf } from './lib/layer-gate';
+import { contentsHe as contentsOf } from './lib/contents';
 import { GONE, openIn, productOf } from './lib/mock66';
 
 type Box = [number, number, number, number];
@@ -1458,7 +1459,7 @@ for (const [k, h] of Object.entries(holds))
   if (h.state !== 'unsold' && h.state !== 'soon') fail(`tools/tour/holds.json ${k}: state ${String(h.state)}, not unsold or soon`);
 const holdsApplied = new Set<string>();
 /** MOCK13.2 (faithfulness): what the sale holds where the room shows more (data/catalog/names-he.json contents_he) */
-const contentsHe = read<{ contents_he?: Record<string, string> }>(repoPath('data/catalog/names-he.json')).contents_he ?? {};
+const contentsHe = contentsOf();
 /** the shop's name of a card, with the option the layer shows (its colour, its size) when the shop has that option */
 function shopName(p: Shop, product: string, card: string): string {
   // a copy's layer is named after its original (registration 1.3.9: `mirror_of`)

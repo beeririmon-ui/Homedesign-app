@@ -27,17 +27,25 @@ export type SafetyLine = { text: string; href?: string };
 export function safetyLinesHe(s: PublicSafety | null | undefined): SafetyLine[] {
   if (!s) return [];
   const lines: SafetyLine[] = [];
-  const toys = s.toy_standard.filter((t) => t === 'EN71' || t === 'SI-562');
+  // FB163: nothing verified on a toy or a lamp: that first, and for a lamp the seller's CE as the seller's. A toy's page
+  // never carries a standard's name without its document
+  const isCe = (name: string) => /^CE\b/i.test(name);
+  if (s.undeclared) {
+    lines.push({ text: 'אין תקינה מוצהרת' });
+    if (s.undeclared === 'lamp' && (s.ce === true || s.certificates.some((c) => isCe(c.name)))) lines.push({ text: 'המוכר כותב CE, אין מסמך' });
+  }
+  const certificates = s.undeclared === 'toy' ? [] : s.certificates.filter((c) => !s.undeclared || !isCe(c.name));
+  const toys = s.toy_standard.filter((t) => !s.undeclared && (t === 'EN71' || t === 'SI-562'));
   if (toys.length) lines.push({ text: `תקן צעצועים ${toys.map((t) => STANDARD_HE[t]).join(' / ')}` });
   if (s.toy_standard.includes('EN13613')) lines.push({ text: `תקן סקייטבורד ${STANDARD_HE.EN13613}` });
   if (s.ip_rating) lines.push({ text: splashProof(s.ip_rating) ? `${s.ip_rating}, מתאים לחדר רחצה` : `דרגת אטימות ${s.ip_rating}` });
-  if (s.ce === true) lines.push({ text: 'CE' });
+  if (s.ce === true && !s.undeclared) lines.push({ text: 'CE' });
   if (s.power === 'wired') lines.push({ text: 'דורשת התקנה על ידי חשמלאי' });
   else if (s.power === 'plug') lines.push({ text: plugHe(s.plug_type) ? `מתחברת לשקע, תקע ${plugHe(s.plug_type)}` : 'מתחברת לשקע' });
   else if (s.power === 'battery') lines.push({ text: 'פועלת על סוללות' });
   else if (s.power === 'usb') lines.push({ text: 'הזנה בחיבור USB' });
   if (s.voltage) lines.push({ text: `מתח ${voltageHe(s.voltage)}` });
-  for (const c of s.certificates)
+  for (const c of certificates)
     lines.push({
       text: c.seller_claim ? `${c.name}: טענת המוכר, אין מסמך` : c.verified ? `תעודה: ${c.name}` : `תעודה: ${c.name} (לפי הספק, לא אומתה)`,
       href: c.url ?? undefined,

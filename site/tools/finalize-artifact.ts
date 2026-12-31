@@ -148,6 +148,7 @@ files.add(`${styleDoors.doors.src}.webp`).add(`${styleDoors.strips.src}.webp`);
 for (const st of stylesData.styles) for (const f of st.frames) for (const w of f.widths) files.add(`${f.src}.${w}.webp`);
 for (const t of Object.values(stylesData.transitions)) for (const v of Object.values(t ?? {})) files.add(v.src).add(v.poster);
 type Room = {
+  form?: 'whole';
   widths: { lo: number; phone?: number };
   base: { src: string };
   empty?: { src: string };
@@ -178,8 +179,8 @@ for (const r of [
 ]) {
   const lo = r.widths.lo;
   // MOCK28: and a phone's width (tools/make-phone-widths.ts), its base, its empty plate and its atlas pages
-  // MOCK30: the share build only (web/vite.config.ts previewPhoneOff)
-  for (const w of [lo, ...(SHARE && r.widths.phone ? [r.widths.phone] : [])]) {
+  // MOCK30: the share build only (web/vite.config.ts previewPhoneOff); MOCK69: and a whole-room frame, in both builds
+  for (const w of [lo, ...((SHARE || r.form === 'whole') && r.widths.phone ? [r.widths.phone] : [])]) {
     files.add(`${r.base.src}.${w}.webp`);
     // MOCK20: the empty room's base (the unlit plate)
     if (r.empty) files.add(`${r.empty.src}.${w}.webp`);

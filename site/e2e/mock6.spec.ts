@@ -5,8 +5,8 @@
  *  1. the boy's and the girl's rooms from the panel ("חדר הילד", "חדר הילדה"): at rest on the plain composition of
  *     their layers, a mark for each of their 13 / 12 products and none for the walnut bed, desk and chair, the owner's
  *     line with the products the safety rule holds, no zoom (the prints are ×1 only);
- *  2. the safety rule: the Roman blind "לא במכירה", the pendant "לא במכירה לחדר ילדים" (MOCK6 keeps its mark), the
- *     toys "ממתין לתקן EN 71"; none of them has a price or a cart, and no line promises an email (S18: the waiting
+ *  2. the safety rule: the Roman blind "לא במכירה", the pendant "לא במכירה לחדר ילדים" (MOCK6 keeps its mark), FB163:
+ *     the toys are sold; none of the held has a price or a cart, and no line promises an email (S18: the waiting
  *     list's offer shows only once a provider sends it);
  *  3. the throw's wheel in each room (V1–V3, the arc), and the encoding gate on its three compositions against the
  *     folders' own (K-<room>-defaults, -V2, -V3);
@@ -50,14 +50,12 @@ type Frame = {
 const frame = (id: string) => read<Frame>(resolve(SITE, `.generated/tour.${id}.warm-modern.json`));
 /** the brief's counts, and the products the safety rule holds in each */
 const KIDS = {
-  boy: { count: 13, held: 4, title: /^חדר הילד/, button: 'חדר הילד' },
-  girl: { count: 12, held: 3, title: /^חדר הילדה/, button: 'חדר הילדה' },
+  boy: { count: 13, held: 2, title: /^חדר הילד/, button: 'חדר הילד' },
+  girl: { count: 12, held: 2, title: /^חדר הילדה/, button: 'חדר הילדה' },
 } as const;
 const HELD: Record<string, string> = {
   'roman-blind': 'לא במכירה',
   pendant: 'לא במכירה לחדר ילדים',
-  'toy-cars': 'ממתין לתקן EN 71',
-  'soft-toy': 'ממתין לתקן EN 71',
 };
 const saleLine = (room: keyof typeof KIDS) => `${soldIn([room])} מוצרים למכירה בחדר · ${KIDS[room].held} נוספים מחכים לתקן בטיחות`;
 
@@ -153,7 +151,7 @@ test.describe('MOCK6: the kids’ rooms and the wheel of many options', () => {
     });
   }
 
-  test('the safety rule: the blind and the pendant shown and not sold, the toys waiting for EN 71; no price, no cart, no promise', async ({ page }) => {
+  test('the safety rule: the blind and the pendant shown and not sold (FB163: the toys are); no price, no cart, no promise', async ({ page }) => {
     const seen: Record<string, unknown> = {};
     for (const room of ['boy', 'girl'] as const) {
       const d = frame(room);
@@ -161,11 +159,7 @@ test.describe('MOCK6: the kids’ rooms and the wheel of many options', () => {
       await ready(page);
       await atRest(page);
       const held = d.slots.filter((s) => s.sale);
-      expect(held.map((s) => s.id).sort()).toEqual(
-        Object.keys(HELD)
-          .filter((id) => room === 'boy' || id !== 'toy-cars')
-          .sort(),
-      );
+      expect(held.map((s) => s.id).sort()).toEqual(Object.keys(HELD).sort());
       for (const s of held) {
         expect(s.sale!.label_he).toBe(HELD[s.id]);
         // its mark says it in the price's place (the pendant keeps its mark: MOCK6's choice)
@@ -175,7 +169,7 @@ test.describe('MOCK6: the kids’ rooms and the wheel of many options', () => {
         await expect(page.locator(`.tour-tile[data-slot="${s.id}"]`)).toHaveAttribute('aria-label', new RegExp(`, ${HELD[s.id]}\\.`));
       }
       // a held product's panel: the line and why, no price, no cart
-      for (const id of ['pendant', 'soft-toy']) {
+      for (const id of ['pendant']) {
         await openSpot(page, id);
         const panel = page.locator('.picker .tour-held');
         await expect(panel).toBeVisible();
@@ -188,8 +182,8 @@ test.describe('MOCK6: the kids’ rooms and the wheel of many options', () => {
       }
       // textiles are sold as usual: the bedspread's and the pillowcases' marks carry no hold (a card the shop cannot
       // price yet says "עוד לא במכירה", as in every room)
-      for (const id of ['bedspread', 'pillowcase', 'cushions', 'bedding'])
-        await expect(page.locator(`.tour-spot[data-slot="${id}"]`)).not.toHaveAttribute('aria-label', /, (לא במכירה|לא במכירה לחדר ילדים|ממתין לתקן EN 71)\./);
+      for (const id of ['bedspread', 'pillowcase', 'cushions', 'bedding', 'soft-toy'])
+        await expect(page.locator(`.tour-spot[data-slot="${id}"]`)).not.toHaveAttribute('aria-label', /, (לא במכירה|לא במכירה לחדר ילדים|ממתין לתקן)\./);
       // S18: nothing promises an email while no provider sends it (the waiting list's offer is the copy's)
       await expect(page.locator('body')).not.toContainText('עדכנו אותי');
     }

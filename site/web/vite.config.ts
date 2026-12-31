@@ -179,6 +179,7 @@ function previewPhoneOff(): Plugin {
   const isData = (id: string) => /[\\/]\.generated[\\/](tour\.[^\\/]+|arrival)\.json$/.test(id.replace(/\?.*$/, ''));
   type Keyed = Record<string, unknown>;
   type Frame = {
+    form?: 'whole';
     widths: { phone?: number };
     base?: { widths?: number[] };
     empty?: { widths?: number[] };
@@ -187,6 +188,8 @@ function previewPhoneOff(): Plugin {
     lights?: { atlas?: Keyed; atlas_int?: Keyed }[];
   };
   const frame = (f: Frame): void => {
+    // MOCK69 (FB169): a whole-room frame keeps its phone width in the preview too: its 1920 files alone pass a phone's 3 MB
+    if (f.form === 'whole') return;
     const w = f.widths.phone!;
     delete f.widths.phone;
     for (const b of [f.base, f.empty]) if (b?.widths) b.widths = b.widths.filter((x) => x !== w);

@@ -4,7 +4,7 @@
  *    card it rests on, the cards it draws, and the loader that asks for the option it rests on only;
  *  - the engine's background load never takes a many-option slot ahead (data.ts `behind`);
  *  - the kids' rooms as generated: the owner's counts (boy 13, girl 12; the bath 19 with B1's planter), the safety rule
- *    (the Roman blind and the pendant shown and not sold, the toys waiting for EN 71), no mark for the plan-B furniture,
+ *    (the Roman blind and the pendant shown and not sold), no mark for the plan-B furniture,
  *    the kids shell's cameras (the girl's the boy's plus girl_offset_y), and the prints (×1 only until FB67, MOCK24).
  * What the page does with them is held in the browser (e2e/mock6.spec.ts).
  */
@@ -146,8 +146,8 @@ describe('MOCK6: the kids’ rooms as built (tools/make-tour-room.ts)', () => {
       expect(d.roomSold(g), g).toBe(sold.size);
       expect(d.roomSold(g), g).toBeLessThanOrEqual(d.roomCount(g).total);
     }
-    // FB160: the pendant (a lantern) is sold here now; the toys wait
-    expect(d.roomSold('boy')).toBeLessThanOrEqual(13 - 2);
+    // FB160: the pendant (a lantern) is sold here now; FB163: and the toys; the blind's place opens with the short curtain pair
+    expect(d.roomSold('boy')).toBeLessThanOrEqual(13 - 1);
     // the line, the menu's button and what is announced read it, and nothing else
     const page = readFileSync(fileURLToPath(new URL('../src/tour/TourPage.tsx', import.meta.url)), 'utf8');
     expect(page).toContain('{soldN} מוצרים למכירה בחדר');
@@ -155,18 +155,15 @@ describe('MOCK6: the kids’ rooms as built (tools/make-tour-room.ts)', () => {
     expect(page).not.toContain('roomCount(');
   });
 
-  it('the safety rule: the blind and the pendant shown and not sold, the toys waiting for EN 71; never a price', () => {
+  it('the safety rule: the blind and the pendant shown and not sold; never a price (FB163: the toys are sold)', () => {
     const want: Record<string, Record<string, ['blocked' | 'notify', string]>> = {
       boy: {
         'roman-blind': ['blocked', 'לא במכירה'],
         pendant: ['blocked', 'לא במכירה לחדר ילדים'],
-        'toy-cars': ['notify', 'ממתין לתקן EN 71'],
-        'soft-toy': ['notify', 'ממתין לתקן EN 71'],
       },
       girl: {
         'roman-blind': ['blocked', 'לא במכירה'],
         pendant: ['blocked', 'לא במכירה לחדר ילדים'],
-        'soft-toy': ['notify', 'ממתין לתקן EN 71'],
       },
     };
     for (const room of ['boy', 'girl'] as const) {

@@ -139,7 +139,11 @@ test.describe('MOCK26: the modern-country kitchen in its style, its runner wheel
     const menu = read<{ order: string[]; tour: string }>('tools/tour/styles.json');
     const tourRooms = read<{ rooms: { frames: string[] }[]; living_room?: string }>('tools/tour/frames.json');
     // the data: every room of every live style has its empty base
-    for (const [id, f] of Object.entries(styleFrames)) expect((f as Frame & { empty?: unknown }).empty, id).toBeTruthy();
+    // (MOCK69: the plate of a whole-room frame is itself the room without its products)
+    for (const [id, f] of Object.entries(styleFrames)) {
+      const x = f as Frame & { empty?: unknown; form?: 'whole'; base?: unknown };
+      expect(x.form === 'whole' ? x.base : x.empty, id).toBeTruthy();
+    }
     for (const id of ['living-room', ...tourRooms.rooms.flatMap((r) => r.frames)]) {
       const f = read<{ empty?: unknown }>(`.generated/tour.${id}.${menu.tour}.json`);
       expect(f.empty, `${id} (${menu.tour})`).toBeTruthy();

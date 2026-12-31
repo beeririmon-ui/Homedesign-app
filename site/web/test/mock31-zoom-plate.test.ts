@@ -34,7 +34,9 @@ const SCREENS = [
 describe('MOCK31 (FB86): every frame has a sharp zoom plate, and no area zooms past its pixels', () => {
   it('the tour has its frames built (npm run tour)', () => expect(frames.length).toBeGreaterThan(10));
 
-  for (const [name, d] of frames) {
+  // MOCK69 (FB169): the old form's own file of a frame the whole-room form replaced is shown nowhere
+  const replaced = new Set(frames.flatMap(([n, d]) => ((d as { form?: string }).form === 'whole' ? [`tour.${n.replace('--', '.')}.json`] : [])));
+  for (const [name, d] of frames.filter(([n]) => !replaced.has(n))) {
     it(`${name}: its plate, at the layers' width, of its own slots at their defaults, through the stack gate`, () => {
       // MOCK44: a frame of a media pool (tools/make-style-pools.ts) has no plate of its own (the Artifact's file limit):
       // its zoom reads its 1920 pool pages, and goes no deeper than they keep (the next test, at its own width)
@@ -57,6 +59,11 @@ describe('MOCK31 (FB86): every frame has a sharp zoom plate, and no area zooms p
       expect(z!.rect[0]).toBeLessThanOrEqual(f[0] + 1e-3);
       expect(z!.rect[1]).toBeGreaterThanOrEqual(f[1] - 1e-3);
       const key = name.replace(/^tour\.|\.json$/g, '');
+      // MOCK69: the plate of a whole-room frame is the finished picture itself, which QA judged: no stack of ours to compare
+      if ((d as { form?: string }).form === 'whole') {
+        expect(z!.rect).toEqual([0, 1, 0, 1]);
+        return;
+      }
       const g = gates[key] ?? Object.entries(gates).find(([k]) => `${k.split('.')[0]}--${k.split('.')[1]}` === name)?.[1];
       if (g) {
         expect(g.pass).toBe(true);

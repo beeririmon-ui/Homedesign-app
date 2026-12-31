@@ -30,6 +30,8 @@ type Frame = { room: string; style: string; wheels?: string[]; slots: Slot[] };
 const styleFrames = read<{ frames: Record<string, Frame> }>('.generated/tour.styles.json').frames;
 const holds = read<{ cards: Record<string, { state: 'unsold' | 'soon'; pending_room?: string }> }>('tools/tour/holds.json').cards;
 const slot = (f: Frame, id: string) => f.slots.find((s) => s.id === id)!;
+/** the option a slot opens with is off its supplier's shelves */
+const soon = (room: string, id: string): boolean => holds[slot(styleFrames[room]!, id).options[0]!.card_id ?? '']?.state === 'soon';
 const ils = (agorot: number) => (agorot / 100).toLocaleString('en-US');
 const ROOMS = { 'living-room--boho': 'boho', 'dining--nordic': 'nordic', 'dining-d2--nordic': 'nordic' } as const;
 const FB72 = {
@@ -194,8 +196,12 @@ test.describe('MOCK25: the boho living room and the Nordic kitchen in their styl
       await at(page, room);
       await open(page, id);
       const dialog = page.getByRole('dialog');
-      await expect(dialog, `${room} ${id}`).toContainText('עוד לא במכירה');
-      await expect(dialog, `${room} ${id}`).toContainText('התמונה של המוצר בחדר הזה עוד מתעדכנת.');
+      // MOCK69: the boho living room's chambersticks are out of stock too (tools/tour/holds.json): "בקרוב" says more
+      if (soon(room, id)) await expect(dialog, `${room} ${id}`).toContainText('בקרוב');
+      else {
+        await expect(dialog, `${room} ${id}`).toContainText('עוד לא במכירה');
+        await expect(dialog, `${room} ${id}`).toContainText('התמונה של המוצר בחדר הזה עוד מתעדכנת.');
+      }
       await expect(page.locator('.tour-add'), `${room} ${id}`).toHaveCount(0);
     }
     await page.context().close();

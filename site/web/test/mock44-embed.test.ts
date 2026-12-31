@@ -13,6 +13,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { ROOMS_HELD } from '../../tools/lib/mock66';
 
 const url = (rel: string) => new URL(rel, import.meta.url);
 const read = <T>(rel: string): T => JSON.parse(readFileSync(url(rel), 'utf8')) as T;
@@ -119,6 +120,11 @@ const DRAFT = [
   'vanity-tray-cj-walnut-oval-23x18',
   'toothbrush-cup-aliexpress-black-ceramic-7-8x10-5',
   'pool-cj-carbonized-wood-pedestal-candlestick',
+  // MOCK69 (FB163): held (tools/tour/holds.json): a bear like a maker's own
+  'soft-toy-aliexpress-30cm-lovely-curly-teddy-548628',
+  // and no CE anywhere, 36V at most in its listing
+  'wall-sconce-cj-white-fabric-cube-15-hall',
+  'bedside-sconces-cj-white-fabric-cube-15',
   // FB65: held (tools/tour/holds.json), an option of the country bedroom's lamps since MOCK65
   'bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696',
   // MOCK65: new with the Mediterranean and the boho kitchens and bedrooms and the wheels' options: a draft card (its colours
@@ -140,6 +146,8 @@ const DRAFT = [
   'tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525',
   'waste-basket-aliexpress-hyacinth-taper-19x28',
 ];
+const wholeRooms = read<{ enabled: string[]; rooms: Record<string, { frames: Record<string, string> }> }>('../../tools/tour/whole-rooms.json');
+const whole = new Set(wholeRooms.enabled.flatMap((r) => Object.values(wholeRooms.rooms[r]!.frames)));
 const cfgs = readdirSync(url('../../tools/tour/'))
   .filter((n) => /^[a-z0-9-]+\.[a-z0-9-]+\.json$/.test(n))
   .map((n) => ({ n, c: read<Cfg>(`../../tools/tour/${n}`) }))
@@ -174,7 +182,47 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
     expect(cfgs.filter((x) => x.c.pool === 'm57')).toHaveLength(40);
     for (const { c } of cfgs) expect(['m44', 'm57']).toContain(c.pool);
   });
-  for (const { n, c } of cfgs)
+  // MOCK69 (FB169): a room of the whole-room form has pictures of its own; its products, prices and marks are held the same
+  for (const { n, c } of cfgs.filter((x) => whole.has(`${x.c.room}--${x.c.style}`)))
+    it(`${n}: the whole-room form: every option on its own pages, a mark on every product, priced or held by name`, () => {
+      const id = `${c.room}--${c.style}` as RoomId;
+      const r = D.ROOMS[id];
+      expect(r.form).toBe('whole');
+      expect(D.isEmptyRoom(id)).toBe(false);
+      for (const w of ['1280', '1920', String(r.widths.hi)]) {
+        const pages = r.atlas![w]!;
+        for (const p of [...pages.product, ...pages.shadow]) {
+          expect(p.src.startsWith(`tour/whole/${id}/`), p.src).toBe(true);
+          expect(existsSync(url(`../public/media/${p.src}.${w}.webp`)), `${p.src} ${w}`).toBe(true);
+        }
+        for (const s of r.slots) {
+          expect(s.whole?.[w], `${id} ${s.id}`).toHaveLength(s.options.length);
+          // only the first option may be in the plate itself (it draws nothing); every other has its own object
+          for (const [i, o] of s.whole![w]!.entries())
+            if (o.object) expect(o.object.at[0]).toBeLessThanOrEqual(pages.product.length);
+            else expect(i, `${id} ${s.id} ${i + 1}`).toBe(0);
+        }
+      }
+      for (const s of r.slots) {
+        expect(s.anchors.length, `${id} ${s.id}: no mark`).toBeGreaterThan(0);
+        for (const [u, v] of s.anchors) {
+          expect(u).toBeGreaterThan(0);
+          expect(u).toBeLessThan(1);
+          expect(v).toBeGreaterThan(0);
+          expect(v).toBeLessThan(1);
+        }
+        for (const o of s.options)
+          if (!s.sale && !o.sale && !o.price_agorot) expect(DRAFT, `${id} ${s.id} ${o.position}: ${o.card_id} has no price`).toContain(o.card_id);
+        if (s.options.length > 1) {
+          expect(new Set(s.options.map((o) => o.variant)).size, `${id} ${s.id}: options share a SKU`).toBe(s.options.length);
+          expect(r.wheels).toContain(s.id);
+        }
+      }
+      expect(D.forSale(r), id).toBe(r.slots.length);
+      expect(r.base.sheet, 'a plate of its own, not the old empty room').toBeUndefined();
+      expect(D.framesIn(c.style, D.groupOf(id))).toContain(id);
+    });
+  for (const { n, c } of cfgs.filter((x) => !whole.has(`${x.c.room}--${x.c.style}`)))
     it(`${n}: its layers, a mark on every product, its wheels and its count`, () => {
       const id = `${c.room}--${c.style}` as RoomId;
       const r = D.ROOMS[id];
@@ -244,11 +292,11 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
       'bath--nordic': 13,
       // MOCK65: the ledge candles, the desk tray and the bedroom's lamps are back, drawn again at the right angle (FB157)
       'bath-b1--nordic': 14,
-      // MOCK66: a sconce in each child's room, and the console's vessel
-      'boy--nordic': 10,
+      // MOCK66: a sconce in each child's room, and the console's vessel, once the rooms are not held (FB167)
+      'boy--nordic': ROOMS_HELD ? 9 : 10,
       'entry-c0--nordic': 1,
-      'entry-h0--nordic': 9,
-      'girl--nordic': 10,
+      'entry-h0--nordic': ROOMS_HELD ? 8 : 9,
+      'girl--nordic': ROOMS_HELD ? 9 : 10,
       'master--modern-country': 15,
       'master--nordic': 12,
       'master-mb1--modern-country': 13,

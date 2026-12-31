@@ -97,14 +97,14 @@ test.describe('MOCK43: the first moment, and every style arrives', () => {
     const page = await newPage(browser, true);
     let bytes = 0;
     const walk: string[] = [];
-    page.on('response', async (r) => {
+    page.on('response', (r) => {
       if (/\.mp4(\?|$)/.test(r.url())) walk.push(r.url());
-      try {
-        bytes += (await r.body()).length;
-      } catch {
-        // a response without a body (a redirect)
-      }
     });
+    // MOCK69: every byte that came, as it came (the browser's own count). `response.body()` missed whichever bodies the page
+    // was done with: the same page measured 0.4 to 3.1 MB from run to run
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Network.enable');
+    cdp.on('Network.loadingFinished', (e) => (bytes += e.encodedDataLength));
     await page.goto('/tour/?style=warm-modern');
     await ready(page);
     await page.waitForFunction(() => document.querySelector('.tour-front .tour-door-img')?.hasAttribute('data-loaded'), undefined, { timeout: 30_000 });
@@ -119,6 +119,7 @@ test.describe('MOCK43: the first moment, and every style arrives', () => {
     // the door's first load: the page, the door and the room (skeleton-spec: 3 MB on a phone); the walk waits
     console.log(`MOCK43 PERF-1: an iPhone 13 at the door, ${(bytes / 1048576).toFixed(2)} MB`);
     expect(walk, 'the walk before a gesture').toEqual([]);
+    expect(bytes / 1048576, 'MB before "היכנסו"').toBeGreaterThan(1);
     expect(bytes / 1048576, 'MB before "היכנסו"').toBeLessThanOrEqual(3);
     await page.context().close();
   });
