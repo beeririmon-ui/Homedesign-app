@@ -41,3 +41,10 @@ def back(base,box,gen,out,poly=None,f=22,gainon=True,lim=25):
   o=om>0;gain=np.clip((c[o].mean(0)+1)/(q[o].mean(0)+1),.85,1.18) if gainon and o.sum()>500 else np.ones(3);q=q*gain;a=cv2.GaussianBlur(m,(0,0),f/2).astype(np.float32)
   a=a[...,None]/255;b[y0:y1,x0:x1]=c*(1-a)+q*a;cv2.imwrite(out,b.clip(0,255).astype(np.uint8));print(out,'ecc',cc,'M',np.round(M,3).tolist(),'gain',np.round(gain,2),'resid',np.round(np.abs(c-q)[o].mean(),1) if o.any() else '')
 def crop(p,b): return cv2.imread(p)[b[1]:b[3],b[0]:b[2]]
+CAP0=1.80
+def call0(name,imgs,prompt,take=1,ar='16:9',note=''):
+  "MB0 calls: own cap, at most two takes of each call"
+  J=json.load(open(L))['jobs'];s=sum(v.get('cost_usd',0) for k,v in J.items() if k.startswith('FB173-med-MB0-'))
+  if s+.11>CAP0: raise SystemExit(f'CAP MB0: {s:.4f}')
+  if take>2: raise SystemExit('two takes at most')
+  globals()['CAP']=1.6392+CAP0;r=call('MB0-'+name,imgs,prompt,take,'2K',ar,note or 'mediterranean master MB0 '+name);print('MB0 total',round(s+(.1026 if len(imgs)>1 else .102),4));return r

@@ -83,3 +83,4 @@ put('magazine-holder',bh(lambda i,l:stand(i,a,pc('mag'),[1.22,18.20,0],h=.47,log
 cv2.imwrite(OUT+'base-MB0.png',o)
 BX={k:[int(v) for v in (np.where(m.max(0)>.5)[0][0],np.where(m.max(1)>.5)[0][0],np.where(m.max(0)>.5)[0][-1]+1,np.where(m.max(1)>.5)[0][-1]+1)] for k,m in LOG.items()};json.dump(BX,open(OUT+'boxes.json','w'),indent=1);print(BX)
 cv2.imwrite(PM+'v2.jpg',o,[1,92])
+np.savez_compressed(PM+'mb0-masks.npz',bed=(bed*255).astype(np.uint8),**{k.replace('-','_'):(m*255).astype(np.uint8) for k,m in LOG.items()})
