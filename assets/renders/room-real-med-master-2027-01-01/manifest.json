@@ -1,7 +1,7 @@
 {
  "id": "room-real-med-master-2027-01-01",
  "stage": "base MB1 v2 and base MB0 (stop point S2)",
- "status": "fixes P1-P9 done, waits for the independent re-check of P1-P9 and of the pair",
+ "status": "R1-R4 done in code, waits for the eye check of R1-R4",
  "approval": "owner 2027-01-01; method FB170; plan assets/prompts/collage-2026-12-31/med.json",
  "canvas": [
   2720,
@@ -215,8 +215,8 @@
    "replaces": "mb1.png"
   },
   "mb0": {
-   "picture": "mb0--v2.png",
-   "sheet": "x2-sheet-mb0--v2.jpg",
+   "picture": "mb0--v3.png",
+   "sheet": "x2-sheet-mb0--v3.jpg",
    "camera": "MB0 of docs/house-plan.json",
    "products": [
     {
@@ -408,7 +408,7 @@
       405,
       1029,
       2295,
-      1242
+      1219
      ],
      "size_cm": "90x180",
      "measured_cm": "about 178 long with the tassels, about 95 deep (perspective estimate)",
@@ -439,8 +439,8 @@
     "references: bed-1 and linen-1/2 got the whole bed of MB1 v2; wall, window, right-table-1 and corner-1 got cutouts of the MB1 objects; pillows-1 got the MB1 pillows inside its input; left-table-1, right-table-2, corner-2 and bed-side-1 had no reference picture, only the input crop with the MB1 objects in it"
    ],
    "box_note": "Measured on mb0--v2.png: segmentation (colour or grabCut) for the hard products, pillows and cushion, each box checked by eye on an enlarged overlay and corrected where the segmentation cut a handle, a corner, the tray or a plate; tassels, holder and curtain read by eye. About 2-4 px. Centimetres = box / camera scale at the planned place; soft things are estimates.",
-   "replaces": "mb0.png",
-   "qa": "docs/qa/med-master-mb0-qa-2027-01-01.md",
+   "replaces": "mb0--v2.png",
+   "qa": "docs/qa/med-master-mb0-qa-v2-2027-01-01.md",
    "changes_v2": [
     "P1 window: shutter of MB1 (one tall panel, sun, branch shadows) carried to this view in the input, frame cream, painted again (shutter-1); wood tone brought to MB1 in code",
     "P2 bed: edges on the lines of the camera (x 186 and 2534 at y 1395, a few cm of soft overhang), no cloth on the floor. The wooden base is NOT visible: the hem of MB1 (about 25 cm high) falls at y about 1747, below the picture, as the QA also says",
@@ -451,7 +451,104 @@
     "P7 light of the floor lamp on wall and ledge carried from MB1 by the wall plane; halo along the pole and cut glow removed",
     "P8 table corner, strokes beside the tray, blot between the vases, bluish dots",
     "P9 cane in the tone of MB1"
-   ]
+   ],
+   "changes_v3": [
+    "R1 towel: cream stripes a* 5.2-6.0 (MB1 4.0-5.8), red stripes 4 lower; sun patch and tassels kept",
+    "R2 curtain foot: its own weave and folds from above run on",
+    "R3 second strip under the front edge of the towel replaced by duvet cloth with a thin contact shadow",
+    "R4 pale bit beside the tray, halo at the table corner"
+   ],
+   "towel_colour_v3": {
+    "[700, 1080, 820, 1160]": {
+     "cream_Lab": [
+      69.0,
+      6.099999904632568,
+      9.5
+     ],
+     "red_Lab": [
+      56.79999923706055,
+      14.899999618530273,
+      10.199999809265137
+     ]
+    },
+    "[1000, 1070, 1200, 1160]": {
+     "cream_Lab": [
+      72.69999694824219,
+      6.0,
+      9.199999809265137
+     ],
+     "red_Lab": [
+      53.20000076293945,
+      22.0,
+      9.600000381469727
+     ]
+    },
+    "[1400, 1080, 1600, 1160]": {
+     "cream_Lab": [
+      72.5,
+      5.400000095367432,
+      9.399999618530273
+     ],
+     "red_Lab": [
+      54.29999923706055,
+      23.700000762939453,
+      10.199999809265137
+     ]
+    },
+    "[1750, 1060, 1850, 1120]": {
+     "cream_Lab": [
+      71.0999984741211,
+      5.400000095367432,
+      10.399999618530273
+     ],
+     "red_Lab": [
+      59.599998474121094,
+      16.799999237060547,
+      10.800000190734863
+     ]
+    },
+    "[1950, 1130, 2080, 1180]": {
+     "cream_Lab": [
+      88.69999694824219,
+      5.199999809265137,
+      14.300000190734863
+     ],
+     "red_Lab": [
+      62.29999923706055,
+      19.5,
+      14.5
+     ]
+    }
+   },
+   "diff_v3_to_v2": {
+    "changed_only_inside": {
+     "towel_and_front_edge": [
+      495,
+      1020,
+      2225,
+      1240
+     ],
+     "curtain_foot": [
+      355,
+      1070,
+      505,
+      1270
+     ],
+     "table_corner": [
+      495,
+      960,
+      560,
+      1035
+     ],
+     "beside_tray": [
+      760,
+      938,
+      830,
+      1000
+     ]
+    },
+    "pixels_changed_outside": 0
+   }
   }
  },
  "compose": [
@@ -672,9 +769,10 @@
   "mb1": "179422febef5560f30e1006195b4c81c9e8a7dcdb6325ef4d7ba9827f3209b03",
   "mb1--v2": "d95c217e0c5115f8b6a2e037d067a25fddf4981cba61f5d3cc8f7b98bb4a9b58",
   "mb0": "5bafdbfc145ad04a35154690e1c5c18f4db1f75a24512a24cc9a9be799eeeece",
-  "mb0--v2": "e5252a42fb7c7ed3d65a81d9fba7b76efcbe1b83a6fa447d0fc7c4e756f5da89"
+  "mb0--v2": "e5252a42fb7c7ed3d65a81d9fba7b76efcbe1b83a6fa447d0fc7c4e756f5da89",
+  "mb0--v3": "e2cd99172cf9b9c1ee38b6e2dca03d5335f7f735942c41959246a9d590a05a69"
  },
- "version": 4,
+ "version": 5,
  "qa": "docs/qa/med-master-mb1-qa-2027-01-01.md",
  "changes_v2": [
   "Q1 green cushion drawn again at 50 x 30, leaning, sunk into the linen (FB173-med-cushion-1)",
