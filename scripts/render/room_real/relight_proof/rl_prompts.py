@@ -46,3 +46,43 @@ TEXT={
   "They were taken under flat front light: do not copy their light. "
   "Keep everything else in the photograph exactly as it is: the framing, the plaster wall, the ledge above, the pillow, the bedside table, the two black iron plates and the pole of the floor lamp.",
 }
+# ---- round 2 (2027-01-01, cap $0.50): every object a blurred-in-outline placeholder made of the seller cut; the features that must survive are named ----
+HOLD=("The photograph is not finished. {n} still only placeholders: each is a blurred patch with the exact outline, size and place of the object, showing its true colours and where its lighter and darker areas lie, but no surface. ")
+DO=("Photograph the real {o} in {p}, with the same camera and lens as the rest of the room. Each one fills its placeholder exactly, to the outline, and keeps the colours of its placeholder. "
+ "They are lit by this room and by nothing else: the side that faces the window a little lighter, the far side and the underside gently deeper, ")
+R2={
+ 'shelf-1':"The first image is a crop of a photograph of a bedroom. "+SHADE+HOLD.format(n="Two objects on the plaster ledge are")+
+  "They are a tall patina clay vase at the left and a white sculptural two-handled vase at the right. "+DO.format(o="objects",p="these two places")+
+  "in the same soft focus and fine grain as the headboard and the pillows below them, never sharper than they are, with edges that meet the plaster the way a real object does. "
+  "What must survive, as in the product photos (images 2 and 3, in this order: tall vase, white vase): "
+  "the tall vase is a chalky grey-beige jar with a short neck and a worn rim, with irregular rust-brown patches where the patina has flaked, the patches where the placeholder shows them; "
+  "the white vase is matt off-white hand-modelled clay with an uneven flared mouth, two small ring handles on the neck, a lumpy belly and a flared foot. "
+  "The product photos were taken under flat front light: do not copy their light. "
+  "Keep everything else in the photograph exactly as it is: the framing, the plaster wall, the ledge, the headboard and the pillows.",
+ 'table-1':"The first image is a crop of a photograph of a bedroom. "+SHADE.replace("Direct sun reaches only the small bright patch on the wooden headboard at the left; ","No direct sun reaches this corner; ")+
+  HOLD.format(n="Two objects on the wooden bedside table are")+"They are a clay pitcher with one handle, and to its right a small clay jar. "+DO.format(o="objects",p="these two places")+
+  "in the same soft focus and fine grain as the pillow and the wood of the table, never sharper than they are, with edges that meet the plaster and the wood the way a real object does. "
+  "What must survive, as in the product photos (images 2 and 3, in this order: pitcher, small jar): "
+  "the pitcher is overall a LIGHT cream-tan, chalky, with rust-brown patches and dark speckles, as light as its placeholder; it has a flared rim with a small pouring lip at the left and one thin handle that leaves the rim and returns to the shoulder at the right; "
+  "the small jar has a short neck with a wide flared rim and a round belly, light cream with large irregular mottled rust-brown patches of patina where the placeholder shows them, not an even speckle. "
+  "The product photos were taken under flat front light: do not copy their light, but do not make the objects darker or browner than their placeholders either. "
+  "Keep everything else in the photograph exactly as it is: the framing, the plaster wall, the ledge above, the pillow, the bedside table, the two black iron plates and the pole of the floor lamp.",
+ 'lamp-1':"The first image is a crop of a photograph of a bedroom wall in daylight. "+SHADE.replace("Direct sun reaches only the small bright patch on the wooden headboard at the left; ","No direct sun reaches this wall; ")+
+  HOLD.format(n="One object is")+"It is a small wall lamp: a round wooden wall plate, a short wooden arm with a black cord wound round it, and a woven paper-rope shade hanging from the cord on a black socket. "
+  "Photograph the real lamp in this place, with the same camera and lens as the rest of the room. It fills its placeholder exactly, to the outline: the same size of shade, the same arm and plate. "
+  "The lamp is switched on in daylight. The glow is inside the shade: the bulb is seen through the open weave, the gaps between the strands are bright and warm, the strands that face the camera are darker against them. "
+  "The wooden arm and plate are not lit by the lamp; they are lit by the room's daylight, the side that faces the window a little lighter, the far side and the underside gently deeper. "
+  "On the plaster the lamp leaves only a small, soft, faint warm glow close to the shade, no orange halo. "
+  "The lamp has the same soft focus and fine grain as the wall and the lampshade next to it, never sharper, with edges that meet the plaster the way a real object does. "
+  "Image 2 is the product photo of this lamp: keep its form, its open weave with the same pattern of strands, its colours, the cord wound four times round the arm and the wood grain of the plate. It was taken under flat front light: do not copy its light. "
+  "Keep everything else in the photograph exactly as it is: the framing, the plaster wall and the shade of the floor lamp at the right.",
+}
+R2['jar-2']=("The first image is a crop of a photograph of a bedroom. "+SHADE.replace("Direct sun reaches only the small bright patch on the wooden headboard at the left; ","No direct sun reaches this corner; ")+
+  HOLD.format(n="One object on the wooden bedside table is")+"It is a small clay jar, to the right of the clay pitcher, which is finished and belongs to the same set. "
+  "Photograph the real jar in this place, with the same camera and lens as the rest of the room. It fills its placeholder exactly, to the outline. "
+  "It is lit by this room exactly as the pitcher next to it is: the side that faces the window a little lighter, the far side and the underside gently deeper, "
+  "in the same soft focus and fine grain as the pitcher and the wood of the table, never sharper, with edges that meet the plaster and the wood the way a real object does. "
+  "What must survive, as in the product photo (image 2): a short neck with a wide flared rim, a round belly, and the surface of the set: a LIGHT chalky cream ground, as light and as pale as the light parts of the pitcher and of the placeholder, "
+  "with a few large irregular mottled rust-brown patches of patina where the placeholder shows them. Not an even speckle, not an orange or pink jar, not darker than the pitcher. "
+  "The product photo was taken under flat front light: do not copy its light. "
+  "Keep everything else in the photograph exactly as it is: the framing, the plaster wall, the pitcher, the bedside table and the two black iron plates.")
