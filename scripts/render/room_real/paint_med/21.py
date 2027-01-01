@@ -1,0 +1,6 @@
+from go import *
+t="""Edit image 1, a detail of a photograph of a bedroom corner. Only the plaster wall behind the pitcher and the jar was repaired roughly: it has repeated marks, a faint horizontal band and a pale rim round the pitcher and the jar. Return the same picture as one real photograph: one plain, continuous, softly uneven white plaster wall in low shade, no bands, no repeated marks, no pale rim; on it only two very soft, blurred, low shadows, of the pitcher and of the jar, falling to the right from the window at the left, without any hard edge and without sunlit patches. Pitcher (one thin high handle, matt cream crust over brown clay), round jar, the two flat black iron candle plates on small ball feet, the bedside table, the lamp pole, the headboard, pillow and bed stay EXACTLY as they are: same place, outline, size, shape, pattern and colour, same camera, same framing. Nothing added, no text."""
+call('right-table',[cv2.imread(S+'right2-in.png')],t,2,note='retake: hard odd shadow on the wall')
+c=PLAN['MB1-right-table']['crop']
+back(S+'s8.png',c,S+'right-table-2.png',S+'s9.png',[[(1755,690),(2076,690),(2076,1012),(2020,1012),(2014,925),(1990,915),(1960,945),(1728,915),(1750,896)]],f=8)
+cv2.imwrite(S+'v.png',cv2.resize(crop(S+'s9.png',[1640,640,2240,1040]),None,fx=2.4,fy=2.4,interpolation=3))

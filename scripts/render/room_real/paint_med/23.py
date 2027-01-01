@@ -1,0 +1,3 @@
+from go import *
+p=PLAN['MB1-magazines'];c=p['crop'];t=p['prompt'].replace('neither of them touched.','neither of them touched; its soft shadow falls to the right on the tiles, narrow and dark at each foot, and faintly on the wall. The wall behind it is one continuous plain plaster wall: the faint square patch above the holder is gone, and the foot of the wall meets the tiles in one clean straight line. The tile joints run on under and behind the holder. The cane is a regular open octagon weave, the booklets are blank.')
+call('magazines',[crop(S+'s9.png',c),S+'MB1-magazines-board.jpg'],t,int(sys.argv[1]))

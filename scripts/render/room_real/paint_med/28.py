@@ -1,0 +1,4 @@
+from go import *
+t="""Return exactly the same picture, same camera, same framing, every object in the same place, size, shape, pattern and colour, as one real photograph where everything stood in the room when it was taken: one light on every object, soft shadows that run to the right, away from the window, dark only at the contact line. The plaster walls are one continuous, softly uneven white plaster without colour blotches, squares or seams. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. The sun patches stay where they are. Everything stays exactly as it is, fine textures stay: linen folds, weave, wood grain, clay tiles, plaster. Not brighter, not more contrast. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text."""
+call('union',[cv2.imread(S+'s11.png')],t,1)
+cv2.imwrite(S+'v2.jpg',cv2.imread(S+'union-1.png'),[1,93])
