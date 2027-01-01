@@ -305,8 +305,14 @@ describe.skipIf(!shop)('MOCK14: round 2 of the wheels on the site (make-tour-roo
     });
     const b = build('m0w', cfg);
 
+    // FB173 (the owner, 2027-01-01): the boucle cover of set B loses and is held (tools/tour/holds.json), so the build says
+    // between the wheels and their files that the set has no price; the hold lifted, it says nothing there
+    const BOUCLE = 'cushions-aliexpress-textured-boucle-throw-pillow';
+    const unpriced = read<{ cards: Record<string, unknown> }>(sitePath('tools/tour/holds.json')).cards[BOUCLE]
+      ? `; sets without a price (FB78, a part the shop cannot price): cushions set-B: ${BOUCLE} (held)`
+      : '';
     expect(b.log).toContain(
-      'wheels: cushions (3), accent-sconces (3), vase (4), bowl (3), pendant (3) from layers/manifest-wheels-r1.json + manifest-wheels-r2-fixture.json',
+      `wheels: cushions (3), accent-sconces (3), vase (4), bowl (3), pendant (3)${unpriced} from layers/manifest-wheels-r1.json + manifest-wheels-r2-fixture.json`,
     );
     // MOCK15: the frame's manifest is pecan-fix2, so r1's (and the fixture's) older cushion sets A and C are said too
     expect(b.log).toContain('(the earlier kept): cushions/set-A, cushions/set-C, pendant/pendant-cj-pleated-pumpkin-lantern-40');

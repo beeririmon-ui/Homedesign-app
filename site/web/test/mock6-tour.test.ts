@@ -176,7 +176,8 @@ describe('MOCK6: the kids’ rooms as built (tools/make-tour-room.ts)', () => {
         expect(s.sale!.why_he.length).toBeGreaterThan(10);
         for (const o of s.options) {
           if (o.for_sale) {
-            expect(o.price_agorot).toBe(21900);
+            // the short curtain pair ₪219; the lantern ₪309 (FB173, the owner, 2027-01-01: it was ₪219 too)
+            expect(o.price_agorot, `${room} ${s.id}`).toBe(s.id === 'pendant' ? 30900 : 21900);
             continue;
           }
           expect(o.price_agorot).toBeNull();
