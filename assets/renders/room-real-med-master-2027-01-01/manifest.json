@@ -345,7 +345,7 @@
    }
   },
   "mb0": {
-   "picture": "mb0--v6.png",
+   "picture": "mb0--v7.png",
    "sheet": "x2-sheet-mb0--v3.jpg",
    "camera": "MB0 of docs/house-plan.json",
    "products": [
@@ -569,7 +569,7 @@
     "references: bed-1 and linen-1/2 got the whole bed of MB1 v2; wall, window, right-table-1 and corner-1 got cutouts of the MB1 objects; pillows-1 got the MB1 pillows inside its input; left-table-1, right-table-2, corner-2 and bed-side-1 had no reference picture, only the input crop with the MB1 objects in it"
    ],
    "box_note": "Measured on mb0--v2.png: segmentation (colour or grabCut) for the hard products, pillows and cushion, each box checked by eye on an enlarged overlay and corrected where the segmentation cut a handle, a corner, the tray or a plate; tassels, holder and curtain read by eye. About 2-4 px. Centimetres = box / camera scale at the planned place; soft things are estimates.",
-   "replaces": "mb0--v5.png",
+   "replaces": "mb0--v6.png",
    "qa": "docs/qa/med-master-mb0-qa-v2-2027-01-01.md",
    "changes_v2": [
     "P1 window: shutter of MB1 (one tall panel, sun, branch shadows) carried to this view in the input, frame cream, painted again (shutter-1); wood tone brought to MB1 in code",
@@ -778,7 +778,10 @@
       915
      ]
     ]
-   }
+   },
+   "changes_v7": [
+    "N-3, code only, the one allowed product-pixel change: light rim along the lower right edge of the brown shelf vase replaced by the vase surface 3 px in, right base corner completed as a round foot; 214 pixels replaced, 85 softened beside them; 102 of the changed pixels are inside the first painter mask of the vase (scripts/render/room_real/shadow_proof/r4_vase.py)"
+   ]
   }
  },
  "compose": [
@@ -1006,9 +1009,10 @@
   "mb1--v4": "5fcb1b7b3a9472c5b07d5ab131515b1d83594ebbd89d3452656749a913bcf8f3",
   "mb0--v5": "e2b0e347f70b745697124ac54cd9092bd9c970709149d43dccb13cdc612e5448",
   "mb1--v5": "7157a40ae2614ec808e33c54e5537966b440b0e143c6ea361c43d4bca19163dd",
-  "mb0--v6": "7d98b2f5413f59e5f8416d6251af667de6e57311ee332a896583203dce9d92b1"
+  "mb0--v6": "7d98b2f5413f59e5f8416d6251af667de6e57311ee332a896583203dce9d92b1",
+  "mb0--v7": "5b91895778b1ee8c388ee308a544fac572ccb7035c78d42f73ba88a604276bc4"
  },
- "version": 8,
+ "version": 9,
  "qa": "docs/qa/med-master-mb1-qa-2027-01-01.md",
  "changes_v2": [
   "Q1 green cushion drawn again at 50 x 30, leaning, sunk into the linen (FB173-med-cushion-1)",
