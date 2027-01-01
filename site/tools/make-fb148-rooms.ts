@@ -36,7 +36,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { safetyHold } from '@hd/shared/sale-hold';
 import { REPO, repoPath, sitePath } from './lib/paths';
-import { GONE, openIn, productOf, replaced66, ROOMS_HELD } from './lib/mock66';
+import { GONE, LEADS, openIn, productOf, replaced66, ROOMS_HELD } from './lib/mock66';
 import { changeOf, fixes, judged, passed, shut, defaultOf, placeOf, waits } from './lib/layer-gate';
 
 const SRC = 'assets/renders/fb148-2026-12-25';
@@ -531,6 +531,12 @@ for (const folder of readdirSync(repoPath(SRC)).sort())
       }
     // off the shelves and replaced: out of a wheel that has another option (the designer, data/leads/discontinued-replacements-2026-12-30)
     for (const s of slots.values()) if (s.items.some((x) => !GONE.has(x.card ?? ''))) s.items = s.items.filter((x) => !GONE.has(x.card ?? ''));
+    for (const w of LEADS.filter((x) => x.frame === `${key}.${m.style}`)) {
+      const s = slots.get(w.slot);
+      const x = s?.items.find((y) => y.card === w.to);
+      if (!s || !x || s.items[0]!.card !== w.from) throw new Error(`${mf}: ${w.slot} does not open with ${w.from}, or has no ${w.to}`);
+      s.items = [x, ...s.items.filter((y) => y !== x)];
+    }
     const seq = placed.sort((a, b) => a.z - b.z).map((r) => r.slot);
     for (const [i, s] of prevSeq.entries()) if (!seq.includes(s)) seq.splice(i ? seq.indexOf(prevSeq[i - 1]!) + 1 : 0, 0, s);
     const list = seq.filter((s, i) => seq.indexOf(s) === i && slots.has(s)).map((s) => slots.get(s)!);

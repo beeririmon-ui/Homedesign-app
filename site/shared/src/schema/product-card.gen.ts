@@ -60,6 +60,7 @@ export const ProductCardSchema = z.looseObject({
     "power": z.enum(["plug","wired","battery","usb","none"]).nullable().optional(),
     "plug_type": z.string().nullable().describe("למשל EU, IL, UK").optional(),
     "voltage": z.string().nullable().describe("למשל 220-240V").optional(),
+    "converter": z.enum(["not-included"]).nullable().describe("FB172/FB173 (2027-01-01): מנורה שהמקור כותב שהיא צריכה ממיר מתח, והספק לא שולח אותו: not-included, והדף אומר 'נדרש ממיר מתח, אינו כלול'. רק כשהמקור כותב את זה; '≤36V' לבדו לא מספיק. null או חסר = לא נאמר כלום").optional(),
     "certificates": z.array(z.strictObject({
       "name": z.string(),
       "url": z.string().regex(new RegExp("^https://")).optional(),

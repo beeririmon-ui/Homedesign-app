@@ -49,6 +49,15 @@ export const LEFT_OUT = new Set(['master.modern-country/shelf-vase-left', 'maste
 /** off CJ's shelves and replaced by QA's new defaults: the designer takes these options out of a wheel that has another */
 export const GONE = new Set(ROOMS_HELD ? [] : ['bedding-cj-muslin-cotton-duvet-dune']);
 
+/** FB173 (the owner, 2027-01-01): a default the supplier no longer sells gives its place to an option of its own wheel, whose
+ *  layer QA passed: the room opens with what is sold, and the old one stays behind it as "כמו בחדר, בקרוב" (its hold) */
+export const LEADS: { frame: string; slot: string; from: string; to: string }[] = ['dining.mediterranean', 'dining-d2.mediterranean'].map((frame) => ({
+  frame,
+  slot: 'tableware-set',
+  from: 'tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525',
+  to: 'tableware-set-cj-swirl-coarse-pottery-set-23',
+}));
+
 let cards: Map<string, string> | null = null;
 type Sku = { id: string; values: Record<string, string> };
 type Card = { supplier?: { sku?: string }; options?: { axes?: { id: string }[]; default_sku?: string; skus?: Sku[] } | null };

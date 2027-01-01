@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-30",
+ "updated": "2027-01-01",
  "note": "מחיר התחלתי לפי שווי בישראל (חוקי הסטודיו ה.10–13). נבנה מ-data/economics/pricing/*-2026-10-11.json. retail_ils הוא המחיר לצרכן לכל המכירה; עריכה בסטודיו גוברת עליו. flag: ok ≥40%, below-floor 0–40%, loss = מפסיד, לא למכירה. 2026-10-18 (תיקון תמחור): 15 שורות לכרטיסים שהמכירה שלהם אינה N × העלות שבכרטיס (סטים, זוגות, אהיל + סט תלייה): sale_cost_usd ו-sale_shipping_usd הם העלות והמשלוח של המכירה כולה; הסטודיו והאתר קוראים את sale_cost_usd כעלות המכירה, ו-shipping_cost_usd הוא משלוח בלבד (2026-10-18: shipping_includes_usd הוסר מ-9 שורות: 7 אהילים, הקנקן והצנצנת ושלישיית הבקבוק). 2026-10-20 (אין מוצר מפסיד, ה.13 בתיקון 2026-10-20, מדיניות ההחלה): 91 מחירים הועלו למחיר הנמוך שבו המק\"ט שבחדר, ביחידות המכירה, בשיטת ברירת המחדל, לא מפסיד (retail_src initial-no-loss-2026-10-20; המחיר הקודם ב-retail_before_no_loss_ils). flag: ok ≥40%, below-floor 0–40%, above-market = מעל ההשוואה הגבוהה, express-only = רק אקספרס (לא למכירה עד NL2), cannot-compute; flags מוסיף variant-loses-on-site (SITE1) ו-owner-set; no_loss = תרחיש הכותרת, נקודת האיזון, הוריאנטים שמפסידים באתר והיחס להשוואה (data/economics/no-loss-changes-2026-10-20.json). 2026-11-03 (NL1, ישיבת ההחלטות): כרית הוואבי-סאבי ₪69 → ₪89 (retail_before_nl1_ils), המחיר שלא מפסיד בכל המידות; retail_src נשאר studio (החלטת המשתמש). 2026-11-25 (M6-L2, briefs/economics-kids-b1-2026-11-25.md): 10 שורות חדשות לחדרי הילדים ול-B1 (retail_src initial-2026-11-25, עם retail_sku): המחיר מהרשומה של הליקוט האחרון או מ-profit-fix 2026-10-11, והמשלוח רק ממה שכבר בריפו (shipping_il בכרטיס, מטמון הספק, או מק\"ט אח באותו ליסטינג ובאותו משקל, מסומן freight_from_sibling ב-freight-cj.json). כולן עוברות את scripts/economics/no_loss.py. ארבע מהן שורות של המקור שעותק mirror_of קורא (תומכי הספרים, הציפיות עם הסלסול, מנורת המשי 30 והכד השחור). הפירוט: data/leads/economics-kids-b1-2026-11-25.md. 2026-11-28 (גישת ה-API של CJ חזרה, briefs/economics-cj-reactivated-2026-11-28.md): 17 שורות חדשות למוצרי CJ שהסיור המודרני החם הציג 'עוד לא במכירה' (retail_src initial-2026-11-28, או initial-no-loss-2026-11-28 כשמחיר הרשומה הועלה למחיר שלא מפסיד, עם retail_sku). המק\"ט, העלות והמשלוח נבדקו מול ה-API של CJ דרך scripts/cj.py ב-2026-11-28; העלות לא השתנתה באף מוצר. המשלוח בשורה חדשה או מעודכנת ב-freight-cj.json (הצעת CJPacket Eub של היום; לסטים גם sale_quote). המחיר מהרשומה של הליקוט, מ-profit-fix 2026-10-11, או מהקטלוג המודרני החם של המעצב כשאין רשומה. הווילון הפשתני ומנורת קוביית הטרוורטין נבדקו ולא קיבלו שורה: עם מחיר הם נכנסים לקטלוג החנות, ותוויות האפשרויות שלהם באותיות לטיניות עוצרות את הבנייה (ת12). כולן עוברות את scripts/economics/no_loss.py. הפירוט: data/leads/economics-cj-2026-11-28.md. 2026-11-28 (המשך, briefs/cj-followup-labels-rebuild-2026-11-28.md): הווילון הפשתני (curtains-cj-linen-yarn-sheer-tab, ₪229) ומנורת קוביית הטרוורטין (wall-sconce-cj-travertine-cube-updown-12, ₪299) קיבלו שורה (retail_src initial-2026-11-28) אחרי שתוויות האפשרויות שלהם נכתבו בעברית ב-data/catalog/option-labels-he.json; המספרים מהיומן, ושורות המשלוח שלהם כבר היו ב-freight-cj.json. שמיכת המוסלין (sofa-cover-cj-cotton-muslin-fringe) ₪129 → ₪139, המחיר הנמוך שלא מפסיד במק\"ט שבחדר (retail_src initial-no-loss-2026-11-28; המחיר הקודם ב-retail_before_no_loss_ils). שלושתן עברו את refresh_rows של scripts/economics/no_loss.py. 2026-12-04 (FB48, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): 6 שורות חדשות למוצרי AliExpress, עם retail_sku, sell_qty ו-price_for_qty. ארבע לפי FB48 (retail_src owner-fb48-2026-12-04): זוג וילוני הקנים של הבוהו ושלושת וילונות הגלגלים (קרמל, חום-טאן וחול-שיבולת), לזוג, במחיר הנמוך שמסתיים ב-9 ומשאיר 40%; החול-שיבולת ב-₪299 ופאנל אחד ב-₪169 (unit_retail_ils). שתיים מחיר התחלתי (retail_src initial-2026-12-04): מתקן הסבון מחרס (סט 3, מלאי 4 במק\"ט A) והפמוטים של הכפרי המודרני (זוג). המשלוח מהמק\"ט שבחדר בכרטיס (הצעת AliExpress של 2026-12-04), בלי שורה בקובצי המשלוח. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על השורות האלה. 2026-12-04 (FB49, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): וילון החום-טאן (curtains-aliexpress-japanese-tan-linen-sheer-200x260) נמכר כפאנל בודד ב-₪349 (sell_qty 1, retail_src owner-fb49-2026-12-04); קודם זוג ב-₪679 (retail_before_fb49_ils). המרווח 40.1%. 2026-12-05 (סבב התמחור של הסלון היפני M0-J, FB43 ו-FB52): 8 שורות חדשות למוצרים 'לתמחור' בבריף (פרק 5), במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה, או במחיר שכבר הופיע בסטודיו כשהוא גבוה ממנו (לא מורידים); retail_src initial-2026-12-05 (data/economics/prices-m0j-2026-12-05.md). 2026-12-08 (סבב התמחור של המטבח ופינת האוכל היפניים D1-J/D2-J, FB43; data/economics/prices-dj-2026-12-08.md): 2 שורות חדשות, במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה: זוג קרשי האגוז (₪349, עם sale_cost_usd לשני המק\"טים B ו-F) והאגרטל המט המתרחב (₪199 ל-White L שבכרטיס; Black L, האפשרות שבחדר, ב-₪209 באתר); retail_src initial-2026-12-08. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על שתי השורות. חמישה מוצרים לא קיבלו שורה: ב-40% מחירם גבוה בבירור מהשוק בישראל, והם נשארים לבעלים (פמוטי הלבה, כרית הספסל, הקערה הגלית, מנורת האבן ומגבות המטבח). 2026-12-08 (FB55, החלטת הבעלים על חמשת המוצרים שנעצרו בסבב D1-J/D2-J; data/economics/prices-dj-2026-12-08.md): 5 שורות חדשות (retail_src owner-fb55-2026-12-08), לפי כלל המתאם: המחיר של 25% אם הוא עד הקצה העליון של השוק, אחרת המחיר של 40%. בכל החמישה המחיר של 25% מעל השוק, ולכן כולם במחיר של 40% ('יקר'): פמוטי הלבה ₪459, כרית הספסל ₪389, הקערה הגלית ₪199, מנורת האבן ₪559 וסט המגבות ₪159. בכרית, בקערה ובמגבות אין הצעה למק\"ט שבכרטיס (AE חסום), ולכן המשלוח של מק\"ט אח באותו ליסטינג נרשם ב-shipping_cost_usd, עם ship_estimated. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows, רק על חמש השורות. 2026-12-08 (FB55, התיקון של המתאם: המחיר של 25% נרשם עד 10% מעל הקצה העליון של השוק): שלוש מהשורות של FB55 ירדו למחיר של 25% כחריג FB55 (הרצפה 25%): כרית הספסל ₪389 → ₪299, הקערה הגלית ₪199 → ₪149, מנורת האבן ₪559 → ₪429. פמוטי הלבה (₪459) וסט המגבות (₪159) נשארו במחיר של 40%. refresh_rows רק על שלוש השורות. 2026-12-09 (סבב התמחור של המוצרים שמוצגים באתר בלי מחיר, FB56, FB43; data/economics/prices-site-unpriced-2026-12-09.md): 7 שורות חדשות, במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה: מנורת הקיר מבמבוק ₪169 (המחיר שהסטודיו כבר הציג), זוג מגבות חלת הדבש ₪149 (מגבת אחת ₪99), טבעת המגבת ₪99, האגרטל המט המתרחב ₪199 (תאום של vase-cj-matte-frosted-tapered-28; Black L ב-₪209 באתר), זוג קרשי החיתוך ₪249 (\"M L\", עם sale_cost_usd; קרש L אחד ₪169), אגרטל הוואבי-סאבי ₪269 (משלוח של מק\"ט אח ב-shipping_cost_usd, עם ship_estimated) וההדפס המופשט ₪69 (השלישייה TL2356-3pcs ב-₪129 באתר); retail_src initial-2026-12-09. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על שבע השורות. תשעה כרטיסים לא קיבלו שורה ונשארים לבעלים או למנהל: ב-40% יקרים בבירור מהשוק (העציץ במדף הרחצה, התלויה בקפלים, סל החבל D30), מוצרים של קמעונאים ישראליים (שולחן IDANA, הנר והשטיח של Fox Home, השטיח של IKEA), שלישיית ההדפסים הים-תיכונית (הסט לא הוגדר, PR1), והצנצנות, שיש להן שורה בשם הכרטיס (canisters-zendrop-matte-ceramic-bamboo-lid-sml) והסיור מפנה לשם הקובץ. 2026-12-09 (FB59 וסלון הכפרי המודרני M0-MC; data/economics/prices-site-unpriced-2026-12-09.md): הסל הדו-גוני (₪89, ‏35%) מסומן חריג FB59 (retail_src owner-fb59-2026-12-09), המחיר לא שונה. בשלוש כריות שברירת המחדל שלהן עברה למק\"ט של M0-MC נרשם retail_sku: הפרחונית …795, הקורדרוי CJZT225803414NM והמשבצת CJZT242978820TG; המחירים לא שונו. הראנר והמוסלין נשארו על ברירת המחדל של המודרני החם (קרמל, פקאן), והמק\"טים של M0-MC נרשמו בכרטיס כ-room_variants. שמיכת הוופל הלבנה (CJZW275832201AZ) לא קיבלה שורה: ב-40% ₪239, מעל השוק. refresh_rows רק על ארבע השורות. 2026-12-09 (המוסלין ב-Flax): sku_retail_ils ‏CJYD205807538LO ₪199 (40.4%), בתוך השוק; refresh_rows רק על השורה. 2026-12-09 (FB60): שמיכת הוופל הלבנה של סט B ב-M0-MC ב-₪199 (31.6%), חריג באישור הבעלים; השורה מעוגנת לחאקי שבכרטיס, והלבן נעול ב-sku_retail_ils. refresh_rows רק על השורה. 2026-12-09 (סלון הכפרי המודרני M0-MC, QA M0MC-F10; data/economics/prices-m0mc-2026-12-09.md): 4 שורות חדשות, retail_src initial-2026-12-09, עם retail_sku: הקליעה ₪89 (המחיר שכבר הוצג; ב-40% ₪79), הכד ₪279, פמוטי הצלחת, זוג ₪229, ומנורת הרצפה ₪1,259 (המשלוח הערכה, ship_estimated). זוג מנורות הקיר (₪909) והמגש (₪159) נעצרו: ב-40% מחירם גבוה בבירור מהשוק בישראל. refresh_rows רק על ארבע השורות. 2026-12-09 (FB65, data/economics/prices-m0mc-2026-12-09.md): שורה אחת, המגש ₪119 (P25, חריג FB65, retail_src owner-fb65-2026-12-09). זוג מנורות הקיר לא נרשם (P25 ₪699, 12% מעל ₪624). refresh_rows רק על השורה. 2026-12-10 (FB67, data/economics/prices-fb67-prints-2026-12-10.md): 13 שורות חדשות להדפסים ללא מסגרת (11 כרטיסי framed-art ו-3 כרטיסי ילדים של FB67), בכל שורה המק\"ט שבכרטיס ו-sku_retail_ils למידות ולעיצובים האחרים שנבחרו. refresh_rows רק על השורות החדשות. 2026-12-14 (MOCK32, FB43/FB55/FB90; status/fb90-audit-2026-12-14.md): 2 prices raised to the 40% price, both within the market: מגש הטרוורטין (pool-cj-travertine-organic-tray-24, read by the bath and work copies) ₪169 → ₪299, מנורת הקיר 'פרח' ב-D2-MC ₪539 → ₪609 (המחיר הקודם ב-retail_before_mock32_ils). שורה חדשה: סל החבל D30 (basket-cj-jute-cotton-rope-cylinder-30-work): ₪139 לשמנת שבכרטיס, ו-sku_retail_ils ‏₪159 ליוטה D30 (CJYD195774305EV) שבגלגלי W0 ו-MB1; שניהם 40% לפי FB55 ('יקר'). refresh_rows רק על שלוש השורות.",
  "sources": [
   "data/economics/pricing/living-room-2026-10-11.json",
@@ -64,14 +64,14 @@
    },
    "customer_total_ils": 649,
    "vs_typical_pct": 86,
-   "margin_pct": 1.3,
-   "contribution_ils": 6.92,
+   "margin_pct": 40.2,
+   "contribution_ils": 221.29,
    "contribution_with_fee_ils": null,
-   "flag": "above-market",
+   "flag": "ok",
    "slot_alternative_ok": false,
    "nordic_score": 8.0,
-   "ship_estimated": true,
-   "price_note": "גליל טרוורטין 16 ס\"מ, ליחידה (הזוג = 2 יחידות, ₪598); קרוב ל-NL-W721 של Nord Light ב-₪399; ₪299 נותן משלוח חינם. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: עלות היחידה $51.94 גבוהה: לחפש את אותו גליל אצל ספק זול יותר או ב-CJ",
+   "ship_estimated": false,
+   "price_note": "FB173 (2027-01-01, הבעלים): ספק חדש לאותה מנורה, AliExpress 1005008875439330. ₪649 לא השתנה. זוג $81.98, משלוח חינם, נחיתה ₪270.53, מרווח 40.2%. | גליל טרוורטין 16 ס\"מ, ליחידה (הזוג = 2 יחידות, ₪598); קרוב ל-NL-W721 של Nord Light ב-₪399; ₪299 נותן משלוח חינם. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: עלות היחידה $51.94 גבוהה: לחפש את אותו גליל אצל ספק זול יותר או ב-CJ",
    "retail_before_no_loss_ils": 299,
    "sell_qty": 2,
    "margin_src": "no-loss headline (the Studio has no freight for the product)",
@@ -100,8 +100,11 @@
     "raised_from_ils": 299
    },
    "flags": [
+    "ok",
     "above-market"
-   ]
+   ],
+   "retail_sku": "12000047046673691",
+   "updated_at": "2027-01-01T00:00:00Z"
   },
   "accent-sconces-cj-ribbed-travertine-half-cylinder-wood-bracket": {
    "retail_ils": 599,
@@ -460,8 +463,8 @@
    "updated_at": "2026-12-10T00:00:00Z"
   },
   "basket-cj-seagrass-belly": {
-   "retail_ils": 99,
-   "retail_src": "initial-no-loss-2026-10-20",
+   "retail_ils": 139,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 59,
@@ -500,16 +503,16 @@
      }
     ]
    },
-   "customer_total_ils": 128,
+   "customer_total_ils": 168,
    "vs_typical_pct": -8,
-   "margin_pct": 6.6,
-   "contribution_ils": 5.53,
-   "contribution_with_fee_ils": 19.97,
+   "margin_pct": 27.4,
+   "contribution_ils": 32.22,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 7.5,
    "ship_estimated": false,
-   "price_note": "סל בטן קש ים 35×37; בין KNIPSA (₪89) ל-Bali של Fox Home (₪139.9). מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: אותו סל זמין זול יותר ב-Zendrop ובווריאנט XL: להעביר לספק הזול",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪99 ← ₪139. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪72.17 (docs/qa/margins-live-2026-12-31.md), מרווח 27.4% לפני CAC. | סל בטן קש ים 35×37; בין KNIPSA (₪89) ל-Bali של Fox Home (₪139.9). מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: אותו סל זמין זול יותר ב-Zendrop ובווריאנט XL: להעביר לספק הזול",
    "retail_before_no_loss_ils": 89,
    "margin_src": "studio",
    "no_loss": {
@@ -601,7 +604,10 @@
    "flags": [
     "below-floor",
     "variant-loses-on-site"
-   ]
+   ],
+   "retail_before_fb173_ils": 99.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJJT102597944RI"
   },
   "basket-zendrop-seagrass-belly-foldable-38": {
    "retail_ils": 89,
@@ -2366,8 +2372,8 @@
    ]
   },
   "curtains-cj-japanese-linen-half-shade": {
-   "retail_ils": 269,
-   "retail_src": "sku-move-2026-11-12",
+   "retail_ils": 359,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "retail_before_sku_move_ils": 229,
    "sku_move_note": "2026-11-12: retail_ils 229 -> 269. The 229 was set for the old default SKU CJYD218713920TG (Light Beige 150x260 rod pocket, $16.58); when the default moved to CJYD218713946TG (Linen 200x260 4 Hook, $22.55) the whole option-price ladder dropped 13-15%. 269 is the price the site showed for this exact SKU before the move (restores every option's price). Not an owner edit. Costs, shipping and flags below are not recomputed by hand; the site's no-loss checks recompute them on the next build.",
    "price_for_qty": 1,
@@ -2408,16 +2414,16 @@
      }
     ]
    },
-   "customer_total_ils": 258,
+   "customer_total_ils": 359,
    "vs_typical_pct": -14,
-   "margin_pct": 15.5,
-   "contribution_ils": 30.04,
-   "contribution_with_fee_ils": 52.07,
+   "margin_pct": 25.9,
+   "contribution_ils": 78.87,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 7.5,
    "ship_estimated": false,
-   "price_note": "זוג פאנלים 150×260 מפשתן/קנבוס אמיתי (העלות בכרטיס כבר לזוג); וילונות פשתן ב-Home Style במחירון ₪359–399. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: המשלוח $26.67 גבוה מהמוצר: לבדוק Liquid Line או מלאי מקומי לווילונות",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪269 ← ₪359. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪192.65 (docs/qa/margins-live-2026-12-31.md), מרווח 25.9% לפני CAC. | זוג פאנלים 150×260 מפשתן/קנבוס אמיתי (העלות בכרטיס כבר לזוג); וילונות פשתן ב-Home Style במחירון ₪359–399. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: המשלוח $26.67 גבוה מהמוצר: לבדוק Liquid Line או מלאי מקומי לווילונות",
    "margin_src": "studio",
    "no_loss": {
     "date": "2026-10-20",
@@ -2441,7 +2447,10 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 269.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJYD218713946TG"
   },
   "cushions-aliexpress-farmhouse-floral-pillow-covers-166217": {
    "retail_ils": 129,
@@ -2803,8 +2812,8 @@
    ]
   },
   "cushions-cj-boucle-teddy": {
-   "retail_ils": 59,
-   "retail_src": "initial-2026-10-11",
+   "retail_ils": 79,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 55,
@@ -2849,16 +2858,16 @@
      }
     ]
    },
-   "customer_total_ils": 88,
+   "customer_total_ils": 108,
    "vs_typical_pct": -11,
-   "margin_pct": 8.0,
-   "contribution_ils": 4.02,
-   "contribution_with_fee_ils": 26.05,
+   "margin_pct": 27.6,
+   "contribution_ils": 18.48,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 8.5,
    "ship_estimated": false,
-   "price_note": "ציפית בוקלה 50×50 (עוגן הסט), ללא מילוי; ציפיות טקסטורה בשוק ₪69.9–149.9. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: המשלוח $8.39 גבוה מהמוצר: למכור כסט 4 כריות במשלוח מאוחד",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪59 ← ₪79. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪40.33 (docs/qa/margins-live-2026-12-31.md), מרווח 27.6% לפני CAC. | ציפית בוקלה 50×50 (עוגן הסט), ללא מילוי; ציפיות טקסטורה בשוק ₪69.9–149.9. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: המשלוח $8.39 גבוה מהמוצר: למכור כסט 4 כריות במשלוח מאוחד",
    "margin_src": "studio",
    "no_loss": {
     "date": "2026-10-20",
@@ -2882,7 +2891,10 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 59.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJZT228600103CX"
   },
   "cushions-cj-bubble-chenille-bean-green": {
    "retail_ils": 49,
@@ -3343,8 +3355,8 @@
    }
   },
   "cushions-cj-sandstone-chenille-flange": {
-   "retail_ils": 49,
-   "retail_src": "initial-2026-10-11",
+   "retail_ils": 59,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 55,
@@ -3382,16 +3394,16 @@
      }
     ]
    },
-   "customer_total_ils": 78,
+   "customer_total_ils": 88,
    "vs_typical_pct": -12,
-   "margin_pct": 11.6,
-   "contribution_ils": 4.81,
-   "contribution_with_fee_ils": 26.84,
+   "margin_pct": 26.4,
+   "contribution_ils": 13.19,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 7.0,
    "ship_estimated": false,
-   "price_note": "ציפית שניל 45×45 עם שוליים, ללא מילוי; Terminal X ₪69.9, JÄTTEGRAN של איקאה ₪55. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: למכור כסט 4 כריות במשלוח מאוחד",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪49 ← ₪59. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪30.43 (docs/qa/margins-live-2026-12-31.md), מרווח 26.4% לפני CAC. | ציפית שניל 45×45 עם שוליים, ללא מילוי; Terminal X ₪69.9, JÄTTEGRAN של איקאה ₪55. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: למכור כסט 4 כריות במשלוח מאוחד",
    "margin_src": "studio",
    "no_loss": {
     "date": "2026-10-20",
@@ -3415,7 +3427,10 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 49.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJZT288848605EV"
   },
   "cushions-cj-washed-cotton-frayed": {
    "retail_ils": 49,
@@ -3652,8 +3667,8 @@
    }
   },
   "floor-lamp-cj-black-drum-linen": {
-   "retail_ils": 229,
-   "retail_src": "initial-2026-10-11",
+   "retail_ils": 319,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 125,
@@ -3691,16 +3706,16 @@
      }
     ]
    },
-   "customer_total_ils": 258,
+   "customer_total_ils": 319,
    "vs_typical_pct": -14,
-   "margin_pct": 14.8,
-   "contribution_ils": 28.75,
-   "contribution_with_fee_ils": 50.78,
+   "margin_pct": 26.0,
+   "contribution_ils": 70.32,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 6.5,
    "ship_estimated": false,
-   "price_note": "מנורה עומדת שחורה עם אהיל תוף מבד; Nord Light ₪391, VINDKAST של איקאה ₪225. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: המשלוח $34.62 (חבילה גדולה): לבדוק מלאי מקומי או ספק עם אריזה שטוחה",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪229 ← ₪319. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪170.81 (docs/qa/margins-live-2026-12-31.md), מרווח 26.0% לפני CAC. | מנורה עומדת שחורה עם אהיל תוף מבד; Nord Light ₪391, VINDKAST של איקאה ₪225. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: המשלוח $34.62 (חבילה גדולה): לבדוק מלאי מקומי או ספק עם אריזה שטוחה",
    "margin_src": "studio",
    "no_loss": {
     "date": "2026-10-20",
@@ -3724,7 +3739,10 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 229.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJSN166907905EV"
   },
   "framed-art-cj-morandi-triptych-sage": {
    "retail_ils": 379,
@@ -3954,8 +3972,8 @@
    ]
   },
   "magazine-holder-cj-felt-snap-bucket": {
-   "retail_ils": 59,
-   "retail_src": "initial-2026-10-11",
+   "retail_ils": 79,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 35,
@@ -3997,16 +4015,16 @@
      }
     ]
    },
-   "customer_total_ils": 88,
+   "customer_total_ils": 108,
    "vs_typical_pct": -11,
-   "margin_pct": 14.2,
-   "contribution_ils": 7.12,
-   "contribution_with_fee_ils": 29.15,
+   "margin_pct": 32.1,
+   "contribution_ils": 21.49,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 5.5,
    "ship_estimated": false,
-   "price_note": "דלי לבד 30×42 עם ידיות; סלי בד בישראל ₪42–130. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: לשפר במשלוח מאוחד עם פריטי טקסטיל",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪59 ← ₪79. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪37.32 (docs/qa/margins-live-2026-12-31.md), מרווח 32.1% לפני CAC. | דלי לבד 30×42 עם ידיות; סלי בד בישראל ₪42–130. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: לשפר במשלוח מאוחד עם פריטי טקסטיל",
    "margin_src": "studio",
    "no_loss": {
     "date": "2026-10-20",
@@ -4048,7 +4066,10 @@
    "flags": [
     "below-floor",
     "variant-loses-on-site"
-   ]
+   ],
+   "retail_before_fb173_ils": 59.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJYD233454105EV"
   },
   "magazine-holder-cj-gunmetal-leather-strap": {
    "retail_ils": 269,
@@ -4375,8 +4396,8 @@
    ]
   },
   "planter-cj-cement-ribbed-belly": {
-   "retail_ils": 229,
-   "retail_src": "initial-2026-10-11",
+   "retail_ils": 309,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 130,
@@ -4414,16 +4435,16 @@
      }
     ]
    },
-   "customer_total_ils": 258,
+   "customer_total_ils": 309,
    "vs_typical_pct": -14,
-   "margin_pct": 7.8,
-   "contribution_ils": 15.19,
-   "contribution_with_fee_ils": 37.22,
+   "margin_pct": 26.6,
+   "contribution_ils": 69.66,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 6.0,
    "ship_estimated": false,
-   "price_note": "כד מלט 42 ס\"מ עם צלעות; RÅGKORN של איקאה (32 ס\"מ) ב-₪225, בית עציץ ב-Terminal X ב-₪360. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: מלט כבד ושביר: עדיף מלאי מקומי או ספק ישראלי לאותו כד",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪229 ← ₪309. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪163.88 (docs/qa/margins-live-2026-12-31.md), מרווח 26.6% לפני CAC. | כד מלט 42 ס\"מ עם צלעות; RÅGKORN של איקאה (32 ס\"מ) ב-₪225, בית עציץ ב-Terminal X ב-₪360. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: מלט כבד ושביר: עדיף מלאי מקומי או ספק ישראלי לאותו כד",
    "margin_src": "studio",
    "no_loss": {
     "date": "2026-10-20",
@@ -4497,7 +4518,10 @@
    "flags": [
     "below-floor",
     "variant-loses-on-site"
-   ]
+   ],
+   "retail_before_fb173_ils": 229.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJJT154204209IR"
   },
   "planter-cj-seagrass-belly": {
    "retail_ils": 169,
@@ -6260,8 +6284,8 @@
    ]
   },
   "sofa-cover-cj-washed-hemp-throw": {
-   "retail_ils": 229,
-   "retail_src": "initial-2026-10-11",
+   "retail_ils": 309,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 125,
@@ -6293,16 +6317,16 @@
      }
     ]
    },
-   "customer_total_ils": 258,
+   "customer_total_ils": 309,
    "vs_typical_pct": -14,
-   "margin_pct": 4.4,
-   "contribution_ils": 8.52,
-   "contribution_with_fee_ils": 30.55,
+   "margin_pct": 25.3,
+   "contribution_ils": 66.26,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 7.0,
    "ship_estimated": false,
-   "price_note": "שמיכת קנבוס/פשתן רחוץ 150×200; שמיכת פשתן-כותנה בזארה הום ₪479. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: עלות $37.98: לבדוק ספק אחר לאותה שמיכה או את מידת 100×150",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪229 ← ₪309. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪167.28 (docs/qa/margins-live-2026-12-31.md), מרווח 25.3% לפני CAC. | שמיכת קנבוס/פשתן רחוץ 150×200; שמיכת פשתן-כותנה בזארה הום ₪479. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: עלות $37.98: לבדוק ספק אחר לאותה שמיכה או את מידת 100×150",
    "margin_src": "studio",
    "no_loss": {
     "date": "2026-10-20",
@@ -6400,7 +6424,10 @@
    "flags": [
     "below-floor",
     "variant-loses-on-site"
-   ]
+   ],
+   "retail_before_fb173_ils": 229.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJYD286012815OL"
   },
   "table-runner-aliexpress-boho-macrame-table-runners-263532": {
    "retail_ils": 89,
@@ -7061,8 +7088,8 @@
    ]
   },
   "vase-cj-coarse-sand-white-tall": {
-   "retail_ils": 229,
-   "retail_src": "initial-2026-10-11",
+   "retail_ils": 319,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 95,
@@ -7100,16 +7127,16 @@
      }
     ]
    },
-   "customer_total_ils": 258,
+   "customer_total_ils": 319,
    "vs_typical_pct": -8,
-   "margin_pct": 8.9,
-   "contribution_ils": 17.37,
-   "contribution_with_fee_ils": 39.4,
+   "margin_pct": 25.8,
+   "contribution_ils": 69.76,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 7.5,
    "ship_estimated": false,
-   "price_note": "אגרטל חול גס 30 ס\"מ, מראה עבודת יד; אגרטלי קרמיקה ב-Terminal X ₪295–360. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: המשלוח $30.84 גבוה מהמוצר: מלאי מקומי לאגרטלים",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪229 ← ₪319. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪171.37 (docs/qa/margins-live-2026-12-31.md), מרווח 25.8% לפני CAC. | אגרטל חול גס 30 ס\"מ, מראה עבודת יד; אגרטלי קרמיקה ב-Terminal X ₪295–360. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: המשלוח $30.84 גבוה מהמוצר: מלאי מקומי לאגרטלים",
    "margin_src": "studio",
    "no_loss": {
     "date": "2026-10-20",
@@ -7133,7 +7160,10 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 229.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJJT280712502BY"
   },
   "vase-cj-faceted-cream": {
    "retail_ils": 219,
@@ -7620,8 +7650,8 @@
    ]
   },
   "wall-decor-aliexpress-natural-raffia-woven-bohemian-763597": {
-   "retail_ils": 89,
-   "retail_src": "initial-2026-10-11",
+   "retail_ils": 129,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 99,
@@ -7653,16 +7683,16 @@
      }
     ]
    },
-   "customer_total_ils": 118,
+   "customer_total_ils": 158,
    "vs_typical_pct": -15,
-   "margin_pct": 26.8,
-   "contribution_ils": 20.18,
-   "contribution_with_fee_ils": 42.21,
+   "margin_pct": 28.7,
+   "contribution_ils": 31.33,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 7.0,
    "ship_estimated": false,
-   "price_note": "קישוט רפיה עגול 30 ס\"מ; קישוט קש 46 ס\"מ ב-Boho ב-₪159. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: לשפר בסט קיר או במשלוח מאוחד",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪89 ← ₪129. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪65.47 (docs/qa/margins-live-2026-12-31.md), מרווח 28.7% לפני CAC. | קישוט רפיה עגול 30 ס\"מ; קישוט קש 46 ס\"מ ב-Boho ב-₪159. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: לשפר בסט קיר או במשלוח מאוחד",
    "margin_src": "studio",
    "no_loss": {
     "date": "2026-10-20",
@@ -7686,7 +7716,10 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 89.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "12000036069133824"
   },
   "wall-decor-cj-macrame-dowel-50x70": {
    "retail_ils": 119,
@@ -7847,8 +7880,8 @@
    ]
   },
   "wall-sconce-cj-black-swing-arm-fabric": {
-   "retail_ils": 519,
-   "retail_src": "initial-no-loss-2026-10-20",
+   "retail_ils": 719,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 95,
@@ -7887,16 +7920,16 @@
      }
     ]
    },
-   "customer_total_ils": 519,
+   "customer_total_ils": 719,
    "vs_typical_pct": 161,
-   "margin_pct": 0.2,
-   "contribution_ils": 1.09,
-   "contribution_with_fee_ils": -257.95,
-   "flag": "above-market",
+   "margin_pct": 25.1,
+   "contribution_ils": 153.03,
+   "contribution_with_fee_ils": null,
+   "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 7.0,
    "ship_estimated": false,
-   "price_note": "מנורת קיר בזרוע מתקפלת עם אהיל בד ותקע; מנורות קיר מתכווננות בישראל ₪95–293. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: המשלוח $105 פי 8 מהמוצר: לא כלכלי מהספק הזה, לחפש את אותו דגם במשלוח רגיל",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪519 ← ₪719. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪391.97 (docs/qa/margins-live-2026-12-31.md), מרווח 25.1% לפני CAC. | מנורת קיר בזרוע מתקפלת עם אהיל בד ותקע; מנורות קיר מתכווננות בישראל ₪95–293. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: המשלוח $105 פי 8 מהמוצר: לא כלכלי מהספק הזה, לחפש את אותו דגם במשלוח רגיל",
    "retail_before_no_loss_ils": 149,
    "margin_src": "studio",
    "no_loss": {
@@ -7921,8 +7954,12 @@
     "raised_from_ils": 149
    },
    "flags": [
+    "below-floor",
     "above-market"
-   ]
+   ],
+   "retail_before_fb173_ils": 519.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJYD223337102BY"
   },
   "wall-sconce-cj-travertine-cone-walnut": {
    "retail_ils": 299,
@@ -7995,8 +8032,8 @@
    ]
   },
   "wall-sconce-cj-travertine-disc-25": {
-   "retail_ils": 379,
-   "retail_src": "initial-2026-10-11",
+   "retail_ils": 489,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 294,
@@ -8028,16 +8065,16 @@
      }
     ]
    },
-   "customer_total_ils": 379,
+   "customer_total_ils": 489,
    "vs_typical_pct": -16,
-   "margin_pct": 13.3,
-   "contribution_ils": 42.84,
+   "margin_pct": 25.8,
+   "contribution_ils": 107.09,
    "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 5.0,
    "ship_estimated": false,
-   "price_note": "דיסק אבן ועץ 25 ס\"מ; מנורת טרה (אבן ועץ, 25 ס\"מ) ב-Dealteora ב-₪519.9; ₪379 עם משלוח חינם. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: עלות $38.14: לבדוק ספק אחר לאותו דיסק",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪379 ← ₪489. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪263.18 (docs/qa/margins-live-2026-12-31.md), מרווח 25.8% לפני CAC. | דיסק אבן ועץ 25 ס\"מ; מנורת טרה (אבן ועץ, 25 ס\"מ) ב-Dealteora ב-₪519.9; ₪379 עם משלוח חינם. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: עלות $38.14: לבדוק ספק אחר לאותו דיסק",
    "margin_src": "studio",
    "no_loss": {
     "date": "2026-10-20",
@@ -8061,7 +8098,10 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 379.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJYD256173701AZ"
   },
   "wall-sconce-cj-travertine-dome-15-alt": {
    "retail_ils": 299,
@@ -8141,8 +8181,8 @@
    ]
   },
   "wall-sconce-cj-travertine-dome-15-pull": {
-   "retail_ils": 449,
-   "retail_src": "initial-no-loss-2026-10-20",
+   "retail_ils": 619,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 125,
@@ -8182,16 +8222,16 @@
      }
     ]
    },
-   "customer_total_ils": 449,
+   "customer_total_ils": 619,
    "vs_typical_pct": 29,
-   "margin_pct": 1.9,
-   "contribution_ils": 7.08,
+   "margin_pct": 26.0,
+   "contribution_ils": 136.22,
    "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 6.5,
    "ship_estimated": false,
-   "price_note": "אותה כיפת טרוורטין 15 ס\"מ; מנורות טרוורטין ב-Nord Light ₪294–399; ₪299 עם משלוח חינם. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: אותו עיצוב זמין ב-wall-sconce-cj-travertine-dome-15-alt במשלוח $30 במקום $85: להזמין מהספק השני",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪449 ← ₪619. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪332.81 (docs/qa/margins-live-2026-12-31.md), מרווח 26.0% לפני CAC. | אותה כיפת טרוורטין 15 ס\"מ; מנורות טרוורטין ב-Nord Light ₪294–399; ₪299 עם משלוח חינם. מתחת לרצפת 40% ואין בעמדה חלופה יפה לפחות כמוהו שעוברת 40%: החריגה חלה, המוצר נשאר. לשיפור: אותו עיצוב זמין ב-wall-sconce-cj-travertine-dome-15-alt במשלוח $30 במקום $85: להזמין מהספק השני",
    "retail_before_no_loss_ils": 299,
    "margin_src": "studio",
    "no_loss": {
@@ -8217,7 +8257,10 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 449.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJYD223067003CX"
   },
   "wall-sconce-cj-travertine-half-bowl-15": {
    "retail_ils": 229,
@@ -8289,8 +8332,8 @@
    ]
   },
   "bath-mat-cj-solid-wood-slatted-61x45": {
-   "retail_ils": 419,
-   "retail_src": "initial-no-loss-2026-10-20",
+   "retail_ils": 579,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 69,
@@ -8329,16 +8372,16 @@
      }
     ]
    },
-   "customer_total_ils": 419,
+   "customer_total_ils": 579,
    "vs_typical_pct": 134,
-   "margin_pct": 1.4,
-   "contribution_ils": 5.08,
-   "contribution_with_fee_ils": -193.19,
-   "flag": "above-market",
+   "margin_pct": 25.8,
+   "contribution_ils": 126.63,
+   "contribution_with_fee_ils": null,
+   "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "שטיח עץ מלא כמעט לא נמכר ברשתות (שם בד או במבוק); Tirador ₪165 בבד, משטח אורן ₪399; עיצובי, 12% מתחת. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪419 ← ₪579. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪312.01 (docs/qa/margins-live-2026-12-31.md), מרווח 25.8% לפני CAC. | שטיח עץ מלא כמעט לא נמכר ברשתות (שם בד או במבוק); Tirador ₪165 בבד, משטח אורן ₪399; עיצובי, 12% מתחת. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
    "action_he": "משלוח Sensitive בלבד ($75) הורג את המוצר: לחפש ספק עם קו Eub או גרסה קלה וקטנה יותר.",
    "retail_before_no_loss_ils": 129,
    "margin_src": "studio",
@@ -8364,12 +8407,16 @@
     "raised_from_ils": 129
    },
    "flags": [
+    "below-floor",
     "above-market"
-   ]
+   ],
+   "retail_before_fb173_ils": 419.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJYD220237101AZ"
   },
   "bath-mat-cj-tufted-cotton-frame-beige-40x60": {
-   "retail_ils": 79,
-   "retail_src": "initial-no-loss-2026-10-20",
+   "retail_ils": 109,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 53,
@@ -8409,16 +8456,16 @@
      }
     ]
    },
-   "customer_total_ils": 108,
+   "customer_total_ils": 138,
    "vs_typical_pct": 37,
-   "margin_pct": 9.0,
-   "contribution_ils": 6.05,
-   "contribution_with_fee_ils": -2.31,
+   "margin_pct": 29.2,
+   "contribution_ils": 26.98,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "שטיחי כותנה נמכרים היום ב-₪53–89 (Home Style, Fox Home במבצע, Terminal X); שלנו קטן יותר, לכן ₪39. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪79 ← ₪109. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪54.62 (docs/qa/margins-live-2026-12-31.md), מרווח 29.2% לפני CAC. | שטיחי כותנה נמכרים היום ב-₪53–89 (Home Style, Fox Home במבצע, Terminal X); שלנו קטן יותר, לכן ₪39. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
    "action_he": "להציע גם את 50x80 ($8.96) או למכור בסט אמבטיה (שטיח + מגבות).",
    "retail_before_no_loss_ils": 39,
    "margin_src": "studio",
@@ -8445,11 +8492,14 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 79.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJYD289719807GT"
   },
   "bath-towels-cj-cotton-waffle-white": {
-   "retail_ils": 69,
-   "retail_src": "initial-no-loss-2026-10-20",
+   "retail_ils": 89,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 55,
@@ -8497,16 +8547,16 @@
      }
     ]
    },
-   "customer_total_ils": 98,
+   "customer_total_ils": 118,
    "vs_typical_pct": 10,
-   "margin_pct": 8.7,
-   "contribution_ils": 5.08,
-   "contribution_with_fee_ils": 11.92,
+   "margin_pct": 25.8,
+   "contribution_ils": 19.45,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "מגבת גוף נמכרת היום ב-₪65–77 (Home Style, Fox Home) ו-Zara Home וופל ₪130; וופל הוא מראה ספא, ולכן טיפוסי ₪89. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪69 ← ₪89. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪46.96 (docs/qa/margins-live-2026-12-31.md), מרווח 25.8% לפני CAC. | מגבת גוף נמכרת היום ב-₪65–77 (Home Style, Fox Home) ו-Zara Home וופל ₪130; וופל הוא מראה ספא, ולכן טיפוסי ₪89. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
    "action_he": "למכור כסט (Set A של CJ: 2 מגבות + מגבת פנים, $11.74) ב-₪129, כך המשלוח מתחלק.",
    "retail_before_no_loss_ils": 49,
    "margin_src": "studio",
@@ -8583,7 +8633,10 @@
    "flags": [
     "below-floor",
     "variant-loses-on-site"
-   ]
+   ],
+   "retail_before_fb173_ils": 69.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJMJ178243601AZ"
   },
   "ceiling-light-cj-opal-glass-drum-flush-32": {
    "retail_ils": 249,
@@ -9266,8 +9319,8 @@
    ]
   },
   "toothbrush-cup-cj-silver-travertine-cup": {
-   "retail_ils": 149,
-   "retail_src": "initial-no-loss-2026-10-20",
+   "retail_ils": 199,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 49.9,
@@ -9304,16 +9357,16 @@
      }
     ]
    },
-   "customer_total_ils": 178,
+   "customer_total_ils": 228,
    "vs_typical_pct": 50,
-   "margin_pct": 6.0,
-   "contribution_ils": 7.54,
-   "contribution_with_fee_ils": -23.6,
+   "margin_pct": 25.2,
+   "contribution_ils": 42.42,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "טרוורטין אמיתי: כוסות Tirador (פולירזין) ב-₪114, סט שיש של Tirador ב-₪347; עיצובי ולא נפוץ, לכן 9% מתחת. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪149 ← ₪199. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪107.55 (docs/qa/margins-live-2026-12-31.md), מרווח 25.2% לפני CAC. | טרוורטין אמיתי: כוסות Tirador (פולירזין) ב-₪114, סט שיש של Tirador ב-₪347; עיצובי ולא נפוץ, לכן 9% מתחת. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
    "action_he": "העלות ($19.7) גבוהה לכוס: למכור בסט עם הדיספנסר והמגש מאותו ספק.",
    "retail_before_no_loss_ils": 79,
    "margin_src": "studio",
@@ -9340,11 +9393,14 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 149.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJYD284387902BY"
   },
   "toothbrush-cup-cj-travertine-look-cup-milktea": {
-   "retail_ils": 49,
-   "retail_src": "initial-no-loss-2026-10-20",
+   "retail_ils": 69,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 20,
@@ -9384,16 +9440,16 @@
      }
     ]
    },
-   "customer_total_ils": 78,
+   "customer_total_ils": 98,
    "vs_typical_pct": 59,
-   "margin_pct": 4.5,
-   "contribution_ils": 1.87,
-   "contribution_with_fee_ils": 1.11,
+   "margin_pct": 30.1,
+   "contribution_ils": 17.59,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "כוסות מברשות נמכרות היום ב-₪20–35 (Fox Home, Terminal X במבצע) ו-Tirador ₪114; לבד, עם משלוח, רק ₪19 נשאר מתחת לטיפוסי. לבד הסה\"כ ללקוח קרוב לטיפוסי בגלל דמי המשלוח: פריט תוספת לסל (חינם מ-₪299) או לסט. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪49 ← ₪69. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪33.63 (docs/qa/margins-live-2026-12-31.md), מרווח 30.1% לפני CAC. | כוסות מברשות נמכרות היום ב-₪20–35 (Fox Home, Terminal X במבצע) ו-Tirador ₪114; לבד, עם משלוח, רק ₪19 נשאר מתחת לטיפוסי. לבד הסה\"כ ללקוח קרוב לטיפוסי בגלל דמי המשלוח: פריט תוספת לסל (חינם מ-₪299) או לסט. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
    "action_he": "פריט תוספת בלבד, בסט הטרוורטין.",
    "addon_only": true,
    "retail_before_no_loss_ils": 19,
@@ -9439,7 +9495,10 @@
    "flags": [
     "below-floor",
     "variant-loses-on-site"
-   ]
+   ],
+   "retail_before_fb173_ils": 49.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJYD302931304DW"
   },
   "vanity-sconces-cj-flat-halo-disc-white": {
    "retail_ils": 79,
@@ -11613,8 +11672,8 @@
    ]
   },
   "mug-set-cj-oat-speckled-round-mug-wood-saucer": {
-   "retail_ils": 89,
-   "retail_src": "initial-no-loss-2026-10-20",
+   "retail_ils": 119,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 19,
@@ -11646,16 +11705,16 @@
      }
     ]
    },
-   "customer_total_ils": 118,
+   "customer_total_ils": 148,
    "vs_typical_pct": 141,
-   "margin_pct": 8.0,
-   "contribution_ils": 6.02,
-   "contribution_with_fee_ils": -25.13,
-   "flag": "above-market",
+   "margin_pct": 26.7,
+   "contribution_ils": 26.96,
+   "contribution_with_fee_ils": null,
+   "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 6.5,
    "ship_estimated": false,
-   "price_note": "ספל אבנית: Fox Home ₪21, IKEA ₪19, כוס עם תחתית עץ ~₪23 (DreamChef); לבד, עם משלוח, רק ₪19 נשאר מתחת לטיפוסי. לבד הסה\"כ ללקוח קרוב לטיפוסי בגלל דמי המשלוח: פריט תוספת לסל (חינם מ-₪299) או לסט. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪89 ← ₪119. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪62.24 (docs/qa/margins-live-2026-12-31.md), מרווח 26.7% לפני CAC. | ספל אבנית: Fox Home ₪21, IKEA ₪19, כוס עם תחתית עץ ~₪23 (DreamChef); לבד, עם משלוח, רק ₪19 נשאר מתחת לטיפוסי. לבד הסה\"כ ללקוח קרוב לטיפוסי בגלל דמי המשלוח: פריט תוספת לסל (חינם מ-₪299) או לסט. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
    "action_he": "פריט תוספת; גם כסט של 3 (₪99) המשלוח גבוה מדי: לבקש ציטוט לשלושה יחד או ספל קל יותר.",
    "addon_only": true,
    "retail_before_no_loss_ils": 19,
@@ -11682,12 +11741,16 @@
     "raised_from_ils": 19
    },
    "flags": [
+    "below-floor",
     "above-market"
-   ]
+   ],
+   "retail_before_fb173_ils": 89.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJYD238051601AZ"
   },
   "open-shelf-ceramics-cj-morandi-matte-bottle-set": {
-   "retail_ils": 139,
-   "retail_src": "initial-no-loss-2026-10-20",
+   "retail_ils": 199,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 2,
    "il_value": {
     "low": 74,
@@ -11725,16 +11788,16 @@
      }
     ]
    },
-   "customer_total_ils": 168,
+   "customer_total_ils": 228,
    "vs_typical_pct": 41,
-   "margin_pct": 5.5,
-   "contribution_ils": 6.45,
-   "contribution_with_fee_ils": -17.1,
+   "margin_pct": 27.4,
+   "contribution_ils": 46.15,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": 6.5,
    "ship_estimated": false,
-   "price_note": "שני אגרטלים קטנים; ב-IKEA כל אחד ₪29–59, ב-Zara Home ‏₪269; זוג, ולכן 9% מתחת. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪139 ← ₪199. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪103.82 (docs/qa/margins-live-2026-12-31.md), מרווח 27.4% לפני CAC. | שני אגרטלים קטנים; ב-IKEA כל אחד ₪29–59, ב-Zara Home ‏₪269; זוג, ולכן 9% מתחת. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
    "retail_before_no_loss_ils": 79,
    "margin_src": "studio",
    "no_loss": {
@@ -11762,7 +11825,10 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 139.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJJJJTJT21870-M"
   },
   "paper-towel-holder-aliexpress-1pc-bamboo-paper-towel-316063": {
    "retail_ils": 39,
@@ -12700,9 +12766,9 @@
    ]
   },
   "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4": {
-   "retail_ils": 59,
-   "retail_src": "initial-no-loss-2026-10-20",
-   "price_for_qty": 1,
+   "retail_ils": 99,
+   "retail_src": "fb173-2027-01-01 (set of four)",
+   "price_for_qty": 4,
    "il_value": {
     "low": 29,
     "typical": 79,
@@ -12731,16 +12797,16 @@
      }
     ]
    },
-   "customer_total_ils": 88,
+   "customer_total_ils": 128,
    "vs_typical_pct": 11,
-   "margin_pct": 12.9,
-   "contribution_ils": 6.43,
-   "contribution_with_fee_ils": 13.27,
-   "flag": "below-floor",
+   "margin_pct": 42.3,
+   "contribution_ils": 35.53,
+   "contribution_with_fee_ils": null,
+   "flag": "ok",
    "slot_alternative_ok": false,
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "ארבעה ווי עץ מלא; מתלים פשוטים ב-IKEA ‏₪29–69, ווי עץ מעוצבים בחנויות עיצוב יקרים יותר. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪59 ← ₪99. ארבע יחידות בהזמנה (sell_qty 4); קודם נשלחה אחת. נחיתה חיה ₪38.48 (docs/qa/margins-live-2026-12-31.md), מרווח 42.3% לפני CAC. | ארבעה ווי עץ מלא; מתלים פשוטים ב-IKEA ‏₪29–69, ווי עץ מעוצבים בחנויות עיצוב יקרים יותר. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
    "retail_before_no_loss_ils": 39,
    "margin_src": "studio",
    "no_loss": {
@@ -12765,8 +12831,12 @@
     "raised_from_ils": 39
    },
    "flags": [
-    "below-floor"
-   ]
+    "ok"
+   ],
+   "retail_before_fb173_ils": 59,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "sell_qty": 4,
+   "retail_sku": "CJYD189371108HS"
   },
   "wall-sconce-cj-wavy-linen-flush-25": {
    "retail_ils": 209,
@@ -14730,8 +14800,8 @@
    ]
   },
   "floor-lamp-cj-pleated-walnut-stem-158": {
-   "retail_ils": 769,
-   "retail_src": "initial-no-loss-2026-10-20",
+   "retail_ils": 1069,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 245,
@@ -14768,16 +14838,16 @@
      }
     ]
    },
-   "customer_total_ils": 769,
+   "customer_total_ils": 1069,
    "vs_typical_pct": 93,
-   "margin_pct": 0.4,
-   "contribution_ils": 2.54,
+   "margin_pct": 25.4,
+   "contribution_ils": 230.44,
    "contribution_with_fee_ils": null,
-   "flag": "above-market",
+   "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "מנורה עומדת פליסה על עמוד: IKEA ‏₪245–495, LEDmarket ‏₪651. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪769 ← ₪1069. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪580.44 (docs/qa/margins-live-2026-12-31.md), מרווח 25.4% לפני CAC. | מנורה עומדת פליסה על עמוד: IKEA ‏₪245–495, LEDmarket ‏₪651. אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
    "action_he": "משלוח Sensitive ‏$145: רק עם מלאי בישראל (מנורה נמכרת היטב, 58 מכירות).",
    "retail_before_no_loss_ils": 349,
    "margin_src": "studio",
@@ -14812,9 +14882,13 @@
     "raised_from_ils": 349
    },
    "flags": [
+    "below-floor",
     "above-market",
     "variant-loses-on-site"
-   ]
+   ],
+   "retail_before_fb173_ils": 769.0,
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_sku": "CJYD224754407GT"
   },
   "nightstand-tray-cj-travertine-look-rect-milktea": {
    "retail_ils": 129,
@@ -15360,8 +15434,8 @@
    "updated_at": "2026-12-10T00:00:00Z"
   },
   "throw-cj-cotton-linen-light-gray-200x230": {
-   "retail_ils": 229,
-   "retail_src": "initial-2026-10-11",
+   "retail_ils": 299,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "il_value": {
     "low": 95,
@@ -15399,16 +15473,16 @@
      }
     ]
    },
-   "customer_total_ils": 258,
+   "customer_total_ils": 299,
    "vs_typical_pct": -14,
-   "margin_pct": 13.4,
-   "contribution_ils": 26.04,
-   "contribution_with_fee_ils": 48.07,
+   "margin_pct": 26.0,
+   "contribution_ils": 65.82,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "2026-12-31, docs/qa/variant-fixes-2026-12-31.md: המק\"ט שנמכר הוא עכשיו האפור הבהיר (CJYD280287002BY), באותה עלות; המחיר לא שונה. הצעת המשלוח של היום $31.11 (בחישוב $27.05). | שמיכה/כיסוי כותנה-פשתן גדול: IKEA ‏₪95–125 (150x200), Cotton Club ‏₪380, Zara Home ‏₪479 (140x190). אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪229 ← ₪299. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪160.12 (docs/qa/margins-live-2026-12-31.md), מרווח 26.0% לפני CAC. | 2026-12-31, docs/qa/variant-fixes-2026-12-31.md: המק\"ט שנמכר הוא עכשיו האפור הבהיר (CJYD280287002BY), באותה עלות; המחיר לא שונה. הצעת המשלוח של היום $31.11 (בחישוב $27.05). | שמיכה/כיסוי כותנה-פשתן גדול: IKEA ‏₪95–125 (150x200), Cotton Club ‏₪380, Zara Home ‏₪479 (140x190). אין בעמדה חלופה שמגיעה ל-40% בציון עיצוב שווה או גבוה: החריג יכול לחול.",
    "margin_src": "studio",
    "no_loss": {
     "date": "2026-10-20",
@@ -15434,7 +15508,8 @@
     "below-floor"
    ],
    "retail_sku": "CJYD280287002BY",
-   "updated_at": "2026-12-31T00:00:00Z"
+   "updated_at": "2027-01-01T00:00:00Z",
+   "retail_before_fb173_ils": 229.0
   },
   "throw-cj-cotton-waffle-ruffle-khaki-150x200": {
    "retail_ils": 259,
@@ -17890,8 +17965,8 @@
    "retail_sku": "CJJT316296205EV"
   },
   "cutting-boards-cj-acacia-paddle-pair-43-35": {
-   "retail_ils": 149,
-   "retail_src": "initial-2026-10-18",
+   "retail_ils": 199,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "price_for_qty": 1,
    "sell_qty": 1,
    "sale_contains": "זוג משוטי שיטה: H 43×25 + D 35×25 (העלות בכרטיס $5.98 היא כבר לזוג)",
@@ -17915,7 +17990,7 @@
     }
    ],
    "shipping_cost_usd": 26.33,
-   "updated_at": "2026-12-31T00:00:00Z",
+   "updated_at": "2027-01-01T00:00:00Z",
    "il_value": {
     "low": 125.86,
     "typical": 170,
@@ -17947,16 +18022,16 @@
     ],
     "date": "2026-10-18"
    },
-   "customer_total_ils": 178,
+   "customer_total_ils": 228,
    "vs_typical_pct": 5,
-   "margin_pct": 4.3,
-   "contribution_ils": 5.37,
-   "contribution_with_fee_ils": 46.21,
+   "margin_pct": 25.7,
+   "contribution_ils": 43.35,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "slot_alternative_ok": false,
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "2026-12-31, docs/qa/variant-fixes-2026-12-31.md: ₪149 לא שונה. הסט הוא שני מק\"טים (set_parts), והמשלוח הוא סכום ההצעות של היום: $14.69 + $11.64 = $26.33 (קודם $20.63). נחיתה ₪106.62, תרומה ₪5.37, ‏4.3% לפני CAC. | עלות המכירה $5.98 + משלוח $20.63 (נוסחת הסטודיו לכל הסט) = נחיתה ₪87.8. מחיר ₪149 מהליקוט (round5-storage-rooms.json), לפי שווי בישראל (ה.10): typical ₪170. מתחת לרף 40% (ה.11).",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪149 ← ₪199. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪106.62 (docs/qa/margins-live-2026-12-31.md), מרווח 25.7% לפני CAC. | 2026-12-31, docs/qa/variant-fixes-2026-12-31.md: ₪149 לא שונה. הסט הוא שני מק\"טים (set_parts), והמשלוח הוא סכום ההצעות של היום: $14.69 + $11.64 = $26.33 (קודם $20.63). נחיתה ₪106.62, תרומה ₪5.37, ‏4.3% לפני CAC. | עלות המכירה $5.98 + משלוח $20.63 (נוסחת הסטודיו לכל הסט) = נחיתה ₪87.8. מחיר ₪149 מהליקוט (round5-storage-rooms.json), לפי שווי בישראל (ה.10): typical ₪170. מתחת לרף 40% (ה.11).",
    "results_row": {
     "file": "data/leads/final-2026-10-13/results/round5-storage-rooms.json",
     "margin_pct": 19.2
@@ -17990,7 +18065,8 @@
    "flags": [
     "below-floor"
    ],
-   "retail_sku": "CJCJ294695508HS"
+   "retail_sku": "CJCJ294695508HS",
+   "retail_before_fb173_ils": 149.0
   },
   "condiment-set-cj-kiln-stoneware-oil-cruet-trio": {
    "retail_ils": 199,
@@ -18552,19 +18628,19 @@
    }
   },
   "ceiling-lights-cj-silk-pumpkin-lantern-30": {
-   "retail_ils": 219,
-   "retail_src": "initial-2026-11-25",
+   "retail_ils": 309,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "retail_sku": "CJYD243199105EV",
    "price_for_qty": 1,
    "sale_contains": "מנורת תלייה אחת, פנס משי שטוח 30 ס\"מ, אור חם (CJYD243199105EV)",
-   "customer_total_ils": 248,
-   "margin_pct": 6.3,
-   "contribution_ils": 11.72,
-   "contribution_with_fee_ils": 33.75,
+   "customer_total_ils": 309,
+   "margin_pct": 26.9,
+   "contribution_ils": 70.32,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "₪219 ליחידה: profit-fix 2026-10-11 (rest-lighting.json, losses[4]), 6.3%. עלות $24.88 + CJPacket Eub $21.62 (המק\"ט שבחדר, shipping_il בכרטיס; 1.42 ק\"ג) = נחיתה ₪153.4. הזוג למסדרון ב-₪499 (losses[3]) לא נכתב כאן. אין בריפו השוואות ישראליות לגודל 30. העותק בחדרי הילדים קורא את השורה הזו (mirror_of) ונשאר חסום שם (אין CE).",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪219 ← ₪309. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪163.22 (docs/qa/margins-live-2026-12-31.md), מרווח 26.9% לפני CAC. | ₪219 ליחידה: profit-fix 2026-10-11 (rest-lighting.json, losses[4]), 6.3%. עלות $24.88 + CJPacket Eub $21.62 (המק\"ט שבחדר, shipping_il בכרטיס; 1.42 ק\"ג) = נחיתה ₪153.4. הזוג למסדרון ב-₪499 (losses[3]) לא נכתב כאן. אין בריפו השוואות ישראליות לגודל 30. העותק בחדרי הילדים קורא את השורה הזו (mirror_of) ונשאר חסום שם (אין CE).",
    "action_he": "CE לא מוצהר ו-'≤36V' בליסטינג: לאמת CE ו-220V/E27 לפני מכירה. בחדרי הילדים חסום עד CE (kids.json).",
    "source": {
     "record": "data/leads/profit-fix-2026-10-11/rest-lighting.json",
@@ -18600,7 +18676,9 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 219.0,
+   "updated_at": "2027-01-01T00:00:00Z"
   },
   "pillowcases-cj-washed-linen-double-ruffle-48x74": {
    "retail_ils": 149,
@@ -18855,8 +18933,8 @@
    ]
   },
   "toilet-brush-cj-fluted-ceramic-holder-black-handle": {
-   "retail_ils": 89,
-   "retail_src": "initial-2026-11-25",
+   "retail_ils": 129,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "retail_sku": "CJYD254508501AZ",
    "price_for_qty": 1,
    "sale_contains": "מברשת אסלה עם מחזיק קרמי מחורץ וידית שחורה, טרקוטה-חום",
@@ -18886,14 +18964,14 @@
     "basis": "ההשוואות מהערות הכרטיס (final-round 2026-10-13); הקישורים כפי שבהערות, בלי שיוך לכל השוואה",
     "date": "2026-11-25"
    },
-   "customer_total_ils": 118,
-   "margin_pct": 6.7,
-   "contribution_ils": 5.06,
-   "contribution_with_fee_ils": 27.09,
+   "customer_total_ils": 158,
+   "margin_pct": 28.6,
+   "contribution_ils": 31.23,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "₪89: מחיר הרשומה (cj-zendrop-bath.json, bath/toilet-brush), שנגזר מ-Home Center (מברשת עם מעמד ₪89.90), 6.7%. עלות $5.03 + CJPacket Eub $13.56 (המק\"ט שבחדר, shipping_il בכרטיס; 760 ג') = נחיתה ₪61.3. נקודת האיזון ₪83: המחיר שלא מפסיד הוא ₪89. מתחת לרף 40% (ה.11).",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪89 ← ₪129. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪65.57 (docs/qa/margins-live-2026-12-31.md), מרווח 28.6% לפני CAC. | ₪89: מחיר הרשומה (cj-zendrop-bath.json, bath/toilet-brush), שנגזר מ-Home Center (מברשת עם מעמד ₪89.90), 6.7%. עלות $5.03 + CJPacket Eub $13.56 (המק\"ט שבחדר, shipping_il בכרטיס; 760 ג') = נחיתה ₪61.3. נקודת האיזון ₪83: המחיר שלא מפסיד הוא ₪89. מתחת לרף 40% (ה.11).",
    "source": {
     "record": "data/leads/final-2026-10-13/results/cj-zendrop-bath.json",
     "card": "data/products/bath/toilet-brush/toilet-brush-cj-fluted-ceramic-holder-black-handle.json",
@@ -18925,7 +19003,9 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 89.0,
+   "updated_at": "2027-01-01T00:00:00Z"
   },
   "accent-sconces-cj-travertine-block-updown-8x16": {
    "retail_ils": 299,
@@ -19102,20 +19182,20 @@
    ]
   },
   "pendant-cj-silk-ribbed-pumpkin-40": {
-   "retail_ils": 369,
-   "retail_src": "initial-no-loss-2026-11-28",
+   "retail_ils": 289,
+   "retail_src": "fb173-2027-01-01 (the 30 cm, its price on the site unchanged)",
    "retail_before_no_loss_ils": 329,
-   "retail_sku": "CJYD304604003CX",
+   "retail_sku": "CJYD304604001AZ",
    "price_for_qty": 1,
-   "sale_contains": "מנורה תלויה אחת: פנס משי מצולע 50 ס\"מ, אור חם, ‏220V (Warm Light-50CM), התקנה קבועה",
-   "customer_total_ils": 369,
-   "margin_pct": 0.5,
-   "contribution_ils": 1.62,
+   "sale_contains": "מנורה תלויה אחת: פנס משי מצולע 30 ס\"מ, אור חם, ‏220V (Warm Light-30CM), התקנה קבועה",
+   "customer_total_ils": 318,
+   "margin_pct": 20.6,
+   "contribution_ils": 50.5,
    "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "₪369: המחיר הנמוך שלא מפסיד (ה.13) במק\"ט שבחדר. מקור המחיר: ₪329, profit-fix 2026-10-11 (lighting.json, living-room/pendant), שנקבע למידה 40 ס\"מ של אותו ליסטינג; המק\"ט שבחדר הוא 50 ס\"מ; הוא מתחת למחיר הזה, ולכן הועלה. עלות $35.59 (ה-API של CJ ב-2026-11-28, כמו בכרטיס) + CJPacket Eub 12-50 $48.5 (הצעת CJ 2026-11-28, המק\"ט שבחדר) = נחיתה ₪277.5, מרווח 0.5% לפני CAC. מתחת לרף 40% (ה.11). וריאנט שהאתר גוזר מפסיד במחיר הנגזר; האתר מרצפן אותו במחיר שלו (SITE1).",
+   "price_note": "FB173 (2027-01-01, הבעלים): ה-50 ס\"מ מפסיד ב-₪369 ומוחזק. המק\"ט של הכרטיס הוא עכשיו 30 ס\"מ, ב-₪289, המחיר שהאתר כבר גבה עליו; 40 ס\"מ נשאר ₪339. שום מחיר לא השתנה. | ₪369: המחיר הנמוך שלא מפסיד (ה.13) במק\"ט שבחדר. מקור המחיר: ₪329, profit-fix 2026-10-11 (lighting.json, living-room/pendant), שנקבע למידה 40 ס\"מ של אותו ליסטינג; המק\"ט שבחדר הוא 50 ס\"מ; הוא מתחת למחיר הזה, ולכן הועלה. עלות $35.59 (ה-API של CJ ב-2026-11-28, כמו בכרטיס) + CJPacket Eub 12-50 $48.5 (הצעת CJ 2026-11-28, המק\"ט שבחדר) = נחיתה ₪277.5, מרווח 0.5% לפני CAC. מתחת לרף 40% (ה.11). וריאנט שהאתר גוזר מפסיד במחיר הנגזר; האתר מרצפן אותו במחיר שלו (SITE1).",
    "source": {
     "record": "data/leads/profit-fix-2026-10-11/lighting.json",
     "card": "data/products/pendant/pendant-cj-silk-ribbed-pumpkin-40.json",
@@ -19192,7 +19272,13 @@
    "flags": [
     "below-floor",
     "variant-loses-on-site"
-   ]
+   ],
+   "sku_retail_ils": {
+    "CJYD304604004DW": 289,
+    "CJYD304604002BY": 339,
+    "CJYD304604005EV": 339
+   },
+   "updated_at": "2027-01-01T00:00:00Z"
   },
   "nightstand-tray-cj-black-walnut-rect-tray": {
    "retail_ils": 89,
@@ -19984,8 +20070,8 @@
    ]
   },
   "bowl-cj-burnt-paulownia-footed-bowl-23": {
-   "retail_ils": 79,
-   "retail_src": "initial-no-loss-2026-11-28",
+   "retail_ils": 109,
+   "retail_src": "fb173-2027-01-01 (25% floor)",
    "retail_before_no_loss_ils": 75,
    "retail_sku": "CJJT276748902BY",
    "price_for_qty": 1,
@@ -20026,15 +20112,15 @@
     "basis": "price_basis_he של הרשומה (wave2-ceramics-textiles.json): 'טיפוסי ~₪85'",
     "date": "2026-11-28"
    },
-   "customer_total_ils": 108,
+   "customer_total_ils": 138,
    "vs_typical_pct": 27,
-   "margin_pct": 8.4,
-   "contribution_ils": 5.62,
-   "contribution_with_fee_ils": 27.65,
+   "margin_pct": 29.1,
+   "contribution_ils": 26.85,
+   "contribution_with_fee_ils": null,
    "flag": "below-floor",
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "₪79: המחיר הנמוך שלא מפסיד (ה.13) במק\"ט שבחדר. מקור המחיר: ₪75, מחיר העמדה ברשומה (wave2-ceramics-textiles.json, dining-room/bowl); הוא מתחת למחיר הזה, ולכן הועלה. עלות $6.47 (ה-API של CJ ב-2026-11-28, כמו בכרטיס) + CJPacket Eub 12-50 $9.65 (הצעת CJ 2026-11-28, המק\"ט שבחדר) = נחיתה ₪53.2, מרווח 8.4% לפני CAC. מתחת לרף 40% (ה.11).",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪79 ← ₪109. המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה. נחיתה חיה ₪54.75 (docs/qa/margins-live-2026-12-31.md), מרווח 29.1% לפני CAC. | ₪79: המחיר הנמוך שלא מפסיד (ה.13) במק\"ט שבחדר. מקור המחיר: ₪75, מחיר העמדה ברשומה (wave2-ceramics-textiles.json, dining-room/bowl); הוא מתחת למחיר הזה, ולכן הועלה. עלות $6.47 (ה-API של CJ ב-2026-11-28, כמו בכרטיס) + CJPacket Eub 12-50 $9.65 (הצעת CJ 2026-11-28, המק\"ט שבחדר) = נחיתה ₪53.2, מרווח 8.4% לפני CAC. מתחת לרף 40% (ה.11).",
    "source": {
     "record": "data/leads/final-2026-10-13/results/wave2-ceramics-textiles.json",
     "card": "data/products/dining/bowl/bowl-cj-burnt-paulownia-footed-bowl-23.json",
@@ -20080,7 +20166,9 @@
    },
    "flags": [
     "below-floor"
-   ]
+   ],
+   "retail_before_fb173_ils": 79.0,
+   "updated_at": "2027-01-01T00:00:00Z"
   },
   "bowl-cj-matte-black-bowl-20": {
    "retail_ils": 69,
@@ -27450,19 +27538,19 @@
    "retail_sku": "CJYD243663604DW"
   },
   "wall-hooks-cj-walnut-block-peg-set-of-4": {
-   "retail_ils": 79,
-   "retail_src": "fb101-2026-12-17 (FB43 40%)",
-   "price_for_qty": 1,
-   "customer_total_ils": 108,
-   "margin_pct": 44.3,
-   "contribution_ils": 29.67,
+   "retail_ils": 89,
+   "retail_src": "fb173-2027-01-01 (set of four)",
+   "price_for_qty": 4,
+   "customer_total_ils": 118,
+   "margin_pct": 42.1,
+   "contribution_ils": 31.76,
    "flag": "ok",
    "flags": [
     "ok",
     "market-check-pending"
    ],
    "ship_estimated": false,
-   "price_note": "FB101 (2026-12-17): ₪79 ל-1 יח'. FB43 40%. נחיתה ₪29.14 (עלות $4.48, משלוח: ידני (data/economics/products.json shipping_cost_usd)), תרומה ₪29.67, 44.3% לפני CAC. שוק: לא נבדק (market-check-pending). CJ: ליסטינג ומחיר אומתו ב-API ב-2026-12-17.",
+   "price_note": "FB173 (2027-01-01, הבעלים): ₪79 ← ₪89. ארבע יחידות בהזמנה (sell_qty 4); קודם נשלחה אחת. נחיתה חיה ₪34.65 (docs/qa/margins-live-2026-12-31.md), מרווח 42.1% לפני CAC. | FB101 (2026-12-17): ₪79 ל-1 יח'. FB43 40%. נחיתה ₪29.14 (עלות $4.48, משלוח: ידני (data/economics/products.json shipping_cost_usd)), תרומה ₪29.67, 44.3% לפני CAC. שוק: לא נבדק (market-check-pending). CJ: ליסטינג ומחיר אומתו ב-API ב-2026-12-17.",
    "source": {
     "fb101": {
      "date": "2026-12-17",
@@ -27476,9 +27564,12 @@
      "freight_quote": "CJ freight API 2026-12-17: CJPacket Eub 12-50 d $4.35"
     }
    },
-   "updated_at": "2026-12-17T00:00:00Z",
+   "updated_at": "2027-01-01T00:00:00Z",
    "retail_sku": "CJJJJTJT09286-Black",
-   "shipping_cost_usd": 4.35
+   "shipping_cost_usd": 4.35,
+   "retail_before_fb173_ils": 79,
+   "contribution_with_fee_ils": null,
+   "sell_qty": 4
   },
   "wall-hooks-cj-rattan-oval-frame-3-hooks-40": {
    "retail_ils": 169,

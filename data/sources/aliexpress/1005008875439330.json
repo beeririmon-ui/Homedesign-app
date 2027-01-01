@@ -3,7 +3,7 @@
  "id": "1005008875439330",
  "sections": {
   "product": {
-   "fetched_at": "2026-12-31T15:21:02+00:00",
+   "fetched_at": "2027-01-01T10:51:02+00:00",
    "endpoint": "aliexpress.ds.product.get",
    "params": {
     "ship_to_country": "IL",
@@ -22,7 +22,7 @@
        "currency_code": "USD",
        "sku_price": "81.98",
        "offer_bulk_sale_price": "40.99",
-       "sku_available_stock": 95,
+       "sku_available_stock": 94,
        "id": "180:200002567;200000795:173#Square White Base",
        "ae_sku_property_dtos": [
         {
@@ -656,12 +656,12 @@
     },
     "rsp_code": 200,
     "rsp_msg": "Call succeeds",
-    "request_id": "0baf053b17987304623618275",
-    "_trace_id_": "2140d36117987304623594017e0dd1"
+    "request_id": "0bb49d8517988006624085726",
+    "_trace_id_": "2140d36217988006624071694e0f45"
    }
   },
   "freight:12000047046673691:IL:2": {
-   "fetched_at": "2026-12-31T15:26:55+00:00",
+   "fetched_at": "2027-01-01T10:47:08+00:00",
    "endpoint": "aliexpress.ds.freight.query",
    "params": {
     "quantity": 2,
@@ -679,9 +679,9 @@
       "company": "AliExpress Standard for Special Goods",
       "fee": 0.0,
       "currency": null,
-      "days_min": 28,
-      "days_max": 37,
-      "estimated": "Jan. 28 - Feb. 06",
+      "days_min": 25,
+      "days_max": 34,
+      "estimated": "Jan. 26 - Feb. 04",
       "tracking": true,
       "free_shipping": true,
       "ship_from": "CN",
@@ -693,8 +693,8 @@
       "company": "AliExpress standard shipping",
       "fee": 20.52,
       "currency": "USD",
-      "days_min": 22,
-      "days_max": 31,
+      "days_min": 21,
+      "days_max": 30,
       "estimated": "Jan 22 - 31",
       "tracking": true,
       "free_shipping": false,
@@ -710,6 +710,73 @@
     "sku_id": "12000047046673691",
     "country": "IL",
     "qty": 2,
+    "raw": null
+   }
+  },
+  "freight:12000047046673691:IL:1": {
+   "fetched_at": "2027-01-01T10:47:06+00:00",
+   "endpoint": "aliexpress.ds.freight.query",
+   "params": {
+    "quantity": 1,
+    "shipToCountry": "IL",
+    "productId": "1005008875439330",
+    "selectedSkuId": "12000047046673691",
+    "language": "en_US",
+    "locale": "en_US",
+    "currency": "USD"
+   },
+   "payload": {
+    "options": [
+     {
+      "code": "CAINIAO_STANDARD_SG",
+      "company": "AliExpress Standard for Special Goods",
+      "fee": 0.0,
+      "currency": null,
+      "days_min": 25,
+      "days_max": 34,
+      "estimated": "Jan. 26 - Feb. 04",
+      "tracking": true,
+      "free_shipping": true,
+      "ship_from": "CN",
+      "stock": null,
+      "guaranteed_days": "60"
+     },
+     {
+      "code": "CAINIAO_STANDARD",
+      "company": "AliExpress standard shipping",
+      "fee": 9.61,
+      "currency": "USD",
+      "days_min": 21,
+      "days_max": 30,
+      "estimated": "Jan 22 - 31",
+      "tracking": true,
+      "free_shipping": false,
+      "ship_from": "CN",
+      "stock": null,
+      "guaranteed_days": "60"
+     },
+     {
+      "code": "CAINIAO_PREMIUM",
+      "company": "AliExpress Premium shipping",
+      "fee": 50.99,
+      "currency": "USD",
+      "days_min": 19,
+      "days_max": 27,
+      "estimated": "Jan 20 - 28",
+      "tracking": true,
+      "free_shipping": false,
+      "ship_from": "CN",
+      "stock": null,
+      "guaranteed_days": "60"
+     }
+    ],
+    "success": true,
+    "code": 200,
+    "msg": "Call succeeds",
+    "item_id": "1005008875439330",
+    "sku_id": "12000047046673691",
+    "country": "IL",
+    "qty": 1,
     "raw": null
    }
   }

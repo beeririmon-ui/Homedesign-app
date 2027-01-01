@@ -47,7 +47,8 @@ final round) and is flagged.
   python3 -I scripts/economics/no_loss.py --report            # report mode: writes data/economics/no-loss-report-<date>.json
                                                               # and .md, touches no data
   python3 -I scripts/economics/no_loss.py --check             # invariants of the computation; exit 1 when a product (not
-                                                              # owner-set, not express-only) loses at its current price,
+                                                              # owner-set, not express-only, not held by the site's
+                                                              # tools/tour/holds.json) loses at its current price,
                                                               # exit 2 when an invariant fails
   python3 -I scripts/economics/no_loss.py --check-derived     # SITE1 (2026-11-03): every derived scenario the site sells
                                                               # (an option, one piece of a set) at the site's price, which is
@@ -1583,6 +1584,17 @@ def write_report(res: dict, date: str) -> tuple[Path, Path]:
 
 # --------------------------------------------------------------------------- check
 
+def held_cards(ctx: Ctx, path: Path | None = None) -> set[str]:
+    """The cards the site sells nowhere (site/tools/tour/holds.json `cards`), and a held card's copies (`mirror_of`), as
+    site/tools/build-catalog.ts reads them. FB173 (2027-01-01): a held product that loses is not a sale that loses; when its
+    hold is lifted it counts again."""
+    f = path or ROOT / "site" / "tools" / "tour" / "holds.json"
+    held = set((Ctx._read_json(f).get("cards") or {}).keys())
+    copies = {p["id"] for p in ctx.products
+              for m in [re.search(r"mirror_of:\s*([a-z0-9][a-z0-9-]*[a-z0-9])", str(p.get("notes") or ""))] if m and m.group(1) in held}
+    return held | copies
+
+
 def check(res: dict) -> tuple[list[str], list[dict]]:
     """Invariants of the computation (exit 2 when one fails) and the products whose headline (the room SKU in its sale
     units, by the default method) loses at the current sale price (exit 1)."""
@@ -2263,6 +2275,11 @@ def main(argv: list[str]) -> int:
         bad, losing = check(res)
         for b in bad:
             print("INVARIANT", b)
+        held = held_cards(res["ctx"])
+        for r in losing:
+            if r["id"] in held:
+                print(f"HELD {r['id']} loses at ₪{r['current_sale_price_ils']:g} and is not sold (site/tools/tour/holds.json)")
+        losing = [r for r in losing if r["id"] not in held]
         for r in losing:
             h = r["headline_at_current"]
             print(f"LOSS {r['id']} sale price ₪{r['current_sale_price_ils']:g} headline ₪{h['contribution_ils']:g} ({h['method']}; {h['quantity']} יח') -> ₪{r['proposed_price_ils']:g}")

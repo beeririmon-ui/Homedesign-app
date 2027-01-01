@@ -21,6 +21,9 @@ const voltageHe = (raw: string): string => {
   return m ? `${m[1]}V` : raw;
 };
 
+/** FB172 (the owner, 2027-01-01): a lamp that needs a converter its supplier does not ship says so on its page */
+export const CONVERTER_HE = 'נדרש ממיר מתח, אינו כלול';
+
 export type SafetyLine = { text: string; href?: string };
 
 /** The Hebrew lines of the row, in a fixed order. Never a claim the card does not make. */
@@ -45,6 +48,7 @@ export function safetyLinesHe(s: PublicSafety | null | undefined): SafetyLine[] 
   else if (s.power === 'battery') lines.push({ text: 'פועלת על סוללות' });
   else if (s.power === 'usb') lines.push({ text: 'הזנה בחיבור USB' });
   if (s.voltage) lines.push({ text: `מתח ${voltageHe(s.voltage)}` });
+  if (s.converter === 'not-included') lines.push({ text: CONVERTER_HE });
   for (const c of certificates)
     lines.push({
       text: c.seller_claim ? `${c.name}: טענת המוכר, אין מסמך` : c.verified ? `תעודה: ${c.name}` : `תעודה: ${c.name} (לפי הספק, לא אומתה)`,

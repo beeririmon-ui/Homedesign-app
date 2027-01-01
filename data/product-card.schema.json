@@ -113,6 +113,7 @@
         "power": { "enum": ["plug", "wired", "battery", "usb", "none", null] },
         "plug_type": { "type": ["string", "null"], "description": "למשל EU, IL, UK" },
         "voltage": { "type": ["string", "null"], "description": "למשל 220-240V" },
+        "converter": { "enum": ["not-included", null], "description": "FB172/FB173 (2027-01-01): מנורה שהמקור כותב שהיא צריכה ממיר מתח, והספק לא שולח אותו: not-included, והדף אומר 'נדרש ממיר מתח, אינו כלול'. רק כשהמקור כותב את זה; '≤36V' לבדו לא מספיק. null או חסר = לא נאמר כלום" },
         "certificates": {
           "type": "array",
           "description": "תעודה = מסמך עם קישור. בלי url רק כשהתעודה היא טענת המוכר (source: seller-claim), ואז האתר והסטודיו מציגים אותה כטענת מוכר, לא כמסמך מאומת (SCH1, 2026-11-03, החלטת המשתמש בניגוד להמלצה)",

@@ -14,7 +14,7 @@ import type { PublicSafety } from '@hd/shared/safety';
 import { safetyLinesHe } from '@hd/shared/safety-lines';
 import { kidsNotes } from '../lib/contents';
 import { repoPath, sitePath } from '../lib/paths';
-import { changes66, GONE, isOpen, openIn, replaced66 } from '../lib/mock66';
+import { changes66, GONE, isOpen, LEADS, openIn, replaced66 } from '../lib/mock66';
 import { AUDIT, changeOf, CODEFIX, entries, fixes, GATE, gateRows, LIST, passed, waits as held, WITHDRAWN, type Finals } from '../lib/layer-gate';
 
 const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
@@ -163,6 +163,12 @@ describe('MOCK57: the FB148 rooms and their gate', () => {
         if (lead) expect(l.layer, `${f} ${l.slot}`).toBe(replaced66(lead.layer)?.layer ?? lead.layer);
         if (lead || [...GONE].some((c) => ws[l.slot]?.some((o) => o.default && o.layer.includes(`/${c}`)))) continue;
         const d = ws[l.slot]!.find((o) => o.default);
+        // FB173: a default that sold out gave its place to an option of its own wheel
+        const sub = LEADS.find((x) => x.frame === f && x.slot === l.slot);
+        if (sub) {
+          expect(l.layer, `${f} ${l.slot}`).toBe(ws[l.slot]!.find((o) => o.layer.includes(`/${sub.to}`))!.layer);
+          continue;
+        }
         // the coordinator's five after the list are read below
         if (d && !(/\.boho$/.test(f) && /^(candle-holders|sill-vase)$/.test(l.slot)))
           expect(l.layer, `${f} ${l.slot}`).toBe(replaced66(d.layer)?.layer ?? d.layer);

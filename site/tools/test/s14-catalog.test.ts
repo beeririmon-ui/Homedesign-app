@@ -23,6 +23,9 @@ import { metaDescription } from '@hd/shared/meta-text';
 type Names = { description_he: Record<string, string> };
 const NAMES = JSON.parse(readFileSync(repoPath('data/catalog/names-he.json'), 'utf8')) as Names;
 
+/** the cards the tour holds: sold in no build */
+const HELD_CARDS = new Set(Object.keys((JSON.parse(readFileSync(sitePath('tools/tour/holds.json'), 'utf8')) as { cards: object }).cards));
+
 type Card = SkuCard & { texture?: string | null; notes?: string | null; materials?: string[] };
 const walk = (d: string): string[] =>
   readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : f.endsWith('.json') ? [join(d, f)] : []));
@@ -90,7 +93,8 @@ describe('ת27: the supplier is asked for the very option sold', () => {
       expect(cj?.productSku).toBe(card.supplier?.sku);
       expect(singleSku(card, cj)).toEqual({ sku, resolved: true });
       const sold = Object.values(built).flatMap((b) => b.full.products.filter((p) => p.card_id === id));
-      expect(sold.length, id).toBeGreaterThan(0);
+      // FB173 (2027-01-01): the cane holder loses and is held (tools/tour/holds.json), so no build sells it
+      expect(sold.length > 0, id).toBe(!HELD_CARDS.has(id));
       for (const p of sold) expect(p.variants_full!.map((v) => v.supplier_sku)).toEqual([sku]);
     }
     // a card already carrying a variant's SKU keeps it; a product of several variants is not guessed

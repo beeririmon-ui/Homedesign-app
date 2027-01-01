@@ -19,6 +19,8 @@ export const PublicSafetySchema = z.object({
   power: z.enum(POWER_KINDS).nullable(),
   plug_type: z.string().nullable(),
   voltage: z.string().nullable(),
+  /** FB172: the lamp needs a converter its supplier does not ship; only where the source says so */
+  converter: z.literal('not-included').optional(),
   /** FB163: a toy or a lamp without a verified document: the row says so first, whatever the card holds */
   undeclared: z.enum(['toy', 'lamp']).optional(),
   certificates: z.array(
@@ -40,6 +42,7 @@ type CardSafety = {
   power?: (typeof POWER_KINDS)[number] | null;
   plug_type?: string | null;
   voltage?: string | null;
+  converter?: 'not-included' | null;
   certificates?: { name: string; url?: string; verified: boolean; source?: 'seller-claim' }[];
   source?: string;
 };
@@ -70,6 +73,7 @@ export function publicSafety(card: CardSafety | null | undefined, kind: 'toy' | 
         seller_claim: !(c.verified === true && !!c.url) || c.source === 'seller-claim',
       })),
   };
+  if (s.converter) out.converter = s.converter;
   if (kind && !out.certificates.some((c) => c.verified)) out.undeclared = kind;
   return safetyLinesHe(out).length ? out : null;
 }
