@@ -3,14 +3,14 @@
  "room": "living-room",
  "style": "boho",
  "frame": "M0-B",
- "status": "S1: v2 after QA fixes, waits for QA re-check; not approved",
+ "status": "S1: v3 (FB174: lamp silhouettes removed), waits for QA; not approved",
  "approval": "owner 2027-01-01 (drawing), FB170",
  "canvas": [
   2720,
   1530
  ],
- "picture": "m0-b--v2.png",
- "sha256": "e748f6635a6c79abc7f349ab4d3b26ecefb72ec573c9426a9a436626842995dc",
+ "picture": "m0-b--v3.png",
+ "sha256": "3cf7ff73c59407d8ac7ab083d46dce2a4af6b4ea28d2beeca56fa9287eb144e4",
  "slots": {
   "curtains": {
    "product": "curtains-aliexpress-natural-reed-roller-blind",
@@ -232,7 +232,8 @@
   "plaster band left of the plant"
  ],
  "earlier_pictures": [
-  "m0-b.png"
+  "m0-b.png",
+  "m0-b--v2.png"
  ],
  "qa": "docs/qa/boho-living-base-qa-2027-01-01.md",
  "boxes_note": "measured on m0-b--v2.png; product without its shadow",
@@ -248,5 +249,90 @@
   "N4": "left",
   "N5": "left",
   "N6": "left"
+ },
+ "light": {
+  "rule": "FB174",
+  "source": "the balcony door in the left wall (W-living: plane X -2.30, Y 0.90-2.70); late-afternoon sun; pendant off, both wall lamps on",
+  "sun_vector": {
+   "world_xyz": [
+    0.6,
+    -0.62,
+    -0.5
+   ],
+   "axes": "docs/house-plan.json; direction the light travels",
+   "elevation_deg": 30,
+   "estimate": "from the empty-room plate: the upper edge of the dappled patch on the sofa wall (Y 0) falls 0.6 m over 0.6 m (X -1.35, Z 1.64 to X -0.76, Z 1.04); the audit read about 35 degrees on the stripes; the patch begins about 0.85 m from the corner",
+   "uncertainty": "about +-15 degrees; the shadow of the corner plant in the plate runs to the right with almost no fall, which does not fit: it is the room base and was not touched"
+  },
+  "sun_patches_px": {
+   "note": "sofa wall, read on collage71/empty/M0-B.png; polygon x,y",
+   "dappled_patch": [
+    [
+     1050,
+     650
+    ],
+    [
+     1100,
+     623
+    ],
+    [
+     1160,
+     640
+    ],
+    [
+     1310,
+     836
+    ],
+    [
+     1310,
+     880
+    ],
+    [
+     1050,
+     880
+    ]
+   ],
+   "lower_wall_under_frames": "x 1330-1760, y from about 740 down to the sofa; the white paper of the three frames is not sun"
+  },
+  "products": {
+   "accent-sconces left": "open shade: box 1221,548,1310,661 lies above the patch (the patch top under it is at y 690-836); sun pixels in the box and where a shadow would land: 0",
+   "accent-sconces right": "open shade: no sun patch on that part of the wall",
+   "wall-decor": "open shade",
+   "others": "not assessed in this proof"
+  }
+ },
+ "sha256_earlier": {
+  "m0-b--v2": "e748f6635a6c79abc7f349ab4d3b26ecefb72ec573c9426a9a436626842995dc"
+ },
+ "v3": {
+  "rule": "FB174, audit L-1 and L-2 of docs/qa/shadow-audit-2027-01-01.md",
+  "what": "both wall lamps hang in open shade by the light sheet, so neither casts a silhouette: the two old silhouettes (shade, rod, cord) were removed in code with the empty-room plate, tone matched; the lamps and their own warm glow keep the pixels of v2",
+  "not_used": "take FB174-r2-sconces-r2-1 (no silhouette, but an orange glow with a weave pattern 150 px wide, too strong for daylight): $HD_SCRATCH/collage71/paint-living/shadow/take.png",
+  "code": "scripts/render/room_real/shadow_proof/living_clean.py, living_back.py",
+  "calls": [
+   {
+    "id": "FB174-r2-sconces-r2-1",
+    "usd": 0.102,
+    "state": "generated",
+    "prompt": "assets/prompts/fb174-shadow-2027-01-01/sconces-r2-1.json"
+   }
+  ],
+  "changed_areas": [
+   [
+    2087,
+    481,
+    2275,
+    692
+   ],
+   [
+    1264,
+    521,
+    1394,
+    728
+   ]
+  ],
+  "lamp_pixels_changed": 0,
+  "sheet": "$HD_SCRATCH/collage71/paint-living/shadow-proof-living.jpg",
+  "doc": "docs/qa/shadow-proof-2027-01-01.md"
  }
 }

@@ -4,9 +4,10 @@ import numpy as np
 R='/home/user/homedesign-app/';sys.path.insert(0,R+'scripts/render');sys.path.insert(0,R+'scripts/render/room_real')
 import gemini_run as g, geo2
 SC='/tmp/claude-0/s/413234451779/scratchpad/';C71=SC+'collage71/';S=C71+'paint-med/shadow/';O=R+'assets/renders/room-real-med-master-2027-01-01/'
-L=R+'status/render-ledger.json';LOCK=SC+'ledger.lock';CAP=.70;PRE='FB174-shadow-';P=R+'assets/prompts/fb174-shadow-2027-01-01/'
+L=R+'status/render-ledger.json';LOCK=SC+'ledger.lock';CAP=.70;PRE=os.environ.get('SP_PRE','FB174-shadow-');   # round 2: SP_PRE=FB174-r2- (its own cap)
+P=R+'assets/prompts/fb174-shadow-2027-01-01/'
 SUN=np.array([1,-.25,-.7]);SUN=SUN/np.linalg.norm(SUN)
-ZONE=dict(sill0=[0,470,1000,1032],rightw=[1080,420,2290,1101],shelf=[900,250,2000,869],right=[1380,520,2280,1026],left=[380,480,1280,986])
+ZONE=dict(sconces=[1050,380,2350,1111],sill0=[0,470,1000,1032],rightw=[1080,420,2290,1101],shelf=[900,250,2000,869],right=[1380,520,2280,1026],left=[380,480,1280,986])
 def led(lid,cap=False,**kw):
   with open(LOCK,'a') as lk:
     fcntl.flock(lk,fcntl.LOCK_EX);d=json.load(open(L));J=d['jobs'];s=sum(x.get('cost_usd',0) for k,x in J.items() if k.startswith(PRE))

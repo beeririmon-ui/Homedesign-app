@@ -1,7 +1,7 @@
 {
  "id": "room-real-med-master-2027-01-01",
  "stage": "base MB1 v2 and base MB0 (stop point S2)",
- "status": "FB174 shadow proof on both frames (mb1--v3, mb0--v4), waits for QA and the owner; R1-R4 done in code, waits for the eye check of R1-R4",
+ "status": "FB174 round 2 (mb1--v4, mb0--v5), waits for QA and the owner; FB174 shadow proof on both frames (mb1--v3, mb0--v4), waits for QA and the owner; R1-R4 done in code, waits for the eye check of R1-R4",
  "approval": "owner 2027-01-01; method FB170; plan assets/prompts/collage-2026-12-31/med.json",
  "canvas": [
   2720,
@@ -12,7 +12,7 @@
  "room": "master",
  "frames": {
   "mb1": {
-   "picture": "mb1--v3.png",
+   "picture": "mb1--v4.png",
    "sheet": "x2-sheet-mb1.jpg",
    "camera": "MB1 of docs/house-plan.json",
    "products": [
@@ -212,7 +212,7 @@
      "note": "two blank magazines are filling, not sold"
     }
    ],
-   "replaces": "mb1--v2.png",
+   "replaces": "mb1--v3.png",
    "changes_v3": [
     "FB174 shadow proof: the old shadows and base lines of the six objects removed in code (empty-room plate, tone matched); surroundings painted again without any shadow order (shelf-1, rightw-alt, left-1); products keep the pixels of mb1--v2 inside their masks (1 px contour from the take)",
     "sheet x2-sheet-mb1.jpg still shows v2: not remade here"
@@ -245,10 +245,62 @@
      ]
     ],
     "product_pixels_changed": 0
+   },
+   "changes_v4": [
+    "FB174 round 2. White amphora on the ledge: surroundings painted again (shelf-r2-1), the grey arc under the base is gone and its wall shading now matches the left vase",
+    "pitcher and jar: soft contact on the table top from rightw-r2-1, table top only; the wall of v3 stays; 12 px of old wall that sat inside the pitcher mask removed from the mask",
+    "sill vase: the shutter shading is the MB0 take sill0-r2-2, scaled 0.556 about the vase base (size ratio of the vase in the two views); the 15 px sill strip keeps v3"
+   ],
+   "diff_v4_to_v3": {
+    "changed_areas": [
+     [
+      1481,
+      418,
+      1737,
+      724
+     ],
+     [
+      1268,
+      475,
+      1345,
+      521
+     ],
+     [
+      1249,
+      549,
+      1356,
+      636
+     ],
+     [
+      589,
+      608,
+      777,
+      785
+     ],
+     [
+      910,
+      721,
+      956,
+      766
+     ],
+     [
+      1691,
+      760,
+      2051,
+      971
+     ],
+     [
+      910,
+      799,
+      962,
+      865
+     ]
+    ],
+    "product_pixels_changed_vs_v2": 0
    }
   },
   "mb0": {
-   "picture": "mb0--v4.png",
+   "picture": "mb0--v5.png",
    "sheet": "x2-sheet-mb0--v3.jpg",
    "camera": "MB0 of docs/house-plan.json",
    "products": [
@@ -472,7 +524,7 @@
     "references: bed-1 and linen-1/2 got the whole bed of MB1 v2; wall, window, right-table-1 and corner-1 got cutouts of the MB1 objects; pillows-1 got the MB1 pillows inside its input; left-table-1, right-table-2, corner-2 and bed-side-1 had no reference picture, only the input crop with the MB1 objects in it"
    ],
    "box_note": "Measured on mb0--v2.png: segmentation (colour or grabCut) for the hard products, pillows and cushion, each box checked by eye on an enlarged overlay and corrected where the segmentation cut a handle, a corner, the tray or a plate; tassels, holder and curtain read by eye. About 2-4 px. Centimetres = box / camera scale at the planned place; soft things are estimates.",
-   "replaces": "mb0--v3.png",
+   "replaces": "mb0--v4.png",
    "qa": "docs/qa/med-master-mb0-qa-v2-2027-01-01.md",
    "changes_v2": [
     "P1 window: shutter of MB1 (one tall panel, sun, branch shadows) carried to this view in the input, frame cream, painted again (shutter-1); wood tone brought to MB1 in code",
@@ -614,6 +666,47 @@
      ]
     ],
     "product_pixels_changed": 0
+   },
+   "changes_v5": [
+    "FB174 round 2. Carried again from the round-2 MB1 by the planes (wall, ledge lip, table top)",
+    "masks: dark base rows cut (both shelf vases, pitcher and jar, plates); left shelf vase 2 px in at its right edge (the light rim was inside the mask)",
+    "right table top: old contact shadows inpainted, then the new contact carried by the table plane Z 0.546; right wall fill takes the colour of the frame beside it (pink cast gone); carried shading limited to +-3% colour",
+    "sill vase: take sill0-r2-2 (softer with distance; second of two takes)"
+   ],
+   "diff_v5_to_v4": {
+    "changed_areas": [
+     [
+      1201,
+      496,
+      1344,
+      699
+     ],
+     [
+      1521,
+      512,
+      1871,
+      740
+     ],
+     [
+      0,
+      580,
+      432,
+      1029
+     ],
+     [
+      1877,
+      700,
+      1923,
+      761
+     ],
+     [
+      1838,
+      805,
+      2255,
+      1036
+     ]
+    ],
+    "product_pixels_changed_vs_v3": 0
    }
   }
  },
@@ -838,9 +931,11 @@
   "mb0--v2": "e5252a42fb7c7ed3d65a81d9fba7b76efcbe1b83a6fa447d0fc7c4e756f5da89",
   "mb0--v3": "e2cd99172cf9b9c1ee38b6e2dca03d5335f7f735942c41959246a9d590a05a69",
   "mb1--v3": "9eb4d6af38b2dfbd54e66738731c8b293dbd7bfc35cb72b2e4744530e5360315",
-  "mb0--v4": "91b7537446f4caa2bc79984afefcd43c06a342eb11d30938af94c17ba97c644d"
+  "mb0--v4": "91b7537446f4caa2bc79984afefcd43c06a342eb11d30938af94c17ba97c644d",
+  "mb1--v4": "5fcb1b7b3a9472c5b07d5ab131515b1d83594ebbd89d3452656749a913bcf8f3",
+  "mb0--v5": "e2b0e347f70b745697124ac54cd9092bd9c970709149d43dccb13cdc612e5448"
  },
- "version": 6,
+ "version": 7,
  "qa": "docs/qa/med-master-mb1-qa-2027-01-01.md",
  "changes_v2": [
   "Q1 green cushion drawn again at 50 x 30, leaning, sunk into the linen (FB173-med-cushion-1)",
@@ -965,7 +1060,7 @@
    }
   },
   "products": {
-   "sill-vase": "sun (on the sill, in the beam that comes through the glass)",
+   "sill-vase": "sun (on the sill, in the beam that comes through the glass); its shadow falls on the sill and on the shutter leaf to its right (round 2: painted once, in MB0, and carried to MB1 relative to the vase)",
    "shelf-vase-left": "open shade (ledge X -0.86, right of the last sun patch; the wall behind it is not lit on the plate)",
    "shelf-vase-right": "open shade (ledge X -0.07)",
    "nightstand-vase": "open shade (left table, behind the curtain stack; only the front left corner of the table top catches filtered sun)",
@@ -1026,6 +1121,36 @@
   ],
   "usd": 0.612,
   "cap_usd": 0.7,
-  "status": "not judged by QA; the maker does not declare it passed"
+  "status": "not judged by QA; the maker does not declare it passed",
+  "round2": {
+   "calls": [
+    {
+     "id": "FB174-r2-rightw-r2-1",
+     "usd": 0.102,
+     "state": "generated",
+     "prompt": "assets/prompts/fb174-shadow-2027-01-01/rightw-r2-1.json"
+    },
+    {
+     "id": "FB174-r2-shelf-r2-1",
+     "usd": 0.102,
+     "state": "generated",
+     "prompt": "assets/prompts/fb174-shadow-2027-01-01/shelf-r2-1.json"
+    },
+    {
+     "id": "FB174-r2-sill0-r2-1",
+     "usd": 0.102,
+     "state": "generated",
+     "prompt": "assets/prompts/fb174-shadow-2027-01-01/sill0-r2-1.json"
+    },
+    {
+     "id": "FB174-r2-sill0-r2-2",
+     "usd": 0.102,
+     "state": "generated",
+     "prompt": "assets/prompts/fb174-shadow-2027-01-01/sill0-r2-2.json"
+    }
+   ],
+   "sheet": "$HD_SCRATCH/collage71/paint-med/shadow-proof-r2.jpg",
+   "status": "not judged by QA; the maker does not declare it passed"
+  }
  }
 }
