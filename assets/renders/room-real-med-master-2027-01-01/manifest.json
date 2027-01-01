@@ -1398,5 +1398,43 @@
    "sheet": "$HD_SCRATCH/collage71/paint-med/shadow-proof-r3.jpg",
    "status": "not judged by QA; the maker does not declare it passed"
   }
+ },
+ "relight_proof": {
+  "rule": "FB175",
+  "state": "proof only: not passed, not seen by the owner; frames.mb1.picture stays mb1--v5.png",
+  "doc": "docs/qa/relight-proof-2027-01-01.md",
+  "sheet": "$HD_SCRATCH/collage71/paint-med/relight-proof.jpg",
+  "code": "scripts/render/room_real/relight_proof/",
+  "zone": "MB1: two ledge vases, right wall lamp, pitcher and jar on the right table",
+  "files": {
+   "mb1--v6a.png": {
+    "variant": "A, code only",
+    "sha256": "081820e277b78d0b69b898665dc4cfe27304792004d9d013c0fa1dc76d37115c"
+   },
+   "mb1--v6c.png": {
+    "variant": "C, light of take 2 on the v5 pixels",
+    "sha256": "6669b8b021de789ca7d78fe6072a710b4a614080f48193b096b5c6bb27ef9cf9"
+   }
+  },
+  "not_written": "mb1--v6b.png: take 2 fails fidelity on the right table (pitcher 15 L* darker, jar pattern and rim changed)",
+  "calls": [
+   {
+    "id": "FB175-relight-both-1",
+    "usd": 0.1053,
+    "prompt": "assets/prompts/fb175-relight-2027-01-01/both-1.json"
+   },
+   {
+    "id": "FB175-relight-shelf-2",
+    "usd": 0.104,
+    "prompt": "assets/prompts/fb175-relight-2027-01-01/shelf-2.json"
+   },
+   {
+    "id": "FB175-relight-table-2",
+    "usd": 0.1033,
+    "prompt": "assets/prompts/fb175-relight-2027-01-01/table-2.json"
+   }
+  ],
+  "usd": 0.3126,
+  "cap_usd": 0.6
  }
 }
