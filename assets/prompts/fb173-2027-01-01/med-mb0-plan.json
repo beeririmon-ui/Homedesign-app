@@ -1,0 +1,214 @@
+{
+ "room": "mediterranean master",
+ "view": "MB0",
+ "date": "2027-01-01",
+ "spent_usd": 0,
+ "approval": "NOT SENT: waits for the re-check of MB1 v2 and the word of the coordinator",
+ "model": "gemini-3.1-flash-image (nano-banana-2)",
+ "base": "$HD_C71/med0/base-MB0.png, made by scripts/render/room_real/paint_med/51.py from mb1--v2.png",
+ "replaces": "the MB0 calls of assets/prompts/collage-2026-12-31/med.json",
+ "rule": "every crop is cut again from the current picture; back with go.back (ECC, soft seam); look at x1 and x2 before the next call",
+ "first_pass_usd": 1.0248,
+ "expected_usd": [
+  1.5,
+  1.8
+ ],
+ "calls": [
+  {
+   "n": 1,
+   "id": "MB0-join",
+   "base": "$HD_C71/med0/base-MB0.png",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": "$HD_C71/calls/med0/MB0-join.png",
+   "refs": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Image 1 is a photograph of a room put together from parts. Return the same picture, same camera, same framing, every object in the same place and size, as one real photograph. The curtain rod is thin dark iron. The plaster wall runs in one piece from the curtain to the right edge and up to the top edge: no ceiling, no beam, no right wall. One straight white plaster ledge runs to the right edge; the headboard is whole under it. Both bedside tables stand on the floor, with a plain drawer WITHOUT any knob and an open part below. The towel lies softly over the linen duvet, its stripes parallel to its short ends. The bed linen under the towel is one whole washed linen duvet that falls over the wooden base with soft folds and a clean hem; there is no other cloth and no old fringe. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, nothing floating, nothing added, no text.",
+   "note": "whole picture. Use it for the ROOM only (wall, ledge, tables, floor, bed edges). Then lay the products of base-MB0.png back over it before the next calls: in MB1 a whole-picture call redrew the lamp weave and dropped the stone tile"
+  },
+  {
+   "n": 2,
+   "id": "MB0-bed",
+   "base": "$HD_C71/med0/base-MB0.png",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": "$HD_C71/calls/med0/MB0-bed.png",
+   "refs": [
+    "$HD_C71/calls/med0/MB0-bed-board.jpg"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a bed seen from its foot end. The striped towel and a part of the bed linen were roughly pasted in and are flat and blurred. Image 2 shows the real towel; never copy its background. Photograph both again for real: one washed linen duvet with a fine visible weave, soft irregular folds that fall down the foot and both sides of the bed, small creases on top, no patch, no old fringe; on it, at EXACTLY the pasted place and size, one thin woven cotton towel 90 x 180 cm laid by hand across the bed: regular narrow red and cream stripes, all of one width, that run away from the camera, parallel to its short ends; a soft cloth that follows the duvet, a few low waves, uneven long edges, a thin soft shadow under the front edge; at the left and the right edge of the bed it bends softly down and its knotted cream fringe hangs there. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, no flat patch, nothing floating, nothing added, no text.",
+   "note": "one call may not be enough: in MB1 linen and towel took two (bed-1, towel-1). Sent as the whole frame: the bed is as wide as the picture"
+  },
+  {
+   "n": 3,
+   "id": "MB0-pillows",
+   "base": "$HD_C71/med0/base-MB0.png",
+   "crop": [
+    860,
+    660,
+    1860,
+    1222
+   ],
+   "input": "$HD_C71/calls/med0/MB0-pillows.png",
+   "refs": [
+    "$HD_C71/calls/med0/MB0-pillows-board.jpg"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a bed: two burnt orange washed linen pillowcases, 74 x 48 cm, leaning on a wooden headboard and, in front of them, one small avocado green linen lumbar cushion, 50 x 30 cm. They were cut out and pasted in; flat orange and dark shapes round the cushion are a rough repair. Image 2 only shows what the products look like (the lower row, where there is one: the same things photographed in this same room from another side); never copy its grey ground. Photograph them again for real: same place, same size, the cushion clearly smaller than the pillows, never larger. Soft and full, fine linen weave and creases; the pillows lean back into the headboard, corners uneven, lower edges sunk into the linen; the cushion leans on both, tilted a little, its lower edge curved and pressed into the linen, which rises in small folds round it, a soft dark contact line, a soft shadow on the pillow behind it. The window sun falls from the left over a part of the left pillow and the left half of the cushion, not strong, and as one small patch on the headboard. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, no flat patch, nothing floating, nothing added, no text.",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "id": "MB0-wall-L",
+   "base": "$HD_C71/med0/base-MB0.png",
+   "crop": [
+    600,
+    400,
+    1400,
+    850
+   ],
+   "input": "$HD_C71/calls/med0/MB0-wall-L.png",
+   "refs": [
+    "$HD_C71/calls/med0/MB0-wall-L-board.jpg"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a small wall lamp: round oak plate flat on the wall, short round oak rod with a black cord wound round it four times, a black socket, and under it a small open cage shade of honey-coloured twisted paper rope, bulging like a turnip, 16 cm wide, lamp on, low; NO second rod, no plug, no cable on the wall; (2) an old-looking clay jar, broad high shoulder, short wide neck, grey-white crust worn off in brown patches, 29 cm high, 18 wide, with its whole round foot. Image 2 only shows what the products look like (the lower row, where there is one: the same things photographed in this same room from another side); never copy its grey ground. Photograph each one again for real in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour. The jar stands on the white plaster ledge. Each has a soft dark contact line, never a black outline, and ONE soft blurred shadow that starts at its foot and runs to the right, away from the window, over what it stands on and faintly up the wall behind. The lamp throws a small warm glow on the wall behind it. No sunlight patch is added to the wall. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, no flat patch, nothing floating, nothing added, no text.",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "id": "MB0-wall-R",
+   "base": "$HD_C71/med0/base-MB0.png",
+   "crop": [
+    1540,
+    400,
+    2260,
+    805
+   ],
+   "input": "$HD_C71/calls/med0/MB0-wall-R.png",
+   "refs": [
+    "$HD_C71/calls/med0/MB0-wall-R-board.jpg"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a cream hand-shaped vase like a small figure: wide flat belly on a cone foot, thin neck with two small ring ears, wavy open mouth, 26 cm high; (2) a small wall lamp: round oak plate flat on the wall, short round oak rod with a black cord wound round it four times, a black socket, and under it a small open cage shade of honey-coloured twisted paper rope, bulging like a turnip, 16 cm wide, lamp on, low; NO second rod, no plug, no cable on the wall. Image 2 only shows what the products look like (the lower row, where there is one: the same things photographed in this same room from another side); never copy its grey ground. Photograph each one again for real in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour. The vase stands on the white plaster ledge; here the rod of the lamp points to the right. Each has a soft dark contact line, never a black outline, and ONE soft blurred shadow that starts at its foot and runs to the right, away from the window, over what it stands on and faintly up the wall behind. The lamp throws a small warm glow on the wall; the floor lamp beside it stays as it is. No sunlight patch is added to the wall. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, no flat patch, nothing floating, nothing added, no text.",
+   "note": ""
+  },
+  {
+   "n": 6,
+   "id": "MB0-window",
+   "base": "$HD_C71/med0/base-MB0.png",
+   "crop": [
+    0,
+    0,
+    1290,
+    1290
+   ],
+   "input": "$HD_C71/calls/med0/MB0-window.png",
+   "refs": [
+    "$HD_C71/calls/med0/MB0-window-board.jpg"
+   ],
+   "size": "2K",
+   "aspect": "1:1",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) one sheer linen-look curtain panel, natural cream with fine darker slubs, gathered into a stack 25 cm wide; (2) a smooth white jar with two small round ear handles at the shoulder and a few tiny rust specks, 28 cm high, 22 wide, no ribs. Image 2 only shows what the products look like (the lower row, where there is one: the same things photographed in this same room from another side); never copy its grey ground. Photograph each one again for real in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour. The curtain hangs from the thin dark iron rod in soft uneven folds down to just over the floor, one straight hem just over the tiles, and lets a little light through; the jar stands with its whole foot on the sill, a light rim on its window side, its room side in soft shade, a soft shadow on the sill. The shutter boards are whole behind it. The bedside table stands in front of the curtain. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, no flat patch, nothing floating, nothing added, no text.",
+   "note": "check the jar: this call drew it 12% too large in MB1"
+  },
+  {
+   "n": 7,
+   "id": "MB0-left-table",
+   "base": "$HD_C71/med0/base-MB0.png",
+   "crop": [
+    440,
+    780,
+    920,
+    1050
+   ],
+   "input": "$HD_C71/calls/med0/MB0-left-table.png",
+   "refs": [
+    "$HD_C71/calls/med0/MB0-left-table-board.jpg"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: on the bedside table (1) a low flat acacia tray, 30 x 20 cm, only 2 cm high, a rounded pebble shape, dark wavy grain; on it (2) a cream hand-shaped vase like a small figure: wide flat belly on a cone foot, thin neck with two small ring ears, wavy open mouth, 26 cm high; (3) a flat square tile of beige travertine with rough broken edges, 10 x 10 cm, 2 cm thick, LYING FLAT on the tray, seen almost from the side; it never stands up or leans. Image 2 only shows what the products look like (the lower row, where there is one: the same things photographed in this same room from another side); never copy its grey ground. Photograph each one again for real in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour. The tray is not wider than pasted and lies flat on the table. Each has a soft dark contact line, never a black outline, and ONE soft blurred shadow that starts at its foot and runs to the right, away from the window, over what it stands on and faintly up the wall behind. The table has one plain drawer without a knob; its top is clean wood. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, no flat patch, nothing floating, nothing added, no text.",
+   "note": "measure tray (172 px) and tile"
+  },
+  {
+   "n": 8,
+   "id": "MB0-right-table",
+   "base": "$HD_C71/med0/base-MB0.png",
+   "crop": [
+    1800,
+    790,
+    2280,
+    1060
+   ],
+   "input": "$HD_C71/calls/med0/MB0-right-table.png",
+   "refs": [
+    "$HD_C71/calls/med0/MB0-right-table-board.jpg"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a pitcher with one thin high handle and a flared lip, matt cream crust over brown clay, 24 cm high, no stripes, no green; (2) a round jar with a short straight neck, the same crust, 15 cm high; (3) two flat matt black iron candle plates without a rim, each on small ball feet, 11 cm wide, 2.5 high, empty, NO candles. Image 2 only shows what the products look like (the lower row, where there is one: the same things photographed in this same room from another side); never copy its grey ground. Photograph each one again for real in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour. Pitcher and jar at the back of the table, the two plates in front of them, flat on the wood. Each has a soft dark contact line, never a black outline, and ONE soft blurred shadow that starts at its foot and runs to the right, away from the window, over what it stands on and faintly up the wall behind. The shadows on the wall stay very soft, without a hard edge; the plaster keeps its uneven grey-white tone. The table has one plain drawer without a knob. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, no flat patch, nothing floating, nothing added, no text.",
+   "note": ""
+  },
+  {
+   "n": 9,
+   "id": "MB0-corner",
+   "base": "$HD_C71/med0/base-MB0.png",
+   "crop": [
+    2000,
+    960,
+    2720,
+    1365
+   ],
+   "input": "$HD_C71/calls/med0/MB0-corner.png",
+   "refs": [
+    "$HD_C71/calls/med0/MB0-corner-board.jpg"
+   ],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.1026,
+   "prompt": "Edit image 1, a detail of a photograph of a room. These products were cut out and roughly pasted in: (1) a black iron magazine holder: two round arches, the rear one clearly taller than the front one, one sling of natural open cane between them, 35 cm wide, 45 high; in it two plain cream paper magazines without any text. Image 2 only shows what the products look like (the lower row, where there is one: the same things photographed in this same room from another side); never copy its grey ground. Photograph each one again for real in this room at EXACTLY the pasted place, outline and size, never larger, with its own shape, pattern, material and colour. It stands with all its feet on the clay tiles in front of the olive pot, a soft shadow on the tiles to its right and towards the wall. The black foot of the floor lamp is a whole round plate on the tiles, partly behind the bed. The olive tree and its pot are whole behind the holder. The wall is one plain plaster wall down to the tiles. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, no flat patch, nothing floating, nothing added, no text.",
+   "note": ""
+  },
+  {
+   "n": 10,
+   "id": "MB0-union",
+   "base": "$HD_C71/med0/base-MB0.png",
+   "crop": [
+    0,
+    0,
+    2720,
+    1530
+   ],
+   "input": "$HD_C71/calls/med0/MB0-union.png",
+   "refs": [],
+   "size": "2K",
+   "aspect": "16:9",
+   "usd": 0.102,
+   "prompt": "Return exactly the same picture, same camera, same framing, every object in the same place, size, shape, pattern and colour, as one real photograph where everything stood in the room when it was taken: one light on every object, soft shadows that run to the right, away from the window. The plaster walls are one continuous, softly uneven white plaster without colour blotches, squares or seams. Light: late June afternoon: white sun from the window at the left, low shade elsewhere; the wall lamps and the floor lamp are on, low, no lamp shadows. Fine textures stay: linen folds, weave, wood grain, clay tiles. Not brighter, not more contrast. Everything not named stays exactly as it is, same camera, same framing. One real photograph: no cut edge, no halo, no flat patch, nothing floating, nothing added, no text.",
+   "note": "room only; products keep the pixels of their own calls, as in MB1"
+  }
+ ]
+}

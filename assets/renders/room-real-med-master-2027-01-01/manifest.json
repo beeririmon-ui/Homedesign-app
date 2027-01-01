@@ -1,7 +1,7 @@
 {
  "id": "room-real-med-master-2027-01-01",
- "stage": "base MB1 (stop point S1)",
- "status": "painted, waits for independent QA",
+ "stage": "base MB1 (S1), v2 after QA",
+ "status": "fixes Q1-Q5 done, waits for the re-check of Q1-Q5",
  "approval": "owner 2027-01-01; method FB170; plan assets/prompts/collage-2026-12-31/med.json",
  "canvas": [
   2720,
@@ -12,7 +12,7 @@
  "room": "master",
  "frames": {
   "mb1": {
-   "picture": "mb1.png",
+   "picture": "mb1--v2.png",
    "sheet": "x2-sheet-mb1.jpg",
    "camera": "MB1 of docs/house-plan.json",
    "products": [
@@ -176,13 +176,13 @@
      "slot": "cushions",
      "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master:avocado-green",
      "box": [
-      1185,
-      750,
-      1490,
-      896
+      1205,
+      774,
+      1467,
+      912
      ],
      "size_cm": "50x30",
-     "painted_by": "FB173-med-pillows-1",
+     "painted_by": "FB173-med-cushion-1",
      "note": ""
     },
     {
@@ -211,7 +211,8 @@
      "painted_by": "FB173-med-magazines-2",
      "note": "two blank magazines are filling, not sold"
     }
-   ]
+   ],
+   "replaces": "mb1.png"
   }
  },
  "compose": [
@@ -222,8 +223,8 @@
   "inputs only (not the result): the jar on the shelf was cut out again with its whole foot; tray and stone tile were fed at card size; the curtain foot was lengthened"
  ],
  "calls": {
-  "count": 15,
-  "usd": 1.5366,
+  "count": 16,
+  "usd": 1.6392,
   "plan_first_pass_usd": 0.9228,
   "cap_usd": 2.6,
   "ledger": "status/render-ledger.json, FB173-med-*",
@@ -317,10 +318,27 @@
     "usd": 0.102,
     "note": "mediterranean master union",
     "prompt": "assets/prompts/fb173-2027-01-01/med-union-1.json"
+   },
+   {
+    "id": "FB173-med-cushion-1",
+    "usd": 0.1026,
+    "note": "QA Q1: the green cushion at 50 x 30, sunk into the linen",
+    "prompt": "assets/prompts/fb173-2027-01-01/med-cushion-1.json"
    }
   ]
  },
  "sha256": {
-  "mb1": "179422febef5560f30e1006195b4c81c9e8a7dcdb6325ef4d7ba9827f3209b03"
- }
+  "mb1": "179422febef5560f30e1006195b4c81c9e8a7dcdb6325ef4d7ba9827f3209b03",
+  "mb1--v2": "d95c217e0c5115f8b6a2e037d067a25fddf4981cba61f5d3cc8f7b98bb4a9b58"
+ },
+ "version": 2,
+ "qa": "docs/qa/med-master-mb1-qa-2027-01-01.md",
+ "changes_v2": [
+  "Q1 green cushion drawn again at 50 x 30, leaning, sunk into the linen (FB173-med-cushion-1)",
+  "Q2 green-grey smear under the left table: linen",
+  "Q3 black line under both shelf vases: soft shade of the ledge",
+  "Q4 pale block at the foot of the shutter: boards run on",
+  "Q5 last rows: clean floor",
+  "Q8 left end of the light patch on the ledge softer"
+ ]
 }
