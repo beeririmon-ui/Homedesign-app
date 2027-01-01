@@ -1,7 +1,7 @@
 {
  "id": "room-real-med-master-2027-01-01",
  "stage": "base MB1 v2 and base MB0 (stop point S2)",
- "status": "R1-R4 done in code, waits for the eye check of R1-R4",
+ "status": "FB174 shadow proof on both frames (mb1--v3, mb0--v4), waits for QA and the owner; R1-R4 done in code, waits for the eye check of R1-R4",
  "approval": "owner 2027-01-01; method FB170; plan assets/prompts/collage-2026-12-31/med.json",
  "canvas": [
   2720,
@@ -12,7 +12,7 @@
  "room": "master",
  "frames": {
   "mb1": {
-   "picture": "mb1--v2.png",
+   "picture": "mb1--v3.png",
    "sheet": "x2-sheet-mb1.jpg",
    "camera": "MB1 of docs/house-plan.json",
    "products": [
@@ -212,10 +212,43 @@
      "note": "two blank magazines are filling, not sold"
     }
    ],
-   "replaces": "mb1.png"
+   "replaces": "mb1--v2.png",
+   "changes_v3": [
+    "FB174 shadow proof: the old shadows and base lines of the six objects removed in code (empty-room plate, tone matched); surroundings painted again without any shadow order (shelf-1, rightw-alt, left-1); products keep the pixels of mb1--v2 inside their masks (1 px contour from the take)",
+    "sheet x2-sheet-mb1.jpg still shows v2: not remade here"
+   ],
+   "diff_v3_to_v2": {
+    "changed_areas": [
+     [
+      1176,
+      401,
+      1772,
+      721
+     ],
+     [
+      507,
+      540,
+      818,
+      845
+     ],
+     [
+      840,
+      660,
+      1108,
+      929
+     ],
+     [
+      1682,
+      670,
+      2066,
+      1042
+     ]
+    ],
+    "product_pixels_changed": 0
+   }
   },
   "mb0": {
-   "picture": "mb0--v3.png",
+   "picture": "mb0--v4.png",
    "sheet": "x2-sheet-mb0--v3.jpg",
    "camera": "MB0 of docs/house-plan.json",
    "products": [
@@ -439,7 +472,7 @@
     "references: bed-1 and linen-1/2 got the whole bed of MB1 v2; wall, window, right-table-1 and corner-1 got cutouts of the MB1 objects; pillows-1 got the MB1 pillows inside its input; left-table-1, right-table-2, corner-2 and bed-side-1 had no reference picture, only the input crop with the MB1 objects in it"
    ],
    "box_note": "Measured on mb0--v2.png: segmentation (colour or grabCut) for the hard products, pillows and cushion, each box checked by eye on an enlarged overlay and corrected where the segmentation cut a handle, a corner, the tray or a plate; tassels, holder and curtain read by eye. About 2-4 px. Centimetres = box / camera scale at the planned place; soft things are estimates.",
-   "replaces": "mb0--v2.png",
+   "replaces": "mb0--v3.png",
    "qa": "docs/qa/med-master-mb0-qa-v2-2027-01-01.md",
    "changes_v2": [
     "P1 window: shutter of MB1 (one tall panel, sun, branch shadows) carried to this view in the input, frame cream, painted again (shutter-1); wood tone brought to MB1 in code",
@@ -548,6 +581,39 @@
      ]
     },
     "pixels_changed_outside": 0
+   },
+   "changes_v4": [
+    "FB174 shadow proof: wall shadows of the shelf vases and of the pitcher and jar removed with the empty-room plate; the new shadows of MB1 carried over plane by plane (wall Y 17.66, ledge lip Y 17.84, right table top Z 0.546) by geo2.plane_H; sill vase: one call (sill0-1), because the sill is a sliver in MB1 and the shutter is another plane; products keep the pixels of mb0--v3",
+    "sheet x2-sheet-mb0--v3.jpg still shows v3"
+   ],
+   "diff_v4_to_v3": {
+    "changed_areas": [
+     [
+      1097,
+      452,
+      1919,
+      755
+     ],
+     [
+      1087,
+      525,
+      1130,
+      567
+     ],
+     [
+      0,
+      576,
+      432,
+      1052
+     ],
+     [
+      1774,
+      763,
+      2261,
+      1037
+     ]
+    ],
+    "product_pixels_changed": 0
    }
   }
  },
@@ -770,9 +836,11 @@
   "mb1--v2": "d95c217e0c5115f8b6a2e037d067a25fddf4981cba61f5d3cc8f7b98bb4a9b58",
   "mb0": "5bafdbfc145ad04a35154690e1c5c18f4db1f75a24512a24cc9a9be799eeeece",
   "mb0--v2": "e5252a42fb7c7ed3d65a81d9fba7b76efcbe1b83a6fa447d0fc7c4e756f5da89",
-  "mb0--v3": "e2cd99172cf9b9c1ee38b6e2dca03d5335f7f735942c41959246a9d590a05a69"
+  "mb0--v3": "e2cd99172cf9b9c1ee38b6e2dca03d5335f7f735942c41959246a9d590a05a69",
+  "mb1--v3": "9eb4d6af38b2dfbd54e66738731c8b293dbd7bfc35cb72b2e4744530e5360315",
+  "mb0--v4": "91b7537446f4caa2bc79984afefcd43c06a342eb11d30938af94c17ba97c644d"
  },
- "version": 5,
+ "version": 6,
  "qa": "docs/qa/med-master-mb1-qa-2027-01-01.md",
  "changes_v2": [
   "Q1 green cushion drawn again at 50 x 30, leaning, sunk into the linen (FB173-med-cushion-1)",
@@ -781,5 +849,183 @@
   "Q4 pale block at the foot of the shutter: boards run on",
   "Q5 last rows: clean floor",
   "Q8 left end of the light patch on the ledge softer"
- ]
+ ],
+ "light": {
+  "rule": "FB174: one light sheet per room, before any call",
+  "source": "one window, left wall (W-master of docs/house-plan.json: plane X -2.30, Y 18.10-19.60, sill 0.75, head 2.70); late-afternoon sun; the three lamps are on but weak",
+  "sun_vector": {
+   "world_xyz": [
+    0.803,
+    -0.201,
+    -0.562
+   ],
+   "axes": "docs/house-plan.json: metres, X right, Y west, Z up; the vector is the direction the light travels",
+   "elevation_deg": 34,
+   "estimate": "from the painted empty-room plate MB1, not from a sun calculation: (1) the wall streak, the ledge spot and the headboard patch step down to the right at about 0.7 m per metre along the bed wall (X -2.1 to -0.8, Z 1.7 to 0.8); (2) the branch shadows on the shutter fall to the lower right; (3) the floor patch at X 1.0-1.7 is reached from the window head (2.70 m) at that slope; (4) Y: the patches on the bed wall begin about 1 m from the corner",
+   "uncertainty": "about +-10 degrees. The plate is a painting: the olive tree at the right throws its shadow as if lit from behind the camera at about 13 degrees; that shadow is not part of this sheet and was not touched"
+  },
+  "sun_patches_mb1_px": {
+   "note": "outlines read on the empty-room plate collage71/empty/MB1.png, about +-30 px; x0 y0 x1 y1",
+   "wall": [
+    950,
+    400,
+    1150,
+    560
+   ],
+   "ledge": [
+    1120,
+    605,
+    1200,
+    632
+   ],
+   "headboard": [
+    1220,
+    690,
+    1340,
+    745
+   ],
+   "bed": [
+    [
+     980,
+     1090,
+     1250,
+     1350
+    ],
+    [
+     940,
+     1290,
+     1050,
+     1440
+    ]
+   ],
+   "sill": [
+    560,
+    749,
+    757,
+    776
+   ],
+   "shutter": [
+    530,
+    195,
+    645,
+    705
+   ],
+   "floor": [
+    [
+     1900,
+     1400,
+     2720,
+     1530
+    ],
+    [
+     1100,
+     1480,
+     1500,
+     1530
+    ]
+   ]
+  },
+  "sun_patches_world_m": {
+   "wall_y_17_66": {
+    "x": [
+     -2.12,
+     -1.4
+    ],
+    "z": [
+     1.25,
+     1.71
+    ]
+   },
+   "ledge": {
+    "x": [
+     -1.5,
+     -1.24
+    ],
+    "z": 1.1
+   },
+   "headboard": {
+    "x": [
+     -1.18,
+     -0.82
+    ],
+    "z": [
+     0.8,
+     0.93
+    ]
+   },
+   "floor_z_0": {
+    "x": [
+     1.0,
+     1.7
+    ],
+    "y": [
+     18.45,
+     18.9
+    ]
+   }
+  },
+  "products": {
+   "sill-vase": "sun (on the sill, in the beam that comes through the glass)",
+   "shelf-vase-left": "open shade (ledge X -0.86, right of the last sun patch; the wall behind it is not lit on the plate)",
+   "shelf-vase-right": "open shade (ledge X -0.07)",
+   "nightstand-vase": "open shade (left table, behind the curtain stack; only the front left corner of the table top catches filtered sun)",
+   "nightstand-tray": "open shade",
+   "trinket-dish": "open shade",
+   "bedside-carafe": "open shade (right table X 0.41: the bed, pillows and headboard stand between it and the window; no patch on the table or the wall on the plate)",
+   "candle-holders": "open shade",
+   "others": "not assessed in this proof"
+  },
+  "measured": {
+   "ledge_lip": "Y 17.84, Z 1.103 (vase bases of both views triangulate within 5 mm)",
+   "table_top_z": 0.55,
+   "sill_z": 0.743
+  }
+ },
+ "shadow_proof": {
+  "rule": "FB174",
+  "doc": "docs/qa/shadow-proof-2027-01-01.md",
+  "sheet": "$HD_SCRATCH/collage71/paint-med/shadow-proof.jpg",
+  "code": "scripts/render/room_real/shadow_proof/",
+  "calls": [
+   {
+    "id": "FB174-shadow-shelf-1",
+    "usd": 0.102,
+    "state": "generated",
+    "prompt": "assets/prompts/fb174-shadow-2027-01-01/shelf-1.json"
+   },
+   {
+    "id": "FB174-shadow-right-1",
+    "usd": 0.102,
+    "state": "generated",
+    "prompt": "assets/prompts/fb174-shadow-2027-01-01/right-1.json"
+   },
+   {
+    "id": "FB174-shadow-left-1",
+    "usd": 0.102,
+    "state": "generated",
+    "prompt": "assets/prompts/fb174-shadow-2027-01-01/left-1.json"
+   },
+   {
+    "id": "FB174-shadow-rightw-alt",
+    "usd": 0.102,
+    "state": "generated",
+    "prompt": "assets/prompts/fb174-shadow-2027-01-01/rightw-alt.json"
+   },
+   {
+    "id": "FB174-shadow-shelf-alt",
+    "usd": 0.102,
+    "state": "generated",
+    "prompt": "assets/prompts/fb174-shadow-2027-01-01/shelf-alt.json"
+   },
+   {
+    "id": "FB174-shadow-sill0-1",
+    "usd": 0.102,
+    "state": "generated",
+    "prompt": "assets/prompts/fb174-shadow-2027-01-01/sill0-1.json"
+   }
+  ],
+  "usd": 0.612,
+  "cap_usd": 0.7,
+  "status": "not judged by QA; the maker does not declare it passed"
+ }
 }
