@@ -3,14 +3,14 @@
  "room": "living-room",
  "style": "boho",
  "frame": "M0-B",
- "status": "S1: v3 (FB174: lamp silhouettes removed), waits for QA; not approved",
+ "status": "S1: v4 (FB174 round 3), waits for QA; not approved",
  "approval": "owner 2027-01-01 (drawing), FB170",
  "canvas": [
   2720,
   1530
  ],
- "picture": "m0-b--v3.png",
- "sha256": "3cf7ff73c59407d8ac7ab083d46dce2a4af6b4ea28d2beeca56fa9287eb144e4",
+ "picture": "m0-b--v4.png",
+ "sha256": "1cefcd52e5a58a377a9e242c8d946d35ab7e63cba7aa2c038144bded91abd489",
  "slots": {
   "curtains": {
    "product": "curtains-aliexpress-natural-reed-roller-blind",
@@ -233,7 +233,8 @@
  ],
  "earlier_pictures": [
   "m0-b.png",
-  "m0-b--v2.png"
+  "m0-b--v2.png",
+  "m0-b--v3.png"
  ],
  "qa": "docs/qa/boho-living-base-qa-2027-01-01.md",
  "boxes_note": "measured on m0-b--v2.png; product without its shadow",
@@ -302,7 +303,8 @@
   }
  },
  "sha256_earlier": {
-  "m0-b--v2": "e748f6635a6c79abc7f349ab4d3b26ecefb72ec573c9426a9a436626842995dc"
+  "m0-b--v2": "e748f6635a6c79abc7f349ab4d3b26ecefb72ec573c9426a9a436626842995dc",
+  "m0-b--v3": "3cf7ff73c59407d8ac7ab083d46dce2a4af6b4ea28d2beeca56fa9287eb144e4"
  },
  "v3": {
   "rule": "FB174, audit L-1 and L-2 of docs/qa/shadow-audit-2027-01-01.md",
@@ -334,5 +336,33 @@
   "lamp_pixels_changed": 0,
   "sheet": "$HD_SCRATCH/collage71/paint-living/shadow-proof-living.jpg",
   "doc": "docs/qa/shadow-proof-2027-01-01.md"
+ },
+ "v4": {
+  "what": "audit N-4: the faint peach patch right of the right wall lamp evened to the plaster above and below it, in code (scripts/render/room_real/shadow_proof/r3_living.py); lamps untouched",
+  "changed_areas": [
+   [
+    2172,
+    539,
+    2292,
+    700
+   ]
+  ],
+  "product_check": {
+   "left": {
+    "mask_px": 4324,
+    "changed": 0,
+    "changed_over_8": 0,
+    "inner_px": 3789,
+    "inner_changed": 0
+   },
+   "right": {
+    "mask_px": 5599,
+    "changed": 0,
+    "changed_over_8": 0,
+    "inner_px": 5008,
+    "inner_changed": 0
+   }
+  },
+  "sheet": "$HD_SCRATCH/collage71/paint-living/shadow-proof-living-r3.jpg"
  }
 }

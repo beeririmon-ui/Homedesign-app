@@ -1,7 +1,7 @@
 {
  "id": "room-real-med-master-2027-01-01",
  "stage": "base MB1 v2 and base MB0 (stop point S2)",
- "status": "FB174 round 2 (mb1--v4, mb0--v5), waits for QA and the owner; FB174 shadow proof on both frames (mb1--v3, mb0--v4), waits for QA and the owner; R1-R4 done in code, waits for the eye check of R1-R4",
+ "status": "FB174 round 3 (mb1--v5, mb0--v6), waits for QA and the owner; FB174 shadow proof on both frames (mb1--v3, mb0--v4), waits for QA and the owner; R1-R4 done in code, waits for the eye check of R1-R4",
  "approval": "owner 2027-01-01; method FB170; plan assets/prompts/collage-2026-12-31/med.json",
  "canvas": [
   2720,
@@ -12,7 +12,7 @@
  "room": "master",
  "frames": {
   "mb1": {
-   "picture": "mb1--v4.png",
+   "picture": "mb1--v5.png",
    "sheet": "x2-sheet-mb1.jpg",
    "camera": "MB1 of docs/house-plan.json",
    "products": [
@@ -212,7 +212,7 @@
      "note": "two blank magazines are filling, not sold"
     }
    ],
-   "replaces": "mb1--v3.png",
+   "replaces": "mb1--v4.png",
    "changes_v3": [
     "FB174 shadow proof: the old shadows and base lines of the six objects removed in code (empty-room plate, tone matched); surroundings painted again without any shadow order (shelf-1, rightw-alt, left-1); products keep the pixels of mb1--v2 inside their masks (1 px contour from the take)",
     "sheet x2-sheet-mb1.jpg still shows v2: not remade here"
@@ -297,10 +297,55 @@
      ]
     ],
     "product_pixels_changed_vs_v2": 0
+   },
+   "changes_v5": [
+    "FB174 round 3. N-2: pitcher, small jar and left-table vase restored from mb1--v2 by complete masks; the jar has its wide flared rim again (as in the seller photo); the narrow rim of v4 was painted by the take outside the old mask",
+    "M1-7 magazine holder: the cane-net shadow on the tiles is gone; the tiles under it painted again (mag-r3-1), colour brought to the floor round it; wires and cane keep their pixels",
+    "sill vase: the handle loop of the shutter shadow closed in code, the same shading as MB0"
+   ],
+   "diff_v5_to_v4": {
+    "changed_areas": [
+     [
+      1558,
+      472,
+      1661,
+      632
+     ],
+     [
+      1242,
+      474,
+      1360,
+      636
+     ],
+     [
+      521,
+      580,
+      777,
+      785
+     ],
+     [
+      889,
+      721,
+      1039,
+      867
+     ],
+     [
+      1740,
+      760,
+      1961,
+      947
+     ],
+     [
+      2116,
+      1266,
+      2463,
+      1414
+     ]
+    ]
    }
   },
   "mb0": {
-   "picture": "mb0--v5.png",
+   "picture": "mb0--v6.png",
    "sheet": "x2-sheet-mb0--v3.jpg",
    "camera": "MB0 of docs/house-plan.json",
    "products": [
@@ -524,7 +569,7 @@
     "references: bed-1 and linen-1/2 got the whole bed of MB1 v2; wall, window, right-table-1 and corner-1 got cutouts of the MB1 objects; pillows-1 got the MB1 pillows inside its input; left-table-1, right-table-2, corner-2 and bed-side-1 had no reference picture, only the input crop with the MB1 objects in it"
    ],
    "box_note": "Measured on mb0--v2.png: segmentation (colour or grabCut) for the hard products, pillows and cushion, each box checked by eye on an enlarged overlay and corrected where the segmentation cut a handle, a corner, the tray or a plate; tassels, holder and curtain read by eye. About 2-4 px. Centimetres = box / camera scale at the planned place; soft things are estimates.",
-   "replaces": "mb0--v4.png",
+   "replaces": "mb0--v5.png",
    "qa": "docs/qa/med-master-mb0-qa-v2-2027-01-01.md",
    "changes_v2": [
     "P1 window: shutter of MB1 (one tall panel, sun, branch shadows) carried to this view in the input, frame cream, painted again (shutter-1); wood tone brought to MB1 in code",
@@ -707,6 +752,32 @@
      ]
     ],
     "product_pixels_changed_vs_v3": 0
+   },
+   "changes_v6": [
+    "FB174 round 3, built from mb0--v3 again. N-1, N-3: nothing is replaced by the plate any more; the old shadows are divided out of the frame own pixels and the MB1 shading multiplied in, outside the product masks; table top of v3 untouched",
+    "sill vase: take sill0-r2-2, loop closed in code"
+   ],
+   "diff_v6_to_v5": {
+    "changed_areas": [
+     [
+      1097,
+      452,
+      2261,
+      1037
+     ],
+     [
+      1087,
+      525,
+      1130,
+      567
+     ],
+     [
+      181,
+      620,
+      434,
+      915
+     ]
+    ]
    }
   }
  },
@@ -933,9 +1004,11 @@
   "mb1--v3": "9eb4d6af38b2dfbd54e66738731c8b293dbd7bfc35cb72b2e4744530e5360315",
   "mb0--v4": "91b7537446f4caa2bc79984afefcd43c06a342eb11d30938af94c17ba97c644d",
   "mb1--v4": "5fcb1b7b3a9472c5b07d5ab131515b1d83594ebbd89d3452656749a913bcf8f3",
-  "mb0--v5": "e2b0e347f70b745697124ac54cd9092bd9c970709149d43dccb13cdc612e5448"
+  "mb0--v5": "e2b0e347f70b745697124ac54cd9092bd9c970709149d43dccb13cdc612e5448",
+  "mb1--v5": "7157a40ae2614ec808e33c54e5537966b440b0e143c6ea361c43d4bca19163dd",
+  "mb0--v6": "7d98b2f5413f59e5f8416d6251af667de6e57311ee332a896583203dce9d92b1"
  },
- "version": 7,
+ "version": 8,
  "qa": "docs/qa/med-master-mb1-qa-2027-01-01.md",
  "changes_v2": [
   "Q1 green cushion drawn again at 50 x 30, leaning, sunk into the linen (FB173-med-cushion-1)",
@@ -1068,7 +1141,8 @@
    "trinket-dish": "open shade",
    "bedside-carafe": "open shade (right table X 0.41: the bed, pillows and headboard stand between it and the window; no patch on the table or the wall on the plate)",
    "candle-holders": "open shade",
-   "others": "not assessed in this proof"
+   "others": "not assessed in this proof",
+   "magazine-holder": "open shade (the floor patch starts at y 1400 in MB1)"
   },
   "measured": {
    "ledge_lip": "Y 17.84, Z 1.103 (vase bases of both views triangulate within 5 mm)",
@@ -1150,6 +1224,174 @@
     }
    ],
    "sheet": "$HD_SCRATCH/collage71/paint-med/shadow-proof-r2.jpg",
+   "status": "not judged by QA; the maker does not declare it passed"
+  },
+  "round3": {
+   "calls": [
+    {
+     "id": "FB174-r3-mag-r3-1",
+     "usd": 0.102,
+     "state": "generated",
+     "prompt": "assets/prompts/fb174-shadow-2027-01-01/mag-r3-1.json"
+    }
+   ],
+   "product_check": {
+    "mb1_vs_mb1_v2": {
+     "sill": {
+      "mask_px": 6841,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 6407,
+      "inner_changed": 0
+     },
+     "shelfL": {
+      "mask_px": 7878,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 7480,
+      "inner_changed": 0
+     },
+     "shelfR": {
+      "mask_px": 4924,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 4398,
+      "inner_changed": 0
+     },
+     "tray": {
+      "mask_px": 1394,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 1150,
+      "inner_changed": 0
+     },
+     "candles": {
+      "mask_px": 1533,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 1239,
+      "inner_changed": 0
+     },
+     "nvase": {
+      "mask_px": 3825,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 3411,
+      "inner_changed": 0
+     },
+     "pitcher": {
+      "mask_px": 6600,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 6077,
+      "inner_changed": 0
+     },
+     "jar": {
+      "mask_px": 3768,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 3486,
+      "inner_changed": 0
+     },
+     "magazine_holder_wires_and_cane": {
+      "mask_px": 22810,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 19099,
+      "inner_changed": 0
+     }
+    },
+    "mb0_vs_mb0_v3": {
+     "bedside_sconces": {
+      "mask_px": 18342,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 16234,
+      "inner_changed": 0
+     },
+     "sill_vase": {
+      "mask_px": 21433,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 20605,
+      "inner_changed": 0
+     },
+     "shelf_vase_left": {
+      "mask_px": 13121,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 12605,
+      "inner_changed": 0
+     },
+     "shelf_vase_right": {
+      "mask_px": 6503,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 5826,
+      "inner_changed": 0
+     },
+     "left_table": {
+      "mask_px": 11374,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 10446,
+      "inner_changed": 0
+     },
+     "bedside_carafe": {
+      "mask_px": 12594,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 11725,
+      "inner_changed": 0
+     },
+     "candle_holders": {
+      "mask_px": 1462,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 1140,
+      "inner_changed": 0
+     },
+     "fixed_lamp": {
+      "mask_px": 35890,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 33611,
+      "inner_changed": 0
+     },
+     "fixed_tree": {
+      "mask_px": 50430,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 34170,
+      "inner_changed": 0
+     },
+     "magazine_holder": {
+      "mask_px": 36417,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 33533,
+      "inner_changed": 0
+     }
+    },
+    "living_vs_m0_b_v2": {
+     "left": {
+      "mask_px": 4324,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 3789,
+      "inner_changed": 0
+     },
+     "right": {
+      "mask_px": 5599,
+      "changed": 0,
+      "changed_over_8": 0,
+      "inner_px": 5008,
+      "inner_changed": 0
+     }
+    },
+    "note": "mb1: the masks the products were restored by (mb1-masks-final.npz): round-1 masks for sill vase, both shelf vases, tray and plates (white shelf vase without its two lowest rows: the old black base line), complete round-3 masks for left-table vase, pitcher and jar. mb0: the masks of the first painter (mb0-masks.npz), untouched. living: the two lamp masks. changed = any difference in any channel; inner = the mask 1 px in."
+   },
+   "sheet": "$HD_SCRATCH/collage71/paint-med/shadow-proof-r3.jpg",
    "status": "not judged by QA; the maker does not declare it passed"
   }
  }

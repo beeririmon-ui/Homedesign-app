@@ -70,3 +70,9 @@ R2['shelf']=("This is a crop of a photograph of a bedroom; the window is outside
 # sill, take 2 of round 2: r2-1 gave a softer edge but a complete same-size outline of the amphora with both handles on the shutter.
 # Added: where the shutter stands relative to the sun (the light rakes along it), still no word about the shadow itself.
 R2B=dict(sill0=R2['sill0'].replace("The picture was assembled,","The shutter leaf is folded back against the window reveal, about 25 cm behind the amphora and to its right, nearly parallel to the sun's path, so the low sun only rakes along its boards at a flat angle. The picture was assembled,"))
+# ---- round 3 ----
+R3=dict(mag="This is a crop of a photograph of a bedroom; the window is far outside the crop, to the left. "+LIGHT+
+  "In this crop the direct sun is only the warm patch on the floor tiles along the bottom edge. "
+  "The black iron magazine holder with the woven cane sides stands on the terracotta tiles next to the wall in open shade, above that patch. "
+  "The picture was assembled, and the tiles under the holder and around its feet are still a flat smear without joints, as if the holder were not there. "
+  "Finish the photograph: show the tiles and their joints under and around the feet of the holder as a camera would record them in this open shade. "+KEEP)
