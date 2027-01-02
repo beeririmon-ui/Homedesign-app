@@ -86,3 +86,56 @@ R2['jar-2']=("The first image is a crop of a photograph of a bedroom. "+SHADE.re
   "with a few large irregular mottled rust-brown patches of patina where the placeholder shows them. Not an even speckle, not an orange or pink jar, not darker than the pitcher. "
   "The product photo was taken under flat front light: do not copy its light. "
   "Keep everything else in the photograph exactly as it is: the framing, the plaster wall, the pitcher, the bedside table and the two black iron plates.")
+# ---- whole room (2027-01-02, cap $1.25). The surfaces round the objects are photographed with them; no shadow is ordered (FB174) ----
+ROUND=("The plaster, the ledge and the wood right around each of them belong to the same exposure: show them as the camera records them next to the object in this light. ")
+SOFT=("in the same soft focus and fine grain as the rest of the photograph, never sharper, with edges that meet the plaster and the wood the way a real object does. ")
+WEAVE=("The shade is woven of twisted paper rope, exactly as in the product photo: a black socket on top; from it a band of upright rope strands fanning down to a horizontal rope ring at the shoulder; "
+ "below the ring, strands that cross diagonally and leave open diamond and triangle gaps; a rope ring closing the bottom rim. The same count and direction of strands and the same open gaps. "
+ "The arm is a short round oak stick with a black cord wound four times round it; the wall plate is a round oak disc. ")
+LAMP=("Light in this part of the room: late-afternoon daylight from ONE window on the left{w}. {sun}Everything else is lit by soft daylight that has bounced around the white room, a little brighter on the side that faces the window. ")
+ROOM={
+ 'mb1-lampL-1':"The first image is a crop of a photograph of a bedroom wall in daylight. "+LAMP.format(w=", just outside the crop behind the sheer curtain",sun="A faint warm streak of sun lies on the plaster in this crop. ")+
+  HOLD.format(n="One object is")+"It is a small wall lamp: a round wooden wall plate, a short wooden arm with a black cord wound round it, and a woven paper-rope shade hanging from the cord on a black socket. "
+  "Photograph the real lamp in this place, with the same camera and lens as the rest of the room. It fills its placeholder exactly, to the outline: the same size of shade, the same arm and plate. "
+  "The lamp is switched on in daylight. The glow is inside the shade: the bulb is seen through the open weave, the gaps between the strands are bright and warm, the strands that face the camera are darker against them. "
+  "The wooden arm and plate are not lit by the lamp; they are lit by the room's daylight, the side that faces the window a little lighter, the far side and the underside gently deeper. "
+  "On the plaster the lamp leaves only a small, soft, faint warm glow close to the shade, no orange halo. "+ROUND.replace("each of them","the lamp").replace("the object","it")+"The lamp is "+SOFT+WEAVE+
+  "Image 2 is the product photo of this lamp: keep its form, weave, colours and wood grain. It was taken under flat front light: do not copy its light. "
+  "Image 3 shows the second lamp of the same pair, already photographed on another part of this wall: the lamp here must look like the same lamp in the same light. Do not copy its surroundings. "
+  "Keep everything else in the photograph exactly as it is: the framing, the curtain, the plaster wall and the ledge.",
+ 'mb1-shelf-1':"The first image is a crop of a photograph of a bedroom. "+SHADE+HOLD.format(n="Two objects on the plaster ledge are")+
+  "They are a tall patina clay vase at the left and a white sculptural two-handled vase at the right. "+DO.format(o="objects",p="these two places")+SOFT+ROUND+
+  "In this soft shade nothing is stark. The tall vase is a chalky grey-beige jar with a short neck and a worn rim; its irregular rust-brown patches lie where the placeholder shows them but are gentle against the chalky ground, "
+  "and its far side is only a little deeper than the side that faces the window. "
+  "The white vase is matt off-white hand-modelled clay with an uneven flared mouth, two small ring handles on the neck, a lumpy belly and a flared foot; its volume reads clearly: "
+  "every bulge has a lighter side toward the window and a visibly deeper side away from it. "
+  "Images 2 and 3 are the product photos, in this order: tall vase, white vase. They were taken under flat front light: do not copy their light. "
+  "Keep everything else in the photograph exactly as it is: the framing, the headboard and the pillows.",
+ 'mb1-rtable-1':"The first image is a crop of a photograph of a bedroom. "+SHADE.replace("Direct sun reaches only the small bright patch on the wooden headboard at the left; ","No direct sun reaches this corner; ")+
+  HOLD.format(n="Three objects on the wooden bedside table are")+"They are a small clay jar, to the right of the clay pitcher, and two flat black iron candle plates on small feet in front of them. The pitcher is finished and belongs to the same set as the jar. "+
+  DO.format(o="jar and plates",p="these places")+SOFT+ROUND.replace("the ledge and the wood","the table top")+
+  "The jar has a short neck with a wide flared rim and a round belly; a chalky cream ground with a few large irregular mottled rust-brown patches of patina where the placeholder shows them, not an even speckle. "
+  "It stands in the shade of this corner exactly as the pitcher does: its cream is as quiet and as greyed as the light parts of the pitcher, not pink, not glowing, not brighter than the pitcher. "
+  "The plates are matt black iron, shallow, with a low raised rim. "
+  "Image 2 is the product photo of the jar, image 3 of a candle plate. They were taken under flat front light: do not copy their light. "
+  "Keep everything else in the photograph exactly as it is: the framing, the pitcher, the pillow, the headboard, the ledge above and the pole of the floor lamp.",
+ 'mb1-left-1':"The first image is a crop of a photograph of a bedroom with its window at the left. Light in this room: late-afternoon sun enters through this ONE window and travels to the right, falling at about 35 degrees; "
+  "it reaches the window sill and the wooden shutter, where the blurred shadows of branches lie. Behind the sheer curtain there is no direct sun, only soft daylight, a little brighter on the side that faces the window. "+
+  HOLD.format(n="Three objects are")+"They are a white two-handled amphora on the window sill, a small white sculptural two-handled vase on the bedside table behind the curtain, and the shallow wooden tray it stands on. "+
+  DO.format(o="objects",p="these places").replace("the side that faces the window a little lighter, the far side and the underside gently deeper, ","")+
+  "The amphora stands in the direct sun that comes through the glass, like the sunlit shutter beside it. The small vase and the tray stand in the soft shade behind the curtain. All are "+SOFT+
+  "The sill, the shutter, the table top and the plaster right around them belong to the same exposure: show them as the camera records them next to these objects in this light. "
+  "The amphora is whitewashed terracotta: a matt chalk-white body with tiny speckles, a wide collar and two small ear handles at the shoulder. "
+  "The small vase is matt off-white hand-modelled clay with an uneven flared mouth, two small ring handles on the neck, a lumpy belly and a flared foot. The tray is dark oiled acacia wood, seen almost from the side. "
+  "Images 2 and 3 are the product photos, in this order: amphora, small vase. They were taken under flat front light: do not copy their light. "
+  "Keep everything else in the photograph exactly as it is: the framing, the window, the curtain, the ledge, the wall lamp above and the bed.",
+ 'mb1-corner-1':"The first image is a crop of a photograph of a bedroom corner. Light in this part of the room: late-afternoon daylight from ONE window far away on the left, outside the crop. "
+  "No direct sun reaches the wall here; low sun lies only on the floor tiles at the very bottom. Everything else is lit by soft daylight that has bounced around the white room, a little brighter on the side that faces the window. "
+  "The photograph is not finished. Two things are still only blurred placeholders that show their exact place, size and colours: a floor lamp, and a magazine holder on the tiles to its right. "
+  "Photograph them sharp where they stand, with the same camera and lens as the rest of the room, together with the plaster and the tiles right around them, which belong to the same exposure. "
+  "The floor lamp: a wide cone shade of off-white linen, switched on, glowing softly from the bulb inside, warmest near the bottom opening; a thin matt black pole; a flat round matt black foot standing on the tiles. Pole and foot are lit by the room, not by the lamp. "
+  "The magazine holder is the one in the product photo (image 2): two arched frames of thin matt black iron rod, a sling of natural woven cane webbing with its small open octagon mesh between them, standing on the tiles; it holds two plain cream magazines. "
+  "Keep its form, its size, the turn it stands at and the cane mesh. The product photo was taken under flat front light: do not copy its light. "
+  "Everything is "+SOFT+
+  "Keep everything else in the photograph exactly as it is: the framing, the plaster wall, the ledge, the bedside table at the left, the olive tree and its pot at the right, and the floor tiles.",
+}

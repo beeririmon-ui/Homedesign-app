@@ -6,9 +6,9 @@ CUT=dict(shelfL='shelfL',shelfR='amph',lamp='lamp',pitcher='jug',jar='jar')
 ZONE=dict(shelf=dict(crop=[1190,420,1770,746],objs=['shelfL','shelfR']),table=dict(crop=[1500,585,2160,956],objs=['pitcher','jar']),lamp=dict(crop=[1670,348,2090,584],objs=['lamp'],src='r2-nohalo.png'),
   jar=dict(crop=[1600,640,2080,910],objs=['jar'],src='r2-table-pitcher.png'))   # take 2 of the table: the accepted pitcher of take 1 is in the input, only the jar is painted again
 GATE=dict(dE=8.0,dL=6.0,iou=.92,pattern=.5)
-def seller(k,img,M):
+def seller(k,img,M,cut=None):
   "the seller cut warped onto the object in img (ECC affine from the v5 box): BGR float, alpha bool, full frame"
-  m=M[k];c=cv2.imread(C71+'cut/'+CUT[k]+'.png',-1);ys,xs=np.nonzero(c[...,3]>128);c=c[ys.min():ys.max()+1,xs.min():xs.max()+1];ys,xs=np.nonzero(m);b=[xs.min(),ys.min(),xs.max()+1,ys.max()+1];p=12
+  m=M[k];c=cv2.imread(C71+'cut/'+(cut or CUT[k])+'.png',-1);ys,xs=np.nonzero(c[...,3]>128);c=c[ys.min():ys.max()+1,xs.min():xs.max()+1];ys,xs=np.nonzero(m);b=[xs.min(),ys.min(),xs.max()+1,ys.max()+1];p=12
   r=cv2.copyMakeBorder(cv2.resize(c,(b[2]-b[0],b[3]-b[1]),interpolation=cv2.INTER_AREA),p,p,p,p,cv2.BORDER_CONSTANT,value=(0,0,0,0));crop=img[b[1]-p:b[3]+p,b[0]-p:b[2]+p]
   g1=cv2.cvtColor(crop,cv2.COLOR_BGR2GRAY).astype(np.float32);g0=cv2.cvtColor(r[...,:3],cv2.COLOR_BGR2GRAY).astype(np.float32);wm=np.eye(2,3,dtype=np.float32)
   try: _,wm=cv2.findTransformECC(g1,g0,wm,cv2.MOTION_AFFINE,(cv2.TERM_CRITERIA_EPS|cv2.TERM_CRITERIA_COUNT,200,1e-5),(cv2.erode(r[...,3],np.ones((5,5),np.uint8))>128).astype(np.uint8)*255,5)
