@@ -1927,5 +1927,91 @@
    "shelfR",
    "pitcher (both untouched)"
   ]
+ },
+ "one_per_call_fb177": {
+  "state": "proof only: not passed, not seen by the owner",
+  "doc": "docs/qa/relight-proof-2027-01-01.md (last section)",
+  "sheet": "$HD_SCRATCH/collage71/paint-med/one-per-call.jpg",
+  "code": "scripts/render/room_real/relight_proof/ (one.py, one_final.py, room.py)",
+  "prompts": "assets/prompts/fb177-2027-01-02/mb1-one*-1.txt and mb1-mb1-one*-1.json",
+  "files": {
+   "mb1--v10.png": {
+    "what": "mb1--v8-whole (cast removed) with the right wall lamp, the left shelf vase and the small jar repainted one per call in a tight crop and returned with a few px",
+    "sha256": "b1eff2fb3ab0291d1b227afe5f98139b0f45f1642f9222c8affde44def382e39"
+   }
+  },
+  "fidelity": {
+   "lampR": {
+    "dE76": 7.7,
+    "dL": -7.2,
+    "dab": 2.8,
+    "outline_iou": 0.924,
+    "pattern_corr": 0.722,
+    "width_ratio": 0.976,
+    "height_ratio": 0.987,
+    "fails": [],
+    "edge_px": 1.47,
+    "grain": 6.15,
+    "dL_window_far": 6.7
+   },
+   "shelfL": {
+    "dE76": 9.9,
+    "dL": -9.2,
+    "dab": 3.6,
+    "outline_iou": 0.943,
+    "pattern_corr": 0.532,
+    "width_ratio": 0.962,
+    "height_ratio": 1.0,
+    "fails": [
+     "dE",
+     "dL"
+    ],
+    "edge_px": 1.41,
+    "grain": 2.52,
+    "dL_window_far": 44.6
+   },
+   "jar": {
+    "dE76": 12.9,
+    "dL": -12.9,
+    "dab": 0.3,
+    "outline_iou": 0.891,
+    "pattern_corr": 0.575,
+    "width_ratio": 0.985,
+    "height_ratio": 1.0,
+    "fails": [
+     "dE",
+     "dL",
+     "iou"
+    ],
+    "edge_px": 1.37,
+    "grain": 2.52,
+    "dL_window_far": 30.9
+   }
+  },
+  "weave_lampR": {
+   "ecc": 0.969,
+   "gaps_seller": 111,
+   "gaps_take": 101,
+   "gap_ratio": 0.91,
+   "direction_cos": 1.0,
+   "gap_iou": 0.621,
+   "holds": true
+  },
+  "calls": [
+   {
+    "id": "FB177-one-mb1-oneLamp-1",
+    "usd": 0.1028
+   },
+   {
+    "id": "FB177-one-mb1-oneVase-1",
+    "usd": 0.1028
+   },
+   {
+    "id": "FB177-one-mb1-oneJar-1",
+    "usd": 0.1028
+   }
+  ],
+  "usd": 0.3084,
+  "cap_usd": 0.33
  }
 }

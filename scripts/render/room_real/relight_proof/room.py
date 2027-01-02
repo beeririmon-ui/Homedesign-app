@@ -15,6 +15,9 @@ Z=dict(mb1=dict(
  rtable=dict(crop=[1500,585,2160,956],objs=['jar','candles'],own=['candles'],keep=['pitcher'],grow=40),
  left=dict(crop=[530,540,1130,878],objs=['sill','nvase','tray'],own=['tray'],grow=40),
  fixR=dict(crop=[1100,330,2200,949],objs=['shelfL','jar','lampR'],grow=40,erase=10),
+ oneLamp=dict(crop=[1604,321,2155,631],objs=['lampR'],grow=7,fe=2.5,erase=6,shade=True),
+ oneVase=dict(crop=[1084,433,1518,677],objs=['shelfL'],grow=18,fe=3,erase=12,shade=True),
+ oneJar=dict(crop=[1729,772,2085,972],objs=['jar'],grow=10,fe=2.5,erase=9,shade=True),
  fixRlamp=dict(crop=[1100,330,2200,949],objs=['lampR'],grow=40),
  fixR2=dict(crop=[1100,330,2200,949],objs=['shelfL','jar'],keep=['pitcher','shelfR'],grow=40,erase=10),
  fixLlamp=dict(crop=[420,300,1300,795],objs=['lampL'],grow=40),
@@ -28,12 +31,17 @@ def place(img,view,zone,M):
   z=Z[view][zone];out=img.copy();a5=base5(view)
   if z.get('erase'):      # the take's own object may be larger than the true outline: the wall closes over it first
     er=np.zeros(img.shape[:2],np.uint8)
-    for k in z['objs']: er|=cv2.dilate(M[k].astype(np.uint8),np.ones((2*z['erase']+1,2*z['erase']+1),np.uint8))
+    for k in z['objs']: er|=cv2.dilate((M[k]|(fs.seg(img,k,M) if z.get('shade') else M[k])).astype(np.uint8),np.ones((2*z['erase']+1,2*z['erase']+1),np.uint8))
     out=cv2.inpaint(out,er*255,5,cv2.INPAINT_TELEA)
   for k in z['objs']:
     m=M[k]
     if k in z.get('own',[]): f=m.astype(np.float32);out[m]=mblur(img.astype(np.float32),f,4)[m].clip(0,255).astype(np.uint8)
-    else: S,A=seller(k,a5,M,CUT[k]) if view=='mb1' else seller_ref(k,view,M);f=(A&m).astype(np.float32);out[m]=mblur(S,f,6)[m].clip(0,255).astype(np.uint8)
+    else:
+      S,A=seller(k,a5,M,CUT[k]) if view=='mb1' else seller_ref(k,view,M);f=(A&m).astype(np.float32);P=mblur(S,f,6)
+      if z.get('shade'):       # the placeholder carries the light of the object it replaces: times the take's low-frequency luminance over its own (18 % of the width)
+        ys,xs=np.nonzero(m);sg=max(.18*(xs.max()-xs.min()+1),6.);core=cv2.erode((fs.seg(img,k,M)&m).astype(np.uint8),np.ones((5,5),np.uint8)).astype(np.float32);mf=m.astype(np.float32)
+        lt=cv2.GaussianBlur(lab(img)[...,0]*core,(0,0),sg)/np.maximum(cv2.GaussianBlur(core,(0,0),sg),1e-3);lp=cv2.GaussianBlur(lab(P)[...,0]*mf,(0,0),sg)/np.maximum(cv2.GaussianBlur(mf,(0,0),sg),1e-3);P=P*np.clip(lt/np.maximum(lp,1),.5,1.5)[...,None]
+      out[m]=P[m].clip(0,255).astype(np.uint8)
   for k,b in z.get('boxes',{}).items():
     sg=dict(mag=5,shade=6,pole=3,foot=4)[k];bl=cv2.GaussianBlur(img,(0,0),sg);fe=np.zeros(img.shape[:2],np.float32);fe[b[1]:b[3],b[0]:b[2]]=1;fe=cv2.GaussianBlur(fe,(0,0),3)[...,None];out=(bl*fe+out*(1-fe)).astype(np.uint8)
   return out
@@ -43,7 +51,7 @@ def alpha(view,zone,M,shape):
   else:
     g=z['grow']
     for k in z['objs']: A=np.maximum(A,(cv2.dilate(M[k].astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*g+1,2*g+1)))>0).astype(np.float32))
-    box=np.zeros(shape,np.float32);box[q[1]+18:q[3]-18,q[0]+18:q[2]-18]=1;A=cv2.GaussianBlur(A*box,(0,0),14)
+    box=np.zeros(shape,np.float32);box[q[1]+18:q[3]-18,q[0]+18:q[2]-18]=1;A=cv2.GaussianBlur(A*box,(0,0),z.get('fe',14))
     for k in z.get('keep',[]): A*=1-cv2.GaussianBlur(cv2.dilate(M[k].astype(np.uint8),np.ones((5,5),np.uint8)).astype(np.float32),(0,0),1.5)      # an accepted neighbour keeps its pixels
   return A
 def ret(view,zone,take,src=None):
